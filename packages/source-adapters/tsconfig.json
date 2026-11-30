@@ -1,9 +1,10 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "noEmitOnError": true,
     "outDir": "./dist",
     "rootDir": "./src",
-    "composite": true,
+
     "declaration": true,
     "declarationMap": true
   },

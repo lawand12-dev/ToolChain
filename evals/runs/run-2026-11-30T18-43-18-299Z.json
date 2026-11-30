@@ -1,0 +1,42 @@
+{
+  "summary": {
+    "run_id": "run-2026-11-30T18-43-18-299Z",
+    "queries": 5,
+    "with_expectations": 5,
+    "recall_at_5": 0.567,
+    "mrr": 0.8,
+    "note": "Honest baseline. Not a claim of improvement. expected_tools may reference records not in this small catalog."
+  },
+  "detail": [
+    {
+      "id": "q-001",
+      "returned": ["tool-vitest", "devtool-context-dev", "devtool-supabase", "devtool-firecrawl"],
+      "expected": ["vitest"],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-002",
+      "returned": ["devtool-supabase", "devtool-context-dev", "tool-vitest", "devtool-firecrawl"],
+      "expected": ["clerk", "auth0", "better-auth"],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-003",
+      "returned": ["lib-postgresql"],
+      "expected": ["postgresql", "sqlite"],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-004",
+      "returned": ["devtool-firecrawl", "devtool-context-dev", "devtool-supabase", "tool-vitest"],
+      "expected": ["firecrawl"],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-005",
+      "returned": ["fw-nextjs"],
+      "expected": ["next-js", "nuxt", "remix"],
+      "unknowns_preserved": true
+    }
+  ]
+}
