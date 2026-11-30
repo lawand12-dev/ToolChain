@@ -1,27 +1,35 @@
 {
   "name": "@ai-agents/catalog-cli",
-  "private": true,
+  "private": false,
   "description": "CLI to launch browser, update data, validate records, check project decisions.",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node22 --outfile=dist/index.cjs",
     "start": "node dist/index.js",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ai-agents/catalog-core": "workspace:*",
-    "@ai-agents/catalog-store-sqlite": "workspace:*",
-    "zod": "^3.0.0",
-    "chalk": "^5.0.0",
+    "@ai-agents/catalog-core": "*",
+    "@ai-agents/catalog-schema": "*",
+    "@ai-agents/catalog-store-sqlite": "*",
     "commander": "^12.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
+    "esbuild": "^0.28.2",
     "tsx": "^4.0.0",
     "typescript": "^5.0.0",
     "vitest": "^2.0.0"
+  },
+  "bin": {
+    "catalog": "dist/index.cjs"
+  },
+  "main": "dist/index.cjs",
+  "files": ["dist"],
+  "publishConfig": {
+    "access": "public"
   }
 }

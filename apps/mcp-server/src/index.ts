@@ -1,42 +1,24 @@
-import { readFileSync, existsSync } from 'node:fs';
-import { handleMcpRequest } from './handler';
-import type { JsonRpcMessage } from './handler';
-import type { CatalogRecord } from '../../../packages/catalog-schema/src';
+#!/usr/bin/env node
+import { existsSync } from "node:fs";
+/** Minimal read-only MCP stdio server. stdout = MCP; diagnostics = stderr. */
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { buildServer, openDefaultCatalog } from "./server";
 
-const GENERATED = process.env['CATALOG_GENERATED'] ?? 'generated/catalog.json';
+const DB = process.env["CATALOG_DB"] ?? "generated/catalog.sqlite";
 
-function loadRecords(): CatalogRecord[] {
-  if (!existsSync(GENERATED)) return [];
-  try {
-    return JSON.parse(readFileSync(GENERATED, 'utf8')) as CatalogRecord[];
-  } catch {
-    return [];
+async function main(): Promise<void> {
+  if (!existsSync(DB)) {
+    process.stderr.write(`No catalog at ${DB}. Run \`npm run build\` first.\n`);
+    process.exit(1);
   }
+  const catalog = openDefaultCatalog(DB);
+  const server = buildServer(catalog);
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  process.stderr.write(`ai-agents-catalog MCP ready on stdio (db=${DB})\n`);
 }
 
-/** Minimal read-only MCP stdio server (JSON-RPC over newline-delimited stdin). */
-function main() {
-  const records = loadRecords();
-  process.stdin.setEncoding('utf8');
-  let buffer = '';
-
-  process.stdin.on('data', (chunk: string) => {
-    buffer += chunk;
-    let nl: number;
-    while ((nl = buffer.indexOf('\n')) >= 0) {
-      const line = buffer.slice(0, nl).trim();
-      buffer = buffer.slice(nl + 1);
-      if (!line) continue;
-      try {
-        const msg = JSON.parse(line) as JsonRpcMessage;
-        const response = handleMcpRequest(msg, records);
-        if (response) process.stdout.write(JSON.stringify(response) + '\n');
-      } catch (e) {
-        const message = e instanceof Error ? e.message : 'parse error';
-        process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message } }) + '\n');
-      }
-    }
-  });
-}
-
-main();
+main().catch((e) => {
+  process.stderr.write(`fatal: ${e instanceof Error ? e.message : String(e)}\n`);
+  process.exit(1);
+});
