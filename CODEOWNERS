@@ -1,0 +1,25 @@
+# Code owners for AI-agents catalog
+
+# Global owners
+*       @lawand12-dev
+
+# Documentation
+/docs/              @lawand12-dev
+AGENTS.md           @lawand12-dev
+COMMIT_CONVENTION.md @lawand12-dev
+
+# Catalog data
+/data/entries/      @lawand12-dev
+/data/categories/   @lawand12-dev
+/packages/catalog-schema/ @lawand12-dev
+
+# Apps
+/apps/catalog-web/  @lawand12-dev
+/apps/mcp-server/   @lawand12-dev
+/apps/catalog-cli/  @lawand12-dev
+
+# Packages
+/packages/          @lawand12-dev
+
+# CI/CD
+.github/workflows/  @lawand12-dev

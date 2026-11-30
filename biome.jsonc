@@ -21,9 +21,7 @@
   },
 
   "files": {
-    "include": [
-      "**/*.{js,ts,tsx,jsx,mjs,cjs,json,md,mdx}"
-    ],
+    "include": ["**/*.{js,ts,tsx,jsx,mjs,cjs,json,md,mdx}"],
     "ignore": [
       "node_modules/",
       "dist/",

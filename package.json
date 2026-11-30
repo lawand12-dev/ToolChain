@@ -8,6 +8,7 @@
     "lint": "biome check",
     "lint:fix": "biome check --apply",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "commitlint": "commitlint --from HEAD~1 --to HEAD",
     "prepare": "husky"
   },
@@ -18,10 +19,13 @@
     "@biomejs/biome": "^1.9.0",
     "@commitlint/cli": "^19.0.0",
     "@commitlint/config-conventional": "^19.0.0",
+    "ajv": "^8.0.0",
+    "ajv-cli": "^5.0.0",
     "commitlint": "^19.0.0",
     "husky": "^9.0.0",
     "lint-staged": "^15.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "vitest": "^2.0.0"
   },
   "engines": {
     "node": ">=18"
