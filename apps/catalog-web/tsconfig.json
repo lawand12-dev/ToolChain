@@ -2,13 +2,11 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDir": "./src",
-    "composite": true,
-    "declaration": true,
-    "declarationMap": true,
+    "noEmitOnError": true,
     "jsx": "react-jsx",
-    "dom": true
+    "types": ["vite/client"],
+    "noEmit": true
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "*.test.ts", "**/*.test.ts"]
+  "include": ["src/**/*", "vite.config.ts"],
+  "exclude": ["node_modules", "dist", "*.test.ts", "**/*.test.ts", "**/*.test.tsx"]
 }

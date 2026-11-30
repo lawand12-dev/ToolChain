@@ -9,22 +9,31 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "serve": "esbuild src/server.ts --bundle --platform=node --format=cjs --target=node22 --outfile=dist-server/server.cjs && node dist-server/server.cjs",
+    "start": "vite build && npm run serve"
   },
   "dependencies": {
-    "@ai-agents/catalog-core": "workspace:*",
-    "@ai-agents/catalog-ui": "workspace:*",
+    "@ai-agents/catalog-core": "*",
+    "@ai-agents/catalog-schema": "*",
+    "@ai-agents/catalog-store-sqlite": "*",
+    "@ai-agents/catalog-ui": "*",
+    "@base-ui/react": "^1.9.0",
+    "@tailwindcss/vite": "^4.3.5",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "react-router-dom": "^6.0.0"
+    "react-router-dom": "^6.0.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@types/node": "^20.0.0",
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
     "@vitejs/plugin-react": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^24.0.0",
     "typescript": "^5.0.0",
     "vite": "^5.0.0",
-    "vitest": "^2.0.0",
-    "jsdom": "^24.0.0"
+    "vitest": "^2.0.0"
   }
 }

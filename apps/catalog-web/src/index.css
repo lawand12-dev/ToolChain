@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "@ai-agents/catalog-ui/tokens.css";
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
