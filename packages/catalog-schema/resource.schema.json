@@ -35,8 +35,7 @@
         "plugin",
         "developer_tool",
         "repository",
-        "stack_recipe",
-        "tool"
+        "stack_recipe"
       ]
     },
     "name": {

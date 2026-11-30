@@ -1,7 +1,7 @@
 ---
 schema_version: "1.0.0"
 id: "tool-vitest"
-kind: "tool"
+kind: "developer_tool"
 name: "Vitest"
 aliases: ["vite-test", "vitest-dev"]
 summary: "Fast unit test framework powered by Vite with Jest-compatible API."
