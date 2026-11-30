@@ -54,9 +54,13 @@ npm run lint:fix
 # Type check
 npm run typecheck
 
+# Validate the catalog entry against the JSON schema
+node scripts/validate-entry.js data/entries/<kind>/<slug>.md
+
 # Validate commit message (if committing)
 npm run commitlint
 ```
+
 
 ### 5. Commit
 

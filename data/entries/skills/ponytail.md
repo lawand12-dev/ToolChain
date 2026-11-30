@@ -45,6 +45,7 @@ pricing:
   source_url: null
   checked_at: null
   evidence_ids: []
+  status: "unknown"
 lifecycle:
   status: "active"
   checked_at: "2026-11-30"
@@ -77,9 +78,9 @@ profile:
       evidence_ids: []
   transports: []
   package:
-    ecosystem: null
-    name: null
-    version: null
+    ecosystem: ""
+    name: ""
+    version: ""
   permissions: []
   setup_links:
     - "https://github.com/samber/cc-skills-ponytail#readme"

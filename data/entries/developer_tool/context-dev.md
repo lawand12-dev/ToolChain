@@ -67,6 +67,7 @@ pricing:
   source_url: "https://www.context.dev/pricing"
   checked_at: "2026-11-30"
   evidence_ids: []
+  status: "unknown"
 lifecycle:
   status: "active"
   checked_at: "2026-11-30"

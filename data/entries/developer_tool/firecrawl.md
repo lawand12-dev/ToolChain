@@ -40,6 +40,7 @@ license:
 pricing:
   summary: "Free tier available; paid plans based on credits and concurrency."
   model: "free_tier"
+  status: "unknown"
   source_url: "https://www.firecrawl.dev/pricing"
   checked_at: "2026-11-30"
   evidence_ids: []
