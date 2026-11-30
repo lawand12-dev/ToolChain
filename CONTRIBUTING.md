@@ -96,11 +96,67 @@ Before a PR is approved, reviewers check:
 
 ## Adding a new category
 
-1. Add the slug to `data/categories/registry.json` with `label`, `description`,
-   `applies_to`, `group`, `color`, and `examples`.
-2. Use a color token from `DESIGN.md`.
-3. Update `docs/system/catalog/categories.md` if needed.
-4. Keep per-kind groups under 8 categories; total under 100.
+Categories live as individual Markdown files in `data/categories/<group>/`. A build script generates `data/categories/registry.json` from them.
+
+### Option 1: Interactive (recommended)
+
+```bash
+node scripts/add-category.js
+```
+
+It will prompt you for every field, create the Markdown file, regenerate the JSON, and tell you what to commit.
+
+### Option 2: Manual
+
+1. **Copy the template**
+   ```bash
+   cp data/categories/TEMPLATE.md data/categories/<group>/<slug>.md
+   ```
+
+2. **Edit the frontmatter** — fill in every field:
+
+   | Field | Example | Notes |
+   |-------|---------|-------|
+   | `slug` | `test-runner` | kebab-case, must match filename |
+   | `label` | `Test Runner` | human-readable display name |
+   | `description` | `"Runs test suites."` | one sentence, in quotes |
+   | `applies_to` | `["tool", "library"]` | array of valid `kind` values |
+   | `group` | `testing-quality` | one of the 18 group directories |
+   | `color` | `"#176B54"` | hex color from `DESIGN.md` |
+   | `examples` | `["vitest", "jest"]` | array of tool names |
+
+3. **Regenerate the JSON registry**
+   ```bash
+   node scripts/generate-categories.js
+   ```
+
+4. **Commit both files**
+   ```bash
+   git add data/categories/<group>/<slug>.md data/categories/registry.json
+   git commit -m "feat(categories): add <slug> category"
+   ```
+
+### Valid groups
+
+`testing-quality`, `build-package`, `database-data`, `api-service`, `ai-ml-agents`,
+`web-frontend`, `web-backend`, `full-stack`, `mobile-desktop`, `languages-runtimes`,
+`security-identity`, `payments-billing`, `observability`, `content-cms`,
+`communication`, `devops-infrastructure`, `ecommerce`, `business-model`
+
+### Valid `applies_to` kinds
+
+`language`, `framework`, `library`, `mcp_server`, `agent_skill`, `plugin`,
+`developer_tool`, `repository`, `stack_recipe`
+
+### Rules
+
+- One Markdown file per category
+- `slug` must match the filename (without `.md`)
+- `primary_category` in catalog entries must be one of these slugs
+- A category's `applies_to` must include the record's `kind`
+- Maximum 8 categories per kind group; maximum 100 total
+- Colors must use tokens from `DESIGN.md`
+
 
 ## Code contributions (apps and packages)
 

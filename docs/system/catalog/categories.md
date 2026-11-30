@@ -9,14 +9,17 @@ Every catalog record has:
 - **`categories`** — an array of category slugs. A record may belong to **multiple** categories. This is required (min 1).
 - **`primary_category`** — optional. One slug from `categories`. Used for the badge color, default sort group, and UI emphasis.
 
-Categories are defined in `data/categories/registry.json`. Each category has:
+Categories are defined as **Markdown files** in `data/categories/<group>/<slug>.md`. These Markdown files are the human-editable source of truth. A build script (`scripts/generate-categories.js`) generates `data/categories/registry.json` from them, which is the machine-readable file consumed by schema validation and the frontend filter UI.
+
+Each category Markdown file has YAML frontmatter:
 
 | Field | Meaning |
 |-------|---------|
+| `slug` | Unique identifier (matches filename) |
 | `label` | Human-readable display name |
 | `description` | One-sentence definition for editors and users |
 | `applies_to` | Which `kind` values this category is valid for |
-| `group` | UI filter group (Testing, Databases, AI, etc.) |
+| `group` | UI filter group (Testing & Quality, Databases & Data, AI, etc.) |
 | `color` | Badge color token from `DESIGN.md` |
 | `examples` | Example tool names that fit this category |
 
@@ -92,8 +95,18 @@ Categories are factual tags, not quality signals. Never infer a "best" or "score
 
 ## Adding a new category
 
-1. Add the slug to `data/categories/registry.json` with `label`, `description`, `applies_to`, `group`, `color`, and `examples`.
-2. Use a color token already defined in `DESIGN.md`.
+1. Create `data/categories/<group>/<slug>.md` with YAML frontmatter (see `data/categories/README.md` for the template).
+2. Run `node scripts/generate-categories.js` to regenerate `data/categories/registry.json`.
 3. Update this document if the new group needs UI guidance.
 4. Validate existing records still pass schema checks (their `primary_category` must remain in their `categories` array).
 5. Keep per-kind groups under 8 categories and total under 100.
+
+## Regenerating the JSON registry
+
+Whenever you add, edit, or delete a category Markdown file, regenerate the JSON:
+
+```bash
+node scripts/generate-categories.js
+```
+
+Then commit both the Markdown file(s) and the updated `registry.json`.
