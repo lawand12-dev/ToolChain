@@ -40,3 +40,6 @@ lerna-debug.log*
 
 # Serena
 .serena/memories/
+site-data/site/
+site-data/downloads/
+site-data/llms.txt
