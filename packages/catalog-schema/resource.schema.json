@@ -707,6 +707,84 @@
             "$ref": "#/$defs/url"
           },
           "uniqueItems": true
+        },
+        "mcp": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "server_name": {
+              "type": "string"
+            },
+            "server_version": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "env": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "auth": {
+              "type": "string"
+            },
+            "read_only": {
+              "type": "boolean"
+            }
+          }
+        },
+        "database": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sql": {
+              "type": "boolean"
+            },
+            "acid": {
+              "type": "boolean"
+            },
+            "data_residency": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "migration_support": {
+              "type": "string"
+            },
+            "connection_pooling": {
+              "type": "string"
+            }
+          }
+        },
+        "agent_skill": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "agent_compatibility": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "when_to_invoke": {
+              "type": "string"
+            },
+            "commands": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     }
