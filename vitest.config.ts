@@ -5,7 +5,12 @@ export default defineConfig({
     include: ['packages/*/src/**/*.test.ts', 'apps/*/src/**/*.test.ts'],
     coverage: {
       provider: 'v8',
-      thresholds: 80,
+      thresholds: {
+        lines: 80,
+        functions: 80,
+        branches: 80,
+        statements: 80
+      },
       include: ['packages/*/src/**/*.ts', 'apps/*/src/**/*.ts']
     },
     environment: 'node'
