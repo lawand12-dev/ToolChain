@@ -1,0 +1,100 @@
+# Agent instructions — AI-agents repository
+
+## Mandatory rule: propose a commit after every major change
+
+After every major change — a finished feature, bug fix, refactor, docs update, test addition, or any coherent set of edits — the AI assistant **must**:
+
+1. **Review** the changes: `git status --short` and `git diff --stat`.
+2. **Propose** a ready-to-run commit sequence (copy-paste ready):
+
+   ```bash
+   git add .
+   git commit -m "<type>[scope]: <subject>"
+   ```
+
+3. **Wait for your approval** before running it, unless you have explicitly auto-approved commits.
+
+Do not leave the working tree with uncommitted major changes without offering this commit proposal.
+
+## Commit message format — Conventional Commits
+
+```
+<type>[optional scope]: <subject>
+
+<body>
+
+<footer>
+```
+
+| Part | Rules |
+|------|-------|
+| `type` | One of: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci` |
+| `scope` | Optional. Module/area name (see allowed scopes below). Lowercase, kebab-case. |
+| `subject` | Imperative mood, max 72 chars, no trailing period, no leading capital. |
+| `body` | Wrapped at 72 chars. Explain *why* and what changed, not just *what*. |
+| `footer` | Breaking changes (`BREAKING CHANGE:`), closed issues (`Closes: #123`). |
+
+### Allowed scopes
+
+`catalog-web`, `mcp-server`, `catalog-cli`, `catalog-core`, `catalog-schema`,
+`catalog-store-sqlite`, `catalog-ui`, `source-adapters`, `docs`, `data`,
+`evals`, `generated`, `migrations`, `site-data`, `skills`, `*`
+
+### Examples
+
+```
+feat(catalog-web): add compare route
+
+Render a side-by-side table for up to four user-selected records.
+Search and filter state is preserved in URL search params.
+
+Closes: #8
+```
+
+```
+fix(mcp-server): handle empty search results
+
+Return an empty array instead of throwing when no records match.
+Previously the MCP server responded with a 500 error.
+```
+
+```
+feat(catalog-cli)!: drop legacy --sync flag
+
+BREAKING CHANGE: `--sync` is removed. Use `catalog update` instead.
+```
+
+### Breaking changes
+
+Append `!` after the type or scope, e.g. `feat(catalog-cli)!: ...`, and add a
+`BREAKING CHANGE:` line in the footer describing the migration.
+
+## Pre-commit checklist
+
+Before every commit, verify:
+
+- [ ] No hardcoded secrets (API keys, passwords, tokens) — use env vars only.
+- [ ] All user inputs validated (Zod at UI boundaries, Ajv for catalog frontmatter).
+- [ ] SQL injection prevention via parameterized queries.
+- [ ] XSS prevention via sanitized HTML output.
+- [ ] Error messages don't leak sensitive data.
+- [ ] No `console.log` statements left in code.
+- [ ] Immutability: create new objects, never mutate shared state.
+- [ ] Files <800 lines, functions <50 lines, nesting ≤4 levels.
+- [ ] Tests pass (target 80%+ coverage).
+- [ ] Format and lint: `biome check --apply` (covers JS/TS/JSON/MD); `npx tsc --noEmit` for TypeScript types.
+
+## Git workflow
+
+- Work on a feature branch off `main`: `git checkout -b feat/short-description`.
+- Commit early and often; each commit should be atomic and single-purpose.
+- Push with `-u` on first push: `git push -u origin <branch>`.
+- Open a PR with a comprehensive summary and test plan; analyze the full commit
+  history before review.
+- Never commit to `main` directly without a PR review.
+
+## Enforcement
+
+- Local: `npm run commitlint` lints the latest commit.
+- CI: GitHub Actions blocks non-conforming commits on PRs and pushes to `main`.
+- Commit template: `git config commit.template .gitmessage` pre-fills the editor.

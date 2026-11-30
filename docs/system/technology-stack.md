@@ -1,0 +1,31 @@
+# Technology Stack
+
+## Stack decisions
+
+| Area | Decision | Reason and trade-off |
+|---|---|---|
+| Language and package management | TypeScript on Node.js LTS; npm workspaces | One runtime and shared types for catalog building, the query core, local web service, MCP, and CLI. npm already manages local workspaces and matches the user's install path, so an additional package manager adds little value here. Python remains a credible alternative, but splitting runtimes adds packaging and validation work without a current product need. [npm workspaces](https://docs.npmjs.com/cli/v11/using-npm/workspaces/) |
+| Local human interface | React + Vite + React Router | The user needs a genuinely interactive search, filter, detail, and comparison UI. Vite builds static assets for a public catalog and the same UI is served locally by the downloaded app. React Router makes routes and search URLs navigable and shareable. [Vite static build](https://vite.dev/guide/build), [React Router](https://reactrouter.com/start/modes) |
+| Styling and UI primitives | Tailwind CSS v4 design tokens; shadcn/ui with the Base UI primitive base | The UI needs custom visual identity with accessible, reusable controls. shadcn components are project-owned source; choose Base UI once, and do not mix it with Radix primitives in the same component system. [Tailwind theme variables](https://tailwindcss.com/docs/theme), [shadcn Base UI](https://github.com/shadcn-ui/ui/blob/main/apps/v4/content/docs/installation/vite.mdx), [Base UI accessibility](https://base-ui.com/react/overview/accessibility) |
+| UI state | URL search parameters for query, filters, and compare selection; component state for transient interactions | Search state survives refresh and can be shared. Add Zustand only if later screens need shared transient state beyond URL and data-layer state. |
+| Input validation | Zod for form and request-boundary validation; JSON Schema + Ajv for catalog records | The published catalog contract must remain language-neutral. Avoid maintaining duplicate TypeScript and JSON definitions for every catalog record. Zod supports JSON Schema conversion, but JSON Schema remains the external record contract. [Zod JSON Schema](https://zod.dev/json-schema) |
+| Catalog authoring | One Markdown file per resource, with YAML frontmatter validated against JSON Schema | Contributors can read and edit the whole profile; structured fields remain machine-checkable. Markdown body carries explanatory prose; frontmatter carries stable IDs, types, links, claims, evidence, compatibility, and lifecycle facts. |
+| Normalized catalog data | Generated JSON records parsed from Markdown; published JSON Schema defines the contract | Portable machine-readable download for other clients. Generated JSON is never edited by hand; source Markdown remains canonical. |
+| Search index | Generated SQLite database with FTS5, built from validated Markdown profiles; `better-sqlite3` for Node queries | Portable offline search and relationships without a server database. Index structured frontmatter and explanatory Markdown body. Validate the native driver and FTS5 on every supported OS/CPU target. [SQLite FTS5](https://sqlite.org/fts5.html), [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) |
+| Query core | Deterministic TypeScript library shared by the local UI, CLI, and MCP | Exact ID/name and aliases, structured hard filters, then weighted FTS5 ranking. Do not add embeddings until held-out queries show lexical search misses relevant records. |
+| Local web service | Minimal Node `http` server bound only to `127.0.0.1` | The local UI needs a safe way to query SQLite and serve its static assets. The process is launched by the CLI and is not reachable from other machines. No general web framework or cloud API is needed. |
+| MCP distribution | Public npm package, runnable with `npx`; official TypeScript SDK v2 over stdio | A user's coding assistant launches the local process using the package they install. Keep stdout for MCP messages and send diagnostics to stderr. npm supports publishing packages from workspaces. [npm publish](https://docs.npmjs.com/cli/v11/commands/npm-publish/), [official MCP SDK](https://github.com/modelcontextprotocol/typescript-sdk) |
+| Public browse site | Static Vite build generated from the same JSON catalog | Deploy static files to GitHub Pages or another static host. Public search uses generated data assets; no public API or database. [Vite static deployment](https://vite.dev/guide/static-deploy) |
+| Project decisions | Local SQLite/file storage, exportable with the project | Decisions and alerts remain on the user's computer. No account, telemetry, or cloud sync by default. |
+| Ingestion and releases | Git files plus GitHub Actions | Automated discovery and link/version checks propose diffs; human review approves suitability and interpretation. CI builds JSON, SQLite, and website artifacts from the same reviewed records. |
+| LLM dependency | None | The connected coding assistant interprets the user's task. Search, compatibility filtering, evidence, and local alerts stay inspectable and deterministic. |
+
+## Local runtime flow
+
+`catalog browse` starts a local process bound to `127.0.0.1`, opens the browser UI, and serves the local search API from the same SQLite snapshot used by the MCP query core. `catalog update` fetches a published snapshot, validates its schema and checksum, rebuilds or replaces the local index atomically, then checks local project decisions against changes. Project-specific data never needs to leave the machine.
+
+The public static site renders the canonical Markdown profiles and structured data from the build output. The local API and MCP use normalized records and SQLite generated from those same profiles. Public and local builds must display the same claim states and source links.
+
+## Packaging constraint
+
+SQLite is selected for offline distribution, but native Node drivers can make installation differ by operating system and CPU. Before publishing, verify clean installation, database opening, and an FTS5 query on every supported platform. If a target is unreliable, publish a portable JSON-only fallback for that platform; do not hide the failed search capability.

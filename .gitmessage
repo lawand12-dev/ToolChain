@@ -1,0 +1,24 @@
+<type>[scope]: <subject>
+
+## Problem
+What prompted this change? What was broken, missing, or confusing?
+
+## Change
+What exactly was added, removed, or modified?
+
+## Behavior before vs after
+Old behavior → new behavior (concrete).
+
+## Trade-offs
+Alternatives considered and why this approach was chosen.
+
+## Impact
+Who or what is affected? APIs, users, file formats, performance, security?
+
+## Notes
+Edge cases, known limitations, migration steps, follow-up items.
+
+# Type: feat | fix | refactor | docs | test | chore | perf | ci
+# Scope (optional): catalog-web | mcp-server | catalog-cli | catalog-core | catalog-schema | catalog-store-sqlite | catalog-ui | source-adapters | docs | data | evals | generated | migrations | site-data | skills | *
+# Subject: imperative, max 72 chars, no trailing period
+# Footer: BREAKING CHANGE:, Closes: #123, Refs: #123
