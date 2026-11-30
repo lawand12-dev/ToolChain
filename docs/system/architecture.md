@@ -1,6 +1,6 @@
 # System Architecture — Index
 
-**Status:** Proposed downloadable-product implementation specification  
+**Status:** Accepted; see `docs/adr/`. Implemented local-first core; remaining items tracked in `docs/system/operations/validation-and-scope.md`.  
 **Research snapshot:** 2026-11-30  
 **Research evidence:** [topic-based research index](../engineering-intelligence-research.md)
 

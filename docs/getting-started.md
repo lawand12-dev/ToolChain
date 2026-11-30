@@ -4,7 +4,7 @@ Set up the AI-agents catalog locally for development, contribution, or self-host
 
 ## Prerequisites
 
-- Node.js ≥ 18
+- Node.js ≥ 22 (for `node:sqlite`)
 - npm, pnpm, or yarn
 
 ## Install
@@ -37,34 +37,40 @@ npm install -g ajv-cli
 ajv validate -s packages/catalog-schema/resource.schema.json -d data/entries/tools/vitest.md
 ```
 
-Or use the catalog CLI (when built):
+Or use the catalog CLI:
 
 ```bash
-# Coming soon: npm run catalog:validate data/entries/tools/vitest.md
+npx tsx scripts/validate-entry.ts data/entries/tools/vitest.md
+# or
+npm run validate
 ```
 
 ## Run the MCP server (read-only)
 
 ```bash
-# Coming soon: apps/mcp-server
+npm run build
+node apps/mcp-server/dist/index.js   # reads generated/catalog.sqlite
 ```
 
 The MCP server exposes `search_resources`, `get_resource`, and `compare_resources`
 over stdio. It makes no outbound calls during a user query.
 
-## Run the web UI (coming soon)
+## Run the web UI
 
 ```bash
-# Coming soon: apps/catalog-web
+npm run build
+npm run serve --workspace=@ai-agents/catalog-web   # http://127.0.0.1:4173
 ```
 
 The web UI is a Vite + React app built as static assets. It can run locally on
 `127.0.0.1` or be deployed as a static site.
 
-## Run the CLI (coming soon)
+## Run the CLI
 
 ```bash
-# Coming soon: apps/catalog-cli
+npm run build
+node apps/catalog-cli/dist/index.cjs search "testing"
+node apps/catalog-cli/dist/index.cjs --help
 ```
 
 The CLI launches the browser, updates catalog data, validates records, and checks
@@ -73,8 +79,8 @@ project decisions stored locally.
 ## Run tests
 
 ```bash
-# Coming soon: Vitest setup
-npm test
+npm test            # unit + integration
+npm run test:coverage   # 80%+ thresholds
 ```
 
 Target coverage: 80%+.

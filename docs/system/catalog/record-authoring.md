@@ -73,8 +73,8 @@ evidence:
     confidence: high
 license:
   spdx: null
-  evidence_id: null
   status: unknown
+  evidence_ids: []
 lifecycle:
   status: active
   checked_at: "2026-01-01"

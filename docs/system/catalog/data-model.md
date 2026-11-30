@@ -26,11 +26,12 @@ Use a shared identity/evidence envelope with a discriminated `kind` and type-spe
       "source_type": "official_documentation",
       "scope": {"versions": ["current-docs"]},
       "observed_at": "2026-11-30",
-      "verification": "source_checked",
+      "verification": "verified_from_official_source",
       "confidence": "high"
-    }
+    },
+    {"id":"ev-next-license","claim":"MIT license in repository.","source_url":"https://github.com/vercel/next.js/blob/canary/license.md","source_type":"official_repository","scope":{},"observed_at":"2026-11-30","verification":"verified_from_official_repository","confidence":"high"}
   ],
-  "license": {"spdx": "MIT", "evidence_id": "ev-next-license", "status": "verified_from_repository"},
+  "license": {"spdx": "MIT", "status": "verified", "evidence_ids": ["ev-next-license"]},
   "lifecycle": {"status": "active", "checked_at": "2026-11-30"},
   "profile": {
     "runtime": ["Node.js", "edge runtimes (version/platform dependent)"],
@@ -41,7 +42,7 @@ Use a shared identity/evidence envelope with a discriminated `kind` and type-spe
     "use_when": [{"statement": "The project benefits from the framework capabilities documented for its target deployment.", "evidence_ids": ["ev-next-docs"]}],
     "avoid_when": [],
     "unknowns": ["Suitability for a particular deployment cannot be inferred without the agent's project requirements."],
-    "compatibility": [{"target_id": "library.ui.react", "relation": "requires", "version_constraint": "see version-scoped official docs", "evidence_ids": ["ev-next-docs"]}]
+    "compatibility": [{"target_id": "library.ui.react", "relation": "requires", "version_constraint": "see version-scoped official docs", "status": "conditional", "evidence_ids": ["ev-next-docs"]}]
   }
 }
 ```
@@ -56,14 +57,14 @@ The record is illustrative, not a production recommendation. Never treat `curren
 
 | Kind | Type-specific information |
 |---|---|
-| `technology` / `framework` | Languages, runtimes, platforms, capabilities, supported versions, dependencies, fit/non-fit conditions, compatibility edges, migration notes. |
+| `language` / `framework` | Languages, runtimes, platforms, capabilities, supported versions, dependencies, fit/non-fit conditions, compatibility edges, migration notes. |
 | `library` | Package coordinates and ecosystem, package version evidence, peer/runtime dependency constraints, install reference, API-purpose description. |
 | `mcp_server` | Declared server name, source/package/remote endpoint, transports, exposed tools/resources/prompts when inspected, host/client compatibility, setup link, data access and permission signals, whether behavior was actually sandbox-inspected. |
 | `agent_skill` | Skill repository/path and immutable revision, SKILL.md identity, format validation status, compatible hosts, included scripts/references, required tools/permissions, license, audit/evaluation scope. |
 | `developer_tool` | Tool/service category, supported integrations, operating/deployment model, license vs price/free-tier facts, auth/permission needs, service status. |
 | `repository` | GitHub namespace/repo and default branch, fork/archive state, releases/activity observations, declared license, repository purpose (example/starter/library/tool), package links and security signals. |
 
-Keep evidence as separate objects so source quality attaches to individual claims. Model relations in a table/list with `from_id`, `relation`, `to_id`, version range, conditions, evidence IDs, and status. Core relations: `requires`, `works_with`, `alternative_to`, `integrates_with`, `replaces`, `incompatible_with`. Alternatives are editorial relationships, not automatically inferred from category or popularity.
+Keep evidence as separate objects so source quality attaches to individual claims. Model relations in a table/list with `target_id`, `relation`, version range, conditions, evidence IDs, and status. Core relations: `requires`, `works_with`, `alternative_to`, `integrates_with`, `replaces`, `incompatible_with`. Alternatives are editorial relationships, not automatically inferred from category or popularity.
 
 ### Example resource records (abridged profiles)
 
