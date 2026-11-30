@@ -14,6 +14,8 @@ coverage/
 # Generated data (never commit the generated SQLite snapshot)
 generated/*.sqlite
 generated/*.sqlite.*
+generated/catalog/
+generated/catalog.json
 site-data/*.json
 
 # Environment
