@@ -1,0 +1,5 @@
+{"id":"q-001","task":"Find a test runner for TypeScript with zero-config Vite integration.","constraints":["kind=tool","category=test-runner","language=TypeScript"],"expected_tools":["vitest"]}
+{"id":"q-002","task":"Compare authentication providers for a Next.js app.","constraints":["kind=developer_tool","category=authentication"],"expected_tools":["clerk","auth0","better-auth"]}
+{"id":"q-003","task":"Find a self-hostable relational database with open-source license.","constraints":["kind=library","category=relational-database","open-source=true","self-hostable=true"],"expected_tools":["postgresql","sqlite"]}
+{"id":"q-004","task":"Find a web scraping API that returns structured data.","constraints":["kind=developer_tool","category=web-scraping-api"],"expected_tools":["firecrawl"]}
+{"id":"q-005","task":"Compare full-stack frameworks for JavaScript/TypeScript.","constraints":["kind=framework","category=full-stack-framework"],"expected_tools":["next-js","nuxt","remix"]}

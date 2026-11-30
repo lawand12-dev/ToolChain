@@ -1,0 +1,3 @@
+{"query_id":"q-001","agent":"with-catalog","run_id":"run-template","judgment":"relevant","constraints_met":true,"unknowns_preserved":true,"notes":"Agent correctly identified Vitest and cited official documentation evidence."}
+{"query_id":"q-002","agent":"with-catalog","run_id":"run-template","judgment":"relevant","constraints_met":true,"unknowns_preserved":true,"notes":"Agent compared Clerk, Auth0, and Better Auth with pricing and compatibility facts."}
+{"query_id":"q-003","agent":"with-catalog","run_id":"run-template","judgment":"relevant","constraints_met":true,"unknowns_preserved":true,"notes":"Agent identified PostgreSQL and SQLite, noted self-hosting options."}
