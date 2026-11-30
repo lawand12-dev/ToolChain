@@ -3,16 +3,16 @@
  * build-downloads.js — versioned public downloads.
  * Copies generated catalog + sqlite + site-data into site-data/downloads/<version>/.
  */
-const fs = require('fs');
-const path = require('path');
+const fs = require("node:fs");
+const path = require("node:path");
 
 const version = process.argv[2] || new Date().toISOString().slice(0, 10);
-const OUT = path.join('site-data', 'downloads', version);
+const OUT = path.join("site-data", "downloads", version);
 
 const sources = [
-  { from: 'generated/catalog.json', to: 'catalog.json' },
-  { from: 'generated/catalog.sqlite', to: 'catalog.sqlite' },
-  { from: 'site-data/categories.json', to: 'categories.json' },
+  { from: "generated/catalog.json", to: "catalog.json" },
+  { from: "generated/catalog.sqlite", to: "catalog.sqlite" },
+  { from: "site-data/categories.json", to: "categories.json" },
 ];
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -25,7 +25,7 @@ for (const s of sources) {
   }
 }
 
-const manifest = { version, files: copied, total_note: 'See catalog.json for records.' };
-fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+const manifest = { version, files: copied, total_note: "See catalog.json for records." };
+fs.writeFileSync(path.join(OUT, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 
-console.log('Wrote ' + OUT + ': ' + copied.join(', ') + ' + manifest.json');
+console.log(`Wrote ${OUT}: ${copied.join(", ")} + manifest.json`);

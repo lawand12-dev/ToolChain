@@ -19,7 +19,8 @@
     "isolatedModules": true,
     "declaration": true,
     "declarationMap": true,
-    "sourceMap": true
+    "sourceMap": true,
+    "jsx": "react-jsx"
   },
   "exclude": ["node_modules", "dist", "build", "out", "generated", "site-data", ".serena"]
 }

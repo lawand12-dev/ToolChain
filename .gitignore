@@ -43,3 +43,7 @@ lerna-debug.log*
 site-data/site/
 site-data/downloads/
 site-data/llms.txt
+
+apps/catalog-web/public/catalog.json
+
+apps/catalog-web/dist-server/

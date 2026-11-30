@@ -5,18 +5,18 @@
  * no hover-only evidence, keyboard accessible, semantic color tokens (DESIGN.md).
  * Output: site-data/site/
  */
-const fs = require('fs');
-const path = require('path');
+const fs = require("node:fs");
+const path = require("node:path");
 
-const CATALOG = 'generated/catalog.json';
-const OUT_DIR = path.join('site-data', 'site');
+const CATALOG = "generated/catalog.json";
+const OUT_DIR = path.join("site-data", "site");
 
 if (!fs.existsSync(CATALOG)) {
-  console.error('No catalog at ' + CATALOG + '. Run node scripts/build-catalog.js first.');
+  console.error(`No catalog at ${CATALOG}. Run node scripts/build-catalog.js first.`);
   process.exit(1);
 }
 
-const records = JSON.parse(fs.readFileSync(CATALOG, 'utf8'));
+const records = JSON.parse(fs.readFileSync(CATALOG, "utf8"));
 
 const CSS = `
 :root{
@@ -53,11 +53,11 @@ nav a{margin-right:1rem}
 `.trim();
 
 function esc(s) {
-  return String(s ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function renderRecord(r) {
@@ -66,9 +66,11 @@ function renderRecord(r) {
       (e) =>
         `<tr><td>${esc(e.claim)}</td><td><a href="${esc(e.source_url)}" rel="noreferrer noopener">${esc(e.source_url)}</a></td><td>${esc(e.verification)}</td><td>${esc(e.observed_at)}</td></tr>`,
     )
-    .join('\n');
-  const cats = (r.categories || []).map((c) => `<span class="badge">${esc(c)}</span>`).join(' ');
-  const unknowns = (r.profile?.unknowns || []).map((u) => `<li class="unknown">${esc(u)}</li>`).join('\n');
+    .join("\n");
+  const cats = (r.categories || []).map((c) => `<span class="badge">${esc(c)}</span>`).join(" ");
+  const unknowns = (r.profile?.unknowns || [])
+    .map((u) => `<li class="unknown">${esc(u)}</li>`)
+    .join("\n");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(r.name)} — AI-agents catalog</title>
@@ -77,7 +79,7 @@ function renderRecord(r) {
 <header><nav aria-label="Primary"><a href="index.html">Browse</a><a href="index.html#compare">Compare</a></nav></header>
 <main id="main"><article class="card">
 <h1>${esc(r.name)}</h1>
-<p class="badge">${esc(r.kind)}</p> ${r.primary_category ? `<span class="badge">${esc(r.primary_category)}</span>` : ''}
+<p class="badge">${esc(r.kind)}</p> ${r.primary_category ? `<span class="badge">${esc(r.primary_category)}</span>` : ""}
 <p>${esc(r.summary)}</p>
 <p>${cats}</p>
 <section aria-labelledby="what"><h2 id="what">What it is &amp; evidence</h2></section>
@@ -85,7 +87,7 @@ function renderRecord(r) {
 <table><thead><tr><th scope="col">Claim</th><th scope="col">Source</th><th scope="col">Verification</th><th scope="col">Checked</th></tr></thead><tbody>${ev || '<tr><td colspan="4">No evidence</td></tr>'}</tbody></table></section>
 <section aria-labelledby="unk"><h2 id="unk">Unknowns</h2>${unknowns ? `<ul>${unknowns}</ul>` : '<p class="unknown">Unknowns are not hidden; none listed.</p>'}</section>
 <p>Lifecycle: <strong>${esc(r.lifecycle?.status)}</strong> (checked ${esc(r.lifecycle?.checked_at)})</p>
-${r._body ? `<section aria-labelledby="body"><h2 id="body">Details</h2><pre>${esc(r._body.slice(0, 4000))}</pre></section>` : ''}
+${r._body ? `<section aria-labelledby="body"><h2 id="body">Details</h2><pre>${esc(r._body.slice(0, 4000))}</pre></section>` : ""}
 </article></main></body></html>`;
 }
 
@@ -95,7 +97,7 @@ const rows = records
     (r) =>
       `<tr><td><a href="${esc(r.id)}.html">${esc(r.name)}</a></td><td>${esc(r.kind)}</td><td>${esc(r.summary)}</td><td>${esc(r.lifecycle?.status)}</td></tr>`,
   )
-  .join('\n');
+  .join("\n");
 
 const index = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -114,9 +116,9 @@ function filter(v){v=v.toLowerCase();document.querySelectorAll('#results tbody t
 </script></body></html>`;
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
-fs.writeFileSync(path.join(OUT_DIR, 'index.html'), index);
-for (const r of records) fs.writeFileSync(path.join(OUT_DIR, r.id + '.html'), renderRecord(r));
+fs.writeFileSync(path.join(OUT_DIR, "index.html"), index);
+for (const r of records) fs.writeFileSync(path.join(OUT_DIR, `${r.id}.html`), renderRecord(r));
 // reuse a copy of data
-fs.writeFileSync(path.join(OUT_DIR, 'catalog.json'), JSON.stringify(records, null, 2));
+fs.writeFileSync(path.join(OUT_DIR, "catalog.json"), JSON.stringify(records, null, 2));
 
-console.log('Wrote ' + OUT_DIR + '/index.html + ' + records.length + ' record pages + catalog.json');
+console.log(`Wrote ${OUT_DIR}/index.html + ${records.length} record pages + catalog.json`);
