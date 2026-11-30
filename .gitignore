@@ -9,6 +9,7 @@ build/
 *.tsbuildinfo
 next/
 out/
+coverage/
 
 # Generated data (never commit the generated SQLite snapshot)
 generated/*.sqlite
