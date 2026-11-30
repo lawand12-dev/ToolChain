@@ -50,6 +50,11 @@
       "items": { "type": "string", "minLength": 1 },
       "uniqueItems": true
     },
+    "primary_category": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Primary category for badge and sort. Must be one of the values in categories."
+    },
     "links": { "$ref": "#/$defs/links" },
     "evidence": {
       "type": "array",

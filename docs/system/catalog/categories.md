@@ -1,0 +1,81 @@
+# Catalog categories
+
+This document defines how categories are used to organize, filter, and serve catalog entries. Categories are the primary browse taxonomy for the product.
+
+## Category model
+
+Every catalog record has:
+
+- **`categories`** — an array of category slugs. A record may belong to **multiple** categories. This is required (min 1).
+- **`primary_category`** — optional. One slug from `categories`. Used for the badge color, default sort group, and UI emphasis.
+
+Categories are defined in `data/categories/registry.json`. Each category has:
+
+| Field | Meaning |
+|-------|---------|
+| `label` | Human-readable display name |
+| `description` | One-sentence definition for editors and users |
+| `applies_to` | Which `kind` values this category is valid for |
+| `group` | UI filter group (Testing, Databases, AI, etc.) |
+| `color` | Badge color token from `DESIGN.md` |
+
+## Multi-category support
+
+A tool can legitimately belong to more than one category. Examples:
+
+| Record | `categories` | `primary_category` | Why |
+|--------|-------------|-------------------|-----|
+| Vitest | `["test-runner", "javascript", "typescript", "open-source"]` | `test-runner` | Core function is testing; language tags aid discovery |
+| PostgreSQL | `["relational-database", "open-source", "self-hostable"]` | `relational-database` | Core function is a relational DB |
+| Firecrawl | `["web-scraping-api", "startup", "api-first"]` | `web-scraping-api` | Core function is scraping; startup and API-first are business model tags |
+| Ponytail | `["ai-agent-skill", "code-review", "open-source"]` | `ai-agent-skill` | Core function is an agent skill |
+
+### Validation rules
+
+1. `primary_category` must be one of the values in `categories`.
+2. Every slug in `categories` must exist in `data/categories/registry.json`.
+3. A category's `applies_to` must include the record's `kind`. For example, `llm-wiki` is valid for `agent_skill` and `repository`, but not for `library`.
+
+## Serving and filtering
+
+### URL state
+
+Filter state is kept in URL search parameters so refresh, back/forward, and sharing preserve the selection:
+
+```
+/browse?kind=tool&category=test-runner&category=linter
+```
+
+Multiple `category` params use **OR** logic within the same kind: a record matches if it has *any* of the selected categories.
+
+### Frontend rendering
+
+| Surface | Category behavior |
+|---------|------------------|
+| Browse result row | Show `primary_category` as a colored badge. Hover/tooltip lists all categories. |
+| Browse filter sidebar | Group pills by `group` (Testing, Code Quality, Databases, API Services, AI, Business Model, License). |
+| Record detail page | Show all categories as clickable tags. Clicking a tag re-runs the browse query filtered to that category. |
+| Compare table | Show `primary_category` badge per record; expand to show all categories. |
+| MCP server | `search_resources` accepts `categories: string[]` and applies hard filters before ranking. |
+
+### No unexplained scores
+
+Categories are factual tags, not quality signals. Never infer a "best" or "score" from a category alone. Per `DESIGN.md`, do not display universal quality scores or unexplained percentages.
+
+## Adding a new category
+
+1. Add the slug to `data/categories/registry.json` with `label`, `description`, `applies_to`, `group`, and `color`.
+2. Use a color token already defined in `DESIGN.md` (`--color-action`, `--color-info`, etc.).
+3. Update this document if the new group needs UI guidance.
+4. Validate existing records still pass schema checks (their `primary_category` must remain in their `categories` array).
+
+## Current groups and order
+
+1. **Testing** — test-runner
+2. **Code Quality** — linter, formatter
+3. **Build & Package** — build-tool, package-manager
+4. **Databases** — relational-database, vector-database, key-value-store, document-database
+5. **API Services** — web-scraping-api, research-api, search-as-service
+6. **AI / Agents** — ai-agent-skill, llm-wiki, code-review
+7. **Business Model** — startup, api-first, self-hostable
+8. **License** — open-source

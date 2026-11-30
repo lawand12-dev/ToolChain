@@ -1,0 +1,157 @@
+{
+  "$schema": "../../../packages/catalog-schema/resource.schema.json",
+  "version": "1.0.0",
+  "title": "Catalog category registry",
+  "description": "Master definitions for all valid categories used across catalog entries. Categories are tags applied to records for browsing, filtering, and grouping. A record may belong to multiple categories; primary_category selects the default badge and sort group.",
+  "categories": {
+    "test-runner": {
+      "label": "Test Runner",
+      "description": "Executes unit, integration, and E2E test suites.",
+      "applies_to": ["tool", "library", "developer_tool", "framework"],
+      "group": "testing",
+      "color": "#176B54"
+    },
+    "linter": {
+      "label": "Linter",
+      "description": "Static code analysis and style enforcement.",
+      "applies_to": ["tool", "library", "developer_tool"],
+      "group": "code-quality",
+      "color": "#2859A5"
+    },
+    "formatter": {
+      "label": "Formatter",
+      "description": "Automatically formats source code.",
+      "applies_to": ["tool", "library", "developer_tool"],
+      "group": "code-quality",
+      "color": "#2859A5"
+    },
+    "build-tool": {
+      "label": "Build Tool",
+      "description": "Compiles, bundles, or transforms source code.",
+      "applies_to": ["tool", "library", "developer_tool"],
+      "group": "build",
+      "color": "#176B54"
+    },
+    "package-manager": {
+      "label": "Package Manager",
+      "description": "Installs and manages dependencies.",
+      "applies_to": ["tool", "library", "developer_tool"],
+      "group": "package",
+      "color": "#176B54"
+    },
+    "relational-database": {
+      "label": "Relational Database",
+      "description": "SQL databases with structured tables and ACID transactions.",
+      "applies_to": ["library", "developer_tool", "repository"],
+      "group": "database",
+      "color": "#2859A5"
+    },
+    "vector-database": {
+      "label": "Vector Database",
+      "description": "Embedding and semantic similarity search stores.",
+      "applies_to": ["library", "developer_tool", "repository"],
+      "group": "database",
+      "color": "#2859A5"
+    },
+    "key-value-store": {
+      "label": "Key-Value Store",
+      "description": "Simple string-to-string or structured value storage.",
+      "applies_to": ["library", "developer_tool", "repository"],
+      "group": "database",
+      "color": "#2859A5"
+    },
+    "document-database": {
+      "label": "Document Database",
+      "description": "JSON or document-oriented storage.",
+      "applies_to": ["library", "developer_tool", "repository"],
+      "group": "database",
+      "color": "#2859A5"
+    },
+    "web-scraping-api": {
+      "label": "Web Scraping API",
+      "description": "Scraping and crawling delivered as a service.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "api-service",
+      "color": "#805500"
+    },
+    "research-api": {
+      "label": "Research API",
+      "description": "Context discovery, research infrastructure, and change monitoring.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "api-service",
+      "color": "#805500"
+    },
+    "search-as-service": {
+      "label": "Search as a Service",
+      "description": "Managed full-text or vector search APIs.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "api-service",
+      "color": "#805500"
+    },
+    "ai-agent-skill": {
+      "label": "AI Agent Skill",
+      "description": "Skills an AI coding agent can invoke.",
+      "applies_to": ["agent_skill", "developer_tool"],
+      "group": "ai",
+      "color": "#B42318"
+    },
+    "llm-wiki": {
+      "label": "LLM Wiki",
+      "description": "LLM-powered personal or team knowledge base.",
+      "applies_to": ["agent_skill", "repository"],
+      "group": "ai",
+      "color": "#B42318"
+    },
+    "code-review": {
+      "label": "Code Review",
+      "description": "Automated or assisted code review and auditing.",
+      "applies_to": ["agent_skill", "developer_tool", "tool"],
+      "group": "ai",
+      "color": "#B42318"
+    },
+    "startup": {
+      "label": "Startup / Commercial",
+      "description": "VC-backed or commercial product with a company behind it.",
+      "applies_to": ["developer_tool", "library", "tool", "framework"],
+      "group": "business-model",
+      "color": "#B42318"
+    },
+    "open-source": {
+      "label": "Open Source",
+      "description": "Publicly available source code under an OSI-approved license.",
+      "applies_to": ["tool", "library", "framework", "agent_skill", "repository"],
+      "group": "license",
+      "color": "#246B45"
+    },
+    "api-first": {
+      "label": "API First",
+      "description": "Product is primarily an API, not a user interface.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "business-model",
+      "color": "#805500"
+    },
+    "self-hostable": {
+      "label": "Self-Hostable",
+      "description": "Can be deployed and run on your own infrastructure.",
+      "applies_to": ["tool", "library", "framework", "developer_tool", "repository"],
+      "group": "business-model",
+      "color": "#246B45"
+    }
+  },
+  "groups": {
+    "testing": { "label": "Testing", "order": 1 },
+    "code-quality": { "label": "Code Quality", "order": 2 },
+    "build": { "label": "Build & Package", "order": 3 },
+    "database": { "label": "Databases", "order": 4 },
+    "api-service": { "label": "API Services", "order": 5 },
+    "ai": { "label": "AI / Agents", "order": 6 },
+    "business-model": { "label": "Business Model", "order": 7 },
+    "license": { "label": "License", "order": 8 }
+  },
+  "serving_rules": {
+    "multi_category": true,
+    "description": "A record may belong to multiple categories. primary_category selects the badge color and default sort group.",
+    "url_filter": "Multiple category query params use OR logic: ?category=test-runner&category=linter shows tools matching either.",
+    "frontend": "Show primary_category as a colored badge on result rows. Show all categories as clickable tags on detail pages."
+  }
+}
