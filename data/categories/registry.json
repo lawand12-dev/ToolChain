@@ -1,157 +1,836 @@
 {
   "$schema": "../../../packages/catalog-schema/resource.schema.json",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "Catalog category registry",
   "description": "Master definitions for all valid categories used across catalog entries. Categories are tags applied to records for browsing, filtering, and grouping. A record may belong to multiple categories; primary_category selects the default badge and sort group.",
   "categories": {
     "test-runner": {
       "label": "Test Runner",
-      "description": "Executes unit, integration, and E2E test suites.",
+      "description": "Executes unit, integration, snapshot, and end-to-end test suites.",
       "applies_to": ["tool", "library", "developer_tool", "framework"],
-      "group": "testing",
-      "color": "#176B54"
+      "group": "testing-quality",
+      "color": "#176B54",
+      "examples": ["vitest", "jest", "playwright", "pytest"]
+    },
+    "assertion-library": {
+      "label": "Assertion Library",
+      "description": "Provides assertion functions for validating test expectations.",
+      "applies_to": ["library", "tool"],
+      "group": "testing-quality",
+      "color": "#176B54",
+      "examples": ["chai", "expect", "assertj"]
+    },
+    "mocking-library": {
+      "label": "Mocking Library",
+      "description": "Creates test doubles, spies, and stubs for isolated testing.",
+      "applies_to": ["library", "tool"],
+      "group": "testing-quality",
+      "color": "#176B54",
+      "examples": ["sinon", "jest-mock", "unittest.mock"]
+    },
+    "coverage-tool": {
+      "label": "Coverage Tool",
+      "description": "Measures how much source code is exercised by tests.",
+      "applies_to": ["tool", "library"],
+      "group": "testing-quality",
+      "color": "#176B54",
+      "examples": ["istanbul", "c8", "coverage.py"]
     },
     "linter": {
       "label": "Linter",
-      "description": "Static code analysis and style enforcement.",
+      "description": "Performs static code analysis to find errors, style issues, and bugs.",
       "applies_to": ["tool", "library", "developer_tool"],
-      "group": "code-quality",
-      "color": "#2859A5"
+      "group": "testing-quality",
+      "color": "#2859A5",
+      "examples": ["eslint", "ruff", "golangci-lint"]
     },
     "formatter": {
-      "label": "Formatter",
-      "description": "Automatically formats source code.",
-      "applies_to": ["tool", "library", "developer_tool"],
-      "group": "code-quality",
-      "color": "#2859A5"
+      "label": "Code Formatter",
+      "description": "Automatically formats source code to a consistent style.",
+      "applies_to": ["tool", "library"],
+      "group": "testing-quality",
+      "color": "#2859A5",
+      "examples": ["prettier", "black", "gofmt"]
+    },
+    "type-checker": {
+      "label": "Type Checker",
+      "description": "Validates type correctness without running the program.",
+      "applies_to": ["tool", "library"],
+      "group": "testing-quality",
+      "color": "#2859A5",
+      "examples": ["tsc", "mypy", "pyright"]
+    },
+    "security-scanner": {
+      "label": "Security Scanner",
+      "description": "Scans code, dependencies, or infrastructure for vulnerabilities.",
+      "applies_to": ["tool", "developer_tool"],
+      "group": "testing-quality",
+      "color": "#B42318",
+      "examples": ["snyk", "trivy", "semgrep", "gosec"]
     },
     "build-tool": {
       "label": "Build Tool",
-      "description": "Compiles, bundles, or transforms source code.",
+      "description": "Compiles, transpiles, bundles, or transforms source code.",
       "applies_to": ["tool", "library", "developer_tool"],
-      "group": "build",
-      "color": "#176B54"
+      "group": "build-package",
+      "color": "#176B54",
+      "examples": ["vite", "webpack", "esbuild", "rollup"]
+    },
+    "task-runner": {
+      "label": "Task Runner",
+      "description": "Automates development tasks like builds, tests, and deployments.",
+      "applies_to": ["tool", "library"],
+      "group": "build-package",
+      "color": "#176B54",
+      "examples": ["make", "gulp", "npm-scripts", "just"]
     },
     "package-manager": {
       "label": "Package Manager",
-      "description": "Installs and manages dependencies.",
+      "description": "Installs, updates, and manages software dependencies.",
       "applies_to": ["tool", "library", "developer_tool"],
-      "group": "package",
-      "color": "#176B54"
+      "group": "build-package",
+      "color": "#176B54",
+      "examples": ["npm", "pnpm", "yarn", "cargo", "pip"]
+    },
+    "container-tool": {
+      "label": "Container Tool",
+      "description": "Builds, runs, or orchestrates containerized applications.",
+      "applies_to": ["tool", "developer_tool"],
+      "group": "build-package",
+      "color": "#176B54",
+      "examples": ["docker", "podman", "kubectl", "helm"]
+    },
+    "code-generator": {
+      "label": "Code Generator",
+      "description": "Generates source code from specifications, schemas, or templates.",
+      "applies_to": ["tool", "library"],
+      "group": "build-package",
+      "color": "#176B54",
+      "examples": ["openapi-generator", "protoc", "swagger-codegen"]
+    },
+    "cli-framework": {
+      "label": "CLI Framework",
+      "description": "Helps build command-line applications and interfaces.",
+      "applies_to": ["library", "framework"],
+      "group": "build-package",
+      "color": "#176B54",
+      "examples": ["cobra", "commander", "click", "ink"]
     },
     "relational-database": {
       "label": "Relational Database",
       "description": "SQL databases with structured tables and ACID transactions.",
       "applies_to": ["library", "developer_tool", "repository"],
-      "group": "database",
-      "color": "#2859A5"
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["postgresql", "mysql", "sqlite", "mariadb"]
     },
     "vector-database": {
       "label": "Vector Database",
-      "description": "Embedding and semantic similarity search stores.",
+      "description": "Stores and queries high-dimensional embeddings for similarity search.",
       "applies_to": ["library", "developer_tool", "repository"],
-      "group": "database",
-      "color": "#2859A5"
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["pinecone", "weaviate", "milvus", "pgvector"]
     },
     "key-value-store": {
       "label": "Key-Value Store",
-      "description": "Simple string-to-string or structured value storage.",
+      "description": "Simple string-to-string or structured value storage with fast lookups.",
       "applies_to": ["library", "developer_tool", "repository"],
-      "group": "database",
-      "color": "#2859A5"
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["redis", "memcached", "etcd", "dynamodb"]
     },
     "document-database": {
       "label": "Document Database",
-      "description": "JSON or document-oriented storage.",
+      "description": "JSON or document-oriented storage for flexible schemas.",
       "applies_to": ["library", "developer_tool", "repository"],
-      "group": "database",
-      "color": "#2859A5"
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["mongodb", "couchdb", "firebase-firestore"]
+    },
+    "graph-database": {
+      "label": "Graph Database",
+      "description": "Stores and queries highly connected data as nodes and relationships.",
+      "applies_to": ["library", "developer_tool", "repository"],
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["neo4j", "amazon-neptune", "arangodb"]
+    },
+    "time-series-database": {
+      "label": "Time-Series Database",
+      "description": "Optimized for metrics, events, and timestamped data.",
+      "applies_to": ["library", "developer_tool", "repository"],
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["influxdb", "timescaledb", "prometheus"]
+    },
+    "search-engine": {
+      "label": "Search Engine",
+      "description": "Full-text or semantic search over documents and data.",
+      "applies_to": ["library", "developer_tool"],
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["elasticsearch", "meilisearch", "algolia"]
+    },
+    "cache": {
+      "label": "Cache",
+      "description": "In-memory caching layer for faster data access.",
+      "applies_to": ["library", "developer_tool"],
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["redis", "dragonfly", "memcached"]
+    },
+    "data-warehouse": {
+      "label": "Data Warehouse",
+      "description": "OLAP analytics platform for large-scale data analysis.",
+      "applies_to": ["developer_tool", "repository"],
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["snowflake", "bigquery", "clickhouse", "redshift"]
+    },
+    "etl-pipeline": {
+      "label": "ETL / Data Pipeline",
+      "description": "Extracts, transforms, and loads data between systems.",
+      "applies_to": ["tool", "developer_tool"],
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["airflow", "dbt", "prefect", "dagster"]
+    },
+    "orm": {
+      "label": "ORM / ODM",
+      "description": "Maps database records to application objects.",
+      "applies_to": ["library"],
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["prisma", "drizzle", "sqlalchemy", "mongoose"]
+    },
+    "database-client": {
+      "label": "Database Client",
+      "description": "GUI or CLI client for connecting to and managing databases.",
+      "applies_to": ["tool", "developer_tool"],
+      "group": "database-data",
+      "color": "#2859A5",
+      "examples": ["psql", "mysql-client", "dbeaver", "tableplus"]
     },
     "web-scraping-api": {
       "label": "Web Scraping API",
-      "description": "Scraping and crawling delivered as a service.",
+      "description": "Scrapes websites and delivers structured data as a service.",
       "applies_to": ["developer_tool", "library"],
       "group": "api-service",
-      "color": "#805500"
+      "color": "#805500",
+      "examples": ["firecrawl", "apify", "scrapy-cloud"]
     },
     "research-api": {
       "label": "Research API",
-      "description": "Context discovery, research infrastructure, and change monitoring.",
+      "description": "Discovers, monitors, and delivers research context and changes.",
       "applies_to": ["developer_tool", "library"],
       "group": "api-service",
-      "color": "#805500"
+      "color": "#805500",
+      "examples": ["context-dev", "perplexity-api"]
     },
     "search-as-service": {
       "label": "Search as a Service",
-      "description": "Managed full-text or vector search APIs.",
+      "description": "Managed full-text or vector search delivered via API.",
       "applies_to": ["developer_tool", "library"],
       "group": "api-service",
-      "color": "#805500"
+      "color": "#805500",
+      "examples": ["algolia", "meilisearch-cloud", "pinecone"]
+    },
+    "http-client": {
+      "label": "HTTP Client",
+      "description": "Makes HTTP requests to APIs and web services.",
+      "applies_to": ["tool", "library"],
+      "group": "api-service",
+      "color": "#805500",
+      "examples": ["httpie", "curl", "postman", "axios"]
+    },
+    "api-gateway": {
+      "label": "API Gateway",
+      "description": "Manages, routes, and secures API traffic between clients and services.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "api-service",
+      "color": "#805500",
+      "examples": ["kong", "aws-apigateway", "tyk"]
+    },
+    "webhook-service": {
+      "label": "Webhook Service",
+      "description": "Receives, delivers, and manages webhook events.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "api-service",
+      "color": "#805500",
+      "examples": ["svix", "hookshell", "webhook.site"]
+    },
+    "integration-platform": {
+      "label": "Integration Platform (iPaaS)",
+      "description": "Connects SaaS applications and automates workflows.",
+      "applies_to": ["developer_tool"],
+      "group": "api-service",
+      "color": "#805500",
+      "examples": ["zapier", "make", "n8n"]
     },
     "ai-agent-skill": {
       "label": "AI Agent Skill",
-      "description": "Skills an AI coding agent can invoke.",
+      "description": "Skills an AI coding agent can invoke to perform tasks.",
       "applies_to": ["agent_skill", "developer_tool"],
-      "group": "ai",
-      "color": "#B42318"
+      "group": "ai-ml-agents",
+      "color": "#B42318",
+      "examples": ["ponytail", "caveman", "catalog-research"]
     },
     "llm-wiki": {
       "label": "LLM Wiki",
       "description": "LLM-powered personal or team knowledge base.",
       "applies_to": ["agent_skill", "repository"],
-      "group": "ai",
-      "color": "#B42318"
+      "group": "ai-ml-agents",
+      "color": "#B42318",
+      "examples": ["karpathy-llm-wiki"]
     },
-    "code-review": {
-      "label": "Code Review",
-      "description": "Automated or assisted code review and auditing.",
+    "code-review-ai": {
+      "label": "AI Code Review",
+      "description": "AI-assisted code review, auditing, and quality analysis.",
       "applies_to": ["agent_skill", "developer_tool", "tool"],
-      "group": "ai",
-      "color": "#B42318"
+      "group": "ai-ml-agents",
+      "color": "#B42318",
+      "examples": ["ponytail-review", "ponytail-audit"]
+    },
+    "summarization": {
+      "label": "Summarization",
+      "description": "Compresses long-form content into shorter summaries.",
+      "applies_to": ["agent_skill", "library"],
+      "group": "ai-ml-agents",
+      "color": "#B42318",
+      "examples": ["caveman-compress"]
+    },
+    "prompt-engineering": {
+      "label": "Prompt Engineering",
+      "description": "Tools and frameworks for designing and testing LLM prompts.",
+      "applies_to": ["tool", "library", "agent_skill"],
+      "group": "ai-ml-agents",
+      "color": "#B42318",
+      "examples": ["langchain", "dspy", "instructor"]
+    },
+    "embedding-model": {
+      "label": "Embedding Model",
+      "description": "Converts text, images, or audio into vector embeddings.",
+      "applies_to": ["library", "developer_tool"],
+      "group": "ai-ml-agents",
+      "color": "#B42318",
+      "examples": ["sentence-transformers", "openai-embeddings", "cohere-embed"]
+    },
+    "vector-search": {
+      "label": "Vector Search",
+      "description": "Semantic similarity search over embeddings.",
+      "applies_to": ["library", "developer_tool"],
+      "group": "ai-ml-agents",
+      "color": "#B42318",
+      "examples": ["pinecone", "weaviate", "milvus", "pgvector"]
+    },
+    "ai-inference-api": {
+      "label": "AI Inference API",
+      "description": "Runs machine learning models via API for text, image, or audio.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "ai-ml-agents",
+      "color": "#B42318",
+      "examples": ["replicate", "together", "hugging-face-inference"]
+    },
+    "data-enrichment": {
+      "label": "Data Enrichment",
+      "description": "Enriches leads, companies, or contacts with additional data.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "ai-ml-agents",
+      "color": "#B42318",
+      "examples": ["clearbit", "apollo", "lusha"]
+    },
+    "web-frontend-framework": {
+      "label": "Web Frontend Framework",
+      "description": "Builds browser-based user interfaces.",
+      "applies_to": ["framework"],
+      "group": "web-frontend",
+      "color": "#2859A5",
+      "examples": ["react", "vue", "svelte", "angular"]
+    },
+    "ui-component-library": {
+      "label": "UI Component Library",
+      "description": "Pre-built, accessible UI components for interfaces.",
+      "applies_to": ["library", "framework"],
+      "group": "web-frontend",
+      "color": "#2859A5",
+      "examples": ["shadcn-ui", "mui", "headless-ui", "radix-ui"]
+    },
+    "css-framework": {
+      "label": "CSS Framework",
+      "description": "Utility or component CSS for styling interfaces.",
+      "applies_to": ["library", "framework"],
+      "group": "web-frontend",
+      "color": "#2859A5",
+      "examples": ["tailwind-css", "bootstrap", "bulma"]
+    },
+    "state-management": {
+      "label": "State Management",
+      "description": "Manages application state across components.",
+      "applies_to": ["library"],
+      "group": "web-frontend",
+      "color": "#2859A5",
+      "examples": ["redux", "zustand", "pinia", "react-query"]
+    },
+    "web-backend-framework": {
+      "label": "Web Backend Framework",
+      "description": "Builds server-side APIs and web applications.",
+      "applies_to": ["framework"],
+      "group": "web-backend",
+      "color": "#2859A5",
+      "examples": ["express", "fastify", "nestjs", "fastapi", "django"]
+    },
+    "graphql-server": {
+      "label": "GraphQL Server",
+      "description": "Builds GraphQL APIs and schemas.",
+      "applies_to": ["library", "framework"],
+      "group": "web-backend",
+      "color": "#2859A5",
+      "examples": ["apollo-server", "graphql-yoga", "strawberry"]
+    },
+    "grpc-framework": {
+      "label": "gRPC Framework",
+      "description": "Builds high-performance RPC services with Protocol Buffers.",
+      "applies_to": ["library", "framework"],
+      "group": "web-backend",
+      "color": "#2859A5",
+      "examples": ["grpc-go", "grpc-java", "grpc-python"]
+    },
+    "web-server": {
+      "label": "Web Server",
+      "description": "Serves HTTP requests and static or dynamic content.",
+      "applies_to": ["tool", "library"],
+      "group": "web-backend",
+      "color": "#2859A5",
+      "examples": ["nginx", "caddy", "apache-httpd"]
+    },
+    "reverse-proxy": {
+      "label": "Reverse Proxy",
+      "description": "Forwards client requests to backend servers.",
+      "applies_to": ["tool", "library"],
+      "group": "web-backend",
+      "color": "#2859A5",
+      "examples": ["nginx", "envoy", "traefik"]
+    },
+    "message-queue": {
+      "label": "Message Queue",
+      "description": "Asynchronous message passing between services.",
+      "applies_to": ["library", "developer_tool"],
+      "group": "web-backend",
+      "color": "#2859A5",
+      "examples": ["rabbitmq", "kafka", "nats", "sqs"]
+    },
+    "job-scheduler": {
+      "label": "Job Scheduler",
+      "description": "Runs background jobs on a schedule or trigger.",
+      "applies_to": ["tool", "library"],
+      "group": "web-backend",
+      "color": "#2859A5",
+      "examples": ["sidekiq", "celery", "bullmq", "pg-cron"]
+    },
+    "full-stack-framework": {
+      "label": "Full-Stack Framework",
+      "description": "Integrates frontend and backend into one framework.",
+      "applies_to": ["framework"],
+      "group": "full-stack",
+      "color": "#2859A5",
+      "examples": ["next-js", "nuxt", "remix", "astro", "laravel"]
+    },
+    "baas": {
+      "label": "Backend as a Service (BaaS)",
+      "description": "Provides backend infrastructure (auth, database, storage) as a service.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "full-stack",
+      "color": "#2859A5",
+      "examples": ["supabase", "firebase", "appwrite", "pocketbase"]
+    },
+    "edge-framework": {
+      "label": "Edge Framework",
+      "description": "Runs serverless functions at the edge close to users.",
+      "applies_to": ["framework", "library"],
+      "group": "full-stack",
+      "color": "#2859A5",
+      "examples": ["hono", "elysia", "cloudflare-workers", "sst"]
+    },
+    "mobile-framework": {
+      "label": "Mobile Framework",
+      "description": "Builds native or cross-platform mobile applications.",
+      "applies_to": ["framework"],
+      "group": "mobile-desktop",
+      "color": "#176B54",
+      "examples": ["react-native", "flutter", "swiftui", "jetpack-compose"]
+    },
+    "desktop-framework": {
+      "label": "Desktop Framework",
+      "description": "Builds cross-platform desktop applications.",
+      "applies_to": ["framework"],
+      "group": "mobile-desktop",
+      "color": "#176B54",
+      "examples": ["electron", "tauri", "flutter"]
+    },
+    "compiled-language": {
+      "label": "Compiled Language",
+      "description": "Compiled to machine code before execution.",
+      "applies_to": ["language"],
+      "group": "languages-runtimes",
+      "color": "#176B54",
+      "examples": ["go", "rust", "c", "cpp"]
+    },
+    "interpreted-language": {
+      "label": "Interpreted Language",
+      "description": "Executed line-by-line by an interpreter.",
+      "applies_to": ["language"],
+      "group": "languages-runtimes",
+      "color": "#176B54",
+      "examples": ["python", "ruby", "php", "perl"]
+    },
+    "typed-language": {
+      "label": "Statically Typed Language",
+      "description": "Type checking performed at compile time.",
+      "applies_to": ["language"],
+      "group": "languages-runtimes",
+      "color": "#176B54",
+      "examples": ["typescript", "rust", "go", "java"]
+    },
+    "scripting-language": {
+      "label": "Scripting Language",
+      "description": "Used for scripting, automation, and gluing components.",
+      "applies_to": ["language"],
+      "group": "languages-runtimes",
+      "color": "#176B54",
+      "examples": ["javascript", "bash", "lua", "powershell"]
+    },
+    "systems-language": {
+      "label": "Systems Language",
+      "description": "Low-level language for operating systems and embedded.",
+      "applies_to": ["language"],
+      "group": "languages-runtimes",
+      "color": "#176B54",
+      "examples": ["rust", "c", "zig"]
+    },
+    "javascript-runtime": {
+      "label": "JavaScript Runtime",
+      "description": "Executes JavaScript outside the browser.",
+      "applies_to": ["language", "developer_tool"],
+      "group": "languages-runtimes",
+      "color": "#176B54",
+      "examples": ["nodejs", "deno", "bun"]
+    },
+    "authentication": {
+      "label": "Authentication",
+      "description": "Verifies user identity for applications and APIs.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "security-identity",
+      "color": "#B42318",
+      "examples": ["clerk", "auth0", "firebase-auth", "better-auth"]
+    },
+    "authorization": {
+      "label": "Authorization",
+      "description": "Controls what authenticated users can access.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "security-identity",
+      "color": "#B42318",
+      "examples": ["casbin", "oso", "osb"]
+    },
+    "secrets-management": {
+      "label": "Secrets Management",
+      "description": "Stores and manages API keys, passwords, and certificates.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "security-identity",
+      "color": "#B42318",
+      "examples": ["hashicorp-vault", "aws-secrets-manager", "1password-cli"]
+    },
+    "sso": {
+      "label": "Single Sign-On (SSO)",
+      "description": "Enables one login across multiple applications.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "security-identity",
+      "color": "#B42318",
+      "examples": ["okta", "auth0", "keycloak"]
+    },
+    "payment-processor": {
+      "label": "Payment Processor",
+      "description": "Accepts and processes online payments.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "payments-billing",
+      "color": "#805500",
+      "examples": ["stripe", "lemon-squeezy", "paddle", "paypal"]
+    },
+    "billing-subscription": {
+      "label": "Billing & Subscription",
+      "description": "Manages recurring billing and subscription lifecycle.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "payments-billing",
+      "color": "#805500",
+      "examples": ["stripe-billing", "chargebee", "recurly"]
+    },
+    "tax-compliance": {
+      "label": "Tax Compliance",
+      "description": "Calculates and collects sales tax, VAT, or GST.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "payments-billing",
+      "color": "#805500",
+      "examples": ["stripe-tax", "taxjar", "avalara"]
+    },
+    "logging": {
+      "label": "Logging",
+      "description": "Collects, stores, and searches application logs.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "observability",
+      "color": "#2859A5",
+      "examples": ["loki", "datadog-logs", "splunk", "elasticsearch"]
+    },
+    "metrics-monitoring": {
+      "label": "Metrics & Monitoring",
+      "description": "Tracks system and application metrics over time.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "observability",
+      "color": "#2859A5",
+      "examples": ["prometheus", "grafana", "datadog", "new-relic"]
+    },
+    "tracing": {
+      "label": "Distributed Tracing",
+      "description": "Tracks requests across distributed microservices.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "observability",
+      "color": "#2859A5",
+      "examples": ["tempo", "jaeger", "zipkin", "opentelemetry"]
+    },
+    "error-tracking": {
+      "label": "Error Tracking",
+      "description": "Captures and aggregates application errors and exceptions.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "observability",
+      "color": "#2859A5",
+      "examples": ["sentry", "rollbar", "bugsnag"]
+    },
+    "uptime-monitoring": {
+      "label": "Uptime Monitoring",
+      "description": "Monitors service availability and alerts on downtime.",
+      "applies_to": ["developer_tool", "service"],
+      "group": "observability",
+      "color": "#2859A5",
+      "examples": ["uptime-robot", "statuspage", "pingdom"]
+    },
+    "cms": {
+      "label": "Content Management System",
+      "description": "Manages digital content for websites and applications.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "content-cms",
+      "color": "#176B54",
+      "examples": ["strapi", "sanity", "contentful", "wordpress"]
+    },
+    "headless-cms": {
+      "label": "Headless CMS",
+      "description": "Content API without a built-in frontend.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "content-cms",
+      "color": "#176B54",
+      "examples": ["strapi", "sanity", "contentful"]
+    },
+    "static-site-generator": {
+      "label": "Static Site Generator",
+      "description": "Generates static HTML sites from templates and content.",
+      "applies_to": ["tool", "framework"],
+      "group": "content-cms",
+      "color": "#176B54",
+      "examples": ["astro", "hugo", "jekyll", "gatsby"]
+    },
+    "email-service": {
+      "label": "Email Service",
+      "description": "Sends transactional or marketing email.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "communication",
+      "color": "#805500",
+      "examples": ["sendgrid", "mailgun", "resend", "aws-ses"]
+    },
+    "sms-service": {
+      "label": "SMS Service",
+      "description": "Sends text messages to mobile phones.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "communication",
+      "color": "#805500",
+      "examples": ["twilio", "messagebird", "plivo"]
+    },
+    "push-notification": {
+      "label": "Push Notification",
+      "description": "Sends push notifications to mobile and web devices.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "communication",
+      "color": "#805500",
+      "examples": ["onesignal", "firebase-cloud-messaging"]
+    },
+    "chat-sdk": {
+      "label": "Chat SDK",
+      "description": "Adds real-time chat and messaging to applications.",
+      "applies_to": ["library", "developer_tool"],
+      "group": "communication",
+      "color": "#805500",
+      "examples": ["stream-chat", "sendbird", "ably"]
+    },
+    "ci-cd": {
+      "label": "CI / CD",
+      "description": "Automates build, test, and deployment pipelines.",
+      "applies_to": ["developer_tool", "service"],
+      "group": "devops-infrastructure",
+      "color": "#176B54",
+      "examples": ["github-actions", "gitlab-ci", "circleci", "jenkins"]
+    },
+    "iac": {
+      "label": "Infrastructure as Code",
+      "description": "Provisions infrastructure using code and configuration.",
+      "applies_to": ["tool", "library"],
+      "group": "devops-infrastructure",
+      "color": "#176B54",
+      "examples": ["terraform", "pulumi", "ansible", "cloudformation"]
+    },
+    "service-mesh": {
+      "label": "Service Mesh",
+      "description": "Manages service-to-service communication in microservices.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "devops-infrastructure",
+      "color": "#176B54",
+      "examples": ["istio", "linkerd", "consul"]
+    },
+    "feature-flag": {
+      "label": "Feature Flag",
+      "description": "Toggles features on/off without redeploying code.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "devops-infrastructure",
+      "color": "#176B54",
+      "examples": ["launchdarkly", "flagsmith", "posthog"]
+    },
+    "local-development": {
+      "label": "Local Development",
+      "description": "Tools for developing and testing locally.",
+      "applies_to": ["tool", "developer_tool"],
+      "group": "devops-infrastructure",
+      "color": "#176B54",
+      "examples": ["ngrok", "tilt", "devpod", "docker-desktop"]
+    },
+    "ecommerce-platform": {
+      "label": "E-commerce Platform",
+      "description": "Builds and manages online stores.",
+      "applies_to": ["framework", "developer_tool"],
+      "group": "ecommerce",
+      "color": "#805500",
+      "examples": ["shopify", "woocommerce", "magento", "bigcommerce"]
+    },
+    "headless-ecommerce": {
+      "label": "Headless E-commerce",
+      "description": "E-commerce API without a built-in storefront.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "ecommerce",
+      "color": "#805500",
+      "examples": ["shopify-storefront-api", "commercetools", "medusa"]
+    },
+    "subscription-commerce": {
+      "label": "Subscription Commerce",
+      "description": "Manages recurring product sales and billing.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "ecommerce",
+      "color": "#805500",
+      "examples": ["recharge", "bold-subscriptions", "stripe-billing"]
     },
     "startup": {
       "label": "Startup / Commercial",
       "description": "VC-backed or commercial product with a company behind it.",
       "applies_to": ["developer_tool", "library", "tool", "framework"],
       "group": "business-model",
-      "color": "#B42318"
+      "color": "#B42318",
+      "examples": ["firecrawl", "context-dev", "pinecone", "supabase"]
     },
     "open-source": {
       "label": "Open Source",
       "description": "Publicly available source code under an OSI-approved license.",
       "applies_to": ["tool", "library", "framework", "agent_skill", "repository"],
-      "group": "license",
-      "color": "#246B45"
+      "group": "business-model",
+      "color": "#246B45",
+      "examples": ["vitest", "postgresql", "react", "ponytail"]
     },
     "api-first": {
       "label": "API First",
       "description": "Product is primarily an API, not a user interface.",
       "applies_to": ["developer_tool", "library"],
       "group": "business-model",
-      "color": "#805500"
+      "color": "#805500",
+      "examples": ["firecrawl", "stripe", "twilio", "context-dev"]
     },
     "self-hostable": {
       "label": "Self-Hostable",
       "description": "Can be deployed and run on your own infrastructure.",
       "applies_to": ["tool", "library", "framework", "developer_tool", "repository"],
       "group": "business-model",
-      "color": "#246B45"
+      "color": "#246B45",
+      "examples": ["postgresql", "meilisearch", "supabase", "gitlab"]
+    },
+    "saas-platform": {
+      "label": "SaaS Platform",
+      "description": "Software delivered as a hosted subscription service.",
+      "applies_to": ["developer_tool", "library"],
+      "group": "business-model",
+      "color": "#805500",
+      "examples": ["notion", "linear", "vercel", "datadog"]
+    },
+    "cli-first": {
+      "label": "CLI First",
+      "description": "Primary interface is command-line, not GUI.",
+      "applies_to": ["tool", "developer_tool"],
+      "group": "business-model",
+      "color": "#246B45",
+      "examples": ["ponytail", "caveman", "vitest-cli", "docker"]
+    },
+    "enterprise": {
+      "label": "Enterprise",
+      "description": "Targeted at large organizations with compliance needs.",
+      "applies_to": ["developer_tool", "library", "framework"],
+      "group": "business-model",
+      "color": "#B42318",
+      "examples": ["splunk", "datadog", "snyk", "snowflake"]
+    },
+    "indie-hack": {
+      "label": "Indie Hack",
+      "description": "Small, independent developer project or product.",
+      "applies_to": ["tool", "library", "developer_tool"],
+      "group": "business-model",
+      "color": "#246B45",
+      "examples": ["ponytail", "caveman"]
+    },
+    "vc-backed": {
+      "label": "VC-Backed",
+      "description": "Has institutional venture capital investment.",
+      "applies_to": ["developer_tool", "library", "framework"],
+      "group": "business-model",
+      "color": "#B42318",
+      "examples": ["firecrawl", "pinecone", "supabase", "vercel"]
     }
   },
   "groups": {
-    "testing": { "label": "Testing", "order": 1 },
-    "code-quality": { "label": "Code Quality", "order": 2 },
-    "build": { "label": "Build & Package", "order": 3 },
-    "database": { "label": "Databases", "order": 4 },
-    "api-service": { "label": "API Services", "order": 5 },
-    "ai": { "label": "AI / Agents", "order": 6 },
-    "business-model": { "label": "Business Model", "order": 7 },
-    "license": { "label": "License", "order": 8 }
+    "testing-quality": { "label": "Testing & Quality", "order": 1 },
+    "build-package": { "label": "Build & Package", "order": 2 },
+    "database-data": { "label": "Databases & Data", "order": 3 },
+    "api-service": { "label": "API & Integration", "order": 4 },
+    "ai-ml-agents": { "label": "AI, ML & Agents", "order": 5 },
+    "web-frontend": { "label": "Web Frontend", "order": 6 },
+    "web-backend": { "label": "Web Backend", "order": 7 },
+    "full-stack": { "label": "Full-Stack", "order": 8 },
+    "mobile-desktop": { "label": "Mobile & Desktop", "order": 9 },
+    "languages-runtimes": { "label": "Languages & Runtimes", "order": 10 },
+    "security-identity": { "label": "Security & Identity", "order": 11 },
+    "payments-billing": { "label": "Payments & Billing", "order": 12 },
+    "observability": { "label": "Observability", "order": 13 },
+    "content-cms": { "label": "Content & CMS", "order": 14 },
+    "communication": { "label": "Communication", "order": 15 },
+    "devops-infrastructure": { "label": "DevOps & Infrastructure", "order": 16 },
+    "ecommerce": { "label": "E-commerce", "order": 17 },
+    "business-model": { "label": "Business Model", "order": 18 }
   },
   "serving_rules": {
     "multi_category": true,
     "description": "A record may belong to multiple categories. primary_category selects the badge color and default sort group.",
     "url_filter": "Multiple category query params use OR logic: ?category=test-runner&category=linter shows tools matching either.",
-    "frontend": "Show primary_category as a colored badge on result rows. Show all categories as clickable tags on detail pages."
+    "frontend": "Show primary_category as a colored badge on result rows. Show all categories as clickable tags on detail pages.",
+    "per_kind_max": 8,
+    "total_max": 60
   }
 }
