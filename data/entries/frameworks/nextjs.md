@@ -1,104 +1,132 @@
 ---
-schema_version: "1.0.0"
-id: "fw-nextjs"
-kind: "framework"
-name: "Next.js"
-aliases: ["next", "nextjs"]
-summary: "React framework for production-grade full-stack web applications."
+schema_version: 1.0.0
+id: fw-nextjs
+kind: framework
+name: Next.js
+aliases:
+  - next
+  - nextjs
+summary: React framework for production-grade full-stack web applications.
 categories:
-  - "full-stack-framework"
-  - "web-frontend-framework"
-  - "javascript"
-  - "typescript"
-  - "open-source"
-  - "vc-backed"
-primary_category: "full-stack-framework"
+  - full-stack-framework
+  - web-frontend-framework
+  - javascript-runtime
+  - typed-language
+  - open-source
+  - vc-backed
+primary_category: full-stack-framework
 links:
-  official_site: "https://nextjs.org"
-  documentation: "https://nextjs.org/docs"
-  repository: "https://github.com/vercel/next.js"
-  package: "https://npmjs.com/package/next"
-  setup: "https://nextjs.org/docs/getting-started"
+  official_site: 'https://nextjs.org'
+  documentation: 'https://nextjs.org/docs'
+  repository: 'https://github.com/vercel/next.js'
+  package: 'https://npmjs.com/package/next'
+  setup: 'https://nextjs.org/docs/getting-started'
   pricing: null
-  license: "https://github.com/vercel/next.js/blob/canary/LICENSE"
-  advisories: "https://github.com/vercel/next.js/security/advisories"
-  changelog: "https://github.com/vercel/next.js/releases"
+  license: 'https://github.com/vercel/next.js/blob/canary/LICENSE'
+  advisories: 'https://github.com/vercel/next.js/security/advisories'
+  changelog: 'https://github.com/vercel/next.js/releases'
 evidence:
-  - id: "ev-nextjs-001"
-    claim: "Next.js is a React framework for building full-stack web applications."
-    source_url: "https://nextjs.org/docs"
-    source_type: "official_documentation"
+  - id: ev-nextjs-001
+    claim: Next.js is a React framework for building full-stack web applications.
+    source_url: 'https://nextjs.org/docs'
+    source_type: official_documentation
     scope:
-      versions: ["14.x", "15.x"]
-      platforms: ["node", "browser", "edge"]
-      notes: "Official docs describe Next.js as a React framework."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_source"
-    confidence: "high"
+      versions:
+        - 14.x
+        - 15.x
+      platforms:
+        - node
+        - browser
+        - edge
+      notes: Official docs describe Next.js as a React framework.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_source
+    confidence: high
+  - id: ev-nextjs-002
+    claim: MIT license is present in the upstream repository.
+    source_url: 'https://github.com/vercel/next.js/blob/canary/LICENSE'
+    source_type: official_repository
+    scope:
+      notes: License file in the offstream repository.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_repository
+    confidence: high
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-nextjs-002"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-nextjs-002
 pricing:
   summary: null
-  model: "open_source"
+  model: open_source
   source_url: null
   checked_at: null
   evidence_ids: []
-  status: "unknown"
+  status: unknown
 lifecycle:
-  status: "active"
-  checked_at: "2026-11-30"
+  status: active
+  checked_at: '2026-11-30'
 profile:
-  languages: ["JavaScript", "TypeScript"]
-  runtime: ["Node.js", "Edge", "Cloudflare Workers"]
-  platforms: ["linux", "macos", "windows", "docker"]
+  languages:
+    - JavaScript
+    - TypeScript
+  runtime:
+    - Node.js
+    - Edge
+    - Cloudflare Workers
+  platforms:
+    - linux
+    - macos
+    - windows
+    - docker
   capabilities:
-    - statement: "Server-side rendering (SSR) and static site generation (SSG)."
-      evidence_ids: ["ev-nextjs-001"]
-    - statement: "App Router with React Server Components."
+    - statement: Server-side rendering (SSR) and static site generation (SSG).
+      evidence_ids:
+        - ev-nextjs-001
+    - statement: App Router with React Server Components.
       evidence_ids: []
   use_when:
-    - statement: "You need a React framework with SSR/SSG and API routes."
-      evidence_ids: ["ev-nextjs-001"]
+    - statement: You need a React framework with SSR/SSG and API routes.
+      evidence_ids:
+        - ev-nextjs-001
   avoid_when:
-    - statement: "You need a pure client-side React app with no server."
+    - statement: You need a pure client-side React app with no server.
       evidence_ids: []
   unknowns:
-    - "App Router stability for large enterprise migrations."
+    - App Router stability for large enterprise migrations.
   compatibility:
-    - target_id: "devtool-supabase"
-      relation: "works_with"
+    - target_id: devtool-supabase
+      relation: works_with
       version_constraint: null
-      status: "verified"
+      status: verified
       evidence_ids: []
-    - target_id: "tool-vitest"
-      relation: "works_with"
+    - target_id: tool-vitest
+      relation: works_with
       version_constraint: null
-      status: "verified"
+      status: verified
       evidence_ids: []
   transports: []
   package:
-    ecosystem: "npm"
-    name: "next"
-    version: "15.x"
+    ecosystem: npm
+    name: next
+    version: 15.x
   permissions: []
   setup_links:
-    - "https://nextjs.org/docs/getting-started"
+    - 'https://nextjs.org/docs/getting-started'
 api:
   rest_endpoint: null
   realtime_endpoint: null
   graphql_endpoint: null
   authentication:
-    - "none"
+    - none
   sdk_languages:
-    - "typescript"
-    - "javascript"
+    - typescript
+    - javascript
   cli_commands:
-    - "next dev"
-    - "next build"
-    - "next start"
-    - "next create"
+    - next dev
+    - next build
+    - next start
+    - next create
   rate_limits:
     free_tier:
       requests_per_second: null

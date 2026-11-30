@@ -1,26 +1,26 @@
-import type { Kind } from './kinds';
+import type { Kind } from "./kinds";
 
 export type Verification =
-  | 'verified_from_official_source'
-  | 'verified_from_registry'
-  | 'verified_from_official_repository'
-  | 'observed_by_automated_check'
-  | 'editorial_inference'
-  | 'community_report'
-  | 'unknown'
-  | 'stale'
-  | 'disputed';
+  | "verified_from_official_source"
+  | "verified_from_registry"
+  | "verified_from_official_repository"
+  | "observed_by_automated_check"
+  | "editorial_inference"
+  | "community_report"
+  | "unknown"
+  | "stale"
+  | "disputed";
 
-export type Confidence = 'low' | 'medium' | 'high';
+export type Confidence = "low" | "medium" | "high";
 
 export type SourceType =
-  | 'official_documentation'
-  | 'official_repository'
-  | 'package_registry'
-  | 'mcp_registry'
-  | 'security_advisory'
-  | 'pricing_page'
-  | 'community_source';
+  | "official_documentation"
+  | "official_repository"
+  | "package_registry"
+  | "mcp_registry"
+  | "security_advisory"
+  | "pricing_page"
+  | "community_source";
 
 export type EvidenceScope = {
   versions?: string[];
@@ -52,7 +52,7 @@ export type Links = {
   changelog?: string | null;
 };
 
-export type FactState = 'verified' | 'unknown' | 'stale' | 'disputed';
+export type FactState = "verified" | "unknown" | "stale" | "disputed";
 
 export type License = {
   spdx: string | null;
@@ -60,7 +60,13 @@ export type License = {
   evidence_ids: string[];
 };
 
-export type PricingModel = 'open_source' | 'free' | 'free_tier' | 'paid' | 'usage_based' | 'unknown';
+export type PricingModel =
+  | "open_source"
+  | "free"
+  | "free_tier"
+  | "paid"
+  | "usage_based"
+  | "unknown";
 
 export type Pricing = {
   summary: string | null;
@@ -71,7 +77,13 @@ export type Pricing = {
   status: FactState;
 };
 
-export type LifecycleStatus = 'active' | 'stale' | 'deprecated' | 'unavailable' | 'disputed' | 'deleted';
+export type LifecycleStatus =
+  | "active"
+  | "stale"
+  | "deprecated"
+  | "unavailable"
+  | "disputed"
+  | "deleted";
 
 export type Lifecycle = {
   status: LifecycleStatus;
@@ -84,14 +96,14 @@ export type FitStatement = {
 };
 
 export type Relation =
-  | 'requires'
-  | 'works_with'
-  | 'alternative_to'
-  | 'integrates_with'
-  | 'replaces'
-  | 'incompatible_with';
+  | "requires"
+  | "works_with"
+  | "alternative_to"
+  | "integrates_with"
+  | "replaces"
+  | "incompatible_with";
 
-export type CompatibilityStatus = 'verified' | 'conditional' | 'unknown' | 'stale' | 'disputed';
+export type CompatibilityStatus = "verified" | "conditional" | "unknown" | "stale" | "disputed";
 
 export type Compatibility = {
   target_id: string;
@@ -121,6 +133,27 @@ export type Profile = {
   package?: PackageInfo;
   permissions?: FitStatement[];
   setup_links?: string[];
+  mcp?: {
+    server_name?: string;
+    server_version?: string;
+    command?: string;
+    args?: string[];
+    env?: string[];
+    auth?: string;
+    read_only?: boolean;
+  };
+  database?: {
+    sql?: boolean;
+    acid?: boolean;
+    data_residency?: string[];
+    migration_support?: string;
+    connection_pooling?: string;
+  };
+  agent_skill?: {
+    agent_compatibility?: string[];
+    when_to_invoke?: string;
+    commands?: string[];
+  };
 };
 
 export type RateLimits = {
@@ -149,7 +182,7 @@ export type Api = {
 };
 
 export type Resource = {
-  schema_version: '1.0.0';
+  schema_version: "1.0.0";
   id: string;
   kind: Kind;
   name: string;
@@ -170,7 +203,7 @@ export type Resource = {
 export type CatalogRecord = Resource & {
   _body?: string;
   _sections?: { name: string; file: string; body: string }[];
-  _form?: 'single-file' | 'folder';
+  _form?: "single-file" | "folder";
   _kind_dir?: string;
   _slug?: string;
 };

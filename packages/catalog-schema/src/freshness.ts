@@ -1,4 +1,4 @@
-import type { CatalogRecord } from './types';
+import type { CatalogRecord } from "./types";
 
 /** Days between two ISO dates (YYYY-MM-DD). Returns null if unparseable. */
 export function daysBetween(fromIso: string, toIso: string): number | null {
@@ -10,7 +10,7 @@ export function daysBetween(fromIso: string, toIso: string): number | null {
 
 export type FreshnessIssue = {
   resource_id: string;
-  kind: 'stale_evidence' | 'stale_lifecycle' | 'deprecated' | 'missing_checked_at';
+  kind: "stale_evidence" | "stale_lifecycle" | "deprecated" | "missing_checked_at";
   detail: string;
   age_days?: number;
 };
@@ -31,13 +31,26 @@ export function checkFreshness(
     // lifecycle
     const lcAge = daysBetween(r.lifecycle.checked_at, today);
     if (lcAge === null) {
-      issues.push({ resource_id: r.id, kind: 'missing_checked_at', detail: 'lifecycle.checked_at unparseable' });
+      issues.push({
+        resource_id: r.id,
+        kind: "missing_checked_at",
+        detail: "lifecycle.checked_at unparseable",
+      });
     } else if (lcAge > maxLifecycleAgeDays) {
-      issues.push({ resource_id: r.id, kind: 'stale_lifecycle', detail: 'lifecycle checked ' + lcAge + ' days ago', age_days: lcAge });
+      issues.push({
+        resource_id: r.id,
+        kind: "stale_lifecycle",
+        detail: `lifecycle checked ${lcAge} days ago`,
+        age_days: lcAge,
+      });
     }
 
-    if (r.lifecycle.status === 'deprecated' || r.lifecycle.status === 'unavailable') {
-      issues.push({ resource_id: r.id, kind: 'deprecated', detail: 'lifecycle status: ' + r.lifecycle.status });
+    if (r.lifecycle.status === "deprecated" || r.lifecycle.status === "unavailable") {
+      issues.push({
+        resource_id: r.id,
+        kind: "deprecated",
+        detail: `lifecycle status: ${r.lifecycle.status}`,
+      });
     }
 
     // evidence
@@ -46,8 +59,8 @@ export function checkFreshness(
       if (evAge !== null && evAge > maxEvidenceAgeDays) {
         issues.push({
           resource_id: r.id,
-          kind: 'stale_evidence',
-          detail: ev.id + ' observed ' + evAge + ' days ago (' + ev.source_url + ')',
+          kind: "stale_evidence",
+          detail: `${ev.id} observed ${evAge} days ago (${ev.source_url})`,
           age_days: evAge,
         });
       }

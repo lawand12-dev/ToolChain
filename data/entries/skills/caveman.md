@@ -1,94 +1,111 @@
 ---
-schema_version: "1.0.0"
-id: "skill-caveman"
-kind: "agent_skill"
-name: "Caveman"
-aliases: ["caveman-dev", "caveman skill"]
-summary: "Terse caveman voice: answer first, fluff gone, every technical fact kept. Compression for agent context and communication."
+schema_version: 1.0.0
+id: skill-caveman
+kind: agent_skill
+name: Caveman
+aliases:
+  - caveman-dev
+  - caveman skill
+summary: 'Terse caveman voice: answer first, fluff gone, every technical fact kept. Compression for agent context and communication.'
 categories:
-  - "ai-agent-skill"
-  - "summarization"
-  - "open-source"
-  - "cli-first"
-  - "indie-hack"
-primary_category: "summarization"
+  - ai-agent-skill
+  - summarization
+  - open-source
+  - cli-first
+  - indie-hack
+primary_category: summarization
 links:
-  official_site: "https://github.com/samber/cc-skills-caveman"
-  documentation: "https://github.com/samber/cc-skills-caveman#readme"
-  repository: "https://github.com/samber/cc-skills-caveman"
+  official_site: 'https://github.com/samber/cc-skills-caveman'
+  documentation: 'https://github.com/samber/cc-skills-caveman#readme'
+  repository: 'https://github.com/samber/cc-skills-caveman'
   package: null
-  setup: "https://github.com/samber/cc-skills-caveman#readme"
+  setup: 'https://github.com/samber/cc-skills-caveman#readme'
   pricing: null
-  license: "https://github.com/samber/cc-skills-caveman/blob/main/LICENSE"
+  license: 'https://github.com/samber/cc-skills-caveman/blob/main/LICENSE'
   advisories: null
   changelog: null
 evidence:
-  - id: "ev-caveman-001"
-    claim: "Caveman provides terse voice compression: answer first, fluff gone, every technical fact kept."
-    source_url: "https://github.com/samber/cc-skills-caveman"
-    source_type: "official_repository"
+  - id: ev-caveman-001
+    claim: 'Caveman provides terse voice compression: answer first, fluff gone, every technical fact kept.'
+    source_url: 'https://github.com/samber/cc-skills-caveman'
+    source_type: official_repository
     scope:
-      versions: ["1.x"]
-      platforms: ["all"]
-      notes: "GitHub repository describes Caveman as terse caveman voice."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_repository"
-    confidence: "high"
+      versions:
+        - 1.x
+      platforms:
+        - all
+      notes: GitHub repository describes Caveman as terse caveman voice.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_repository
+    confidence: high
+  - id: ev-caveman-002
+    claim: MIT license is present in the upstream repository.
+    source_url: 'https://github.com/samber/cc-skills-caveman/blob/main/LICENSE'
+    source_type: official_repository
+    scope:
+      notes: License file in the offstream repository.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_repository
+    confidence: high
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-caveman-002"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-caveman-002
 pricing:
   summary: null
-  model: "open_source"
+  model: open_source
   source_url: null
   checked_at: null
   evidence_ids: []
-  status: "unknown"
+  status: unknown
 lifecycle:
-  status: "active"
-  checked_at: "2026-11-30"
+  status: active
+  checked_at: '2026-11-30'
 profile:
   languages: []
   runtime: []
   platforms: []
   capabilities:
-    - statement: "Compresses context files (CLAUDE.md, todo lists) into caveman format."
-      evidence_ids: ["ev-caveman-001"]
-    - statement: "Provides quick-reference cards for skills and commands."
-      evidence_ids: ["ev-caveman-001"]
-    - statement: "Reviews code with one line per finding (location, problem, fix)."
-      evidence_ids: ["ev-caveman-001"]
+    - statement: 'Compresses context files (CLAUDE.md, todo lists) into caveman format.'
+      evidence_ids:
+        - ev-caveman-001
+    - statement: Provides quick-reference cards for skills and commands.
+      evidence_ids:
+        - ev-caveman-001
+    - statement: 'Reviews code with one line per finding (location, problem, fix).'
+      evidence_ids:
+        - ev-caveman-001
   use_when:
-    - statement: "You need to compress agent context to save tokens."
+    - statement: You need to compress agent context to save tokens.
       evidence_ids: []
-    - statement: "You want terse, technical communication without fluff."
+    - statement: 'You want terse, technical communication without fluff.'
       evidence_ids: []
   avoid_when:
-    - statement: "You need verbose, explanatory documentation."
+    - statement: 'You need verbose, explanatory documentation.'
       evidence_ids: []
   unknowns:
-    - "Long-term maintenance commitment from the maintainer."
+    - Long-term maintenance commitment from the maintainer.
   compatibility:
-    - target_id: "skill-ponytail"
-      relation: "works_with"
+    - target_id: skill-ponytail
+      relation: works_with
       version_constraint: null
-      status: "verified"
+      status: verified
       evidence_ids: []
   transports: []
   package:
-    ecosystem: ""
-    name: ""
-    version: ""
+    ecosystem: ''
+    name: ''
+    version: ''
   permissions: []
   setup_links:
-    - "https://github.com/samber/cc-skills-caveman#readme"
+    - 'https://github.com/samber/cc-skills-caveman#readme'
 api:
   rest_endpoint: null
   realtime_endpoint: null
   graphql_endpoint: null
   authentication:
-    - "none"
+    - none
   sdk_languages: []
   cli_commands: []
   rate_limits:

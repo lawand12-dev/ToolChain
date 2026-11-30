@@ -1,102 +1,133 @@
 ---
-schema_version: "1.0.0"
-id: "lib-postgresql"
-kind: "library"
-name: "PostgreSQL"
-aliases: ["postgres", "pg"]
-summary: "Advanced open source relational database with SQL, JSONB, and extensibility."
+schema_version: 1.0.0
+id: lib-postgresql
+kind: library
+name: PostgreSQL
+aliases:
+  - postgres
+  - pg
+summary: 'Advanced open source relational database with SQL, JSONB, and extensibility.'
 categories:
-  - "relational-database"
-  - "open-source"
-  - "self-hostable"
-  - "cli-first"
-primary_category: "relational-database"
+  - relational-database
+  - open-source
+  - self-hostable
+  - cli-first
+primary_category: relational-database
 links:
-  official_site: "https://www.postgresql.org"
-  documentation: "https://www.postgresql.org/docs/"
-  repository: "https://github.com/postgres/postgres"
+  official_site: 'https://www.postgresql.org'
+  documentation: 'https://www.postgresql.org/docs/'
+  repository: 'https://github.com/postgres/postgres'
   package: null
-  setup: "https://www.postgresql.org/download/"
+  setup: 'https://www.postgresql.org/download/'
   pricing: null
-  license: "https://www.postgresql.org/about/licence/"
-  advisories: "https://www.postgresql.org/security/"
-  changelog: "https://www.postgresql.org/support/versioning/"
+  license: 'https://www.postgresql.org/about/licence/'
+  advisories: 'https://www.postgresql.org/security/'
+  changelog: 'https://www.postgresql.org/support/versioning/'
 evidence:
-  - id: "ev-pg-001"
-    claim: "PostgreSQL is an open source object-relational database system."
-    source_url: "https://www.postgresql.org/about/"
-    source_type: "official_documentation"
+  - id: ev-pg-001
+    claim: PostgreSQL is an open source object-relational database system.
+    source_url: 'https://www.postgresql.org/about/'
+    source_type: official_documentation
     scope:
-      versions: ["15", "16", "17"]
-      platforms: ["linux", "macos", "windows", "bsd"]
-      notes: "Official about page describes PostgreSQL as open source object-relational."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_source"
-    confidence: "high"
+      versions:
+        - '15'
+        - '16'
+        - '17'
+      platforms:
+        - linux
+        - macos
+        - windows
+        - bsd
+      notes: Official about page describes PostgreSQL as open source object-relational.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_source
+    confidence: high
+  - id: ev-pg-002
+    claim: PostgreSQL license is present in the upstream repository.
+    source_url: 'https://www.postgresql.org/about/licence/'
+    source_type: official_repository
+    scope:
+      notes: License file in the offstream repository.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_repository
+    confidence: high
 license:
-  spdx: "PostgreSQL"
-  status: "verified"
-  evidence_ids: ["ev-pg-002"]
+  spdx: PostgreSQL
+  status: verified
+  evidence_ids:
+    - ev-pg-002
 pricing:
   summary: null
-  model: "open_source"
+  model: open_source
   source_url: null
   checked_at: null
   evidence_ids: []
-  status: "unknown"
+  status: unknown
 lifecycle:
-  status: "active"
-  checked_at: "2026-11-30"
+  status: active
+  checked_at: '2026-11-30'
 profile:
-  languages: ["SQL", "PL/pgSQL", "C", "Python", "Perl", "Tcl"]
+  languages:
+    - SQL
+    - PL/pgSQL
+    - C
+    - Python
+    - Perl
+    - Tcl
   runtime: []
-  platforms: ["linux", "macos", "windows", "bsd"]
+  platforms:
+    - linux
+    - macos
+    - windows
+    - bsd
   capabilities:
-    - statement: "Supports ACID transactions, foreign keys, joins, views, triggers, and stored procedures."
-      evidence_ids: ["ev-pg-001"]
-    - statement: "Supports JSONB for semi-structured data with GIN indexing."
+    - statement: 'Supports ACID transactions, foreign keys, joins, views, triggers, and stored procedures.'
+      evidence_ids:
+        - ev-pg-001
+    - statement: Supports JSONB for semi-structured data with GIN indexing.
       evidence_ids: []
   use_when:
-    - statement: "You need a robust, ACID-compliant relational database."
-      evidence_ids: ["ev-pg-001"]
-    - statement: "You need JSONB with indexing for semi-structured data."
+    - statement: 'You need a robust, ACID-compliant relational database.'
+      evidence_ids:
+        - ev-pg-001
+    - statement: You need JSONB with indexing for semi-structured data.
       evidence_ids: []
   avoid_when:
-    - statement: "You need a NoSQL document store with flexible schema."
+    - statement: You need a NoSQL document store with flexible schema.
       evidence_ids: []
   unknowns:
-    - "Performance in multi-tenant SaaS architectures at extreme scale."
+    - Performance in multi-tenant SaaS architectures at extreme scale.
   compatibility:
-    - target_id: "devtool-supabase"
-      relation: "works_with"
-      version_constraint: ">=15"
-      status: "verified"
+    - target_id: devtool-supabase
+      relation: works_with
+      version_constraint: '>=15'
+      status: verified
       evidence_ids: []
   transports: []
   package:
-    ecosystem: ""
-    name: ""
-    version: ""
+    ecosystem: ''
+    name: ''
+    version: ''
   permissions: []
   setup_links:
-    - "https://www.postgresql.org/download/"
+    - 'https://www.postgresql.org/download/'
 api:
   rest_endpoint: null
   realtime_endpoint: null
   graphql_endpoint: null
   authentication:
-    - "password"
-    - "md5"
-    - "scram-sha-256"
-    - "trust"
-    - "peer"
+    - password
+    - md5
+    - scram-sha-256
+    - trust
+    - peer
   sdk_languages: []
   cli_commands:
-    - "psql"
-    - "pg_dump"
-    - "pg_restore"
-    - "createdb"
-    - "dropdb"
+    - psql
+    - pg_dump
+    - pg_restore
+    - createdb
+    - dropdb
   rate_limits:
     free_tier:
       requests_per_second: null

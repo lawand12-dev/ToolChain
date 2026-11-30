@@ -1,109 +1,137 @@
 ---
-schema_version: "1.0.0"
-id: "tool-vitest"
-kind: "developer_tool"
-name: "Vitest"
-aliases: ["vite-test", "vitest-dev"]
-summary: "Fast unit test framework powered by Vite with Jest-compatible API."
+schema_version: 1.0.0
+id: tool-vitest
+kind: developer_tool
+name: Vitest
+aliases:
+  - vite-test
+  - vitest-dev
+summary: Fast unit test framework powered by Vite with Jest-compatible API.
 categories:
-  - "test-runner"
-  - "javascript"
-  - "typescript"
-  - "open-source"
-  - "cli-first"
-primary_category: "test-runner"
+  - test-runner
+  - javascript-runtime
+  - typed-language
+  - open-source
+  - cli-first
+primary_category: test-runner
 links:
-  official_site: "https://vitest.dev"
-  documentation: "https://vitest.dev/guide/"
-  repository: "https://github.com/vitest-dev/vitest"
-  package: "https://npmjs.com/package/vitest"
-  setup: "https://vitest.dev/guide/"
+  official_site: 'https://vitest.dev'
+  documentation: 'https://vitest.dev/guide/'
+  repository: 'https://github.com/vitest-dev/vitest'
+  package: 'https://npmjs.com/package/vitest'
+  setup: 'https://vitest.dev/guide/'
   pricing: null
-  license: "https://github.com/vitest-dev/vitest/blob/main/LICENSE"
-  advisories: "https://github.com/vitest-dev/vitest/security/advisories"
-  changelog: "https://github.com/vitest-dev/vitest/releases"
+  license: 'https://github.com/vitest-dev/vitest/blob/main/LICENSE'
+  advisories: 'https://github.com/vitest-dev/vitest/security/advisories'
+  changelog: 'https://github.com/vitest-dev/vitest/releases'
 evidence:
-  - id: "ev-vitest-001"
-    claim: "Vitest is a Vite-native test framework with Jest-compatible API."
-    source_url: "https://vitest.dev/guide/"
-    source_type: "official_documentation"
+  - id: ev-vitest-001
+    claim: Vitest is a Vite-native test framework with Jest-compatible API.
+    source_url: 'https://vitest.dev/guide/'
+    source_type: official_documentation
     scope:
-      versions: ["1.x", "2.x", "3.x"]
-      platforms: ["node", "browser", "deno", "bun"]
-      notes: "Official homepage describes Vitest as Vite-native."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_source"
-    confidence: "high"
-  - id: "ev-vitest-002"
-    claim: "Vitest supports inline TypeScript with no build step."
-    source_url: "https://vitest.dev/guide/"
-    source_type: "official_documentation"
+      versions:
+        - 1.x
+        - 2.x
+        - 3.x
+      platforms:
+        - node
+        - browser
+        - deno
+        - bun
+      notes: Official homepage describes Vitest as Vite-native.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_source
+    confidence: high
+  - id: ev-vitest-002
+    claim: Vitest supports inline TypeScript with no build step.
+    source_url: 'https://vitest.dev/guide/'
+    source_type: official_documentation
     scope:
-      versions: ["3.x"]
-      platforms: ["node"]
-      notes: "ES native, no tsc/babel required for test files."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_source"
-    confidence: "high"
+      versions:
+        - 3.x
+      platforms:
+        - node
+      notes: 'ES native, no tsc/babel required for test files.'
+    observed_at: '2026-11-30'
+    verification: verified_from_official_source
+    confidence: high
+  - id: ev-vitest-003
+    claim: MIT license is present in the upstream repository.
+    source_url: 'https://github.com/vitest-dev/vitest/blob/main/LICENSE'
+    source_type: official_repository
+    scope:
+      notes: License file in the offstream repository.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_repository
+    confidence: high
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-vitest-003"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-vitest-003
 pricing:
   summary: null
-  model: "open_source"
+  model: open_source
   source_url: null
   checked_at: null
   evidence_ids: []
-  status: "unknown"
+  status: unknown
 lifecycle:
-  status: "active"
-  checked_at: "2026-11-30"
+  status: active
+  checked_at: '2026-11-30'
 profile:
-  languages: ["TypeScript", "JavaScript"]
-  runtime: ["Node.js", "Deno", "Bun"]
-  platforms: ["linux", "macos", "windows", "wsl"]
+  languages:
+    - TypeScript
+    - JavaScript
+  runtime:
+    - Node.js
+    - Deno
+    - Bun
+  platforms:
+    - linux
+    - macos
+    - windows
+    - wsl
   capabilities:
-    - statement: "Runs unit, integration, and snapshot tests."
-      evidence_ids: ["ev-vitest-001"]
-    - statement: "Supports in-source testing with test.each and test.concurrent."
-      evidence_ids: ["ev-vitest-002"]
+    - statement: 'Runs unit, integration, and snapshot tests.'
+      evidence_ids:
+        - ev-vitest-001
+    - statement: Supports in-source testing with test.each and test.concurrent.
+      evidence_ids:
+        - ev-vitest-002
   use_when:
-    - statement: "You use Vite and want zero-config test setup."
-      evidence_ids: ["ev-vitest-001"]
+    - statement: You use Vite and want zero-config test setup.
+      evidence_ids:
+        - ev-vitest-001
   avoid_when:
-    - statement: "You need a framework tightly coupled to Angular's TestBed."
+    - statement: You need a framework tightly coupled to Angular's TestBed.
       evidence_ids: []
   unknowns:
-    - "Long-term maintenance cadence after Vite 6 migration."
-  compatibility:
-    - target_id: "tool-vite"
-      relation: "works_with"
-      version_constraint: ">=5.0.0"
-      status: "verified"
-      evidence_ids: []
+    - Long-term maintenance cadence after Vite 6 migration.
+  compatibility: []
   transports: []
   package:
-    ecosystem: "npm"
-    name: "vitest"
-    version: "3.x"
+    ecosystem: npm
+    name: vitest
+    version: 3.x
   permissions: []
   setup_links:
-    - "https://vitest.dev/guide/"
+    - 'https://vitest.dev/guide/'
 api:
   rest_endpoint: null
   realtime_endpoint: null
   graphql_endpoint: null
   authentication:
-    - "none"
+    - none
   sdk_languages:
-    - "typescript"
-    - "javascript"
+    - typescript
+    - javascript
   cli_commands:
-    - "vitest"
-    - "vitest run"
-    - "vitest --watch"
-    - "vitest --coverage"
+    - vitest
+    - vitest run
+    - vitest --watch
+    - vitest --coverage
   rate_limits:
     free_tier:
       requests_per_second: null

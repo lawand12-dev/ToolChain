@@ -7,12 +7,15 @@
   "types": "src/index.ts",
   "files": ["src/", "resource.schema.json"],
   "scripts": {
-    "validate": "ajv validate -s resource.schema.json -d '../../data/entries/**/*.md'",
-    "typecheck": "tsc --noEmit"
+    "validate": "npx tsx ../../scripts/validate-entry.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "vitest run"
   },
   "devDependencies": {
     "ajv": "^8.0.0",
     "ajv-cli": "^5.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "vitest": "^2.0.0"
   }
 }

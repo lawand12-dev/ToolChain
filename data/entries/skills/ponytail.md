@@ -1,95 +1,112 @@
 ---
-schema_version: "1.0.0"
-id: "skill-ponytail"
-kind: "agent_skill"
-name: "Ponytail"
-aliases: ["ponytail-dev", "ponytail skill"]
-summary: "Lazy senior dev mode: the smallest change that fully solves the task, with code review, audit, debt tracking, and gain measurement."
+schema_version: 1.0.0
+id: skill-ponytail
+kind: agent_skill
+name: Ponytail
+aliases:
+  - ponytail-dev
+  - ponytail skill
+summary: 'Lazy senior dev mode: the smallest change that fully solves the task, with code review, audit, debt tracking, and gain measurement.'
 categories:
-  - "ai-agent-skill"
-  - "code-review"
-  - "summarization"
-  - "open-source"
-  - "cli-first"
-  - "indie-hack"
-primary_category: "ai-agent-skill"
+  - ai-agent-skill
+  - code-review-ai
+  - summarization
+  - open-source
+  - cli-first
+  - indie-hack
+primary_category: ai-agent-skill
 links:
-  official_site: "https://github.com/samber/cc-skills-ponytail"
-  documentation: "https://github.com/samber/cc-skills-ponytail#readme"
-  repository: "https://github.com/samber/cc-skills-ponytail"
+  official_site: 'https://github.com/samber/cc-skills-ponytail'
+  documentation: 'https://github.com/samber/cc-skills-ponytail#readme'
+  repository: 'https://github.com/samber/cc-skills-ponytail'
   package: null
-  setup: "https://github.com/samber/cc-skills-ponytail#readme"
+  setup: 'https://github.com/samber/cc-skills-ponytail#readme'
   pricing: null
-  license: "https://github.com/samber/cc-skills-ponytail/blob/main/LICENSE"
+  license: 'https://github.com/samber/cc-skills-ponytail/blob/main/LICENSE'
   advisories: null
   changelog: null
 evidence:
-  - id: "ev-ponytail-001"
-    claim: "Ponytail provides code review, audit, debt tracking, and gain measurement for AI coding agents."
-    source_url: "https://github.com/samber/cc-skills-ponytail"
-    source_type: "official_repository"
+  - id: ev-ponytail-001
+    claim: 'Ponytail provides code review, audit, debt tracking, and gain measurement for AI coding agents.'
+    source_url: 'https://github.com/samber/cc-skills-ponytail'
+    source_type: official_repository
     scope:
-      versions: ["1.x"]
-      platforms: ["all"]
-      notes: "GitHub repository describes Ponytail as lazy senior dev mode."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_repository"
-    confidence: "high"
+      versions:
+        - 1.x
+      platforms:
+        - all
+      notes: GitHub repository describes Ponytail as lazy senior dev mode.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_repository
+    confidence: high
+  - id: ev-ponytail-002
+    claim: MIT license is present in the upstream repository.
+    source_url: 'https://github.com/samber/cc-skills-ponytail/blob/main/LICENSE'
+    source_type: official_repository
+    scope:
+      notes: License file in the offstream repository.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_repository
+    confidence: high
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-ponytail-002"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-ponytail-002
 pricing:
   summary: null
-  model: "open_source"
+  model: open_source
   source_url: null
   checked_at: null
   evidence_ids: []
-  status: "unknown"
+  status: unknown
 lifecycle:
-  status: "active"
-  checked_at: "2026-11-30"
+  status: active
+  checked_at: '2026-11-30'
 profile:
   languages: []
   runtime: []
   platforms: []
   capabilities:
-    - statement: "Provides quality code review for changes and pull requests."
-      evidence_ids: ["ev-ponytail-001"]
-    - statement: "Tracks technical debt through shortcut comments."
-      evidence_ids: ["ev-ponytail-001"]
-    - statement: "Measures code, cost, and speed savings from benchmarks."
-      evidence_ids: ["ev-ponytail-001"]
+    - statement: Provides quality code review for changes and pull requests.
+      evidence_ids:
+        - ev-ponytail-001
+    - statement: Tracks technical debt through shortcut comments.
+      evidence_ids:
+        - ev-ponytail-001
+    - statement: 'Measures code, cost, and speed savings from benchmarks.'
+      evidence_ids:
+        - ev-ponytail-001
   use_when:
-    - statement: "You need lightweight code review without heavy tooling."
+    - statement: You need lightweight code review without heavy tooling.
       evidence_ids: []
-    - statement: "You want to track deferred technical debt in code comments."
+    - statement: You want to track deferred technical debt in code comments.
       evidence_ids: []
   avoid_when:
-    - statement: "You need enterprise-grade security scanning or compliance."
+    - statement: You need enterprise-grade security scanning or compliance.
       evidence_ids: []
   unknowns:
-    - "Long-term maintenance commitment from the maintainer."
+    - Long-term maintenance commitment from the maintainer.
   compatibility:
-    - target_id: "skill-caveman"
-      relation: "works_with"
+    - target_id: skill-caveman
+      relation: works_with
       version_constraint: null
-      status: "verified"
+      status: verified
       evidence_ids: []
   transports: []
   package:
-    ecosystem: ""
-    name: ""
-    version: ""
+    ecosystem: ''
+    name: ''
+    version: ''
   permissions: []
   setup_links:
-    - "https://github.com/samber/cc-skills-ponytail#readme"
+    - 'https://github.com/samber/cc-skills-ponytail#readme'
 api:
   rest_endpoint: null
   realtime_endpoint: null
   graphql_endpoint: null
   authentication:
-    - "none"
+    - none
   sdk_languages: []
   cli_commands: []
   rate_limits:

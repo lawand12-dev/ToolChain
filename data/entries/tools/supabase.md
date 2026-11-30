@@ -1,162 +1,200 @@
 ---
-schema_version: "1.0.0"
-id: "devtool-supabase"
-kind: "developer_tool"
-name: "Supabase"
-aliases: ["supabase.io", "supabase cli"]
-summary: "Open source Firebase alternative providing backend infrastructure: database, authentication, storage, and edge functions — built on PostgreSQL."
+schema_version: 1.0.0
+id: devtool-supabase
+kind: developer_tool
+name: Supabase
+aliases:
+  - supabase.io
+  - supabase cli
+summary: 'Open source Firebase alternative providing backend infrastructure: database, authentication, storage, and edge functions — built on PostgreSQL.'
 categories:
-  - "baas"
-  - "relational-database"
-  - "authentication"
-  - "startup"
-  - "api-first"
-  - "self-hostable"
-  - "open-source"
-  - "vc-backed"
-primary_category: "baas"
+  - baas
+  - relational-database
+  - authentication
+  - startup
+  - api-first
+  - self-hostable
+  - open-source
+  - vc-backed
+primary_category: baas
 links:
-  official_site: "https://supabase.com"
-  documentation: "https://supabase.com/docs"
-  repository: "https://github.com/supabase/supabase"
-  package: "https://npmjs.com/package/@supabase/supabase-js"
-  setup: "https://supabase.com/docs/guides/hosting/local"
-  pricing: "https://supabase.com/pricing"
-  license: "https://github.com/supabase/supabase/blob/master/LICENSE"
-  advisories: "https://github.com/supabase/supabase/security/advisories"
-  changelog: "https://github.com/supabase/supabase/releases"
+  official_site: 'https://supabase.com'
+  documentation: 'https://supabase.com/docs'
+  repository: 'https://github.com/supabase/supabase'
+  package: 'https://npmjs.com/package/@supabase/supabase-js'
+  setup: 'https://supabase.com/docs/guides/hosting/local'
+  pricing: 'https://supabase.com/pricing'
+  license: 'https://github.com/supabase/supabase/blob/master/LICENSE'
+  advisories: 'https://github.com/supabase/supabase/security/advisories'
+  changelog: 'https://github.com/supabase/supabase/releases'
 evidence:
-  - id: "ev-supabase-001"
-    claim: "Supabase is built on PostgreSQL and exposes it as a relational database."
-    source_url: "https://supabase.com/docs/guides/database"
-    source_type: "official_documentation"
+  - id: ev-supabase-001
+    claim: Supabase is built on PostgreSQL and exposes it as a relational database.
+    source_url: 'https://supabase.com/docs/guides/database'
+    source_type: official_documentation
     scope:
-      versions: ["15", "16"]
-      platforms: ["linux", "macos", "windows"]
-      notes: "Official docs describe Supabase as PostgreSQL-based."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_source"
-    confidence: "high"
-  - id: "ev-supabase-002"
-    claim: "Supabase provides authentication via GoTrue with OAuth providers."
-    source_url: "https://supabase.com/docs/guides/auth"
-    source_type: "official_documentation"
+      versions:
+        - '15'
+        - '16'
+      platforms:
+        - linux
+        - macos
+        - windows
+      notes: Official docs describe Supabase as PostgreSQL-based.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_source
+    confidence: high
+  - id: ev-supabase-002
+    claim: Supabase provides authentication via GoTrue with OAuth providers.
+    source_url: 'https://supabase.com/docs/guides/auth'
+    source_type: official_documentation
     scope:
-      versions: ["2.x"]
-      platforms: ["web", "mobile", "server"]
-      notes: "Auth is a core Supabase product."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_source"
-    confidence: "high"
-  - id: "ev-supabase-003"
-    claim: "Supabase is MIT licensed and can be self-hosted via Docker."
-    source_url: "https://github.com/supabase/supabase/blob/master/LICENSE"
-    source_type: "official_repository"
+      versions:
+        - 2.x
+      platforms:
+        - web
+        - mobile
+        - server
+      notes: Auth is a core Supabase product.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_source
+    confidence: high
+  - id: ev-supabase-003
+    claim: Supabase is MIT licensed and can be self-hosted via Docker.
+    source_url: 'https://github.com/supabase/supabase/blob/master/LICENSE'
+    source_type: official_repository
     scope:
-      versions: ["all"]
-      platforms: ["linux"]
-      notes: "Repository LICENSE file and local hosting docs confirm MIT + self-hostable."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_repository"
-    confidence: "high"
+      versions:
+        - all
+      platforms:
+        - linux
+      notes: Repository LICENSE file and local hosting docs confirm MIT + self-hostable.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_repository
+    confidence: high
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-supabase-003"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-supabase-003
 pricing:
-  summary: "Free tier included; paid plans based on database size, bandwidth, and compute hours."
-  model: "free_tier"
-  source_url: "https://supabase.com/pricing"
-  checked_at: "2026-11-30"
+  summary: 'Free tier included; paid plans based on database size, bandwidth, and compute hours.'
+  model: free_tier
+  source_url: 'https://supabase.com/pricing'
+  checked_at: '2026-11-30'
   evidence_ids: []
-  status: "unknown"
+  status: unknown
 lifecycle:
-  status: "active"
-  checked_at: "2026-11-30"
+  status: active
+  checked_at: '2026-11-30'
 profile:
-  languages: ["TypeScript", "JavaScript", "Python", "Dart", "Swift", "Kotlin"]
-  runtime: ["Node.js", "Deno", "Browser", "iOS", "Android"]
-  platforms: ["linux", "macos", "windows", "cloudflare-workers"]
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Dart
+    - Swift
+    - Kotlin
+  runtime:
+    - Node.js
+    - Deno
+    - Browser
+    - iOS
+    - Android
+  platforms:
+    - linux
+    - macos
+    - windows
+    - cloudflare-workers
   capabilities:
-    - statement: "Provides a PostgreSQL database with real-time subscriptions."
-      evidence_ids: ["ev-supabase-001"]
-    - statement: "Includes built-in authentication with OAuth providers."
-      evidence_ids: ["ev-supabase-002"]
-    - statement: "Offers file storage with CDN delivery."
+    - statement: Provides a PostgreSQL database with real-time subscriptions.
+      evidence_ids:
+        - ev-supabase-001
+    - statement: Includes built-in authentication with OAuth providers.
+      evidence_ids:
+        - ev-supabase-002
+    - statement: Offers file storage with CDN delivery.
       evidence_ids: []
-    - statement: "Runs edge functions via Deno."
+    - statement: Runs edge functions via Deno.
       evidence_ids: []
   use_when:
-    - statement: "You need a Firebase alternative with PostgreSQL under the hood."
+    - statement: You need a Firebase alternative with PostgreSQL under the hood.
       evidence_ids: []
-    - statement: "You want self-hostable backend infrastructure with open-source clients."
-      evidence_ids: ["ev-supabase-003"]
+    - statement: You want self-hostable backend infrastructure with open-source clients.
+      evidence_ids:
+        - ev-supabase-003
   avoid_when:
-    - statement: "You need a fully managed, zero-ops database with no configuration."
+    - statement: 'You need a fully managed, zero-ops database with no configuration.'
       evidence_ids: []
   unknowns:
-    - "Pricing stability for high-scale production workloads beyond free tier."
-    - "Long-term enterprise support roadmap."
+    - Pricing stability for high-scale production workloads beyond free tier.
+    - Long-term enterprise support roadmap.
   compatibility:
-    - target_id: "tool-postgresql"
-      relation: "works_with"
-      version_constraint: ">=15"
-      status: "verified"
-      evidence_ids: ["ev-supabase-001"]
-    - target_id: "tool-next-js"
-      relation: "works_with"
+    - target_id: lib-postgresql
+      relation: works_with
+      version_constraint: '>=15'
+      status: verified
+      evidence_ids:
+        - ev-supabase-001
+    - target_id: fw-nextjs
+      relation: works_with
       version_constraint: null
-      status: "verified"
+      status: verified
       evidence_ids: []
   transports: []
   package:
-    ecosystem: "npm"
-    name: "@supabase/supabase-js"
-    version: "2.x"
+    ecosystem: npm
+    name: '@supabase/supabase-js'
+    version: 2.x
   permissions:
-    - statement: "Requires network access to Supabase API endpoints."
+    - statement: Requires network access to Supabase API endpoints.
       evidence_ids: []
   setup_links:
-    - "https://supabase.com/docs/guides/hosting/local"
+    - 'https://supabase.com/docs/guides/hosting/local'
 api:
-  rest_endpoint: "https://{project-ref}.supabase.co/rest/v1"
-  rest_methods: ["GET", "POST", "PUT", "PATCH", "DELETE"]
-  realtime_endpoint: "wss://{project-ref}.supabase.co/realtime/v1"
+  rest_endpoint: 'https://{project-ref}.supabase.co/rest/v1'
+  rest_methods:
+    - GET
+    - POST
+    - PUT
+    - PATCH
+    - DELETE
+  realtime_endpoint: 'wss://{project-ref}.supabase.co/realtime/v1'
   graphql_endpoint: null
-  sdk_endpoint: "https://github.com/supabase/supabase-js"
+  sdk_endpoint: 'https://github.com/supabase/supabase-js'
   authentication:
-    - "anon_key"
-    - "service_role_key"
-    - "jwt"
+    - anon_key
+    - service_role_key
+    - jwt
   sdk_languages:
-    - "typescript"
-    - "javascript"
-    - "python"
-    - "dart"
-    - "swift"
-    - "kotlin"
+    - typescript
+    - javascript
+    - python
+    - dart
+    - swift
+    - kotlin
   cli_commands:
-    - "supabase start"
-    - "supabase stop"
-    - "supabase db push"
-    - "supabase gen keys"
+    - supabase start
+    - supabase stop
+    - supabase db push
+    - supabase gen keys
   rate_limits:
     free_tier:
       requests_per_second: 20
       concurrent_connections: 20
-    paid_tier: "custom"
+    paid_tier: custom
   regions:
-    - "us-east-1"
-    - "us-west-1"
-    - "eu-west-1"
-    - "ap-southeast-1"
+    - us-east-1
+    - us-west-1
+    - eu-west-1
+    - ap-southeast-1
   compliance:
-    - "SOC 2 Type II"
-    - "GDPR"
-    - "HIPAA (paid tier)"
+    - SOC 2 Type II
+    - GDPR
+    - HIPAA (paid tier)
   sla:
-    uptime: "99.9%"
-    support_response: "24 hours (paid)"
+    uptime: 99.9%
+    support_response: 24 hours (paid)
   lock_in:
     database_portable: true
     auth_portable: false

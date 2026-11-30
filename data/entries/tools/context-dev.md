@@ -1,141 +1,178 @@
 ---
-schema_version: "1.0.0"
-id: "devtool-context-dev"
-kind: "developer_tool"
-name: "context.dev"
-aliases: ["context dot dev", "contextdev"]
-summary: "Unified web context API for AI agents and LLMs: scraping, crawling, search, brand data, and research with clean Markdown and typed JSON output."
+schema_version: 1.0.0
+id: devtool-context-dev
+kind: developer_tool
+name: context.dev
+aliases:
+  - context dot dev
+  - contextdev
+summary: 'Unified web context API for AI agents and LLMs: scraping, crawling, search, brand data, and research with clean Markdown and typed JSON output.'
 categories:
-  - "research-api"
-  - "web-scraping-api"
-  - "search-as-service"
-  - "startup"
-  - "api-first"
-  - "vc-backed"
-primary_category: "research-api"
+  - research-api
+  - web-scraping-api
+  - search-as-service
+  - startup
+  - api-first
+  - vc-backed
+primary_category: research-api
 links:
-  official_site: "https://www.context.dev"
-  documentation: "https://docs.context.dev"
-  repository: "https://github.com/context-dot-dev"
-  package: "https://npmjs.com/package/context.dev"
-  setup: "https://docs.context.dev/quickstart.md"
-  pricing: "https://www.context.dev/pricing"
-  license: "https://github.com/context-dot-dev/context-go-sdk/v2/blob/main/LICENSE"
-  advisories: "https://github.com/context-dot-dev/context-go-sdk/v2/security/advisories"
-  changelog: "https://docs.context.dev/changelog.md"
+  official_site: 'https://www.context.dev'
+  documentation: 'https://docs.context.dev'
+  repository: 'https://github.com/context-dot-dev'
+  package: 'https://npmjs.com/package/context.dev'
+  setup: 'https://docs.context.dev/quickstart.md'
+  pricing: 'https://www.context.dev/pricing'
+  license: 'https://github.com/context-dot-dev/context-go-sdk/v2/blob/main/LICENSE'
+  advisories: 'https://github.com/context-dot-dev/context-go-sdk/v2/security/advisories'
+  changelog: 'https://docs.context.dev/changelog.md'
 evidence:
-  - id: "ev-context-dev-001"
-    claim: "Context.dev provides web scraping, crawling, search, brand data, and research through one API key."
-    source_url: "https://docs.context.dev"
-    source_type: "official_documentation"
+  - id: ev-context-dev-001
+    claim: 'Context.dev provides web scraping, crawling, search, brand data, and research through one API key.'
+    source_url: 'https://docs.context.dev'
+    source_type: official_documentation
     scope:
-      versions: ["v1"]
-      platforms: ["rest", "typescript", "python", "ruby", "go", "php"]
-      notes: "Unified API for web context and AI agent workflows."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_source"
-    confidence: "high"
-  - id: "ev-context-dev-002"
-    claim: "Context.dev is SOC 2 Type 2 compliant with a public trust center and 99.9% uptime SLA on Enterprise."
-    source_url: "https://trust.context.dev"
-    source_type: "official_documentation"
+      versions:
+        - v1
+      platforms:
+        - rest
+        - typescript
+        - python
+        - ruby
+        - go
+        - php
+      notes: Unified API for web context and AI agent workflows.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_source
+    confidence: high
+  - id: ev-context-dev-002
+    claim: Context.dev is SOC 2 Type 2 compliant with a public trust center and 99.9% uptime SLA on Enterprise.
+    source_url: 'https://trust.context.dev'
+    source_type: official_documentation
     scope:
-      versions: ["all"]
-      platforms: ["all"]
-      notes: "Trust center documents compliance and maturity signals."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_source"
-    confidence: "high"
-  - id: "ev-context-dev-003"
-    claim: "Context.dev SDKs are Apache-2.0 licensed on GitHub."
-    source_url: "https://github.com/context-dot-dev/context-go-sdk/v2/blob/main/LICENSE"
-    source_type: "official_repository"
+      versions:
+        - all
+      platforms:
+        - all
+      notes: Trust center documents compliance and maturity signals.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_source
+    confidence: high
+  - id: ev-context-dev-003
+    claim: Context.dev SDKs are Apache-2.0 licensed on GitHub.
+    source_url: 'https://github.com/context-dot-dev/context-go-sdk/v2/blob/main/LICENSE'
+    source_type: official_repository
     scope:
-      versions: ["v2"]
-      platforms: ["all"]
-      notes: "SDK source code is open source under Apache-2.0."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_repository"
-    confidence: "high"
+      versions:
+        - v2
+      platforms:
+        - all
+      notes: SDK source code is open source under Apache-2.0.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_repository
+    confidence: high
 license:
-  spdx: "Apache-2.0"
-  status: "verified"
-  evidence_ids: ["ev-context-dev-003"]
+  spdx: Apache-2.0
+  status: verified
+  evidence_ids:
+    - ev-context-dev-003
 pricing:
-  summary: "Free tier: 1,000 credits/month. Paid plans from $20/month (Developer) to custom Enterprise."
-  model: "free_tier"
-  source_url: "https://www.context.dev/pricing"
-  checked_at: "2026-11-30"
+  summary: 'Free tier: 1,000 credits/month. Paid plans from $20/month (Developer) to custom Enterprise.'
+  model: free_tier
+  source_url: 'https://www.context.dev/pricing'
+  checked_at: '2026-11-30'
   evidence_ids: []
-  status: "unknown"
+  status: unknown
 lifecycle:
-  status: "active"
-  checked_at: "2026-11-30"
+  status: active
+  checked_at: '2026-11-30'
 profile:
-  languages: ["TypeScript", "Python", "Ruby", "Go", "PHP", "cURL"]
-  runtime: ["Node.js", "Browser", "Deno", "Bun", "Python", "Ruby", "Go", "PHP"]
-  platforms: ["linux", "macos", "windows", "docker"]
+  languages:
+    - TypeScript
+    - Python
+    - Ruby
+    - Go
+    - PHP
+    - cURL
+  runtime:
+    - Node.js
+    - Browser
+    - Deno
+    - Bun
+    - Python
+    - Ruby
+    - Go
+    - PHP
+  platforms:
+    - linux
+    - macos
+    - windows
+    - docker
   capabilities:
-    - statement: "Scrapes any URL into clean Markdown or rendered HTML with JavaScript rendering."
-      evidence_ids: ["ev-context-dev-001"]
-    - statement: "Crawls entire websites for RAG, search, or knowledge-base ingestion."
-      evidence_ids: ["ev-context-dev-001"]
-    - statement: "Provides brand intelligence: logos, colors, company details, EIC industry labels."
-      evidence_ids: ["ev-context-dev-001"]
-    - statement: "Offers MCP server, agent skill, and CLI for AI agent integration."
+    - statement: Scrapes any URL into clean Markdown or rendered HTML with JavaScript rendering.
+      evidence_ids:
+        - ev-context-dev-001
+    - statement: 'Crawls entire websites for RAG, search, or knowledge-base ingestion.'
+      evidence_ids:
+        - ev-context-dev-001
+    - statement: 'Provides brand intelligence: logos, colors, company details, EIC industry labels.'
+      evidence_ids:
+        - ev-context-dev-001
+    - statement: 'Offers MCP server, agent skill, and CLI for AI agent integration.'
       evidence_ids: []
   use_when:
-    - statement: "You need live web context for AI agents without building crawlers."
-      evidence_ids: ["ev-context-dev-001"]
-    - statement: "You need scraping with JavaScript rendering, proxies, and anti-bot bypass included."
-      evidence_ids: ["ev-context-dev-001"]
+    - statement: You need live web context for AI agents without building crawlers.
+      evidence_ids:
+        - ev-context-dev-001
+    - statement: 'You need scraping with JavaScript rendering, proxies, and anti-bot bypass included.'
+      evidence_ids:
+        - ev-context-dev-001
   avoid_when:
-    - statement: "You need self-hosted infrastructure (context.dev is hosted only)."
+    - statement: You need self-hosted infrastructure (context.dev is hosted only).
       evidence_ids: []
   unknowns:
-    - "Long-term pricing stability beyond current plan tiers."
-    - "Self-hosted edition roadmap."
+    - Long-term pricing stability beyond current plan tiers.
+    - Self-hosted edition roadmap.
   compatibility:
-    - target_id: "tool-firecrawl"
-      relation: "alternative_to"
+    - target_id: devtool-firecrawl
+      relation: alternative_to
       version_constraint: null
-      status: "verified"
+      status: verified
       evidence_ids: []
   transports: []
   package:
-    ecosystem: "npm"
-    name: "context.dev"
-    version: "2.x"
+    ecosystem: npm
+    name: context.dev
+    version: 2.x
   permissions:
-    - statement: "Requires network access to api.context.dev endpoints."
+    - statement: Requires network access to api.context.dev endpoints.
       evidence_ids: []
   setup_links:
-    - "https://docs.context.dev/quickstart.md"
+    - 'https://docs.context.dev/quickstart.md'
 api:
-  rest_endpoint: "https://api.context.dev/v1"
+  rest_endpoint: 'https://api.context.dev/v1'
   realtime_endpoint: null
   graphql_endpoint: null
   authentication:
-    - "bearer_token"
+    - bearer_token
   sdk_languages:
-    - "typescript"
-    - "python"
-    - "ruby"
-    - "go"
-    - "php"
+    - typescript
+    - python
+    - ruby
+    - go
+    - php
   cli_commands:
-    - "context dev"
+    - context dev
   rate_limits:
     free_tier:
       requests_per_second: null
       concurrent_connections: 2
-    paid_tier: "custom"
+    paid_tier: custom
   regions: []
   compliance:
-    - "SOC 2 Type 2"
-    - "GDPR"
+    - SOC 2 Type 2
+    - GDPR
   sla:
-    uptime: "99.9%"
+    uptime: 99.9%
     support_response: null
   lock_in:
     database_portable: null

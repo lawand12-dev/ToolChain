@@ -97,12 +97,12 @@ profile:
     - "Pricing stability for high-scale production workloads beyond free tier."
     - "Long-term enterprise support roadmap."
   compatibility:
-    - target_id: "tool-postgresql"
+    - target_id: "lib-postgresql"
       relation: "works_with"
       version_constraint: ">=15"
       status: "verified"
       evidence_ids: ["ev-supabase-001"]
-    - target_id: "tool-next-js"
+    - target_id: "fw-nextjs"
       relation: "works_with"
       version_constraint: ">=14"
       status: "verified"

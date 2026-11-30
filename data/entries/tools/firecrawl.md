@@ -1,105 +1,134 @@
 ---
-schema_version: "1.0.0"
-id: "devtool-firecrawl"
-kind: "developer_tool"
-name: "Firecrawl"
-aliases: ["firecrawl.dev", "firecrawl ai"]
-summary: "Web scraping and data extraction API that turns websites into LLM-ready Markdown and structured data."
+schema_version: 1.0.0
+id: devtool-firecrawl
+kind: developer_tool
+name: Firecrawl
+aliases:
+  - firecrawl.dev
+  - firecrawl ai
+summary: Web scraping and data extraction API that turns websites into LLM-ready Markdown and structured data.
 categories:
-  - "web-scraping-api"
-  - "startup"
-  - "api-first"
-  - "vc-backed"
-primary_category: "web-scraping-api"
+  - web-scraping-api
+  - startup
+  - api-first
+  - vc-backed
+primary_category: web-scraping-api
 links:
-  official_site: "https://www.firecrawl.dev"
-  documentation: "https://docs.firecrawl.dev"
-  repository: "https://github.com/mendableai/firecrawl"
-  package: "https://npmjs.com/package/@mendable/firecrawl"
-  setup: "https://docs.firecrawl.dev"
-  pricing: "https://www.firecrawl.dev/pricing"
-  license: "https://github.com/mendableai/firecrawl/blob/main/LICENSE"
-  advisories: "https://github.com/mendableai/firecrawl/security/advisories"
-  changelog: "https://github.com/mendableai/firecrawl/releases"
+  official_site: 'https://www.firecrawl.dev'
+  documentation: 'https://docs.firecrawl.dev'
+  repository: 'https://github.com/mendableai/firecrawl'
+  package: 'https://npmjs.com/package/@mendable/firecrawl'
+  setup: 'https://docs.firecrawl.dev'
+  pricing: 'https://www.firecrawl.dev/pricing'
+  license: 'https://github.com/mendableai/firecrawl/blob/main/LICENSE'
+  advisories: 'https://github.com/mendableai/firecrawl/security/advisories'
+  changelog: 'https://github.com/mendableai/firecrawl/releases'
 evidence:
-  - id: "ev-firecrawl-001"
-    claim: "Firecrawl crawls websites and converts them to clean Markdown for LLM consumption."
-    source_url: "https://docs.firecrawl.dev"
-    source_type: "official_documentation"
+  - id: ev-firecrawl-001
+    claim: Firecrawl crawls websites and converts them to clean Markdown for LLM consumption.
+    source_url: 'https://docs.firecrawl.dev'
+    source_type: official_documentation
     scope:
-      versions: ["v1", "v2"]
-      platforms: ["rest", "typescript", "python"]
-      notes: "Official docs describe Firecrawl as LLM-ready web scraping."
-    observed_at: "2026-11-30"
-    verification: "verified_from_official_source"
-    confidence: "high"
+      versions:
+        - v1
+        - v2
+      platforms:
+        - rest
+        - typescript
+        - python
+      notes: Official docs describe Firecrawl as LLM-ready web scraping.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_source
+    confidence: high
+  - id: ev-firecrawl-002
+    claim: MIT license is present in the upstream repository.
+    source_url: 'https://github.com/mendableai/firecrawl/blob/main/LICENSE'
+    source_type: official_repository
+    scope:
+      notes: License file in the offstream repository.
+    observed_at: '2026-11-30'
+    verification: verified_from_official_repository
+    confidence: high
 license:
-  spdx: "MIT"
-  status: "verified"
-  evidence_ids: ["ev-firecrawl-002"]
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-firecrawl-002
 pricing:
-  summary: "Free tier available; paid plans based on credits and concurrency."
-  model: "free_tier"
-  status: "unknown"
-  source_url: "https://www.firecrawl.dev/pricing"
-  checked_at: "2026-11-30"
+  summary: Free tier available; paid plans based on credits and concurrency.
+  model: free_tier
+  status: unknown
+  source_url: 'https://www.firecrawl.dev/pricing'
+  checked_at: '2026-11-30'
   evidence_ids: []
 lifecycle:
-  status: "active"
-  checked_at: "2026-11-30"
+  status: active
+  checked_at: '2026-11-30'
 profile:
-  languages: ["TypeScript", "Python", "cURL"]
-  runtime: ["Node.js", "Browser", "Python"]
-  platforms: ["linux", "macos", "windows", "docker"]
+  languages:
+    - TypeScript
+    - Python
+    - cURL
+  runtime:
+    - Node.js
+    - Browser
+    - Python
+  platforms:
+    - linux
+    - macos
+    - windows
+    - docker
   capabilities:
-    - statement: "Crawls websites and converts to clean Markdown for LLM consumption."
-      evidence_ids: ["ev-firecrawl-001"]
-    - statement: "Extracts structured data from websites using natural language prompts."
+    - statement: Crawls websites and converts to clean Markdown for LLM consumption.
+      evidence_ids:
+        - ev-firecrawl-001
+    - statement: Extracts structured data from websites using natural language prompts.
       evidence_ids: []
-    - statement: "Handles JavaScript rendering, proxies, and anti-bot bypass."
+    - statement: 'Handles JavaScript rendering, proxies, and anti-bot bypass.'
       evidence_ids: []
   use_when:
-    - statement: "You need LLM-ready Markdown from websites for RAG or agents."
-      evidence_ids: ["ev-firecrawl-001"]
-    - statement: "You need structured data extraction from dynamic websites."
+    - statement: You need LLM-ready Markdown from websites for RAG or agents.
+      evidence_ids:
+        - ev-firecrawl-001
+    - statement: You need structured data extraction from dynamic websites.
       evidence_ids: []
   avoid_when:
-    - statement: "You need self-hosted scraping infrastructure."
+    - statement: You need self-hosted scraping infrastructure.
       evidence_ids: []
   unknowns:
-    - "Long-term pricing stability at enterprise scale."
+    - Long-term pricing stability at enterprise scale.
   compatibility:
-    - target_id: "devtool-context-dev"
-      relation: "alternative_to"
+    - target_id: devtool-context-dev
+      relation: alternative_to
       version_constraint: null
-      status: "verified"
+      status: verified
       evidence_ids: []
   transports: []
   package:
-    ecosystem: "npm"
-    name: "@mendable/firecrawl"
-    version: "1.x"
+    ecosystem: npm
+    name: '@mendable/firecrawl'
+    version: 1.x
   permissions:
-    - statement: "Requires network access to firecrawl API endpoints."
+    - statement: Requires network access to firecrawl API endpoints.
       evidence_ids: []
   setup_links:
-    - "https://docs.firecrawl.dev"
+    - 'https://docs.firecrawl.dev'
 api:
-  rest_endpoint: "https://api.firecrawl.dev/v1"
+  rest_endpoint: 'https://api.firecrawl.dev/v1'
   realtime_endpoint: null
   graphql_endpoint: null
   authentication:
-    - "bearer_token"
+    - bearer_token
   sdk_languages:
-    - "typescript"
-    - "python"
+    - typescript
+    - python
   cli_commands:
-    - "firecrawl"
+    - firecrawl
   rate_limits:
     free_tier:
       requests_per_second: null
       concurrent_connections: null
-    paid_tier: "custom"
+    paid_tier: custom
   regions: []
   compliance: []
   sla:
