@@ -1,4 +1,4 @@
-import type { CatalogRecord, ScoredRecord, SearchFilters } from './types';
+import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types";
 
 function tokenize(q: string): string[] {
   return q
@@ -9,7 +9,7 @@ function tokenize(q: string): string[] {
 
 /** Deterministic relevance for ORDERING only — never surfaced as a quality score. */
 export function rankResources(records: CatalogRecord[], query: string | undefined): ScoredRecord[] {
-  const tokens = tokenize(query ?? '');
+  const tokens = tokenize(query ?? "");
 
   const scored: ScoredRecord[] = records.map((record) => {
     const matched: string[] = [];
@@ -21,7 +21,7 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
     const id = record.id.toLowerCase();
     const aliases = (record.aliases ?? []).map((a) => a.toLowerCase());
     const cats = record.categories.map((c) => c.toLowerCase());
-    const body = (record._body ?? '').toLowerCase();
+    const body = (record._body ?? "").toLowerCase();
 
     if (tokens.length === 0) {
       // no query: stable alphabetical ordering, relevance neutral
@@ -31,36 +31,37 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
     for (const t of tokens) {
       if (name.includes(t)) {
         relevance += 8;
-        matched.push('name matches "' + t + '"');
-        matchedFields.push('name');
+        matched.push(`name matches "${t}"`);
+        matchedFields.push("name");
       }
       if (aliases.some((a) => a.includes(t))) {
         relevance += 5;
-        matched.push('alias matches "' + t + '"');
-        matchedFields.push('aliases');
+        matched.push(`alias matches "${t}"`);
+        matchedFields.push("aliases");
       }
       if (id.includes(t)) {
         relevance += 4;
-        matchedFields.push('id');
+        matchedFields.push("id");
       }
       if (cats.some((c) => c.includes(t))) {
         relevance += 3;
-        matched.push('category "' + t + '"');
-        matchedFields.push('categories');
+        matched.push(`category "${t}"`);
+        matchedFields.push("categories");
       }
       if (summary.includes(t)) {
         relevance += 2;
-        matchedFields.push('summary');
+        matchedFields.push("summary");
       }
       if (body.includes(t)) {
         relevance += 1;
-        matchedFields.push('body');
+        matchedFields.push("body");
       }
     }
 
     // freshness tie-breaker (small, never a quality score)
-    if (record.lifecycle.status === 'active') relevance += 0.5;
-    if (record.lifecycle.status === 'deprecated' || record.lifecycle.status === 'unavailable') relevance -= 1;
+    if (record.lifecycle.status === "active") relevance += 0.5;
+    if (record.lifecycle.status === "deprecated" || record.lifecycle.status === "unavailable")
+      relevance -= 1;
 
     // de-dupe reasons
     const uniqMatched = [...new Set(matched)];

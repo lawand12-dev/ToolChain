@@ -12,11 +12,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ai-agents/catalog-schema": "workspace:*"
+    "@ai-agents/catalog-schema": "*"
   },
   "devDependencies": {
     "typescript": "^5.0.0",
-    "vitest": "^2.0.0",
-    "zod": "^3.0.0"
+    "vitest": "^2.0.0"
   }
 }

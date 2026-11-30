@@ -1,4 +1,4 @@
-import type { CatalogRecord, Kind } from '../../catalog-schema/src';
+import type { CatalogRecord, Kind } from "@ai-agents/catalog-schema";
 
 export type { CatalogRecord, Kind };
 
@@ -12,7 +12,7 @@ export type SearchFilters = {
   licenseSpdx?: string;
   selfHostable?: boolean;
   openSource?: boolean;
-  lifecycle?: CatalogRecord['lifecycle']['status'][];
+  lifecycle?: CatalogRecord["lifecycle"]["status"][];
   limit?: number;
 };
 

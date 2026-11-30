@@ -1,4 +1,4 @@
-import type { CatalogRecord, SearchFilters } from './types';
+import type { CatalogRecord, SearchFilters } from "./types";
 
 function eqCI(a: string, b: string): boolean {
   return a.toLowerCase() === b.toLowerCase();
@@ -36,13 +36,14 @@ export function filterResources(records: CatalogRecord[], filters: SearchFilters
     }
 
     if (filters.openSource === true) {
-      const spdx = (r.license?.spdx ?? '').toLowerCase();
-      const open = r.categories.includes('open-source') || spdx !== '' && !spdx.includes('proprietary');
-      if (!open || r.license?.status !== 'verified') return false;
+      const spdx = (r.license?.spdx ?? "").toLowerCase();
+      const open =
+        r.categories.includes("open-source") || (spdx !== "" && !spdx.includes("proprietary"));
+      if (!open || r.license?.status !== "verified") return false;
     }
 
     if (filters.selfHostable === true) {
-      if (!r.categories.includes('self-hostable')) return false;
+      if (!r.categories.includes("self-hostable")) return false;
     }
 
     if (filters.lifecycle && filters.lifecycle.length > 0) {

@@ -1,4 +1,4 @@
-import type { CatalogRecord } from '../../catalog-schema/src';
+import type { CatalogRecord } from "@ai-agents/catalog-schema";
 
 /** SQL schema for the generated SQLite snapshot. */
 export const SCHEMA_SQL = `
@@ -54,20 +54,16 @@ CREATE INDEX IF NOT EXISTS idx_categories ON categories(category);
 CREATE INDEX IF NOT EXISTS idx_evidence_resource ON evidence(resource_id);
 CREATE INDEX IF NOT EXISTS idx_compat_target ON compatibility(target_id);
 
-CREATE VIRTUAL TABLE IF NOT EXISTS resources_fts USING fts5(
-  name, summary, body, categories,
-  content='resources',
-  content_rowid='rowid'
-);
+CREATE VIRTUAL TABLE IF NOT EXISTS resources_fts USING fts5(name, summary, body, categories);
 `.trim();
 
 function sqlString(v: string | null | undefined): string {
-  if (v === null || v === undefined) return 'NULL';
-  return "'" + v.replace(/'/g, "''") + "'";
+  if (v === null || v === undefined) return "NULL";
+  return `'${v.replace(/'/g, "''")}'`;
 }
 
 function sqlStringOrNull(v: string | null | undefined): string {
-  if (v === null || v === undefined || v === '') return 'NULL';
+  if (v === null || v === undefined || v === "") return "NULL";
   return sqlString(v);
 }
 
@@ -75,74 +71,79 @@ function sqlStringOrNull(v: string | null | undefined): string {
 export function insertsForRecord(r: CatalogRecord): string[] {
   const out: string[] = [];
   out.push(
-    `INSERT INTO resources (id, kind, name, summary, primary_category, lifecycle_status, lifecycle_checked_at, license_spdx, pricing_model, official_site, documentation, body, json) VALUES (` +
-      [
-        sqlString(r.id),
-        sqlString(r.kind),
-        sqlString(r.name),
-        sqlString(r.summary),
-        sqlStringOrNull(r.primary_category ?? null),
-        sqlString(r.lifecycle.status),
-        sqlString(r.lifecycle.checked_at),
-        sqlStringOrNull(r.license?.spdx ?? null),
-        sqlStringOrNull(r.pricing?.model ?? null),
-        sqlStringOrNull(r.links.official_site ?? null),
-        sqlStringOrNull(r.links.documentation ?? null),
-        sqlString(r._body ?? ''),
-        sqlString(JSON.stringify(r)),
-      ].join(', ') +
-      ');',
+    `INSERT INTO resources (id, kind, name, summary, primary_category, lifecycle_status, lifecycle_checked_at, license_spdx, pricing_model, official_site, documentation, body, json) VALUES (${[
+      sqlString(r.id),
+      sqlString(r.kind),
+      sqlString(r.name),
+      sqlString(r.summary),
+      sqlStringOrNull(r.primary_category ?? null),
+      sqlString(r.lifecycle.status),
+      sqlString(r.lifecycle.checked_at),
+      sqlStringOrNull(r.license?.spdx ?? null),
+      sqlStringOrNull(r.pricing?.model ?? null),
+      sqlStringOrNull(r.links.official_site ?? null),
+      sqlStringOrNull(r.links.documentation ?? null),
+      sqlString(r._body ?? ""),
+      sqlString(JSON.stringify(r)),
+    ].join(", ")});`,
   );
 
   for (const c of r.categories) {
-    out.push(`INSERT INTO categories (resource_id, category) VALUES (${sqlString(r.id)}, ${sqlString(c)});`);
+    out.push(
+      `INSERT INTO categories (resource_id, category) VALUES (${sqlString(r.id)}, ${sqlString(c)});`,
+    );
   }
 
   for (const ev of r.evidence) {
     out.push(
-      `INSERT INTO evidence (id, resource_id, claim, source_url, source_type, observed_at, verification, confidence, json) VALUES (` +
-        [
-          sqlString(ev.id),
-          sqlString(r.id),
-          sqlString(ev.claim),
-          sqlString(ev.source_url),
-          sqlString(ev.source_type),
-          sqlString(ev.observed_at),
-          sqlString(ev.verification),
-          sqlString(ev.confidence),
-          sqlString(JSON.stringify(ev)),
-        ].join(', ') +
-        ');',
+      `INSERT INTO evidence (id, resource_id, claim, source_url, source_type, observed_at, verification, confidence, json) VALUES (${[
+        sqlString(ev.id),
+        sqlString(r.id),
+        sqlString(ev.claim),
+        sqlString(ev.source_url),
+        sqlString(ev.source_type),
+        sqlString(ev.observed_at),
+        sqlString(ev.verification),
+        sqlString(ev.confidence),
+        sqlString(JSON.stringify(ev)),
+      ].join(", ")});`,
     );
   }
 
   for (const comp of r.profile?.compatibility ?? []) {
     out.push(
-      `INSERT INTO compatibility (resource_id, target_id, relation, status, version_constraint, conditions) VALUES (` +
-        [
-          sqlString(r.id),
-          sqlString(comp.target_id),
-          sqlString(comp.relation),
-          sqlString(comp.status),
-          sqlStringOrNull(comp.version_constraint ?? null),
-          sqlStringOrNull(comp.conditions ?? null),
-        ].join(', ') +
-        ');',
+      `INSERT INTO compatibility (resource_id, target_id, relation, status, version_constraint, conditions) VALUES (${[
+        sqlString(r.id),
+        sqlString(comp.target_id),
+        sqlString(comp.relation),
+        sqlString(comp.status),
+        sqlStringOrNull(comp.version_constraint ?? null),
+        sqlStringOrNull(comp.conditions ?? null),
+      ].join(", ")});`,
     );
   }
 
   for (const s of r._sections ?? []) {
-    out.push(`INSERT INTO sections (resource_id, name, body) VALUES (${sqlString(r.id)}, ${sqlString(s.name)}, ${sqlString(s.body)});`);
+    out.push(
+      `INSERT INTO sections (resource_id, name, body) VALUES (${sqlString(r.id)}, ${sqlString(s.name)}, ${sqlString(s.body)});`,
+    );
   }
 
   return out;
 }
 
+/** SQL to populate the FTS5 index from resources + categories (run after inserts). */
+export const FTS_POPULATE_SQL =
+  "INSERT INTO resources_fts(rowid, name, summary, body, categories) " +
+  "SELECT r.rowid, r.name, r.summary, r.body, " +
+  "COALESCE((SELECT group_concat(c.category, ' ') FROM categories c WHERE c.resource_id = r.id), '') FROM resources r;";
+
 /** Build a full .sql dump. */
 export function buildSqlDump(records: CatalogRecord[]): string {
-  const lines = ['PRAGMA foreign_keys = ON;', SCHEMA_SQL, ''];
+  const lines = ["PRAGMA foreign_keys = ON;", SCHEMA_SQL, ""];
   for (const r of records) {
     lines.push(...insertsForRecord(r));
   }
-  return lines.join('\n') + '\n';
+  lines.push(FTS_POPULATE_SQL);
+  return `${lines.join("\n")}\n`;
 }
