@@ -77,6 +77,11 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - Search no longer returns unrelated catalog-order records when a query has no matches; the
   CLI, MCP server, and local web API now return an empty result set
 - One-letter queries no longer match every document as a substring
+- The remote Streamable HTTP MCP server (`/api/mcp`) now returns the same discovery-card
+  payload and `total`/`returned`/`has_more` metadata as the offline stdio server; it
+  previously reported `total` equal to `returned` and omitted most card fields
+- Both MCP transports now read their advertised version from `package.json`, so the
+  `initialize` handshake no longer reports the stale `2.0.0`
 
 ## [0.1.0] - 2026-11-30
 
