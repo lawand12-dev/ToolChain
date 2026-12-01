@@ -252,6 +252,7 @@ that add claims without sources are not merged.
 - Commit messages follow [Conventional Commits](COMMIT_CONVENTION.md).
 - Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` before opening a PR.
 - Report security issues privately — see [`SECURITY.md`](SECURITY.md).
+- Participation is covered by the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## License
 
