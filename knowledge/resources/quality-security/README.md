@@ -12,9 +12,22 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Vitest](./testing-frameworks/vitest.md) | `tech:vitest` | `developer_tool` | `5.1.2` | `MIT` | active (verified) | Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API. |
 
+## Browser, E2E & Load Testing (`browser-e2e-testing/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Playwright](./browser-e2e-testing/playwright.md) | `tech:playwright` | `framework` | `1.65.1` | `Apache-2.0` | active (verified) | Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer. |
+
 ## Linting & Formatting (`linting-formatting/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Biome](./linting-formatting/biome.md) | `tech:biome` | `developer_tool` | `2.6.9` | `MIT OR Apache-2.0` | active (verified) | Fast Rust-based formatter and linter for JavaScript, TypeScript, JSX, JSON, and CSS replacing Prettier and ESLint in one binary. |
+| [Ruff](./linting-formatting/ruff.md) | `tech:ruff` | `developer_tool` | `0.17.3` | `MIT` | active (verified) | Extremely fast Rust-implemented Python linter and code formatter replacing Flake8, Black, isort, pyupgrade, and dozens of plugins in a single binary. |
+
+## Supply-Chain Security (`supply-chain-security/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [OSV-Scanner](./supply-chain-security/osv-scanner.md) | `tech:osv-scanner` | `developer_tool` | `2.6.0` | `Apache-2.0` | active (verified) | Google's open-source vulnerability scanner matching lockfiles, SBOMs, Git commits, and container images against the distributed OSV.dev advisory database. |
 

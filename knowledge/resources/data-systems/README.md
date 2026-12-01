@@ -13,11 +13,30 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | [PostgreSQL](./relational-databases/postgresql.md) | `tech:postgresql` | `database_engine` | `19.x` | `PostgreSQL` | active (verified) | Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem. |
 | [SQLite](./relational-databases/sqlite.md) | `tech:sqlite` | `database_engine` | `3.54.1` | `blessing` | active (verified) | Self-contained, serverless, public-domain embedded ACID SQL database engine with built-in FTS5 full-text search and single-file storage. |
 
+## NoSQL & Analytical Databases (`nosql-databases/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [ClickHouse](./nosql-databases/clickhouse.md) | `tech:clickhouse` | `database_engine` | `26.11.6.4` | `Apache-2.0` | active (verified) | Open-source distributed columnar OLAP database engineered for real-time analytical queries, observability telemetry, and high-throughput append-only ingestion. |
+| [DuckDB](./nosql-databases/duckdb.md) | `tech:duckdb` | `database_engine` | `2.0.0` | `MIT` | active (verified) | In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage. |
+
 ## Vector Databases (`vector-databases/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Qdrant](./vector-databases/qdrant.md) | `tech:qdrant` | `database_engine` | `1.20.2` | `Apache-2.0` | active (verified) | Open-source Rust vector similarity search engine supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval. |
+
+## Search Engines (`search-engines/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Meilisearch](./search-engines/meilisearch.md) | `tech:meilisearch` | `database_engine` | `1.56.1` | `MIT` | active (verified) | MIT-licensed Rust full-text and hybrid vector search engine delivering typo-tolerant, faceted, search-as-you-type queries out of the box. |
+
+## Caching & Key-Value (`caching-kv/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Valkey](./caching-kv/valkey.md) | `tech:valkey` | `database_engine` | `9.2.0` | `BSD-3-Clause` | active (verified) | Linux Foundation BSD-3-Clause in-memory key-value data store forked from Redis 7.2.4, providing sub-millisecond caching, pub/sub, streams, and cluster sharding. |
 
 ## ORMs & Query Builders (`orms-query-builders/`)
 
@@ -25,4 +44,10 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Drizzle ORM](./orms-query-builders/drizzle-orm.md) | `tech:drizzle-orm` | `library` | `0.45.4` | `Apache-2.0` | active (verified) | Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility. |
 | [Prisma ORM](./orms-query-builders/prisma.md) | `tech:prisma` | `library` | `7.10.1` | `Apache-2.0` | active (verified) | Schema-first TypeScript ORM featuring declarative Prisma Schema Language, generated type-safe client queries, and automated SQL migrations. |
+
+## Messaging & Data Pipelines (`messaging-pipelines/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Temporal](./messaging-pipelines/temporal.md) | `tech:temporal` | `framework` | `1.29.x` | `MIT` | active (verified) | Open-source durable execution platform and workflow framework that preserves long-running application state across crashes, retries, and deployments. |
 

@@ -11,6 +11,13 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Ollama](./inference-engines/ollama.md) | `tech:ollama` | `developer_tool` | `0.40.19` | `MIT` | active (verified) | Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs. |
+| [vLLM](./inference-engines/vllm.md) | `tech:vllm` | `runtime_toolchain` | `0.33.0` | `Apache-2.0` | active (verified) | High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API. |
+
+## AI SDKs & ML Frameworks (`ai-sdks-frameworks/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Vercel AI SDK](./ai-sdks-frameworks/vercel-ai-sdk.md) | `tech:vercel-ai-sdk` | `library` | `7.0.0` | `Apache-2.0` | active (verified) | Open-source TypeScript toolkit providing a unified provider API for LLM text generation, structured outputs, tool calling, and streaming UI hooks. |
 
 ## RAG & Web Context Retrieval (`rag-retrieval/`)
 
@@ -18,4 +25,10 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [context.dev](./rag-retrieval/context-dev.md) | `tech:context-dev` | `cloud_service` | `v1 API / v2 SDKs` | `Apache-2.0` | active (verified) | Unified hosted web context API for AI agents and LLMs providing scraping, crawling, web search, brand intelligence, and structured Markdown/JSON output. |
 | [Firecrawl](./rag-retrieval/firecrawl.md) | `tech:firecrawl` | `cloud_service` | `v1/v2 API` | `AGPL-3.0` | active (verified) | Web scraping and crawling API that converts websites into clean LLM-ready Markdown and schema-validated JSON. |
+
+## AI Evaluation & Observability (`ai-evaluation-observability/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Langfuse](./ai-evaluation-observability/langfuse.md) | `tech:langfuse` | `developer_tool` | `3.x` | `MIT` | active (verified) | Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost. |
 

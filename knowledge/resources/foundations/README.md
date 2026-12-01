@@ -10,17 +10,34 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Go](./languages/go.md) | `tech:go` | `language` | `1.27.4` | `BSD-3-Clause` | active (verified) | Statically typed, compiled language designed for concurrent network services and infrastructure tooling with goroutines, channels, fast compilation, and static binaries. |
+| [Python](./languages/python.md) | `tech:python` | `language` | `3.15.0` | `Python-2.0` | active (verified) | High-level, dynamically typed general-purpose language with a broad standard library and dominant ecosystems in backend APIs, data engineering, automation, and AI/ML. |
 | [Rust](./languages/rust.md) | `tech:rust` | `language` | `1.100.1` | `MIT OR Apache-2.0` | active (verified) | Compiled systems programming language enforcing compile-time memory safety and thread safety via ownership and borrowing without a garbage collector. |
+| [TypeScript](./languages/typescript.md) | `tech:typescript` | `language` | `7.0.2` | `Apache-2.0` | active (verified) | Statically typed superset of JavaScript adding structural type checking, interfaces, generics, and type-guided refactoring that compiles to standard JavaScript. |
 
 ## Execution Runtimes (`runtimes/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Bun](./runtimes/bun.md) | `tech:bun` | `runtime_toolchain` | `1.4.5` | `MIT` | active (verified) | All-in-one JavaScript and TypeScript runtime built on JavaScriptCore and Zig, bundling a package manager, bundler, and test runner. |
+| [Node.js](./runtimes/nodejs.md) | `tech:nodejs` | `runtime_toolchain` | `26.7.0` | `MIT` | active (verified) | Cross-platform JavaScript runtime built on Chrome's V8 engine and libuv, providing event-driven non-blocking I/O, built-in test runner, and predictable LTS release lines. |
+
+## Package Managers (`package-managers/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [pnpm](./package-managers/pnpm.md) | `tech:pnpm` | `runtime_toolchain` | `12.23.0` | `MIT` | active (verified) | Disk-efficient Node.js package manager using a global content-addressable store, hard links, strict non-flat node_modules isolation, and native monorepo workspaces. |
+| [uv](./package-managers/uv.md) | `tech:uv` | `runtime_toolchain` | `0.13.6` | `MIT OR Apache-2.0` | active (verified) | Fast Rust-based Python package and project manager replacing pip, pip-tools, pipx, pyenv, and virtualenv with universal cross-platform lockfiles and managed Python installs. |
 
 ## Build Systems & Bundlers (`build-systems/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Vite](./build-systems/vite.md) | `tech:vite` | `runtime_toolchain` | `8.4.0` | `MIT` | active (verified) | Frontend build tool and dev server offering instant native ESM Hot Module Replacement and optimized production bundling. |
+
+## Monorepo & Task Runners (`monorepo-task-runners/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Turborepo](./monorepo-task-runners/turborepo.md) | `tech:turborepo` | `runtime_toolchain` | `2.11.9` | `MIT` | active (verified) | High-performance Rust build system and task orchestrator for JavaScript and TypeScript monorepos with content-hashed local and remote caching. |
 

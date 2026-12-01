@@ -86,6 +86,152 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "analytics-and-search-data-stack",
+    "title": "Analytics, Search & Caching Data Stack",
+    "collection_type": "use_case",
+    "summary": "Complementary data engines combining PostgreSQL for OLTP, DuckDB and ClickHouse for OLAP, Valkey for caching, and Meilisearch for typo-tolerant search.",
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-01",
+    "members": [
+      {
+        "id": "tech:postgresql",
+        "role": "Primary ACID system of record for transactional workloads."
+      },
+      {
+        "id": "tech:duckdb",
+        "role": "In-process columnar analytical engine for Parquet, local BI, and CI data checks."
+      },
+      {
+        "id": "tech:clickhouse",
+        "role": "Distributed real-time OLAP engine for high-volume event and log analytics."
+      },
+      {
+        "id": "tech:valkey",
+        "role": "Open-source BSD-3-Clause in-memory cache and rate-limit store."
+      },
+      {
+        "id": "tech:meilisearch",
+        "role": "Fast typo-tolerant full-text and hybrid search engine for user-facing catalogs."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:postgresql",
+        "role": "Primary ACID system of record for transactional workloads.",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md"
+      },
+      {
+        "id": "tech:duckdb",
+        "role": "In-process columnar analytical engine for Parquet, local BI, and CI data checks.",
+        "name": "DuckDB",
+        "kind": "database_engine",
+        "summary": "In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage.",
+        "path": "knowledge/resources/data-systems/nosql-databases/duckdb.md"
+      },
+      {
+        "id": "tech:clickhouse",
+        "role": "Distributed real-time OLAP engine for high-volume event and log analytics.",
+        "name": "ClickHouse",
+        "kind": "database_engine",
+        "summary": "Open-source distributed columnar OLAP database engineered for real-time analytical queries, observability telemetry, and high-throughput append-only ingestion.",
+        "path": "knowledge/resources/data-systems/nosql-databases/clickhouse.md"
+      },
+      {
+        "id": "tech:valkey",
+        "role": "Open-source BSD-3-Clause in-memory cache and rate-limit store.",
+        "name": "Valkey",
+        "kind": "database_engine",
+        "summary": "Linux Foundation BSD-3-Clause in-memory key-value data store forked from Redis 7.2.4, providing sub-millisecond caching, pub/sub, streams, and cluster sharding.",
+        "path": "knowledge/resources/data-systems/caching-kv/valkey.md"
+      },
+      {
+        "id": "tech:meilisearch",
+        "role": "Fast typo-tolerant full-text and hybrid search engine for user-facing catalogs.",
+        "name": "Meilisearch",
+        "kind": "database_engine",
+        "summary": "MIT-licensed Rust full-text and hybrid vector search engine delivering typo-tolerant, faceted, search-as-you-type queries out of the box.",
+        "path": "knowledge/resources/data-systems/search-engines/meilisearch.md"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "ci-quality-and-supply-chain-gate",
+    "title": "CI Quality, E2E & Supply-Chain Security Gate",
+    "collection_type": "use_case",
+    "summary": "Automated verification pipeline combining Biome, Vitest, Playwright, OSV-Scanner, and Turborepo for fast deterministic CI gates.",
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-01",
+    "members": [
+      {
+        "id": "tech:turborepo",
+        "role": "Content-hashed monorepo task graph and remote build cache."
+      },
+      {
+        "id": "tech:biome",
+        "role": "Single-binary linter and formatter for TypeScript, JS, JSON, and CSS."
+      },
+      {
+        "id": "tech:vitest",
+        "role": "Fast unit and integration test runner aligned with Vite."
+      },
+      {
+        "id": "tech:playwright",
+        "role": "Cross-browser end-to-end verification across Chromium, Firefox, and WebKit."
+      },
+      {
+        "id": "tech:osv-scanner",
+        "role": "Lockfile and container vulnerability scanner backed by OSV advisories."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:turborepo",
+        "role": "Content-hashed monorepo task graph and remote build cache.",
+        "name": "Turborepo",
+        "kind": "runtime_toolchain",
+        "summary": "High-performance Rust build system and task orchestrator for JavaScript and TypeScript monorepos with content-hashed local and remote caching.",
+        "path": "knowledge/resources/foundations/monorepo-task-runners/turborepo.md"
+      },
+      {
+        "id": "tech:biome",
+        "role": "Single-binary linter and formatter for TypeScript, JS, JSON, and CSS.",
+        "name": "Biome",
+        "kind": "developer_tool",
+        "summary": "Fast Rust-based formatter and linter for JavaScript, TypeScript, JSX, JSON, and CSS replacing Prettier and ESLint in one binary.",
+        "path": "knowledge/resources/quality-security/linting-formatting/biome.md"
+      },
+      {
+        "id": "tech:vitest",
+        "role": "Fast unit and integration test runner aligned with Vite.",
+        "name": "Vitest",
+        "kind": "developer_tool",
+        "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
+        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md"
+      },
+      {
+        "id": "tech:playwright",
+        "role": "Cross-browser end-to-end verification across Chromium, Firefox, and WebKit.",
+        "name": "Playwright",
+        "kind": "framework",
+        "summary": "Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer.",
+        "path": "knowledge/resources/quality-security/browser-e2e-testing/playwright.md"
+      },
+      {
+        "id": "tech:osv-scanner",
+        "role": "Lockfile and container vulnerability scanner backed by OSV advisories.",
+        "name": "OSV-Scanner",
+        "kind": "developer_tool",
+        "summary": "Google's open-source vulnerability scanner matching lockfiles, SBOMs, Git commits, and container images against the distributed OSV.dev advisory database.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/osv-scanner.md"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "local-first-developer-toolkit",
     "title": "Local-First Fast Developer Toolkit",
     "collection_type": "use_case",
@@ -227,6 +373,176 @@
         "kind": "runtime_toolchain",
         "summary": "All-in-one JavaScript and TypeScript runtime built on JavaScriptCore and Zig, bundling a package manager, bundler, and test runner.",
         "path": "knowledge/resources/foundations/runtimes/bun.md"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "python-ai-agent-backend",
+    "title": "Python AI Agent & API Reference Stack",
+    "collection_type": "reference_stack",
+    "summary": "Modern Python backend and stateful agent stack pairing uv, Ruff, FastAPI, PydanticAI, Langfuse, and PostgreSQL.",
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-01",
+    "members": [
+      {
+        "id": "tech:python",
+        "role": "Core runtime language for AI orchestration and backend APIs."
+      },
+      {
+        "id": "tech:uv",
+        "role": "Fast Rust-based Python dependency, virtualenv, and project manager."
+      },
+      {
+        "id": "tech:ruff",
+        "role": "Unified linter and formatter replacing flake8, isort, and black."
+      },
+      {
+        "id": "tech:fastapi",
+        "role": "Typed async HTTP framework with automatic OpenAPI generation."
+      },
+      {
+        "id": "tech:pydantic-ai",
+        "role": "Type-safe Python agent loop and structured tool-calling framework."
+      },
+      {
+        "id": "tech:langfuse",
+        "role": "Open-source tracing, prompt versioning, and evaluation telemetry."
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Transactional persistence for users, state checkpoints, and audit logs."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:python",
+        "role": "Core runtime language for AI orchestration and backend APIs.",
+        "name": "Python",
+        "kind": "language",
+        "summary": "High-level, dynamically typed general-purpose language with a broad standard library and dominant ecosystems in backend APIs, data engineering, automation, and AI/ML.",
+        "path": "knowledge/resources/foundations/languages/python.md"
+      },
+      {
+        "id": "tech:uv",
+        "role": "Fast Rust-based Python dependency, virtualenv, and project manager.",
+        "name": "uv",
+        "kind": "runtime_toolchain",
+        "summary": "Fast Rust-based Python package and project manager replacing pip, pip-tools, pipx, pyenv, and virtualenv with universal cross-platform lockfiles and managed Python installs.",
+        "path": "knowledge/resources/foundations/package-managers/uv.md"
+      },
+      {
+        "id": "tech:ruff",
+        "role": "Unified linter and formatter replacing flake8, isort, and black.",
+        "name": "Ruff",
+        "kind": "developer_tool",
+        "summary": "Extremely fast Rust-implemented Python linter and code formatter replacing Flake8, Black, isort, pyupgrade, and dozens of plugins in a single binary.",
+        "path": "knowledge/resources/quality-security/linting-formatting/ruff.md"
+      },
+      {
+        "id": "tech:fastapi",
+        "role": "Typed async HTTP framework with automatic OpenAPI generation.",
+        "name": "FastAPI",
+        "kind": "framework",
+        "summary": "Modern async Python ASGI web framework built on Starlette and Pydantic that derives request validation, dependency injection, and OpenAPI schemas from Python type hints.",
+        "path": "knowledge/resources/application-engineering/backend-frameworks/fastapi.md"
+      },
+      {
+        "id": "tech:pydantic-ai",
+        "role": "Type-safe Python agent loop and structured tool-calling framework.",
+        "name": "PydanticAI",
+        "kind": "framework",
+        "summary": "MIT-licensed Python agent framework from the Pydantic team bringing strict type safety, validated structured outputs, dependency injection, and OpenTelemetry tracing.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/pydantic-ai.md"
+      },
+      {
+        "id": "tech:langfuse",
+        "role": "Open-source tracing, prompt versioning, and evaluation telemetry.",
+        "name": "Langfuse",
+        "kind": "developer_tool",
+        "summary": "Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/langfuse.md"
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Transactional persistence for users, state checkpoints, and audit logs.",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "self-hosted-infra-and-observability",
+    "title": "Self-Hosted Infrastructure & Telemetry Stack",
+    "collection_type": "reference_stack",
+    "summary": "Vendor-neutral deployment and observability primitives using OpenTofu, Docker, Caddy, Temporal, and OpenTelemetry.",
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-01",
+    "members": [
+      {
+        "id": "tech:opentofu",
+        "role": "Open-source MPL-2.0 Infrastructure as Code provisioning engine."
+      },
+      {
+        "id": "tech:docker",
+        "role": "OCI container build and runtime packaging for portable services."
+      },
+      {
+        "id": "tech:caddy",
+        "role": "Reverse proxy and static server with automatic ACME HTTPS."
+      },
+      {
+        "id": "tech:temporal",
+        "role": "Durable workflow execution engine for retries, timers, and sagas."
+      },
+      {
+        "id": "tech:opentelemetry",
+        "role": "Vendor-neutral traces, metrics, and logs instrumentation standard."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:opentofu",
+        "role": "Open-source MPL-2.0 Infrastructure as Code provisioning engine.",
+        "name": "OpenTofu",
+        "kind": "developer_tool",
+        "summary": "Linux Foundation open-source Infrastructure as Code CLI forked from Terraform with HCL compatibility, native state encryption, and community provider registry.",
+        "path": "knowledge/resources/infrastructure-ops/iac-provisioning/opentofu.md"
+      },
+      {
+        "id": "tech:docker",
+        "role": "OCI container build and runtime packaging for portable services.",
+        "name": "Docker Engine (Moby)",
+        "kind": "developer_tool",
+        "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/docker.md"
+      },
+      {
+        "id": "tech:caddy",
+        "role": "Reverse proxy and static server with automatic ACME HTTPS.",
+        "name": "Caddy",
+        "kind": "developer_tool",
+        "summary": "Memory-safe Go web server and reverse proxy with automatic HTTPS via ACME, HTTP/3 support, concise Caddyfile syntax, and zero-downtime JSON admin API.",
+        "path": "knowledge/resources/infrastructure-ops/networking-edge/caddy.md"
+      },
+      {
+        "id": "tech:temporal",
+        "role": "Durable workflow execution engine for retries, timers, and sagas.",
+        "name": "Temporal",
+        "kind": "framework",
+        "summary": "Open-source durable execution platform and workflow framework that preserves long-running application state across crashes, retries, and deployments.",
+        "path": "knowledge/resources/data-systems/messaging-pipelines/temporal.md"
+      },
+      {
+        "id": "tech:opentelemetry",
+        "role": "Vendor-neutral traces, metrics, and logs instrumentation standard.",
+        "name": "OpenTelemetry",
+        "kind": "library",
+        "summary": "CNCF vendor-neutral observability framework providing standard APIs, language SDKs, semantic conventions, and the OTLP wire protocol for traces, metrics, and logs.",
+        "path": "knowledge/resources/infrastructure-ops/observability-telemetry/opentelemetry.md"
       }
     ]
   },

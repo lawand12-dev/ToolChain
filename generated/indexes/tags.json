@@ -1,61 +1,181 @@
 {
   "open-source": [
     "mcp:microsoft-playwright",
+    "mcp:oraios-serena",
     "mcp:upstash-context7",
+    "resource:agentskills-spec",
     "resource:mcp-specification",
     "skill:samber-caveman",
     "skill:samber-ponytail",
     "skill:toolchain-catalog-research",
+    "tech:astro",
     "tech:astro-starlight",
     "tech:better-auth",
     "tech:biome",
+    "tech:bruno",
     "tech:bun",
+    "tech:caddy",
+    "tech:clickhouse",
     "tech:docker",
     "tech:drizzle-orm",
+    "tech:duckdb",
+    "tech:e2b",
+    "tech:fastapi",
     "tech:firecrawl",
+    "tech:ghostty",
+    "tech:go",
     "tech:hono",
+    "tech:langfuse",
+    "tech:langgraph",
+    "tech:meilisearch",
     "tech:nextjs",
+    "tech:nodejs",
     "tech:ollama",
+    "tech:opentelemetry",
+    "tech:opentofu",
+    "tech:osv-scanner",
+    "tech:playwright",
+    "tech:pnpm",
     "tech:postgresql",
     "tech:prisma",
+    "tech:pydantic-ai",
+    "tech:python",
     "tech:qdrant",
+    "tech:react",
+    "tech:ripgrep",
+    "tech:ruff",
     "tech:rust",
     "tech:sqlite",
     "tech:supabase",
+    "tech:tailwindcss",
+    "tech:tanstack-query",
+    "tech:temporal",
+    "tech:trpc",
+    "tech:turborepo",
+    "tech:typescript",
+    "tech:uv",
+    "tech:valkey",
+    "tech:vercel-ai-sdk",
     "tech:vite",
     "tech:vitest",
+    "tech:vllm",
     "tech:zed"
   ],
   "mcp": [
     "mcp:microsoft-playwright",
+    "mcp:oraios-serena",
     "mcp:upstash-context7",
     "resource:mcp-specification"
   ],
   "browser-automation": [
-    "mcp:microsoft-playwright"
+    "mcp:microsoft-playwright",
+    "tech:playwright"
   ],
   "testing": [
     "mcp:microsoft-playwright",
+    "tech:bruno",
+    "tech:playwright",
     "tech:vitest"
   ],
   "typescript": [
     "mcp:microsoft-playwright",
     "mcp:upstash-context7",
+    "tech:astro",
     "tech:astro-starlight",
     "tech:better-auth",
     "tech:biome",
+    "tech:bruno",
     "tech:bun",
+    "tech:cloudflare-workers",
     "tech:context-dev",
     "tech:drizzle-orm",
+    "tech:e2b",
     "tech:firecrawl",
     "tech:hono",
+    "tech:langfuse",
+    "tech:langgraph",
     "tech:nextjs",
+    "tech:nodejs",
+    "tech:opentelemetry",
+    "tech:playwright",
+    "tech:pnpm",
     "tech:prisma",
+    "tech:react",
+    "tech:tailwindcss",
+    "tech:tanstack-query",
+    "tech:temporal",
+    "tech:trpc",
+    "tech:turborepo",
+    "tech:typescript",
+    "tech:vercel-ai-sdk",
     "tech:vite",
     "tech:vitest"
   ],
+  "python": [
+    "mcp:oraios-serena",
+    "tech:context-dev",
+    "tech:duckdb",
+    "tech:e2b",
+    "tech:fastapi",
+    "tech:firecrawl",
+    "tech:langfuse",
+    "tech:langgraph",
+    "tech:opentelemetry",
+    "tech:playwright",
+    "tech:pydantic-ai",
+    "tech:python",
+    "tech:ruff",
+    "tech:temporal",
+    "tech:uv",
+    "tech:vllm"
+  ],
+  "local-first": [
+    "mcp:oraios-serena",
+    "tech:biome",
+    "tech:bruno",
+    "tech:duckdb",
+    "tech:ghostty",
+    "tech:ollama",
+    "tech:opentofu",
+    "tech:ripgrep",
+    "tech:ruff",
+    "tech:sqlite",
+    "tech:vitest",
+    "tech:zed"
+  ],
+  "cli-first": [
+    "mcp:oraios-serena",
+    "skill:samber-caveman",
+    "skill:samber-ponytail",
+    "tech:biome",
+    "tech:bruno",
+    "tech:bun",
+    "tech:caddy",
+    "tech:docker",
+    "tech:nodejs",
+    "tech:ollama",
+    "tech:opentofu",
+    "tech:osv-scanner",
+    "tech:playwright",
+    "tech:pnpm",
+    "tech:ripgrep",
+    "tech:ruff",
+    "tech:turborepo",
+    "tech:uv",
+    "tech:vite",
+    "tech:vitest"
+  ],
+  "context-compression": [
+    "mcp:oraios-serena",
+    "skill:samber-caveman"
+  ],
+  "code-review": [
+    "mcp:oraios-serena",
+    "skill:samber-ponytail"
+  ],
   "documentation": [
     "mcp:upstash-context7",
+    "resource:agentskills-spec",
     "resource:mcp-specification",
     "tech:astro-starlight"
   ],
@@ -67,48 +187,58 @@
     "skill:toolchain-catalog-research"
   ],
   "open-standard": [
-    "resource:mcp-specification"
+    "resource:agentskills-spec",
+    "resource:mcp-specification",
+    "tech:opentelemetry"
   ],
   "agent-skill": [
+    "resource:agentskills-spec",
     "skill:samber-caveman",
     "skill:samber-ponytail",
     "skill:toolchain-catalog-research"
   ],
   "agentskills-io": [
+    "resource:agentskills-spec",
     "skill:samber-caveman",
     "skill:samber-ponytail",
     "skill:toolchain-catalog-research"
   ],
-  "context-compression": [
-    "skill:samber-caveman"
-  ],
-  "cli-first": [
-    "skill:samber-caveman",
-    "skill:samber-ponytail",
-    "tech:biome",
-    "tech:bun",
-    "tech:docker",
-    "tech:ollama",
-    "tech:vite",
-    "tech:vitest"
-  ],
-  "code-review": [
-    "skill:samber-ponytail"
-  ],
   "mcp-client": [
     "skill:toolchain-catalog-research",
+    "tech:pydantic-ai",
     "tech:zed"
   ],
   "evidence-first": [
     "skill:toolchain-catalog-research"
   ],
   "static-site": [
+    "tech:astro",
     "tech:astro-starlight"
   ],
+  "ssr": [
+    "tech:astro",
+    "tech:nextjs",
+    "tech:react"
+  ],
+  "fullstack": [
+    "tech:astro",
+    "tech:nextjs",
+    "tech:trpc"
+  ],
   "vite": [
+    "tech:astro",
     "tech:astro-starlight",
+    "tech:tailwindcss",
     "tech:vite",
     "tech:vitest"
+  ],
+  "edge-compatible": [
+    "tech:astro",
+    "tech:cloudflare-workers",
+    "tech:drizzle-orm",
+    "tech:hono",
+    "tech:trpc",
+    "tech:vercel-ai-sdk"
   ],
   "auth": [
     "tech:better-auth",
@@ -116,11 +246,19 @@
   ],
   "self-hosted": [
     "tech:better-auth",
+    "tech:caddy",
+    "tech:clickhouse",
     "tech:docker",
+    "tech:e2b",
+    "tech:langfuse",
+    "tech:meilisearch",
     "tech:ollama",
     "tech:postgresql",
     "tech:qdrant",
-    "tech:supabase"
+    "tech:supabase",
+    "tech:temporal",
+    "tech:valkey",
+    "tech:vllm"
   ],
   "postgresql": [
     "tech:better-auth",
@@ -137,46 +275,128 @@
   ],
   "rust": [
     "tech:biome",
+    "tech:meilisearch",
     "tech:qdrant",
+    "tech:ripgrep",
+    "tech:ruff",
     "tech:rust",
+    "tech:turborepo",
+    "tech:uv",
     "tech:zed"
   ],
   "linting": [
-    "tech:biome"
+    "tech:biome",
+    "tech:ruff"
   ],
   "formatting": [
-    "tech:biome"
+    "tech:biome",
+    "tech:ruff"
   ],
   "javascript": [
     "tech:biome",
+    "tech:bruno",
     "tech:bun",
+    "tech:cloudflare-workers",
+    "tech:nodejs",
+    "tech:playwright",
+    "tech:pnpm",
+    "tech:react",
+    "tech:tailwindcss",
+    "tech:turborepo",
+    "tech:typescript",
     "tech:vite",
     "tech:vitest"
   ],
-  "local-first": [
-    "tech:biome",
-    "tech:ollama",
-    "tech:sqlite",
-    "tech:vitest",
-    "tech:zed"
+  "api-client": [
+    "tech:bruno"
   ],
   "runtime": [
-    "tech:bun"
+    "tech:bun",
+    "tech:nodejs",
+    "tech:vllm"
   ],
   "bundler": [
     "tech:bun",
     "tech:vite"
   ],
+  "reverse-proxy": [
+    "tech:caddy"
+  ],
+  "go": [
+    "tech:caddy",
+    "tech:go",
+    "tech:opentelemetry",
+    "tech:opentofu",
+    "tech:osv-scanner",
+    "tech:temporal"
+  ],
+  "extensible": [
+    "tech:caddy",
+    "tech:duckdb",
+    "tech:langgraph",
+    "tech:opentelemetry",
+    "tech:opentofu",
+    "tech:postgresql",
+    "tech:python",
+    "tech:valkey"
+  ],
+  "sql": [
+    "tech:clickhouse",
+    "tech:drizzle-orm",
+    "tech:duckdb",
+    "tech:postgresql",
+    "tech:prisma",
+    "tech:sqlite"
+  ],
+  "analytics": [
+    "tech:clickhouse",
+    "tech:duckdb"
+  ],
+  "observability": [
+    "tech:clickhouse",
+    "tech:langfuse",
+    "tech:opentelemetry",
+    "tech:pydantic-ai"
+  ],
+  "serverless": [
+    "tech:cloudflare-workers"
+  ],
   "managed-saas": [
-    "tech:context-dev"
+    "tech:cloudflare-workers",
+    "tech:context-dev",
+    "tech:e2b"
+  ],
+  "free-tier": [
+    "tech:cloudflare-workers",
+    "tech:context-dev",
+    "tech:e2b",
+    "tech:firecrawl",
+    "tech:langfuse",
+    "tech:supabase"
+  ],
+  "webassembly": [
+    "tech:cloudflare-workers",
+    "tech:duckdb",
+    "tech:go",
+    "tech:rust"
   ],
   "api-first": [
+    "tech:cloudflare-workers",
     "tech:context-dev",
+    "tech:e2b",
+    "tech:fastapi",
     "tech:firecrawl",
     "tech:hono",
+    "tech:langfuse",
+    "tech:meilisearch",
     "tech:ollama",
+    "tech:opentelemetry",
     "tech:qdrant",
-    "tech:supabase"
+    "tech:supabase",
+    "tech:temporal",
+    "tech:trpc",
+    "tech:vercel-ai-sdk",
+    "tech:vllm"
   ],
   "web-scraping": [
     "tech:context-dev",
@@ -187,77 +407,128 @@
     "tech:firecrawl",
     "tech:qdrant"
   ],
-  "free-tier": [
-    "tech:context-dev",
-    "tech:firecrawl",
-    "tech:supabase"
-  ],
-  "python": [
-    "tech:context-dev",
-    "tech:firecrawl"
-  ],
   "containers": [
-    "tech:docker"
-  ],
-  "sql": [
-    "tech:drizzle-orm",
-    "tech:postgresql",
-    "tech:prisma",
-    "tech:sqlite"
-  ],
-  "edge-compatible": [
-    "tech:drizzle-orm",
-    "tech:hono"
+    "tech:docker",
+    "tech:osv-scanner"
   ],
   "mysql": [
     "tech:drizzle-orm",
     "tech:prisma"
   ],
-  "http-framework": [
-    "tech:hono"
-  ],
-  "react": [
-    "tech:nextjs"
-  ],
-  "ssr": [
-    "tech:nextjs"
-  ],
-  "rsc": [
-    "tech:nextjs"
-  ],
-  "fullstack": [
-    "tech:nextjs"
-  ],
-  "local-inference": [
-    "tech:ollama"
+  "embedded": [
+    "tech:duckdb",
+    "tech:sqlite"
   ],
   "acid": [
+    "tech:duckdb",
     "tech:postgresql",
     "tech:sqlite"
   ],
-  "extensible": [
-    "tech:postgresql"
+  "sandbox": [
+    "tech:e2b"
+  ],
+  "security": [
+    "tech:e2b",
+    "tech:osv-scanner"
+  ],
+  "http-framework": [
+    "tech:fastapi",
+    "tech:hono"
+  ],
+  "typed": [
+    "tech:fastapi",
+    "tech:go",
+    "tech:pydantic-ai",
+    "tech:trpc",
+    "tech:typescript",
+    "tech:vercel-ai-sdk"
+  ],
+  "terminal": [
+    "tech:ghostty",
+    "tech:ripgrep"
+  ],
+  "systems-programming": [
+    "tech:ghostty",
+    "tech:go",
+    "tech:rust"
+  ],
+  "memory-safe": [
+    "tech:go",
+    "tech:rust"
+  ],
+  "agent-framework": [
+    "tech:langgraph",
+    "tech:pydantic-ai"
+  ],
+  "workflows": [
+    "tech:langgraph",
+    "tech:temporal"
+  ],
+  "full-text-search": [
+    "tech:meilisearch",
+    "tech:ripgrep"
+  ],
+  "vector-search": [
+    "tech:meilisearch",
+    "tech:qdrant"
+  ],
+  "react": [
+    "tech:nextjs",
+    "tech:react",
+    "tech:tanstack-query",
+    "tech:vercel-ai-sdk"
+  ],
+  "rsc": [
+    "tech:nextjs",
+    "tech:react"
+  ],
+  "local-inference": [
+    "tech:ollama",
+    "tech:vllm"
+  ],
+  "iac": [
+    "tech:opentofu"
+  ],
+  "vulnerability-scanning": [
+    "tech:osv-scanner"
+  ],
+  "e2e-testing": [
+    "tech:playwright"
+  ],
+  "package-manager": [
+    "tech:pnpm",
+    "tech:uv"
+  ],
+  "monorepo": [
+    "tech:pnpm",
+    "tech:turborepo"
   ],
   "jsonb": [
     "tech:postgresql"
   ],
-  "vector-search": [
-    "tech:qdrant"
-  ],
-  "memory-safe": [
-    "tech:rust"
-  ],
-  "systems-programming": [
-    "tech:rust"
-  ],
-  "webassembly": [
-    "tech:rust"
-  ],
-  "embedded": [
-    "tech:sqlite"
+  "llm-sdk": [
+    "tech:pydantic-ai",
+    "tech:vercel-ai-sdk"
   ],
   "baas": [
     "tech:supabase"
+  ],
+  "css": [
+    "tech:tailwindcss"
+  ],
+  "state-management": [
+    "tech:tanstack-query"
+  ],
+  "caching": [
+    "tech:tanstack-query",
+    "tech:turborepo",
+    "tech:valkey"
+  ],
+  "rpc": [
+    "tech:trpc"
+  ],
+  "gpu-inference": [
+    "tech:vllm"
   ],
   "editor": [
     "tech:zed"
