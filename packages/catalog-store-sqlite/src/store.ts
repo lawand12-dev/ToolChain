@@ -8,7 +8,7 @@ const nodeRequire = createRequire(`${process.cwd()}/`);
 const { DatabaseSync } = nodeRequire("node:sqlite") as { DatabaseSync: typeof DatabaseSyncType };
 
 import type { ScoredRecord, SearchFilters } from "@toolchain/catalog-core";
-import { filterResources, rankResources } from "@toolchain/catalog-core";
+import { filterResources, rankResources, tokenizeQuery } from "@toolchain/catalog-core";
 import type {
   CatalogRecord,
   CollectionManifest,
@@ -199,25 +199,58 @@ export function searchFts(c: CatalogDb, query: string, limit = 50): string[] {
 
 /** Convert free text into a safe FTS5 MATCH query (OR of quoted tokens). */
 export function toFtsQuery(query: string): string {
-  const tokens = query
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
+  const tokens = tokenizeQuery(query)
+    // FTS5 indexes alphanumeric words, so split compound tokens such as
+    // "node.js" and "react-router" into their searchable segments.
+    .flatMap((t) => t.replace(/^\./, "").split(/[^a-z0-9]+/))
     .filter((t) => t.length > 1);
-  return tokens.map((t) => `"${t.replace(/"/g, "")}"`).join(" OR ");
+  return [...new Set(tokens)].map((t) => `"${t.replace(/"/g, "")}"`).join(" OR ");
 }
 
-/** Full search: FTS5 candidate retrieval + shared hard filters + deterministic ranking. */
-export function searchCatalog(c: CatalogDb, filters: SearchFilters = {}): ScoredRecord[] {
+export type CatalogSearchResult = {
+  items: ScoredRecord[];
+  /** Number of records that matched before the limit was applied. */
+  total: number;
+  returned: number;
+  has_more: boolean;
+  query: string | null;
+};
+
+/**
+ * Full search with pagination metadata: FTS5 candidate retrieval + shared hard
+ * filters + deterministic ranking. A present query must produce an actual
+ * match; otherwise unrelated records would be returned in catalog order.
+ */
+export function searchCatalogWithMeta(
+  c: CatalogDb,
+  filters: SearchFilters = {},
+): CatalogSearchResult {
   const all = allRecords(c);
   const { query, ...rest } = filters;
   let candidates = all;
   if (query?.trim()) {
     const ids = new Set(searchFts(c, query, 200));
     const filtered = all.filter((r) => ids.has(r.id));
+    // Fall back to substring ranking for symbol queries such as "C++" that the
+    // FTS tokenizer cannot represent.
     candidates = filtered.length ? filtered : all;
   }
   const hardFiltered = filterResources(candidates, rest);
   const ranked = rankResources(hardFiltered, query);
-  const limit = filters.limit ?? 5;
-  return ranked.slice(0, Math.max(0, limit));
+  const hasQuery = Boolean(query?.trim());
+  const matched = hasQuery ? ranked.filter((item) => item.fit.matchedFields.length > 0) : ranked;
+  const limit = Math.max(0, filters.limit ?? 5);
+  const items = matched.slice(0, limit);
+  return {
+    items,
+    total: matched.length,
+    returned: items.length,
+    has_more: matched.length > items.length,
+    query: query?.trim() || null,
+  };
+}
+
+/** Full search: FTS5 candidate retrieval + shared hard filters + deterministic ranking. */
+export function searchCatalog(c: CatalogDb, filters: SearchFilters = {}): ScoredRecord[] {
+  return searchCatalogWithMeta(c, filters).items;
 }

@@ -57,7 +57,7 @@ export function buildServer(c: CatalogDb): McpServer {
     {
       title: "Search resources",
       description:
-        "Layer 1 search: hard pre-filters (category, subcategory, kind, tags, license, compatible_with) + FTS5 + deterministic ranking, returning compact discovery cards (default 5, max 20).",
+        "Layer 1 search: hard pre-filters (category, subcategory, kind, tags, license, compatible_with) + FTS5 + deterministic ranking, returning compact discovery cards (default 5, max 20) with total/returned/has_more metadata. Empty results include a hint.",
       inputSchema: {
         query: z.string().optional(),
         category: z.string().optional(),

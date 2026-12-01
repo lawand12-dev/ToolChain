@@ -159,9 +159,27 @@ describe("mcp tools v2", () => {
   it("search_resources returns items + meta + match_reasons", () => {
     const out = searchResources(c, { query: "alpha", limit: 5 });
     expect(out.meta.returned).toBe(out.items.length);
+    expect(out.meta.total).toBe(1);
+    expect(out.meta.has_more).toBe(false);
     expect(out.items[0]?.id).toBe("tech:alpha");
     expect(Array.isArray(out.items[0]?.match_reasons)).toBe(true);
     expect(out.items[0]?.evidence_ids.length).toBeGreaterThan(0);
+  });
+
+  it("search_resources reports empty results and a hint for no matches", () => {
+    const out = searchResources(c, { query: "zzznomatch", limit: 5 });
+    expect(out.items).toEqual([]);
+    expect(out.meta.total).toBe(0);
+    expect(out.meta.returned).toBe(0);
+    expect(out.meta.has_more).toBe(false);
+    expect(out.meta.hint).toBeDefined();
+  });
+
+  it("search_resources reports truncation metadata", () => {
+    const out = searchResources(c, { limit: 1 });
+    expect(out.meta.total).toBe(2);
+    expect(out.meta.returned).toBe(1);
+    expect(out.meta.has_more).toBe(true);
   });
 
   it("search_resources clamps limit to 20", () => {

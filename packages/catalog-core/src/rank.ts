@@ -1,15 +1,9 @@
+import { containsQueryTerm, tokenizeQuery } from "./tokenize.js";
 import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types.js";
-
-function tokenize(q: string): string[] {
-  return q
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter((t) => t.length > 1);
-}
 
 /** Deterministic relevance for ORDERING only — never surfaced as a quality score. */
 export function rankResources(records: CatalogRecord[], query: string | undefined): ScoredRecord[] {
-  const tokens = tokenize(query ?? "");
+  const tokens = tokenizeQuery(query ?? "");
 
   const scored: ScoredRecord[] = records.map((record) => {
     const matched: string[] = [];
@@ -29,31 +23,31 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
     }
 
     for (const t of tokens) {
-      if (name.includes(t)) {
+      if (containsQueryTerm(name, t)) {
         relevance += 8;
         matched.push(`name matches "${t}"`);
         matchedFields.push("name");
       }
-      if (aliases.some((a) => a.includes(t))) {
+      if (aliases.some((a) => containsQueryTerm(a, t))) {
         relevance += 5;
         matched.push(`alias matches "${t}"`);
         matchedFields.push("aliases");
       }
-      if (id.includes(t)) {
+      if (containsQueryTerm(id, t)) {
         relevance += 4;
         matchedFields.push("id");
       }
-      if (cats.some((c) => c.includes(t))) {
+      if (cats.some((c) => containsQueryTerm(c, t))) {
         relevance += 3;
         matched.push(`category "${t}"`);
         matchedFields.push("categories");
       }
-      if (summary.includes(t)) {
+      if (containsQueryTerm(summary, t)) {
         relevance += 2;
         matched.push(`summary mentions "${t}"`);
         matchedFields.push("summary");
       }
-      if (body.includes(t)) {
+      if (containsQueryTerm(body, t)) {
         relevance += 1;
         matched.push(`docs mention "${t}"`);
         matchedFields.push("body");

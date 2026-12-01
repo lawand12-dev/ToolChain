@@ -90,6 +90,28 @@ describe("searchResources", () => {
   it("returns zero results when a query matches no records", () => {
     expect(searchResources(records, { query: "nonexistent-query-token" })).toEqual([]);
   });
+
+  it("returns zero results for punctuation-only queries", () => {
+    expect(searchResources(records, { query: "!!!" })).toEqual([]);
+  });
+
+  it("matches symbol technology tokens instead of arbitrary records", () => {
+    const symbolRecords = [
+      makeTestRecord({
+        id: "lib-cpp-bindings",
+        name: "Native Bindings",
+        summary: "C++ interop layer for Node.js",
+        _body: "Works with C++ and Rust.",
+      }),
+    ];
+    const hit = searchResources(symbolRecords, { query: "C++" });
+    expect(hit.map((x) => x.record.id)).toEqual(["lib-cpp-bindings"]);
+    expect(hit[0]?.fit.matchedFields).toContain("summary");
+  });
+
+  it("does not treat a one-letter query as a universal substring", () => {
+    expect(searchResources(records, { query: "C" })).toEqual([]);
+  });
 });
 
 describe("compareResources", () => {

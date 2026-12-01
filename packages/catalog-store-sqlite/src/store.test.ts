@@ -28,6 +28,7 @@ import {
   listTaxonomy,
   resolveRedirectId,
   searchCatalog,
+  searchCatalogWithMeta,
   searchFts,
   toFtsQuery,
 } from "./store";
@@ -158,11 +159,35 @@ describe("store", () => {
   it("FTS5 search + toFtsQuery", () => {
     const db = memDb();
     expect(toFtsQuery("alpha testing!")).toBe('"alpha" OR "testing"');
+    expect(toFtsQuery("Node.js")).toBe('"node" OR "js"');
+    expect(toFtsQuery("react-router")).toBe('"react" OR "router"');
+    expect(toFtsQuery("C++")).toBe("");
     expect(toFtsQuery("")).toBe("");
     expect(searchFts({ db }, "")).toEqual([]);
     expect(searchFts({ db }, "alpha")).toContain("tech:alpha");
     expect(searchCatalog({ db }, { query: "alpha", limit: 5 })[0]?.record.id).toBe("tech:alpha");
-    expect(searchCatalog({ db }, { query: "zzznomatch", limit: 5 }).length).toBe(2);
+    expect(searchCatalog({ db }, { query: "zzznomatch", limit: 5 })).toEqual([]);
+    db.close();
+  });
+
+  it("returns accurate pagination metadata and empty no-match results", () => {
+    const db = memDb();
+
+    const page = searchCatalogWithMeta({ db }, { limit: 1 });
+    expect(page.total).toBe(2);
+    expect(page.returned).toBe(1);
+    expect(page.has_more).toBe(true);
+
+    const none = searchCatalogWithMeta({ db }, { query: "zzznomatch", limit: 5 });
+    expect(none.items).toEqual([]);
+    expect(none.total).toBe(0);
+    expect(none.has_more).toBe(false);
+
+    // Symbol queries the FTS tokenizer cannot represent must not fall back to
+    // arbitrary catalog-order results.
+    const symbol = searchCatalogWithMeta({ db }, { query: "C++", limit: 5 });
+    expect(symbol.items).toEqual([]);
+
     db.close();
   });
 

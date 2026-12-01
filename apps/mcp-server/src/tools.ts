@@ -12,7 +12,7 @@ import {
   getCompatibilityEdges,
   getVersionSnapshot,
   resolveRedirectId,
-  searchCatalog,
+  searchCatalogWithMeta,
   getCollection as storeGetCollection,
   getPlaybook as storeGetPlaybook,
   getResource as storeGetResource,
@@ -72,7 +72,8 @@ export function listTaxonomyTool(c: CatalogDb, category?: string) {
 
 /** Layer 1: Compact search discovery cards with hard pre-filtering. */
 export function searchResources(c: CatalogDb, args: SearchArgs) {
-  const results = searchCatalog(c, {
+  const limit = Math.min(args.limit ?? 5, 20);
+  const result = searchCatalogWithMeta(c, {
     query: args.query,
     category: args.category,
     subcategory: args.subcategory,
@@ -81,9 +82,9 @@ export function searchResources(c: CatalogDb, args: SearchArgs) {
     tags: args.tags,
     licenseSpdx: args.licenseSpdx,
     compatibleWith: args.compatibleWith,
-    limit: Math.min(args.limit ?? 5, 20),
+    limit,
   });
-  const items = results.map((s) => ({
+  const items = result.items.map((s) => ({
     id: s.record.id,
     kind: s.record.kind,
     name: s.record.name,
@@ -109,7 +110,15 @@ export function searchResources(c: CatalogDb, args: SearchArgs) {
   }));
   return {
     items,
-    meta: { total: items.length, returned: items.length, query: args.query ?? null },
+    meta: {
+      total: result.total,
+      returned: items.length,
+      has_more: result.has_more,
+      query: result.query,
+      ...(result.total === 0
+        ? { hint: "No records matched. Try broader terms or call list_taxonomy first." }
+        : {}),
+    },
   };
 }
 

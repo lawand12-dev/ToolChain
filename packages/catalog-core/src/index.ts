@@ -11,6 +11,7 @@ export { filterResources } from "./filter.js";
 export { makeTestRecord } from "./make-test-record.js";
 export { applyFiltersAndRank, rankResources } from "./rank.js";
 export { searchResources } from "./search.js";
+export { containsQueryTerm, tokenizeQuery } from "./tokenize.js";
 export * from "./types.js";
 export type { InstalledMajorStatus, VersionStatusReport } from "./version.js";
 export { checkVersionStatus, extractMajorVersion } from "./version.js";
