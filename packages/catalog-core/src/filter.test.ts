@@ -111,4 +111,41 @@ describe("filterResources", () => {
   it("rejects a lifecycle mismatch", () => {
     expect(filterResources([openRecord], { lifecycle: ["deprecated"] })).toEqual([]);
   });
+
+  it("filters by v2 category, subcategory, tags, compatibleWith, and spec.self_hostable", () => {
+    const v2Rec = makeTestRecord({
+      id: "tech:drizzle-orm",
+      primary_category: "data-systems",
+      subcategory: "orms-query-builders",
+      categories: ["data-systems", "orms-query-builders", "typescript", "sql"],
+      tags: ["typescript", "sql"],
+      relationships: [
+        {
+          target_id: "tech:postgresql",
+          relation: "works_with",
+          status: "verified",
+          evidence_ids: ["ev-001"],
+        },
+      ],
+      spec: { self_hostable: true },
+    });
+
+    expect(
+      filterResources([v2Rec, openRecord], { category: "data-systems" }).map((r) => r.id),
+    ).toEqual(["tech:drizzle-orm"]);
+    expect(
+      filterResources([v2Rec, openRecord], { subcategory: "orms-query-builders" }).map((r) => r.id),
+    ).toEqual(["tech:drizzle-orm"]);
+    expect(
+      filterResources([v2Rec, openRecord], { tags: ["typescript", "sql"] }).map((r) => r.id),
+    ).toEqual(["tech:drizzle-orm"]);
+    expect(filterResources([v2Rec], { tags: ["typescript", "nonexistent"] })).toEqual([]);
+    expect(
+      filterResources([v2Rec, openRecord], { compatibleWith: "tech:postgresql" }).map((r) => r.id),
+    ).toEqual(["tech:drizzle-orm"]);
+    expect(filterResources([v2Rec], { compatibleWith: "tech:unknown" })).toEqual([]);
+    expect(filterResources([v2Rec], { selfHostable: true }).map((r) => r.id)).toEqual([
+      "tech:drizzle-orm",
+    ]);
+  });
 });

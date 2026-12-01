@@ -6,6 +6,7 @@ import {
   validateRedirects,
   validateResource,
   validateResourceV2,
+  validateTaxonomy,
 } from "./validate";
 
 const validV2Mcp: ResourceV2 = {
@@ -101,7 +102,7 @@ describe("v2.0.0 schema validation", () => {
     expect(red.valid).toBe(true);
   });
 
-  it("normalizes v2 record into unified CatalogRecord", () => {
+  it("normalizes v2 record across lifecycle states and evidence tiers", () => {
     const norm = normalizeV2Record(validV2Mcp, {
       body: "## Overview\nExample.",
       sections: [{ name: "overview", file: "example-docs.md", body: "Example." }],
@@ -113,5 +114,76 @@ describe("v2.0.0 schema validation", () => {
     expect(norm.categories).toContain("mcp-servers");
     expect(norm.lifecycle.status).toBe("active");
     expect(norm._path).toBe("knowledge/resources/agent-ecosystem/mcp-servers/example-docs.md");
+
+    const stale = normalizeV2Record(
+      {
+        ...validV2Mcp,
+        verification: { ...validV2Mcp.verification, status: "stale" },
+        evidence: [
+          { ...validV2Mcp.evidence[0]!, source_tier: "tier2_registry_advisory" },
+          {
+            ...validV2Mcp.evidence[0]!,
+            id: "ev-002",
+            source_tier: "tier3_independent_audit",
+            version_scope: null,
+          },
+          {
+            ...validV2Mcp.evidence[0]!,
+            id: "ev-003",
+            source_tier: "tier4_community_unverified",
+            version_scope: null,
+          },
+        ],
+      },
+      { body: "", sections: [], path: "p", slug: "s" },
+    );
+    expect(stale.lifecycle.status).toBe("stale");
+    expect(stale.evidence[0]?.verification).toBe("verified_from_registry");
+    expect(stale.evidence[1]?.verification).toBe("observed_by_automated_check");
+    expect(stale.evidence[2]?.verification).toBe("community_report");
+
+    const disputed = normalizeV2Record(
+      { ...validV2Mcp, verification: { ...validV2Mcp.verification, status: "disputed" } },
+      { body: "", sections: [], path: "p", slug: "s" },
+    );
+    expect(disputed.lifecycle.status).toBe("disputed");
+
+    const deprecated = normalizeV2Record(
+      { ...validV2Mcp, software_status: { state: "deprecated" } },
+      { body: "", sections: [], path: "p", slug: "s" },
+    );
+    expect(deprecated.lifecycle.status).toBe("deprecated");
+
+    const archived = normalizeV2Record(
+      { ...validV2Mcp, software_status: { state: "archived" } },
+      { body: "", sections: [], path: "p", slug: "s" },
+    );
+    expect(archived.lifecycle.status).toBe("unavailable");
+  });
+
+  it("validates taxonomy registries", () => {
+    const ok = validateTaxonomy({
+      schema_version: "1.0.0",
+      taxonomy_version: "2.0.0",
+      categories: [
+        {
+          slug: "foundations",
+          label: "Foundations",
+          description: "Languages and runtimes",
+          include: "Languages",
+          exclude: "Web apps",
+          subcategories: [
+            {
+              slug: "languages",
+              label: "Languages",
+              description: "Programming languages",
+              examples: ["rust"],
+            },
+          ],
+        },
+      ],
+    });
+    expect(ok.valid).toBe(true);
+    expect(validateTaxonomy({ schema_version: "1.0.0" }).valid).toBe(false);
   });
 });

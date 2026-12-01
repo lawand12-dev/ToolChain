@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { CANONICAL_KINDS, canonicalKind, KIND_DIRECTORIES } from "./kinds";
+import {
+  CANONICAL_KINDS,
+  CANONICAL_KINDS_V2,
+  canonicalKind,
+  canonicalKindV2,
+  KIND_DIRECTORIES,
+} from "./kinds";
 
 describe("canonical kinds", () => {
   it("has no duplicate kinds", () => {
@@ -30,5 +36,14 @@ describe("canonical kinds", () => {
     expect(canonicalKind("nope")).toBeNull();
     expect(canonicalKind("")).toBeNull();
     expect(canonicalKind(undefined)).toBeNull();
+  });
+
+  it("maps legacy and v2 kinds via canonicalKindV2", () => {
+    expect(CANONICAL_KINDS_V2.length).toBe(12);
+    expect(canonicalKindV2("database_engine")).toBe("database_engine");
+    expect(canonicalKindV2("plugin")).toBe("plugin_extension");
+    expect(canonicalKindV2("repository")).toBe("engineering_resource");
+    expect(canonicalKindV2("stack_recipe")).toBe("engineering_resource");
+    expect(canonicalKindV2("unknown")).toBeNull();
   });
 });
