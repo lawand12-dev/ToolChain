@@ -1,0 +1,57 @@
+name: Weekly Freshness & Advisory Bot
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  freshness-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build packages and catalog
+        run: npm run build:packages && npx tsx scripts/build-catalog.ts
+
+      - name: Check upstream npm, PyPI, GitHub Releases, and OSV advisories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx tsx scripts/check-upstream-releases.ts
+
+      - name: Open draft staging PR if updates were observed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain staging/weekly-freshness)" ]; then
+            echo "No staging observations detected."
+            exit 0
+          fi
+          DATE_STAMP=$(date -u +%Y-%m-%d)
+          BRANCH="chore/weekly-freshness-${DATE_STAMP}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "${BRANCH}"
+          git add staging/weekly-freshness
+          git commit -m "chore(data): stage weekly upstream release observations (${DATE_STAMP})"
+          git push -u origin "${BRANCH}" --force-with-lease
+          gh pr create \
+            --draft \
+            --base main \
+            --head "${BRANCH}" \
+            --title "chore(data): weekly upstream freshness & advisory review (${DATE_STAMP})" \
+            --body-file staging/weekly-freshness/LATEST-REPORT.md

@@ -1,0 +1,160 @@
+---
+schema_version: 2.0.0
+id: tech:gitleaks
+record_revision: 1
+kind: developer_tool
+name: Gitleaks
+aliases:
+  - gitleaks-action
+summary: Fast MIT-licensed secret scanner written in Go for detecting API keys, tokens, and private keys in staged commits, directories, and full Git history.
+primary_category: quality-security
+subcategory: appsec-scanning
+tags:
+  - open-source
+  - cli-first
+  - security
+  - secrets
+  - git
+  - ci-cd
+  - go
+maintainer:
+  name: Zachary Rice / Gitleaks Contributors
+  type: community
+  url: https://gitleaks.io
+external_ids:
+  github_repo: gitleaks/gitleaks
+links:
+  official_site: https://gitleaks.io
+  documentation: https://github.com/gitleaks/gitleaks#readme
+  repository: https://github.com/gitleaks/gitleaks
+  changelog: https://github.com/gitleaks/gitleaks/releases
+  pricing: null
+  security_advisories: https://github.com/gitleaks/gitleaks/security
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: CLI binary is MIT-licensed and free for local, CI, and commercial repositories; hosted/enterprise GitHub Action options exist separately.
+  status: verified
+  evidence_ids:
+    - ev-001
+platforms:
+  - linux
+  - macos
+  - windows
+languages:
+  - Go
+software_status:
+  state: active
+  replaced_by: null
+  note: Standard pre-commit and CI secret-detection scanner across open-source and enterprise engineering teams.
+verification:
+  status: verified
+  last_verified_at: 2026-12-01
+  review_interval_days: 120
+versions:
+  scheme: semver
+  latest_stable: 8.30.1
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: You want a fast zero-dependency Go binary in pre-commit hooks and CI pipelines to block leaked API keys, JWTs, and PEM private keys before they reach GitHub.
+      evidence_ids:
+        - ev-001
+    - statement: You need to audit an entire repository's historical Git commit graph for accidentally committed credentials.
+      evidence_ids:
+        - ev-001
+  avoid_when:
+    - statement: You need live secret validation against third-party APIs to prove whether a leaked key is still active (consider TruffleHog for active verification).
+      evidence_ids:
+        - ev-001
+  tradeoffs:
+    - statement: Regex and Shannon-entropy rules can trigger false positives on test fixtures or SRI hashes unless tuned via `.gitleaks.toml` and `.gitleaksignore`.
+      evidence_ids:
+        - ev-001
+relationships:
+  - target_id: tech:trivy
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Complements Trivy CVE/IaC scanning with dedicated Git commit-history secret detection.
+    status: verified
+    evidence_ids:
+      - ev-001
+security:
+  execution_model: local_code
+  osv_ecosystem: Go
+  openssf_scorecard: null
+  permissions_required:
+    - filesystem_read
+  trust_notes: If Gitleaks detects a real secret already pushed to a remote, rotate and revoke the credential immediately rather than merely force-pushing.
+evidence:
+  - id: ev-001
+    claim: Gitleaks v8.30.1 is an MIT-licensed Go CLI for scanning Git repositories, staged diffs, and directories for hardcoded secrets.
+    source_url: https://github.com/gitleaks/gitleaks/releases
+    source_tier: tier1_official_primary
+    version_scope: 8.x
+    observed_at: 2026-12-01
+unknowns:
+  - Enterprise GitHub Action licensing applies specifically to gitleaks/gitleaks-action on private organization repos; running the MIT CLI binary directly in CI remains free.
+spec:
+  interface: cli
+  install_methods:
+    - brew install gitleaks
+    - docker pull ghcr.io/gitleaks/gitleaks:latest
+  primary_workflows:
+    - pre-commit-secret-scan
+    - git-history-audit
+    - ci-pr-secret-gate
+  config_files:
+    - .gitleaks.toml
+    - .gitleaksignore
+---
+
+# Gitleaks
+
+## Overview
+Gitleaks is an MIT-licensed Go binary that scans Git history, staged changes, and working directories for leaked API tokens, cloud credentials, private keys, and high-entropy secrets. It runs in milliseconds as a pre-commit hook and exports SARIF or JSON reports in CI.
+
+## When to use
+- Running `gitleaks protect --staged` in developer pre-commit hooks so credentials never enter local commits.
+- Scanning pull request commit ranges and legacy Git history during security audits.
+
+## When to avoid
+- Checking whether a detected token is currently live against AWS/Stripe/GitHub APIs (TruffleHog includes active secret verifiers).
+
+## Installation and setup
+```bash
+brew install gitleaks
+gitleaks version
+```
+
+## Configuration and usage
+```bash
+# Scan staged changes before committing:
+gitleaks git --staged --redact
+
+# Scan full commit history:
+gitleaks git --redact --report-format sarif --report-path gitleaks.sarif .
+```
+
+## Limitations and trade-offs
+- Pass `--redact` in CI logs so detected secret values are never echoed into build artifacts.
+- High-entropy strings in test snapshots or integrity hashes require targeted allowlist entries in `.gitleaks.toml`.
+
+## Security and trust
+- Treat any secret that ever touched a pushed commit as permanently compromised: revoke and rotate it immediately even after rewriting Git history.
+
+## Version notes
+- `v8.30.1` (verified 2026-12-01 via GitHub Releases on `gitleaks/gitleaks`).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | MIT Go secret scanner (`v8.30.1`) | GitHub Releases / README | 2026-12-01 |
+
+**Unknowns:** Enterprise GitHub Action licensing applies specifically to `gitleaks/gitleaks-action` on private organization repos; running the MIT CLI binary directly in CI remains free.

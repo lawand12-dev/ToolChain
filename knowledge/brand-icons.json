@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0.0",
+  "source": "context.dev brand-retrieve-unified",
+  "verified_at": "2026-12-01",
+  "icons": {
+    "tech:expo": {
+      "url": "https://media.brand.dev/84df1c99-693c-43c7-a45d-0d54021718fb.png",
+      "mode": "light"
+    },
+    "tech:flutter": {
+      "url": "https://media.brand.dev/744b1e1e-1860-4026-b8db-08c8ffc80af4.png",
+      "mode": "light"
+    },
+    "tech:tauri": {
+      "url": "https://media.brand.dev/67212827-9722-47b9-bb42-c3e64b4f0711.svg",
+      "mode": "light"
+    },
+    "tech:electron": {
+      "url": "https://media.brand.dev/baaa1740-a795-4bb0-9e24-f73a48230cd1.svg",
+      "mode": "light"
+    },
+    "tech:sentry": {
+      "url": "https://media.brand.dev/57167f42-3c2c-4859-b932-697fe66010c5.png",
+      "mode": "light"
+    },
+    "tech:posthog": {
+      "url": "https://media.brand.dev/a753d3a6-3f25-4b41-a199-7a433c37e938.svg",
+      "mode": "opaque"
+    },
+    "tech:resend": {
+      "url": "https://media.brand.dev/000a34d4-2bb5-4ee0-944f-66a4ecef05b1.png",
+      "mode": "dark"
+    },
+    "tech:clerk": {
+      "url": "https://media.brand.dev/b20fc2e4-92a5-419d-a9ed-8d0a42878aee.png",
+      "mode": "dark"
+    },
+    "tech:neo4j": {
+      "url": "https://media.brand.dev/837949e1-3d22-44df-813d-d675a4f1ea7d.png",
+      "mode": "light"
+    },
+    "tech:memgraph": {
+      "url": "https://media.brand.dev/89ac1ef6-8d38-45ef-867d-f81f759d4397.png",
+      "mode": "light"
+    },
+    "tech:infisical": {
+      "url": "https://media.brand.dev/3a24d4d5-a88a-4eb9-a1dd-5edf4d075556.png",
+      "mode": "opaque"
+    },
+    "tech:hashicorp-vault": {
+      "url": "https://media.brand.dev/77133b11-ccf3-4a3a-9ce4-9a59cebe3bb7.png",
+      "mode": "light"
+    },
+    "tech:semgrep": {
+      "url": "https://media.brand.dev/2a0272c4-49bc-45ec-abaa-78de402611d2.svg",
+      "mode": "dark"
+    },
+    "tech:trivy": {
+      "url": "https://media.brand.dev/e78c0a33-171c-4c2a-a246-f9624ce2e82e.svg",
+      "mode": "light"
+    },
+    "tech:cloudflare-r2": {
+      "url": "https://media.brand.dev/f8704dcb-de29-4517-b2ca-a6a6122fa79d.png",
+      "mode": "dark"
+    },
+    "tech:cloudflare-workers": {
+      "url": "https://media.brand.dev/f8704dcb-de29-4517-b2ca-a6a6122fa79d.png",
+      "mode": "dark"
+    },
+    "tech:openai-api": {
+      "url": "https://media.brand.dev/f8259c33-850d-47d0-8bcd-6106143f96af.png",
+      "mode": "opaque"
+    },
+    "tech:anthropic-api": {
+      "url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+      "mode": "opaque"
+    },
+    "plugin:claude-code-plugins": {
+      "url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+      "mode": "opaque"
+    },
+    "tech:gemini-api": {
+      "url": "https://media.brand.dev/5c09cc48-73d7-4194-a6a2-b18e41decb54.png",
+      "mode": "dark"
+    },
+    "tech:deepseek": {
+      "url": "https://media.brand.dev/586acf45-6501-4153-95bd-b1301831d609.png",
+      "mode": "light"
+    },
+    "tech:qwen": {
+      "url": "https://media.brand.dev/2d2c26ca-53c5-4854-9056-e63e1fd1d616.png",
+      "mode": "light"
+    },
+    "tech:unsloth": {
+      "url": "https://media.brand.dev/1bae2ce6-d529-4311-bdb1-5ae7b3c1ea0a.png",
+      "mode": "dark"
+    },
+    "resource:owasp-asvs": {
+      "url": "https://media.brand.dev/db305c95-0dcd-477a-931b-ea85c281232f.svg",
+      "mode": "dark"
+    },
+    "tech:postgresql": {
+      "url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+      "mode": "dark"
+    },
+    "tech:nextjs": {
+      "url": "https://media.brand.dev/068dd4f9-083b-4490-b584-a29fa54a79d7.png",
+      "mode": "light"
+    },
+    "tech:react": {
+      "url": "https://media.brand.dev/7717169b-edae-4a88-b390-81b9617ecc91.png",
+      "mode": "opaque"
+    },
+    "tech:drizzle-orm": {
+      "url": "https://media.brand.dev/59f11bd1-f389-4406-a1e6-694c10239977.png",
+      "mode": "light"
+    },
+    "tech:prisma": {
+      "url": "https://media.brand.dev/e2e36852-a64a-4a4a-a884-41dcdc3ef5cf.svg",
+      "mode": "dark"
+    },
+    "tech:supabase": {
+      "url": "https://media.brand.dev/bb15d3f7-a402-476e-ac4e-bbf0b51f5729.png",
+      "mode": "opaque"
+    },
+    "tech:docker": {
+      "url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
+      "mode": "opaque"
+    },
+    "tech:tailwindcss": {
+      "url": "https://media.brand.dev/ee1d6eee-cf2c-435f-bfe9-05e9b0f87a5e.png",
+      "mode": "opaque"
+    },
+    "tech:vite": {
+      "url": "https://media.brand.dev/7ae5bf60-f5a6-4901-b61a-aca29e209636.svg",
+      "mode": "light"
+    },
+    "tech:stripe-node": {
+      "url": "https://media.brand.dev/e771957c-f997-45f8-9bbb-7705933d17eb.svg",
+      "mode": "dark"
+    },
+    "tech:github-actions": {
+      "url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+      "mode": "dark"
+    },
+    "mcp:github-mcp-server": {
+      "url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+      "mode": "dark"
+    },
+    "tech:gh-cli": {
+      "url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+      "mode": "dark"
+    },
+    "tech:redis": {
+      "url": "https://media.brand.dev/1f8ea924-9605-4897-8291-8656a5969091.png",
+      "mode": "opaque"
+    },
+    "tech:kubernetes": {
+      "url": "https://media.brand.dev/a6452c31-62d6-448f-95c5-b717c59d2f7f.png",
+      "mode": "dark"
+    },
+    "tech:rust": {
+      "url": "https://media.brand.dev/86035ec8-33d0-4d4a-bdb4-a767f9f63072.png",
+      "mode": "opaque"
+    },
+    "tech:python": {
+      "url": "https://media.brand.dev/91fc48d2-7624-4938-8008-fef483ce5619.png",
+      "mode": "dark"
+    },
+    "tech:go": {
+      "url": "https://media.brand.dev/3cb1678f-3e66-4438-9851-ee34362ad7c0.png",
+      "mode": "opaque"
+    },
+    "tech:typescript": {
+      "url": "https://media.brand.dev/b125b0f5-347e-4ea2-9200-29aec0fd99ae.png",
+      "mode": "opaque"
+    },
+    "tech:playwright": {
+      "url": "https://media.brand.dev/928b4f64-c8a2-4f9b-90d6-61852bdd9998.png",
+      "mode": "light"
+    },
+    "mcp:microsoft-playwright": {
+      "url": "https://media.brand.dev/928b4f64-c8a2-4f9b-90d6-61852bdd9998.png",
+      "mode": "light"
+    },
+    "tech:vitest": {
+      "url": "https://media.brand.dev/d375461b-98bd-4bcb-8b55-91f9358e37f5.svg",
+      "mode": "dark"
+    },
+    "tech:bun": {
+      "url": "https://media.brand.dev/b43ca4ee-55c1-4718-b4ff-e2048ee3dc1f.png",
+      "mode": "dark"
+    },
+    "tech:biome": {
+      "url": "https://media.brand.dev/d2dc169e-e9e5-46ba-8b89-c44780b26455.svg",
+      "mode": "dark"
+    }
+  }
+}

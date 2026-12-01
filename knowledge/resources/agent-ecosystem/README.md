@@ -23,12 +23,24 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 | [Ponytail](./agent-skills/samber-ponytail.md) | `skill:samber-ponytail` | `agent_skill` | `1.x` | `MIT` | active (verified) | Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking. |
 | [ToolChain Catalog Research Skill](./agent-skills/toolchain-catalog-research.md) | `skill:toolchain-catalog-research` | `agent_skill` | `2.0.0` | `MIT` | active (verified) | Portable SKILL.md instruction pack teaching coding agents to query the ToolChain MCP server progressively while honoring evidence and unknowns. |
 
+## Agent Plugins & Extensions (`agent-plugins/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Claude Code Plugin Architecture](./agent-plugins/claude-code-plugins.md) | `plugin:claude-code-plugins` | `plugin_extension` | `1.0` | `Proprietary` | active (verified) | Structured extension packaging format for Claude Code bundling slash commands, agent skills, lifecycle hooks, subagents, and MCP server manifests into one shareable repository. |
+
 ## Agent Frameworks (`agent-frameworks/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [LangGraph](./agent-frameworks/langgraph.md) | `tech:langgraph` | `framework` | `1.2.22` | `MIT` | active (verified) | MIT-licensed low-level orchestration framework for building stateful, cyclic, multi-actor AI agents with durable checkpointing and human-in-the-loop interrupts. |
 | [PydanticAI](./agent-frameworks/pydantic-ai.md) | `tech:pydantic-ai` | `framework` | `2.66.0` | `MIT` | active (verified) | MIT-licensed Python agent framework from the Pydantic team bringing strict type safety, validated structured outputs, dependency injection, and OpenTelemetry tracing. |
+
+## Agent Rules & Config Harnesses (`agent-rules-configs/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [AGENTS.md Open Specification](./agent-rules-configs/agents-md.md) | `resource:agents-md` | `engineering_resource` | `1.0` | `MIT` | active (verified) | Open cross-tool Markdown convention for placing machine-readable build, test, commit, and architectural guidelines at repository roots for AI coding agents. |
 
 ## Agent Sandboxes & Evals (`agent-sandboxes-evals/`)
 

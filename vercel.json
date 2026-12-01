@@ -3,6 +3,7 @@
   "installCommand": "npm ci --include=dev",
   "buildCommand": "npm run build",
   "outputDirectory": "apps/catalog-web/dist",
+  "cleanUrls": true,
   "functions": {
     "api/mcp.mjs": {
       "includeFiles": "{generated/catalog.json,generated/indexes/**,knowledge/redirects.json}"
@@ -12,7 +13,7 @@
     { "source": "/api/mcp", "destination": "/api/mcp" },
     { "source": "/.well-known/mcp/server-card.json", "destination": "/server.json" },
     {
-      "source": "/((?!api/|indexes/|resources-data/|schemas/|downloads/|brand/|\\.well-known/|llms\\.txt|catalog\\.json|server\\.json|site\\.webmanifest|favicon\\.ico|favicon-[0-9x]+\\.png|apple-touch-icon\\.png|icon-[0-9]+\\.png|og-image\\.png|assets/).*)",
+      "source": "/((?!api/|indexes/|resources-data/|schemas/|downloads/|brand/|\\.well-known/|llms\\.txt|sitemap\\.xml|robots\\.txt|catalog\\.json|server\\.json|site\\.webmanifest|favicon\\.ico|favicon-[0-9x]+\\.png|apple-touch-icon\\.png|icon-[0-9]+\\.png|og-image\\.png|assets/).*)",
       "destination": "/index.html"
     }
   ],
@@ -30,7 +31,7 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-ieXtNW6XNkpoPfe8ywA6O8cKbelu770gKTf2CDaIvWE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-ieXtNW6XNkpoPfe8ywA6O8cKbelu770gKTf2CDaIvWE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://media.brand.dev; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     },

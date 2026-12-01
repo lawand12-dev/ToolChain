@@ -1,10 +1,18 @@
 #!/usr/bin/env node
-import { existsSync } from "node:fs";
 /** Minimal read-only MCP stdio server. stdout = MCP; diagnostics = stderr. */
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { buildServer, openDefaultCatalog } from "./server";
 
-const DB = process.env["CATALOG_DB"] ?? "generated/catalog.sqlite";
+function resolveDbPath(): string {
+  if (process.env["CATALOG_DB"]) return process.env["CATALOG_DB"];
+  if (existsSync("generated/catalog.sqlite")) return "generated/catalog.sqlite";
+  return join(dirname(fileURLToPath(import.meta.url)), "catalog.sqlite");
+}
+
+const DB = resolveDbPath();
 
 async function main(): Promise<void> {
   if (!existsSync(DB)) {

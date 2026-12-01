@@ -6,10 +6,34 @@ Starter templates, reference applications, open standards, benchmarks, and autho
 - **Include:** Non-software-tool knowledge artifacts such as boilerplates, specs, datasets, and references.
 - **Exclude:** Installable libraries, runtimes, CLIs, or hosted services (place in their functional category).
 
+## Starter Templates (`starter-templates/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Create T3 App](./starter-templates/create-t3-app.md) | `resource:create-t3-app` | `engineering_resource` | `7.40.0` | `MIT` | active (verified) | Modular MIT-licensed full-stack TypeScript starter scaffolding Next.js, tRPC, Tailwind CSS, Drizzle/Prisma, and authentication with strict end-to-end type safety. |
+
+## Reference Implementations (`reference-implementations/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [OpenTelemetry Astronomy Shop Demo](./reference-implementations/opentelemetry-demo.md) | `resource:opentelemetry-demo` | `engineering_resource` | `3.1.0` | `Apache-2.0` | active (verified) | Official CNCF polyglot microservices reference implementation demonstrating end-to-end OpenTelemetry traces, metrics, logs, baggage, and collector pipelines across 15+ languages. |
+
 ## Open Standards & Specs (`open-standards-specs/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Agent Skills Specification](./open-standards-specs/agentskills-spec.md) | `resource:agentskills-spec` | `engineering_resource` | `1.0` | `CC-BY-4.0` | active (verified) | Open specification defining the portable SKILL.md directory format for packaging procedural instructions, reference docs, and helper scripts for AI coding agents. |
 | [Model Context Protocol (MCP) Specification](./open-standards-specs/mcp-specification.md) | `resource:mcp-specification` | `engineering_resource` | `2026-07-28` | `MIT` | active (verified) | Open JSON-RPC protocol specification defining how AI host applications connect to external tools, resources, resource templates, and prompts. |
+
+## Benchmarks & Datasets (`curated-datasets-benchmarks/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [SWE-bench & SWE-bench Verified](./curated-datasets-benchmarks/swe-bench.md) | `resource:swe-bench` | `engineering_resource` | `Verified` | `MIT` | active (verified) | Open-source software engineering benchmark evaluating AI coding agents on real GitHub repository issues using deterministic Docker test-suite harnesses. |
+
+## Authoritative References (`learning-references/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [OWASP ASVS (Application Security Verification Standard)](./learning-references/owasp-asvs.md) | `resource:owasp-asvs` | `engineering_resource` | `5.0.0` | `CC-BY-SA-4.0` | active (verified) | Authoritative open security verification standard providing testable, tiered (Level 1-3) requirements for web apps, APIs, authentication, session management, and cryptography. |
 

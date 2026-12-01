@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-01T16:16:20.819Z",
+  "generated_at": "2026-12-01T17:24:20.799Z",
   "schema_version": "2.0.0",
-  "total_resources": 72,
+  "total_resources": 107,
   "items": [
     {
       "id": "mcp:github-mcp-server",
@@ -91,6 +91,49 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "plugin:claude-code-plugins",
+      "name": "Claude Code Plugin Architecture",
+      "kind": "plugin_extension",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-plugins",
+      "path": "knowledge/resources/agent-ecosystem/agent-plugins/claude-code-plugins.md",
+      "tags": [
+        "open-standard",
+        "agent-plugin",
+        "mcp",
+        "agent-skill",
+        "cli-first",
+        "extensible"
+      ],
+      "summary": "Structured extension packaging format for Claude Code bundling slash commands, agent skills, lifecycle hooks, subagents, and MCP server manifests into one shareable repository.",
+      "latest_stable": "1.0",
+      "license_spdx": "Proprietary",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:agents-md",
+      "name": "AGENTS.md Open Specification",
+      "kind": "engineering_resource",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-rules-configs",
+      "path": "knowledge/resources/agent-ecosystem/agent-rules-configs/agents-md.md",
+      "tags": [
+        "open-standard",
+        "open-source",
+        "documentation",
+        "evidence-first",
+        "code-review"
+      ],
+      "summary": "Open cross-tool Markdown convention for placing machine-readable build, test, commit, and architectural guidelines at repository roots for AI coding agents.",
+      "latest_stable": "1.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "resource:agentskills-spec",
       "name": "Agent Skills Specification",
       "kind": "engineering_resource",
@@ -112,6 +155,29 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "resource:create-t3-app",
+      "name": "Create T3 App",
+      "kind": "engineering_resource",
+      "primary_category": "engineering-resources",
+      "subcategory": "starter-templates",
+      "path": "knowledge/resources/engineering-resources/starter-templates/create-t3-app.md",
+      "tags": [
+        "open-source",
+        "starter-template",
+        "typescript",
+        "fullstack",
+        "typed",
+        "react",
+        "rpc"
+      ],
+      "summary": "Modular MIT-licensed full-stack TypeScript starter scaffolding Next.js, tRPC, Tailwind CSS, Drizzle/Prisma, and authentication with strict end-to-end type safety.",
+      "latest_stable": "7.40.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "resource:mcp-specification",
       "name": "Model Context Protocol (MCP) Specification",
       "kind": "engineering_resource",
@@ -126,6 +192,72 @@
       ],
       "summary": "Open JSON-RPC protocol specification defining how AI host applications connect to external tools, resources, resource templates, and prompts.",
       "latest_stable": "2026-07-28",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:opentelemetry-demo",
+      "name": "OpenTelemetry Astronomy Shop Demo",
+      "kind": "engineering_resource",
+      "primary_category": "engineering-resources",
+      "subcategory": "reference-implementations",
+      "path": "knowledge/resources/engineering-resources/reference-implementations/opentelemetry-demo.md",
+      "tags": [
+        "open-source",
+        "reference",
+        "observability",
+        "containers",
+        "kubernetes",
+        "metrics"
+      ],
+      "summary": "Official CNCF polyglot microservices reference implementation demonstrating end-to-end OpenTelemetry traces, metrics, logs, baggage, and collector pipelines across 15+ languages.",
+      "latest_stable": "3.1.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:owasp-asvs",
+      "name": "OWASP ASVS (Application Security Verification Standard)",
+      "kind": "engineering_resource",
+      "primary_category": "engineering-resources",
+      "subcategory": "learning-references",
+      "path": "knowledge/resources/engineering-resources/learning-references/owasp-asvs.md",
+      "tags": [
+        "open-standard",
+        "reference",
+        "security",
+        "auth",
+        "documentation",
+        "evidence-first"
+      ],
+      "summary": "Authoritative open security verification standard providing testable, tiered (Level 1-3) requirements for web apps, APIs, authentication, session management, and cryptography.",
+      "latest_stable": "5.0.0",
+      "license_spdx": "CC-BY-SA-4.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:swe-bench",
+      "name": "SWE-bench & SWE-bench Verified",
+      "kind": "engineering_resource",
+      "primary_category": "engineering-resources",
+      "subcategory": "curated-datasets-benchmarks",
+      "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/swe-bench.md",
+      "tags": [
+        "open-source",
+        "benchmark",
+        "testing",
+        "containers",
+        "python",
+        "evidence-first"
+      ],
+      "summary": "Open-source software engineering benchmark evaluating AI coding agents on real GitHub repository issues using deterministic Docker test-suite harnesses.",
+      "latest_stable": "Verified",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
@@ -196,6 +328,29 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:anthropic-api",
+      "name": "Anthropic Claude API",
+      "kind": "cloud_service",
+      "primary_category": "ai-ml",
+      "subcategory": "model-providers",
+      "path": "knowledge/resources/ai-ml/model-providers/anthropic-api.md",
+      "tags": [
+        "managed-saas",
+        "api-first",
+        "llm-api",
+        "llm-sdk",
+        "mcp",
+        "python",
+        "typescript"
+      ],
+      "summary": "Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration.",
+      "latest_stable": "2.16.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:astro",
       "name": "Astro",
       "kind": "framework",
@@ -235,6 +390,28 @@
       "summary": "Documentation site framework built on Astro shipping zero client JavaScript by default with built-in Pagefind static search.",
       "latest_stable": "0.43.2",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:axolotl",
+      "name": "Axolotl",
+      "kind": "developer_tool",
+      "primary_category": "ai-ml",
+      "subcategory": "fine-tuning-training",
+      "path": "knowledge/resources/ai-ml/fine-tuning-training/axolotl.md",
+      "tags": [
+        "open-source",
+        "python",
+        "cli-first",
+        "fine-tuning",
+        "open-weights",
+        "gpu-inference"
+      ],
+      "summary": "Declarative YAML-driven open-source LLM post-training toolkit supporting multi-GPU FSDP, DeepSpeed, LoRA/QLoRA, DPO, and GRPO pipelines.",
+      "latest_stable": "0.21.1",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -353,6 +530,49 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:chrome-devtools",
+      "name": "Chrome DevTools & DevTools Protocol (CDP)",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "debugging-profiling",
+      "path": "knowledge/resources/developer-tools/debugging-profiling/chrome-devtools.md",
+      "tags": [
+        "open-source",
+        "debugging",
+        "browser-automation",
+        "observability",
+        "local-first"
+      ],
+      "summary": "Built-in Chromium browser inspection, network waterfall, memory heap profiling, Core Web Vitals performance tracing, and programmatic DevTools Protocol suite.",
+      "latest_stable": "evergreen",
+      "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:clerk",
+      "name": "Clerk",
+      "kind": "cloud_service",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/clerk.md",
+      "tags": [
+        "managed-saas",
+        "auth",
+        "typescript",
+        "react",
+        "api-first",
+        "free-tier"
+      ],
+      "summary": "Managed authentication and user-management platform offering drop-in UI components, B2B organizations, MFA, SSO, and Next.js/React/Express SDKs.",
+      "latest_stable": "7.10.11",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:clickhouse",
       "name": "ClickHouse",
       "kind": "database_engine",
@@ -369,6 +589,28 @@
       "summary": "Open-source distributed columnar OLAP database engineered for real-time analytical queries, observability telemetry, and high-throughput append-only ingestion.",
       "latest_stable": "26.11.6.4",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:cloudflare-r2",
+      "name": "Cloudflare R2",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/cloudflare-r2.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "object-storage",
+        "edge-compatible",
+        "serverless",
+        "api-first"
+      ],
+      "summary": "S3-compatible distributed object storage with zero egress bandwidth fees, integrated natively with Cloudflare Workers and global CDN caching.",
+      "latest_stable": "GA",
+      "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -416,6 +658,28 @@
       "summary": "Unified hosted web context API for AI agents and LLMs providing scraping, crawling, web search, brand intelligence, and structured Markdown/JSON output.",
       "latest_stable": "v1 API / v2 SDKs",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:deepseek",
+      "name": "DeepSeek (V3 & R1 Open-Weight Family)",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/deepseek.md",
+      "tags": [
+        "open-source",
+        "open-weights",
+        "self-hosted",
+        "gpu-inference",
+        "local-inference",
+        "rag"
+      ],
+      "summary": "MIT-licensed open-weight Mixture-of-Experts (MoE) and reasoning model family offering frontier coding and math performance for self-hosted GPU clusters or API serving.",
+      "latest_stable": "DeepSeek-V3.2",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -514,6 +778,73 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:electron",
+      "name": "Electron",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "desktop-frameworks",
+      "path": "knowledge/resources/application-engineering/desktop-frameworks/electron.md",
+      "tags": [
+        "open-source",
+        "desktop",
+        "typescript",
+        "javascript",
+        "local-first"
+      ],
+      "summary": "OpenJS Foundation framework for building cross-platform desktop apps with JavaScript, HTML, and CSS by bundling Chromium and Node.js.",
+      "latest_stable": "45.5.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:esbuild",
+      "name": "esbuild",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "compilers-toolchains",
+      "path": "knowledge/resources/foundations/compilers-toolchains/esbuild.md",
+      "tags": [
+        "open-source",
+        "compiler",
+        "bundler",
+        "typescript",
+        "javascript",
+        "go",
+        "cli-first",
+        "local-first"
+      ],
+      "summary": "Go-based JavaScript and TypeScript bundler and minifier designed for millisecond cold builds, CLI/serverless bundling, and zero-config transpilation.",
+      "latest_stable": "0.28.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:expo",
+      "name": "Expo",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/expo.md",
+      "tags": [
+        "open-source",
+        "mobile",
+        "react",
+        "typescript",
+        "javascript",
+        "free-tier"
+      ],
+      "summary": "Open-source React Native framework and toolchain providing file-based routing, native module APIs, and optional EAS cloud builds and OTA updates.",
+      "latest_stable": "58.1.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:fastapi",
       "name": "FastAPI",
       "kind": "framework",
@@ -553,6 +884,73 @@
       "summary": "Web scraping and crawling API that converts websites into clean LLM-ready Markdown and schema-validated JSON.",
       "latest_stable": "v1/v2 API",
       "license_spdx": "AGPL-3.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:flutter",
+      "name": "Flutter",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/flutter.md",
+      "tags": [
+        "open-source",
+        "mobile",
+        "desktop",
+        "dart",
+        "local-first"
+      ],
+      "summary": "Google-backed open-source Dart UI toolkit compiling ahead-of-time to native ARM/x64 code with its own Impeller graphics rendering engine.",
+      "latest_stable": "3.x",
+      "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:gemini-api",
+      "name": "Google Gemini API",
+      "kind": "cloud_service",
+      "primary_category": "ai-ml",
+      "subcategory": "model-providers",
+      "path": "knowledge/resources/ai-ml/model-providers/gemini-api.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "api-first",
+        "llm-api",
+        "llm-sdk",
+        "python",
+        "typescript",
+        "rag"
+      ],
+      "summary": "Google's native multimodal AI platform offering long-context (1M+ token) text, image, audio, video, and code models through the unified google-genai SDK.",
+      "latest_stable": "3.6.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:gh-cli",
+      "name": "GitHub CLI (gh)",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "git-code-review",
+      "path": "knowledge/resources/developer-tools/git-code-review/gh-cli.md",
+      "tags": [
+        "open-source",
+        "cli-first",
+        "git",
+        "code-review",
+        "ci-cd",
+        "go"
+      ],
+      "summary": "Official MIT-licensed command-line client for GitHub enabling pull request reviews, Actions workflow inspection, releases, and API scripting directly from the terminal.",
+      "latest_stable": "2.106.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -598,6 +996,29 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:gitleaks",
+      "name": "Gitleaks",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "appsec-scanning",
+      "path": "knowledge/resources/quality-security/appsec-scanning/gitleaks.md",
+      "tags": [
+        "open-source",
+        "cli-first",
+        "security",
+        "secrets",
+        "git",
+        "ci-cd",
+        "go"
+      ],
+      "summary": "Fast MIT-licensed secret scanner written in Go for detecting API keys, tokens, and private keys in staged commits, directories, and full Git history.",
+      "latest_stable": "8.30.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:go",
       "name": "Go",
       "kind": "language",
@@ -620,6 +1041,29 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:hashicorp-vault",
+      "name": "HashiCorp Vault",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "secrets-config",
+      "path": "knowledge/resources/infrastructure-ops/secrets-config/hashicorp-vault.md",
+      "tags": [
+        "self-hosted",
+        "managed-saas",
+        "secrets",
+        "security",
+        "cli-first",
+        "go",
+        "kubernetes"
+      ],
+      "summary": "Enterprise secrets management, dynamic database credentials, encryption-as-a-service (Transit), and PKI engine with multi-cloud IAM integration.",
+      "latest_stable": "2.2.2",
+      "license_spdx": "BSL-1.1",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:hono",
       "name": "Hono",
       "kind": "framework",
@@ -636,6 +1080,52 @@
       "summary": "Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge.",
       "latest_stable": "4.13.23",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:infisical",
+      "name": "Infisical",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "secrets-config",
+      "path": "knowledge/resources/infrastructure-ops/secrets-config/infisical.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "managed-saas",
+        "free-tier",
+        "secrets",
+        "security",
+        "cli-first",
+        "kubernetes"
+      ],
+      "summary": "Open-source secrets management, internal PKI, and KMS platform that syncs encrypted environment variables across local dev, CI/CD, Kubernetes, and cloud providers.",
+      "latest_stable": "0.167.18",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:jujutsu",
+      "name": "Jujutsu (jj)",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "git-code-review",
+      "path": "knowledge/resources/developer-tools/git-code-review/jujutsu.md",
+      "tags": [
+        "open-source",
+        "cli-first",
+        "git",
+        "rust",
+        "code-review",
+        "local-first"
+      ],
+      "summary": "Git-compatible next-generation version control system written in Rust featuring automatic working-copy snapshots, first-class conflicts, stacked diffs, and full operation undo.",
+      "latest_stable": "0.47.1",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -728,6 +1218,73 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:memgraph",
+      "name": "Memgraph",
+      "kind": "database_engine",
+      "primary_category": "data-systems",
+      "subcategory": "graph-databases",
+      "path": "knowledge/resources/data-systems/graph-databases/memgraph.md",
+      "tags": [
+        "self-hosted",
+        "managed-saas",
+        "graph-database",
+        "acid",
+        "rag",
+        "analytics"
+      ],
+      "summary": "In-memory C++ property graph database compatible with Cypher and the Bolt protocol, built for low-latency real-time streaming analytics and GraphRAG.",
+      "latest_stable": "3.14.0",
+      "license_spdx": "BSL-1.1",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:mypy",
+      "name": "mypy",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "static-analysis-typing",
+      "path": "knowledge/resources/quality-security/static-analysis-typing/mypy.md",
+      "tags": [
+        "open-source",
+        "python",
+        "typed",
+        "cli-first",
+        "code-review",
+        "ci-cd"
+      ],
+      "summary": "Reference static type checker for Python implementing PEP 484+ gradual typing, strict mode checks, and plugin hooks for Pydantic and SQLAlchemy.",
+      "latest_stable": "2.4.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:neo4j",
+      "name": "Neo4j",
+      "kind": "database_engine",
+      "primary_category": "data-systems",
+      "subcategory": "graph-databases",
+      "path": "knowledge/resources/data-systems/graph-databases/neo4j.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "managed-saas",
+        "graph-database",
+        "acid",
+        "vector-search",
+        "rag"
+      ],
+      "summary": "Native property graph database using the Cypher query language for multi-hop traversals, knowledge graphs, fraud rings, and dependency analysis.",
+      "latest_stable": "2026.10.2",
+      "license_spdx": "GPL-3.0-only",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:nextjs",
       "name": "Next.js",
       "kind": "framework",
@@ -788,6 +1345,29 @@
       "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
       "latest_stable": "0.40.19",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:openai-api",
+      "name": "OpenAI API",
+      "kind": "cloud_service",
+      "primary_category": "ai-ml",
+      "subcategory": "model-providers",
+      "path": "knowledge/resources/ai-ml/model-providers/openai-api.md",
+      "tags": [
+        "managed-saas",
+        "api-first",
+        "llm-api",
+        "llm-sdk",
+        "python",
+        "typescript",
+        "rag"
+      ],
+      "summary": "Hosted multimodal LLM and reasoning model platform offering the Responses API, Structured Outputs, embeddings, audio, and official TypeScript/Python SDKs.",
+      "latest_stable": "3.61.0",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -861,6 +1441,30 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:oxc",
+      "name": "Oxc",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "compilers-toolchains",
+      "path": "knowledge/resources/foundations/compilers-toolchains/oxc.md",
+      "tags": [
+        "open-source",
+        "compiler",
+        "rust",
+        "typescript",
+        "javascript",
+        "linting",
+        "cli-first",
+        "local-first"
+      ],
+      "summary": "Rust-based JavaScript and TypeScript compiler toolchain providing a high-speed parser, linter (oxlint), transformer, resolver, and minifier.",
+      "latest_stable": "1.96.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:playwright",
       "name": "Playwright",
       "kind": "framework",
@@ -925,6 +1529,32 @@
       "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
       "latest_stable": "19.x",
       "license_spdx": "PostgreSQL",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:posthog",
+      "name": "PostHog",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/posthog.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "managed-saas",
+        "free-tier",
+        "product-analytics",
+        "feature-flags",
+        "analytics",
+        "observability",
+        "typescript",
+        "python"
+      ],
+      "summary": "Open-source all-in-one product analytics, feature flags, A/B experimentation, session replay, and LLM observability suite backed by ClickHouse.",
+      "latest_stable": "1.456.4",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -1037,6 +1667,28 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:qwen",
+      "name": "Qwen (Qwen3 & Qwen3-Coder Open-Weight Family)",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/qwen.md",
+      "tags": [
+        "open-source",
+        "open-weights",
+        "self-hosted",
+        "local-inference",
+        "gpu-inference",
+        "rag"
+      ],
+      "summary": "Apache-2.0 open-weight dense and MoE model family spanning 0.6B laptop models to 256K-context coding-agent and multimodal checkpoints.",
+      "latest_stable": "Qwen3",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:react",
       "name": "React",
       "kind": "library",
@@ -1103,6 +1755,29 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:resend",
+      "name": "Resend",
+      "kind": "cloud_service",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/resend.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "api-first",
+        "email",
+        "typescript",
+        "react",
+        "edge-compatible"
+      ],
+      "summary": "Developer-focused transactional and broadcast email delivery API with TypeScript/React Email templates, webhooks, and domain DKIM/SPF verification.",
+      "latest_stable": "6.41.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:ripgrep",
       "name": "ripgrep",
       "kind": "developer_tool",
@@ -1164,6 +1839,54 @@
       "summary": "Compiled systems programming language enforcing compile-time memory safety and thread safety via ownership and borrowing without a garbage collector.",
       "latest_stable": "1.100.1",
       "license_spdx": "MIT OR Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:semgrep",
+      "name": "Semgrep",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "static-analysis-typing",
+      "path": "knowledge/resources/quality-security/static-analysis-typing/semgrep.md",
+      "tags": [
+        "open-source",
+        "cli-first",
+        "sast",
+        "security",
+        "code-review",
+        "ci-cd",
+        "python",
+        "typescript",
+        "go"
+      ],
+      "summary": "Fast polyglot static analysis (SAST) engine supporting lightweight YAML code-pattern rules across 30+ languages for security bug hunting and CI guardrails.",
+      "latest_stable": "1.187.0",
+      "license_spdx": "LGPL-2.1-only",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:sentry",
+      "name": "Sentry",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/sentry.md",
+      "tags": [
+        "self-hosted",
+        "managed-saas",
+        "free-tier",
+        "error-tracking",
+        "observability",
+        "typescript",
+        "python"
+      ],
+      "summary": "Application error tracking, distributed tracing, session replay, and release health platform with official SDKs across web, mobile, and backend runtimes.",
+      "latest_stable": "26.11.0",
+      "license_spdx": "FSL-1.1-ALv2",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -1301,6 +2024,30 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:tauri",
+      "name": "Tauri",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "desktop-frameworks",
+      "path": "knowledge/resources/application-engineering/desktop-frameworks/tauri.md",
+      "tags": [
+        "open-source",
+        "desktop",
+        "mobile",
+        "rust",
+        "typescript",
+        "memory-safe",
+        "security",
+        "local-first"
+      ],
+      "summary": "Rust-backed framework for small, memory-safe cross-platform desktop and mobile apps pairing any web frontend with the OS native WebView.",
+      "latest_stable": "2.13.0",
+      "license_spdx": "Apache-2.0 OR MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:temporal",
       "name": "Temporal",
       "kind": "framework",
@@ -1319,6 +2066,30 @@
       "summary": "Open-source durable execution platform and workflow framework that preserves long-running application state across crashes, retries, and deployments.",
       "latest_stable": "1.29.x",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:trivy",
+      "name": "Trivy",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "appsec-scanning",
+      "path": "knowledge/resources/quality-security/appsec-scanning/trivy.md",
+      "tags": [
+        "open-source",
+        "cli-first",
+        "vulnerability-scanning",
+        "security",
+        "containers",
+        "iac",
+        "ci-cd",
+        "go"
+      ],
+      "summary": "All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation.",
+      "latest_stable": "0.77.0",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -1384,6 +2155,27 @@
       ],
       "summary": "Statically typed superset of JavaScript adding structural type checking, interfaces, generics, and type-guided refactoring that compiles to standard JavaScript.",
       "latest_stable": "7.0.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:unsloth",
+      "name": "Unsloth",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "fine-tuning-training",
+      "path": "knowledge/resources/ai-ml/fine-tuning-training/unsloth.md",
+      "tags": [
+        "open-source",
+        "python",
+        "fine-tuning",
+        "open-weights",
+        "gpu-inference"
+      ],
+      "summary": "Python fine-tuning library with hand-written Triton GPU kernels that accelerates LoRA, QLoRA, and GRPO training while cutting VRAM usage on open-weight LLMs.",
+      "latest_stable": "2026.11.13",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",

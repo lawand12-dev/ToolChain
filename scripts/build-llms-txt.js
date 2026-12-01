@@ -6,6 +6,7 @@ const fs = require("node:fs");
 
 const CATALOG = "generated/catalog.json";
 const COLLECTIONS = "generated/indexes/collections.json";
+const PLAYBOOKS = "generated/indexes/playbooks.json";
 const OUT = "site-data/llms.txt";
 
 if (!fs.existsSync(CATALOG)) {
@@ -16,6 +17,7 @@ const records = JSON.parse(fs.readFileSync(CATALOG, "utf8"));
 const collections = fs.existsSync(COLLECTIONS)
   ? JSON.parse(fs.readFileSync(COLLECTIONS, "utf8"))
   : [];
+const playbooks = fs.existsSync(PLAYBOOKS) ? JSON.parse(fs.readFileSync(PLAYBOOKS, "utf8")) : [];
 
 const lines = [
   "# ToolChain Engineering Knowledge Catalog",
@@ -29,14 +31,21 @@ const lines = [
   "- Compact Layer 1 index: https://toolchain.run/indexes/catalog-index.json",
   "- Category taxonomy index: https://toolchain.run/indexes/categories.json",
   "- Curated collections index: https://toolchain.run/indexes/collections.json",
+  "- Engineering problem playbooks index: https://toolchain.run/indexes/playbooks.json",
   "- Compatibility graph index: https://toolchain.run/indexes/relationships.json",
   "- Offline SQLite + FTS5 snapshot: https://toolchain.run/downloads/latest/catalog.sqlite",
   "- JSON Schema v2.0.0 base contract: https://toolchain.run/schemas/v2.0.0/resource.base.schema.json",
   "",
   "## Local & repository surfaces",
-  "- Read-only MCP server (`apps/mcp-server` and `https://toolchain.run/api/mcp`): 7 tools (`list_taxonomy`, `search_resources`, `get_resource`, `compare_resources`, `get_compatibility`, `get_collection`, `prepare_project_blueprint`) + 4 URI templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`).",
-  "- Compiled local index: `generated/catalog.sqlite` (SQLite + FTS5 + redirects + collections + taxonomy + version snapshots).",
+  "- Read-only MCP server (`apps/mcp-server` and `https://toolchain.run/api/mcp`): 8 tools (`list_taxonomy`, `search_resources`, `get_resource`, `compare_resources`, `get_compatibility`, `get_collection`, `prepare_project_blueprint`, `get_playbook`) + 5 URI templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`, `toolchain://playbook/{slug}`).",
+  "- Compiled local index: `generated/catalog.sqlite` (SQLite + FTS5 + redirects + collections + taxonomy + version snapshots + playbooks).",
   "- Human catalog index: `CATALOG.md` and `knowledge/resources/<category>/README.md`.",
+  "",
+  "## Engineering problem playbooks",
+  ...playbooks.map(
+    (pb) =>
+      `- [${pb.title}](https://toolchain.run/playbooks#${pb.slug}) (\`${pb.slug}\`, ${pb.domain}): ${pb.summary}`,
+  ),
   "",
   "## Curated collections",
   ...collections.map(

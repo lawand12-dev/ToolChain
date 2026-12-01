@@ -15,6 +15,9 @@ const ComparePage = lazy(() =>
 const CollectionsPage = lazy(() =>
   import("./pages/CollectionsPage").then((m) => ({ default: m.CollectionsPage })),
 );
+const PlaybooksPage = lazy(() =>
+  import("./pages/PlaybooksPage").then((m) => ({ default: m.PlaybooksPage })),
+);
 const ChoicesPage = lazy(() =>
   import("./pages/ChoicesPage").then((m) => ({ default: m.ChoicesPage })),
 );
@@ -34,6 +37,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/prepare": "Prepare Project Blueprint - ToolChain",
   "/compare": "Compare Resources - ToolChain",
   "/collections": "Curated Reference Stacks - ToolChain",
+  "/playbooks": "Engineering Problem Playbooks - ToolChain",
   "/choices": "Local Project Choices - ToolChain",
   "/docs": "Docs, CLI & MCP API - ToolChain",
 };
@@ -161,6 +165,9 @@ export function App() {
               </NavLink>
               <NavLink to="/collections" className={navLinkClass}>
                 Stacks
+              </NavLink>
+              <NavLink to="/playbooks" className={navLinkClass}>
+                Playbooks
               </NavLink>
               <NavLink to="/choices" className={navLinkClass}>
                 Choices
@@ -299,6 +306,9 @@ export function App() {
               >
                 Curated stacks
               </NavLink>
+              <NavLink to="/playbooks" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+                Problem playbooks
+              </NavLink>
               <NavLink to="/choices" className={navLinkClass} onClick={() => setMenuOpen(false)}>
                 Project choices
               </NavLink>
@@ -329,6 +339,7 @@ export function App() {
             <Route path="/prepare" element={<PreparePage />} />
             <Route path="/compare" element={<ComparePage />} />
             <Route path="/collections" element={<CollectionsPage />} />
+            <Route path="/playbooks" element={<PlaybooksPage />} />
             <Route path="/choices" element={<ChoicesPage />} />
             <Route path="/docs" element={<DocsPage theme={theme} />} />
             <Route path="/resources/:id" element={<DetailPage />} />

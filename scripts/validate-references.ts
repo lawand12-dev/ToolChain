@@ -149,6 +149,23 @@ if (existsSync(COLLECTIONS_DIR)) {
   }
 }
 
+const PLAYBOOKS_INDEX = "generated/indexes/playbooks.json";
+if (existsSync(PLAYBOOKS_INDEX)) {
+  const playbooks = JSON.parse(readFileSync(PLAYBOOKS_INDEX, "utf8")) as {
+    slug: string;
+    related_resource_ids: string[];
+    body?: string;
+  }[];
+  for (const pb of playbooks) {
+    for (const rid of pb.related_resource_ids) {
+      if (!ids.has(rid)) problems.push(`playbook ${pb.slug}: unknown related_resource_id "${rid}"`);
+    }
+    const hits = scanContentForInjection(pb.body ?? "");
+    for (const h of hits)
+      problems.push(`playbook ${pb.slug}: prompt-injection check failed (${h})`);
+  }
+}
+
 if (problems.length > 0) {
   process.stderr.write(`${problems.length} reference/integrity problem(s):\n`);
   for (const p of problems) process.stderr.write(`  - ${p}\n`);

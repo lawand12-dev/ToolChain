@@ -18,6 +18,7 @@ import { CANONICAL_KINDS_V2, type Kind } from "@toolchain/catalog-schema/kinds";
 import type {
   CatalogRecord,
   CollectionManifest,
+  PlaybookRecord,
   RedirectsRegistry,
 } from "@toolchain/catalog-schema/types";
 import { z } from "zod";
@@ -39,6 +40,7 @@ type CachedData = {
   redirects: Map<string, string>;
   taxonomy: CategoriesIndex;
   collections: CollectionManifest[];
+  playbooks: PlaybookRecord[];
 };
 
 let cache: CachedData | null = null;
@@ -83,6 +85,17 @@ function loadData(): CachedData {
       "apps/catalog-web/public/indexes/collections.json",
     ]),
   ) as CollectionManifest[];
+  let playbooks: PlaybookRecord[] = [];
+  try {
+    playbooks = JSON.parse(
+      readFirstExisting([
+        "generated/indexes/playbooks.json",
+        "apps/catalog-web/public/indexes/playbooks.json",
+      ]),
+    ) as PlaybookRecord[];
+  } catch {
+    playbooks = [];
+  }
   const redFile = JSON.parse(
     readFirstExisting([
       "knowledge/redirects.json",
@@ -100,6 +113,7 @@ function loadData(): CachedData {
     redirects,
     taxonomy,
     collections,
+    playbooks,
   };
   return cache;
 }
@@ -475,6 +489,81 @@ function buildHttpMcpServer(): McpServer {
     },
   );
 
+  server.registerTool(
+    "get_playbook",
+    {
+      title: "Get engineering problem playbook",
+      description:
+        "List canonical engineering problem playbooks (pitfalls, patterns, SQL/code templates, and verification checklists) or fetch one by slug or keyword query before selecting libraries.",
+      inputSchema: {
+        slug: z.string().optional(),
+        query: z.string().optional(),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ slug, query }) => {
+      if (slug) {
+        const pb = data.playbooks.find((p) => p.slug === slug);
+        if (!pb) {
+          const err = { found: false, slug, error: `playbook not found: ${slug}` };
+          return {
+            content: [{ type: "text", text: JSON.stringify(err) }],
+            structuredContent: err,
+            isError: true,
+          };
+        }
+        const related_resources = pb.related_resource_ids.map((rid) => {
+          const rec = data.byId.get(rid);
+          return {
+            id: rid,
+            name: rec?.name ?? null,
+            kind: rec?.kind ?? null,
+            latest_stable: rec?.versions?.latest_stable ?? null,
+          };
+        });
+        const out = { found: true, playbook: { ...pb, related_resources } };
+        return {
+          content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+          structuredContent: out,
+        };
+      }
+      let list = data.playbooks;
+      if (query?.trim()) {
+        const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        list = list.filter((pb) => {
+          const hay = [
+            pb.slug,
+            pb.title,
+            pb.domain,
+            pb.summary,
+            ...pb.symptoms,
+            ...pb.pitfalls.map((p) => `${p.title} ${p.detail}`),
+            ...pb.related_resource_ids,
+          ]
+            .join(" ")
+            .toLowerCase();
+          return tokens.every((t) => hay.includes(t));
+        });
+      }
+      const out = {
+        total: list.length,
+        playbooks: list.map((pb) => ({
+          slug: pb.slug,
+          title: pb.title,
+          domain: pb.domain,
+          summary: pb.summary,
+          pitfall_count: pb.pitfalls.length,
+          related_resource_ids: pb.related_resource_ids,
+          last_reviewed_at: pb.last_reviewed_at,
+        })),
+      };
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+      };
+    },
+  );
+
   return server;
 }
 
@@ -487,11 +576,12 @@ export async function GET(): Promise<Response> {
   return Response.json(
     {
       name: "toolchain-catalog",
-      version: "2.0.0",
+      version: "2.1.0",
       endpoint: "https://toolchain.run/api/mcp",
       transport: "streamable-http",
       read_only: true,
       total_resources: data.records.length,
+      total_playbooks: data.playbooks.length,
       tools: [
         "list_taxonomy",
         "search_resources",
@@ -500,6 +590,7 @@ export async function GET(): Promise<Response> {
         "get_compatibility",
         "get_collection",
         "prepare_project_blueprint",
+        "get_playbook",
       ],
     },
     {

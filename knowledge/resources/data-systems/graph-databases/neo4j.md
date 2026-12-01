@@ -1,0 +1,184 @@
+---
+schema_version: 2.0.0
+id: tech:neo4j
+record_revision: 1
+kind: database_engine
+name: Neo4j
+aliases:
+  - Neo4j Graph Database
+  - Neo4j Aura
+summary: Native property graph database using the Cypher query language for multi-hop traversals, knowledge graphs, fraud rings, and dependency analysis.
+primary_category: data-systems
+subcategory: graph-databases
+tags:
+  - open-source
+  - self-hosted
+  - managed-saas
+  - graph-database
+  - acid
+  - vector-search
+  - rag
+maintainer:
+  name: Neo4j, Inc.
+  type: company
+  url: https://neo4j.com
+external_ids:
+  github_repo: neo4j/neo4j
+links:
+  official_site: https://neo4j.com
+  documentation: https://neo4j.com/docs
+  repository: https://github.com/neo4j/neo4j
+  changelog: https://neo4j.com/release-notes
+  pricing: https://neo4j.com/pricing
+  security_advisories: https://neo4j.com/security
+license:
+  spdx: GPL-3.0-only
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: freemium
+  summary: Community Edition is GPL-3.0; Enterprise clustering, RBAC, and managed AuraDB are commercially licensed with a free AuraDB tier.
+  status: verified
+  evidence_ids:
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
+  - cloud
+languages:
+  - Java
+  - Cypher
+software_status:
+  state: active
+  replaced_by: null
+  note: Industry-standard native property graph database using calendar versioning (2026.x) alongside Cypher and GQL alignment.
+verification:
+  status: verified
+  last_verified_at: 2026-12-01
+  review_interval_days: 120
+versions:
+  scheme: calver
+  latest_stable: 2026.10.2
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: Queries traverse variable-length multi-hop relationships (fraud detection, IAM permission graphs, supply chains, GraphRAG knowledge graphs).
+      evidence_ids:
+        - ev-001
+    - statement: You need native index-free adjacency, Cypher pattern matching, and integrated vector + full-text indexes on graph nodes.
+      evidence_ids:
+        - ev-001
+  avoid_when:
+    - statement: Your workload is primarily standard OLTP CRUD or flat relational tables where PostgreSQL handles joins cleanly with simpler operations.
+      evidence_ids:
+        - ev-001
+    - statement: You require ultra-low-latency in-memory C++ graph streaming on a smaller memory footprint (consider Memgraph).
+      evidence_ids:
+        - ev-001
+  tradeoffs:
+    - statement: Running a dedicated JVM graph cluster adds operational complexity, licensing tiers (Community vs Enterprise), and dual-write sync when paired with Postgres.
+      evidence_ids:
+        - ev-002
+relationships:
+  - target_id: tech:memgraph
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: Memgraph is an in-memory C++ Cypher-compatible alternative focused on real-time streaming workloads.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:postgresql
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Frequently paired with PostgreSQL as the primary OLTP system of record via CDC or ETL sync.
+    status: verified
+    evidence_ids:
+      - ev-001
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required:
+    - network_access
+    - filesystem_write
+  trust_notes: Always use parameterized Cypher queries to prevent Cypher injection; enforce TLS over Bolt and restrict APOC procedures.
+evidence:
+  - id: ev-001
+    claim: Neo4j 2026.10.2 is a native property graph database using Cypher with ACID transactions and GPL-3.0 Community Edition.
+    source_url: https://neo4j.com/docs
+    source_tier: tier1_official_primary
+    version_scope: 2026.x
+    observed_at: 2026-12-01
+  - id: ev-002
+    claim: Neo4j pricing documents Community Edition, commercial Enterprise features, and managed AuraDB tiers.
+    source_url: https://neo4j.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: all
+    observed_at: 2026-12-01
+unknowns:
+  - Exact Enterprise clustering license pricing and AuraDB memory/storage unit rates require vendor quote or current pricing lookup.
+spec:
+  data_model: labeled property graph
+  query_languages:
+    - Cypher
+    - GQL
+  acid_support: true
+  deployment_modes:
+    - self_hosted
+    - managed
+    - distributed
+  wire_protocol: Bolt
+  replication_modes:
+    - Raft-based autonomous clustering (Enterprise / Aura)
+---
+
+# Neo4j
+
+## Overview
+Neo4j is a native labeled property graph database that stores entities (nodes) and typed relationships (edges) directly on disk with index-free adjacency. It uses the declarative Cypher query language and supports ACID transactions, graph algorithms, and vector indexes for GraphRAG pipelines.
+
+## When to use
+- Multi-hop traversal problems where SQL recursive CTEs become slow or unreadable: fraud rings, entity resolution, access control graphs, and knowledge graphs.
+- GraphRAG architectures combining vector similarity entry points with structured relationship expansion.
+
+## When to avoid
+- Standard relational CRUD applications, billing ledgers, or high-throughput key-value caches where PostgreSQL or Redis is simpler to operate.
+- Teams that cannot operate a JVM database or accommodate Community vs Enterprise feature boundaries (horizontal clustering and fine-grained RBAC require Enterprise or Aura).
+
+## Installation and setup
+```bash
+docker run --name neo4j -p 7474:7474 -p 7687:7687 \
+  -e NEO4J_AUTH=neo4j/change-me-strong-password \
+  neo4j:latest
+```
+
+## Configuration and usage
+```cypher
+MATCH (u:User {id: $userId})-[:MEMBER_OF]->(t:Team)-[:OWNS]->(p:Project)
+RETURN p.name, p.status
+LIMIT 25;
+```
+
+## Limitations and trade-offs
+- Community Edition is limited to a single-node database without hot online backups or fine-grained role-based access control.
+- Memory tuning (JVM heap vs off-heap page cache) is critical to keep graph traversals fast at scale.
+
+## Security and trust
+- Never interpolate untrusted strings into Cypher; always bind parameters via the official Bolt drivers (`neo4j-driver`).
+- Enable TLS on Bolt port `7687` and disable unused APOC file/network procedures in production.
+
+## Version notes
+- `2026.10.2` (verified 2026-12-01 via GitHub tags on `neo4j/neo4j`): calendar-versioned release line following the 5.x series.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Native property graph, Cypher, ACID, 2026.10.2 | Neo4j docs / GitHub | 2026-12-01 |
+| `ev-002` | Open-core Community vs Enterprise / AuraDB | Neo4j pricing | 2026-12-01 |
+
+**Unknowns:** Exact Enterprise clustering license pricing and AuraDB memory/storage unit rates require vendor quote or current pricing lookup.

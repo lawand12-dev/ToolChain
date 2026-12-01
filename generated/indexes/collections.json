@@ -51,7 +51,9 @@
         "name": "Context7 MCP",
         "kind": "mcp_server",
         "summary": "Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents.",
-        "path": "knowledge/resources/agent-ecosystem/mcp-servers/upstash-context7.md"
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/upstash-context7.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "skill:toolchain-catalog-research",
@@ -59,7 +61,9 @@
         "name": "ToolChain Catalog Research Skill",
         "kind": "agent_skill",
         "summary": "Portable SKILL.md instruction pack teaching coding agents to query the ToolChain MCP server progressively while honoring evidence and unknowns.",
-        "path": "knowledge/resources/agent-ecosystem/agent-skills/toolchain-catalog-research.md"
+        "path": "knowledge/resources/agent-ecosystem/agent-skills/toolchain-catalog-research.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:context-dev",
@@ -67,7 +71,9 @@
         "name": "context.dev",
         "kind": "cloud_service",
         "summary": "Unified hosted web context API for AI agents and LLMs providing scraping, crawling, web search, brand intelligence, and structured Markdown/JSON output.",
-        "path": "knowledge/resources/ai-ml/rag-retrieval/context-dev.md"
+        "path": "knowledge/resources/ai-ml/rag-retrieval/context-dev.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:firecrawl",
@@ -75,7 +81,9 @@
         "name": "Firecrawl",
         "kind": "cloud_service",
         "summary": "Web scraping and crawling API that converts websites into clean LLM-ready Markdown and schema-validated JSON.",
-        "path": "knowledge/resources/ai-ml/rag-retrieval/firecrawl.md"
+        "path": "knowledge/resources/ai-ml/rag-retrieval/firecrawl.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "skill:samber-caveman",
@@ -83,7 +91,9 @@
         "name": "Caveman",
         "kind": "agent_skill",
         "summary": "Terse output-compression Agent Skill keeping every technical fact while stripping prose filler to reduce token usage.",
-        "path": "knowledge/resources/agent-ecosystem/agent-skills/samber-caveman.md"
+        "path": "knowledge/resources/agent-ecosystem/agent-skills/samber-caveman.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "skill:samber-ponytail",
@@ -91,7 +101,9 @@
         "name": "Ponytail",
         "kind": "agent_skill",
         "summary": "Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking.",
-        "path": "knowledge/resources/agent-ecosystem/agent-skills/samber-ponytail.md"
+        "path": "knowledge/resources/agent-ecosystem/agent-skills/samber-ponytail.md",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },
@@ -144,7 +156,9 @@
         "name": "PostgreSQL",
         "kind": "database_engine",
         "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
-        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md"
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:duckdb",
@@ -152,7 +166,9 @@
         "name": "DuckDB",
         "kind": "database_engine",
         "summary": "In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage.",
-        "path": "knowledge/resources/data-systems/nosql-databases/duckdb.md"
+        "path": "knowledge/resources/data-systems/nosql-databases/duckdb.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:clickhouse",
@@ -160,7 +176,9 @@
         "name": "ClickHouse",
         "kind": "database_engine",
         "summary": "Open-source distributed columnar OLAP database engineered for real-time analytical queries, observability telemetry, and high-throughput append-only ingestion.",
-        "path": "knowledge/resources/data-systems/nosql-databases/clickhouse.md"
+        "path": "knowledge/resources/data-systems/nosql-databases/clickhouse.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:valkey",
@@ -168,7 +186,9 @@
         "name": "Valkey",
         "kind": "database_engine",
         "summary": "Linux Foundation BSD-3-Clause in-memory key-value data store forked from Redis 7.2.4, providing sub-millisecond caching, pub/sub, streams, and cluster sharding.",
-        "path": "knowledge/resources/data-systems/caching-kv/valkey.md"
+        "path": "knowledge/resources/data-systems/caching-kv/valkey.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:meilisearch",
@@ -176,7 +196,9 @@
         "name": "Meilisearch",
         "kind": "database_engine",
         "summary": "MIT-licensed Rust full-text and hybrid vector search engine delivering typo-tolerant, faceted, search-as-you-type queries out of the box.",
-        "path": "knowledge/resources/data-systems/search-engines/meilisearch.md"
+        "path": "knowledge/resources/data-systems/search-engines/meilisearch.md",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },
@@ -229,7 +251,9 @@
         "name": "Turborepo",
         "kind": "runtime_toolchain",
         "summary": "High-performance Rust build system and task orchestrator for JavaScript and TypeScript monorepos with content-hashed local and remote caching.",
-        "path": "knowledge/resources/foundations/monorepo-task-runners/turborepo.md"
+        "path": "knowledge/resources/foundations/monorepo-task-runners/turborepo.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:biome",
@@ -237,7 +261,9 @@
         "name": "Biome",
         "kind": "developer_tool",
         "summary": "Fast Rust-based formatter and linter for JavaScript, TypeScript, JSX, JSON, and CSS replacing Prettier and ESLint in one binary.",
-        "path": "knowledge/resources/quality-security/linting-formatting/biome.md"
+        "path": "knowledge/resources/quality-security/linting-formatting/biome.md",
+        "icon_url": "https://media.brand.dev/d2dc169e-e9e5-46ba-8b89-c44780b26455.svg",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:vitest",
@@ -245,7 +271,9 @@
         "name": "Vitest",
         "kind": "developer_tool",
         "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
-        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md"
+        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md",
+        "icon_url": "https://media.brand.dev/d375461b-98bd-4bcb-8b55-91f9358e37f5.svg",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:playwright",
@@ -253,7 +281,9 @@
         "name": "Playwright",
         "kind": "framework",
         "summary": "Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer.",
-        "path": "knowledge/resources/quality-security/browser-e2e-testing/playwright.md"
+        "path": "knowledge/resources/quality-security/browser-e2e-testing/playwright.md",
+        "icon_url": "https://media.brand.dev/928b4f64-c8a2-4f9b-90d6-61852bdd9998.png",
+        "icon_mode": "light"
       },
       {
         "id": "tech:osv-scanner",
@@ -261,7 +291,9 @@
         "name": "OSV-Scanner",
         "kind": "developer_tool",
         "summary": "Google's open-source vulnerability scanner matching lockfiles, SBOMs, Git commits, and container images against the distributed OSV.dev advisory database.",
-        "path": "knowledge/resources/quality-security/supply-chain-security/osv-scanner.md"
+        "path": "knowledge/resources/quality-security/supply-chain-security/osv-scanner.md",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },
@@ -313,7 +345,9 @@
         "name": "Zed",
         "kind": "developer_tool",
         "summary": "GPU-accelerated open-source code editor written in Rust with native LSP, tree-sitter syntax, multiplayer editing, and MCP/agent integration.",
-        "path": "knowledge/resources/developer-tools/ides-editors/zed.md"
+        "path": "knowledge/resources/developer-tools/ides-editors/zed.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:biome",
@@ -321,7 +355,9 @@
         "name": "Biome",
         "kind": "developer_tool",
         "summary": "Fast Rust-based formatter and linter for JavaScript, TypeScript, JSX, JSON, and CSS replacing Prettier and ESLint in one binary.",
-        "path": "knowledge/resources/quality-security/linting-formatting/biome.md"
+        "path": "knowledge/resources/quality-security/linting-formatting/biome.md",
+        "icon_url": "https://media.brand.dev/d2dc169e-e9e5-46ba-8b89-c44780b26455.svg",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:vitest",
@@ -329,7 +365,9 @@
         "name": "Vitest",
         "kind": "developer_tool",
         "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
-        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md"
+        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md",
+        "icon_url": "https://media.brand.dev/d375461b-98bd-4bcb-8b55-91f9358e37f5.svg",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:sqlite",
@@ -337,7 +375,9 @@
         "name": "SQLite",
         "kind": "database_engine",
         "summary": "Self-contained, serverless, public-domain embedded ACID SQL database engine with built-in FTS5 full-text search and single-file storage.",
-        "path": "knowledge/resources/data-systems/relational-databases/sqlite.md"
+        "path": "knowledge/resources/data-systems/relational-databases/sqlite.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:ollama",
@@ -345,7 +385,9 @@
         "name": "Ollama",
         "kind": "developer_tool",
         "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
-        "path": "knowledge/resources/ai-ml/inference-engines/ollama.md"
+        "path": "knowledge/resources/ai-ml/inference-engines/ollama.md",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },
@@ -397,7 +439,9 @@
         "name": "Hono",
         "kind": "framework",
         "summary": "Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge.",
-        "path": "knowledge/resources/application-engineering/backend-frameworks/hono.md"
+        "path": "knowledge/resources/application-engineering/backend-frameworks/hono.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:better-auth",
@@ -405,7 +449,9 @@
         "name": "Better Auth",
         "kind": "library",
         "summary": "Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database.",
-        "path": "knowledge/resources/application-engineering/auth-identity/better-auth.md"
+        "path": "knowledge/resources/application-engineering/auth-identity/better-auth.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:drizzle-orm",
@@ -413,7 +459,9 @@
         "name": "Drizzle ORM",
         "kind": "library",
         "summary": "Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility.",
-        "path": "knowledge/resources/data-systems/orms-query-builders/drizzle-orm.md"
+        "path": "knowledge/resources/data-systems/orms-query-builders/drizzle-orm.md",
+        "icon_url": "https://media.brand.dev/59f11bd1-f389-4406-a1e6-694c10239977.png",
+        "icon_mode": "light"
       },
       {
         "id": "tech:postgresql",
@@ -421,7 +469,9 @@
         "name": "PostgreSQL",
         "kind": "database_engine",
         "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
-        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md"
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:bun",
@@ -429,7 +479,9 @@
         "name": "Bun",
         "kind": "runtime_toolchain",
         "summary": "All-in-one JavaScript and TypeScript runtime built on JavaScriptCore and Zig, bundling a package manager, bundler, and test runner.",
-        "path": "knowledge/resources/foundations/runtimes/bun.md"
+        "path": "knowledge/resources/foundations/runtimes/bun.md",
+        "icon_url": "https://media.brand.dev/b43ca4ee-55c1-4718-b4ff-e2048ee3dc1f.png",
+        "icon_mode": "dark"
       }
     ]
   },
@@ -507,7 +559,9 @@
         "name": "Next.js",
         "kind": "framework",
         "summary": "React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers.",
-        "path": "knowledge/resources/application-engineering/fullstack-frameworks/nextjs.md"
+        "path": "knowledge/resources/application-engineering/fullstack-frameworks/nextjs.md",
+        "icon_url": "https://media.brand.dev/068dd4f9-083b-4490-b584-a29fa54a79d7.png",
+        "icon_mode": "light"
       },
       {
         "id": "tech:postgresql",
@@ -515,7 +569,9 @@
         "name": "PostgreSQL",
         "kind": "database_engine",
         "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
-        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md"
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:drizzle-orm",
@@ -523,7 +579,9 @@
         "name": "Drizzle ORM",
         "kind": "library",
         "summary": "Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility.",
-        "path": "knowledge/resources/data-systems/orms-query-builders/drizzle-orm.md"
+        "path": "knowledge/resources/data-systems/orms-query-builders/drizzle-orm.md",
+        "icon_url": "https://media.brand.dev/59f11bd1-f389-4406-a1e6-694c10239977.png",
+        "icon_mode": "light"
       },
       {
         "id": "tech:better-auth",
@@ -531,7 +589,9 @@
         "name": "Better Auth",
         "kind": "library",
         "summary": "Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database.",
-        "path": "knowledge/resources/application-engineering/auth-identity/better-auth.md"
+        "path": "knowledge/resources/application-engineering/auth-identity/better-auth.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:stripe-node",
@@ -539,7 +599,9 @@
         "name": "Stripe Node SDK",
         "kind": "library",
         "summary": "Official TypeScript and Node.js SDK for the Stripe payments, subscriptions, Checkout, Billing, Connect, and webhook verification APIs.",
-        "path": "knowledge/resources/application-engineering/api-protocols/stripe-node.md"
+        "path": "knowledge/resources/application-engineering/api-protocols/stripe-node.md",
+        "icon_url": "https://media.brand.dev/e771957c-f997-45f8-9bbb-7705933d17eb.svg",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:tailwindcss",
@@ -547,7 +609,9 @@
         "name": "Tailwind CSS",
         "kind": "library",
         "summary": "Utility-first CSS framework and Rust-accelerated Oxide compiler generating minimal static stylesheets directly from template class usage with CSS-first @theme tokens.",
-        "path": "knowledge/resources/application-engineering/ui-styling/tailwindcss.md"
+        "path": "knowledge/resources/application-engineering/ui-styling/tailwindcss.md",
+        "icon_url": "https://media.brand.dev/ee1d6eee-cf2c-435f-bfe9-05e9b0f87a5e.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:vitest",
@@ -555,7 +619,9 @@
         "name": "Vitest",
         "kind": "developer_tool",
         "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
-        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md"
+        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md",
+        "icon_url": "https://media.brand.dev/d375461b-98bd-4bcb-8b55-91f9358e37f5.svg",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:playwright",
@@ -563,7 +629,9 @@
         "name": "Playwright",
         "kind": "framework",
         "summary": "Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer.",
-        "path": "knowledge/resources/quality-security/browser-e2e-testing/playwright.md"
+        "path": "knowledge/resources/quality-security/browser-e2e-testing/playwright.md",
+        "icon_url": "https://media.brand.dev/928b4f64-c8a2-4f9b-90d6-61852bdd9998.png",
+        "icon_mode": "light"
       },
       {
         "id": "tech:github-actions",
@@ -571,7 +639,9 @@
         "name": "GitHub Actions",
         "kind": "cloud_service",
         "summary": "Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners.",
-        "path": "knowledge/resources/infrastructure-ops/ci-cd/github-actions.md"
+        "path": "knowledge/resources/infrastructure-ops/ci-cd/github-actions.md",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "icon_mode": "dark"
       },
       {
         "id": "mcp:upstash-context7",
@@ -579,7 +649,9 @@
         "name": "Context7 MCP",
         "kind": "mcp_server",
         "summary": "Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents.",
-        "path": "knowledge/resources/agent-ecosystem/mcp-servers/upstash-context7.md"
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/upstash-context7.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "mcp:github-mcp-server",
@@ -587,7 +659,9 @@
         "name": "GitHub MCP Server",
         "kind": "mcp_server",
         "summary": "Official GitHub Model Context Protocol server giving coding agents structured access to repositories, issues, pull requests, code search, and Actions workflows.",
-        "path": "knowledge/resources/agent-ecosystem/mcp-servers/github-mcp-server.md"
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/github-mcp-server.md",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "icon_mode": "dark"
       }
     ]
   },
@@ -648,7 +722,9 @@
         "name": "Python",
         "kind": "language",
         "summary": "High-level, dynamically typed general-purpose language with a broad standard library and dominant ecosystems in backend APIs, data engineering, automation, and AI/ML.",
-        "path": "knowledge/resources/foundations/languages/python.md"
+        "path": "knowledge/resources/foundations/languages/python.md",
+        "icon_url": "https://media.brand.dev/91fc48d2-7624-4938-8008-fef483ce5619.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:uv",
@@ -656,7 +732,9 @@
         "name": "uv",
         "kind": "runtime_toolchain",
         "summary": "Fast Rust-based Python package and project manager replacing pip, pip-tools, pipx, pyenv, and virtualenv with universal cross-platform lockfiles and managed Python installs.",
-        "path": "knowledge/resources/foundations/package-managers/uv.md"
+        "path": "knowledge/resources/foundations/package-managers/uv.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:ruff",
@@ -664,7 +742,9 @@
         "name": "Ruff",
         "kind": "developer_tool",
         "summary": "Extremely fast Rust-implemented Python linter and code formatter replacing Flake8, Black, isort, pyupgrade, and dozens of plugins in a single binary.",
-        "path": "knowledge/resources/quality-security/linting-formatting/ruff.md"
+        "path": "knowledge/resources/quality-security/linting-formatting/ruff.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:fastapi",
@@ -672,7 +752,9 @@
         "name": "FastAPI",
         "kind": "framework",
         "summary": "Modern async Python ASGI web framework built on Starlette and Pydantic that derives request validation, dependency injection, and OpenAPI schemas from Python type hints.",
-        "path": "knowledge/resources/application-engineering/backend-frameworks/fastapi.md"
+        "path": "knowledge/resources/application-engineering/backend-frameworks/fastapi.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:pydantic-ai",
@@ -680,7 +762,9 @@
         "name": "PydanticAI",
         "kind": "framework",
         "summary": "MIT-licensed Python agent framework from the Pydantic team bringing strict type safety, validated structured outputs, dependency injection, and OpenTelemetry tracing.",
-        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/pydantic-ai.md"
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/pydantic-ai.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:langfuse",
@@ -688,7 +772,9 @@
         "name": "Langfuse",
         "kind": "developer_tool",
         "summary": "Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost.",
-        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/langfuse.md"
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/langfuse.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:postgresql",
@@ -696,7 +782,9 @@
         "name": "PostgreSQL",
         "kind": "database_engine",
         "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
-        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md"
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
       }
     ]
   },
@@ -749,7 +837,9 @@
         "name": "OpenTofu",
         "kind": "developer_tool",
         "summary": "Linux Foundation open-source Infrastructure as Code CLI forked from Terraform with HCL compatibility, native state encryption, and community provider registry.",
-        "path": "knowledge/resources/infrastructure-ops/iac-provisioning/opentofu.md"
+        "path": "knowledge/resources/infrastructure-ops/iac-provisioning/opentofu.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:docker",
@@ -757,7 +847,9 @@
         "name": "Docker Engine (Moby)",
         "kind": "developer_tool",
         "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
-        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/docker.md"
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/docker.md",
+        "icon_url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:caddy",
@@ -765,7 +857,9 @@
         "name": "Caddy",
         "kind": "developer_tool",
         "summary": "Memory-safe Go web server and reverse proxy with automatic HTTPS via ACME, HTTP/3 support, concise Caddyfile syntax, and zero-downtime JSON admin API.",
-        "path": "knowledge/resources/infrastructure-ops/networking-edge/caddy.md"
+        "path": "knowledge/resources/infrastructure-ops/networking-edge/caddy.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:temporal",
@@ -773,7 +867,9 @@
         "name": "Temporal",
         "kind": "framework",
         "summary": "Open-source durable execution platform and workflow framework that preserves long-running application state across crashes, retries, and deployments.",
-        "path": "knowledge/resources/data-systems/messaging-pipelines/temporal.md"
+        "path": "knowledge/resources/data-systems/messaging-pipelines/temporal.md",
+        "icon_url": null,
+        "icon_mode": null
       },
       {
         "id": "tech:opentelemetry",
@@ -781,7 +877,9 @@
         "name": "OpenTelemetry",
         "kind": "library",
         "summary": "CNCF vendor-neutral observability framework providing standard APIs, language SDKs, semantic conventions, and the OTLP wire protocol for traces, metrics, and logs.",
-        "path": "knowledge/resources/infrastructure-ops/observability-telemetry/opentelemetry.md"
+        "path": "knowledge/resources/infrastructure-ops/observability-telemetry/opentelemetry.md",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },
@@ -834,7 +932,9 @@
         "name": "Next.js",
         "kind": "framework",
         "summary": "React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers.",
-        "path": "knowledge/resources/application-engineering/fullstack-frameworks/nextjs.md"
+        "path": "knowledge/resources/application-engineering/fullstack-frameworks/nextjs.md",
+        "icon_url": "https://media.brand.dev/068dd4f9-083b-4490-b584-a29fa54a79d7.png",
+        "icon_mode": "light"
       },
       {
         "id": "tech:postgresql",
@@ -842,7 +942,9 @@
         "name": "PostgreSQL",
         "kind": "database_engine",
         "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
-        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md"
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:drizzle-orm",
@@ -850,7 +952,9 @@
         "name": "Drizzle ORM",
         "kind": "library",
         "summary": "Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility.",
-        "path": "knowledge/resources/data-systems/orms-query-builders/drizzle-orm.md"
+        "path": "knowledge/resources/data-systems/orms-query-builders/drizzle-orm.md",
+        "icon_url": "https://media.brand.dev/59f11bd1-f389-4406-a1e6-694c10239977.png",
+        "icon_mode": "light"
       },
       {
         "id": "tech:supabase",
@@ -858,7 +962,9 @@
         "name": "Supabase",
         "kind": "cloud_service",
         "summary": "Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object storage, realtime, and Deno edge functions.",
-        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/supabase.md"
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/supabase.md",
+        "icon_url": "https://media.brand.dev/bb15d3f7-a402-476e-ac4e-bbf0b51f5729.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:vitest",
@@ -866,7 +972,9 @@
         "name": "Vitest",
         "kind": "developer_tool",
         "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
-        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md"
+        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md",
+        "icon_url": "https://media.brand.dev/d375461b-98bd-4bcb-8b55-91f9358e37f5.svg",
+        "icon_mode": "dark"
       }
     ]
   }

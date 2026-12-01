@@ -1,4 +1,4 @@
-/** MCP server construction (official @modelcontextprotocol/sdk, 7 read-only tools + 4 URI templates). */
+/** MCP server construction (official @modelcontextprotocol/sdk, 8 read-only tools + 5 URI templates). */
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import { openCatalog } from "@toolchain/catalog-store-sqlite";
@@ -7,6 +7,7 @@ import {
   compareResourcesTool,
   getCollectionTool,
   getCompatibilityTool,
+  getPlaybookTool,
   getResource,
   listTaxonomyTool,
   prepareProjectBlueprintTool,
@@ -215,7 +216,29 @@ export function buildServer(c: CatalogDb): McpServer {
     },
   );
 
-  // 4 URI Resource Templates for direct cacheable attachment
+  server.registerTool(
+    "get_playbook",
+    {
+      title: "Get engineering problem playbook",
+      description:
+        "List canonical engineering problem playbooks (pitfalls, patterns, SQL/code templates, and verification checklists) or fetch one by slug or keyword query before selecting libraries.",
+      inputSchema: {
+        slug: z.string().optional(),
+        query: z.string().optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = getPlaybookTool(c, { slug: args.slug, query: args.query });
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+        isError: "found" in out && out.found === false,
+      };
+    },
+  );
+
+  // 5 URI Resource Templates for direct cacheable attachment
   server.registerResource(
     "taxonomy",
     "toolchain://taxonomy",
@@ -291,6 +314,26 @@ export function buildServer(c: CatalogDb): McpServer {
           uri: uri.href,
           mimeType: "application/json",
           text: JSON.stringify(getCollectionTool(c, String(slug)), null, 2),
+        },
+      ],
+    }),
+  );
+
+  server.registerResource(
+    "playbook",
+    new ResourceTemplate("toolchain://playbook/{slug}", { list: undefined }),
+    {
+      title: "Engineering Problem Playbook",
+      description:
+        "Canonical engineering problem playbook with pitfalls, code patterns, and checklist.",
+      mimeType: "application/json",
+    },
+    async (uri, { slug }) => ({
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: "application/json",
+          text: JSON.stringify(getPlaybookTool(c, { slug: String(slug) }), null, 2),
         },
       ],
     }),

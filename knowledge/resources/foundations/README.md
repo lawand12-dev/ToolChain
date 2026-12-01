@@ -22,6 +22,13 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 | [Bun](./runtimes/bun.md) | `tech:bun` | `runtime_toolchain` | `1.4.5` | `MIT` | active (verified) | All-in-one JavaScript and TypeScript runtime built on JavaScriptCore and Zig, bundling a package manager, bundler, and test runner. |
 | [Node.js](./runtimes/nodejs.md) | `tech:nodejs` | `runtime_toolchain` | `26.7.0` | `MIT` | active (verified) | Cross-platform JavaScript runtime built on Chrome's V8 engine and libuv, providing event-driven non-blocking I/O, built-in test runner, and predictable LTS release lines. |
 
+## Compilers & Toolchains (`compilers-toolchains/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [esbuild](./compilers-toolchains/esbuild.md) | `tech:esbuild` | `runtime_toolchain` | `0.28.2` | `MIT` | active (verified) | Go-based JavaScript and TypeScript bundler and minifier designed for millisecond cold builds, CLI/serverless bundling, and zero-config transpilation. |
+| [Oxc](./compilers-toolchains/oxc.md) | `tech:oxc` | `runtime_toolchain` | `1.96.0` | `MIT` | active (verified) | Rust-based JavaScript and TypeScript compiler toolchain providing a high-speed parser, linter (oxlint), transformer, resolver, and minifier. |
+
 ## Package Managers (`package-managers/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |

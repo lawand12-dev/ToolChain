@@ -1,0 +1,51 @@
+name: Publish npm Packages & MCP Registry
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          registry-url: "https://registry.npmjs.org"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate, test, and build standalone bundles
+        run: npm run validate && npm run test && npm run build
+
+      - name: Smoke test stdio and HTTP MCP bundles
+        run: node scripts/smoke-mcp-stdio.mjs && node scripts/smoke-mcp-http.mjs
+
+      - name: Dry-run package tarballs
+        run: |
+          npm pack --dry-run --workspace=@toolchain/mcp-server
+          npm pack --dry-run --workspace=@toolchain/catalog-cli
+
+      - name: Publish @toolchain/mcp-server to npm
+        if: startsWith(github.ref, 'refs/tags/v') && secrets.NPM_TOKEN != ''
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --workspace=@toolchain/mcp-server --access public --provenance
+
+      - name: Publish @toolchain/catalog-cli to npm
+        if: startsWith(github.ref, 'refs/tags/v') && secrets.NPM_TOKEN != ''
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --workspace=@toolchain/catalog-cli --access public --provenance

@@ -24,7 +24,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:gh-cli",
+        "target_id": "mcp:github-mcp-server",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Complements GitHub MCP server by covering local shell scripts and interactive PR workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "mcp:microsoft-playwright": {
     "outgoing": [
@@ -123,6 +136,49 @@
       }
     ]
   },
+  "plugin:claude-code-plugins": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Plugins can declare bundled .mcp.json server definitions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Plugins can ship SKILL.md skill folders alongside hooks and commands.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "resource:agents-md": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "AGENTS.md provides always-on repo context while SKILL.md packages load on-demand procedural workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "resource:agentskills-spec": {
     "outgoing": [
       {
@@ -145,6 +201,69 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "plugin:claude-code-plugins",
+        "target_id": "resource:agentskills-spec",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Plugins can ship SKILL.md skill folders alongside hooks and commands.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "resource:agents-md",
+        "target_id": "resource:agentskills-spec",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "AGENTS.md provides always-on repo context while SKILL.md packages load on-demand procedural workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "resource:create-t3-app": {
+    "outgoing": [
+      {
+        "target_id": "tech:nextjs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Next.js is the core full-stack framework scaffolded by Create T3 App.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:trpc",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Optional end-to-end typed RPC layer scaffolded by default.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:drizzle-orm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "First-class ORM choice during interactive CLI scaffolding.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -202,6 +321,18 @@
         ]
       },
       {
+        "source_id": "plugin:claude-code-plugins",
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Plugins can declare bundled .mcp.json server definitions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "resource:agentskills-spec",
         "target_id": "resource:mcp-specification",
         "relation": "integrates_with",
@@ -212,8 +343,79 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:anthropic-api",
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Anthropic originated MCP and supports remote MCP connectors.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
+  },
+  "resource:opentelemetry-demo": {
+    "outgoing": [
+      {
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Official reference implementation demonstrating OpenTelemetry SDKs and Collector.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:prometheus",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ships pre-configured Prometheus scrape and OTLP metric ingestion pipelines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "resource:owasp-asvs": {
+    "outgoing": [
+      {
+        "target_id": "tech:semgrep",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Many ASVS code-level controls can be enforced continuously using Semgrep SAST rules in CI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "resource:swe-bench": {
+    "outgoing": [
+      {
+        "target_id": "tech:docker",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "SWE-bench runs every candidate patch inside an isolated Docker container per task instance.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "skill:samber-caveman": {
     "outgoing": [
@@ -314,6 +516,58 @@
       }
     ]
   },
+  "tech:anthropic-api": {
+    "outgoing": [
+      {
+        "target_id": "tech:openai-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Direct frontier model API alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Anthropic originated MCP and supports remote MCP connectors.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:gemini-api",
+        "target_id": "tech:anthropic-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alternative frontier reasoning and coding model provider.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:openai-api",
+        "target_id": "tech:anthropic-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Frontier model provider alternative with strong coding and long-context capabilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:astro": {
     "outgoing": [
       {
@@ -404,6 +658,35 @@
       }
     ]
   },
+  "tech:axolotl": {
+    "outgoing": [
+      {
+        "target_id": "tech:unsloth",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Single-GPU Triton-kernel fine-tuning alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:unsloth",
+        "target_id": "tech:axolotl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "YAML-driven multi-GPU DeepSpeed/FSDP fine-tuning alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:better-auth": {
     "outgoing": [
       {
@@ -442,6 +725,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:clerk",
+        "target_id": "tech:better-auth",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Clerk is managed SaaS with prebuilt UI; Better Auth is self-hosted open source inside your database.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:hono",
         "target_id": "tech:better-auth",
         "relation": "works_with",
@@ -458,6 +753,18 @@
   "tech:biome": {
     "outgoing": [],
     "incoming": [
+      {
+        "source_id": "tech:oxc",
+        "target_id": "tech:biome",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "oxlint focuses on fast JS/TS linting while Biome combines linting and formatting.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:typescript",
         "target_id": "tech:biome",
@@ -580,6 +887,49 @@
     ],
     "incoming": []
   },
+  "tech:chrome-devtools": {
+    "outgoing": [
+      {
+        "target_id": "tech:playwright",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Playwright drives Chromium via CDP and captures DevTools-compatible network/DOM traces.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:clerk": {
+    "outgoing": [
+      {
+        "target_id": "tech:better-auth",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Clerk is managed SaaS with prebuilt UI; Better Auth is self-hosted open source inside your database.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "integrates_with",
+        "source_version_range": ">=7",
+        "target_version_range": null,
+        "conditions": "Official @clerk/nextjs middleware and Server Component helpers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:clickhouse": {
     "outgoing": [
       {
@@ -629,8 +979,36 @@
         "evidence_ids": [
           "ev-003"
         ]
+      },
+      {
+        "source_id": "tech:posthog",
+        "target_id": "tech:clickhouse",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PostHog stores analytical events and queries HogQL on ClickHouse.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
+  },
+  "tech:cloudflare-r2": {
+    "outgoing": [
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Native R2 bucket binding inside Workers with zero S3 signing overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:cloudflare-workers": {
     "outgoing": [
@@ -669,6 +1047,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cloudflare-r2",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Native R2 bucket binding inside Workers with zero S3 signing overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:opentofu",
         "target_id": "tech:cloudflare-workers",
@@ -724,6 +1114,46 @@
       }
     ]
   },
+  "tech:deepseek": {
+    "outgoing": [
+      {
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Primary production inference server for self-hosted DeepSeek MoE checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:qwen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Apache-2.0 open-weight alternative with broader dense and 256K coding-agent sizes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:qwen",
+        "target_id": "tech:deepseek",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MIT-licensed MoE and reasoning open-weight alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:docker": {
     "outgoing": [
       {
@@ -739,6 +1169,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "resource:swe-bench",
+        "target_id": "tech:docker",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "SWE-bench runs every candidate patch inside an isolated Docker container per task instance.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:caddy",
         "target_id": "tech:docker",
@@ -824,6 +1266,18 @@
         ]
       },
       {
+        "source_id": "tech:trivy",
+        "target_id": "tech:docker",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Scans local or registry OCI container images for OS and language CVEs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:valkey",
         "target_id": "tech:docker",
         "relation": "works_with",
@@ -875,6 +1329,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "resource:create-t3-app",
+        "target_id": "tech:drizzle-orm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "First-class ORM choice during interactive CLI scaffolding.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:better-auth",
         "target_id": "tech:drizzle-orm",
@@ -1052,6 +1518,102 @@
     ],
     "incoming": []
   },
+  "tech:electron": {
+    "outgoing": [
+      {
+        "target_id": "tech:tauri",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tauri ships smaller binaries using OS WebViews and Rust; Electron bundles Chromium for uniform rendering.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:tauri",
+        "target_id": "tech:electron",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tauri uses OS WebViews and Rust; Electron bundles Chromium and Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:esbuild": {
+    "outgoing": [
+      {
+        "target_id": "tech:vite",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vite handles full frontend apps and HMR; esbuild excels at fast single-file server, CLI, and library bundles.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pair esbuild transpilation with `tsc --noEmit` in CI for full type checking.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:expo": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Expo builds on React and React Native.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:flutter",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cross-platform mobile alternative using Dart and Impeller rendering.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:flutter",
+        "target_id": "tech:expo",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Expo uses TypeScript and native platform views; Flutter uses Dart and the Impeller renderer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:fastapi": {
     "outgoing": [
       {
@@ -1110,6 +1672,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mypy",
+        "target_id": "tech:fastapi",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Widely used with FastAPI and Pydantic models for strict Python API type safety.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -1184,6 +1758,91 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both turn live websites into LLM-ready Markdown and structured JSON.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:flutter": {
+    "outgoing": [
+      {
+        "target_id": "tech:expo",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Expo uses TypeScript and native platform views; Flutter uses Dart and the Impeller renderer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:expo",
+        "target_id": "tech:flutter",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cross-platform mobile alternative using Dart and Impeller rendering.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:gemini-api": {
+    "outgoing": [
+      {
+        "target_id": "tech:openai-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alternative frontier multimodal model provider.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:anthropic-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alternative frontier reasoning and coding model provider.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:gh-cli": {
+    "outgoing": [
+      {
+        "target_id": "mcp:github-mcp-server",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Complements GitHub MCP server by covering local shell scripts and interactive PR workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:jujutsu",
+        "target_id": "tech:gh-cli",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "jj colocated repos push bookmarks to GitHub where gh CLI manages PR reviews.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -1271,6 +1930,35 @@
       }
     ]
   },
+  "tech:gitleaks": {
+    "outgoing": [
+      {
+        "target_id": "tech:trivy",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Complements Trivy CVE/IaC scanning with dedicated Git commit-history secret detection.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:semgrep",
+        "target_id": "tech:gitleaks",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Often paired with Gitleaks for dedicated git-history secret detection.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:go": {
     "outgoing": [
       {
@@ -1345,6 +2033,46 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:hashicorp-vault": {
+    "outgoing": [
+      {
+        "target_id": "tech:infisical",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lighter developer-focused secrets platform alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Supports Kubernetes auth method, Vault Agent Injector, and Secrets Store CSI driver.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:infisical",
+        "target_id": "tech:hashicorp-vault",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Simpler developer-centric secrets sync and KMS alternative to HashiCorp Vault.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -1425,6 +2153,62 @@
       }
     ]
   },
+  "tech:infisical": {
+    "outgoing": [
+      {
+        "target_id": "tech:hashicorp-vault",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Simpler developer-centric secrets sync and KMS alternative to HashiCorp Vault.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Provides an official Kubernetes Secrets Operator for syncing secrets into cluster namespaces.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:hashicorp-vault",
+        "target_id": "tech:infisical",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lighter developer-focused secrets platform alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:jujutsu": {
+    "outgoing": [
+      {
+        "target_id": "tech:gh-cli",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "jj colocated repos push bookmarks to GitHub where gh CLI manages PR reviews.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:kubernetes": {
     "outgoing": [
       {
@@ -1462,6 +2246,30 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:hashicorp-vault",
+        "target_id": "tech:kubernetes",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Supports Kubernetes auth method, Vault Agent Injector, and Secrets Store CSI driver.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:infisical",
+        "target_id": "tech:kubernetes",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Provides an official Kubernetes Secrets Operator for syncing secrets into cluster namespaces.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:prometheus",
         "target_id": "tech:kubernetes",
@@ -1653,6 +2461,102 @@
     ],
     "incoming": []
   },
+  "tech:memgraph": {
+    "outgoing": [
+      {
+        "target_id": "tech:neo4j",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Shares Bolt drivers and Cypher syntax while prioritizing in-memory C++ execution and streaming ingestion.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:neo4j",
+        "target_id": "tech:memgraph",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Memgraph is an in-memory C++ Cypher-compatible alternative focused on real-time streaming workloads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:mypy": {
+    "outgoing": [
+      {
+        "target_id": "tech:ruff",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Standard modern Python quality stack: Ruff for linting/formatting plus mypy for static type checking.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:fastapi",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Widely used with FastAPI and Pydantic models for strict Python API type safety.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:neo4j": {
+    "outgoing": [
+      {
+        "target_id": "tech:memgraph",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Memgraph is an in-memory C++ Cypher-compatible alternative focused on real-time streaming workloads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Frequently paired with PostgreSQL as the primary OLTP system of record via CDC or ETL sync.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:memgraph",
+        "target_id": "tech:neo4j",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Shares Bolt drivers and Cypher syntax while prioritizing in-memory C++ execution and streaming ingestion.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:nextjs": {
     "outgoing": [
       {
@@ -1680,6 +2584,18 @@
     ],
     "incoming": [
       {
+        "source_id": "resource:create-t3-app",
+        "target_id": "tech:nextjs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Next.js is the core full-stack framework scaffolded by Create T3 App.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:astro",
         "target_id": "tech:nextjs",
         "relation": "alternative_to",
@@ -1704,6 +2620,18 @@
         ]
       },
       {
+        "source_id": "tech:clerk",
+        "target_id": "tech:nextjs",
+        "relation": "integrates_with",
+        "source_version_range": ">=7",
+        "target_version_range": null,
+        "conditions": "Official @clerk/nextjs middleware and Server Component helpers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:react",
         "target_id": "tech:nextjs",
         "relation": "works_with",
@@ -1713,6 +2641,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:resend",
+        "target_id": "tech:nextjs",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Common transactional email provider for Next.js Route Handlers and Server Actions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -1880,6 +2820,18 @@
     "outgoing": [],
     "incoming": [
       {
+        "source_id": "tech:qwen",
+        "target_id": "tech:ollama",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Popular local developer runtime for Qwen3 4B-32B quantized checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:vercel-ai-sdk",
         "target_id": "tech:ollama",
         "relation": "works_with",
@@ -1901,6 +2853,58 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:openai-api": {
+    "outgoing": [
+      {
+        "target_id": "tech:anthropic-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Frontier model provider alternative with strong coding and long-context capabilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:vercel-ai-sdk",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "First-class provider adapter in Vercel AI SDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:anthropic-api",
+        "target_id": "tech:openai-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Direct frontier model API alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:gemini-api",
+        "target_id": "tech:openai-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alternative frontier multimodal model provider.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -1954,6 +2958,18 @@
     ],
     "incoming": [
       {
+        "source_id": "resource:opentelemetry-demo",
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Official reference implementation demonstrating OpenTelemetry SDKs and Collector.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:langfuse",
         "target_id": "tech:opentelemetry",
         "relation": "works_with",
@@ -1987,6 +3003,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sentry",
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Sentry SDKs build on OpenTelemetry spans and accept OTLP trace context.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -2093,6 +3121,33 @@
       }
     ]
   },
+  "tech:oxc": {
+    "outgoing": [
+      {
+        "target_id": "tech:vite",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": ">=8",
+        "conditions": "Oxc parser and transformer underpin Rolldown in modern Vite.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:biome",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "oxlint focuses on fast JS/TS linting while Biome combines linting and formatting.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:playwright": {
     "outgoing": [
       {
@@ -2129,7 +3184,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:chrome-devtools",
+        "target_id": "tech:playwright",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Playwright drives Chromium via CDP and captures DevTools-compatible network/DOM traces.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:pnpm": {
     "outgoing": [
@@ -2281,6 +3349,18 @@
         ]
       },
       {
+        "source_id": "tech:neo4j",
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Frequently paired with PostgreSQL as the primary OLTP system of record via CDC or ETL sync.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:prisma",
         "target_id": "tech:postgresql",
         "relation": "works_with",
@@ -2366,6 +3446,46 @@
       }
     ]
   },
+  "tech:posthog": {
+    "outgoing": [
+      {
+        "target_id": "tech:clickhouse",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PostHog stores analytical events and queries HogQL on ClickHouse.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:sentry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Common production pairing: Sentry for crash monitoring and PostHog for product analytics and feature flags.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:sentry",
+        "target_id": "tech:posthog",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Often paired with PostHog for product analytics while Sentry specializes in crash diagnostics and source-mapped stack traces.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:prisma": {
     "outgoing": [
       {
@@ -2432,6 +3552,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "resource:opentelemetry-demo",
+        "target_id": "tech:prometheus",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ships pre-configured Prometheus scrape and OTLP metric ingestion pipelines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:kubernetes",
         "target_id": "tech:prometheus",
@@ -2698,6 +3830,69 @@
       }
     ]
   },
+  "tech:qwen": {
+    "outgoing": [
+      {
+        "target_id": "tech:ollama",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Popular local developer runtime for Qwen3 4B-32B quantized checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "High-throughput production serving engine for Qwen3 and Qwen3-Coder.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:deepseek",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MIT-licensed MoE and reasoning open-weight alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:deepseek",
+        "target_id": "tech:qwen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Apache-2.0 open-weight alternative with broader dense and 256K coding-agent sizes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:unsloth",
+        "target_id": "tech:qwen",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Supports Qwen3 LoRA/QLoRA and GRPO fine-tuning out of the box.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:react": {
     "outgoing": [
       {
@@ -2746,6 +3941,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:expo",
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Expo builds on React and React Native.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:react-router",
         "target_id": "tech:react",
@@ -2922,6 +4129,22 @@
     ],
     "incoming": []
   },
+  "tech:resend": {
+    "outgoing": [
+      {
+        "target_id": "tech:nextjs",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Common transactional email provider for Next.js Route Handlers and Server Actions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:ripgrep": {
     "outgoing": [
       {
@@ -3012,6 +4235,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:mypy",
+        "target_id": "tech:ruff",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Standard modern Python quality stack: Ruff for linting/formatting plus mypy for static type checking.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:python",
         "target_id": "tech:ruff",
         "relation": "works_with",
@@ -3066,12 +4301,116 @@
         ]
       },
       {
+        "source_id": "tech:tauri",
+        "target_id": "tech:rust",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Native backend commands and plugins compile with Cargo and Rust.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:zed",
         "target_id": "tech:rust",
         "relation": "works_with",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Built-in rust-analyzer LSP integration with minimal configuration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:semgrep": {
+    "outgoing": [
+      {
+        "target_id": "tech:trivy",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Complementary AppSec pair: Semgrep scans source-code patterns while Trivy scans dependencies, containers, and IaC.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:gitleaks",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Often paired with Gitleaks for dedicated git-history secret detection.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "resource:owasp-asvs",
+        "target_id": "tech:semgrep",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Many ASVS code-level controls can be enforced continuously using Semgrep SAST rules in CI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:trivy",
+        "target_id": "tech:semgrep",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Trivy covers dependencies, containers, and IaC while Semgrep covers source-code SAST patterns.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:sentry": {
+    "outgoing": [
+      {
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Sentry SDKs build on OpenTelemetry spans and accept OTLP trace context.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:posthog",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Often paired with PostHog for product analytics while Sentry specializes in crash diagnostics and source-mapped stack traces.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:posthog",
+        "target_id": "tech:sentry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Common production pairing: Sentry for crash monitoring and PostHog for product analytics and feature flags.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -3433,6 +4772,57 @@
       }
     ]
   },
+  "tech:tauri": {
+    "outgoing": [
+      {
+        "target_id": "tech:electron",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tauri uses OS WebViews and Rust; Electron bundles Chromium and Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:rust",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Native backend commands and plugins compile with Cargo and Rust.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Standard frontend build pipeline paired with Tauri templates.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:electron",
+        "target_id": "tech:tauri",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tauri ships smaller binaries using OS WebViews and Rust; Electron bundles Chromium for uniform rendering.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:temporal": {
     "outgoing": [
       {
@@ -3483,6 +4873,58 @@
     ],
     "incoming": []
   },
+  "tech:trivy": {
+    "outgoing": [
+      {
+        "target_id": "tech:semgrep",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Trivy covers dependencies, containers, and IaC while Semgrep covers source-code SAST patterns.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Scans local or registry OCI container images for OS and language CVEs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:gitleaks",
+        "target_id": "tech:trivy",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Complements Trivy CVE/IaC scanning with dedicated Git commit-history secret detection.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:semgrep",
+        "target_id": "tech:trivy",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Complementary AppSec pair: Semgrep scans source-code patterns while Trivy scans dependencies, containers, and IaC.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:trpc": {
     "outgoing": [
       {
@@ -3531,6 +4973,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "resource:create-t3-app",
+        "target_id": "tech:trpc",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Optional end-to-end typed RPC layer scaffolded by default.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:tanstack-query",
         "target_id": "tech:trpc",
@@ -3658,6 +5112,18 @@
         ]
       },
       {
+        "source_id": "tech:esbuild",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pair esbuild transpilation with `tsc --noEmit` in CI for full type checking.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:nodejs",
         "target_id": "tech:typescript",
         "relation": "works_with",
@@ -3727,6 +5193,46 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:unsloth": {
+    "outgoing": [
+      {
+        "target_id": "tech:axolotl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "YAML-driven multi-GPU DeepSpeed/FSDP fine-tuning alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:qwen",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Supports Qwen3 LoRA/QLoRA and GRPO fine-tuning out of the box.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:axolotl",
+        "target_id": "tech:unsloth",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Single-GPU Triton-kernel fine-tuning alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -3929,6 +5435,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:openai-api",
+        "target_id": "tech:vercel-ai-sdk",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "First-class provider adapter in Vercel AI SDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
   },
@@ -3983,6 +5501,30 @@
         ]
       },
       {
+        "source_id": "tech:esbuild",
+        "target_id": "tech:vite",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vite handles full frontend apps and HMR; esbuild excels at fast single-file server, CLI, and library bundles.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:oxc",
+        "target_id": "tech:vite",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": ">=8",
+        "conditions": "Oxc parser and transformer underpin Rolldown in modern Vite.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:react",
         "target_id": "tech:vite",
         "relation": "works_with",
@@ -4028,6 +5570,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:tauri",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Standard frontend build pipeline paired with Tauri templates.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -4169,7 +5723,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:deepseek",
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Primary production inference server for self-hosted DeepSeek MoE checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:qwen",
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "High-throughput production serving engine for Qwen3 and Qwen3-Coder.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:vue": {
     "outgoing": [

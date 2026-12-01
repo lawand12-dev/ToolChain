@@ -262,3 +262,66 @@ tags:
   - slug: metrics
     group: capability
     description: Time-series metrics collection, alerting, and PromQL/OTLP monitoring.
+  - slug: mobile
+    group: capability
+    description: Native or cross-platform iOS and Android mobile application development.
+  - slug: desktop
+    group: capability
+    description: Cross-platform macOS, Windows, and Linux desktop application development.
+  - slug: dart
+    group: ecosystem
+    description: Dart programming language ecosystem and Flutter tooling.
+  - slug: graph-database
+    group: capability
+    description: Property graph or knowledge graph storage and traversal engine.
+  - slug: secrets
+    group: capability
+    description: Secret management, dynamic credentials, KMS, or certificate lifecycle tooling.
+  - slug: feature-flags
+    group: capability
+    description: Runtime feature flagging, gradual rollouts, or experimentation.
+  - slug: email
+    group: capability
+    description: Transactional or marketing email delivery API and template SDK.
+  - slug: object-storage
+    group: capability
+    description: S3-compatible blob, asset, and object storage infrastructure.
+  - slug: error-tracking
+    group: capability
+    description: Application crash reporting, stack-trace aggregation, and release health.
+  - slug: product-analytics
+    group: capability
+    description: Funnel, retention, session replay, and user event analytics.
+  - slug: sast
+    group: capability
+    description: Static application security testing and custom code-pattern scanning.
+  - slug: fine-tuning
+    group: agent
+    description: LoRA, QLoRA, SFT, or RL post-training of foundation models.
+  - slug: open-weights
+    group: agent
+    description: Downloadable model weights available for self-hosting or local execution.
+  - slug: llm-api
+    group: agent
+    description: Hosted frontier model inference API and structured tool-calling platform.
+  - slug: compiler
+    group: capability
+    description: Ahead-of-time compiler, transpiler, parser, or code-generation engine.
+  - slug: git
+    group: capability
+    description: Git or Git-compatible version control, PR review, and repository workflows.
+  - slug: debugging
+    group: capability
+    description: Interactive runtime inspection, network profiling, and performance diagnostics.
+  - slug: starter-template
+    group: distribution
+    description: Maintained application scaffolding boilerplate or project starter kit.
+  - slug: benchmark
+    group: distribution
+    description: Reproducible public software engineering or AI evaluation benchmark.
+  - slug: reference
+    group: distribution
+    description: Authoritative engineering specification, checklist, or reference architecture.
+  - slug: agent-plugin
+    group: agent
+    description: Bundled coding-agent plugin packaging skills, hooks, and MCP manifests.

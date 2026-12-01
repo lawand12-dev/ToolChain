@@ -1,0 +1,160 @@
+---
+schema_version: 2.0.0
+id: tech:gh-cli
+record_revision: 1
+kind: developer_tool
+name: GitHub CLI (gh)
+aliases:
+  - gh
+  - cli/cli
+summary: Official MIT-licensed command-line client for GitHub enabling pull request reviews, Actions workflow inspection, releases, and API scripting directly from the terminal.
+primary_category: developer-tools
+subcategory: git-code-review
+tags:
+  - open-source
+  - cli-first
+  - git
+  - code-review
+  - ci-cd
+  - go
+maintainer:
+  name: GitHub, Inc.
+  type: company
+  url: https://cli.github.com
+external_ids:
+  github_repo: cli/cli
+links:
+  official_site: https://cli.github.com
+  documentation: https://cli.github.com/manual/
+  repository: https://github.com/cli/cli
+  changelog: https://github.com/cli/cli/releases
+  pricing: null
+  security_advisories: https://github.com/cli/cli/security
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: MIT-licensed open-source CLI; works with free and paid GitHub.com and GitHub Enterprise Server accounts.
+  status: verified
+  evidence_ids:
+    - ev-001
+platforms:
+  - linux
+  - macos
+  - windows
+languages:
+  - Go
+software_status:
+  state: active
+  replaced_by: null
+  note: Standard terminal interface for GitHub PR reviews, issue triage, Actions logs, and gh api automation.
+verification:
+  status: verified
+  last_verified_at: 2026-12-01
+  review_interval_days: 120
+versions:
+  scheme: semver
+  latest_stable: 2.106.0
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: Developers or CI workflows need fast terminal control over pull requests, CI check status, release creation, and GitHub REST/GraphQL endpoints.
+      evidence_ids:
+        - ev-001
+    - statement: You want scriptable PR creation (`gh pr create`) and Actions log debugging (`gh run view --log-failed`) without leaving the terminal.
+      evidence_ids:
+        - ev-001
+  avoid_when:
+    - statement: Your repositories live exclusively on GitLab or Gitea/Forgejo (use glab or tea instead).
+      evidence_ids:
+        - ev-001
+  tradeoffs:
+    - statement: Tied specifically to GitHub APIs; extensions installed via `gh extension install` execute local binaries and must be vetted.
+      evidence_ids:
+        - ev-001
+relationships:
+  - target_id: mcp:github-mcp-server
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Complements GitHub MCP server by covering local shell scripts and interactive PR workflows.
+    status: verified
+    evidence_ids:
+      - ev-001
+security:
+  execution_model: local_code
+  osv_ecosystem: Go
+  openssf_scorecard: null
+  permissions_required:
+    - network_access
+    - credential_store
+  trust_notes: Store credentials via OS keyring or short-lived GITHUB_TOKEN in CI with least-privilege workflow permissions.
+evidence:
+  - id: ev-001
+    claim: GitHub CLI v2.106.0 (MIT) provides official terminal commands for GitHub PRs, issues, Actions, releases, and API calls.
+    source_url: https://github.com/cli/cli/releases
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-01
+unknowns:
+  - Specific GitHub Enterprise Server feature parity depends on the self-hosted GHES server version.
+spec:
+  interface: cli
+  install_methods:
+    - brew install gh
+    - apt install gh
+    - winget install --id GitHub.cli
+  primary_workflows:
+    - pr-creation
+    - ci-status-inspection
+    - release-automation
+    - github-api-scripting
+  config_files:
+    - ~/.config/gh/config.yml
+---
+
+# GitHub CLI (gh)
+
+## Overview
+GitHub CLI (`gh`) brings GitHub pull requests, issues, Actions workflow runs, releases, and authenticated GraphQL/REST calls directly into the terminal. Written in Go and licensed under MIT, it is pre-installed on GitHub Actions runners and serves as the primary scripting interface for GitHub automation.
+
+## When to use
+- Creating, reviewing, checking out, and merging pull requests from the shell (`gh pr create`, `gh pr checks`, `gh pr checkout`).
+- Inspecting failing CI jobs (`gh run view --log-failed`) and publishing tagged releases with checksums in GitHub Actions.
+
+## When to avoid
+- Projects hosted on GitLab (`glab`), Bitbucket, or Forgejo (`tea`).
+
+## Installation and setup
+```bash
+brew install gh
+gh auth login
+```
+
+## Configuration and usage
+```bash
+gh pr create --fill
+gh pr checks --watch
+gh release create v2.1.0 --generate-notes
+```
+
+## Limitations and trade-offs
+- Interactive prompts can hang non-interactive CI jobs unless flags (`--title`, `--body`, `--yes`) are passed explicitly.
+- GitHub API rate limits apply when scripting tight loops over `gh api`.
+
+## Security and trust
+- Authenticate with OAuth or fine-grained PATs scoped to specific repositories, and never echo `GH_TOKEN` in CI logs.
+
+## Version notes
+- `v2.106.0` (verified 2026-12-01 via GitHub Releases on `cli/cli`).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | MIT GitHub CLI `v2.106.0` for PRs, Actions, releases, and API | GitHub Releases / manual | 2026-12-01 |
+
+**Unknowns:** Specific GitHub Enterprise Server feature parity depends on the self-hosted GHES server version.

@@ -12,6 +12,7 @@ import { filterResources, rankResources } from "@toolchain/catalog-core";
 import type {
   CatalogRecord,
   CollectionManifest,
+  PlaybookRecord,
   TaxonomyCategory,
 } from "@toolchain/catalog-schema";
 
@@ -163,6 +164,22 @@ export function getCollection(c: CatalogDb, slug: string): CollectionManifest | 
     | { json: string }
     | undefined;
   return row ? (JSON.parse(row.json) as CollectionManifest) : null;
+}
+
+export function listPlaybooks(c: CatalogDb): PlaybookRecord[] {
+  if (!tableExists(c, "playbooks")) return [];
+  const rows = c.db.prepare("SELECT json FROM playbooks ORDER BY slug").all() as {
+    json: string;
+  }[];
+  return rows.map((r) => JSON.parse(r.json) as PlaybookRecord);
+}
+
+export function getPlaybook(c: CatalogDb, slug: string): PlaybookRecord | null {
+  if (!tableExists(c, "playbooks")) return null;
+  const row = c.db.prepare("SELECT json FROM playbooks WHERE slug = ?").get(slug) as
+    | { json: string }
+    | undefined;
+  return row ? (JSON.parse(row.json) as PlaybookRecord) : null;
 }
 
 /** FTS5 bm25 candidate ids for a query, best first. */

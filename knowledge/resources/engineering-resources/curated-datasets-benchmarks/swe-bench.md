@@ -1,0 +1,154 @@
+---
+schema_version: 2.0.0
+id: resource:swe-bench
+record_revision: 1
+kind: engineering_resource
+name: SWE-bench & SWE-bench Verified
+aliases:
+  - SWE-bench
+  - SWE-bench Verified
+  - SWE-bench Multilingual
+summary: Open-source software engineering benchmark evaluating AI coding agents on real GitHub repository issues using deterministic Docker test-suite harnesses.
+primary_category: engineering-resources
+subcategory: curated-datasets-benchmarks
+tags:
+  - open-source
+  - benchmark
+  - testing
+  - containers
+  - python
+  - evidence-first
+maintainer:
+  name: Princeton NLP / SWE-bench Authors
+  type: community
+  url: https://www.swebench.com
+external_ids:
+  github_repo: SWE-bench/SWE-bench
+  purl: pkg:pypi/swebench
+links:
+  official_site: https://www.swebench.com
+  documentation: https://www.swebench.com/SWE-bench/
+  repository: https://github.com/SWE-bench/SWE-bench
+  changelog: https://github.com/SWE-bench/SWE-bench/releases
+  pricing: null
+  security_advisories: null
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: MIT-licensed evaluation harness and public Hugging Face benchmark datasets.
+  status: verified
+  evidence_ids:
+    - ev-001
+platforms:
+  - linux
+  - cloud
+languages:
+  - Python
+software_status:
+  state: active
+  replaced_by: null
+  note: De facto public benchmark suite for evaluating coding agents and models (includes SWE-bench Verified and Multilingual variants).
+verification:
+  status: verified
+  last_verified_at: 2026-12-01
+  review_interval_days: 120
+versions:
+  scheme: unversioned
+  latest_stable: Verified
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: You are evaluating or comparing coding agents, prompt scaffolds, or open-weight coding models on reproducible real-world bug-fix tasks.
+      evidence_ids:
+        - ev-001
+    - statement: You want a containerized test harness pattern (`FAIL_TO_PASS` and `PASS_TO_PASS` tests) to inspire private internal agent evals.
+      evidence_ids:
+        - ev-001
+  avoid_when:
+    - statement: You assume high public SWE-bench scores automatically guarantee performance on your proprietary TypeScript/Go/Rust codebase without building internal evals.
+      evidence_ids:
+        - ev-001
+  tradeoffs:
+    - statement: Public Python repositories in classic SWE-bench face benchmark saturation and training-data contamination risks; pair with SWE-bench Multilingual and private repo evals.
+      evidence_ids:
+        - ev-001
+relationships:
+  - target_id: tech:docker
+    relation: requires
+    source_version_range: null
+    target_version_range: null
+    conditions: SWE-bench runs every candidate patch inside an isolated Docker container per task instance.
+    status: verified
+    evidence_ids:
+      - ev-001
+security:
+  execution_model: local_code
+  osv_ecosystem: PyPI
+  openssf_scorecard: null
+  permissions_required:
+    - docker_daemon
+    - filesystem_write
+  trust_notes: Execute agent-generated patches strictly inside network-isolated containers because untrusted patches run arbitrary pytest/build scripts.
+evidence:
+  - id: ev-001
+    claim: SWE-bench (MIT) provides real GitHub issue datasets and a Dockerized evaluation harness measuring deterministic FAIL_TO_PASS test resolution.
+    source_url: https://www.swebench.com
+    source_tier: tier1_official_primary
+    version_scope: all
+    observed_at: 2026-12-01
+unknowns:
+  - Leaderboard rankings change weekly as new models and agent scaffolds are submitted; always inspect date, scaffold, and cost per resolved instance.
+spec:
+  resource_subtype: benchmark
+  format: Hugging Face dataset + Dockerized Python harness
+  intended_audience: AI engineers, coding-agent builders, model evaluators
+  standard_body: Princeton NLP / SWE-bench Contributors
+---
+
+# SWE-bench & SWE-bench Verified
+
+## Overview
+SWE-bench is the primary open-source benchmark for evaluating autonomous coding agents and LLMs on real-world software engineering tasks. Each instance pairs a historical GitHub issue and repository commit with isolated Docker test suites that verify whether a generated git patch fixes failing tests without breaking existing passing tests.
+
+## When to use
+- Benchmarking coding-agent scaffolds, context-retrieval strategies, or fine-tuned open-weight models using deterministic Docker pass/fail verification.
+- Adopting the `FAIL_TO_PASS` / `PASS_TO_PASS` container harness pattern to create private company-specific agent benchmarks.
+
+## When to avoid
+- Treating leaderboard percentages as the sole decision criterion when choosing models for frontend UI, greenfield architecture, or non-Python stacks.
+
+## Installation and setup
+```bash
+pip install swebench
+```
+
+## Configuration and usage
+```bash
+python -m swebench.harness.run_evaluation \
+  --dataset_name princeton-nlp/SWE-bench_Verified \
+  --predictions_path ./predictions.jsonl \
+  --max_workers 4 \
+  --run_id baseline-eval
+```
+
+## Limitations and trade-offs
+- Evaluating all 500 Verified instances requires substantial Docker disk space (100+ GB) and compute time.
+- Classic Python-only splits can suffer from memorization or test-suite overfitting; complement with Multilingual and held-out private repository issues.
+
+## Security and trust
+- Always disable outbound container networking during harness execution so model-generated patches cannot exfiltrate environment variables or download external code during `pytest`.
+
+## Version notes
+- `SWE-bench Verified` and `SWE-bench Multilingual` suites (verified 2026-12-01 via `https://www.swebench.com`).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | MIT Dockerized coding-agent benchmark and Verified split | swebench.com / GitHub | 2026-12-01 |
+
+**Unknowns:** Leaderboard rankings change weekly as new models and agent scaffolds are submitted; always inspect date, scaffold, and cost per resolved instance.

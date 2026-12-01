@@ -5,26 +5,81 @@
     "mcp:oraios-serena",
     "mcp:upstash-context7"
   ],
+  "plugin_extension": [
+    "plugin:claude-code-plugins"
+  ],
   "engineering_resource": [
+    "resource:agents-md",
     "resource:agentskills-spec",
-    "resource:mcp-specification"
+    "resource:create-t3-app",
+    "resource:mcp-specification",
+    "resource:opentelemetry-demo",
+    "resource:owasp-asvs",
+    "resource:swe-bench"
   ],
   "agent_skill": [
     "skill:samber-caveman",
     "skill:samber-ponytail",
     "skill:toolchain-catalog-research"
   ],
+  "cloud_service": [
+    "tech:anthropic-api",
+    "tech:clerk",
+    "tech:cloudflare-r2",
+    "tech:cloudflare-workers",
+    "tech:context-dev",
+    "tech:e2b",
+    "tech:firecrawl",
+    "tech:gemini-api",
+    "tech:github-actions",
+    "tech:openai-api",
+    "tech:posthog",
+    "tech:resend",
+    "tech:sentry",
+    "tech:supabase"
+  ],
   "framework": [
     "tech:astro",
     "tech:astro-starlight",
+    "tech:electron",
+    "tech:expo",
     "tech:fastapi",
+    "tech:flutter",
     "tech:hono",
     "tech:langgraph",
     "tech:nextjs",
     "tech:playwright",
     "tech:pydantic-ai",
+    "tech:tauri",
     "tech:temporal",
     "tech:vue"
+  ],
+  "developer_tool": [
+    "tech:axolotl",
+    "tech:biome",
+    "tech:bruno",
+    "tech:caddy",
+    "tech:chrome-devtools",
+    "tech:docker",
+    "tech:gh-cli",
+    "tech:ghostty",
+    "tech:gitleaks",
+    "tech:hashicorp-vault",
+    "tech:infisical",
+    "tech:jujutsu",
+    "tech:kubernetes",
+    "tech:langfuse",
+    "tech:mypy",
+    "tech:ollama",
+    "tech:opentofu",
+    "tech:osv-scanner",
+    "tech:prometheus",
+    "tech:ripgrep",
+    "tech:ruff",
+    "tech:semgrep",
+    "tech:trivy",
+    "tech:vitest",
+    "tech:zed"
   ],
   "library": [
     "tech:better-auth",
@@ -38,29 +93,15 @@
     "tech:tanstack-query",
     "tech:tanstack-router",
     "tech:trpc",
+    "tech:unsloth",
     "tech:vercel-ai-sdk",
     "tech:zustand"
   ],
-  "developer_tool": [
-    "tech:biome",
-    "tech:bruno",
-    "tech:caddy",
-    "tech:docker",
-    "tech:ghostty",
-    "tech:kubernetes",
-    "tech:langfuse",
-    "tech:ollama",
-    "tech:opentofu",
-    "tech:osv-scanner",
-    "tech:prometheus",
-    "tech:ripgrep",
-    "tech:ruff",
-    "tech:vitest",
-    "tech:zed"
-  ],
   "runtime_toolchain": [
     "tech:bun",
+    "tech:esbuild",
     "tech:nodejs",
+    "tech:oxc",
     "tech:pnpm",
     "tech:turborepo",
     "tech:uv",
@@ -71,19 +112,17 @@
     "tech:clickhouse",
     "tech:duckdb",
     "tech:meilisearch",
+    "tech:memgraph",
+    "tech:neo4j",
     "tech:postgresql",
     "tech:qdrant",
     "tech:redis",
     "tech:sqlite",
     "tech:valkey"
   ],
-  "cloud_service": [
-    "tech:cloudflare-workers",
-    "tech:context-dev",
-    "tech:e2b",
-    "tech:firecrawl",
-    "tech:github-actions",
-    "tech:supabase"
+  "ai_model": [
+    "tech:deepseek",
+    "tech:qwen"
   ],
   "language": [
     "tech:go",

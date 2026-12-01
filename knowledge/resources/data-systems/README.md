@@ -20,6 +20,13 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | [ClickHouse](./nosql-databases/clickhouse.md) | `tech:clickhouse` | `database_engine` | `26.11.6.4` | `Apache-2.0` | active (verified) | Open-source distributed columnar OLAP database engineered for real-time analytical queries, observability telemetry, and high-throughput append-only ingestion. |
 | [DuckDB](./nosql-databases/duckdb.md) | `tech:duckdb` | `database_engine` | `2.0.0` | `MIT` | active (verified) | In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage. |
 
+## Graph Databases (`graph-databases/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Memgraph](./graph-databases/memgraph.md) | `tech:memgraph` | `database_engine` | `3.14.0` | `BSL-1.1` | active (verified) | In-memory C++ property graph database compatible with Cypher and the Bolt protocol, built for low-latency real-time streaming analytics and GraphRAG. |
+| [Neo4j](./graph-databases/neo4j.md) | `tech:neo4j` | `database_engine` | `2026.10.2` | `GPL-3.0-only` | active (verified) | Native property graph database using the Cypher query language for multi-hop traversals, knowledge graphs, fraud rings, and dependency analysis. |
+
 ## Vector Databases (`vector-databases/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |

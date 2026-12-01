@@ -1,0 +1,168 @@
+---
+schema_version: 2.0.0
+id: tech:mypy
+record_revision: 1
+kind: developer_tool
+name: mypy
+aliases:
+  - mypy type checker
+summary: Reference static type checker for Python implementing PEP 484+ gradual typing, strict mode checks, and plugin hooks for Pydantic and SQLAlchemy.
+primary_category: quality-security
+subcategory: static-analysis-typing
+tags:
+  - open-source
+  - python
+  - typed
+  - cli-first
+  - code-review
+  - ci-cd
+maintainer:
+  name: mypy Contributors
+  type: community
+  url: https://mypy-lang.org
+external_ids:
+  github_repo: python/mypy
+  purl: pkg:pypi/mypy
+links:
+  official_site: https://mypy-lang.org
+  documentation: https://mypy.readthedocs.io
+  repository: https://github.com/python/mypy
+  changelog: https://mypy-lang.blogspot.com
+  pricing: null
+  security_advisories: https://github.com/python/mypy/security
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: 100% free and open-source under the MIT license.
+  status: verified
+  evidence_ids:
+    - ev-001
+platforms:
+  - linux
+  - macos
+  - windows
+languages:
+  - Python
+software_status:
+  state: active
+  replaced_by: null
+  note: Reference Python static type checker with v2.x releases and wide plugin ecosystem.
+verification:
+  status: verified
+  last_verified_at: 2026-12-01
+  review_interval_days: 120
+versions:
+  scheme: semver
+  latest_stable: 2.4.1
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: A Python codebase needs CI-enforced static type safety across FastAPI, Pydantic, SQLAlchemy, or Django with official type-checker plugins.
+      evidence_ids:
+        - ev-001
+    - statement: You want gradual adoption from untyped scripts to `--strict` module-by-module type checking.
+      evidence_ids:
+        - ev-001
+  avoid_when:
+    - statement: You want real-time sub-50ms IDE language server diagnostics as you type (pair mypy in CI with Pyright/basedpyright or ty in your editor).
+      evidence_ids:
+        - ev-001
+  tradeoffs:
+    - statement: Slower than Rust/TypeScript-written checkers on very large monorepos unless using mypy daemon (`dmypy`) and incremental caches.
+      evidence_ids:
+        - ev-001
+relationships:
+  - target_id: tech:ruff
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: "Standard modern Python quality stack: Ruff for linting/formatting plus mypy for static type checking."
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:fastapi
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Widely used with FastAPI and Pydantic models for strict Python API type safety.
+    status: verified
+    evidence_ids:
+      - ev-001
+security:
+  execution_model: local_code
+  osv_ecosystem: PyPI
+  openssf_scorecard: null
+  permissions_required:
+    - filesystem_read
+    - filesystem_write
+  trust_notes: mypy plugins execute Python code during type checking; only enable vetted plugins from trusted dependencies.
+evidence:
+  - id: ev-001
+    claim: mypy 2.4.1 is the MIT-licensed static type checker for Python supporting PEP 484+ annotations and framework plugins.
+    source_url: https://mypy.readthedocs.io
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-01
+unknowns:
+  - Long-term adoption balance between mypy, Pyright, and newer Rust-based Python type checkers (ty, Pyrefly) continues to evolve.
+spec:
+  interface: cli
+  install_methods:
+    - pip install mypy
+    - uv add --dev mypy
+  primary_workflows:
+    - static-type-checking
+    - ci-type-gate
+    - gradual-typing
+  config_files:
+    - pyproject.toml
+    - mypy.ini
+---
+
+# mypy
+
+## Overview
+mypy is the reference static type checker for Python, checking PEP 484+ type annotations without running application code. Its plugin architecture integrates deeply with Pydantic, SQLAlchemy, and Django, making it a staple CI gate alongside Ruff and pytest.
+
+## When to use
+- Production Python services (FastAPI, Django, data pipelines) that want compile-time style verification of None-safety, generics, and schema contracts.
+- Teams relying on official framework plugins (`pydantic.mypy`, `django-stubs`) that newer checkers do not yet support fully.
+
+## When to avoid
+- Interactive editor autocomplete where Pyright/Pylance provides faster live IDE feedback (many teams run Pyright in the IDE and mypy in CI).
+
+## Installation and setup
+```bash
+uv add --dev mypy
+uv run mypy src tests
+```
+
+## Configuration and usage
+```toml
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+```
+
+## Limitations and trade-offs
+- Cold runs on multi-hundred-thousand-line repositories can take tens of seconds; persist `.mypy_cache` in CI or use `dmypy` locally.
+- Third-party packages without `py.typed` markers require installing `types-*` stubs or explicit module overrides.
+
+## Security and trust
+- Because mypy plugins execute Python code inside the type-checker process, pin plugin versions in `uv.lock` and audit custom plugins in CI.
+
+## Version notes
+- `mypy 2.4.1` (verified 2026-12-01 via PyPI): active v2 series.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | MIT static type checker (`mypy 2.4.1`) and plugin ecosystem | mypy docs / PyPI | 2026-12-01 |
+
+**Unknowns:** Long-term adoption balance between mypy, Pyright, and newer Rust-based Python type checkers (ty, Pyrefly) continues to evolve.
