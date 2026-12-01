@@ -1,4 +1,4 @@
-import type { Kind, KindV2 } from "./kinds";
+import type { Kind, KindV2 } from "./kinds.js";
 
 export type Verification =
   | "verified_from_official_source"

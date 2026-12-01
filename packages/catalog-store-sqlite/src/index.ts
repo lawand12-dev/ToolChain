@@ -7,8 +7,8 @@ export {
   insertsForRedirects,
   insertsForTaxonomy,
   SCHEMA_SQL,
-} from "./sql";
-export type { CatalogDb, CompatibilityEdgeRow, VersionSnapshotRow } from "./store";
+} from "./sql.js";
+export type { CatalogDb, CompatibilityEdgeRow, VersionSnapshotRow } from "./store.js";
 export {
   allRecords,
   closeCatalog,
@@ -26,4 +26,4 @@ export {
   searchCatalog,
   searchFts,
   toFtsQuery,
-} from "./store";
+} from "./store.js";

@@ -1,4 +1,4 @@
-import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types";
+import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types.js";
 
 function tokenize(q: string): string[] {
   return q
