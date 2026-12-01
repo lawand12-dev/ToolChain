@@ -11,6 +11,7 @@ import type { CatalogSearchResult, ScoredRecord, SearchFilters } from "@toolchai
 import {
   filterResources,
   rankResources,
+  recordEdges,
   tokenizeQuery,
   toSearchResult,
 } from "@toolchain/catalog-core";
@@ -30,7 +31,10 @@ export type CompatibilityEdgeRow = {
   relation: string;
   status: string;
   version_constraint: string | null;
+  source_version_range?: string | null;
+  target_version_range?: string | null;
   conditions: string | null;
+  evidence_ids?: string[];
 };
 
 export type VersionSnapshotRow = {
@@ -119,21 +123,32 @@ export function getCompatibilityEdges(
   opts: { targetId?: string; relation?: string[] } = {},
 ): CompatibilityEdgeRow[] {
   const { canonicalId } = resolveRedirectId(c, id);
-  const outRows = c.db
-    .prepare(
-      "SELECT resource_id AS source_id, target_id, relation, status, version_constraint, conditions FROM compatibility WHERE resource_id = ?",
-    )
-    .all(canonicalId) as Omit<CompatibilityEdgeRow, "direction">[];
-  const inRows = c.db
-    .prepare(
-      "SELECT resource_id AS source_id, target_id, relation, status, version_constraint, conditions FROM compatibility WHERE target_id = ?",
-    )
-    .all(canonicalId) as Omit<CompatibilityEdgeRow, "direction">[];
+  const records = allRecords(c);
 
-  let edges: CompatibilityEdgeRow[] = [
-    ...outRows.map((r) => ({ ...r, direction: "outgoing" as const })),
-    ...inRows.map((r) => ({ ...r, direction: "incoming" as const })),
-  ];
+  // Derive edges from canonical record JSON (identical to the HTTP transport),
+  // not the lossy normalized `compatibility` table, so version ranges and
+  // evidence ids are never dropped.
+  const outgoing: CompatibilityEdgeRow[] = [];
+  const incoming: CompatibilityEdgeRow[] = [];
+  for (const record of records) {
+    for (const edge of recordEdges(record)) {
+      const row: Omit<CompatibilityEdgeRow, "direction"> = {
+        source_id: record.id,
+        target_id: edge.target_id,
+        relation: edge.relation,
+        status: edge.status,
+        version_constraint: edge.version_constraint ?? null,
+        source_version_range: edge.source_version_range ?? null,
+        target_version_range: edge.target_version_range ?? null,
+        conditions: edge.conditions ?? null,
+        evidence_ids: edge.evidence_ids ?? [],
+      };
+      if (record.id === canonicalId) outgoing.push({ ...row, direction: "outgoing" });
+      if (edge.target_id === canonicalId) incoming.push({ ...row, direction: "incoming" });
+    }
+  }
+
+  let edges: CompatibilityEdgeRow[] = [...outgoing, ...incoming];
   if (opts.targetId) {
     const resolvedTarget = resolveRedirectId(c, opts.targetId).canonicalId;
     edges = edges.filter(
@@ -151,13 +166,16 @@ export function getCompatibilityEdges(
 
 export function listTaxonomy(c: CatalogDb): TaxonomyCategory[] {
   if (!tableExists(c, "taxonomy")) return [];
-  const rows = c.db.prepare("SELECT json FROM taxonomy ORDER BY slug").all() as { json: string }[];
+  // rowid preserves the curated taxonomy order from categories.yaml, which is
+  // also the order written to generated/indexes/categories.json.
+  const rows = c.db.prepare("SELECT json FROM taxonomy ORDER BY rowid").all() as { json: string }[];
   return rows.map((r) => JSON.parse(r.json) as TaxonomyCategory);
 }
 
 export function listCollections(c: CatalogDb): CollectionManifest[] {
   if (!tableExists(c, "collections")) return [];
-  const rows = c.db.prepare("SELECT json FROM collections ORDER BY slug").all() as {
+  // rowid preserves the curated collection order written to collections.json.
+  const rows = c.db.prepare("SELECT json FROM collections ORDER BY rowid").all() as {
     json: string;
   }[];
   return rows.map((r) => JSON.parse(r.json) as CollectionManifest);
@@ -173,7 +191,8 @@ export function getCollection(c: CatalogDb, slug: string): CollectionManifest | 
 
 export function listPlaybooks(c: CatalogDb): PlaybookRecord[] {
   if (!tableExists(c, "playbooks")) return [];
-  const rows = c.db.prepare("SELECT json FROM playbooks ORDER BY slug").all() as {
+  // rowid preserves the curated playbook order written to playbooks.json.
+  const rows = c.db.prepare("SELECT json FROM playbooks ORDER BY rowid").all() as {
     json: string;
   }[];
   return rows.map((r) => JSON.parse(r.json) as PlaybookRecord);

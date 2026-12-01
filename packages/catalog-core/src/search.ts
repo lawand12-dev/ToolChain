@@ -1,5 +1,6 @@
 import { filterResources } from "./filter.js";
 import { rankResources } from "./rank.js";
+import { tokenizeQuery } from "./tokenize.js";
 import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types.js";
 
 /** Search results plus pagination metadata shared by every transport. */
@@ -11,6 +12,45 @@ export type CatalogSearchResult = {
   has_more: boolean;
   query: string | null;
 };
+
+/**
+ * Whole-token query tokens, mirroring the SQLite FTS5 index.
+ *
+ * FTS5 indexes alphanumeric words, so compound tokens such as "node.js" and
+ * "react-router" are split into their searchable segments. Tokens of one
+ * character are dropped because they match almost every document.
+ */
+function candidateTokens(query: string | undefined): string[] {
+  if (!query?.trim()) return [];
+  return [
+    ...new Set(
+      tokenizeQuery(query)
+        .flatMap((token) => token.replace(/^\./, "").split(/[^a-z0-9]+/))
+        .filter((token) => token.length > 1),
+    ),
+  ];
+}
+
+/**
+ * Narrow records to whole-token candidates before ranking.
+ *
+ * This reproduces the SQLite FTS5 candidate set in memory so the JSON-backed
+ * HTTP transport and the SQLite-backed stdio transport return identical
+ * results. When no token matches (for example a symbol query such as "C++"),
+ * every record is returned and substring ranking decides the matches.
+ */
+export function candidateRecords(records: CatalogRecord[], query?: string): CatalogRecord[] {
+  const tokens = candidateTokens(query);
+  if (tokens.length === 0) return records;
+  const wanted = new Set(tokens);
+  const matched = records.filter((record) => {
+    const text =
+      `${record.name} ${record.summary} ${record._body ?? ""} ${record.categories.join(" ")}`.toLowerCase();
+    const words = text.match(/[a-z0-9]+/g);
+    return words ? words.some((word) => wanted.has(word)) : false;
+  });
+  return matched.length > 0 ? matched : records;
+}
 
 /**
  * Apply the query-match guard and limit to an already-ranked list.
@@ -41,7 +81,7 @@ export function searchResourcesWithMeta(
   records: CatalogRecord[],
   filters: SearchFilters = {},
 ): CatalogSearchResult {
-  const filtered = filterResources(records, filters);
+  const filtered = filterResources(candidateRecords(records, filters.query), filters);
   return toSearchResult(rankResources(filtered, filters.query), filters);
 }
 
