@@ -5,15 +5,18 @@
   html {
     background: var(--color-bg);
     color: var(--color-text);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.5;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1,
-  h2 {
+  h2,
+  h3 {
     text-wrap: balance;
+    letter-spacing: -0.015em;
   }
 
   body {
@@ -60,4 +63,14 @@
       transition-duration: 0.01ms;
     }
   }
+}
+
+.hero-display {
+  font-size: clamp(1.95rem, 3.6vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+
+.section-index {
+  font-variant-numeric: tabular-nums;
 }

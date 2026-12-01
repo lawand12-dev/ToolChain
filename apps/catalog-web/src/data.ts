@@ -38,8 +38,26 @@ export type HydratedCollection = {
   }[];
 };
 
+export type RelationshipEdge = {
+  source_id?: string;
+  target_id: string;
+  relation: string;
+  source_version_range?: string | null;
+  target_version_range?: string | null;
+  version_constraint?: string | null;
+  conditions?: string | null;
+  status: string;
+  evidence_ids: string[];
+};
+
+export type RelationshipsGraph = Record<
+  string,
+  { outgoing: RelationshipEdge[]; incoming: RelationshipEdge[] }
+>;
+
 let categoriesPromise: Promise<CategoriesIndexPayload> | null = null;
 let collectionsPromise: Promise<HydratedCollection[]> | null = null;
+let relationshipsPromise: Promise<RelationshipsGraph> | null = null;
 
 export function fetchCategoriesIndex(): Promise<CategoriesIndexPayload> {
   if (!categoriesPromise) {
@@ -61,10 +79,43 @@ export function fetchCollectionsIndex(): Promise<HydratedCollection[]> {
   return collectionsPromise;
 }
 
+export function fetchRelationshipsIndex(): Promise<RelationshipsGraph> {
+  if (!relationshipsPromise) {
+    relationshipsPromise = fetch("/indexes/relationships.json").then((res) => {
+      if (!res.ok) throw new Error(`Failed to load relationships index (${res.status})`);
+      return res.json() as Promise<RelationshipsGraph>;
+    });
+  }
+  return relationshipsPromise;
+}
+
 export function formatKindLabel(kind: string): string {
   return kind.replace(/_/g, " ");
 }
 
+export function formatPricingModel(model?: string | null): string {
+  if (!model) return "Not verified";
+  const labels: Record<string, string> = {
+    open_source_free: "Open source (free)",
+    free: "Free",
+    freemium: "Freemium",
+    paid: "Paid",
+    usage_based: "Usage-based",
+    enterprise: "Enterprise",
+    unknown: "Not verified",
+  };
+  return labels[model] ?? model.replace(/_/g, " ");
+}
+
 export function getRecordVersion(r: CatalogRecord): string {
   return r.versions?.latest_stable ?? "unknown";
+}
+
+export function getDomainFromUrl(url?: string | null): string {
+  if (!url) return "";
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
 }

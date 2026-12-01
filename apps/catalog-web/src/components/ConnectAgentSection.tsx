@@ -1,5 +1,6 @@
 import { Button } from "@toolchain/catalog-ui";
 import { useState } from "react";
+import { Link } from "react-router";
 
 type TabId = "remote-mcp" | "stdio-mcp" | "cli" | "skill" | "downloads";
 
@@ -7,7 +8,7 @@ const SNIPPETS: Record<TabId, { label: string; title: string; note: string; code
   "remote-mcp": {
     label: "Remote MCP",
     title: "Zero-install Streamable HTTP MCP (toolchain.run)",
-    note: "Paste into Claude Code, Cursor, Codex, or OpenCode MCP config. Read-only endpoint exposing 6 progressive tools.",
+    note: "Paste into Claude Code, Cursor, Codex, OpenCode, or VS Code MCP config. Read-only endpoint serving all 6 progressive catalog tools.",
     code: `{
   "mcpServers": {
     "toolchain": {
@@ -18,7 +19,7 @@ const SNIPPETS: Record<TabId, { label: string; title: string; note: string; code
   },
   "stdio-mcp": {
     label: "Local stdio MCP",
-    title: "100% offline stdio MCP over generated SQLite + FTS5",
+    title: "Offline stdio MCP over generated SQLite + FTS5",
     note: "Runs locally with zero outbound network calls during queries.",
     code: `{
   "mcpServers": {
@@ -44,14 +45,16 @@ npm run catalog -- sections tech:nextjs`,
   skill: {
     label: "Agent Skill",
     title: "Install the thin progressive-disclosure SKILL.md",
-    note: "Teaches compatible agents when to query ToolChain MCP and how to respect unknowns without duplicating catalog records.",
+    note: "Guides compatible coding agents on querying ToolChain MCP and honoring explicit unknowns without duplicating catalog records.",
     code: `npx skills add lawand12-dev/ToolChain --skill catalog-research`,
   },
   downloads: {
-    label: "Raw Files",
-    title: "Direct static machine exports on toolchain.run",
-    note: "All artifacts are regenerated on merge from canonical Markdown files.",
-    code: `https://toolchain.run/llms.txt
+    label: "Static Exports",
+    title: "Direct machine-readable artifacts on toolchain.run",
+    note: "Regenerated automatically from canonical Markdown records on every build.",
+    code: `https://toolchain.run/api/mcp
+https://toolchain.run/server.json
+https://toolchain.run/llms.txt
 https://toolchain.run/catalog.json
 https://toolchain.run/indexes/catalog-index.json
 https://toolchain.run/downloads/latest/catalog.sqlite
@@ -84,21 +87,32 @@ export function ConnectAgentSection() {
     >
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 id="connect-heading" className="text-lg font-semibold text-[var(--color-text)]">
-            Connect your coding agent or terminal
+          <p className="section-index font-mono text-xs text-[var(--color-text-muted)]">
+            04 / AGENT &amp; CLI DISTRIBUTION
+          </p>
+          <h2 id="connect-heading" className="mt-1 text-lg font-semibold text-[var(--color-text)]">
+            Connect your coding agent, terminal, or local SQLite cache
           </h2>
           <p className="mt-1 max-w-[68ch] text-sm text-[var(--color-text-muted)]">
-            Your existing agent does the reasoning and editing. ToolChain supplies sourced records
-            across 6 read-only tools: list_taxonomy, search_resources, get_resource,
+            Your existing agent handles reasoning and editing. ToolChain supplies sourced records
+            across 6 read-only MCP tools: list_taxonomy, search_resources, get_resource,
             compare_resources, get_compatibility, and get_collection.
           </p>
         </div>
-        <a
-          href="/llms.txt"
-          className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--color-action)] underline underline-offset-4"
-        >
-          Read /llms.txt
-        </a>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            to="/docs"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--color-text)] hover:bg-[var(--color-surface)]"
+          >
+            Open MCP tester &amp; docs
+          </Link>
+          <a
+            href="/llms.txt"
+            className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--color-action)] underline underline-offset-4"
+          >
+            Read /llms.txt
+          </a>
+        </div>
       </div>
 
       <div
