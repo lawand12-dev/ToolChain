@@ -1,0 +1,48 @@
+# Deploying ToolChain on Vercel
+
+ToolChain deploys to Vercel as a zero-config monorepo serving the static React catalog (`apps/catalog-web/dist`), CORS-enabled machine exports (`/catalog.json`, `/llms.txt`, `/downloads/latest/catalog.sqlite`, `/indexes/*`, `/schemas/*`, `/server.json`), and the stateless Streamable HTTP MCP endpoint (`/api/mcp`).
+
+## How `vercel.json` is wired
+
+- **Build command**: `npm run build`
+  1. Compiles all 5 workspace packages (`scripts/build-packages.mjs`).
+  2. Validates and compiles all canonical Markdown records into `generated/catalog.json`, `generated/indexes/*`, `generated/catalog.sqlite`, `CATALOG.md`, and `site-data/*`.
+  3. Copies static exports into `apps/catalog-web/public/` (`scripts/build-web-public.mjs`).
+  4. Builds the React SPA with Vite (`apps/catalog-web/dist`), plus the stdio MCP and CLI bundles.
+- **Output directory**: `apps/catalog-web/dist`
+- **Serverless function bundling**:
+  `functions["api/mcp.ts"].includeFiles` explicitly packages `generated/catalog.json`, `generated/indexes/**`, and `knowledge/redirects.json` into the `/api/mcp` Lambda bundle so cold starts read compiled JSON in milliseconds without any database or external network calls.
+- **SPA & discovery rewrites**:
+  - `/api/mcp` routes directly to `api/mcp.ts`.
+  - `/.well-known/mcp/server-card.json` rewrites to `/server.json`.
+  - All other non-asset routes rewrite to `/index.html` for client-side React Router navigation.
+
+## Step-by-step deployment
+
+1. Import `lawand12-dev/ToolChain` into Vercel (Node.js version `22.x` per `.nvmrc` and `package.json#engines`).
+2. Keep the Root Directory set to `.` (repository root). Vercel picks up `vercel.json` automatically.
+3. No environment variables or secrets are required. ToolChain is 100% read-only and static/stateless.
+4. Attach your custom domain (`toolchain.run`) in Vercel Project Settings -> Domains.
+
+## Post-deploy verification checklist
+
+Run these smoke checks against your deployed URL (replace `https://toolchain.run` with your Vercel preview URL during staging):
+
+```bash
+# 1. Verify Streamable HTTP MCP discovery metadata
+curl -sS https://toolchain.run/api/mcp | jq .
+
+# 2. Verify JSON-RPC tools/list over Streamable HTTP MCP
+curl -sS -X POST https://toolchain.run/api/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | jq .
+
+# 3. Verify static machine exports and CORS headers
+curl -sSI https://toolchain.run/llms.txt
+curl -sSI https://toolchain.run/server.json
+curl -sSI https://toolchain.run/.well-known/mcp/server-card.json
+curl -sSI https://toolchain.run/downloads/latest/catalog.sqlite
+```
+
+All endpoints should return HTTP `200` with `Access-Control-Allow-Origin: *`.

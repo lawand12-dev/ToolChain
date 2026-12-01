@@ -1,49 +1,45 @@
 # ToolChain
 
-**Evidence-first field guide to engineering tools.**
+**Evidence-first field guide to engineering tools (`toolchain.run`).**
 
-ToolChain is a local-first catalog of engineering resources — languages, frameworks, libraries,
-MCP servers, agent skills, plugins, repositories, and stack recipes — with sources, freshness, and
-explicit unknowns. It is a knowledge provider, not a coding agent: your existing agent asks focused
-questions, ToolChain returns sourced candidates, and the agent decides.
+ToolChain is a local-first, open-source catalog of engineering resources: languages, runtimes, frameworks, libraries, databases, AI SDKs, MCP servers, agent skills, infrastructure tools, and open standards. Every record pairs primary-source links, verified release versions, SPDX licenses, pricing models, compatibility edges, and explicit unknowns. It is a knowledge provider, not a coding agent: your existing agent asks focused questions, ToolChain returns sourced facts, and you decide.
 
-- No hosted API, vector database, or cloud sync required
-- No account required
+- No user accounts or login walls
 - No LLM in the query path
+- No aggregate quality scores or declared winners
 - No third-party code executed
 
 ## Status
 
-`v2.0.0-alpha` - local-first engineering knowledge architecture with 9 top-level categories, 60 subcategories, 12 specialized resource kinds, and progressive 4-layer MCP retrieval.
+`v2.0.0` engineering knowledge architecture live across web, Streamable HTTP MCP, local stdio MCP, CLI, and static downloads.
 
-| Area            | State                                                                                                                                    |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Catalog records | 12 canonical v2.0.0 entries in `knowledge/resources/<category>/<subcategory>/`                                                           |
-| Taxonomy        | 9 top-level categories, 60 subcategories (`knowledge/taxonomy/categories.yaml`)                                                          |
-| Resource kinds  | 12 schema-differentiated kinds (`knowledge/schemas/kinds/*.schema.json`)                                                                 |
-| MCP surface     | 6 read-only tools + 4 URI Resource Templates + thin `skills/catalog-research/`                                                           |
-| Indexes         | `generated/catalog.sqlite` (FTS5 + redirects + collections + snapshots) + 7 JSONs                                                        |
-| Surfaces        | Web UI, MCP server, CLI, generated `CATALOG.md` + category READMEs, `llms.txt`                                                           |
-| Architecture    | Full specification in [`docs/architecture/knowledge-repository-architecture.md`](docs/architecture/knowledge-repository-architecture.md) |
+| Area            | State                                                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalog records | **62** verified canonical v2.0.0 profiles in `knowledge/resources/<category>/<subcategory>/`                                                    |
+| Taxonomy        | **9** top-level categories, **60** subcategories (`knowledge/taxonomy/categories.yaml`)                                                         |
+| Curated stacks  | **8** reference stacks and workflow kits (`knowledge/collections/*.yaml`)                                                                       |
+| Resource kinds  | **12** schema-differentiated kinds (`knowledge/schemas/kinds/*.schema.json`)                                                                    |
+| MCP surface     | **6** read-only tools over Streamable HTTP (`/api/mcp`) and offline stdio (`apps/mcp-server`) + 4 URI templates                                 |
+| Compiled assets | `generated/catalog.sqlite` (SQLite + FTS5 + redirects + collections), `generated/catalog.json`, 7 JSON indexes, `llms.txt`                      |
+| Architecture    | Full v2.0.0 specification in [`docs/architecture/knowledge-repository-architecture.md`](docs/architecture/knowledge-repository-architecture.md) |
 
-The catalog is intentionally curated. Breadth comes after the evidence, versioning, and review loop is proven.
-See [`CATALOG.md`](CATALOG.md) for the generated master index.
+See [`CATALOG.md`](CATALOG.md) for the generated directory of all 62 records.
 
-## Three surfaces, one catalog
+## Serving surfaces, one compiled catalog
 
-| Surface                               | What it does                                                                                                                                                                        |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Local web UI** (`apps/catalog-web`) | Search, browse, compare, and inspect sources. Static React app with an optional local `127.0.0.1` node server.                                                                      |
-| **MCP server** (`apps/mcp-server`)    | Read-only stdio MCP with 6 progressive tools (`list_taxonomy`, `search_resources`, `get_resource`, `compare_resources`, `get_compatibility`, `get_collection`) and 4 URI templates. |
-| **CLI** (`apps/catalog-cli`)          | Search, inspect, compare, validate, build, and record local project choices.                                                                                                        |
+| Surface                                        | What it does                                                                                                                                                                  |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Web catalog (`apps/catalog-web`)**           | Editorial browse, cascading filters, difference-highlighting compare, rendered Markdown docs with copyable code, local ADR choices, stacks, quick-jump (`/`), and MCP tester. |
+| **Remote HTTP MCP (`api/mcp.ts`)**             | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` with 6 progressive tools.                                                              |
+| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 6 tools and 4 URI resource templates.                                                                   |
+| **CLI (`apps/catalog-cli`)**                   | Deterministic terminal search, section inspection, comparison, and local project choice tracking.                                                                             |
+| **Static exports (`apps/catalog-web/public`)** | Direct CORS-enabled `/llms.txt`, `/catalog.json`, `/server.json`, `/indexes/*.json`, `/schemas/v2.0.0/*`, and `/downloads/latest/catalog.sqlite`.                             |
 
-All three read from the same generated catalog. The editable source of truth is
-`knowledge/resources/<category>/<subcategory>/<slug>.md` - one canonical Markdown profile per resource, with YAML frontmatter validated against
-[`knowledge/schemas/resource.base.schema.json`](knowledge/schemas/resource.base.schema.json) and its matching `knowledge/schemas/kinds/<kind>.schema.json`.
+The single editable source of truth is `knowledge/resources/<category>/<subcategory>/<slug>.md`: one canonical Markdown file per resource, validated against [`knowledge/schemas/resource.base.schema.json`](knowledge/schemas/resource.base.schema.json) and its kind-specific schema.
 
 ## Quickstart
 
-Requirements: Node.js ≥ 22.12 and npm ≥ 10.
+Requirements: Node.js 22.12+ and npm 10+.
 
 ```bash
 git clone https://github.com/lawand12-dev/ToolChain.git
@@ -52,49 +48,34 @@ npm install
 npm run build
 ```
 
-`npm run build` parses the Markdown records, validates them, and generates:
-
-- `generated/catalog.json` — normalized records
-- `generated/catalog.sqlite` — SQLite + FTS5 index
-- `site-data/` — public site, JSON, SQLite downloads, and `llms.txt`
-- `apps/*/dist/` — built web, MCP, and CLI bundles
-
-### Run the web UI
+### Run the web UI locally
 
 ```bash
 npm run dev --workspace=@toolchain/catalog-web
 ```
 
-Or build and serve the static assets plus the local `127.0.0.1` API:
+Or serve the production static bundle with the local `127.0.0.1` SQLite API:
 
 ```bash
 npm run serve --workspace=@toolchain/catalog-web
 # http://127.0.0.1:4173
 ```
 
-The UI currently reads the generated static `catalog.json`. The local SQLite-backed API
-(`/api/resources`, `/api/search`) is implemented; wiring the UI to it is on the roadmap.
+### Connect your coding agent via MCP
 
-### Run the CLI
+Zero-install Remote MCP (`toolchain.run`):
 
-```bash
-npm run catalog -- search "postgres"
-npm run catalog -- get lib-postgresql
-npm run catalog -- compare lib-postgresql fw-nextjs
-npm run catalog -- sections lib-postgresql
-npm run catalog -- --help
+```json
+{
+  "mcpServers": {
+    "toolchain": {
+      "url": "https://toolchain.run/api/mcp"
+    }
+  }
+}
 ```
 
-Project choices are stored locally and never uploaded:
-
-```bash
-npm run catalog -- choose --resource lib-postgresql --project my-api --rationale "team familiarity"
-npm run catalog -- choices
-```
-
-### Connect the MCP server
-
-Build first, then point your MCP client at the bundled stdio server:
+Or 100% offline local stdio MCP:
 
 ```json
 {
@@ -110,163 +91,94 @@ Build first, then point your MCP client at the bundled stdio server:
 }
 ```
 
-The server is read-only, makes no outbound calls during a query, and never executes cataloged code.
+### Run the CLI
+
+```bash
+npm run catalog -- search "postgres"
+npm run catalog -- get tech:postgresql
+npm run catalog -- compare tech:drizzle-orm tech:prisma
+npm run catalog -- sections tech:nextjs
+npm run catalog -- choose --resource tech:postgresql --project billing-api --rationale "ACID joins and JSONB"
+```
 
 ## How it fits together
 
 ```text
-Reviewed Markdown records (data/entries/)
+Reviewed Markdown records (knowledge/resources/) + collections (knowledge/collections/)
         │
-        ├── validate (JSON Schema + Ajv)
-        ├── build → generated/catalog.json
-        ├── build → generated/catalog.sqlite (FTS5)
-        └── build → site-data/ (static site + downloads)
+        ├── validate (JSON Schema Draft 2020-12 + Ajv + referential & security checks)
+        ├── build -> generated/catalog.json + generated/indexes/ (7 machine indexes)
+        ├── build -> generated/catalog.sqlite (SQLite + FTS5 + redirects + snapshots)
+        └── build -> site-data/ + apps/catalog-web/public/ (static exports + llms.txt)
                 │
-        ┌───────┴────────┬──────────────┐
-        ▼                ▼              ▼
-   Web UI           MCP server        CLI
- (React + Vite)   (stdio, read-only) (Commander)
+        ┌───────┴───────────┬────────────────────┐
+        ▼                   ▼                    ▼
+   Web UI + API       MCP servers               CLI
+ (React + Vercel)  (HTTP + local stdio)     (Commander)
 ```
 
-Search is deterministic: hard filters, FTS5 candidates where available, shared ranking, and
-explainable match reasons. There is no universal score and no declared winner.
+Search is deterministic: hard filters first, ranked matches with human-readable match reasons, zero results when nothing matches, and never an unexplained numeric score.
 
 ## Repository layout
 
 ```text
 .
+├── api/                       Vercel serverless Streamable HTTP MCP endpoint (/api/mcp)
 ├── apps/
-│   ├── catalog-web/           React UI, static build, optional local 127.0.0.1 server
-│   ├── mcp-server/            Read-only MCP stdio server
-│   └── catalog-cli/           CLI for search, build, validate, and choices
+│   ├── catalog-web/           React 19 + Vite 8 + Tailwind 4 UI & local 127.0.0.1 server
+│   ├── mcp-server/            Read-only offline stdio MCP server
+│   └── catalog-cli/           Terminal CLI for search, inspect, compare, and choices
 ├── packages/
-│   ├── catalog-schema/        JSON Schema, TS types, validation
-│   ├── catalog-core/          Search, filters, ranking, comparison
-│   ├── catalog-store-sqlite/  SQLite/FTS5 build and query adapter
-│   ├── catalog-ui/            Shared React components, tokens, data seam
-│   └── source-adapters/       Read-only ingestion parsers and staging seam
-├── data/
-│   ├── entries/               Editable Markdown profiles by kind
-│   ├── categories/            Category registry (100 categories)
-│   ├── sources/               Provenance manifests
-│   ├── relationships/         Versioned relationship facts
-│   └── staging/               Untrusted ingestion output for review
-├── generated/                 Build output; never hand-edit
-├── site-data/                 Public static site, JSON, SQLite, llms.txt
-├── migrations/sqlite/         Reviewed SQL migrations
-├── skills/catalog-research/   Optional Agent Skill for querying the catalog
-├── evals/                     Frozen queries, judgments, and run snapshots
-├── scripts/                   Build, validate, and authoring tooling
-└── docs/                      Product, architecture, research, and ADRs
+│   ├── catalog-schema/        JSON Schema validators, v2 types, freshness helpers
+│   ├── catalog-core/          Deterministic filtering, ranking, and comparison
+│   ├── catalog-store-sqlite/  SQLite + FTS5 build and query layer
+│   ├── catalog-ui/            Shared Base UI primitives, semantic tokens, repository seam
+│   └── source-adapters/       Read-only upstream parsers and staging seam
+├── knowledge/
+│   ├── resources/             62 canonical v2.0.0 Markdown profiles across 9 categories
+│   ├── collections/           8 curated reference stacks and workflow kits (YAML)
+│   ├── taxonomy/              Controlled 9-category / 60-subcategory & tag registries
+│   ├── schemas/               JSON Schema Draft 2020-12 base + 12 kind contracts
+│   ├── versions/              Tracked major-version delta snapshots
+│   └── redirects.json         Legacy ID redirect table
+├── generated/                 Compiled JSON, indexes, and SQLite (never hand-edit)
+├── site-data/                 Versioned snapshots, static fallback site, llms.txt
+├── skills/catalog-research/   Portable agentskills.io SKILL.md for querying ToolChain
+├── evals/                     Frozen retrieval queries and relevance judgments
+├── scripts/                   Build, validation, freshness, and security check scripts
+└── docs/                      Organized guides, architecture, plans, research, and ADRs
 ```
-
-See [`docs/system/repository-structure.md`](docs/system/repository-structure.md) for rationale.
-
-## Data model
-
-Each record is one Markdown file with YAML frontmatter. The frontmatter carries stable identity,
-links, lifecycle, pricing, license, categories, compatibility, and evidence. The Markdown body
-carries the readable explanation.
-
-- **Evidence is per claim** — each fact points to a source URL, a verification state, and an
-  observation date.
-- **Unknowns stay unknown** — `unknown`, `stale`, `disputed`, and `not inspected` are first-class.
-- **Price ≠ license** — they are separate facts.
-- **No quality score** — popularity and registry presence are never converted into a rating.
-
-Folder-per-tool entries with numbered section files are also supported. See
-[`docs/system/catalog/entry-format.md`](docs/system/catalog/entry-format.md).
-
-### Add an entry
-
-```bash
-cp data/entries/templates/TEMPLATE.md data/entries/tools/my-tool.md
-npx tsx scripts/validate-entry.ts data/entries/tools/my-tool.md
-npm run validate
-npm run build
-```
-
-## Stack
-
-Verified 2026-12-01. See [`docs/system/technology-stack.md`](docs/system/technology-stack.md) for
-the rationale and trade-offs.
-
-| Layer              | Choice                                                   |
-| ------------------ | -------------------------------------------------------- |
-| Runtime            | Node.js ≥ 22.12, npm 10 workspaces                       |
-| Language           | TypeScript 7.0                                           |
-| Web UI             | React 19.3, React Router 8.5, Vite 8.4                   |
-| Styling            | Tailwind CSS 4.3, Base UI 1.9 (shadcn-style composition) |
-| Validation         | Zod 4.6 (app boundaries), Ajv 8.20 (catalog records)     |
-| Authoring          | Markdown + YAML frontmatter via js-yaml 5.5              |
-| Storage and search | SQLite + FTS5 via `node:sqlite` (experimental)           |
-| MCP                | `@modelcontextprotocol/sdk` 1.32.2 over stdio            |
-| CLI                | Commander 15.1                                           |
-| Quality            | Vitest 5.1, Biome 2.6, Husky 9, commitlint 21            |
-
-**Known risk:** `node:sqlite` is still experimental in Node 22. The build and tests pass, but the
-API can change. The planned mitigation is a driver decision or a JSON-only fallback before a
-public binary release.
 
 ## Quality gates
 
 ```bash
-npm run lint        # Biome 2
-npm run typecheck   # TypeScript 7
-npm run validate    # schema + reference integrity
-npm test            # Vitest
-npm run test:coverage
-npm run build       # packages + catalog + apps
+npm run lint        # Biome 2 lint and formatting
+npm run typecheck   # TypeScript 7 strict typecheck
+npm run validate    # JSON Schema + taxonomy + reference + prompt-injection checks
+npm test            # Vitest suites
+npm run build       # Full packages + catalog + apps build (matches Vercel buildCommand)
 ```
 
-## Roadmap
+## Contributing & governance
 
-Built now:
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Every record requires primary-source evidence and explicit unknowns; unsupported claims are not merged.
 
-- Reviewed Markdown records with schema validation and evidence
-- Deterministic search, filtering, ranking, and comparison
-- JSON, SQLite/FTS5, static site, and versioned downloads
-- Local web UI, read-only MCP stdio server, and CLI
-- Local project choices
-- Frozen evaluation queries and judgments
-
-Deferred until evidence justifies it:
-
-- A larger reviewed catalog (the current 8 records are a proof of the loop, not a product)
-- Real network source adapters (GitHub, npm, PyPI, OSV, MCP Registry)
-- Scheduled discovery and freshness checks in CI
-- Wiring the web UI to the local SQLite API
-- First-party accounts, sync, and change alerts
-- Vector or hybrid retrieval
-- Community ratings and suitability scores
-
-Explicitly out of scope:
-
-- An LLM, autonomous agent, repository analyzer, or architecture chooser
-- Installing or executing third-party tools
-- A hosted API, account system, or cloud database for the core loop
-
-## Contributing
-
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Every record needs evidence and review. Contributions
-that add claims without sources are not merged.
-
-- Commit messages follow [Conventional Commits](COMMIT_CONVENTION.md).
-- Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` before opening a PR.
-- Report security issues privately — see [`SECURITY.md`](SECURITY.md).
-- Participation is covered by the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+- Commit messages follow [`COMMIT_CONVENTION.md`](COMMIT_CONVENTION.md) (Conventional Commits enforced via Husky + commitlint).
+- Report security issues privately via [`SECURITY.md`](SECURITY.md).
+- Participation follows [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## License
 
 - **Source code:** [MIT](LICENSE)
 - **Catalog data:** [CC BY 4.0](LICENSE-DATA)
 
-Third-party names and linked documentation remain the property of their owners.
+## Key links
 
-## Links
-
-- Repository: <https://github.com/lawand12-dev/ToolChain>
-- Issues: <https://github.com/lawand12-dev/ToolChain/issues>
-- Design contract: [`DESIGN.md`](DESIGN.md)
-- Architecture: [`docs/system/architecture.md`](docs/system/architecture.md)
+- Documentation hub: [`docs/README.md`](docs/README.md)
 - Getting started: [`docs/getting-started.md`](docs/getting-started.md)
+- Vercel deployment runbook: [`docs/guides/vercel-deployment.md`](docs/guides/vercel-deployment.md)
+- MCP & agent serving guide: [`docs/guides/mcp-and-agent-serving.md`](docs/guides/mcp-and-agent-serving.md)
+- Active roadmap: [`docs/plans/ROADMAP.md`](docs/plans/ROADMAP.md)
+- Design contract: [`DESIGN.md`](DESIGN.md)
+- Catalog index: [`CATALOG.md`](CATALOG.md)
+- Issues: <https://github.com/lawand12-dev/ToolChain/issues>

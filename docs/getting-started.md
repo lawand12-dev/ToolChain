@@ -1,11 +1,11 @@
 # Getting Started
 
-Set up ToolChain locally for development, contribution, or self-hosting.
+Set up ToolChain locally for development, cataloging, self-hosting, or Vercel deployment.
 
 ## Prerequisites
 
-- Node.js ≥ 22.12 (required by `node:sqlite` and the current toolchain)
-- npm ≥ 10 (the repository uses npm workspaces)
+- Node.js 22.12+ (required for built-in `node:sqlite` FTS5 indexing)
+- npm 10+ (npm workspaces)
 
 ## Install and build
 
@@ -16,74 +16,61 @@ npm install
 npm run build
 ```
 
-The build validates every Markdown record and generates:
+`npm run build` compiles all 5 workspace packages, validates all canonical Markdown records in `knowledge/resources/`, and generates:
 
-- `generated/catalog.json`
-- `generated/catalog.sqlite` (SQLite + FTS5)
-- `site-data/` (static site, JSON, SQLite downloads, `llms.txt`)
-- `apps/*/dist/` (web, MCP, and CLI bundles)
+- `generated/catalog.json` and `generated/indexes/` (7 machine indexes)
+- `generated/catalog.sqlite` (SQLite + FTS5 + redirects + collections + version snapshots)
+- `CATALOG.md` and `knowledge/resources/<category>/README.md`
+- `site-data/` (versioned JSON, SQLite snapshots, static fallback HTML, `llms.txt`)
+- `apps/catalog-web/public/` and `apps/catalog-web/dist/` (Vercel static bundle)
+- `apps/mcp-server/dist/index.js` (stdio MCP server)
+- `apps/catalog-cli/dist/index.cjs` (CLI bundle)
 
 ## Scripts
 
-| Script                  | Purpose                                  |
-| ----------------------- | ---------------------------------------- |
-| `npm run format`        | Format files with Biome                  |
-| `npm run lint`          | Check formatting and lint                |
-| `npm run lint:fix`      | Auto-fix formatting and lint             |
-| `npm run typecheck`     | TypeScript type check                    |
-| `npm run validate`      | Validate records and reference integrity |
-| `npm test`              | Run the test suite                       |
-| `npm run test:coverage` | Run tests with coverage thresholds       |
-| `npm run build`         | Build packages, catalog, and apps        |
-| `npm run commitlint`    | Lint the latest commit message           |
-
-## Validate a catalog entry
-
-Records are Markdown files with YAML frontmatter. Validate one record directly:
-
-```bash
-npx tsx scripts/validate-entry.ts data/entries/tools/vitest.md
-```
-
-Validate the whole catalog and its references:
-
-```bash
-npm run validate
-```
+| Script                  | Purpose                                               |
+| ----------------------- | ----------------------------------------------------- |
+| `npm run format`        | Format source files with Biome                        |
+| `npm run lint`          | Check Biome lint and formatting rules                 |
+| `npm run lint:fix`      | Auto-fix formatting and safe lint rules               |
+| `npm run typecheck`     | TypeScript strict type checking (`tsc --noEmit`)      |
+| `npm run validate`      | Validate all v2.0.0 records, taxonomy, and references |
+| `npm test`              | Run all Vitest suites                                 |
+| `npm run test:coverage` | Run tests with 80% package coverage thresholds        |
+| `npm run build`         | Full build (packages, catalog, web, MCP, CLI)         |
+| `npm run commitlint`    | Validate the latest Conventional Commit message       |
 
 ## Run the web UI
 
-Development server:
+Development server with hot reload:
 
 ```bash
 npm run dev --workspace=@toolchain/catalog-web
 ```
 
-Build the static assets and serve them with the local `127.0.0.1` API:
+Production build plus local `127.0.0.1` SQLite API server:
 
 ```bash
+npm run build
 npm run serve --workspace=@toolchain/catalog-web
 # http://127.0.0.1:4173
 ```
 
-The UI currently reads the generated static `catalog.json`. The local SQLite-backed API is
-available at `/api/resources` and `/api/search`; wiring the UI to it is on the roadmap.
+## Connect the MCP server
 
-## Run the MCP server
+### Option A: Hosted Streamable HTTP MCP (`toolchain.run`)
 
-```bash
-npm run build
-node apps/mcp-server/dist/index.js
+```json
+{
+  "mcpServers": {
+    "toolchain": {
+      "url": "https://toolchain.run/api/mcp"
+    }
+  }
+}
 ```
 
-It reads `generated/catalog.sqlite` by default. Override the path with `CATALOG_DB`. It exposes
-three read-only tools over stdio:
-
-- `search_resources`
-- `get_resource`
-- `compare_resources`
-
-Example MCP client configuration:
+### Option B: Local 100% offline stdio MCP
 
 ```json
 {
@@ -99,64 +86,51 @@ Example MCP client configuration:
 }
 ```
 
+Both endpoints expose the same 6 read-only tools:
+
+- `list_taxonomy`
+- `search_resources`
+- `get_resource`
+- `compare_resources`
+- `get_compatibility`
+- `get_collection`
+
+See [`guides/mcp-and-agent-serving.md`](guides/mcp-and-agent-serving.md) for client-specific instructions and URI templates.
+
 ## Run the CLI
 
 ```bash
-npm run build
-npm run catalog -- search "testing"
-npm run catalog -- get devtool-vitest
-npm run catalog -- compare devtool-vitest fw-nextjs
-npm run catalog -- sections devtool-vitest
+npm run catalog -- search "postgres"
+npm run catalog -- get tech:postgresql
+npm run catalog -- compare tech:drizzle-orm tech:prisma
+npm run catalog -- sections tech:nextjs
 npm run catalog -- --help
 ```
 
-Or call the built binary directly:
+Record project decisions locally (stored on disk, never uploaded):
 
 ```bash
-node apps/catalog-cli/dist/index.cjs search "testing"
-```
-
-Project choices stay local:
-
-```bash
-npm run catalog -- choose --resource devtool-vitest --project my-api --rationale "fast tests"
+npm run catalog -- choose --resource tech:postgresql --project billing-api --rationale "ACID joins and JSONB"
 npm run catalog -- choices
 ```
 
-## Run tests
+## Validate and author a record
+
+Author records under `knowledge/resources/<primary_category>/<subcategory>/<slug>.md` using [`templates/resource-template.md`](../templates/resource-template.md).
 
 ```bash
+npm run validate
+npm run lint
+npm run typecheck
 npm test
-npm run test:coverage
 ```
 
-## Project structure
+## Deploy on Vercel
 
-```text
-.
-├── apps/                 # Web UI, MCP server, CLI
-├── packages/             # Schema, core, SQLite store, UI, source adapters
-├── data/                 # Editable records, categories, sources, relationships
-├── generated/            # Build output (do not edit)
-├── site-data/            # Public static site and downloads
-├── migrations/           # SQL migrations
-├── evals/                # Frozen queries, judgments, runs
-├── scripts/              # Build and validation tooling
-├── skills/               # Optional catalog-research Agent Skill
-└── docs/                 # Product, architecture, research, ADRs
-```
+See [`guides/vercel-deployment.md`](guides/vercel-deployment.md) for the exact Vercel configuration (`vercel.json`, `api/mcp.ts` serverless bundle inclusion, CORS headers, and verification commands).
 
 ## Troubleshooting
 
-**`node:sqlite` experimental warning** — expected on Node 22. The build and tests pass; the API is
-still experimental and is a tracked release risk.
-
-**`No catalog at generated/catalog.sqlite`** — run `npm run build` first.
-
-**Generated files differ after a build** — commit the regenerated `generated/` and `site-data/`
-output, or confirm they are gitignored in your environment. Never hand-edit generated files.
-
-## Need help?
-
-Open an issue: <https://github.com/lawand12-dev/ToolChain/issues>. See
-[`CONTRIBUTING.md`](../CONTRIBUTING.md) before sending a pull request.
+- **`node:sqlite` experimental warning**: expected on Node 22. All builds and tests pass.
+- **`No catalog at generated/catalog.sqlite`**: run `npm run build` first.
+- **Need help**: open an issue at <https://github.com/lawand12-dev/ToolChain/issues> or read [`CONTRIBUTING.md`](../CONTRIBUTING.md).

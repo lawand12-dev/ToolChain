@@ -1,42 +1,40 @@
-# docs/
+# ToolChain Documentation
 
-Product, system, and decision documentation. Kept close to the code it describes.
+Product architecture, contributor guides, deployment runbooks, active plans, and architecture decision records.
 
 ## Start here
 
-- [`getting-started.md`](getting-started.md) — local setup, build, MCP, CLI, tests.
-- [`system/overview.md`](system/overview.md) — product boundary and architecture.
-- [`system/technology-stack.md`](system/technology-stack.md) — stack decisions and versions.
-- [`system/repository-structure.md`](system/repository-structure.md) — layout rationale.
+- [`getting-started.md`](getting-started.md): local setup, build, Web UI, Remote and stdio MCP, CLI, and quality gates.
+- [`../README.md`](../README.md): repository overview and quickstart.
+- [`../CATALOG.md`](../CATALOG.md): generated master catalog index across all 9 categories and 62 verified records.
+- [`../DESIGN.md`](../DESIGN.md): editorial visual system, semantic tokens, and accessibility rules.
 
-## Product and launch
+## Guides
 
-- [`engineering-intelligence-research.md`](engineering-intelligence-research.md) — engineering
-  intelligence research.
-- [`pre-coding-product-blueprint.md`](pre-coding-product-blueprint.md) — product and architecture
-  boundary.
-- [`repo-first-public-launch-plan.md`](repo-first-public-launch-plan.md) — first public launch
-  plan.
-- [`open-source-best-practices.md`](open-source-best-practices.md) — cataloging and evaluation
-  practices.
+- [`guides/vercel-deployment.md`](guides/vercel-deployment.md): deploying `toolchain.run` (static web UI, `/api/mcp`, static exports) on Vercel.
+- [`guides/mcp-and-agent-serving.md`](guides/mcp-and-agent-serving.md): connecting Claude Code, Cursor, Codex, OpenCode, VS Code, CLI, and offline SQLite caches.
+- [`guides/open-source-best-practices.md`](guides/open-source-best-practices.md): cataloging, evidence verification, and open-source maintenance standards.
 
-## System
+## Architecture and system specification
 
-- [`system/architecture.md`](system/architecture.md) — architecture index.
-- [`system/catalog/`](system/catalog/) — data model, entry format, authoring, search, serving.
-- [`system/ingestion/`](system/ingestion/) — discovery and freshness.
-- [`system/interfaces/`](system/interfaces/) — MCP and agent integration.
-- [`system/operations/`](system/operations/) — trust, governance, validation, and scope.
+- [`architecture/knowledge-repository-architecture.md`](architecture/knowledge-repository-architecture.md): canonical v2.0.0 knowledge repository specification (9 categories, 60 subcategories, 12 kinds, 6 MCP tools).
+- [`system/overview.md`](system/overview.md): product boundary and runtime request flow.
+- [`system/architecture.md`](system/architecture.md): system architecture index.
+- [`system/technology-stack.md`](system/technology-stack.md): verified stack decisions and dependency versions.
+- [`system/repository-structure.md`](system/repository-structure.md): monorepo layout rationale.
+- [`system/catalog/`](system/catalog/): data model, entry format, authoring, search, and resource serving.
+- [`system/ingestion/`](system/ingestion/): discovery and freshness workflows.
+- [`system/interfaces/`](system/interfaces/): MCP and agent integration contracts.
+- [`system/operations/`](system/operations/): trust, governance, validation, and scope.
 
-## Research
+## Plans and roadmap
 
-- [`research/`](research/) — market, competitors, architecture, evaluation, governance, operations,
-  and source references.
+- [`plans/ROADMAP.md`](plans/ROADMAP.md): active v2.0.0 roadmap, competitor gap analysis, and serving strategy.
+- [`plans/archive/pre-coding-product-blueprint.md`](plans/archive/pre-coding-product-blueprint.md): historical v1 pre-coding blueprint (archived).
+- [`plans/archive/repo-first-public-launch-plan.md`](plans/archive/repo-first-public-launch-plan.md): historical v1 launch plan (archived).
 
-## Decisions
+## Decisions, research, and evaluations
 
-- [`adr/`](adr/) — architecture decision records that change a system boundary.
-
-## Evaluations
-
-- [`evals/README.md`](evals/README.md) — frozen query set and judgment methodology.
+- [`adr/`](adr/): architecture decision records (ADRs) for system boundary changes.
+- [`research/`](research/): market, competitor, schema, freshness, and governance research notes (including [`research/engineering-intelligence-research.md`](research/engineering-intelligence-research.md)).
+- [`evals/README.md`](evals/README.md): frozen evaluation query set and judgment methodology.
