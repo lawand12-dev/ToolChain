@@ -3,6 +3,16 @@ slug: "ci-quality-and-supply-chain-gate"
 title: "CI Quality, E2E & Supply-Chain Security Gate"
 collection_type: "use_case"
 summary: "Automated verification pipeline combining Biome, Vitest, Playwright, OSV-Scanner, and Turborepo for fast deterministic CI gates."
+problem_statement: "Slow, flaky CI pipelines lead developers to skip checks, while missing lockfile vulnerability scanning lets known CVEs slip into production releases."
+architecture_notes: "Turborepo orchestrates cached monorepo tasks in topological order; Biome enforces formatting and linting in milliseconds; Vitest runs fast unit and integration suites; Playwright validates real browser flows on built artifacts; OSV-Scanner audits lockfiles and container layers against live OSV advisories."
+setup_order:
+  - "Add Biome check and TypeScript strict checking as the fastest pre-merge gate."
+  - "Run Vitest unit/integration tests with explicit coverage thresholds."
+  - "Add OSV-Scanner on lockfiles to block known high-severity dependency vulnerabilities."
+  - "Layer Playwright E2E smoke tests against production builds and cache monorepo builds with Turborepo."
+tradeoffs:
+  - "Playwright browser binaries add CI runner download time unless cached between workflow runs."
+  - "Strict vulnerability gates require a clear triage workflow for upstream CVEs without immediate patches."
 maintained_by: "@lawand12-dev"
 last_reviewed_at: "2026-12-01"
 members:

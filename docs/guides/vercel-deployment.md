@@ -11,9 +11,11 @@ ToolChain deploys to Vercel as a configured monorepo serving the static React ca
   4. Builds the React SPA with Vite (`apps/catalog-web/dist`), plus the stdio MCP and CLI bundles.
 - **Output directory**: `apps/catalog-web/dist`
 - **Install command**: `npm ci --include=dev` installs the exact workspace lockfile, including the compilers and build tools needed by the root build script.
-- **Node.js**: `22.x`. The repository pins Vercel to the same major version used in local and CI builds.
+- **Node.js**: `26.x`. The repository pins Vercel and CI to Node.js `26.x` (Vercel's current GA default).
 - **Serverless function bundling**:
-  `functions["api/mcp.ts"].includeFiles` explicitly packages `generated/catalog.json`, `generated/indexes/**`, and `knowledge/redirects.json` into the `/api/mcp` Lambda bundle so cold starts read compiled JSON in milliseconds without any database or external network calls.
+  `apps/mcp-server` bundles `apps/mcp-server/src/http.ts` into a self-contained native ESM bundle (`api/_mcp-bundle.mjs`, ~28 KB) re-exported by `api/mcp.mjs`, so Vercel Functions never fail resolving monorepo TypeScript workspace packages. `functions["api/mcp.mjs"].includeFiles` packages `generated/catalog.json`, `generated/indexes/**`, and `knowledge/redirects.json` into the Lambda bundle.
+- **Security & caching headers**:
+  `vercel.json` sets HSTS, strict Content-Security-Policy (SHA-256 script hash, no `unsafe-inline` scripts), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `Permissions-Policy`, plus 1-year immutable caching on `/assets/*` and CDN SWR caching on `/indexes/*`, `/resources-data/*`, and `/brand/*`.
 - **SPA & discovery rewrites**:
   - `/api/mcp` routes directly to `api/mcp.ts`.
   - `/.well-known/mcp/server-card.json` rewrites to `/server.json`.
@@ -21,7 +23,7 @@ ToolChain deploys to Vercel as a configured monorepo serving the static React ca
 
 ## Step-by-step deployment
 
-1. Import `lawand12-dev/ToolChain` into Vercel and select Node.js `22.x` in the project settings.
+1. Import `lawand12-dev/ToolChain` into Vercel and select Node.js `26.x` in the project settings.
 2. Keep the Root Directory set to `.` (repository root). Vercel picks up `vercel.json` automatically.
 3. No environment variables or secrets are required. ToolChain is 100% read-only and static/stateless.
 4. Attach your custom domain (`toolchain.run`) in Vercel Project Settings -> Domains.

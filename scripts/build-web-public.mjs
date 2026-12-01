@@ -1,9 +1,17 @@
 #!/usr/bin/env node
 /**
- * Copies generated catalog artifacts, indexes, schemas, llms.txt, latest downloads,
- * and ToolChain brand logo/favicon/OG assets into apps/catalog-web/public/.
+ * Copies generated catalog artifacts, minified web indexes, per-resource JSON files,
+ * schemas, llms.txt, latest downloads, and ToolChain brand assets into apps/catalog-web/public/.
  */
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 
 const PUBLIC = "apps/catalog-web/public";
@@ -15,8 +23,25 @@ if (existsSync("generated/catalog.json")) {
 }
 
 if (existsSync("generated/indexes")) {
-  rmSync(join(PUBLIC, "indexes"), { recursive: true, force: true });
-  cpSync("generated/indexes", join(PUBLIC, "indexes"), { recursive: true });
+  const pubIndexes = join(PUBLIC, "indexes");
+  rmSync(pubIndexes, { recursive: true, force: true });
+  mkdirSync(pubIndexes, { recursive: true });
+  for (const file of readdirSync("generated/indexes")) {
+    const src = join("generated/indexes", file);
+    const dst = join(pubIndexes, file);
+    if (file.endsWith(".json")) {
+      const minified = JSON.stringify(JSON.parse(readFileSync(src, "utf8")));
+      writeFileSync(dst, `${minified}\n`);
+    } else {
+      cpSync(src, dst);
+    }
+  }
+}
+
+if (existsSync("generated/resources")) {
+  const pubResources = join(PUBLIC, "resources-data");
+  rmSync(pubResources, { recursive: true, force: true });
+  cpSync("generated/resources", pubResources, { recursive: true });
 }
 
 if (existsSync("site-data/llms.txt")) {
@@ -28,7 +53,6 @@ if (existsSync("knowledge/schemas")) {
   cpSync("knowledge/schemas", join(PUBLIC, "schemas/v2.0.0"), { recursive: true });
 }
 
-// Sync brand logos, favicons, manifest, and Open Graph image
 if (existsSync("assets/brand")) {
   rmSync(join(PUBLIC, "brand"), { recursive: true, force: true });
   cpSync("assets/brand", join(PUBLIC, "brand"), { recursive: true });
@@ -73,5 +97,5 @@ if (existsSync("server.json")) {
 }
 
 process.stdout.write(
-  `Synced public web bundle -> ${PUBLIC}/ (${copied.length} download artifacts + brand assets)\n`,
+  `Synced public web bundle -> ${PUBLIC}/ (${copied.length} download artifacts + minified indexes + per-resource JSON + brand assets)\n`,
 );

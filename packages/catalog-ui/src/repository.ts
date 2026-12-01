@@ -24,45 +24,106 @@ export interface CatalogRepository {
   removeChoice(id: string): Promise<void>;
 }
 
-/** Adapter over a static generated catalog.json + localStorage choices. */
+function resourceFileSlug(id: string): string {
+  return id.replace(/[^a-zA-Z0-9._-]+/g, "--");
+}
+
+/** Adapter over static generated catalog JSON + optional per-resource split files. */
 export class StaticCatalogRepository implements CatalogRepository {
   #records: CatalogRecord[] | null = null;
+  #recordsPromise: Promise<CatalogRecord[]> | null = null;
   #redirects: Map<string, string> | null = null;
+  #redirectsPromise: Promise<Map<string, string>> | null = null;
+  #resourceCache = new Map<string, CatalogRecord>();
+  #resourcePromises = new Map<string, Promise<CatalogRecord | null>>();
+
   constructor(
     private readonly url = "/catalog.json",
     private readonly storageKey = "catalog.choices.v1",
     private readonly redirectsUrl = "/downloads/latest/redirects.json",
+    private readonly resourceUrlBase?: string,
   ) {}
 
   async #loadRedirects(): Promise<Map<string, string>> {
     if (this.#redirects) return this.#redirects;
-    const map = new Map<string, string>();
-    try {
-      const res = await fetch(this.redirectsUrl);
-      if (res.ok) {
-        const data = (await res.json()) as {
-          redirects?: { from_id?: string | null; to_id?: string }[];
-        };
-        for (const r of data.redirects ?? []) {
-          if (r.from_id && r.to_id) map.set(r.from_id, r.to_id);
+    if (!this.#redirectsPromise) {
+      this.#redirectsPromise = (async () => {
+        const map = new Map<string, string>();
+        try {
+          const res = await fetch(this.redirectsUrl);
+          if (res.ok) {
+            const data = (await res.json()) as {
+              redirects?: { from_id?: string | null; to_id?: string }[];
+            };
+            for (const r of data.redirects ?? []) {
+              if (r.from_id && r.to_id) map.set(r.from_id, r.to_id);
+            }
+          }
+        } catch {
+          // redirects are optional in tests and minimal deployments
         }
-      }
-    } catch {
-      // redirects are optional in tests and minimal deployments
+        this.#redirects = map;
+        return map;
+      })();
     }
-    this.#redirects = map;
-    return map;
+    return this.#redirectsPromise;
   }
 
   async list(): Promise<CatalogRecord[]> {
-    if (!this.#records) {
-      const res = await fetch(this.url);
-      if (!res.ok) throw new Error(`failed to load catalog: ${res.status}`);
-      this.#records = (await res.json()) as CatalogRecord[];
+    if (this.#records) return this.#records;
+    if (!this.#recordsPromise) {
+      this.#recordsPromise = fetch(this.url)
+        .then(async (res) => {
+          if (!res.ok) throw new Error(`failed to load catalog: ${res.status}`);
+          const data = (await res.json()) as CatalogRecord[];
+          this.#records = data;
+          return data;
+        })
+        .catch((err) => {
+          this.#recordsPromise = null;
+          throw err;
+        });
     }
-    return this.#records;
+    return this.#recordsPromise;
   }
+
+  async #fetchSplitResource(id: string): Promise<CatalogRecord | null> {
+    if (!this.resourceUrlBase) return null;
+    const cached = this.#resourceCache.get(id);
+    if (cached) return cached;
+    const pending = this.#resourcePromises.get(id);
+    if (pending) return pending;
+
+    const promise = (async () => {
+      try {
+        const res = await fetch(`${this.resourceUrlBase}/${resourceFileSlug(id)}.json`);
+        if (!res.ok) return null;
+        const rec = (await res.json()) as CatalogRecord;
+        this.#resourceCache.set(rec.id, rec);
+        return rec;
+      } catch {
+        return null;
+      } finally {
+        this.#resourcePromises.delete(id);
+      }
+    })();
+
+    this.#resourcePromises.set(id, promise);
+    return promise;
+  }
+
   async getResource(id: string): Promise<CatalogRecord | null> {
+    if (this.resourceUrlBase) {
+      const direct = await this.#fetchSplitResource(id);
+      if (direct) return direct;
+      const redirects = await this.#loadRedirects();
+      const targetId = redirects.get(id);
+      if (targetId) {
+        const redirected = await this.#fetchSplitResource(targetId);
+        if (redirected) return redirected;
+      }
+    }
+
     const records = await this.list();
     const direct = records.find((r) => r.id === id);
     if (direct) return direct;
@@ -70,12 +131,15 @@ export class StaticCatalogRepository implements CatalogRepository {
     const targetId = redirects.get(id);
     return targetId ? (records.find((r) => r.id === targetId) ?? null) : null;
   }
+
   async search(filters: SearchFilters): Promise<ScoredRecord[]> {
     return searchResources(await this.list(), filters);
   }
+
   async compare(ids: string[]): Promise<CompareResult> {
     return compareResources(await this.list(), ids.slice(0, 5));
   }
+
   async listChoices(): Promise<CatalogChoice[]> {
     try {
       return JSON.parse(localStorage.getItem(this.storageKey) ?? "[]") as CatalogChoice[];
@@ -83,10 +147,12 @@ export class StaticCatalogRepository implements CatalogRepository {
       return [];
     }
   }
+
   async saveChoice(choice: CatalogChoice): Promise<void> {
     const next = [...(await this.listChoices()).filter((c) => c.id !== choice.id), choice];
     localStorage.setItem(this.storageKey, JSON.stringify(next));
   }
+
   async removeChoice(id: string): Promise<void> {
     const next = (await this.listChoices()).filter((c) => c.id !== id);
     localStorage.setItem(this.storageKey, JSON.stringify(next));

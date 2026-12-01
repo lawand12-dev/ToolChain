@@ -363,6 +363,7 @@ export type VersionSnapshot = {
 export type CatalogRecord = Resource & {
   _body?: string;
   _sections?: { name: string; file: string; body: string }[];
+  _sections_count?: number;
   _form?: "single-file" | "folder";
   _kind_dir?: string;
   _slug?: string;
@@ -403,6 +404,10 @@ export type CollectionManifest = {
   title: string;
   collection_type: "use_case" | "reference_stack";
   summary: string;
+  problem_statement?: string;
+  architecture_notes?: string;
+  tradeoffs?: string[];
+  setup_order?: string[];
   maintained_by: string;
   last_reviewed_at: string;
   members: CollectionMember[];

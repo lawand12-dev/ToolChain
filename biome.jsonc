@@ -20,7 +20,6 @@
   "overrides": [
     {
       "includes": [
-        "data/**",
         "knowledge/**/*.md",
         "templates/**/*.md",
         "skills/**/*.md",
@@ -47,10 +46,12 @@
       "!**/coverage",
       "!**/public/catalog.json",
       "!**/public/indexes",
+      "!**/public/resources-data",
       "!**/public/schemas",
       "!**/public/downloads",
       "!**/public/llms.txt",
       "!**/public/server.json",
+      "!api/_mcp-bundle.mjs",
       "!**/package-lock.json"
     ]
   }

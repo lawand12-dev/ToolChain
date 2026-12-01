@@ -3,6 +3,17 @@ slug: "multi-tenant-saas-blueprint"
 title: "Multi-Tenant SaaS Starter Stack (Auth, Billing, Data, CI, MCP)"
 collection_type: "reference_stack"
 summary: "End-to-end TypeScript SaaS reference stack covering full-stack React UI, ACID PostgreSQL with Drizzle ORM, Better Auth, Stripe billing, Vitest/Playwright verification, GitHub Actions CI, and coding-agent MCP servers."
+problem_statement: "Teams shipping B2B SaaS often waste weeks gluing incompatible auth providers, billing webhooks, and ORM migrations together, or leak tenant data across organizations when tenancy boundaries are bolted on after launch."
+architecture_notes: "Next.js handles App Router UI and authenticated server actions; Better Auth persists users, sessions, and organization memberships directly inside PostgreSQL via Drizzle ORM schemas; Stripe webhook handlers verify signatures and update tenant entitlements transactionally inside Postgres; Vitest and Playwright gate every pull request in GitHub Actions."
+setup_order:
+  - "Provision PostgreSQL and define tenant-scoped tables plus Drizzle migrations first."
+  - "Wire Better Auth with organization plugins and session cookies against the same database."
+  - "Add Stripe Checkout, Customer Portal, and an idempotent webhook endpoint that syncs subscription state."
+  - "Add Vitest unit tests, Playwright auth/billing smoke tests, and GitHub Actions CI checks before launch."
+tradeoffs:
+  - "Next.js App Router introduces Server/Client Component boundaries that require disciplined data-fetching separation."
+  - "Self-hosted Better Auth avoids per-MAU vendor pricing, but your team owns session table backups and upgrades."
+  - "Serverless deployments hitting PostgreSQL require connection pooling (PgBouncer or serverless HTTP drivers) under concurrency."
 maintained_by: "@lawand12-dev"
 last_reviewed_at: "2026-12-01"
 members:

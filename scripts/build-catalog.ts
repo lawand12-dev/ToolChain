@@ -34,6 +34,7 @@ const COLLECTIONS_DIR = "knowledge/collections";
 const REDIRECTS_FILE = "knowledge/redirects.json";
 const OUT_JSON = "generated/catalog.json";
 const INDEXES_DIR = "generated/indexes";
+const RESOURCES_JSON_DIR = "generated/resources";
 const FRONTMATTER_RE = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/;
 const MAX_LINES = 600;
 const MAX_BYTES = 49152;
@@ -246,10 +247,12 @@ function writeIndexes(
     `${JSON.stringify(catalogIndex, null, 2)}\n`,
   );
 
-  // 2. categories.json
+  // 2. categories.json (includes total_verified_edges so homepage skips loading 134KB relationships.json)
+  const totalVerifiedEdges = records.reduce((sum, r) => sum + (r.relationships?.length ?? 0), 0);
   const categoriesIndex = {
     generated_at: generatedAt,
     taxonomy_version: taxonomy.taxonomy_version,
+    total_verified_edges: totalVerifiedEdges,
     categories: taxonomy.categories.map((cat) => {
       const catRecs = records.filter((r) => r.primary_category === cat.slug);
       return {
@@ -268,6 +271,33 @@ function writeIndexes(
     join(INDEXES_DIR, "categories.json"),
     `${JSON.stringify(categoriesIndex, null, 2)}\n`,
   );
+
+  // 2b. catalog-lite.json (minified deduplicated records without markdown bodies for fast web startup)
+  const catalogLite = records.map(
+    ({ _body: _b, _sections, _version_snapshots: _vs, profile, evidence, ...rest }) => ({
+      ...rest,
+      evidence: (evidence ?? []).map(({ id, source_url, verification, observed_at }) => ({
+        id,
+        source_url,
+        verification,
+        observed_at,
+        claim: "",
+      })),
+      profile: {
+        languages: profile?.languages ?? [],
+        platforms: profile?.platforms ?? [],
+      },
+      _sections_count: (_sections ?? []).length,
+    }),
+  );
+  writeFileSync(join(INDEXES_DIR, "catalog-lite.json"), `${JSON.stringify(catalogLite)}\n`);
+
+  // 2c. Per-resource minified JSON files for instant DetailPage loads
+  mkdirSync(RESOURCES_JSON_DIR, { recursive: true });
+  for (const r of records) {
+    const safeId = r.id.replace(/[^a-zA-Z0-9._-]+/g, "--");
+    writeFileSync(join(RESOURCES_JSON_DIR, `${safeId}.json`), `${JSON.stringify(r)}\n`);
+  }
 
   // 3. types.json
   const byType: Record<string, string[]> = {};

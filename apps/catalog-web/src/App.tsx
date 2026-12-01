@@ -1,17 +1,42 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Route, Routes } from "react-router";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router";
 import { BrandLogo } from "./components/BrandLogo";
-import { QuickJumpModal } from "./components/QuickJumpModal";
-import { BrowsePage } from "./pages/BrowsePage";
-import { ChoicesPage } from "./pages/ChoicesPage";
-import { CollectionsPage } from "./pages/CollectionsPage";
-import { ComparePage } from "./pages/ComparePage";
-import { DetailPage } from "./pages/DetailPage";
-import { DocsPage } from "./pages/DocsPage";
 import { LandingPage } from "./pages/LandingPage";
-import { PreparePage } from "./pages/PreparePage";
+
+const BrowsePage = lazy(() =>
+  import("./pages/BrowsePage").then((m) => ({ default: m.BrowsePage })),
+);
+const PreparePage = lazy(() =>
+  import("./pages/PreparePage").then((m) => ({ default: m.PreparePage })),
+);
+const ComparePage = lazy(() =>
+  import("./pages/ComparePage").then((m) => ({ default: m.ComparePage })),
+);
+const CollectionsPage = lazy(() =>
+  import("./pages/CollectionsPage").then((m) => ({ default: m.CollectionsPage })),
+);
+const ChoicesPage = lazy(() =>
+  import("./pages/ChoicesPage").then((m) => ({ default: m.ChoicesPage })),
+);
+const DetailPage = lazy(() =>
+  import("./pages/DetailPage").then((m) => ({ default: m.DetailPage })),
+);
+const DocsPage = lazy(() => import("./pages/DocsPage").then((m) => ({ default: m.DocsPage })));
+const QuickJumpModal = lazy(() =>
+  import("./components/QuickJumpModal").then((m) => ({ default: m.QuickJumpModal })),
+);
 
 type ThemeMode = "light" | "dark";
+
+const ROUTE_TITLES: Record<string, string> = {
+  "/": "ToolChain - Engineering Intelligence Infrastructure",
+  "/browse": "Browse Catalog - ToolChain",
+  "/prepare": "Prepare Project Blueprint - ToolChain",
+  "/compare": "Compare Resources - ToolChain",
+  "/collections": "Curated Reference Stacks - ToolChain",
+  "/choices": "Local Project Choices - ToolChain",
+  "/docs": "Docs, CLI & MCP API - ToolChain",
+};
 
 function readInitialTheme(): ThemeMode {
   try {
@@ -23,11 +48,30 @@ function readInitialTheme(): ThemeMode {
   return "dark";
 }
 
+function RouteFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-sm text-[var(--color-text-muted)]"
+    >
+      Loading view...
+    </div>
+  );
+}
+
 export function App() {
+  const location = useLocation();
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
   const [jumpOpen, setJumpOpen] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const jumpBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const baseTitle = ROUTE_TITLES[location.pathname];
+    if (baseTitle) document.title = baseTitle;
+  }, [location.pathname]);
 
   useEffect(() => {
     document.documentElement.dataset["theme"] = theme;
@@ -72,6 +116,11 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
+  const handleCloseJump = () => {
+    setJumpOpen(false);
+    jumpBtnRef.current?.focus();
+  };
+
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `inline-flex min-h-[44px] items-center rounded-md px-2.5 py-2 text-sm transition-colors duration-150 ${
       isActive
@@ -97,7 +146,7 @@ export function App() {
               aria-label="ToolChain home"
               className="inline-flex min-h-[44px] items-center gap-2.5"
             >
-              <BrandLogo theme={theme} variant="horizontal" className="h-7 w-auto" />
+              <BrandLogo theme={theme} variant="horizontal" priority className="h-7 w-auto" />
             </Link>
 
             <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 lg:flex">
@@ -124,6 +173,7 @@ export function App() {
 
           <div className="flex items-center gap-2">
             <button
+              ref={jumpBtnRef}
               type="button"
               onClick={() => setJumpOpen(true)}
               aria-label="Open quick jump search"
@@ -272,41 +322,43 @@ export function App() {
         id="main-content"
         className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-6 sm:px-6 sm:py-10"
       >
-        <Routes>
-          <Route path="/" element={<LandingPage theme={theme} />} />
-          <Route path="/browse" element={<BrowsePage />} />
-          <Route path="/prepare" element={<PreparePage />} />
-          <Route path="/compare" element={<ComparePage />} />
-          <Route path="/collections" element={<CollectionsPage />} />
-          <Route path="/choices" element={<ChoicesPage />} />
-          <Route path="/docs" element={<DocsPage theme={theme} />} />
-          <Route path="/resources/:id" element={<DetailPage />} />
-          <Route
-            path="*"
-            element={
-              <section className="space-y-3 py-10">
-                <h1 className="text-xl font-medium">Page not found</h1>
-                <p className="text-sm text-[var(--color-text-muted)]">
-                  The requested catalog route does not exist.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    to="/"
-                    className="inline-flex min-h-[44px] items-center rounded-md bg-[var(--color-action)] px-4 py-2 text-sm font-medium text-[var(--color-on-action)]"
-                  >
-                    Return to toolchain.run
-                  </Link>
-                  <Link
-                    to="/browse"
-                    className="inline-flex min-h-[44px] items-center rounded-md border border-[var(--color-border-control)] px-4 py-2 text-sm font-medium text-[var(--color-text)]"
-                  >
-                    Browse catalog
-                  </Link>
-                </div>
-              </section>
-            }
-          />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<LandingPage theme={theme} />} />
+            <Route path="/browse" element={<BrowsePage />} />
+            <Route path="/prepare" element={<PreparePage />} />
+            <Route path="/compare" element={<ComparePage />} />
+            <Route path="/collections" element={<CollectionsPage />} />
+            <Route path="/choices" element={<ChoicesPage />} />
+            <Route path="/docs" element={<DocsPage theme={theme} />} />
+            <Route path="/resources/:id" element={<DetailPage />} />
+            <Route
+              path="*"
+              element={
+                <section className="space-y-3 py-10">
+                  <h1 className="text-xl font-medium">Page not found</h1>
+                  <p className="text-sm text-[var(--color-text-muted)]">
+                    The requested catalog route does not exist.
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      to="/"
+                      className="inline-flex min-h-[44px] items-center rounded-md bg-[var(--color-action)] px-4 py-2 text-sm font-medium text-[var(--color-on-action)]"
+                    >
+                      Return to toolchain.run
+                    </Link>
+                    <Link
+                      to="/browse"
+                      className="inline-flex min-h-[44px] items-center rounded-md border border-[var(--color-border-control)] px-4 py-2 text-sm font-medium text-[var(--color-text)]"
+                    >
+                      Browse catalog
+                    </Link>
+                  </div>
+                </section>
+              }
+            />
+          </Routes>
+        </Suspense>
       </main>
 
       <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg)]">
@@ -360,7 +412,11 @@ export function App() {
         </div>
       </footer>
 
-      <QuickJumpModal open={jumpOpen} onClose={() => setJumpOpen(false)} />
+      {jumpOpen && (
+        <Suspense fallback={null}>
+          <QuickJumpModal open={jumpOpen} onClose={handleCloseJump} />
+        </Suspense>
+      )}
     </div>
   );
 }

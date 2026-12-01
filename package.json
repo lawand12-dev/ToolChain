@@ -28,6 +28,7 @@
     "build:apps": "node scripts/build-web-public.mjs && npm run build --workspace=@toolchain/catalog-web && npm run build --workspace=@toolchain/mcp-server && npm run build --workspace=@toolchain/catalog-cli",
     "build:catalog": "npx tsx scripts/build-catalog.ts && npx tsx scripts/build-sqlite.mjs && node scripts/build-site-data.js && node scripts/build-static-site.js && node scripts/build-downloads.js && node scripts/build-llms-txt.js",
     "validate": "npx tsx scripts/build-catalog.ts && npx tsx scripts/validate-references.ts",
+    "new-entry": "node scripts/new-entry.js",
     "catalog": "node apps/catalog-cli/dist/index.cjs",
     "commitlint": "commitlint --from HEAD~1 --to HEAD",
     "prepare": "husky || true"
@@ -49,7 +50,7 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": "22.x"
+    "node": "26.x"
   },
   "overrides": {
     "fast-json-patch": "^3.1.1"

@@ -35,7 +35,13 @@ git checkout -b feat/short-description
 Each resource is **one canonical Markdown file** at `knowledge/resources/<primary_category>/<subcategory>/<slug>.md`.
 See [`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml) for the 9 categories and 60 subcategories, and [`docs/architecture/knowledge-repository-architecture.md`](docs/architecture/knowledge-repository-architecture.md) for full rules.
 
-1. Copy the v2.0.0 authoring template:
+1. Scaffold a v2.0.0 canonical Markdown profile from `templates/resource-template.md`:
+
+   ```bash
+   npm run new-entry -- tech:my-tool data-systems caching-kv database_engine "My Tool"
+   ```
+
+   Or copy the template manually:
 
    ```bash
    cp templates/resource-template.md knowledge/resources/<category>/<subcategory>/<slug>.md

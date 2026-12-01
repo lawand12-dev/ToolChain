@@ -20,7 +20,7 @@ const PRESETS: { label: string; ids: string[] }[] = [
 export function ComparePage() {
   const [params, setParams] = useSearchParams();
   const ids = useMemo(
-    () => (params.get("ids") ?? "").split(",").filter(Boolean).slice(0, 4),
+    () => (params.get("ids") ?? "").split(",").filter(Boolean).slice(0, 5),
     [params],
   );
   const [all, setAll] = useState<CatalogRecord[]>([]);
@@ -57,7 +57,7 @@ export function ComparePage() {
   };
 
   const addSelected = () => {
-    if (!pickerId || ids.includes(pickerId) || ids.length >= 4) return;
+    if (!pickerId || ids.includes(pickerId) || ids.length >= 5) return;
     setIds([...ids, pickerId]);
     setPickerId("");
   };
@@ -136,7 +136,7 @@ export function ComparePage() {
         <div>
           <h1 className="text-2xl font-semibold text-[var(--color-text)]">Compare resources</h1>
           <p className="text-sm text-[var(--color-text-muted)]">
-            Inspect 2 to 4 records side by side across sourced dimensions. No winner is declared.
+            Inspect 2 to 5 records side by side across sourced dimensions. No winner is declared.
           </p>
         </div>
         {selected.length >= 2 && (
@@ -159,13 +159,13 @@ export function ComparePage() {
       <div className="flex flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:flex-row sm:items-end">
         <div className="flex-1">
           <label htmlFor="compare-picker" className="mb-1 block text-xs font-medium">
-            Add resource ({ids.length}/4 selected)
+            Add resource ({ids.length}/5 selected)
           </label>
           <select
             id="compare-picker"
             value={pickerId}
             onChange={(e) => setPickerId(e.target.value)}
-            disabled={ids.length >= 4}
+            disabled={ids.length >= 5}
             className="min-h-[44px] w-full rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)]"
           >
             <option value="">Choose a record...</option>
@@ -179,7 +179,7 @@ export function ComparePage() {
               ))}
           </select>
         </div>
-        <Button onClick={addSelected} disabled={!pickerId || ids.length >= 4}>
+        <Button onClick={addSelected} disabled={!pickerId || ids.length >= 5}>
           Add to table
         </Button>
         <Button variant="ghost" onClick={() => setIds([])} disabled={ids.length === 0}>
@@ -196,7 +196,7 @@ export function ComparePage() {
               key={preset.label}
               type="button"
               onClick={() => setIds(preset.ids)}
-              className="min-h-[40px] rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] px-3 py-1.5 text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)]"
+              className="min-h-[44px] rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] px-3 py-1.5 text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)]"
             >
               {preset.label}
             </button>

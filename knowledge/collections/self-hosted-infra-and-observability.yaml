@@ -3,6 +3,16 @@ slug: "self-hosted-infra-and-observability"
 title: "Self-Hosted Infrastructure & Telemetry Stack"
 collection_type: "reference_stack"
 summary: "Vendor-neutral deployment and observability primitives using OpenTofu, Docker, Caddy, Temporal, and OpenTelemetry."
+problem_statement: "Teams running on bare metal, VPS providers, or multi-cloud environments need reproducible provisioning, zero-touch TLS, crash-resilient background workflows, and portable telemetry without cloud vendor lock-in."
+architecture_notes: "OpenTofu provisions hosts, DNS, and firewalls declaratively; services package as Docker OCI images behind Caddy for automatic ACME HTTPS termination; Temporal orchestrates long-running retries and sagas durably; OpenTelemetry exports vendor-neutral traces, metrics, and logs to any collector backend."
+setup_order:
+  - "Define baseline infrastructure and remote encrypted state in OpenTofu."
+  - "Package services with multi-stage non-root Dockerfiles and place Caddy at the TLS ingress edge."
+  - "Instrument HTTP handlers and workers with OpenTelemetry SDKs pointing at a local OTel Collector."
+  - "Move fragile cron jobs and multi-step payment/provisioning flows into Temporal workflows."
+tradeoffs:
+  - "Self-hosting shifts OS patching, TLS monitoring, backup drills, and Temporal cluster maintenance onto your team."
+  - "Temporal adds dedicated worker and history-store complexity that is unnecessary for simple fire-and-forget queues."
 maintained_by: "@lawand12-dev"
 last_reviewed_at: "2026-12-01"
 members:

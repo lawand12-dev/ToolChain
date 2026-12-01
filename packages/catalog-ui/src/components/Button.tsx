@@ -1,10 +1,10 @@
-import { Button as BaseButton } from "@base-ui/react/button";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-/** Accessible Base UI button styled with Linear/Vercel monochrome semantic tokens. */
+/** Accessible monochrome button styled with Linear/Vercel semantic tokens. */
 export function Button({
   className = "",
   variant = "default",
+  type = "button",
   ...props
 }: ComponentPropsWithoutRef<"button"> & { children: ReactNode; variant?: "default" | "ghost" }) {
   const base =
@@ -13,5 +13,5 @@ export function Button({
     variant === "ghost"
       ? "border border-[var(--color-border-control)] bg-transparent text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)] active:bg-[var(--color-surface-elevated)]"
       : "border border-transparent bg-[var(--color-action)] text-[var(--color-on-action)] hover:opacity-90 active:opacity-80";
-  return <BaseButton className={`${base} ${styles} ${className}`} {...props} />;
+  return <button type={type} className={`${base} ${styles} ${className}`} {...props} />;
 }

@@ -76,7 +76,14 @@ export function QuickJumpModal({ open, onClose }: { open: boolean; onClose: () =
     if (!open) return;
     setQuery("");
     setActiveIdx(0);
-    window.setTimeout(() => inputRef.current?.focus(), 10);
+    inputRef.current?.focus();
+    const onWindowKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onWindowKeyDown);
     Promise.all([repo.list(), fetchCategoriesIndex(), fetchCollectionsIndex()])
       .then(([recs, tax, cols]) => {
         setRecords(recs);
@@ -84,7 +91,8 @@ export function QuickJumpModal({ open, onClose }: { open: boolean; onClose: () =
         setCollections(cols);
       })
       .catch(() => null);
-  }, [open]);
+    return () => window.removeEventListener("keydown", onWindowKeyDown);
+  }, [open, onClose]);
 
   const items = useMemo<JumpItem[]>(() => {
     const q = query.trim().toLowerCase();
