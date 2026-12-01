@@ -1,11 +1,43 @@
 /**
+ * Common English function words. They add noise without describing a
+ * technology, so they are removed before ranking and FTS query building.
+ * Kept deliberately conservative: words such as "use" and "using" are not
+ * listed because they can be part of a meaningful phrase.
+ */
+const STOPWORDS = new Set([
+  "a",
+  "an",
+  "and",
+  "are",
+  "as",
+  "at",
+  "be",
+  "by",
+  "for",
+  "from",
+  "in",
+  "is",
+  "it",
+  "its",
+  "of",
+  "on",
+  "or",
+  "that",
+  "the",
+  "this",
+  "to",
+  "with",
+]);
+
+/**
  * Tokenize a free-text catalog query for deterministic matching.
  *
  * Splits on whitespace and most punctuation while preserving technology
  * tokens such as `c++`, `c#`, `f#`, `.net`, `node.js`, and `react-router`.
- * Single-character alphanumeric tokens are kept only when they are the whole
- * query (for example the languages "C" or "R"); inside a longer query they are
- * dropped because a one-letter substring matches almost every document.
+ * Common English stopwords are dropped. Single-character alphanumeric tokens
+ * are kept only when they are the whole query (for example the languages "C"
+ * or "R"); inside a longer query they are dropped because a one-letter
+ * substring matches almost every document.
  */
 export function tokenizeQuery(query: string): string[] {
   const raw = query.trim().toLowerCase();
@@ -18,6 +50,7 @@ export function tokenizeQuery(query: string): string[] {
   const wholeQueryIsSingleCharacter = cleaned.length === 1 && cleaned[0]?.length === 1;
 
   return [...new Set(cleaned)].filter((token) => {
+    if (STOPWORDS.has(token)) return false;
     if (token.length > 1) return true;
     // Preserve symbol-suffixed tokens such as "c#" and "f#".
     if (/[+#]$/.test(token)) return true;

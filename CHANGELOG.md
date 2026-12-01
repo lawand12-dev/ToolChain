@@ -67,6 +67,11 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - Shared query tokenizer that preserves technology symbols (`C++`, `C#`, `F#`, `.NET`,
   `Node.js`, `react-router`)
 
+### Changed
+
+- Search ranking now ignores common English stopwords, raising the frozen retrieval
+  evaluation to Recall@5 1.00 and MRR 1.00 on the current 10-query set
+
 ### Fixed
 
 - Search no longer returns unrelated catalog-order records when a query has no matches; the

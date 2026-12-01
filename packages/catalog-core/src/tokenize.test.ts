@@ -25,6 +25,21 @@ describe("tokenizeQuery", () => {
   it("deduplicates repeated tokens", () => {
     expect(tokenizeQuery("react react REACT")).toEqual(["react"]);
   });
+
+  it("removes common English stopwords from multi-word queries", () => {
+    expect(tokenizeQuery("web scraping and context retrieval API for RAG")).toEqual([
+      "web",
+      "scraping",
+      "context",
+      "retrieval",
+      "api",
+      "rag",
+    ]);
+  });
+
+  it("returns no tokens for a query made only of stopwords", () => {
+    expect(tokenizeQuery("the and for")).toEqual([]);
+  });
 });
 
 describe("containsQueryTerm", () => {
