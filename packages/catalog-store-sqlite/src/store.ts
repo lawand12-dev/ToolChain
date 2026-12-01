@@ -7,8 +7,13 @@ import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
 const nodeRequire = createRequire(`${process.cwd()}/`);
 const { DatabaseSync } = nodeRequire("node:sqlite") as { DatabaseSync: typeof DatabaseSyncType };
 
-import type { ScoredRecord, SearchFilters } from "@toolchain/catalog-core";
-import { filterResources, rankResources, tokenizeQuery } from "@toolchain/catalog-core";
+import type { CatalogSearchResult, ScoredRecord, SearchFilters } from "@toolchain/catalog-core";
+import {
+  filterResources,
+  rankResources,
+  tokenizeQuery,
+  toSearchResult,
+} from "@toolchain/catalog-core";
 import type {
   CatalogRecord,
   CollectionManifest,
@@ -207,14 +212,7 @@ export function toFtsQuery(query: string): string {
   return [...new Set(tokens)].map((t) => `"${t.replace(/"/g, "")}"`).join(" OR ");
 }
 
-export type CatalogSearchResult = {
-  items: ScoredRecord[];
-  /** Number of records that matched before the limit was applied. */
-  total: number;
-  returned: number;
-  has_more: boolean;
-  query: string | null;
-};
+export type { CatalogSearchResult } from "@toolchain/catalog-core";
 
 /**
  * Full search with pagination metadata: FTS5 candidate retrieval + shared hard
@@ -237,17 +235,7 @@ export function searchCatalogWithMeta(
   }
   const hardFiltered = filterResources(candidates, rest);
   const ranked = rankResources(hardFiltered, query);
-  const hasQuery = Boolean(query?.trim());
-  const matched = hasQuery ? ranked.filter((item) => item.fit.matchedFields.length > 0) : ranked;
-  const limit = Math.max(0, filters.limit ?? 5);
-  const items = matched.slice(0, limit);
-  return {
-    items,
-    total: matched.length,
-    returned: items.length,
-    has_more: matched.length > items.length,
-    query: query?.trim() || null,
-  };
+  return toSearchResult(ranked, filters);
 }
 
 /** Full search: FTS5 candidate retrieval + shared hard filters + deterministic ranking. */
