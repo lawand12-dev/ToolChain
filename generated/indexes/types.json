@@ -1,9 +1,11 @@
 {
   "mcp_server": [
     "mcp:microsoft-playwright",
+    "mcp:oraios-serena",
     "mcp:upstash-context7"
   ],
   "engineering_resource": [
+    "resource:agentskills-spec",
     "resource:mcp-specification"
   ],
   "agent_skill": [
@@ -12,37 +14,71 @@
     "skill:toolchain-catalog-research"
   ],
   "framework": [
+    "tech:astro",
     "tech:astro-starlight",
+    "tech:fastapi",
     "tech:hono",
-    "tech:nextjs"
+    "tech:langgraph",
+    "tech:nextjs",
+    "tech:playwright",
+    "tech:pydantic-ai",
+    "tech:temporal"
   ],
   "library": [
     "tech:better-auth",
     "tech:drizzle-orm",
-    "tech:prisma"
+    "tech:opentelemetry",
+    "tech:prisma",
+    "tech:react",
+    "tech:tailwindcss",
+    "tech:tanstack-query",
+    "tech:trpc",
+    "tech:vercel-ai-sdk"
   ],
   "developer_tool": [
     "tech:biome",
+    "tech:bruno",
+    "tech:caddy",
     "tech:docker",
+    "tech:ghostty",
+    "tech:langfuse",
     "tech:ollama",
+    "tech:opentofu",
+    "tech:osv-scanner",
+    "tech:ripgrep",
+    "tech:ruff",
     "tech:vitest",
     "tech:zed"
   ],
   "runtime_toolchain": [
     "tech:bun",
-    "tech:vite"
+    "tech:nodejs",
+    "tech:pnpm",
+    "tech:turborepo",
+    "tech:uv",
+    "tech:vite",
+    "tech:vllm"
+  ],
+  "database_engine": [
+    "tech:clickhouse",
+    "tech:duckdb",
+    "tech:meilisearch",
+    "tech:postgresql",
+    "tech:qdrant",
+    "tech:sqlite",
+    "tech:valkey"
   ],
   "cloud_service": [
+    "tech:cloudflare-workers",
     "tech:context-dev",
+    "tech:e2b",
     "tech:firecrawl",
     "tech:supabase"
   ],
-  "database_engine": [
-    "tech:postgresql",
-    "tech:qdrant",
-    "tech:sqlite"
-  ],
   "language": [
-    "tech:rust"
+    "tech:go",
+    "tech:python",
+    "tech:rust",
+    "tech:typescript"
   ]
 }

@@ -178,3 +178,69 @@ tags:
   - slug: http-framework
     group: capability
     description: Web or HTTP API routing and middleware framework.
+  - slug: css
+    group: capability
+    description: CSS engine, utility styling system, or stylesheet toolchain.
+  - slug: state-management
+    group: capability
+    description: Client or server-state synchronization, caching, and data fetching.
+  - slug: rpc
+    group: capability
+    description: Remote procedure call or end-to-end typed API contract layer.
+  - slug: analytics
+    group: capability
+    description: Analytical OLAP querying, columnar storage, or telemetry aggregation.
+  - slug: full-text-search
+    group: capability
+    description: Dedicated full-text, typo-tolerant, or lexical search indexing.
+  - slug: caching
+    group: capability
+    description: In-memory caching, key-value data structures, or pub/sub brokering.
+  - slug: workflows
+    group: capability
+    description: Durable execution, workflow orchestration, or background job scheduling.
+  - slug: observability
+    group: capability
+    description: Distributed tracing, metrics, logging, or LLM run evaluation.
+  - slug: iac
+    group: capability
+    description: Infrastructure as Code provisioning and state management.
+  - slug: reverse-proxy
+    group: capability
+    description: HTTP reverse proxy, automatic TLS termination, or edge routing.
+  - slug: terminal
+    group: capability
+    description: Terminal emulator, shell utility, or command-line text search tool.
+  - slug: api-client
+    group: capability
+    description: Local API testing, inspection, and request collection client.
+  - slug: sandbox
+    group: agent
+    description: Isolated microVM or container sandbox for executing untrusted agent code.
+  - slug: agent-framework
+    group: agent
+    description: Programmatic framework for building stateful tool-using AI agents.
+  - slug: llm-sdk
+    group: agent
+    description: Application SDK for calling, streaming, and structuring LLM outputs.
+  - slug: monorepo
+    group: capability
+    description: Monorepo task orchestration, workspace management, or build caching.
+  - slug: package-manager
+    group: capability
+    description: Dependency resolution, lockfile management, and package installation.
+  - slug: serverless
+    group: capability
+    description: Serverless or edge compute execution without managing servers.
+  - slug: e2e-testing
+    group: capability
+    description: Automated end-to-end browser testing across engines.
+  - slug: vulnerability-scanning
+    group: capability
+    description: Dependency advisory auditing, CVE detection, or SBOM security scanning.
+  - slug: gpu-inference
+    group: agent
+    description: High-throughput GPU serving engine for open-weight models.
+  - slug: typed
+    group: capability
+    description: Static type checking or end-to-end compile-time type safety.

@@ -6,17 +6,43 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 - **Include:** Application frameworks, UI/state libraries, API protocols, and authentication/identity tools.
 - **Exclude:** Underlying storage engines (data-systems); cloud hosting platforms (infrastructure-ops); LLM SDKs (ai-ml).
 
+## Frontend Frameworks (`frontend-frameworks/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [React](./frontend-frameworks/react.md) | `tech:react` | `library` | `19.2.6` | `MIT` | active (verified) | Declarative component library for building user interfaces with hooks, concurrent rendering, Actions, and React Server Components across web and native targets. |
+
+## UI & Styling (`ui-styling/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Tailwind CSS](./ui-styling/tailwindcss.md) | `tech:tailwindcss` | `library` | `4.3.0` | `MIT` | active (verified) | Utility-first CSS framework and Rust-accelerated Oxide compiler generating minimal static stylesheets directly from template class usage with CSS-first @theme tokens. |
+
+## State & Data Fetching (`state-data-fetching/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [TanStack Query](./state-data-fetching/tanstack-query.md) | `tech:tanstack-query` | `library` | `5.62.2` | `MIT` | active (verified) | Asynchronous server-state management library providing request deduplication, stale-while-revalidate caching, pagination, optimistic mutations, and SSR hydration. |
+
 ## Backend Frameworks (`backend-frameworks/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [FastAPI](./backend-frameworks/fastapi.md) | `tech:fastapi` | `framework` | `0.117.0` | `MIT` | active (verified) | Modern async Python ASGI web framework built on Starlette and Pydantic that derives request validation, dependency injection, and OpenAPI schemas from Python type hints. |
 | [Hono](./backend-frameworks/hono.md) | `tech:hono` | `framework` | `4.13.23` | `MIT` | active (verified) | Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge. |
 
 ## Full-Stack Frameworks (`fullstack-frameworks/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Astro](./fullstack-frameworks/astro.md) | `tech:astro` | `framework` | `7.4.13` | `MIT` | active (verified) | Content-focused web framework using Islands Architecture to ship zero client JavaScript by default while supporting static generation, on-demand SSR, and multi-UI framework hydration. |
 | [Next.js](./fullstack-frameworks/nextjs.md) | `tech:nextjs` | `framework` | `16.4.6` | `MIT` | active (verified) | React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers. |
+
+## API Protocols & Realtime (`api-protocols/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [tRPC](./api-protocols/trpc.md) | `tech:trpc` | `library` | `11.32.2` | `MIT` | active (verified) | End-to-end typesafe RPC library for TypeScript monorepos that shares router types directly between server and client without code generation. |
 
 ## Auth & Identity (`auth-identity/`)
 

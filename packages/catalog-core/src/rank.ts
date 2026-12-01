@@ -50,18 +50,22 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
       }
       if (summary.includes(t)) {
         relevance += 2;
+        matched.push(`summary mentions "${t}"`);
         matchedFields.push("summary");
       }
       if (body.includes(t)) {
         relevance += 1;
+        matched.push(`docs mention "${t}"`);
         matchedFields.push("body");
       }
     }
 
-    // freshness tie-breaker (small, never a quality score)
-    if (record.lifecycle.status === "active") relevance += 0.5;
-    if (record.lifecycle.status === "deprecated" || record.lifecycle.status === "unavailable")
-      relevance -= 1;
+    // freshness tie-breaker only for matching records (never a quality score)
+    if (matchedFields.length > 0) {
+      if (record.lifecycle.status === "active") relevance += 0.5;
+      if (record.lifecycle.status === "deprecated" || record.lifecycle.status === "unavailable")
+        relevance -= 1;
+    }
 
     // de-dupe reasons
     const uniqMatched = [...new Set(matched)];

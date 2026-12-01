@@ -1,12 +1,20 @@
 {
-  "generated_at": "2026-12-01T10:53:44.344Z",
+  "generated_at": "2026-12-01T12:03:47.010Z",
   "recently_verified": [
     {
       "id": "mcp:microsoft-playwright",
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "mcp:oraios-serena",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "mcp:upstash-context7",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:agentskills-spec",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -26,6 +34,10 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:astro",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:astro-starlight",
       "last_verified_at": "2026-12-01"
     },
@@ -38,7 +50,23 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:bruno",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:bun",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:caddy",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:clickhouse",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:cloudflare-workers",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -54,7 +82,27 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:duckdb",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:e2b",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:fastapi",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:firecrawl",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:ghostty",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:go",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -62,11 +110,47 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:langfuse",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:langgraph",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:meilisearch",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:nextjs",
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:nodejs",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:ollama",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:opentelemetry",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:opentofu",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:osv-scanner",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:playwright",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:pnpm",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -78,7 +162,27 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:pydantic-ai",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:python",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:qdrant",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:react",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:ripgrep",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:ruff",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -94,11 +198,51 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:tailwindcss",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:tanstack-query",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:temporal",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:trpc",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:turborepo",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:typescript",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:uv",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:valkey",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:vercel-ai-sdk",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:vite",
       "last_verified_at": "2026-12-01"
     },
     {
       "id": "tech:vitest",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:vllm",
       "last_verified_at": "2026-12-01"
     },
     {

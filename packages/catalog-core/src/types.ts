@@ -14,6 +14,7 @@ export type SearchFilters = {
   language?: string;
   platform?: string;
   licenseSpdx?: string;
+  pricingModel?: string;
   selfHostable?: boolean;
   openSource?: boolean;
   lifecycle?: CatalogRecord["lifecycle"]["status"][];

@@ -60,6 +60,10 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
+function fileSlugForId(id) {
+  return String(id).replace(/[^a-zA-Z0-9._-]+/g, "--");
+}
+
 function renderRecord(r) {
   const ev = (r.evidence || [])
     .map(
@@ -68,12 +72,12 @@ function renderRecord(r) {
     )
     .join("\n");
   const cats = (r.categories || []).map((c) => `<span class="badge">${esc(c)}</span>`).join(" ");
-  const unknowns = (r.profile?.unknowns || [])
+  const unknowns = (r.unknowns || r.profile?.unknowns || [])
     .map((u) => `<li class="unknown">${esc(u)}</li>`)
     .join("\n");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(r.name)} — ToolChain catalog</title>
+<title>${esc(r.name)} - ToolChain catalog</title>
 <style>${CSS}</style></head><body>
 <a class="sr-only" href="#main">Skip to content</a>
 <header><nav aria-label="Primary"><a href="index.html">Browse</a><a href="index.html#compare">Compare</a></nav></header>
@@ -95,7 +99,7 @@ ${r._body ? `<section aria-labelledby="body"><h2 id="body">Details</h2><pre>${es
 const rows = records
   .map(
     (r) =>
-      `<tr><td><a href="${esc(r.id)}.html">${esc(r.name)}</a></td><td>${esc(r.kind)}</td><td>${esc(r.summary)}</td><td>${esc(r.lifecycle?.status)}</td></tr>`,
+      `<tr><td><a href="${esc(fileSlugForId(r.id))}.html">${esc(r.name)}</a></td><td>${esc(r.kind)}</td><td>${esc(r.summary)}</td><td>${esc(r.lifecycle?.status)}</td></tr>`,
   )
   .join("\n");
 
@@ -115,9 +119,12 @@ const index = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 function filter(v){v=v.toLowerCase();document.querySelectorAll('#results tbody tr').forEach(function(tr){tr.style.display=tr.textContent.toLowerCase().includes(v)?'':'none';});}
 </script></body></html>`;
 
+fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(path.join(OUT_DIR, "index.html"), index);
-for (const r of records) fs.writeFileSync(path.join(OUT_DIR, `${r.id}.html`), renderRecord(r));
+for (const r of records) {
+  fs.writeFileSync(path.join(OUT_DIR, `${fileSlugForId(r.id)}.html`), renderRecord(r));
+}
 // reuse a copy of data
 fs.writeFileSync(path.join(OUT_DIR, "catalog.json"), JSON.stringify(records, null, 2));
 

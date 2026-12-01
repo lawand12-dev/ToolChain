@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 /** Local web service bound to 127.0.0.1. Serves built UI + read-only catalog API from SQLite. */
 import { createServer } from "node:http";
-import { extname, join } from "node:path";
+import { dirname, extname, join, resolve, sep } from "node:path";
+import type { Kind } from "@toolchain/catalog-schema";
 import {
   allRecords,
   getResource,
@@ -11,24 +12,53 @@ import {
   searchCatalog,
 } from "@toolchain/catalog-store-sqlite";
 
-const DB = process.env["CATALOG_DB"] ?? "generated/catalog.sqlite";
-const ROOT = process.env["CATALOG_WEB_ROOT"] ?? join(process.cwd(), "apps/catalog-web/dist");
+function resolveFirstExisting(candidates: string[], fallback: string): string {
+  for (const c of candidates) {
+    if (existsSync(c)) return c;
+  }
+  return fallback;
+}
+
+const DB =
+  process.env["CATALOG_DB"] ??
+  resolveFirstExisting(
+    [
+      resolve(process.cwd(), "generated/catalog.sqlite"),
+      resolve(process.cwd(), "../../generated/catalog.sqlite"),
+    ],
+    resolve(process.cwd(), "generated/catalog.sqlite"),
+  );
+
+const ROOT =
+  process.env["CATALOG_WEB_ROOT"] !== undefined
+    ? resolve(process.env["CATALOG_WEB_ROOT"])
+    : dirname(
+        resolveFirstExisting(
+          [
+            resolve(process.cwd(), "dist/index.html"),
+            resolve(process.cwd(), "apps/catalog-web/dist/index.html"),
+          ],
+          resolve(process.cwd(), "dist/index.html"),
+        ),
+      );
 const PORT = Number(process.env["PORT"] ?? 4173);
 
 const catalog = existsSync(DB) ? openCatalog(DB) : null;
 const MIME: Record<string, string> = {
-  ".html": "text/html",
-  ".js": "text/javascript",
-  ".css": "text/css",
-  ".json": "application/json",
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".sqlite": "application/x-sqlite3",
 };
 
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", `http://127.0.0.1:${PORT}`);
   try {
     if (url.pathname.startsWith("/api/")) {
-      res.setHeader("content-type", "application/json");
+      res.setHeader("content-type", "application/json; charset=utf-8");
       if (!catalog) {
         res.statusCode = 503;
         res.end(JSON.stringify({ error: "no catalog" }));
@@ -46,19 +76,27 @@ const server = createServer(async (req, res) => {
         return;
       }
       if (url.pathname === "/api/search") {
-        const q = url.searchParams.get("query") ?? "";
-        res.end(JSON.stringify(searchCatalog(catalog, { query: q, limit: 20 })));
+        const query = url.searchParams.get("query") ?? undefined;
+        const category = url.searchParams.get("category") ?? undefined;
+        const subcategory = url.searchParams.get("subcategory") ?? undefined;
+        const kindParam = url.searchParams.get("kind");
+        const kind = kindParam ? ([kindParam] as Kind[]) : undefined;
+        const limit = Math.min(Number(url.searchParams.get("limit") ?? 50), 200);
+        res.end(
+          JSON.stringify(searchCatalog(catalog, { query, category, subcategory, kind, limit })),
+        );
         return;
       }
       res.statusCode = 404;
       res.end(JSON.stringify({ error: "not found" }));
       return;
     }
-    const path = url.pathname === "/" ? "/index.html" : url.pathname;
-    const file = join(ROOT, path);
-    if (!file.startsWith(ROOT) || !existsSync(file)) {
+    const reqPath = url.pathname === "/" ? "/index.html" : url.pathname;
+    const file = resolve(ROOT, `.${reqPath}`);
+    const isInsideRoot = file === ROOT || file.startsWith(`${ROOT}${sep}`);
+    if (!isInsideRoot || !existsSync(file) || !statSync(file).isFile()) {
       const html = join(ROOT, "index.html");
-      res.setHeader("content-type", "text/html");
+      res.setHeader("content-type", "text/html; charset=utf-8");
       res.end(await readFile(html));
       return;
     }

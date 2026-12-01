@@ -1,0 +1,198 @@
+---
+schema_version: "2.0.0"
+id: "mcp:oraios-serena"
+record_revision: 1
+kind: "mcp_server"
+name: "Serena MCP"
+aliases: ["serena", "oraios-serena", "serena-mcp"]
+summary: "Open-source MCP server giving coding agents IDE-grade semantic code navigation and symbol-level editing via Language Server Protocol backends."
+primary_category: "agent-ecosystem"
+subcategory: "mcp-servers"
+tags: ["open-source", "mcp", "python", "local-first", "cli-first", "context-compression", "code-review"]
+maintainer:
+  name: "Oraios"
+  type: "company"
+  url: "https://github.com/oraios"
+external_ids:
+  github_repo: "oraios/serena"
+links:
+  official_site: "https://github.com/oraios/serena"
+  documentation: "https://github.com/oraios/serena#readme"
+  repository: "https://github.com/oraios/serena"
+  changelog: "https://github.com/oraios/serena/releases"
+  security_advisories: "https://github.com/oraios/serena/security/advisories"
+license:
+  spdx: "GPL-3.0-or-later"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "Free and open-source under GPL-3.0-or-later; runs locally with no hosted subscription required."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows"]
+languages: ["Python", "TypeScript", "Rust", "Go", "Java", "C#", "C++"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Actively maintained LSP-backed coding agent toolkit; v2.1.0 adds broader language server integration and mode controls."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-01"
+  review_interval_days: 90
+versions:
+  scheme: "semver"
+  latest_stable: "2.1.0"
+  lts: null
+  tracked_majors:
+    - major: "2"
+      status: "current"
+      released_at: null
+      eol_at: null
+      snapshot_path: null
+      migration_url: null
+fit:
+  use_when:
+    - statement: "A coding agent works in medium or large codebases and needs symbol-level lookups, reference graphs, and targeted edits without reading entire files."
+      evidence_ids: ["ev-002"]
+    - statement: "You want local LSP-backed refactoring and cross-file symbol discovery across Python, TypeScript, Go, Rust, or Java over standard MCP."
+      evidence_ids: ["ev-001", "ev-002"]
+  avoid_when:
+    - statement: "You are editing tiny single-file scripts or non-code Markdown repositories where plain file search is faster than starting a language server."
+      evidence_ids: ["ev-002"]
+    - statement: "Your environment prohibits GPL-3.0-or-later tools in internal developer toolchains or lacks memory to host persistent language servers."
+      evidence_ids: ["ev-001"]
+  tradeoffs:
+    - statement: "Cuts prompt token consumption by retrieving exact symbol definitions and references, at the cost of LSP indexing startup time and extra local RAM."
+      evidence_ids: ["ev-002"]
+relationships:
+  - target_id: "resource:mcp-specification"
+    relation: "integrates_with"
+    source_version_range: ">=2.0"
+    target_version_range: null
+    conditions: "Exposes semantic code retrieval and editing tools over MCP stdio and streamable HTTP transports."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:uv"
+    relation: "works_with"
+    source_version_range: ">=2.0"
+    target_version_range: null
+    conditions: "Recommended launcher via uvx to run Serena in an isolated Python environment without global installs."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "PyPI"
+  openssf_scorecard: null
+  permissions_required: ["workspace_read_write", "language_server_subprocess", "optional_shell_execution"]
+  trust_notes: "Default editing modes can modify project files and optionally run shell commands; restrict to read-only or disable shell tools when auditing untrusted repositories."
+evidence:
+  - id: "ev-001"
+    claim: "Serena v2.1.0 is published at github.com/oraios/serena under GPL-3.0-or-later."
+    source_url: "https://github.com/oraios/serena/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.1.0"
+    observed_at: "2026-12-01"
+  - id: "ev-002"
+    claim: "Official README documents LSP-based symbol retrieval, symbol editing, project memories, and uvx MCP server launch."
+    source_url: "https://github.com/oraios/serena#readme"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-01"
+unknowns:
+  - "Exact LSP feature parity varies by language server backend (for example Pyright vs rust-analyzer vs gopls) and should be tested per repository."
+spec:
+  transports: ["stdio", "streamable_http"]
+  read_only: false
+  auth_methods: ["none"]
+  capabilities: ["tools"]
+  blast_radius:
+    filesystem: "workspace_write"
+    network: "none"
+    external_mutations: false
+  install_command: "uvx --from git+https://github.com/oraios/serena serena start-mcp-server"
+  remote_url: null
+  env_vars: []
+---
+
+# Serena MCP
+
+## Overview
+Serena is an open-source Model Context Protocol server created by Oraios that connects AI coding agents to real Language Server Protocol (LSP) backends. Instead of forcing agents to brute-force search files with regex and read thousands of lines into context, Serena exposes structured tools to locate symbol definitions, trace incoming references, inspect file outlines, and replace individual symbol bodies cleanly.
+
+## When to use
+- Navigating and refactoring large polyglot repositories where full-file reads waste context tokens and miss indirect callers.
+- Giving terminal or editor coding agents (Claude Code, Codex, Cursor, OpenCode) accurate cross-file symbol resolution backed by `pyright`, `typescript-language-server`, `gopls`, `rust-analyzer`, and similar language servers.
+- Maintaining lightweight per-project onboarding notes under `.serena/memories/` so repeated agent sessions retain architectural context.
+
+## When to avoid
+- Small repositories, configuration-only folders, or prose projects where `ripgrep` and direct file reads are already instantaneous.
+- Constrained containers or CI runners where spawning language servers adds unacceptable memory overhead.
+- Environments whose compliance policy forbids `GPL-3.0-or-later` licensed developer tooling.
+
+## Installation and setup
+Launch Serena directly with `uvx` without polluting your global Python environment:
+
+```json
+{
+  "mcpServers": {
+    "serena": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena@v2.1.0",
+        "serena",
+        "start-mcp-server",
+        "--context",
+        "ide-assistant",
+        "--project",
+        "/absolute/path/to/repo"
+      ]
+    }
+  }
+}
+```
+
+You can also pre-index a project once from the command line so subsequent MCP sessions start with warm caches:
+
+```bash
+uvx --from git+https://github.com/oraios/serena@v2.1.0 serena project index
+```
+
+## Configuration and usage
+Project-level settings live in `.serena/project.yml`, where you declare primary languages, ignored paths, and whether read-only restrictions apply:
+
+```yaml
+project_name: my-service
+languages:
+  - typescript
+  - python
+read_only: false
+ignored_paths:
+  - dist
+  - coverage
+```
+
+In a typical agent workflow, call `get_symbols_overview` on a module, inspect exact implementations with `find_symbol`, check callers via `find_referencing_symbols`, and apply bounded edits using `replace_symbol_body` or `insert_after_symbol`. Use `--mode read-only` (or set `read_only: true`) when connecting Serena to code-review or audit agents.
+
+## Limitations and trade-offs
+- Cold startup requires the underlying language server to parse dependencies and build its symbol index, which can take several seconds on large monorepos.
+- Each active language server runs as a background subprocess and consumes local memory proportional to project size.
+- Diagnostic accuracy depends entirely on the project's existing compiler configuration (`tsconfig.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`).
+
+## Security and trust
+- Serena runs locally and does not require sending source code to an Oraios cloud service, though your MCP host still sends tool results to its configured LLM provider.
+- By default, non-read-only configurations can edit workspace files and may expose shell execution tools depending on the selected `--context` profile; explicitly disable shell execution or enable `read_only: true` on untrusted repositories.
+- Pin a release tag (such as `@v2.1.0`) when running via `uvx --from git+...` to avoid unexpected upstream changes.
+
+## Version notes
+- `v2.1.0` is the current stable release on the `2.x` line, verified on 2026-12-01.
+- Earlier `0.x` and `1.x` CLI invocation flags differed in how contexts and modes were specified; check `serena start-mcp-server --help` after upgrading.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Release `v2.1.0` and `GPL-3.0-or-later` license | GitHub releases | 2026-12-01 |
+| `ev-002` | LSP symbol tools, memories, and `uvx` MCP setup | GitHub README | 2026-12-01 |
+
+**Unknowns:** Exact LSP feature parity across every supported language server backend varies by upstream server version and workspace setup.

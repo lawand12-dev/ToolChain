@@ -12,9 +12,22 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Zed](./ides-editors/zed.md) | `tech:zed` | `developer_tool` | `1.30.2` | `GPL-3.0-only` | active (verified) | GPU-accelerated open-source code editor written in Rust with native LSP, tree-sitter syntax, multiplayer editing, and MCP/agent integration. |
 
+## Terminals & CLI Utilities (`terminal-shells/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Ghostty](./terminal-shells/ghostty.md) | `tech:ghostty` | `developer_tool` | `1.4.0` | `MIT` | active (verified) | GPU-accelerated, native-UI cross-platform terminal emulator written in Zig with standards-compliant VT handling, Kitty graphics protocol, and zero-config defaults. |
+| [ripgrep](./terminal-shells/ripgrep.md) | `tech:ripgrep` | `developer_tool` | `16.0.0` | `MIT` | active (verified) | Line-oriented Rust regex search CLI (rg) that recursively searches repositories while respecting .gitignore rules and skipping binary or hidden files by default. |
+
 ## Documentation Authoring (`docs-authoring/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Astro Starlight](./docs-authoring/astro-starlight.md) | `tech:astro-starlight` | `framework` | `0.43.2` | `MIT` | active (verified) | Documentation site framework built on Astro shipping zero client JavaScript by default with built-in Pagefind static search. |
+
+## API Dev & Mocking Clients (`api-dev-clients/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Bruno](./api-dev-clients/bruno.md) | `tech:bruno` | `developer_tool` | `4.4.0` | `MIT` | active (verified) | Open-source, offline-first API client storing HTTP, GraphQL, and gRPC collections as plain-text .bru files directly inside Git repositories. |
 

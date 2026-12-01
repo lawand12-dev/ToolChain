@@ -13,6 +13,46 @@
         ]
       }
     ],
+    "incoming": [
+      {
+        "source_id": "tech:playwright",
+        "target_id": "mcp:microsoft-playwright",
+        "relation": "integrates_with",
+        "source_version_range": ">=1.50",
+        "target_version_range": null,
+        "conditions": "Playwright MCP exposes Playwright browser automation and accessibility snapshots as tools for AI coding agents.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "mcp:oraios-serena": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Exposes semantic code retrieval and editing tools over MCP stdio and streamable HTTP transports.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:uv",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Recommended launcher via uvx to run Serena in an isolated Python environment without global installs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:upstash-context7": {
@@ -56,6 +96,33 @@
       }
     ]
   },
+  "resource:agentskills-spec": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": "1.0",
+        "target_version_range": null,
+        "conditions": "Skills define procedural workflows and can instruct agents when and how to invoke MCP server tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "skill:toolchain-catalog-research",
+        "relation": "works_with",
+        "source_version_range": "1.0",
+        "target_version_range": null,
+        "conditions": "ToolChain's own catalog research skill conforms directly to the agentskills.io SKILL.md layout.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "resource:mcp-specification": {
     "outgoing": [
       {
@@ -78,6 +145,30 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Runs over standard MCP stdio or HTTP transports.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "mcp:oraios-serena",
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Exposes semantic code retrieval and editing tools over MCP stdio and streamable HTTP transports.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "resource:agentskills-spec",
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": "1.0",
+        "target_version_range": null,
+        "conditions": "Skills define procedural workflows and can instruct agents when and how to invoke MCP server tools.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -169,8 +260,69 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "resource:agentskills-spec",
+        "target_id": "skill:toolchain-catalog-research",
+        "relation": "works_with",
+        "source_version_range": "1.0",
+        "target_version_range": null,
+        "conditions": "ToolChain's own catalog research skill conforms directly to the agentskills.io SKILL.md layout.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
+  },
+  "tech:astro": {
+    "outgoing": [
+      {
+        "target_id": "tech:astro-starlight",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=0.30",
+        "conditions": "Starlight is the official documentation theme and integration built on Astro.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Astro runs directly on Vite for dev server HMR, module resolution, and asset bundling.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tailwindcss",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=4.0",
+        "conditions": "Tailwind CSS v4 integrates in Astro via the @tailwindcss/vite plugin in astro.config.mjs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "alternative_to",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Astro prioritizes zero-JS-by-default content sites and Islands; Next.js prioritizes React-first full-stack applications and RSC.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:astro-starlight": {
     "outgoing": [
@@ -187,6 +339,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:astro",
+        "target_id": "tech:astro-starlight",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=0.30",
+        "conditions": "Starlight is the official documentation theme and integration built on Astro.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
       {
         "source_id": "tech:vite",
         "target_id": "tech:astro-starlight",
@@ -254,6 +418,46 @@
   },
   "tech:biome": {
     "outgoing": [],
+    "incoming": [
+      {
+        "source_id": "tech:typescript",
+        "target_id": "tech:biome",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=1.9",
+        "conditions": "Biome parses, formats, and lints TypeScript and TSX files with native AST rules.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
+  },
+  "tech:bruno": {
+    "outgoing": [
+      {
+        "target_id": "tech:hono",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Tests Hono HTTP/JSON endpoints locally and runs collection assertions against local dev servers in CI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Imports FastAPI OpenAPI specs into local .bru collections for interactive endpoint testing and regression assertions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:bun": {
@@ -278,6 +482,161 @@
         "source_version_range": ">=4.0",
         "target_version_range": ">=1.0",
         "conditions": "Runs natively via Bun.serve with zero adapter overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:nodejs",
+        "target_id": "tech:bun",
+        "relation": "alternative_to",
+        "source_version_range": ">=20.0",
+        "target_version_range": ">=1.0",
+        "conditions": "Node.js offers formal LTS schedules and reference N-API compatibility; Bun prioritizes startup speed and built-in bundling.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pnpm",
+        "target_id": "tech:bun",
+        "relation": "alternative_to",
+        "source_version_range": ">=9.0",
+        "target_version_range": ">=1.0",
+        "conditions": "pnpm focuses on strict Node.js dependency isolation and workspace catalogs; bun install integrates directly into the Bun runtime.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:caddy": {
+    "outgoing": [
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Official Docker image pairs cleanly with Compose services; persist /data and /config volumes to retain ACME certificates.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": ">=1.22",
+        "conditions": "Written in Go and extended with custom modules compiled using Go and xcaddy.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:clickhouse": {
+    "outgoing": [
+      {
+        "target_id": "tech:duckdb",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": ">=1.0",
+        "conditions": "ClickHouse operates as a multi-user networked/distributed OLAP server; DuckDB runs embedded in-process on a single node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": ">=14",
+        "conditions": "ClickHouse optimizes columnar analytical scans and telemetry; PostgreSQL optimizes ACID OLTP transactions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:duckdb",
+        "target_id": "tech:clickhouse",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "DuckDB runs embedded on a single node; ClickHouse runs as a networked or distributed OLAP server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:langfuse",
+        "target_id": "tech:clickhouse",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Self-hosted Langfuse v3 uses ClickHouse as its high-throughput columnar OLAP store for traces, observations, and scores.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
+  },
+  "tech:cloudflare-workers": {
+    "outgoing": [
+      {
+        "target_id": "tech:hono",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": ">=4.0",
+        "conditions": "Hono runs natively on Workers Fetch handlers with typed bindings and minimal bundle overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:drizzle-orm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": ">=0.30",
+        "conditions": "Drizzle connects to Cloudflare D1 or external PostgreSQL via Hyperdrive with zero native binary overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:supabase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Workers plus D1/R2/Queues provides an edge-native serverless backend alternative to Postgres-centered BaaS hosting.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:opentofu",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "source_version_range": ">=1.6",
+        "target_version_range": null,
+        "conditions": "Provisions Cloudflare DNS, Workers routes, KV namespaces, R2 buckets, and Access policies via the official Cloudflare provider.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -328,7 +687,92 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:caddy",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Official Docker image pairs cleanly with Compose services; persist /data and /config volumes to retain ACME certificates.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:go",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=1.20",
+        "target_version_range": null,
+        "conditions": "Statically linked Go binaries (CGO_ENABLED=0) package cleanly into minimal scratch or distroless Docker images.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:meilisearch",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "Official getmeili/meilisearch container images support single-command local and production deployments.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:opentofu",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=1.6",
+        "target_version_range": null,
+        "conditions": "Runs cleanly inside pinned container images for reproducible CI plan/apply pipelines and can manage Docker resources via providers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:osv-scanner",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Scans OCI/Docker container image layers for OS package and language dependency vulnerabilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:valkey",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=8.0",
+        "target_version_range": null,
+        "conditions": "Official valkey/valkey OCI images are published for local development and containerized deployments.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:vllm",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": null,
+        "conditions": "Official vllm/vllm-openai Docker images package matched PyTorch, CUDA, and FlashAttention dependencies.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:drizzle-orm": {
     "outgoing": [
@@ -366,6 +810,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:drizzle-orm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": ">=0.30",
+        "conditions": "Drizzle connects to Cloudflare D1 or external PostgreSQL via Hyperdrive with zero native binary overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -430,6 +886,207 @@
       }
     ]
   },
+  "tech:duckdb": {
+    "outgoing": [
+      {
+        "target_id": "tech:sqlite",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.0",
+        "conditions": "DuckDB targets columnar OLAP analytics whereas SQLite targets row-oriented embedded OLTP.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:clickhouse",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "DuckDB runs embedded on a single node; ClickHouse runs as a networked or distributed OLAP server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.9",
+        "conditions": "Zero-copy integration with pandas, Polars, and PyArrow DataFrames via the duckdb Python package.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:clickhouse",
+        "target_id": "tech:duckdb",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": ">=1.0",
+        "conditions": "ClickHouse operates as a multi-user networked/distributed OLAP server; DuckDB runs embedded in-process on a single node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:e2b": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.9",
+        "conditions": "Official e2b-code-interpreter Python SDK manages sandbox lifecycles, stateful code execution, and file I/O.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Official @e2b/code-interpreter TypeScript/Node.js SDK provides async sandbox control and stdout/stderr streaming.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:langgraph",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=1.0",
+        "conditions": "Commonly bound as an isolated code-execution tool node inside LangGraph coding and data-analysis agents.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:fastapi": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=0.110",
+        "target_version_range": ">=3.10",
+        "conditions": "Leverages Python standard type annotations and asyncio for ASGI request lifecycles.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:uv",
+        "relation": "works_with",
+        "source_version_range": ">=0.110",
+        "target_version_range": ">=0.5",
+        "conditions": "uv resolves FastAPI, Pydantic, and Uvicorn dependencies cleanly in pyproject.toml and uv.lock.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=0.110",
+        "target_version_range": ">=13",
+        "conditions": "Connects via async SQLAlchemy (asyncpg) or psycopg 3 inside FastAPI lifespan and Depends sessions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:hono",
+        "relation": "alternative_to",
+        "source_version_range": ">=0.110",
+        "target_version_range": ">=4.0",
+        "conditions": "FastAPI is the primary typed async API framework for Python/AI stacks; Hono targets TypeScript and edge runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:bruno",
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Imports FastAPI OpenAPI specs into local .bru collections for interactive endpoint testing and regression assertions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pydantic-ai",
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=0.110",
+        "conditions": "Shares Pydantic v2 models, asyncio lifecycle, and dependency injection idioms with FastAPI services.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:python",
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=3.10",
+        "target_version_range": ">=0.110",
+        "conditions": "FastAPI uses Python type hints and ASGI async support for request validation and OpenAPI generation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:ruff",
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": null,
+        "conditions": "Includes FastAPI-specific lint rules (FAST prefix) plus async, Pydantic, and bugbear checks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:uv",
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=0.110",
+        "conditions": "uv manages FastAPI dependencies, lockfiles, and Docker production sync for ASGI deployments.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:firecrawl": {
     "outgoing": [
       {
@@ -455,6 +1112,124 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:ghostty": {
+    "outgoing": [
+      {
+        "target_id": "tech:zed",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "Commonly paired with Zed on macOS and Linux for a fast native GPU-accelerated editor and terminal workflow.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ripgrep",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "Renders large ripgrep search outputs and clickable OSC 8 terminal hyperlinks smoothly at high throughput.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:ripgrep",
+        "target_id": "tech:ghostty",
+        "relation": "works_with",
+        "source_version_range": ">=14.0",
+        "target_version_range": null,
+        "conditions": "Supports --hyperlink-format for clickable file:line links inside modern terminals like Ghostty.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:go": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.20",
+        "target_version_range": ">=1.70",
+        "conditions": "Go prioritizes faster compile times and simpler GC-backed concurrency; Rust prioritizes zero-GC performance and compile-time memory safety.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=1.20",
+        "target_version_range": null,
+        "conditions": "Statically linked Go binaries (CGO_ENABLED=0) package cleanly into minimal scratch or distroless Docker images.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:caddy",
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": ">=1.22",
+        "conditions": "Written in Go and extended with custom modules compiled using Go and xcaddy.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:opentelemetry",
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=1.22",
+        "conditions": "Official go.opentelemetry.io/otel modules instrument context.Context-based Go services with OTLP exporters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:osv-scanner",
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Scans go.mod, Go binaries, and supports Go call-analysis reachability to filter unreachable CVEs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:temporal",
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "source_version_range": ">=1.20",
+        "target_version_range": ">=1.21",
+        "conditions": "Temporal Server is written in Go and ships a first-class Go SDK (go.temporal.io/sdk).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
         ]
       }
     ]
@@ -486,6 +1261,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:bruno",
+        "target_id": "tech:hono",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Tests Hono HTTP/JSON endpoints locally and runs collection assertions against local dev servers in CI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:bun",
         "target_id": "tech:hono",
         "relation": "works_with",
@@ -496,8 +1283,209 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:hono",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": ">=4.0",
+        "conditions": "Hono runs natively on Workers Fetch handlers with typed bindings and minimal bundle overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:fastapi",
+        "target_id": "tech:hono",
+        "relation": "alternative_to",
+        "source_version_range": ">=0.110",
+        "target_version_range": ">=4.0",
+        "conditions": "FastAPI is the primary typed async API framework for Python/AI stacks; Hono targets TypeScript and edge runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
+  },
+  "tech:langfuse": {
+    "outgoing": [
+      {
+        "target_id": "tech:vercel-ai-sdk",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": ">=4.0",
+        "conditions": "Ingests spans emitted by Vercel AI SDK experimental_telemetry via OpenTelemetry exporters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:langgraph",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": ">=0.2",
+        "conditions": "Captures LangGraph node transitions, tool invocations, and LLM calls through the Langfuse callback handler or OTel.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:opentelemetry",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Exposes a native OTLP/HTTP trace ingestion endpoint compatible with OpenTelemetry GenAI semantic conventions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:clickhouse",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Self-hosted Langfuse v3 uses ClickHouse as its high-throughput columnar OLAP store for traces, observations, and scores.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:langgraph",
+        "target_id": "tech:langfuse",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.0",
+        "conditions": "Exports full graph node, edge, and LLM call traces to Langfuse via callbacks or OpenTelemetry.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:opentelemetry",
+        "target_id": "tech:langfuse",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "Langfuse ingests OTLP traces and GenAI semantic convention spans directly for LLM observability.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:langgraph": {
+    "outgoing": [
+      {
+        "target_id": "tech:pydantic-ai",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=1.0",
+        "conditions": "LangGraph focuses on explicit cyclic state graphs and checkpoint replay; PydanticAI focuses on typed Python dependency injection and structured outputs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.10",
+        "conditions": "Primary LangGraph SDK is distributed on PyPI for sync and asyncio Python runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:langfuse",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.0",
+        "conditions": "Exports full graph node, edge, and LLM call traces to Langfuse via callbacks or OpenTelemetry.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:e2b",
+        "target_id": "tech:langgraph",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=1.0",
+        "conditions": "Commonly bound as an isolated code-execution tool node inside LangGraph coding and data-analysis agents.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:langfuse",
+        "target_id": "tech:langgraph",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": ">=0.2",
+        "conditions": "Captures LangGraph node transitions, tool invocations, and LLM calls through the Langfuse callback handler or OTel.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pydantic-ai",
+        "target_id": "tech:langgraph",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=1.0",
+        "conditions": "PydanticAI favors idiomatic typed Python agents with DI; LangGraph favors explicit cyclic StateGraphs with built-in checkpointing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:meilisearch": {
+    "outgoing": [
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "Official getmeili/meilisearch container images support single-command local and production deployments.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:qdrant",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.10",
+        "target_version_range": ">=1.0",
+        "conditions": "Meilisearch leads for typo-tolerant full-text search with optional hybrid vectors; Qdrant leads for dedicated distributed vector search.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:nextjs": {
     "outgoing": [
@@ -526,12 +1514,96 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:astro",
+        "target_id": "tech:nextjs",
+        "relation": "alternative_to",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Astro prioritizes zero-JS-by-default content sites and Islands; Next.js prioritizes React-first full-stack applications and RSC.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:better-auth",
         "target_id": "tech:nextjs",
         "relation": "works_with",
         "source_version_range": ">=1.0",
         "target_version_range": ">=14",
         "conditions": "Mounts via Next.js App Router catch-all route handler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:react",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=19.0",
+        "target_version_range": ">=15.0",
+        "conditions": "Next.js App Router implements React Server Components, streaming SSR, and Server Actions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tailwindcss",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Integrates in Next.js App Router and Server Components via @tailwindcss/postcss.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:trpc",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=11.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Works with Next.js App Router Route Handlers and Server Components via fetchRequestHandler and server callers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:turborepo",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Caches .next build outputs (excluding .next/cache) and runs parallel workspace builds with shared UI packages.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:typescript",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Next.js provides built-in TypeScript support for App Router layouts, Route Handlers, and typed routes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:vercel-ai-sdk",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=14.0",
+        "conditions": "First-class streaming integration with Next.js App Router Route Handlers and Server Actions.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -551,9 +1623,360 @@
       }
     ]
   },
+  "tech:nodejs": {
+    "outgoing": [
+      {
+        "target_id": "tech:bun",
+        "relation": "alternative_to",
+        "source_version_range": ">=20.0",
+        "target_version_range": ">=1.0",
+        "conditions": "Node.js offers formal LTS schedules and reference N-API compatibility; Bun prioritizes startup speed and built-in bundling.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=22.6",
+        "target_version_range": ">=5.5",
+        "conditions": "Modern Node.js supports erasable TypeScript syntax directly while relying on tsc for full static type checking.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pnpm",
+        "relation": "works_with",
+        "source_version_range": ">=20.0",
+        "target_version_range": ">=9.0",
+        "conditions": "pnpm manages Node.js project dependencies and workspaces with strict node_modules isolation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:opentelemetry",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=18",
+        "conditions": "Official @opentelemetry/sdk-node and auto-instrumentations trace Express, Fastify, HTTP, and DB drivers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pnpm",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": ">=9.0",
+        "target_version_range": ">=20.0",
+        "conditions": "pnpm manages npm registry packages and workspace links for Node.js runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:ollama": {
     "outgoing": [],
+    "incoming": [
+      {
+        "source_id": "tech:vercel-ai-sdk",
+        "target_id": "tech:ollama",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=0.1",
+        "conditions": "Connects to local Ollama endpoints via OpenAI-compatible provider adapters or community Ollama providers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:vllm",
+        "target_id": "tech:ollama",
+        "relation": "alternative_to",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=0.1",
+        "conditions": "vLLM targets high-concurrency production GPU serving; Ollama targets ergonomic single-user local execution.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:opentelemetry": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=18",
+        "conditions": "Official @opentelemetry/sdk-node and auto-instrumentations trace Express, Fastify, HTTP, and DB drivers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=1.22",
+        "conditions": "Official go.opentelemetry.io/otel modules instrument context.Context-based Go services with OTLP exporters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.9",
+        "conditions": "Official opentelemetry-sdk and opentelemetry-instrument CLI auto-trace FastAPI, Django, and SQLAlchemy.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:langfuse",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "Langfuse ingests OTLP traces and GenAI semantic convention spans directly for LLM observability.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:langfuse",
+        "target_id": "tech:opentelemetry",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Exposes a native OTLP/HTTP trace ingestion endpoint compatible with OpenTelemetry GenAI semantic conventions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pydantic-ai",
+        "target_id": "tech:opentelemetry",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "Emits standard OpenTelemetry GenAI spans compatible with Logfire, Langfuse, and any OTLP collector.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:opentofu": {
+    "outgoing": [
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=1.6",
+        "target_version_range": null,
+        "conditions": "Runs cleanly inside pinned container images for reproducible CI plan/apply pipelines and can manage Docker resources via providers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "source_version_range": ">=1.6",
+        "target_version_range": null,
+        "conditions": "Provisions Cloudflare DNS, Workers routes, KV namespaces, R2 buckets, and Access policies via the official Cloudflare provider.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
     "incoming": []
+  },
+  "tech:osv-scanner": {
+    "outgoing": [
+      {
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Scans go.mod, Go binaries, and supports Go call-analysis reachability to filter unreachable CVEs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pnpm",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Parses pnpm-lock.yaml directly to match transitive npm packages against OSV advisories.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:uv",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Parses uv.lock and requirements files to detect vulnerable Python packages in PyPI advisories.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Scans OCI/Docker container image layers for OS package and language dependency vulnerabilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:playwright": {
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=1.30",
+        "target_version_range": ">=5.0",
+        "conditions": "First-class TypeScript support out of the box in @playwright/test with zero separate build step.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vitest",
+        "relation": "works_with",
+        "source_version_range": ">=1.40",
+        "target_version_range": ">=2.0",
+        "conditions": "Complements Vitest unit suites by covering full-browser E2E flows and also powers Vitest Browser Mode providers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "mcp:microsoft-playwright",
+        "relation": "integrates_with",
+        "source_version_range": ">=1.50",
+        "target_version_range": null,
+        "conditions": "Playwright MCP exposes Playwright browser automation and accessibility snapshots as tools for AI coding agents.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:pnpm": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": ">=9.0",
+        "target_version_range": ">=20.0",
+        "conditions": "pnpm manages npm registry packages and workspace links for Node.js runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:turborepo",
+        "relation": "works_with",
+        "source_version_range": ">=9.0",
+        "target_version_range": ">=2.0",
+        "conditions": "Turborepo reads pnpm-workspace.yaml and pnpm-lock.yaml to compute workspace task graphs and cache hashes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:bun",
+        "relation": "alternative_to",
+        "source_version_range": ">=9.0",
+        "target_version_range": ">=1.0",
+        "conditions": "pnpm focuses on strict Node.js dependency isolation and workspace catalogs; bun install integrates directly into the Bun runtime.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:nodejs",
+        "target_id": "tech:pnpm",
+        "relation": "works_with",
+        "source_version_range": ">=20.0",
+        "target_version_range": ">=9.0",
+        "conditions": "pnpm manages Node.js project dependencies and workspaces with strict node_modules isolation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:osv-scanner",
+        "target_id": "tech:pnpm",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Parses pnpm-lock.yaml directly to match transitive npm packages against OSV advisories.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:turborepo",
+        "target_id": "tech:pnpm",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": ">=9.0",
+        "conditions": "Turborepo parses pnpm-workspace.yaml and pnpm-lock.yaml for package graph pruning and dependency hashing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:postgresql": {
     "outgoing": [
@@ -582,6 +2005,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:clickhouse",
+        "target_id": "tech:postgresql",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": ">=14",
+        "conditions": "ClickHouse optimizes columnar analytical scans and telemetry; PostgreSQL optimizes ACID OLTP transactions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:docker",
         "target_id": "tech:postgresql",
         "relation": "works_with",
@@ -603,6 +2038,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:fastapi",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=0.110",
+        "target_version_range": ">=13",
+        "conditions": "Connects via async SQLAlchemy (asyncpg) or psycopg 3 inside FastAPI lifespan and Depends sessions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -652,6 +2099,30 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:temporal",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=1.20",
+        "target_version_range": ">=13",
+        "conditions": "PostgreSQL is an officially supported persistence and visibility store for self-hosted Temporal Server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:valkey",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=8.0",
+        "target_version_range": ">=13",
+        "conditions": "Commonly paired as a read-through cache, session store, and rate-limiter in front of PostgreSQL.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -695,6 +2166,229 @@
       }
     ]
   },
+  "tech:pydantic-ai": {
+    "outgoing": [
+      {
+        "target_id": "tech:langgraph",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=1.0",
+        "conditions": "PydanticAI favors idiomatic typed Python agents with DI; LangGraph favors explicit cyclic StateGraphs with built-in checkpointing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.10",
+        "conditions": "Built for modern typed asyncio Python with Pydantic v2 models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=0.110",
+        "conditions": "Shares Pydantic v2 models, asyncio lifecycle, and dependency injection idioms with FastAPI services.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:opentelemetry",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "Emits standard OpenTelemetry GenAI spans compatible with Logfire, Langfuse, and any OTLP collector.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:langgraph",
+        "target_id": "tech:pydantic-ai",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=1.0",
+        "conditions": "LangGraph focuses on explicit cyclic state graphs and checkpoint replay; PydanticAI focuses on typed Python dependency injection and structured outputs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:python": {
+    "outgoing": [
+      {
+        "target_id": "tech:uv",
+        "relation": "works_with",
+        "source_version_range": ">=3.8",
+        "target_version_range": ">=0.5",
+        "conditions": "uv manages Python interpreter installs, virtual environments, lockfiles, and package resolution.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:ruff",
+        "relation": "works_with",
+        "source_version_range": ">=3.8",
+        "target_version_range": ">=0.8",
+        "conditions": "Ruff lints and formats Python codebases following PEP 8 and modern typing rules.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=3.10",
+        "target_version_range": ">=0.110",
+        "conditions": "FastAPI uses Python type hints and ASGI async support for request validation and OpenAPI generation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:duckdb",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.9",
+        "conditions": "Zero-copy integration with pandas, Polars, and PyArrow DataFrames via the duckdb Python package.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:e2b",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.9",
+        "conditions": "Official e2b-code-interpreter Python SDK manages sandbox lifecycles, stateful code execution, and file I/O.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:fastapi",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=0.110",
+        "target_version_range": ">=3.10",
+        "conditions": "Leverages Python standard type annotations and asyncio for ASGI request lifecycles.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:langgraph",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.10",
+        "conditions": "Primary LangGraph SDK is distributed on PyPI for sync and asyncio Python runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:opentelemetry",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.9",
+        "conditions": "Official opentelemetry-sdk and opentelemetry-instrument CLI auto-trace FastAPI, Django, and SQLAlchemy.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pydantic-ai",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.10",
+        "conditions": "Built for modern typed asyncio Python with Pydantic v2 models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ruff",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=3.8",
+        "conditions": "Parses and formats modern Python syntax with target-version awareness via pyproject.toml.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:temporal",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.20",
+        "target_version_range": ">=3.9",
+        "conditions": "Official temporalio Python SDK supports asyncio and threaded activities on top of the Rust Core SDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:uv",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=3.8",
+        "conditions": "uv downloads managed CPython builds and creates isolated virtual environments for Python projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:vllm",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=3.10",
+        "conditions": "Exposes both an offline Python LLM batch API and the vllm serve HTTP server built on Python and C++/CUDA kernels.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:qdrant": {
     "outgoing": [
       {
@@ -709,11 +2403,262 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:meilisearch",
+        "target_id": "tech:qdrant",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.10",
+        "target_version_range": ">=1.0",
+        "conditions": "Meilisearch leads for typo-tolerant full-text search with optional hybrid vectors; Qdrant leads for dedicated distributed vector search.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:react": {
+    "outgoing": [
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=18.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Vite serves React SPAs with fast HMR via @vitejs/plugin-react or @vitejs/plugin-react-swc.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=19.0",
+        "target_version_range": ">=15.0",
+        "conditions": "Next.js App Router implements React Server Components, streaming SSR, and Server Actions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "source_version_range": ">=18.0",
+        "target_version_range": ">=5.0",
+        "conditions": "@tanstack/react-query manages client-side async server state, caching, and optimistic mutations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:tailwindcss",
+        "relation": "works_with",
+        "source_version_range": ">=18.0",
+        "target_version_range": ">=3.0",
+        "conditions": "Tailwind CSS utility classes compose directly inside JSX className attributes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:tailwindcss",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Utility classes compose inside JSX className props with zero runtime JS overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tanstack-query",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Consumed via @tanstack/react-query hooks including useQuery, useMutation, and useSuspenseQuery.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:trpc",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": ">=11.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Integrates with React clients via @trpc/tanstack-react-query or @trpc/react-query.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:vercel-ai-sdk",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Provides @ai-sdk/react hooks such as useChat and useCompletion for streaming UI state.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:ripgrep": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": ">=14.0",
+        "target_version_range": null,
+        "conditions": "Written in Rust on top of the Rust regex crate; installable via cargo install ripgrep.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:zed",
+        "relation": "works_with",
+        "source_version_range": ">=14.0",
+        "target_version_range": null,
+        "conditions": "Zed uses ripgrep-compatible regex and ignore conventions for project-wide text search.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ghostty",
+        "relation": "works_with",
+        "source_version_range": ">=14.0",
+        "target_version_range": null,
+        "conditions": "Supports --hyperlink-format for clickable file:line links inside modern terminals like Ghostty.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:ghostty",
+        "target_id": "tech:ripgrep",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "Renders large ripgrep search outputs and clickable OSC 8 terminal hyperlinks smoothly at high throughput.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:ruff": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=3.8",
+        "conditions": "Parses and formats modern Python syntax with target-version awareness via pyproject.toml.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:uv",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": null,
+        "conditions": "Maintained by Astral alongside uv; runs cleanly via uvx ruff or uv run ruff in project dev dependencies.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": null,
+        "conditions": "Includes FastAPI-specific lint rules (FAST prefix) plus async, Pydantic, and bugbear checks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:python",
+        "target_id": "tech:ruff",
+        "relation": "works_with",
+        "source_version_range": ">=3.8",
+        "target_version_range": ">=0.8",
+        "conditions": "Ruff lints and formats Python codebases following PEP 8 and modern typing rules.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:uv",
+        "target_id": "tech:ruff",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=0.8",
+        "conditions": "uvx ruff and uv run ruff execute Ruff inside pinned Python projects without global environment conflicts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:rust": {
     "outgoing": [],
     "incoming": [
+      {
+        "source_id": "tech:go",
+        "target_id": "tech:rust",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.20",
+        "target_version_range": ">=1.70",
+        "conditions": "Go prioritizes faster compile times and simpler GC-backed concurrency; Rust prioritizes zero-GC performance and compile-time memory safety.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ripgrep",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": ">=14.0",
+        "target_version_range": null,
+        "conditions": "Written in Rust on top of the Rust regex crate; installable via cargo install ripgrep.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:zed",
         "target_id": "tech:rust",
@@ -753,7 +2698,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:duckdb",
+        "target_id": "tech:sqlite",
+        "relation": "alternative_to",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=3.0",
+        "conditions": "DuckDB targets columnar OLAP analytics whereas SQLite targets row-oriented embedded OLTP.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:supabase": {
     "outgoing": [
@@ -782,6 +2740,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:cloudflare-workers",
+        "target_id": "tech:supabase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Workers plus D1/R2/Queues provides an edge-native serverless backend alternative to Postgres-centered BaaS hosting.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:drizzle-orm",
         "target_id": "tech:supabase",
         "relation": "works_with",
@@ -800,6 +2770,618 @@
         "source_version_range": ">=15",
         "target_version_range": null,
         "conditions": "Supabase runs managed or self-hosted PostgreSQL as its core database layer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:tailwindcss": {
+    "outgoing": [
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Integrates directly via the first-party @tailwindcss/vite plugin without requiring PostCSS config.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Utility classes compose inside JSX className props with zero runtime JS overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Integrates in Next.js App Router and Server Components via @tailwindcss/postcss.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:astro",
+        "target_id": "tech:tailwindcss",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=4.0",
+        "conditions": "Tailwind CSS v4 integrates in Astro via the @tailwindcss/vite plugin in astro.config.mjs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:react",
+        "target_id": "tech:tailwindcss",
+        "relation": "works_with",
+        "source_version_range": ">=18.0",
+        "target_version_range": ">=3.0",
+        "conditions": "Tailwind CSS utility classes compose directly inside JSX className attributes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
+  },
+  "tech:tanstack-query": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Consumed via @tanstack/react-query hooks including useQuery, useMutation, and useSuspenseQuery.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:trpc",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=11.0",
+        "conditions": "tRPC's React client wraps TanStack Query with auto-generated typed query keys and queryOptions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Ships bundled TypeScript types with queryOptions() inference for data, error, and cache utilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:react",
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "source_version_range": ">=18.0",
+        "target_version_range": ">=5.0",
+        "conditions": "@tanstack/react-query manages client-side async server state, caching, and optimistic mutations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:trpc",
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "source_version_range": ">=11.0",
+        "target_version_range": ">=5.0",
+        "conditions": "v11 provides @trpc/tanstack-react-query to generate typed queryOptions and mutationOptions directly for TanStack Query.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
+  },
+  "tech:temporal": {
+    "outgoing": [
+      {
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "source_version_range": ">=1.20",
+        "target_version_range": ">=1.21",
+        "conditions": "Temporal Server is written in Go and ships a first-class Go SDK (go.temporal.io/sdk).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=1.20",
+        "target_version_range": ">=5.0",
+        "conditions": "Official @temporalio/worker and @temporalio/client SDKs run TypeScript workflows in deterministic V8 isolates.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=1.20",
+        "target_version_range": ">=3.9",
+        "conditions": "Official temporalio Python SDK supports asyncio and threaded activities on top of the Rust Core SDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=1.20",
+        "target_version_range": ">=13",
+        "conditions": "PostgreSQL is an officially supported persistence and visibility store for self-hosted Temporal Server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:trpc": {
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=11.0",
+        "target_version_range": ">=5.7",
+        "conditions": "Requires TypeScript with strict mode enabled for full end-to-end procedure type inference.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": ">=11.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Integrates with React clients via @trpc/tanstack-react-query or @trpc/react-query.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "source_version_range": ">=11.0",
+        "target_version_range": ">=5.0",
+        "conditions": "v11 provides @trpc/tanstack-react-query to generate typed queryOptions and mutationOptions directly for TanStack Query.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=11.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Works with Next.js App Router Route Handlers and Server Components via fetchRequestHandler and server callers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:tanstack-query",
+        "target_id": "tech:trpc",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=11.0",
+        "conditions": "tRPC's React client wraps TanStack Query with auto-generated typed query keys and queryOptions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
+  },
+  "tech:turborepo": {
+    "outgoing": [
+      {
+        "target_id": "tech:pnpm",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": ">=9.0",
+        "conditions": "Turborepo parses pnpm-workspace.yaml and pnpm-lock.yaml for package graph pruning and dependency hashing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Caches .next build outputs (excluding .next/cache) and runs parallel workspace builds with shared UI packages.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Orchestrates Vite app builds after upstream workspace libraries compile and caches dist outputs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:pnpm",
+        "target_id": "tech:turborepo",
+        "relation": "works_with",
+        "source_version_range": ">=9.0",
+        "target_version_range": ">=2.0",
+        "conditions": "Turborepo reads pnpm-workspace.yaml and pnpm-lock.yaml to compute workspace task graphs and cache hashes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
+  },
+  "tech:typescript": {
+    "outgoing": [
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Vite transpiles TypeScript out of the box and pairs with tsc --noEmit for full type checking.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:vitest",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=2.0",
+        "conditions": "Vitest runs TypeScript test suites natively with optional type-level expectTypeOf checks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:biome",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=1.9",
+        "conditions": "Biome parses, formats, and lints TypeScript and TSX files with native AST rules.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Next.js provides built-in TypeScript support for App Router layouts, Route Handlers, and typed routes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:e2b",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Official @e2b/code-interpreter TypeScript/Node.js SDK provides async sandbox control and stdout/stderr streaming.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:nodejs",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=22.6",
+        "target_version_range": ">=5.5",
+        "conditions": "Modern Node.js supports erasable TypeScript syntax directly while relying on tsc for full static type checking.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:playwright",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=1.30",
+        "target_version_range": ">=5.0",
+        "conditions": "First-class TypeScript support out of the box in @playwright/test with zero separate build step.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tanstack-query",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Ships bundled TypeScript types with queryOptions() inference for data, error, and cache utilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:temporal",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=1.20",
+        "target_version_range": ">=5.0",
+        "conditions": "Official @temporalio/worker and @temporalio/client SDKs run TypeScript workflows in deterministic V8 isolates.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:trpc",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=11.0",
+        "target_version_range": ">=5.7",
+        "conditions": "Requires TypeScript with strict mode enabled for full end-to-end procedure type inference.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:vercel-ai-sdk",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Uses TypeScript generics and Zod schemas for compile-time and runtime validation of tool inputs and structured outputs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:uv": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=3.8",
+        "conditions": "uv downloads managed CPython builds and creates isolated virtual environments for Python projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ruff",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=0.8",
+        "conditions": "uvx ruff and uv run ruff execute Ruff inside pinned Python projects without global environment conflicts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=0.110",
+        "conditions": "uv manages FastAPI dependencies, lockfiles, and Docker production sync for ASGI deployments.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "mcp:oraios-serena",
+        "target_id": "tech:uv",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Recommended launcher via uvx to run Serena in an isolated Python environment without global installs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:fastapi",
+        "target_id": "tech:uv",
+        "relation": "works_with",
+        "source_version_range": ">=0.110",
+        "target_version_range": ">=0.5",
+        "conditions": "uv resolves FastAPI, Pydantic, and Uvicorn dependencies cleanly in pyproject.toml and uv.lock.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:osv-scanner",
+        "target_id": "tech:uv",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Parses uv.lock and requirements files to detect vulnerable Python packages in PyPI advisories.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:python",
+        "target_id": "tech:uv",
+        "relation": "works_with",
+        "source_version_range": ">=3.8",
+        "target_version_range": ">=0.5",
+        "conditions": "uv manages Python interpreter installs, virtual environments, lockfiles, and package resolution.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:ruff",
+        "target_id": "tech:uv",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": null,
+        "conditions": "Maintained by Astral alongside uv; runs cleanly via uvx ruff or uv run ruff in project dev dependencies.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:valkey": {
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=8.0",
+        "target_version_range": ">=13",
+        "conditions": "Commonly paired as a read-through cache, session store, and rate-limiter in front of PostgreSQL.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=8.0",
+        "target_version_range": null,
+        "conditions": "Official valkey/valkey OCI images are published for local development and containerized deployments.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:vercel-ai-sdk": {
+    "outgoing": [
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=14.0",
+        "conditions": "First-class streaming integration with Next.js App Router Route Handlers and Server Actions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Provides @ai-sdk/react hooks such as useChat and useCompletion for streaming UI state.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Uses TypeScript generics and Zod schemas for compile-time and runtime validation of tool inputs and structured outputs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ollama",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=0.1",
+        "conditions": "Connects to local Ollama endpoints via OpenAI-compatible provider adapters or community Ollama providers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:langfuse",
+        "target_id": "tech:vercel-ai-sdk",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": ">=4.0",
+        "conditions": "Ingests spans emitted by Vercel AI SDK experimental_telemetry via OpenTelemetry exporters.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -834,6 +3416,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:astro",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Astro runs directly on Vite for dev server HMR, module resolution, and asset bundling.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:astro-starlight",
         "target_id": "tech:vite",
         "relation": "requires",
@@ -843,6 +3437,54 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:react",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=18.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Vite serves React SPAs with fast HMR via @vitejs/plugin-react or @vitejs/plugin-react-swc.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:tailwindcss",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Integrates directly via the first-party @tailwindcss/vite plugin without requiring PostCSS config.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:turborepo",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Orchestrates Vite app builds after upstream workspace libraries compile and caches dist outputs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:typescript",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Vite transpiles TypeScript out of the box and pairs with tsc --noEmit for full type checking.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ]
@@ -875,6 +3517,30 @@
         ]
       },
       {
+        "source_id": "tech:playwright",
+        "target_id": "tech:vitest",
+        "relation": "works_with",
+        "source_version_range": ">=1.40",
+        "target_version_range": ">=2.0",
+        "conditions": "Complements Vitest unit suites by covering full-browser E2E flows and also powers Vitest Browser Mode providers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:typescript",
+        "target_id": "tech:vitest",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=2.0",
+        "conditions": "Vitest runs TypeScript test suites natively with optional type-level expectTypeOf checks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:vite",
         "target_id": "tech:vitest",
         "relation": "integrates_with",
@@ -887,6 +3553,44 @@
         ]
       }
     ]
+  },
+  "tech:vllm": {
+    "outgoing": [
+      {
+        "target_id": "tech:ollama",
+        "relation": "alternative_to",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=0.1",
+        "conditions": "vLLM targets high-concurrency production GPU serving; Ollama targets ergonomic single-user local execution.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": ">=3.10",
+        "conditions": "Exposes both an offline Python LLM batch API and the vllm serve HTTP server built on Python and C++/CUDA kernels.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=0.5",
+        "target_version_range": null,
+        "conditions": "Official vllm/vllm-openai Docker images package matched PyTorch, CUDA, and FlashAttention dependencies.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:zed": {
     "outgoing": [
@@ -902,6 +3606,31 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:ghostty",
+        "target_id": "tech:zed",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "Commonly paired with Zed on macOS and Linux for a fast native GPU-accelerated editor and terminal workflow.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ripgrep",
+        "target_id": "tech:zed",
+        "relation": "works_with",
+        "source_version_range": ">=14.0",
+        "target_version_range": null,
+        "conditions": "Zed uses ripgrep-compatible regex and ignore conventions for project-wide text search.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   }
 }

@@ -12,6 +12,7 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Context7 MCP](./mcp-servers/upstash-context7.md) | `mcp:upstash-context7` | `mcp_server` | `4.0.3` | `MIT` | active (verified) | Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents. |
 | [Playwright MCP](./mcp-servers/microsoft-playwright.md) | `mcp:microsoft-playwright` | `mcp_server` | `0.0.86` | `Apache-2.0` | active (verified) | Official Microsoft MCP server enabling coding agents to automate Chromium, Firefox, and WebKit via structured accessibility snapshots. |
+| [Serena MCP](./mcp-servers/oraios-serena.md) | `mcp:oraios-serena` | `mcp_server` | `2.1.0` | `GPL-3.0-or-later` | active (verified) | Open-source MCP server giving coding agents IDE-grade semantic code navigation and symbol-level editing via Language Server Protocol backends. |
 
 ## Agent Skills (`agent-skills/`)
 
@@ -20,4 +21,17 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 | [Caveman](./agent-skills/samber-caveman.md) | `skill:samber-caveman` | `agent_skill` | `1.x` | `MIT` | active (verified) | Terse output-compression Agent Skill keeping every technical fact while stripping prose filler to reduce token usage. |
 | [Ponytail](./agent-skills/samber-ponytail.md) | `skill:samber-ponytail` | `agent_skill` | `1.x` | `MIT` | active (verified) | Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking. |
 | [ToolChain Catalog Research Skill](./agent-skills/toolchain-catalog-research.md) | `skill:toolchain-catalog-research` | `agent_skill` | `2.0.0` | `MIT` | active (verified) | Portable SKILL.md instruction pack teaching coding agents to query the ToolChain MCP server progressively while honoring evidence and unknowns. |
+
+## Agent Frameworks (`agent-frameworks/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [LangGraph](./agent-frameworks/langgraph.md) | `tech:langgraph` | `framework` | `1.2.22` | `MIT` | active (verified) | MIT-licensed low-level orchestration framework for building stateful, cyclic, multi-actor AI agents with durable checkpointing and human-in-the-loop interrupts. |
+| [PydanticAI](./agent-frameworks/pydantic-ai.md) | `tech:pydantic-ai` | `framework` | `2.66.0` | `MIT` | active (verified) | MIT-licensed Python agent framework from the Pydantic team bringing strict type safety, validated structured outputs, dependency injection, and OpenTelemetry tracing. |
+
+## Agent Sandboxes & Evals (`agent-sandboxes-evals/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [E2B](./agent-sandboxes-evals/e2b.md) | `tech:e2b` | `cloud_service` | `1.0.0` | `Apache-2.0` | active (verified) | Open-source Firecracker microVM cloud sandbox platform and SDK for safely executing untrusted AI-generated code, shell commands, and filesystem workflows. |
 

@@ -2,7 +2,7 @@
  * Stateless read-only Streamable HTTP MCP endpoint for Vercel (https://toolchain.run/api/mcp).
  * Serves the exact 6 read-only ToolChain v2.0.0 tools directly from compiled catalog JSON/indexes.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
@@ -37,20 +37,37 @@ type CachedData = {
 
 let cache: CachedData | null = null;
 
+function readFirstExisting(root: string, candidates: string[]): string {
+  for (const rel of candidates) {
+    const abs = join(root, rel);
+    if (existsSync(abs)) return readFileSync(abs, "utf8");
+  }
+  throw new Error(`Unable to locate catalog artifact in: ${candidates.join(", ")}`);
+}
+
 function loadData(): CachedData {
   if (cache) return cache;
   const root = process.cwd();
   const records = JSON.parse(
-    readFileSync(join(root, "generated/catalog.json"), "utf8"),
+    readFirstExisting(root, ["generated/catalog.json", "apps/catalog-web/public/catalog.json"]),
   ) as CatalogRecord[];
   const taxonomy = JSON.parse(
-    readFileSync(join(root, "generated/indexes/categories.json"), "utf8"),
+    readFirstExisting(root, [
+      "generated/indexes/categories.json",
+      "apps/catalog-web/public/indexes/categories.json",
+    ]),
   ) as CategoriesIndex;
   const collections = JSON.parse(
-    readFileSync(join(root, "generated/indexes/collections.json"), "utf8"),
+    readFirstExisting(root, [
+      "generated/indexes/collections.json",
+      "apps/catalog-web/public/indexes/collections.json",
+    ]),
   ) as CollectionManifest[];
   const redFile = JSON.parse(
-    readFileSync(join(root, "knowledge/redirects.json"), "utf8"),
+    readFirstExisting(root, [
+      "knowledge/redirects.json",
+      "apps/catalog-web/public/downloads/latest/redirects.json",
+    ]),
   ) as RedirectsRegistry;
 
   const redirects = new Map<string, string>();

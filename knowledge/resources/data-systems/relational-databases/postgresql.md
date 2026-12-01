@@ -208,7 +208,7 @@ CREATE TABLE projects (
 - Track advisories via `https://www.postgresql.org/support/security/`.
 
 ## Version notes
-- Each major version receives 5 years of community support (`17.x` supported through November 2029).
+- Each major version receives 5 years of community support (`19.x` through November 2031, `18.x` through November 2030, `17.x` through November 2029).
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -217,4 +217,4 @@ CREATE TABLE projects (
 | `ev-002` | MVCC, ACID, JSONB, extensions | Official docs | 2026-12-01 |
 | `ev-003` | Drizzle ORM compatibility | Drizzle PostgreSQL docs | 2026-12-01 |
 
-**Unknowns:** Exact PostgreSQL 18 GA release status was not verified in this revision.
+**Unknowns:** Managed cloud provider GA rollout timelines for PostgreSQL 19.x vary by vendor and are not tracked in this record.

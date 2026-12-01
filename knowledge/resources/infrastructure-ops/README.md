@@ -10,6 +10,7 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Cloudflare Workers](./cloud-hosting/cloudflare-workers.md) | `tech:cloudflare-workers` | `cloud_service` | `rolling` | `Apache-2.0` | active (verified) | Globally distributed V8 isolate serverless compute platform running TypeScript, JavaScript, Python, and WebAssembly across Cloudflare's edge network. |
 | [Supabase](./cloud-hosting/supabase.md) | `tech:supabase` | `cloud_service` | `2.x` | `Apache-2.0` | active (verified) | Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object storage, realtime, and Deno edge functions. |
 
 ## Containers & Orchestration (`containers-orchestration/`)
@@ -17,4 +18,22 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Docker Engine (Moby)](./containers-orchestration/docker.md) | `tech:docker` | `developer_tool` | `29.10.1` | `Apache-2.0` | active (verified) | Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment. |
+
+## IaC & GitOps Provisioning (`iac-provisioning/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [OpenTofu](./iac-provisioning/opentofu.md) | `tech:opentofu` | `developer_tool` | `1.13.11` | `MPL-2.0` | active (verified) | Linux Foundation open-source Infrastructure as Code CLI forked from Terraform with HCL compatibility, native state encryption, and community provider registry. |
+
+## Observability & Telemetry (`observability-telemetry/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [OpenTelemetry](./observability-telemetry/opentelemetry.md) | `tech:opentelemetry` | `library` | `1.x` | `Apache-2.0` | active (verified) | CNCF vendor-neutral observability framework providing standard APIs, language SDKs, semantic conventions, and the OTLP wire protocol for traces, metrics, and logs. |
+
+## Networking, Proxies & Edge (`networking-edge/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Caddy](./networking-edge/caddy.md) | `tech:caddy` | `developer_tool` | `2.11.9` | `Apache-2.0` | active (verified) | Memory-safe Go web server and reverse proxy with automatic HTTPS via ACME, HTTP/3 support, concise Caddyfile syntax, and zero-downtime JSON admin API. |
 

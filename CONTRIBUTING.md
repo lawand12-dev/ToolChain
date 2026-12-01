@@ -59,22 +59,15 @@ npm test
 npm run build
 ```
 
-## Add a category
+## Add a taxonomy category or controlled tag
 
-Categories are Markdown files in `data/categories/<group>/`; the build generates
-`data/categories/registry.json`.
-
-```bash
-node scripts/add-category.js          # interactive
-node scripts/generate-categories.js   # regenerate the registry
-```
+Categories and subcategories are defined in [`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml) and controlled tags live in [`knowledge/taxonomy/tags.yaml`](knowledge/taxonomy/tags.yaml).
 
 Rules:
 
-- One Markdown file per category; `slug` matches the filename.
-- A category's `applies_to` must include the record's `kind`.
-- Colors come from [`DESIGN.md`](DESIGN.md).
-- Maximum 8 categories per kind group and 100 total.
+- Keep top-level categories stable (9 canonical domains) and add subcategories only when multiple verifiable resources belong there.
+- Every tag used in a resource frontmatter must exist in `knowledge/taxonomy/tags.yaml`.
+- Run `npm run validate` after editing taxonomy or tag files to confirm schema compliance.
 
 ## Commit convention
 
@@ -82,22 +75,19 @@ Use [Conventional Commits](COMMIT_CONVENTION.md):
 
 ```bash
 git add .
-git commit -m "feat(tools): add vitest entry"
+git commit -m "feat(data): add vitest canonical record"
 ```
 
 Allowed types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
 
-If you are an AI agent working in this repository, propose the commit and wait for approval before
-running it.
-
 ## Pull request checklist
 
-- [ ] Entry is in the correct `data/entries/<kind>/` folder
-- [ ] Frontmatter validates against `packages/catalog-schema/resource.schema.json`
-- [ ] Every factual claim has an evidence ID
-- [ ] Evidence links are real and accessible
-- [ ] Unknowns are explicit
-- [ ] Categories reference the registry and `primary_category` is valid
+- [ ] Entry is at `knowledge/resources/<primary_category>/<subcategory>/<slug>.md`
+- [ ] Frontmatter validates against `knowledge/schemas/resource.base.schema.json` and `knowledge/schemas/kinds/<kind>.schema.json`
+- [ ] Every factual claim cites a real `ev-NNN` primary source URL and `observed_at` date
+- [ ] Unknowns are explicitly listed in `unknowns[]`
+- [ ] All 9 required `##` sections are present and free of prompt-injection patterns
+- [ ] Controlled tags exist in `knowledge/taxonomy/tags.yaml`
 - [ ] No unexplained quality scores, "best" badges, or popularity claims
 - [ ] No hardcoded secrets
 - [ ] `npm run lint`, `npm run typecheck`, `npm run validate`, `npm test`, and `npm run build` pass
