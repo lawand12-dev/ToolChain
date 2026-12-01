@@ -1,0 +1,31 @@
+# Catalog data license
+
+The original catalog records in `data/` and the generated derivatives in
+`generated/` and `site-data/` are licensed under the **Creative Commons
+Attribution 4.0 International License (CC BY 4.0)**.
+
+You are free to:
+
+- **Share** — copy and redistribute the material in any medium or format.
+- **Adapt** — remix, transform, and build upon the material for any purpose,
+  even commercially.
+
+Under the following terms:
+
+- **Attribution** — give appropriate credit to ToolChain, provide a link to the
+  license, and indicate if changes were made.
+- **No additional restrictions** — you may not apply legal terms or
+  technological measures that legally restrict others from doing anything the
+  license permits.
+
+Full legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>
+
+## What this does not cover
+
+- The **source code** (apps, packages, scripts) is licensed under the MIT
+  License in [`LICENSE`](LICENSE).
+- Third-party names, logos, trademarks, and linked documentation remain the
+  property of their respective owners. ToolChain stores original summaries and
+  links to sources; it does not redistribute vendor documentation.
+- Evidence excerpts quoted from third-party sources remain under the terms of
+  those sources.
