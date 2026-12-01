@@ -36,6 +36,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Redis](./caching-kv/redis.md) | `tech:redis` | `database_engine` | `8.8.1` | `AGPL-3.0-only` | active (verified) | In-memory data structure store for caching, rate limiting, pub/sub, streams, JSON, and vector sets; Redis 8+ is tri-licensed under AGPLv3, RSALv2, or SSPLv1. |
 | [Valkey](./caching-kv/valkey.md) | `tech:valkey` | `database_engine` | `9.2.0` | `BSD-3-Clause` | active (verified) | Linux Foundation BSD-3-Clause in-memory key-value data store forked from Redis 7.2.4, providing sub-millisecond caching, pub/sub, streams, and cluster sharding. |
 
 ## ORMs & Query Builders (`orms-query-builders/`)

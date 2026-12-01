@@ -34,7 +34,7 @@ const lines = [
   "- JSON Schema v2.0.0 base contract: https://toolchain.run/schemas/v2.0.0/resource.base.schema.json",
   "",
   "## Local & repository surfaces",
-  "- Read-only MCP server (`apps/mcp-server`): 6 tools (`list_taxonomy`, `search_resources`, `get_resource`, `compare_resources`, `get_compatibility`, `get_collection`) + 4 URI templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`).",
+  "- Read-only MCP server (`apps/mcp-server` and `https://toolchain.run/api/mcp`): 7 tools (`list_taxonomy`, `search_resources`, `get_resource`, `compare_resources`, `get_compatibility`, `get_collection`, `prepare_project_blueprint`) + 4 URI templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`).",
   "- Compiled local index: `generated/catalog.sqlite` (SQLite + FTS5 + redirects + collections + taxonomy + version snapshots).",
   "- Human catalog index: `CATALOG.md` and `knowledge/resources/<category>/README.md`.",
   "",

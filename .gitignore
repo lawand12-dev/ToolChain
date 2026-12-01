@@ -50,5 +50,14 @@ apps/catalog-web/public/schemas/
 apps/catalog-web/public/downloads/
 apps/catalog-web/public/llms.txt
 apps/catalog-web/public/server.json
+apps/catalog-web/public/brand/
+apps/catalog-web/public/favicon.ico
+apps/catalog-web/public/favicon-16x16.png
+apps/catalog-web/public/favicon-32x32.png
+apps/catalog-web/public/apple-touch-icon.png
+apps/catalog-web/public/icon-192.png
+apps/catalog-web/public/icon-512.png
+apps/catalog-web/public/og-image.png
+apps/catalog-web/public/site.webmanifest
 
 apps/catalog-web/dist-server/

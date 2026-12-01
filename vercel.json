@@ -12,7 +12,7 @@
     { "source": "/api/mcp", "destination": "/api/mcp" },
     { "source": "/.well-known/mcp/server-card.json", "destination": "/server.json" },
     {
-      "source": "/((?!api/|indexes/|schemas/|downloads/|\\.well-known/|llms\\.txt|catalog\\.json|server\\.json|assets/).*)",
+      "source": "/((?!api/|indexes/|schemas/|downloads/|brand/|\\.well-known/|llms\\.txt|catalog\\.json|server\\.json|site\\.webmanifest|favicon\\.ico|favicon-[0-9x]+\\.png|apple-touch-icon\\.png|icon-[0-9]+\\.png|og-image\\.png|assets/).*)",
       "destination": "/index.html"
     }
   ],

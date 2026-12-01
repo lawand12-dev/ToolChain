@@ -18,6 +18,7 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Docker Engine (Moby)](./containers-orchestration/docker.md) | `tech:docker` | `developer_tool` | `29.10.1` | `Apache-2.0` | active (verified) | Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment. |
+| [Kubernetes](./containers-orchestration/kubernetes.md) | `tech:kubernetes` | `developer_tool` | `1.37.2` | `Apache-2.0` | active (verified) | Open-source container orchestration platform for declarative workload scheduling, service discovery, rolling deployments, autoscaling, and multi-node resilience. |
 
 ## IaC & GitOps Provisioning (`iac-provisioning/`)
 
@@ -25,11 +26,18 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [OpenTofu](./iac-provisioning/opentofu.md) | `tech:opentofu` | `developer_tool` | `1.13.11` | `MPL-2.0` | active (verified) | Linux Foundation open-source Infrastructure as Code CLI forked from Terraform with HCL compatibility, native state encryption, and community provider registry. |
 
+## CI/CD & Release Automation (`ci-cd/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [GitHub Actions](./ci-cd/github-actions.md) | `tech:github-actions` | `cloud_service` | `rolling` | `MIT` | active (verified) | Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners. |
+
 ## Observability & Telemetry (`observability-telemetry/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [OpenTelemetry](./observability-telemetry/opentelemetry.md) | `tech:opentelemetry` | `library` | `1.x` | `Apache-2.0` | active (verified) | CNCF vendor-neutral observability framework providing standard APIs, language SDKs, semantic conventions, and the OTLP wire protocol for traces, metrics, and logs. |
+| [Prometheus](./observability-telemetry/prometheus.md) | `tech:prometheus` | `developer_tool` | `3.16.0` | `Apache-2.0` | active (verified) | Open-source pull-based time-series monitoring engine and PromQL query system for infrastructure, Kubernetes, and application metrics with native OTLP ingestion. |
 
 ## Networking, Proxies & Edge (`networking-edge/`)
 

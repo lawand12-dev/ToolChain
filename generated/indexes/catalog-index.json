@@ -1,8 +1,29 @@
 {
-  "generated_at": "2026-12-01T12:03:47.010Z",
+  "generated_at": "2026-12-01T15:08:37.769Z",
   "schema_version": "2.0.0",
-  "total_resources": 62,
+  "total_resources": 72,
   "items": [
+    {
+      "id": "mcp:github-mcp-server",
+      "name": "GitHub MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/github-mcp-server.md",
+      "tags": [
+        "open-source",
+        "mcp",
+        "api-first",
+        "code-review",
+        "ci-cd"
+      ],
+      "summary": "Official GitHub Model Context Protocol server giving coding agents structured access to repositories, issues, pull requests, code search, and Actions workflows.",
+      "latest_stable": "2.0.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
     {
       "id": "mcp:microsoft-playwright",
       "name": "Playwright MCP",
@@ -557,6 +578,26 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:github-actions",
+      "name": "GitHub Actions",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "ci-cd",
+      "path": "knowledge/resources/infrastructure-ops/ci-cd/github-actions.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "ci-cd",
+        "security"
+      ],
+      "summary": "Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners.",
+      "latest_stable": "rolling",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:go",
       "name": "Go",
       "kind": "language",
@@ -595,6 +636,26 @@
       "summary": "Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge.",
       "latest_stable": "4.13.23",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:kubernetes",
+      "name": "Kubernetes",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "containers-orchestration",
+      "path": "knowledge/resources/infrastructure-ops/containers-orchestration/kubernetes.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "containers",
+        "kubernetes"
+      ],
+      "summary": "Open-source container orchestration platform for declarative workload scheduling, service discovery, rolling deployments, autoscaling, and multi-node resilience.",
+      "latest_stable": "1.37.2",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -891,6 +952,27 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:prometheus",
+      "name": "Prometheus",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/prometheus.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "observability",
+        "metrics",
+        "kubernetes"
+      ],
+      "summary": "Open-source pull-based time-series monitoring engine and PromQL query system for infrastructure, Kubernetes, and application metrics with native OTLP ingestion.",
+      "latest_stable": "3.16.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:pydantic-ai",
       "name": "PydanticAI",
       "kind": "framework",
@@ -972,6 +1054,50 @@
       "summary": "Declarative component library for building user interfaces with hooks, concurrent rendering, Actions, and React Server Components across web and native targets.",
       "latest_stable": "19.2.6",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:react-router",
+      "name": "React Router",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "state-data-fetching",
+      "path": "knowledge/resources/application-engineering/state-data-fetching/react-router.md",
+      "tags": [
+        "open-source",
+        "react",
+        "typescript",
+        "javascript",
+        "vite",
+        "routing",
+        "ssr",
+        "fullstack"
+      ],
+      "summary": "Multi-strategy router and optional Vite full-stack framework for React supporting Declarative, Data, and Framework modes with nested layouts, loaders, and actions.",
+      "latest_stable": "8.5.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:redis",
+      "name": "Redis",
+      "kind": "database_engine",
+      "primary_category": "data-systems",
+      "subcategory": "caching-kv",
+      "path": "knowledge/resources/data-systems/caching-kv/redis.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "caching",
+        "vector-search"
+      ],
+      "summary": "In-memory data structure store for caching, rate limiting, pub/sub, streams, JSON, and vector sets; Redis 8+ is tri-licensed under AGPLv3, RSALv2, or SSPLv1.",
+      "latest_stable": "8.8.1",
+      "license_spdx": "AGPL-3.0-only",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -1065,6 +1191,28 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:stripe-node",
+      "name": "Stripe Node SDK",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/stripe-node.md",
+      "tags": [
+        "open-source",
+        "typescript",
+        "javascript",
+        "payments",
+        "api-first",
+        "edge-compatible"
+      ],
+      "summary": "Official TypeScript and Node.js SDK for the Stripe payments, subscriptions, Checkout, Billing, Connect, and webhook verification APIs.",
+      "latest_stable": "23.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:supabase",
       "name": "Supabase",
       "kind": "cloud_service",
@@ -1102,7 +1250,7 @@
         "vite"
       ],
       "summary": "Utility-first CSS framework and Rust-accelerated Oxide compiler generating minimal static stylesheets directly from template class usage with CSS-first @theme tokens.",
-      "latest_stable": "4.3.0",
+      "latest_stable": "4.3.5",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
@@ -1124,6 +1272,29 @@
       ],
       "summary": "Asynchronous server-state management library providing request deduplication, stale-while-revalidate caching, pagination, optimistic mutations, and SSR hydration.",
       "latest_stable": "5.62.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:tanstack-router",
+      "name": "TanStack Router",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "state-data-fetching",
+      "path": "knowledge/resources/application-engineering/state-data-fetching/tanstack-router.md",
+      "tags": [
+        "open-source",
+        "react",
+        "typescript",
+        "vite",
+        "routing",
+        "typed",
+        "ssr"
+      ],
+      "summary": "End-to-end type-safe React router with validated URL search parameters, built-in data caching, nested route trees, and optional full-stack SSR via TanStack Start.",
+      "latest_stable": "1.169.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
@@ -1351,6 +1522,28 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:vue",
+      "name": "Vue.js",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/vue.md",
+      "tags": [
+        "open-source",
+        "vue",
+        "typescript",
+        "javascript",
+        "vite",
+        "ssr"
+      ],
+      "summary": "Progressive component-based JavaScript UI framework featuring fine-grained Proxy reactivity, Single-File Components, and the Composition API.",
+      "latest_stable": "3.5.46",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:zed",
       "name": "Zed",
       "kind": "developer_tool",
@@ -1367,6 +1560,27 @@
       "summary": "GPU-accelerated open-source code editor written in Rust with native LSP, tree-sitter syntax, multiplayer editing, and MCP/agent integration.",
       "latest_stable": "1.30.2",
       "license_spdx": "GPL-3.0-only",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:zustand",
+      "name": "Zustand",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "state-data-fetching",
+      "path": "knowledge/resources/application-engineering/state-data-fetching/zustand.md",
+      "tags": [
+        "open-source",
+        "react",
+        "typescript",
+        "javascript",
+        "state-management"
+      ],
+      "summary": "Small, unopinionated React state-management library using hook-based external stores with selector subscriptions, middleware, and zero context providers.",
+      "latest_stable": "5.1.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"

@@ -244,3 +244,21 @@ tags:
   - slug: typed
     group: capability
     description: Static type checking or end-to-end compile-time type safety.
+  - slug: routing
+    group: capability
+    description: Client-side, nested, or full-stack application routing and data loading.
+  - slug: payments
+    group: capability
+    description: Payment processing, subscriptions, invoicing, and checkout SDKs.
+  - slug: kubernetes
+    group: capability
+    description: Container orchestration, declarative scheduling, and cluster operations.
+  - slug: vue
+    group: ecosystem
+    description: Vue.js ecosystem framework or library.
+  - slug: ci-cd
+    group: capability
+    description: Continuous integration, build pipelines, and automated deployment workflows.
+  - slug: metrics
+    group: capability
+    description: Time-series metrics collection, alerting, and PromQL/OTLP monitoring.

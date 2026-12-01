@@ -143,6 +143,7 @@ export type TrackedMajor = {
   status: "current" | "supported" | "maintenance" | "eol";
   released_at?: string | null;
   eol_at?: string | null;
+  docs_url?: string | null;
   snapshot_path?: string | null;
   migration_url?: string | null;
 };
@@ -150,6 +151,8 @@ export type TrackedMajor = {
 export type VersionInfo = {
   scheme: "semver" | "calver" | "major_minor" | "rolling" | "date_based" | "unversioned";
   latest_stable: string | null;
+  recommended_version?: string | null;
+  minimum_supported?: string | null;
   lts?: string | null;
   tracked_majors?: TrackedMajor[];
 };

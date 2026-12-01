@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T12:03:47.010Z",
+  "generated_at": "2026-12-01T15:08:37.769Z",
   "taxonomy_version": "2.0.0",
   "categories": [
     {
@@ -65,14 +65,15 @@
       "slug": "application-engineering",
       "label": "Application Engineering",
       "description": "Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API protocols, and auth.",
-      "count": 9,
+      "count": 14,
       "subcategories": [
         {
           "slug": "frontend-frameworks",
           "label": "Frontend Frameworks",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
-            "tech:react"
+            "tech:react",
+            "tech:vue"
           ]
         },
         {
@@ -86,9 +87,12 @@
         {
           "slug": "state-data-fetching",
           "label": "State & Data Fetching",
-          "count": 1,
+          "count": 4,
           "resource_ids": [
-            "tech:tanstack-query"
+            "tech:react-router",
+            "tech:tanstack-query",
+            "tech:tanstack-router",
+            "tech:zustand"
           ]
         },
         {
@@ -124,8 +128,9 @@
         {
           "slug": "api-protocols",
           "label": "API Protocols & Realtime",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
+            "tech:stripe-node",
             "tech:trpc"
           ]
         },
@@ -143,7 +148,7 @@
       "slug": "data-systems",
       "label": "Data Systems",
       "description": "Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, and messaging pipelines.",
-      "count": 10,
+      "count": 11,
       "subcategories": [
         {
           "slug": "relational-databases",
@@ -188,8 +193,9 @@
         {
           "slug": "caching-kv",
           "label": "Caching & Key-Value",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
+            "tech:redis",
             "tech:valkey"
           ]
         },
@@ -276,13 +282,14 @@
       "slug": "agent-ecosystem",
       "label": "AI Agent Ecosystem",
       "description": "MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and execution sandboxes.",
-      "count": 9,
+      "count": 10,
       "subcategories": [
         {
           "slug": "mcp-servers",
           "label": "MCP Servers",
-          "count": 3,
+          "count": 4,
           "resource_ids": [
+            "mcp:github-mcp-server",
             "mcp:microsoft-playwright",
             "mcp:oraios-serena",
             "mcp:upstash-context7"
@@ -333,7 +340,7 @@
       "slug": "infrastructure-ops",
       "label": "Infrastructure & Operations",
       "description": "Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secret management.",
-      "count": 6,
+      "count": 9,
       "subcategories": [
         {
           "slug": "cloud-hosting",
@@ -347,9 +354,10 @@
         {
           "slug": "containers-orchestration",
           "label": "Containers & Orchestration",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
-            "tech:docker"
+            "tech:docker",
+            "tech:kubernetes"
           ]
         },
         {
@@ -363,15 +371,18 @@
         {
           "slug": "ci-cd",
           "label": "CI/CD & Release Automation",
-          "count": 0,
-          "resource_ids": []
+          "count": 1,
+          "resource_ids": [
+            "tech:github-actions"
+          ]
         },
         {
           "slug": "observability-telemetry",
           "label": "Observability & Telemetry",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
-            "tech:opentelemetry"
+            "tech:opentelemetry",
+            "tech:prometheus"
           ]
         },
         {

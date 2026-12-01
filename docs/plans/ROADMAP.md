@@ -4,11 +4,12 @@ This is the active product roadmap for ToolChain (`toolchain.run`). Historical v
 
 ## Current state (shipped)
 
-- **62 verified canonical v2.0.0 records** spanning all 9 top-level categories (`foundations`, `application-engineering`, `data-systems`, `ai-ml`, `agent-ecosystem`, `infrastructure-ops`, `quality-security`, `developer-tools`, `engineering-resources`) and 37+ populated subcategories.
-- **8 curated reference stacks and workflow kits** in `knowledge/collections/*.yaml` hydrated automatically from canonical records.
-- **Editorial Web UI (`apps/catalog-web`)** with warm pine-and-ink light/dark themes, keyboard quick-jump (`/` or `Ctrl+K`), cascading faceted filtering, difference-highlighting side-by-side comparison, rendered Markdown technical documentation with copyable code blocks, Zod-validated local Project Choices with freshness drift alerts and Markdown ADR export, dedicated Collections view, and an interactive Docs & MCP tester page.
-- **Dual MCP serving**: zero-install Streamable HTTP MCP (`/api/mcp` on Vercel) plus 100% offline local stdio MCP (`apps/mcp-server`) over SQLite + FTS5.
-- **Machine-first static distribution**: `/llms.txt`, `/server.json` (plus `/.well-known/mcp/server-card.json`), `/catalog.json`, 7 `/indexes/*.json` files, `/schemas/v2.0.0/*`, and `/downloads/latest/catalog.sqlite`.
+- **72 verified canonical v2.0.0 records** spanning all 9 top-level categories (`foundations`, `application-engineering`, `data-systems`, `ai-ml`, `agent-ecosystem`, `infrastructure-ops`, `quality-security`, `developer-tools`, `engineering-resources`) and 5 tracked version delta snapshots (`knowledge/versions/`).
+- **9 curated reference stacks and workflow kits** in `knowledge/collections/*.yaml` hydrated automatically from canonical records.
+- **Deterministic Project Preparation Engine** (`@toolchain/catalog-core/blueprint`) shipped across Web (`/prepare`), MCP (`prepare_project_blueprint`), and CLI (`catalog prepare`), plus installed-version EOL/migration auditing (`catalog version --installed`, `get_resource(..., installed_version)`, and inline DetailPage checker).
+- **Monochrome Linear + Vercel Web UI (`apps/catalog-web`)** with dark-first `#08090a` and crisp `#fafafa` light themes, full `assets/brand/` logo/favicon/OG suite, keyboard quick-jump (`/` or `Ctrl+K`), cascading faceted filtering, difference-highlighting side-by-side comparison, rendered Markdown docs, local Project Choices, and live MCP tester.
+- **Dual 7-tool MCP serving**: zero-install Streamable HTTP MCP (`/api/mcp` on Vercel) plus 100% offline local stdio MCP (`apps/mcp-server`) over SQLite + FTS5 with full payload parity.
+- **Machine-first static distribution**: `/llms.txt`, `/server.json` (plus `/.well-known/mcp/server-card.json`), `/catalog.json`, 7 `/indexes/*.json` files, `/schemas/v2.0.0/*`, `/brand/*`, and `/downloads/latest/catalog.sqlite`.
 
 ## Competitor gap analysis (verified 2026-12-01)
 

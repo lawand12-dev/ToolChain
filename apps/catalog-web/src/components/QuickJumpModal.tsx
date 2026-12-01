@@ -27,6 +27,13 @@ const STATIC_PAGES: JumpItem[] = [
     to: "/browse",
   },
   {
+    id: "page-prepare",
+    label: "Prepare engineering project blueprint",
+    meta: "/prepare",
+    group: "Pages",
+    to: "/prepare",
+  },
+  {
     id: "page-compare",
     label: "Side-by-side comparison",
     meta: "/compare",

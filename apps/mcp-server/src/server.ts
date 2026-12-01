@@ -1,4 +1,4 @@
-/** MCP server construction (official @modelcontextprotocol/sdk, 6 read-only tools + 4 URI templates). */
+/** MCP server construction (official @modelcontextprotocol/sdk, 7 read-only tools + 4 URI templates). */
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import { openCatalog } from "@toolchain/catalog-store-sqlite";
@@ -9,6 +9,7 @@ import {
   getCompatibilityTool,
   getResource,
   listTaxonomyTool,
+  prepareProjectBlueprintTool,
   searchResources,
 } from "./tools";
 
@@ -93,12 +94,13 @@ export function buildServer(c: CatalogDb): McpServer {
     {
       title: "Get resource",
       description:
-        "Layer 2/3/4 progressive fetch: use detail='summary' (default, compact decision card), detail='section' with section name (single H2 block), or detail='full'. Pass software_version (e.g. '14') for tracked major-version deltas. Resolves redirects automatically.",
+        "Layer 2/3/4 progressive fetch: use detail='summary' (default, compact decision card), detail='section' with section name (single H2 block), or detail='full'. Pass software_version or installed_version (e.g. '6.28.0' or '14') for tracked major-version deltas and EOL/upgrade advisories. Resolves redirects automatically.",
       inputSchema: {
         id: z.string(),
         detail: z.enum(["summary", "section", "full"]).optional(),
         section: z.string().optional(),
         software_version: z.string().optional(),
+        installed_version: z.string().optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
@@ -107,6 +109,7 @@ export function buildServer(c: CatalogDb): McpServer {
         detail: args.section ? "section" : (args.detail ?? "summary"),
         section: args.section,
         softwareVersion: args.software_version,
+        installedVersion: args.installed_version,
       });
       return {
         content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
@@ -180,6 +183,34 @@ export function buildServer(c: CatalogDb): McpServer {
         content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
         structuredContent: out,
         isError: "found" in out && out.found === false,
+      };
+    },
+  );
+
+  server.registerTool(
+    "prepare_project_blueprint",
+    {
+      title: "Prepare project blueprint",
+      description:
+        "Deterministic, zero-LLM engineering preparation blueprint: evaluates project description, requirements, languages, deployment target, and constraints against verified catalog records, returning candidate stacks, trade-offs, version constraints, security notes, compatible Agent Skills, MCP servers, and unresolved decisions.",
+      inputSchema: {
+        description: z.string().min(5),
+        requirements: z.array(z.string()).optional(),
+        languages: z.array(z.string()).optional(),
+        deployment: z.string().optional(),
+        constraints: z.array(z.string()).optional(),
+        existing_stack: z.array(z.string()).optional(),
+        include_skills: z.boolean().optional(),
+        include_mcp: z.boolean().optional(),
+        max_candidates_per_layer: z.number().int().min(1).max(5).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = prepareProjectBlueprintTool(c, args);
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
       };
     },
   );

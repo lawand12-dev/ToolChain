@@ -1,6 +1,10 @@
 {
-  "generated_at": "2026-12-01T12:03:47.010Z",
+  "generated_at": "2026-12-01T15:08:37.769Z",
   "recently_verified": [
+    {
+      "id": "mcp:github-mcp-server",
+      "last_verified_at": "2026-12-01"
+    },
     {
       "id": "mcp:microsoft-playwright",
       "last_verified_at": "2026-12-01"
@@ -102,11 +106,19 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:github-actions",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:go",
       "last_verified_at": "2026-12-01"
     },
     {
       "id": "tech:hono",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:kubernetes",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -162,6 +174,10 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:prometheus",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:pydantic-ai",
       "last_verified_at": "2026-12-01"
     },
@@ -175,6 +191,14 @@
     },
     {
       "id": "tech:react",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:react-router",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:redis",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -194,6 +218,10 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:stripe-node",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:supabase",
       "last_verified_at": "2026-12-01"
     },
@@ -203,6 +231,10 @@
     },
     {
       "id": "tech:tanstack-query",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:tanstack-router",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -246,7 +278,15 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:vue",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:zed",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:zustand",
       "last_verified_at": "2026-12-01"
     }
   ],

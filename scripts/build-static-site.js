@@ -20,16 +20,16 @@ const records = JSON.parse(fs.readFileSync(CATALOG, "utf8"));
 
 const CSS = `
 :root{
-  --color-bg:#F4F6F3;--color-surface:#FFFFFF;--color-surface-subtle:#EDF1ED;
-  --color-text:#17231D;--color-text-muted:#526158;--color-border:#D6DED8;
-  --color-border-control:#838F86;--color-action:#176B54;--color-success:#246B45;
-  --color-warning:#805500;--color-danger:#B42318;--color-info:#2859A5;
+  --color-bg:#08090A;--color-surface:#0F1011;--color-surface-subtle:#16181A;
+  --color-text:#F7F8F8;--color-text-muted:#9BA1A6;--color-border:#232629;
+  --color-border-control:#636970;--color-action:#EDEDED;--color-success:#4CC38A;
+  --color-warning:#F0B429;--color-danger:#F87171;--color-info:#7DD3FC;
 }
-@media (prefers-color-scheme:dark){
-  :root{--color-bg:#101713;--color-surface:#18221C;--color-surface-subtle:#222D26;
-  --color-text:#EFF5F0;--color-text-muted:#B7C3BA;--color-border:#39483E;
-  --color-border-control:#7A8B80;--color-action:#65CDA8;--color-success:#6FCC8A;
-  --color-warning:#EBC36B;--color-danger:#F18D88;--color-info:#86B7FF;}
+@media (prefers-color-scheme:light){
+  :root{--color-bg:#FAFAFA;--color-surface:#FFFFFF;--color-surface-subtle:#F2F2F3;
+  --color-text:#171717;--color-text-muted:#52525B;--color-border:#E4E4E7;
+  --color-border-control:#71717A;--color-action:#171717;--color-success:#166534;
+  --color-warning:#854D0E;--color-danger:#B91C1C;--color-info:#1D4ED8;}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--color-bg);color:var(--color-text);
@@ -77,6 +77,7 @@ function renderRecord(r) {
     .join("\n");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon-32x32.png">
 <title>${esc(r.name)} - ToolChain catalog</title>
 <style>${CSS}</style></head><body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -105,6 +106,7 @@ const rows = records
 
 const index = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon-32x32.png">
 <title>ToolChain catalog</title><style>${CSS}</style></head><body>
 <a class="sr-only" href="#main">Skip to content</a>
 <header><h1>ToolChain catalog</h1>
@@ -121,6 +123,15 @@ function filter(v){v=v.toLowerCase();document.querySelectorAll('#results tbody t
 
 fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_DIR, { recursive: true });
+if (fs.existsSync("assets/brand/favicon-32x32.png")) {
+  fs.copyFileSync("assets/brand/favicon-32x32.png", path.join(OUT_DIR, "favicon-32x32.png"));
+}
+if (fs.existsSync("assets/brand/logo-horizontal-dark.png")) {
+  fs.copyFileSync(
+    "assets/brand/logo-horizontal-dark.png",
+    path.join(OUT_DIR, "logo-horizontal-dark.png"),
+  );
+}
 fs.writeFileSync(path.join(OUT_DIR, "index.html"), index);
 for (const r of records) {
   fs.writeFileSync(path.join(OUT_DIR, `${fileSlugForId(r.id)}.html`), renderRecord(r));

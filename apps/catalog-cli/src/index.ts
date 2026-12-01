@@ -1,15 +1,25 @@
 #!/usr/bin/env node
+/** `catalog` CLI v2.0.0. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { compareResources } from "@toolchain/catalog-core";
+import {
+  checkVersionStatus,
+  compareResources,
+  formatBlueprintMarkdown,
+  prepareProjectBlueprint,
+} from "@toolchain/catalog-core";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import {
   allRecords,
+  getCompatibilityEdges,
   openCatalog,
+  resolveRedirectId,
   searchCatalog,
   getResource as storeGet,
+  getCollection as storeGetCollection,
+  listCollections as storeListCollections,
+  listTaxonomy as storeListTaxonomy,
 } from "@toolchain/catalog-store-sqlite";
-/** `catalog` CLI. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { Command } from "commander";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, saveChoice } from "./choices";
@@ -18,90 +28,361 @@ const DB = process.env["CATALOG_DB"] ?? "generated/catalog.sqlite";
 
 function db(): CatalogDb {
   if (!existsSync(DB)) {
-    console.error(`No catalog at ${DB}. Run \`catalog build\` first.`);
+    process.stderr.write(`No catalog at ${DB}. Run \`npm run build:catalog\` first.\n`);
     process.exit(1);
   }
   return openCatalog(DB);
 }
 
+function out(text: string): void {
+  process.stdout.write(`${text}\n`);
+}
+
 const program = new Command();
-program.name("catalog").description("Evidence-first engineering-tool catalog").version("0.1.0");
+program
+  .name("catalog")
+  .description("ToolChain v2.0.0: evidence-first engineering knowledge & project preparation CLI")
+  .version("2.0.0");
 
 program
   .command("search")
+  .description("Search verified catalog resources with hard pre-filters")
   .argument("[query...]")
-  .option("-k, --kind <kind...>")
-  .option("-c, --categories <categories...>")
-  .option("-n, --limit <n>", "max results", "5")
-  .action((query: string[], opts: { kind?: string[]; categories?: string[]; limit: string }) => {
+  .option("-k, --kind <kind...>", "Filter by canonical resource kind(s)")
+  .option("--category <slug>", "Filter by primary category slug")
+  .option("--subcategory <slug>", "Filter by subcategory slug")
+  .option("-c, --categories <categories...>", "Filter by categories")
+  .option("-t, --tag <tags...>", "Filter by controlled tag(s)")
+  .option("--license <spdx>", "Filter by SPDX license identifier")
+  .option("--compatible-with <id>", "Filter to resources with a compatibility edge to ID")
+  .option("-n, --limit <n>", "Max results (1-20)", "8")
+  .option("--format <fmt>", "Output format: json | human", "json")
+  .action(
+    (
+      query: string[],
+      opts: {
+        kind?: string[];
+        category?: string;
+        subcategory?: string;
+        categories?: string[];
+        tag?: string[];
+        license?: string;
+        compatibleWith?: string;
+        limit: string;
+        format: string;
+      },
+    ) => {
+      const c = db();
+      const results = searchCatalog(c, {
+        query: query.join(" "),
+        kind: opts.kind as never,
+        category: opts.category,
+        subcategory: opts.subcategory,
+        categories: opts.categories,
+        tags: opts.tag,
+        licenseSpdx: opts.license,
+        compatibleWith: opts.compatibleWith,
+        limit: Math.min(20, Math.max(1, Number(opts.limit) || 8)),
+      });
+      if (opts.format === "human") {
+        if (results.length === 0) {
+          out("No matching resources found.");
+        } else {
+          for (const r of results) {
+            const ver = r.record.versions?.latest_stable ?? "unknown";
+            const lic = r.record.license?.spdx ?? "unknown";
+            out(`${r.record.name} (${r.record.id})  [v${ver} | ${lic} | ${r.record.kind}]`);
+            out(`  ${r.record.summary}`);
+            if (r.fit.matched.length > 0) out(`  Matched: ${r.fit.matched.join("; ")}`);
+          }
+        }
+      } else {
+        for (const r of results) {
+          out(
+            JSON.stringify({
+              id: r.record.id,
+              kind: r.record.kind,
+              name: r.record.name,
+              latest_stable: r.record.versions?.latest_stable ?? null,
+              license_spdx: r.record.license?.spdx ?? null,
+              match_reasons: r.fit.matched,
+              matched_fields: r.fit.matchedFields,
+            }),
+          );
+        }
+      }
+      c.db.close();
+    },
+  );
+
+program
+  .command("get")
+  .description("Inspect a canonical resource by ID (resolves redirects automatically)")
+  .argument("<id>")
+  .option("--summary", "Output concise Layer 2 decision summary instead of full record")
+  .option("--installed <ver>", "Compare an installed version against tracked majors and EOL status")
+  .action((id: string, opts: { summary?: boolean; installed?: string }) => {
     const c = db();
-    const results = searchCatalog(c, {
-      query: query.join(" "),
-      kind: opts.kind as never,
-      categories: opts.categories,
-      limit: Number(opts.limit),
-    });
-    for (const r of results)
-      console.log(
-        JSON.stringify({
-          id: r.record.id,
-          kind: r.record.kind,
-          name: r.record.name,
-          match_reasons: r.fit.matched,
-          matched_fields: r.fit.matchedFields,
-        }),
+    const { canonicalId, redirectedFrom } = resolveRedirectId(c, id);
+    const r = storeGet(c, canonicalId);
+    if (!r) {
+      out(`not found: ${id}`);
+      c.db.close();
+      process.exitCode = 1;
+      return;
+    }
+    const versionCheck = opts.installed ? checkVersionStatus(r, opts.installed) : null;
+    if (opts.summary) {
+      out(
+        JSON.stringify(
+          {
+            id: r.id,
+            resolved_from: redirectedFrom,
+            name: r.name,
+            kind: r.kind,
+            primary_category: r.primary_category ?? null,
+            subcategory: r.subcategory ?? null,
+            summary: r.summary,
+            latest_stable: r.versions?.latest_stable ?? null,
+            recommended_version: r.versions?.recommended_version ?? null,
+            license: r.license ?? null,
+            pricing: r.pricing ?? null,
+            links: r.links,
+            unknowns: r.unknowns ?? [],
+            version_check: versionCheck,
+          },
+          null,
+          2,
+        ),
       );
+    } else {
+      out(
+        JSON.stringify(
+          versionCheck
+            ? { resolved_from: redirectedFrom, version_check: versionCheck, resource: r }
+            : r,
+          null,
+          2,
+        ),
+      );
+    }
     c.db.close();
   });
 
 program
-  .command("get")
+  .command("version")
+  .description("Check latest, recommended, LTS, and migration status for a resource")
   .argument("<id>")
-  .action((id: string) => {
+  .option("-i, --installed <ver>", "Project-installed version to evaluate (e.g. 6.28.0)")
+  .option("--format <fmt>", "Output format: json | human", "human")
+  .action((id: string, opts: { installed?: string; format: string }) => {
     const c = db();
-    const r = storeGet(c, id);
-    console.log(r ? JSON.stringify(r, null, 2) : `not found: ${id}`);
+    const { canonicalId } = resolveRedirectId(c, id);
+    const r = storeGet(c, canonicalId);
     c.db.close();
+    if (!r) {
+      out(`not found: ${id}`);
+      process.exitCode = 1;
+      return;
+    }
+    const report = checkVersionStatus(r, opts.installed);
+    if (opts.format === "json") {
+      out(JSON.stringify(report, null, 2));
+      return;
+    }
+    out(`${report.name} (${report.resource_id})`);
+    out(`  Latest stable:       ${report.latest_stable ?? "unknown"}`);
+    if (report.recommended_version) out(`  Recommended:         ${report.recommended_version}`);
+    if (report.lts) out(`  LTS:                 ${report.lts}`);
+    if (report.minimum_supported) out(`  Minimum supported:   ${report.minimum_supported}`);
+    if (report.installed_version) {
+      out(`  Installed:           ${report.installed_version} (${report.installed_status})`);
+    }
+    out(`  Advisory:            ${report.advisory}`);
+    if (report.migration_url) out(`  Migration guide:     ${report.migration_url}`);
+    if (report.docs_url) out(`  Official docs:       ${report.docs_url}`);
+    out(`  Verified:            ${report.last_verified_at}`);
   });
+
 program
   .command("compare")
+  .description("Compare 2 to 5 resources side by side without declaring a winner")
   .argument("<ids...>")
   .action((ids: string[]) => {
     const c = db();
-    console.log(JSON.stringify(compareResources(allRecords(c), ids.slice(0, 5)), null, 2));
+    const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
+    out(JSON.stringify(compareResources(allRecords(c), resolved.slice(0, 5)), null, 2));
     c.db.close();
   });
+
+program
+  .command("compat")
+  .description("Inspect verified outgoing and incoming compatibility edges for a resource")
+  .argument("<id>")
+  .option("--target <id>", "Filter edges to a specific target resource ID")
+  .option(
+    "--relation <rel...>",
+    "Filter by relation type (works_with, alternative_to, requires, ...)",
+  )
+  .action((id: string, opts: { target?: string; relation?: string[] }) => {
+    const c = db();
+    const { canonicalId, redirectedFrom } = resolveRedirectId(c, id);
+    const r = storeGet(c, canonicalId);
+    if (!r) {
+      out(`not found: ${id}`);
+      c.db.close();
+      process.exitCode = 1;
+      return;
+    }
+    const edges = getCompatibilityEdges(c, canonicalId, {
+      targetId: opts.target ? resolveRedirectId(c, opts.target).canonicalId : undefined,
+      relation: opts.relation,
+    });
+    out(JSON.stringify({ id: canonicalId, resolved_from: redirectedFrom, edges }, null, 2));
+    c.db.close();
+  });
+
+program
+  .command("taxonomy")
+  .description("List top-level engineering categories, subcategories, and live resource counts")
+  .option("--category <slug>", "Inspect one category slug")
+  .option("--format <fmt>", "Output format: json | human", "human")
+  .action((opts: { category?: string; format: string }) => {
+    const c = db();
+    const tax = storeListTaxonomy(c);
+    const records = allRecords(c);
+    c.db.close();
+    const filtered = opts.category
+      ? tax.filter((t) => t.slug.toLowerCase() === opts.category?.toLowerCase())
+      : tax;
+    const summary = filtered.map((cat) => {
+      const catRecs = records.filter((r) => r.primary_category === cat.slug);
+      return {
+        slug: cat.slug,
+        label: cat.label,
+        count: catRecs.length,
+        subcategories: cat.subcategories.map((s) => ({
+          slug: s.slug,
+          label: s.label,
+          count: catRecs.filter((r) => r.subcategory === s.slug).length,
+        })),
+      };
+    });
+    if (opts.format === "json") {
+      out(JSON.stringify({ total_resources: records.length, categories: summary }, null, 2));
+      return;
+    }
+    out(`ToolChain Taxonomy (${records.length} verified resources)`);
+    for (const cat of summary) {
+      out(`\n${cat.label} (${cat.slug}) - ${cat.count} resources`);
+      for (const sub of cat.subcategories.filter((s) => s.count > 0)) {
+        out(`  - ${sub.label} (${sub.slug}): ${sub.count}`);
+      }
+    }
+  });
+
+program
+  .command("collections")
+  .alias("stacks")
+  .description("List curated reference stacks or inspect one collection by slug")
+  .argument("[slug]")
+  .action((slug?: string) => {
+    const c = db();
+    if (!slug) {
+      out(JSON.stringify(storeListCollections(c), null, 2));
+      c.db.close();
+      return;
+    }
+    const col = storeGetCollection(c, slug);
+    out(col ? JSON.stringify(col, null, 2) : `collection not found: ${slug}`);
+    c.db.close();
+  });
+
+program
+  .command("prepare")
+  .alias("blueprint")
+  .description("Generate a deterministic, zero-LLM engineering preparation blueprint")
+  .argument("<description...>")
+  .option("-l, --lang <languages...>", "Preferred programming languages (e.g. TypeScript Python)")
+  .option("-d, --deploy <target>", "Deployment target (self-hosted, cloud, edge, kubernetes)")
+  .option("-r, --req <requirements...>", "Explicit project requirements")
+  .option(
+    "--constraint <constraints...>",
+    "Hard constraints (open-source-only, permissive-license, self-hosted)",
+  )
+  .option("--existing <ids...>", "Existing stack resource IDs or names")
+  .option("--no-skills", "Exclude Agent Skills recommendations")
+  .option("--no-mcp", "Exclude MCP server recommendations")
+  .option("--format <fmt>", "Output format: md | json", "md")
+  .action(
+    (
+      description: string[],
+      opts: {
+        lang?: string[];
+        deploy?: string;
+        req?: string[];
+        constraint?: string[];
+        existing?: string[];
+        skills: boolean;
+        mcp: boolean;
+        format: string;
+      },
+    ) => {
+      const c = db();
+      const records = allRecords(c);
+      const collections = storeListCollections(c);
+      c.db.close();
+      const bp = prepareProjectBlueprint(records, collections, {
+        description: description.join(" "),
+        languages: opts.lang,
+        deployment: opts.deploy,
+        requirements: opts.req,
+        constraints: opts.constraint,
+        existing_stack: opts.existing,
+        include_skills: opts.skills,
+        include_mcp: opts.mcp,
+      });
+      out(opts.format === "json" ? JSON.stringify(bp, null, 2) : formatBlueprintMarkdown(bp));
+    },
+  );
+
 program
   .command("section")
+  .description("Fetch one named H2 documentation section from a resource")
   .argument("<id>")
   .argument("<name>")
   .action((id: string, name: string) => {
     const c = db();
-    const r = storeGet(c, id);
+    const { canonicalId } = resolveRedirectId(c, id);
+    const r = storeGet(c, canonicalId);
     const s = (r?._sections ?? []).find((x) => x.name.toLowerCase() === name.toLowerCase());
-    console.log(s?.body ?? `no section "${name}"`);
+    out(s?.body ?? `no section "${name}"`);
     c.db.close();
   });
+
 program
   .command("sections")
+  .description("List available H2 documentation sections for a resource")
   .argument("<id>")
   .action((id: string) => {
     const c = db();
-    const r = storeGet(c, id);
-    for (const s of r?._sections ?? []) console.log(s.name);
+    const { canonicalId } = resolveRedirectId(c, id);
+    const r = storeGet(c, canonicalId);
+    for (const s of r?._sections ?? []) out(s.name);
     c.db.close();
   });
 
 program
   .command("build")
-  .description("Build catalog JSON + SQLite + site-data")
+  .description("Build catalog JSON + SQLite + indexes")
   .action(() => {
     execFileSync("npx", ["tsx", "scripts/build-catalog.ts"], { stdio: "inherit" });
     execFileSync("npx", ["tsx", "scripts/build-sqlite.mjs"], { stdio: "inherit" });
   });
+
 program
   .command("validate")
-  .description("Validate entries + reference integrity")
+  .description("Validate entries + taxonomy + reference integrity + prompt-injection checks")
   .action(() => {
     execFileSync("npx", ["tsx", "scripts/build-catalog.ts"], { stdio: "inherit" });
     execFileSync("npx", ["tsx", "scripts/validate-references.ts"], { stdio: "inherit" });
@@ -112,19 +393,21 @@ program
   .alias("browse")
   .description("(see apps/catalog-web) serve the local browser UI")
   .action(() => {
-    console.log("Run `npm run dev --workspace=@toolchain/catalog-web`.");
+    out(
+      "Run `npm run dev --workspace=@toolchain/catalog-web` or `npm run serve --workspace=@toolchain/catalog-web`.",
+    );
   });
 
 program
   .command("choices")
-  .description("List saved local project choices + change alerts")
+  .description("List saved local project choices + evidence change alerts")
   .action(() => {
     const choices = loadChoices();
     const c = db();
     const recs = allRecords(c);
     const currentEvidence = new Map(recs.map((r) => [r.id, (r.evidence ?? []).map((e) => e.id)]));
     const lifecycle = new Map(recs.map((r) => [r.id, r.lifecycle.status]));
-    console.log(
+    out(
       JSON.stringify({ choices, alerts: alertsFor(choices, currentEvidence, lifecycle) }, null, 2),
     );
     c.db.close();
@@ -132,6 +415,7 @@ program
 
 program
   .command("choose")
+  .description("Record a local engineering architecture choice")
   .requiredOption("--resource <id>")
   .requiredOption("--project <name>")
   .option("--rationale <text>", "", "")
@@ -148,11 +432,12 @@ program
       id?: string;
     }) => {
       const c = db();
-      const rec = storeGet(c, opts.resource);
+      const { canonicalId } = resolveRedirectId(c, opts.resource);
+      const rec = storeGet(c, canonicalId);
       c.db.close();
       const choice: CatalogChoice = {
-        id: opts.id ?? `${opts.project}-${opts.resource}`,
-        resource_id: opts.resource,
+        id: opts.id ?? `${opts.project}-${canonicalId}`,
+        resource_id: canonicalId,
         project: opts.project,
         rationale: opts.rationale,
         constraints: opts.constraint,
@@ -161,19 +446,20 @@ program
         cited_evidence_ids: (rec?.evidence ?? []).map((e) => e.id),
       };
       saveChoice(choice);
-      console.log(`saved choice ${choice.id}`);
+      out(`saved choice ${choice.id}`);
     },
   );
 
 program
   .command("unsave")
+  .description("Remove a saved local project choice")
   .argument("<id>")
   .action((id: string) => {
     removeChoice(id);
-    console.log(`removed ${id}`);
+    out(`removed ${id}`);
   });
 
 program.parseAsync(process.argv).catch((e) => {
-  console.error(e instanceof Error ? e.message : String(e));
+  process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
   process.exit(1);
 });

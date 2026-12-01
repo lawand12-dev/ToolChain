@@ -4,7 +4,7 @@
  * Usage: npx tsx scripts/validate-entry.ts <path-to-entry.md>
  */
 import { existsSync, readFileSync } from "node:fs";
-import { validateResource } from "@toolchain/catalog-schema";
+import { validateResource, validateResourceV2 } from "@toolchain/catalog-schema";
 import yaml from "js-yaml";
 
 const filePath = process.argv[2];
@@ -32,7 +32,11 @@ try {
   process.exit(1);
 }
 
-const { valid, errors } = validateResource(frontmatter);
+const isV2 =
+  typeof frontmatter === "object" &&
+  frontmatter !== null &&
+  (frontmatter as Record<string, unknown>)["schema_version"] === "2.0.0";
+const { valid, errors } = isV2 ? validateResourceV2(frontmatter) : validateResource(frontmatter);
 if (valid) {
   console.log(`✓ ${filePath} is valid against the schema`);
   process.exit(0);

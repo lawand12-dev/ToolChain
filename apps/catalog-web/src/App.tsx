@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes } from "react-router";
+import { BrandLogo } from "./components/BrandLogo";
 import { QuickJumpModal } from "./components/QuickJumpModal";
 import { BrowsePage } from "./pages/BrowsePage";
 import { ChoicesPage } from "./pages/ChoicesPage";
@@ -8,6 +9,7 @@ import { ComparePage } from "./pages/ComparePage";
 import { DetailPage } from "./pages/DetailPage";
 import { DocsPage } from "./pages/DocsPage";
 import { LandingPage } from "./pages/LandingPage";
+import { PreparePage } from "./pages/PreparePage";
 
 type ThemeMode = "light" | "dark";
 
@@ -18,13 +20,7 @@ function readInitialTheme(): ThemeMode {
   } catch {
     // ignore storage errors
   }
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-color-scheme: dark)").matches
-  ) {
-    return "dark";
-  }
-  return "light";
+  return "dark";
 }
 
 export function App() {
@@ -77,51 +73,39 @@ export function App() {
   }, [menuOpen]);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+    `inline-flex min-h-[44px] items-center rounded-md px-2.5 py-2 text-sm transition-colors duration-150 ${
       isActive
-        ? "bg-[var(--color-surface-subtle)] text-[var(--color-action)]"
-        : "text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)]"
+        ? "bg-[var(--color-surface-subtle)] font-medium text-[var(--color-text)]"
+        : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
     }`;
 
   return (
     <div className="flex min-h-screen flex-col">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[var(--color-action)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--color-on-action)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-[var(--color-action)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--color-on-action)]"
       >
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-20 border-b border-[var(--color-border)] bg-[var(--color-surface)]">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-2 sm:px-6">
-          <div className="flex items-center gap-3">
+      {/* Single surface with subtle backdrop blur (within R-10 dose cap) */}
+      <header className="sticky top-0 z-20 border-b border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
+          <div className="flex items-center gap-5">
             <Link
               to="/"
-              className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[var(--color-text)]"
+              aria-label="ToolChain home"
+              className="inline-flex min-h-[44px] items-center gap-2.5"
             >
-              <svg
-                aria-hidden="true"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="shrink-0 text-[var(--color-action)]"
-              >
-                <rect x="3" y="3" width="18" height="18" rx="4" />
-                <path d="M8 9h8M12 9v7" />
-              </svg>
-              <span>ToolChain</span>
-              <span className="hidden font-mono text-xs font-normal text-[var(--color-text-muted)] sm:inline">
-                toolchain.run
-              </span>
+              <BrandLogo theme={theme} variant="horizontal" className="h-7 w-auto" />
             </Link>
-            <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+
+            <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 lg:flex">
               <NavLink to="/browse" className={navLinkClass}>
                 Browse
+              </NavLink>
+              <NavLink to="/prepare" className={navLinkClass}>
+                Prepare
               </NavLink>
               <NavLink to="/compare" className={navLinkClass}>
                 Compare
@@ -143,7 +127,7 @@ export function App() {
               type="button"
               onClick={() => setJumpOpen(true)}
               aria-label="Open quick jump search"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface-subtle)] px-3 py-2 text-xs font-medium text-[var(--color-text)] transition-colors duration-150 hover:bg-[var(--color-surface)]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs text-[var(--color-text-muted)] transition-colors duration-150 hover:border-[var(--color-border-control)] hover:text-[var(--color-text)]"
             >
               <svg
                 aria-hidden="true"
@@ -152,15 +136,15 @@ export function App() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
               </svg>
-              <span className="hidden sm:inline">Quick jump</span>
-              <kbd className="hidden rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] md:inline">
+              <span className="hidden sm:inline">Search</span>
+              <kbd className="hidden rounded border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] md:inline">
                 /
               </kbd>
             </button>
@@ -169,7 +153,7 @@ export function App() {
               href="https://github.com/lawand12-dev/ToolChain"
               target="_blank"
               rel="noreferrer"
-              className="hidden min-h-[44px] items-center rounded-lg px-2.5 text-sm text-[var(--color-text-muted)] transition-colors duration-150 hover:text-[var(--color-text)] sm:inline-flex"
+              className="hidden min-h-[44px] items-center rounded-md px-2.5 text-xs font-medium text-[var(--color-text-muted)] transition-colors duration-150 hover:text-[var(--color-text)] sm:inline-flex"
             >
               GitHub
             </a>
@@ -178,13 +162,13 @@ export function App() {
               type="button"
               onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-text)] transition-colors duration-150 hover:bg-[var(--color-surface-subtle)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition-colors duration-150 hover:border-[var(--color-border-control)] hover:bg-[var(--color-surface-subtle)]"
             >
               {theme === "dark" ? (
                 <svg
                   aria-hidden="true"
-                  width="15"
-                  height="15"
+                  width="14"
+                  height="14"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -198,8 +182,8 @@ export function App() {
               ) : (
                 <svg
                   aria-hidden="true"
-                  width="15"
-                  height="15"
+                  width="14"
+                  height="14"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -219,12 +203,12 @@ export function App() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               onClick={() => setMenuOpen((o) => !o)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-text)] transition-colors duration-150 hover:bg-[var(--color-surface-subtle)] lg:hidden"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition-colors duration-150 hover:border-[var(--color-border-control)] lg:hidden"
             >
               <svg
                 aria-hidden="true"
-                width="15"
-                height="15"
+                width="14"
+                height="14"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -246,11 +230,14 @@ export function App() {
           <nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            className="border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 lg:hidden"
+            className="border-t border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2 lg:hidden"
           >
             <div className="flex flex-col gap-1">
               <NavLink to="/browse" className={navLinkClass} onClick={() => setMenuOpen(false)}>
                 Browse catalog
+              </NavLink>
+              <NavLink to="/prepare" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+                Prepare blueprint
               </NavLink>
               <NavLink to="/compare" className={navLinkClass} onClick={() => setMenuOpen(false)}>
                 Compare resources
@@ -272,7 +259,7 @@ export function App() {
                 href="https://github.com/lawand12-dev/ToolChain"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm text-[var(--color-action)]"
+                className="inline-flex min-h-[44px] items-center rounded-md px-2.5 py-2 text-sm text-[var(--color-text)] underline underline-offset-4"
               >
                 GitHub repository
               </a>
@@ -283,34 +270,35 @@ export function App() {
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 sm:py-8"
+        className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-6 sm:px-6 sm:py-10"
       >
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route path="/" element={<LandingPage theme={theme} />} />
           <Route path="/browse" element={<BrowsePage />} />
+          <Route path="/prepare" element={<PreparePage />} />
           <Route path="/compare" element={<ComparePage />} />
           <Route path="/collections" element={<CollectionsPage />} />
           <Route path="/choices" element={<ChoicesPage />} />
-          <Route path="/docs" element={<DocsPage />} />
+          <Route path="/docs" element={<DocsPage theme={theme} />} />
           <Route path="/resources/:id" element={<DetailPage />} />
           <Route
             path="*"
             element={
-              <section className="space-y-3 py-8">
-                <h1 className="text-xl font-semibold">Page not found</h1>
+              <section className="space-y-3 py-10">
+                <h1 className="text-xl font-medium">Page not found</h1>
                 <p className="text-sm text-[var(--color-text-muted)]">
                   The requested catalog route does not exist.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
                     to="/"
-                    className="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--color-action)] px-4 py-2 text-sm font-medium text-[var(--color-on-action)]"
+                    className="inline-flex min-h-[44px] items-center rounded-md bg-[var(--color-action)] px-4 py-2 text-sm font-medium text-[var(--color-on-action)]"
                   >
-                    Go to toolchain.run home
+                    Return to toolchain.run
                   </Link>
                   <Link
                     to="/browse"
-                    className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--color-border-control)] px-4 py-2 text-sm font-medium text-[var(--color-text)]"
+                    className="inline-flex min-h-[44px] items-center rounded-md border border-[var(--color-border-control)] px-4 py-2 text-sm font-medium text-[var(--color-text)]"
                   >
                     Browse catalog
                   </Link>
@@ -321,44 +309,50 @@ export function App() {
         </Routes>
       </main>
 
-      <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)]">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 text-xs text-[var(--color-text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="space-y-1">
-            <p className="font-medium text-[var(--color-text)]">
-              ToolChain (toolchain.run) · Schema v2.0.0 · Local-first &amp; read-only
-            </p>
-            <p>
-              No user accounts, no LLM in the query path, no aggregate ratings, no third-party code
-              execution.
-            </p>
+      <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg)]">
+        <div className="mx-auto flex max-w-[1360px] flex-col gap-5 px-4 py-8 text-xs text-[var(--color-text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex items-center gap-3">
+            <BrandLogo theme={theme} variant="mark" className="h-7 w-7" />
+            <div className="space-y-0.5">
+              <p className="font-medium text-[var(--color-text)]">
+                ToolChain · toolchain.run · Schema v2.0.0
+              </p>
+              <p>
+                Open-source, local-first, zero-LLM query path, zero user accounts, zero fabricated
+                scores.
+              </p>
+            </div>
           </div>
           <nav
             aria-label="Machine exports and documentation"
-            className="flex flex-wrap gap-x-4 gap-y-2"
+            className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs"
           >
-            <Link to="/docs" className="text-[var(--color-action)] hover:underline">
-              Docs &amp; MCP
+            <Link to="/prepare" className="text-[var(--color-text)] hover:underline">
+              /prepare
             </Link>
-            <a href="/llms.txt" className="text-[var(--color-action)] hover:underline">
-              llms.txt
+            <Link to="/docs" className="text-[var(--color-text)] hover:underline">
+              /docs
+            </Link>
+            <a href="/llms.txt" className="text-[var(--color-text)] hover:underline">
+              /llms.txt
             </a>
             <a
               href="/downloads/latest/catalog.sqlite"
-              className="text-[var(--color-action)] hover:underline"
+              className="text-[var(--color-text)] hover:underline"
             >
               catalog.sqlite
             </a>
-            <a href="/catalog.json" className="text-[var(--color-action)] hover:underline">
+            <a href="/catalog.json" className="text-[var(--color-text)] hover:underline">
               catalog.json
             </a>
-            <a href="/server.json" className="text-[var(--color-action)] hover:underline">
+            <a href="/server.json" className="text-[var(--color-text)] hover:underline">
               server.json
             </a>
             <a
               href="https://github.com/lawand12-dev/ToolChain"
               target="_blank"
               rel="noreferrer"
-              className="text-[var(--color-action)] hover:underline"
+              className="text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:underline"
             >
               MIT / CC-BY-4.0
             </a>

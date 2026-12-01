@@ -1,4 +1,9 @@
-import { compareResources } from "@toolchain/catalog-core";
+import type { BlueprintRequest } from "@toolchain/catalog-core";
+import {
+  checkVersionStatus,
+  compareResources,
+  prepareProjectBlueprint,
+} from "@toolchain/catalog-core";
 import type { Kind } from "@toolchain/catalog-schema";
 import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
@@ -30,6 +35,7 @@ export type GetResourceOpts = {
   detail?: "summary" | "section" | "full";
   section?: string;
   softwareVersion?: string;
+  installedVersion?: string;
 };
 
 /** Layer 0: Discover top-level categories, subcategories, resource counts, and kinds. */
@@ -116,12 +122,16 @@ export function getResource(c: CatalogDb, id: string, sectionOrOpts?: string | G
   if (!rec) return { found: false as const, id, error: `not found: ${id}` };
 
   const availableSections = (rec._sections ?? []).map((s) => s.name);
-  const versionDelta = opts.softwareVersion
+  const queriedVersion = opts.installedVersion ?? opts.softwareVersion;
+  const versionDelta = queriedVersion
     ? getVersionSnapshot(
         c,
         rec.id,
-        opts.softwareVersion.replace(/^v/i, "").split(".")[0] ?? opts.softwareVersion,
+        queriedVersion.replace(/^v/i, "").split(".")[0] ?? queriedVersion,
       )
+    : null;
+  const versionCheck = opts.installedVersion
+    ? checkVersionStatus(rec, opts.installedVersion)
     : null;
 
   const baseMeta = {
@@ -130,10 +140,24 @@ export function getResource(c: CatalogDb, id: string, sectionOrOpts?: string | G
     resolved_from: redirectedFrom,
     record_revision: rec.record_revision ?? 1,
     latest_stable: rec.versions?.latest_stable ?? null,
+    recommended_version: rec.versions?.recommended_version ?? null,
+    minimum_supported: rec.versions?.minimum_supported ?? null,
+    lts: rec.versions?.lts ?? null,
     software_status: rec.software_status?.state ?? rec.lifecycle.status,
     verification_status: rec.verification?.status ?? "unknown",
     last_verified_at: rec.verification?.last_verified_at ?? rec.lifecycle.checked_at,
     content_trust: "reviewed_catalog_record" as const,
+    version_check: versionCheck
+      ? {
+          installed_version: versionCheck.installed_version,
+          installed_major: versionCheck.installed_major,
+          installed_status: versionCheck.installed_status,
+          upgrade_recommended: versionCheck.upgrade_recommended,
+          migration_url: versionCheck.migration_url,
+          docs_url: versionCheck.docs_url,
+          advisory: versionCheck.advisory,
+        }
+      : null,
     version_snapshot: versionDelta
       ? {
           applies_to_major: versionDelta.applies_to_major,
@@ -250,4 +274,11 @@ export function getCollectionTool(c: CatalogDb, slug?: string) {
     };
   });
   return { found: true as const, collection: { ...col, members } };
+}
+
+/** Deterministic project preparation blueprint across architecture layers, skills, and MCP servers. */
+export function prepareProjectBlueprintTool(c: CatalogDb, request: BlueprintRequest) {
+  const records = allRecords(c);
+  const collections = storeListCollections(c);
+  return prepareProjectBlueprint(records, collections, request);
 }
