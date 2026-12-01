@@ -46,7 +46,9 @@ React Router v8 line.
    | jsdom                              | 31.0.1  |
    | `@types/node`                      | 26.6.11 |
 
-   `@modelcontextprotocol/sdk` remains at 1.32.2 (current) and Zod remains at 4.6.7 (current).
+   `@modelcontextprotocol/sdk` remains pinned at 1.32.2; the later MCP SDK/protocol
+   audit is recorded in [the MCP support ADR](20261201-mcp-sdk-protocol-support.md).
+   Zod remains at 4.6.7, verified 2026-12-01.
 
 3. **Move the web app to `react-router` v8.** `react-router-dom` stops at v7; v8 exposes the DOM
    routers and hooks from the `react-router` package.

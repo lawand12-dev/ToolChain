@@ -28,7 +28,7 @@ Report paired differences and examples, not just aggregate success. There is no 
 
 ## 15. Open decisions for implementation
 
-1. Pin the official `@modelcontextprotocol/sdk` v1.32.2 release and validate the negotiated protocol revision; the published spec page checked in research was labeled `2026-07-28`, but currentness should be checked again at implementation.
+1. Migrate to the official MCP TypeScript SDK v2 and validate protocol revision `2026-07-28` before public release; see the [MCP SDK support ADR](../../adr/20261201-mcp-sdk-protocol-support.md).
 2. Confirm the SQLite Node driver and packaging behavior on Windows/macOS/Linux. The architecture depends on FTS5 availability in the shipped binary.
 3. Choose the 30–60 seed records based on actual developer tasks and domain reviewer availability, not broad category quotas.
 4. Confirm source-content retention and licenses before storing excerpts; URLs and derived facts should be preferred over copied docs.
