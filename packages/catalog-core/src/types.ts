@@ -1,4 +1,4 @@
-import type { CatalogRecord, Kind } from "@ai-agents/catalog-schema";
+import type { CatalogRecord, Kind } from "@toolchain/catalog-schema";
 
 export type { CatalogRecord, Kind };
 

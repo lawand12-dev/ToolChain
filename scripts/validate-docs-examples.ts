@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /** Validate schema-shaped ```json examples in docs against resource.schema.json. */
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { validateResource } from "@ai-agents/catalog-schema";
+import { validateResource } from "@toolchain/catalog-schema";
 
 const DOCS = "docs";
 let bad = 0;

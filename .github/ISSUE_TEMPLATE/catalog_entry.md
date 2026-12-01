@@ -1,4 +1,5 @@
 ---
+
 name: New Catalog Entry
 about: Propose a new tool/resource for the catalog
 title: "[CATALOG] Add <tool-name>"

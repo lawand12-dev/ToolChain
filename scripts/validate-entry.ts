@@ -4,7 +4,7 @@
  * Usage: npx tsx scripts/validate-entry.ts <path-to-entry.md>
  */
 import { existsSync, readFileSync } from "node:fs";
-import { validateResource } from "@ai-agents/catalog-schema";
+import { validateResource } from "@toolchain/catalog-schema";
 import yaml from "js-yaml";
 
 const filePath = process.argv[2];

@@ -1,4 +1,5 @@
 ---
+
 name: Bug Report
 about: Report a bug in the catalog system
 title: "[BUG] <short description>"

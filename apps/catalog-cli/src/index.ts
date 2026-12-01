@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { compareResources } from "@ai-agents/catalog-core";
+import { compareResources } from "@toolchain/catalog-core";
+import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import {
   allRecords,
   openCatalog,
   searchCatalog,
   getResource as storeGet,
-} from "@ai-agents/catalog-store-sqlite";
-import type { CatalogDb } from "@ai-agents/catalog-store-sqlite";
+} from "@toolchain/catalog-store-sqlite";
 /** `catalog` CLI. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { Command } from "commander";
-import { alertsFor, loadChoices, removeChoice, saveChoice } from "./choices";
 import type { CatalogChoice } from "./choices";
+import { alertsFor, loadChoices, removeChoice, saveChoice } from "./choices";
 
 const DB = process.env["CATALOG_DB"] ?? "generated/catalog.sqlite";
 
@@ -112,7 +112,7 @@ program
   .alias("browse")
   .description("(see apps/catalog-web) serve the local browser UI")
   .action(() => {
-    console.log("Run `npm run dev --workspace=@ai-agents/catalog-web`.");
+    console.log("Run `npm run dev --workspace=@toolchain/catalog-web`.");
   });
 
 program

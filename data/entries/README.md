@@ -6,4 +6,4 @@ Kind directories (`KIND_DIRECTORIES`): `languages/`, `frameworks/`, `libraries/`
 
 Subfolders: `languages/`, `frameworks/`, `libraries/`, `tools/`, `mcp-servers/`, `skills/`, `repositories/`, `stack-recipes/`, `plugins/`. Two forms: single-file or folder `_index.md` + numbered sections. `templates/` excluded.
 
-Each file: YAML frontmatter (validated by `@ai-agents/catalog-schema`) + Markdown body. Evidence attached to the claim; unknowns explicit.
+Each file: YAML frontmatter (validated by `@toolchain/catalog-schema`) + Markdown body. Evidence attached to the claim; unknowns explicit.

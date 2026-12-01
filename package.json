@@ -1,9 +1,21 @@
 {
-  "name": "ai-agents",
+  "name": "toolchain",
   "private": true,
   "description": "Evidence-first field guide to engineering tools.",
   "version": "0.1.0",
-  "workspaces": ["apps/*", "packages/*"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lawand12-dev/ToolChain.git"
+  },
+  "homepage": "https://github.com/lawand12-dev/ToolChain#readme",
+  "bugs": {
+    "url": "https://github.com/lawand12-dev/ToolChain/issues"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "format": "biome format --write .",
     "lint": "biome check .",
@@ -13,10 +25,10 @@
     "test:coverage": "vitest run --coverage",
     "build": "npm run build:packages && npm run build:catalog && npm run build:apps",
     "build:packages": "node scripts/build-packages.mjs",
-    "build:apps": "cp generated/catalog.json apps/catalog-web/public/catalog.json && npm run build --workspace=@ai-agents/catalog-web && npm run build --workspace=@ai-agents/mcp-server && npm run build --workspace=@ai-agents/catalog-cli",
+    "build:apps": "cp generated/catalog.json apps/catalog-web/public/catalog.json && npm run build --workspace=@toolchain/catalog-web && npm run build --workspace=@toolchain/mcp-server && npm run build --workspace=@toolchain/catalog-cli",
     "build:catalog": "npx tsx scripts/build-catalog.ts && npx tsx scripts/build-sqlite.mjs && node scripts/build-site-data.js && node scripts/build-static-site.js && node scripts/build-downloads.js && node scripts/build-llms-txt.js",
     "validate": "npx tsx scripts/build-catalog.ts && npx tsx scripts/validate-references.ts",
-    "catalog": "node apps/catalog-cli/dist/index.js",
+    "catalog": "node apps/catalog-cli/dist/index.cjs",
     "commitlint": "commitlint --from HEAD~1 --to HEAD",
     "prepare": "husky"
   },
@@ -24,24 +36,26 @@
     "*": "biome check --write ."
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.0",
-    "@commitlint/cli": "^19.0.0",
-    "@commitlint/config-conventional": "^19.0.0",
+    "@biomejs/biome": "^2.6.9",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@types/js-yaml": "^4.0.9",
-    "@vitest/coverage-v8": "^2.1.9",
-    "ajv": "^8.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "ajv": "^8.20.0",
     "ajv-cli": "^5.0.0",
-    "commitlint": "^19.0.0",
-    "husky": "^9.0.0",
-    "js-yaml": "^3.15.2",
-    "lint-staged": "^15.0.0",
-    "tsx": "^4.0.0",
-    "typescript": "^5.0.0",
-    "vitest": "^2.0.0"
+    "commitlint": "^21.3.0",
+    "husky": "^9.1.7",
+    "js-yaml": "^5.5.0",
+    "lint-staged": "^17.6.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "fast-json-patch": "^3.1.1"
   },
   "packageManager": "npm@10.9.7",
   "dependencies": {

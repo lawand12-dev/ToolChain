@@ -10,8 +10,8 @@
  *  - category registry applies_to uses canonical kinds; its $schema is sane
  */
 import { existsSync, readFileSync } from "node:fs";
-import { CANONICAL_KINDS } from "@ai-agents/catalog-schema";
-import type { CatalogRecord } from "@ai-agents/catalog-schema";
+import type { CatalogRecord } from "@toolchain/catalog-schema";
+import { CANONICAL_KINDS } from "@toolchain/catalog-schema";
 
 const CATALOG = process.argv[2] ?? "generated/catalog.json";
 const REGISTRY = process.argv[3] ?? "data/categories/registry.json";

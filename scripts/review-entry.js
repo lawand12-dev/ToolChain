@@ -21,7 +21,7 @@ let ok = true;
 // 1. schema validation
 try {
   execFileSync("node", ["scripts/validate-entry.js", target], { stdio: "inherit" });
-} catch (e) {
+} catch {
   ok = false;
 }
 

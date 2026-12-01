@@ -1,6 +1,6 @@
-import { searchResources } from "@ai-agents/catalog-core";
-import type { SearchFilters } from "@ai-agents/catalog-core";
-import type { CatalogRecord } from "@ai-agents/catalog-schema";
+import type { SearchFilters } from "@toolchain/catalog-core";
+import { searchResources } from "@toolchain/catalog-core";
+import type { CatalogRecord } from "@toolchain/catalog-schema";
 
 export type Section = { name: string; file: string; body: string };
 

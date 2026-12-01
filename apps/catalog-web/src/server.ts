@@ -9,7 +9,7 @@ import {
   getResource,
   openCatalog,
   searchCatalog,
-} from "@ai-agents/catalog-store-sqlite";
+} from "@toolchain/catalog-store-sqlite";
 
 const DB = process.env["CATALOG_DB"] ?? "generated/catalog.sqlite";
 const ROOT = process.env["CATALOG_WEB_ROOT"] ?? join(process.cwd(), "apps/catalog-web/dist");

@@ -73,7 +73,7 @@ function renderRecord(r) {
     .join("\n");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(r.name)} — AI-agents catalog</title>
+<title>${esc(r.name)} — ToolChain catalog</title>
 <style>${CSS}</style></head><body>
 <a class="sr-only" href="#main">Skip to content</a>
 <header><nav aria-label="Primary"><a href="index.html">Browse</a><a href="index.html#compare">Compare</a></nav></header>
@@ -101,9 +101,9 @@ const rows = records
 
 const index = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI-agents catalog</title><style>${CSS}</style></head><body>
+<title>ToolChain catalog</title><style>${CSS}</style></head><body>
 <a class="sr-only" href="#main">Skip to content</a>
-<header><h1>AI-agents catalog</h1>
+<header><h1>ToolChain catalog</h1>
 <nav aria-label="Primary"><a href="index.html">Browse</a><a href="index.html#compare">Compare</a></nav>
 <p class="badge">${records.length} resources</p></header>
 <main id="main">

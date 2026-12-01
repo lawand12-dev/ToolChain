@@ -1,4 +1,4 @@
-# Agent instructions — AI-agents repository
+# Agent instructions — ToolChain repository
 
 ## Mandatory rule: propose a commit after every major change
 
@@ -26,13 +26,13 @@ Do not leave the working tree with uncommitted major changes without offering th
 <footer>
 ```
 
-| Part | Rules |
-|------|-------|
-| `type` | One of: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci` |
-| `scope` | Optional. Module/area name (see allowed scopes below). Lowercase, kebab-case. |
-| `subject` | Imperative mood, max 72 chars, no trailing period, no leading capital. |
-| `body` | Wrapped at 72 chars. Explain *why* and what changed, not just *what*. |
-| `footer` | Breaking changes (`BREAKING CHANGE:`), closed issues (`Closes: #123`). |
+| Part      | Rules                                                                         |
+| --------- | ----------------------------------------------------------------------------- |
+| `type`    | One of: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`      |
+| `scope`   | Optional. Module/area name (see allowed scopes below). Lowercase, kebab-case. |
+| `subject` | Imperative mood, max 72 chars, no trailing period, no leading capital.        |
+| `body`    | Wrapped at 72 chars. Explain _why_ and what changed, not just _what_.         |
+| `footer`  | Breaking changes (`BREAKING CHANGE:`), closed issues (`Closes: #123`).        |
 
 ### Allowed scopes
 

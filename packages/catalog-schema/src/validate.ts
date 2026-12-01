@@ -1,5 +1,5 @@
-import Ajv from "ajv";
 import type { ErrorObject } from "ajv";
+import Ajv from "ajv";
 import schema from "../resource.schema.json";
 
 const ajv = new Ajv({ strict: false, allErrors: true });

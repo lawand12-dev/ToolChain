@@ -15,7 +15,7 @@ async function main(): Promise<void> {
   const server = buildServer(catalog);
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  process.stderr.write(`ai-agents-catalog MCP ready on stdio (db=${DB})\n`);
+  process.stderr.write(`toolchain-catalog MCP ready on stdio (db=${DB})\n`);
 }
 
 main().catch((e) => {

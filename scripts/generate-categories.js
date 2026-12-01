@@ -85,10 +85,10 @@ function parseFrontmatter(fm) {
       // Parse JSON array
       try {
         result[key] = JSON.parse(value);
-      } catch (e) {
+      } catch {
         // Fallback: simple comma-split
         result[key] = value
-          .replace(/[\[\]"]/g, "")
+          .replace(/[[\]"]/g, "")
           .split(",")
           .map((s) => s.trim())
           .filter(Boolean);
@@ -148,7 +148,7 @@ function buildGroupDefs(categoryList) {
     "business-model": "Business Model",
   };
 
-  for (const [groupKey, catSlugs] of Object.entries(categoryList)) {
+  for (const groupKey of Object.keys(categoryList)) {
     groupDefs[groupKey] = {
       label: groupLabels[groupKey] || groupKey,
       order: groupOrder.indexOf(groupKey) + 1,

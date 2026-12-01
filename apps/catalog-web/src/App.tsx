@@ -1,7 +1,7 @@
-import type { ScoredRecord } from "@ai-agents/catalog-core";
-import type { CatalogRecord } from "@ai-agents/catalog-schema";
-import { Button, StaticCatalogRepository } from "@ai-agents/catalog-ui";
-import type { CatalogChoice, CatalogRepository } from "@ai-agents/catalog-ui";
+import type { ScoredRecord } from "@toolchain/catalog-core";
+import type { CatalogRecord } from "@toolchain/catalog-schema";
+import type { CatalogChoice, CatalogRepository } from "@toolchain/catalog-ui";
+import { Button, StaticCatalogRepository } from "@toolchain/catalog-ui";
 import { useEffect, useMemo, useState } from "react";
 import {
   Link,
@@ -11,7 +11,7 @@ import {
   useNavigate,
   useParams,
   useSearchParams,
-} from "react-router-dom";
+} from "react-router";
 
 const repo: CatalogRepository = new StaticCatalogRepository("/catalog.json");
 
@@ -21,7 +21,7 @@ export function App() {
       <header className="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
         <nav className="mx-auto flex max-w-[1440px] items-center gap-4 p-4">
           <Link to="/browse" className="font-semibold">
-            AI-agents catalog
+            ToolChain catalog
           </Link>
           <NavLink to="/browse">Browse</NavLink>
           <NavLink to="/compare">Compare</NavLink>

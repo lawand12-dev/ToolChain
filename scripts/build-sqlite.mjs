@@ -2,13 +2,13 @@
 /**
  * Build generated/catalog.sqlite (SQLite + FTS5) from generated/catalog.json.
  * Applies migrations/sqlite/*.sql then inserts records. Uses Node's built-in node:sqlite.
- * Single schema source + single insert builder from @ai-agents/catalog-store-sqlite.
+ * Single schema source + single insert builder from @toolchain/catalog-store-sqlite.
  * Run scripts/build-catalog.ts first.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { FTS_POPULATE_SQL, insertsForRecord } from "@ai-agents/catalog-store-sqlite";
+import { FTS_POPULATE_SQL, insertsForRecord } from "@toolchain/catalog-store-sqlite";
 
 const CATALOG = process.argv[2] || "generated/catalog.json";
 const OUT = process.argv[3] || "generated/catalog.sqlite";

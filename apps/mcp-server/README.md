@@ -4,11 +4,11 @@ Read-only MCP server over local stdio.
 
 ## Tools exposed
 
-| Tool | Description |
-|------|-------------|
-| `search_resources` | Search and filter catalog resources |
-| `get_resource` | Fetch full profile for one resource |
-| `compare_resources` | Compare 2-5 known candidates |
+| Tool                | Description                         |
+| ------------------- | ----------------------------------- |
+| `search_resources`  | Search and filter catalog resources |
+| `get_resource`      | Fetch full profile for one resource |
+| `compare_resources` | Compare 2-5 known candidates        |
 
 ## Constraints
 

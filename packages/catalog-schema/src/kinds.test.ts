@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CANONICAL_KINDS, KIND_DIRECTORIES, canonicalKind } from "./kinds";
+import { CANONICAL_KINDS, canonicalKind, KIND_DIRECTORIES } from "./kinds";
 
 describe("canonical kinds", () => {
   it("has no duplicate kinds", () => {

@@ -25,13 +25,13 @@ future archaeology. Write them for a reader who has never seen this code before.
 
 ## Subject line rules
 
-| Rule | Detail |
-|------|--------|
-| Type | One of: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci` |
-| Mood | Imperative ("add", not "added"; "fix", not "fixed") |
-| Length | Max 72 characters |
-| Case | Lowercase type; no leading capital; no trailing period |
-| Scope | Optional, lowercase kebab-case: `catalog-web`, `mcp-server`, `docs`, `data`, `*` |
+| Rule   | Detail                                                                           |
+| ------ | -------------------------------------------------------------------------------- |
+| Type   | One of: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`         |
+| Mood   | Imperative ("add", not "added"; "fix", not "fixed")                              |
+| Length | Max 72 characters                                                                |
+| Case   | Lowercase type; no leading capital; no trailing period                           |
+| Scope  | Optional, lowercase kebab-case: `catalog-web`, `mcp-server`, `docs`, `data`, `*` |
 
 **Bad:** `Fixed the search bug in catalog web`  
 **Good:** `fix(catalog-web): handle empty search results gracefully`
@@ -51,11 +51,13 @@ The body is required whenever the change is non-trivial. It should answer:
 Wrap at 72 characters. Separate paragraphs with blank lines.
 
 **Bad body:**
+
 ```
 fix search bug
 ```
 
 **Better body:**
+
 ```
 Previously, `search_resources` threw a 500 error when zero records matched
 a query. This made the MCP server unusable for empty result sets, which are
@@ -102,12 +104,12 @@ Closes: #123
 
 ## Footer rules
 
-| Footer | Use |
-|--------|-----|
-| `BREAKING CHANGE:` | Describe the breaking change and migration path. Required when using `!`. |
-| `Closes: #123` | Issue this commit resolves. |
-| `Refs: #123` | Related issue or PR. |
-| `Signed-off-by: Name <email>` | DCO sign-off if required. |
+| Footer                        | Use                                                                       |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| `BREAKING CHANGE:`            | Describe the breaking change and migration path. Required when using `!`. |
+| `Closes: #123`                | Issue this commit resolves.                                               |
+| `Refs: #123`                  | Related issue or PR.                                                      |
+| `Signed-off-by: Name <email>` | DCO sign-off if required.                                                 |
 
 Breaking changes must append `!` after type or scope:
 
@@ -250,8 +252,8 @@ npx commitlint --from main --to HEAD
 
 ## What makes a commit "better" in this repo
 
-- **Subject** tells *what* changed in 72 chars or fewer.
-- **Body** tells *why*, *how it differed before*, and *what was traded off*.
+- **Subject** tells _what_ changed in 72 chars or fewer.
+- **Body** tells _why_, _how it differed before_, and _what was traded off_.
 - **Footer** links to issues and flags breaking changes clearly.
 - **Scope** makes it obvious which part of the repo is affected at a glance.
 - **No secrets, no console.log, tests pass** — see the pre-commit checklist in `AGENTS.md`.

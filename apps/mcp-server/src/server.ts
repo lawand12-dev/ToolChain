@@ -1,11 +1,11 @@
-import { openCatalog } from "@ai-agents/catalog-store-sqlite";
-import type { CatalogDb } from "@ai-agents/catalog-store-sqlite";
 /** MCP server construction (official @modelcontextprotocol/sdk). */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
+import { openCatalog } from "@toolchain/catalog-store-sqlite";
 import { z } from "zod";
 import { compareResourcesTool, getResource, searchResources } from "./tools";
 
-export const SERVER_INFO = { name: "ai-agents-catalog", version: "0.1.0" };
+export const SERVER_INFO = { name: "toolchain-catalog", version: "0.1.0" };
 
 export function openDefaultCatalog(dbPath: string): CatalogDb {
   return openCatalog(dbPath);

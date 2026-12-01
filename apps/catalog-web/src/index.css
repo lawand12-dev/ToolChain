@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@ai-agents/catalog-ui/tokens.css";
+@import "@toolchain/catalog-ui/tokens.css";
 
 body {
   background: var(--color-bg);

@@ -1,12 +1,12 @@
-import { compareResources } from "@ai-agents/catalog-core";
-import type { Kind } from "@ai-agents/catalog-schema";
+import { compareResources } from "@toolchain/catalog-core";
+import type { Kind } from "@toolchain/catalog-schema";
+import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 /** Read-only tool logic over the shared catalog store. No protocol concerns. */
 import {
   allRecords,
   searchCatalog,
   getResource as storeGetResource,
-} from "@ai-agents/catalog-store-sqlite";
-import type { CatalogDb } from "@ai-agents/catalog-store-sqlite";
+} from "@toolchain/catalog-store-sqlite";
 
 export type SearchArgs = {
   query?: string;

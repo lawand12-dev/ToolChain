@@ -4,10 +4,10 @@ Local browser UI for searching, browsing, comparing, and inspecting catalog sour
 
 ## Tech stack
 
-- Vite + React + TypeScript (built as static assets)
-- React Router for browse / detail / compare / project-choice routes
-- Tailwind CSS v4 with semantic CSS-variable tokens
-- shadcn/ui using Base UI primitives
+- Vite 8 + React 19 + TypeScript 7 (built as static assets)
+- React Router 8 for browse / detail / compare / project-choice routes
+- Tailwind CSS 4 with semantic CSS-variable tokens
+- Base UI 1.9 primitives, composed shadcn-style in-repo
 
 ## Data adapters
 
@@ -26,12 +26,12 @@ npm run preview  # Preview production build
 
 ## Routes
 
-| Route | Purpose |
-|-------|---------|
-| `/browse` | Search, filter, explore all records |
-| `/compare` | Compare 2-4 selected records side by side |
-| `/choices` | Inspect locally saved project choices |
-| `/resources/[id]` | Full record detail page |
+| Route             | Purpose                                   |
+| ----------------- | ----------------------------------------- |
+| `/browse`         | Search, filter, explore all records       |
+| `/compare`        | Compare 2-4 selected records side by side |
+| `/choices`        | Inspect locally saved project choices     |
+| `/resources/[id]` | Full record detail page                   |
 
 ## Development
 

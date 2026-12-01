@@ -1,10 +1,12 @@
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
+
 const { DatabaseSync } = createRequire(`${process.cwd()}/`)("node:sqlite") as {
   DatabaseSync: new (p: string) => import("node:sqlite").DatabaseSync;
 };
-import { makeTestRecord } from "@ai-agents/catalog-core";
-import { FTS_POPULATE_SQL, SCHEMA_SQL, insertsForRecord } from "./sql";
+
+import { makeTestRecord } from "@toolchain/catalog-core";
+import { FTS_POPULATE_SQL, insertsForRecord, SCHEMA_SQL } from "./sql";
 import {
   allRecords,
   getResource,

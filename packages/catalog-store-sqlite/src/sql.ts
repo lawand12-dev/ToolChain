@@ -1,4 +1,4 @@
-import type { CatalogRecord } from "@ai-agents/catalog-schema";
+import type { CatalogRecord } from "@toolchain/catalog-schema";
 
 /** SQL schema for the generated SQLite snapshot. */
 export const SCHEMA_SQL = `

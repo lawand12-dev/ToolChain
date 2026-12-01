@@ -1,12 +1,12 @@
-export { SCHEMA_SQL, insertsForRecord, buildSqlDump, FTS_POPULATE_SQL } from "./sql";
+export { buildSqlDump, FTS_POPULATE_SQL, insertsForRecord, SCHEMA_SQL } from "./sql";
+export type { CatalogDb } from "./store";
 export {
-  openCatalog,
-  closeCatalog,
   allRecords,
+  closeCatalog,
   getResource,
   getSections,
-  searchFts,
+  openCatalog,
   searchCatalog,
+  searchFts,
   toFtsQuery,
 } from "./store";
-export type { CatalogDb } from "./store";

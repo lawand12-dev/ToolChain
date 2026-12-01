@@ -1,8 +1,7 @@
-import type { ScoredRecord } from "@ai-agents/catalog-core";
-import { compareResources, searchResources } from "@ai-agents/catalog-core";
-import type { CompareResult, SearchFilters } from "@ai-agents/catalog-core";
+import type { CompareResult, ScoredRecord, SearchFilters } from "@toolchain/catalog-core";
+import { compareResources, searchResources } from "@toolchain/catalog-core";
 /** CatalogRepository seam. Local API + static adapters return the same shapes. */
-import type { CatalogRecord } from "@ai-agents/catalog-schema";
+import type { CatalogRecord } from "@toolchain/catalog-schema";
 
 export type CatalogChoice = {
   id: string;

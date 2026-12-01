@@ -1,6 +1,6 @@
-import type { CatalogRecord } from "@ai-agents/catalog-schema";
+import type { CatalogRecord } from "@toolchain/catalog-schema";
 import { describe, expect, it } from "vitest";
-import { SCHEMA_SQL, buildSqlDump, insertsForRecord } from "./sql";
+import { buildSqlDump, insertsForRecord, SCHEMA_SQL } from "./sql";
 
 const rec: CatalogRecord = {
   schema_version: "1.0.0",

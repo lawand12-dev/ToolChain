@@ -65,7 +65,9 @@ Keep the source attached to the claim it supports. “Unknown,” “stale,” �
 - **Vite + React + TypeScript** for one interactive UI that can be built as static assets.
 - **React Router** for browse, detail, compare, and project-choice routes. Put search and filter state in URL search parameters.
 - **Tailwind CSS v4** with semantic CSS-variable tokens as the only source of component color and spacing.
-- **shadcn/ui using the Base UI primitive base** for accessible component building blocks. Keep the added components in the repo and adapt them to this design. Do not mix Base UI and Radix primitives within the same component system.
+- **Base UI 1.9 primitives with shadcn-style composition** for accessible component building
+  blocks. Components live in the repo and are adapted to this design; no shadcn components are
+  vendored yet. Do not mix Base UI and Radix primitives within the same component system.
 - **Zod** for user-entered forms and runtime validation at UI boundaries. Author each catalog profile in Markdown with schema-validated YAML frontmatter. Keep the public catalog contract in JSON Schema and validate frontmatter with Ajv; do not maintain a second, hand-copied Zod definition for every catalog record.
 - Use React component state for local interaction and React Router URL state for searches and comparisons. Add **Zustand only if** multiple screens need shared transient state that cannot reasonably live in the URL or the local data layer. Do not introduce a global store by default.
 - Use a single line-icon family. Do not add an animation library for basic hover, focus, or disclosure behavior.
@@ -76,20 +78,20 @@ The frontend talks to a `CatalogRepository` interface. The local app implementat
 
 Treat these values as the initial design contract. Define them as semantic CSS custom properties and map Tailwind utilities to them. Components must use semantic tokens rather than literal colors.
 
-| Token | Light theme | Dark theme | Use |
-|---|---:|---:|---|
-| `--color-bg` | `#F4F6F3` | `#101713` | Page canvas |
-| `--color-surface` | `#FFFFFF` | `#18221C` | Main panels and inputs |
-| `--color-surface-subtle` | `#EDF1ED` | `#222D26` | Quiet selected or grouped areas |
-| `--color-text` | `#17231D` | `#EFF5F0` | Primary text |
-| `--color-text-muted` | `#526158` | `#B7C3BA` | Supporting copy |
-| `--color-border` | `#D6DED8` | `#39483E` | Quiet section dividers |
-| `--color-border-control` | `#838F86` | `#7A8B80` | Inputs and boundaries that define an interactive control |
-| `--color-action` | `#176B54` | `#65CDA8` | Primary action and links |
-| `--color-success` | `#246B45` | `#6FCC8A` | Verified or healthy state |
-| `--color-warning` | `#805500` | `#EBC36B` | Stale or needs review |
-| `--color-danger` | `#B42318` | `#F18D88` | Disputed or failed state |
-| `--color-info` | `#2859A5` | `#86B7FF` | Informational state |
+| Token                    | Light theme | Dark theme | Use                                                      |
+| ------------------------ | ----------: | ---------: | -------------------------------------------------------- |
+| `--color-bg`             |   `#F4F6F3` |  `#101713` | Page canvas                                              |
+| `--color-surface`        |   `#FFFFFF` |  `#18221C` | Main panels and inputs                                   |
+| `--color-surface-subtle` |   `#EDF1ED` |  `#222D26` | Quiet selected or grouped areas                          |
+| `--color-text`           |   `#17231D` |  `#EFF5F0` | Primary text                                             |
+| `--color-text-muted`     |   `#526158` |  `#B7C3BA` | Supporting copy                                          |
+| `--color-border`         |   `#D6DED8` |  `#39483E` | Quiet section dividers                                   |
+| `--color-border-control` |   `#838F86` |  `#7A8B80` | Inputs and boundaries that define an interactive control |
+| `--color-action`         |   `#176B54` |  `#65CDA8` | Primary action and links                                 |
+| `--color-success`        |   `#246B45` |  `#6FCC8A` | Verified or healthy state                                |
+| `--color-warning`        |   `#805500` |  `#EBC36B` | Stale or needs review                                    |
+| `--color-danger`         |   `#B42318` |  `#F18D88` | Disputed or failed state                                 |
+| `--color-info`           |   `#2859A5` |  `#86B7FF` | Informational state                                      |
 
 Follow the operating-system theme preference initially; a manual theme toggle can override it. The documented text colors meet WCAG 2.2 AA on their default surfaces; verify every actual text, control, focus-ring, and state pairing before release. Body text needs 4.5:1 contrast; large text and meaningful UI boundaries need 3:1.
 

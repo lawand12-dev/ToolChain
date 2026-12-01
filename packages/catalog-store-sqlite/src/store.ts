@@ -6,9 +6,10 @@ import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
 
 const nodeRequire = createRequire(`${process.cwd()}/`);
 const { DatabaseSync } = nodeRequire("node:sqlite") as { DatabaseSync: typeof DatabaseSyncType };
-import { filterResources, rankResources } from "@ai-agents/catalog-core";
-import type { ScoredRecord, SearchFilters } from "@ai-agents/catalog-core";
-import type { CatalogRecord } from "@ai-agents/catalog-schema";
+
+import type { ScoredRecord, SearchFilters } from "@toolchain/catalog-core";
+import { filterResources, rankResources } from "@toolchain/catalog-core";
+import type { CatalogRecord } from "@toolchain/catalog-schema";
 
 export type CatalogDb = { db: DatabaseSyncType };
 

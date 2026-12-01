@@ -1,4 +1,4 @@
-import type { CatalogRecord } from "@ai-agents/catalog-schema";
+import type { CatalogRecord } from "@toolchain/catalog-schema";
 import { describe, expect, it } from "vitest";
 import { getResource, getSection, listSections, summarize } from "./commands";
 

@@ -4,12 +4,12 @@ Command-line interface for the local catalog product.
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `catalog start` | Launch the browser UI |
-| `catalog update` | Update catalog data from sources |
-| `catalog validate` | Validate entries against JSON schema |
-| `catalog choices` | Inspect locally saved project choices |
+| Command            | Description                           |
+| ------------------ | ------------------------------------- |
+| `catalog start`    | Launch the browser UI                 |
+| `catalog update`   | Update catalog data from sources      |
+| `catalog validate` | Validate entries against JSON schema  |
+| `catalog choices`  | Inspect locally saved project choices |
 
 ## Data locality
 

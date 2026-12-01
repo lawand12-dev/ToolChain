@@ -5,7 +5,7 @@
  * Honest baseline: no claim of improvement; compare with/without catalog separately.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { openCatalog, searchCatalog } from "@ai-agents/catalog-store-sqlite";
+import { openCatalog, searchCatalog } from "@toolchain/catalog-store-sqlite";
 
 const DB = process.argv[2] ?? "generated/catalog.sqlite";
 const QUERIES = "evals/queries.jsonl";

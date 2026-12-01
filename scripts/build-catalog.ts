@@ -13,10 +13,10 @@
  *
  * Run: npx tsx scripts/build-catalog.ts
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { canonicalKind, validateResource } from "@ai-agents/catalog-schema";
-import type { Kind } from "@ai-agents/catalog-schema";
+import type { Kind } from "@toolchain/catalog-schema";
+import { canonicalKind, validateResource } from "@toolchain/catalog-schema";
 import yaml from "js-yaml";
 
 const ENTRIES_DIR = "data/entries";

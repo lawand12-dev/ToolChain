@@ -108,7 +108,6 @@ async function main() {
   }
 
   // Check if already exists
-  const existingGlob = path.join(CATEGORIES_DIR, "**", `${slug}.md`);
   const existing = [];
   function checkDir(dir) {
     const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -213,7 +212,7 @@ async function main() {
   try {
     execSync("node scripts/generate-categories.js", { stdio: "inherit" });
     console.log("\n✓ Regenerated data/categories/registry.json");
-  } catch (e) {
+  } catch {
     console.log("\n⚠ Regeneration failed. Run: node scripts/generate-categories.js");
   }
 

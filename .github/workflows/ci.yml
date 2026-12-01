@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4.2.2
       - uses: actions/setup-node@v4
-        with: { node-version: '22', cache: 'npm' }
+        with: { node-version: "22", cache: "npm" }
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4.2.2
       - uses: actions/setup-node@v4
-        with: { node-version: '22', cache: 'npm' }
+        with: { node-version: "22", cache: "npm" }
       - run: npm ci
       - run: npx ajv compile -s packages/catalog-schema/resource.schema.json
       - run: npx ajv compile -s data/categories/registry.json --strict=false || true
@@ -39,8 +39,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4.2.2
       - uses: actions/setup-node@v4
-        with: { node-version: '22', cache: 'npm' }
+        with: { node-version: "22", cache: "npm" }
       - run: npm ci
-      - run: npm run build --workspace=@ai-agents/mcp-server
+      - run: npm run build --workspace=@toolchain/mcp-server
       - run: npm run build:catalog
-      - run: node -e "const{spawnSync}=require('node:child_process');const r=spawnSync('node',['apps/mcp-server/dist/index.js'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2024-11-05',capabilities:{},clientInfo:{name:'ci',version:'0'}}})+'\n',encoding:'utf8'});if(!r.stdout.includes('ai-agents-catalog')){console.error(r.stdout,r.stderr);process.exit(1)}console.log('mcp stdio smoke ok')"
+      - run: node -e "const{spawnSync}=require('node:child_process');const r=spawnSync('node',['apps/mcp-server/dist/index.js'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2024-11-05',capabilities:{},clientInfo:{name:'ci',version:'0'}}})+'\n',encoding:'utf8'});if(!r.stdout.includes('toolchain-catalog')){console.error(r.stdout,r.stderr);process.exit(1)}console.log('mcp stdio smoke ok')"

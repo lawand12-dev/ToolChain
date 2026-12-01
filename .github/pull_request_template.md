@@ -13,10 +13,10 @@ Briefly describe what this PR does.
 
 ## Catalog entries changed
 
-| File | Action | Kind | Categories |
-|------|--------|------|------------|
-| `data/entries/tools/example.md` | Create | tool | test-runner, open-source |
-| `data/entries/tools/vitest.md` | Modify | tool | test-runner, javascript, typescript |
+| File                            | Action | Kind | Categories                          |
+| ------------------------------- | ------ | ---- | ----------------------------------- |
+| `data/entries/tools/example.md` | Create | tool | test-runner, open-source            |
+| `data/entries/tools/vitest.md`  | Modify | tool | test-runner, javascript, typescript |
 
 ## Checklist
 

@@ -14,7 +14,7 @@ if (!fs.existsSync(CATALOG)) {
 const records = JSON.parse(fs.readFileSync(CATALOG, "utf8"));
 
 const lines = [
-  "# AI-agents catalog",
+  "# ToolChain catalog",
   "",
   "Evidence-first engineering catalog. Every claim has evidence; unknowns are explicit; no unexplained scores.",
   "",
