@@ -11,6 +11,7 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Context7 MCP](./mcp-servers/upstash-context7.md) | `mcp:upstash-context7` | `mcp_server` | `4.0.3` | `MIT` | active (verified) | Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents. |
+| [GitHub MCP Server](./mcp-servers/github-mcp-server.md) | `mcp:github-mcp-server` | `mcp_server` | `2.0.2` | `MIT` | active (verified) | Official GitHub Model Context Protocol server giving coding agents structured access to repositories, issues, pull requests, code search, and Actions workflows. |
 | [Playwright MCP](./mcp-servers/microsoft-playwright.md) | `mcp:microsoft-playwright` | `mcp_server` | `0.0.86` | `Apache-2.0` | active (verified) | Official Microsoft MCP server enabling coding agents to automate Chromium, Firefox, and WebKit via structured accessibility snapshots. |
 | [Serena MCP](./mcp-servers/oraios-serena.md) | `mcp:oraios-serena` | `mcp_server` | `2.1.0` | `GPL-3.0-or-later` | active (verified) | Open-source MCP server giving coding agents IDE-grade semantic code navigation and symbol-level editing via Language Server Protocol backends. |
 

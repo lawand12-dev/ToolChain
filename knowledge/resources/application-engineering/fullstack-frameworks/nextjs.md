@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:nextjs
-record_revision: 5
+record_revision: 6
 kind: framework
 name: Next.js
 aliases:
@@ -61,18 +61,29 @@ verification:
 versions:
   scheme: semver
   latest_stable: 16.4.6
-  lts: null
+  recommended_version: '16.x'
+  minimum_supported: '15.x'
+  lts: '16.x'
   tracked_majors:
-    - major: '15'
+    - major: '16'
       status: current
-      released_at: '2024-10-21'
+      released_at: '2025-10-21'
       eol_at: null
+      docs_url: https://nextjs.org/docs
       snapshot_path: null
-      migration_url: https://nextjs.org/docs/app/guides/upgrading/version-15
-    - major: '14'
+      migration_url: https://nextjs.org/docs/app/guides/upgrading/version-16
+    - major: '15'
       status: maintenance
+      released_at: '2024-10-21'
+      eol_at: '2027-01-31'
+      docs_url: https://nextjs.org/docs
+      snapshot_path: knowledge/versions/tech-nextjs/15.md
+      migration_url: https://nextjs.org/docs/app/guides/upgrading/version-16
+    - major: '14'
+      status: eol
       released_at: '2023-10-26'
-      eol_at: null
+      eol_at: '2025-10-26'
+      docs_url: https://nextjs.org/docs/14
       snapshot_path: knowledge/versions/tech-nextjs/14.md
       migration_url: https://nextjs.org/docs/app/guides/upgrading/version-15
 fit:
@@ -126,20 +137,20 @@ evidence:
     version_scope: 15.x
     observed_at: '2026-12-01'
   - id: ev-003
-    claim: Next.js 15 upgrade guide specifies async request APIs and updated fetch caching defaults.
-    source_url: https://nextjs.org/docs/app/guides/upgrading/version-15
+    claim: Next.js 16 upgrade guide specifies codemod upgrade steps and removal of synchronous request API fallbacks from v15.
+    source_url: https://nextjs.org/docs/app/guides/upgrading/version-16
     source_tier: tier1_official_primary
-    version_scope: 15.x
+    version_scope: 16.x
     observed_at: '2026-12-01'
 unknowns:
-  - Next.js 16 stabilization timelines beyond current 15.x docs were not verified in this revision.
+  - Self-hosted multi-region ISR cache consistency behavior varies across third-party cache adapters and was not benchmarked here.
 spec:
   domain: fullstack_web
   primary_languages:
     - TypeScript
     - JavaScript
   rendering_or_execution_model: SSR + SSG + ISR + React Server Components
-  install_command: npx create-next-app@15
+  install_command: npx create-next-app@latest
   routing_model: filesystem_app_router_and_pages_router
   deployment_targets:
     - node_standalone

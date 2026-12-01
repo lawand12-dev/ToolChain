@@ -1,5 +1,10 @@
-{"id":"q-001","task":"Find a test runner for TypeScript with zero-config Vite integration.","constraints":["kind=developer_tool","category=test-runner","language=TypeScript"],"expected_tools":["vitest"]}
-{"id":"q-002","task":"Compare authentication providers for a Next.js app.","constraints":["kind=developer_tool","category=authentication"],"expected_tools":["clerk","auth0","better-auth"]}
-{"id":"q-003","task":"Find a self-hostable relational database with open-source license.","constraints":["kind=library","category=relational-database","open-source=true","self-hostable=true"],"expected_tools":["postgresql","sqlite"]}
-{"id":"q-004","task":"Find a web scraping API that returns structured data.","constraints":["kind=developer_tool","category=web-scraping-api"],"expected_tools":["firecrawl"]}
-{"id":"q-005","task":"Compare full-stack frameworks for JavaScript/TypeScript.","constraints":["kind=framework","category=full-stack-framework"],"expected_tools":["next-js","nuxt","remix"]}
+{"id":"q-001","task":"TypeScript test runner with Vite integration","constraints":["kind=developer_tool"],"expected_tools":["vitest"]}
+{"id":"q-002","task":"TypeScript authentication library for Next.js organizations","constraints":["kind=library"],"expected_tools":["better-auth"]}
+{"id":"q-003","task":"ACID relational database open source SQL","constraints":["kind=database_engine"],"expected_tools":["postgresql","sqlite"]}
+{"id":"q-004","task":"web scraping and context retrieval API for RAG","constraints":[],"expected_tools":["firecrawl","context-dev"]}
+{"id":"q-005","task":"React full-stack framework SSR server components","constraints":["kind=framework"],"expected_tools":["nextjs","astro"]}
+{"id":"q-006","task":"React client router nested layouts TypeScript","constraints":["kind=library"],"expected_tools":["react-router","tanstack-router"]}
+{"id":"q-007","task":"MCP server browser automation Playwright GitHub","constraints":["kind=mcp_server"],"expected_tools":["microsoft-playwright","github-mcp-server"]}
+{"id":"q-008","task":"Agent Skill token compression code review","constraints":["kind=agent_skill"],"expected_tools":["samber-caveman","samber-ponytail"]}
+{"id":"q-009","task":"in-memory key value cache BSD license Valkey Redis","constraints":["kind=database_engine"],"expected_tools":["valkey","redis"]}
+{"id":"q-010","task":"TypeScript SQL ORM migration Postgres","constraints":["kind=library"],"expected_tools":["drizzle-orm","prisma"]}

@@ -1,5 +1,6 @@
 {
   "mcp_server": [
+    "mcp:github-mcp-server",
     "mcp:microsoft-playwright",
     "mcp:oraios-serena",
     "mcp:upstash-context7"
@@ -22,7 +23,8 @@
     "tech:nextjs",
     "tech:playwright",
     "tech:pydantic-ai",
-    "tech:temporal"
+    "tech:temporal",
+    "tech:vue"
   ],
   "library": [
     "tech:better-auth",
@@ -30,10 +32,14 @@
     "tech:opentelemetry",
     "tech:prisma",
     "tech:react",
+    "tech:react-router",
+    "tech:stripe-node",
     "tech:tailwindcss",
     "tech:tanstack-query",
+    "tech:tanstack-router",
     "tech:trpc",
-    "tech:vercel-ai-sdk"
+    "tech:vercel-ai-sdk",
+    "tech:zustand"
   ],
   "developer_tool": [
     "tech:biome",
@@ -41,10 +47,12 @@
     "tech:caddy",
     "tech:docker",
     "tech:ghostty",
+    "tech:kubernetes",
     "tech:langfuse",
     "tech:ollama",
     "tech:opentofu",
     "tech:osv-scanner",
+    "tech:prometheus",
     "tech:ripgrep",
     "tech:ruff",
     "tech:vitest",
@@ -65,6 +73,7 @@
     "tech:meilisearch",
     "tech:postgresql",
     "tech:qdrant",
+    "tech:redis",
     "tech:sqlite",
     "tech:valkey"
   ],
@@ -73,6 +82,7 @@
     "tech:context-dev",
     "tech:e2b",
     "tech:firecrawl",
+    "tech:github-actions",
     "tech:supabase"
   ],
   "language": [

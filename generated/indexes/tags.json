@@ -1,5 +1,6 @@
 {
   "open-source": [
+    "mcp:github-mcp-server",
     "mcp:microsoft-playwright",
     "mcp:oraios-serena",
     "mcp:upstash-context7",
@@ -25,6 +26,7 @@
     "tech:ghostty",
     "tech:go",
     "tech:hono",
+    "tech:kubernetes",
     "tech:langfuse",
     "tech:langgraph",
     "tech:meilisearch",
@@ -38,17 +40,22 @@
     "tech:pnpm",
     "tech:postgresql",
     "tech:prisma",
+    "tech:prometheus",
     "tech:pydantic-ai",
     "tech:python",
     "tech:qdrant",
     "tech:react",
+    "tech:react-router",
+    "tech:redis",
     "tech:ripgrep",
     "tech:ruff",
     "tech:rust",
     "tech:sqlite",
+    "tech:stripe-node",
     "tech:supabase",
     "tech:tailwindcss",
     "tech:tanstack-query",
+    "tech:tanstack-router",
     "tech:temporal",
     "tech:trpc",
     "tech:turborepo",
@@ -59,13 +66,45 @@
     "tech:vite",
     "tech:vitest",
     "tech:vllm",
-    "tech:zed"
+    "tech:vue",
+    "tech:zed",
+    "tech:zustand"
   ],
   "mcp": [
+    "mcp:github-mcp-server",
     "mcp:microsoft-playwright",
     "mcp:oraios-serena",
     "mcp:upstash-context7",
     "resource:mcp-specification"
+  ],
+  "api-first": [
+    "mcp:github-mcp-server",
+    "tech:cloudflare-workers",
+    "tech:context-dev",
+    "tech:e2b",
+    "tech:fastapi",
+    "tech:firecrawl",
+    "tech:hono",
+    "tech:langfuse",
+    "tech:meilisearch",
+    "tech:ollama",
+    "tech:opentelemetry",
+    "tech:qdrant",
+    "tech:stripe-node",
+    "tech:supabase",
+    "tech:temporal",
+    "tech:trpc",
+    "tech:vercel-ai-sdk",
+    "tech:vllm"
+  ],
+  "code-review": [
+    "mcp:github-mcp-server",
+    "mcp:oraios-serena",
+    "skill:samber-ponytail"
+  ],
+  "ci-cd": [
+    "mcp:github-mcp-server",
+    "tech:github-actions"
   ],
   "browser-automation": [
     "mcp:microsoft-playwright",
@@ -101,15 +140,20 @@
     "tech:pnpm",
     "tech:prisma",
     "tech:react",
+    "tech:react-router",
+    "tech:stripe-node",
     "tech:tailwindcss",
     "tech:tanstack-query",
+    "tech:tanstack-router",
     "tech:temporal",
     "tech:trpc",
     "tech:turborepo",
     "tech:typescript",
     "tech:vercel-ai-sdk",
     "tech:vite",
-    "tech:vitest"
+    "tech:vitest",
+    "tech:vue",
+    "tech:zustand"
   ],
   "python": [
     "mcp:oraios-serena",
@@ -169,10 +213,6 @@
     "mcp:oraios-serena",
     "skill:samber-caveman"
   ],
-  "code-review": [
-    "mcp:oraios-serena",
-    "skill:samber-ponytail"
-  ],
   "documentation": [
     "mcp:upstash-context7",
     "resource:agentskills-spec",
@@ -218,25 +258,33 @@
   "ssr": [
     "tech:astro",
     "tech:nextjs",
-    "tech:react"
+    "tech:react",
+    "tech:react-router",
+    "tech:tanstack-router",
+    "tech:vue"
   ],
   "fullstack": [
     "tech:astro",
     "tech:nextjs",
+    "tech:react-router",
     "tech:trpc"
   ],
   "vite": [
     "tech:astro",
     "tech:astro-starlight",
+    "tech:react-router",
     "tech:tailwindcss",
+    "tech:tanstack-router",
     "tech:vite",
-    "tech:vitest"
+    "tech:vitest",
+    "tech:vue"
   ],
   "edge-compatible": [
     "tech:astro",
     "tech:cloudflare-workers",
     "tech:drizzle-orm",
     "tech:hono",
+    "tech:stripe-node",
     "tech:trpc",
     "tech:vercel-ai-sdk"
   ],
@@ -250,11 +298,14 @@
     "tech:clickhouse",
     "tech:docker",
     "tech:e2b",
+    "tech:kubernetes",
     "tech:langfuse",
     "tech:meilisearch",
     "tech:ollama",
     "tech:postgresql",
+    "tech:prometheus",
     "tech:qdrant",
+    "tech:redis",
     "tech:supabase",
     "tech:temporal",
     "tech:valkey",
@@ -301,11 +352,15 @@
     "tech:playwright",
     "tech:pnpm",
     "tech:react",
+    "tech:react-router",
+    "tech:stripe-node",
     "tech:tailwindcss",
     "tech:turborepo",
     "tech:typescript",
     "tech:vite",
-    "tech:vitest"
+    "tech:vitest",
+    "tech:vue",
+    "tech:zustand"
   ],
   "api-client": [
     "tech:bruno"
@@ -356,6 +411,7 @@
     "tech:clickhouse",
     "tech:langfuse",
     "tech:opentelemetry",
+    "tech:prometheus",
     "tech:pydantic-ai"
   ],
   "serverless": [
@@ -364,13 +420,15 @@
   "managed-saas": [
     "tech:cloudflare-workers",
     "tech:context-dev",
-    "tech:e2b"
+    "tech:e2b",
+    "tech:github-actions"
   ],
   "free-tier": [
     "tech:cloudflare-workers",
     "tech:context-dev",
     "tech:e2b",
     "tech:firecrawl",
+    "tech:github-actions",
     "tech:langfuse",
     "tech:supabase"
   ],
@@ -379,24 +437,6 @@
     "tech:duckdb",
     "tech:go",
     "tech:rust"
-  ],
-  "api-first": [
-    "tech:cloudflare-workers",
-    "tech:context-dev",
-    "tech:e2b",
-    "tech:fastapi",
-    "tech:firecrawl",
-    "tech:hono",
-    "tech:langfuse",
-    "tech:meilisearch",
-    "tech:ollama",
-    "tech:opentelemetry",
-    "tech:qdrant",
-    "tech:supabase",
-    "tech:temporal",
-    "tech:trpc",
-    "tech:vercel-ai-sdk",
-    "tech:vllm"
   ],
   "web-scraping": [
     "tech:context-dev",
@@ -409,6 +449,7 @@
   ],
   "containers": [
     "tech:docker",
+    "tech:kubernetes",
     "tech:osv-scanner"
   ],
   "mysql": [
@@ -429,6 +470,7 @@
   ],
   "security": [
     "tech:e2b",
+    "tech:github-actions",
     "tech:osv-scanner"
   ],
   "http-framework": [
@@ -439,6 +481,7 @@
     "tech:fastapi",
     "tech:go",
     "tech:pydantic-ai",
+    "tech:tanstack-router",
     "tech:trpc",
     "tech:typescript",
     "tech:vercel-ai-sdk"
@@ -456,6 +499,10 @@
     "tech:go",
     "tech:rust"
   ],
+  "kubernetes": [
+    "tech:kubernetes",
+    "tech:prometheus"
+  ],
   "agent-framework": [
     "tech:langgraph",
     "tech:pydantic-ai"
@@ -470,13 +517,17 @@
   ],
   "vector-search": [
     "tech:meilisearch",
-    "tech:qdrant"
+    "tech:qdrant",
+    "tech:redis"
   ],
   "react": [
     "tech:nextjs",
     "tech:react",
+    "tech:react-router",
     "tech:tanstack-query",
-    "tech:vercel-ai-sdk"
+    "tech:tanstack-router",
+    "tech:vercel-ai-sdk",
+    "tech:zustand"
   ],
   "rsc": [
     "tech:nextjs",
@@ -506,9 +557,25 @@
   "jsonb": [
     "tech:postgresql"
   ],
+  "metrics": [
+    "tech:prometheus"
+  ],
   "llm-sdk": [
     "tech:pydantic-ai",
     "tech:vercel-ai-sdk"
+  ],
+  "routing": [
+    "tech:react-router",
+    "tech:tanstack-router"
+  ],
+  "caching": [
+    "tech:redis",
+    "tech:tanstack-query",
+    "tech:turborepo",
+    "tech:valkey"
+  ],
+  "payments": [
+    "tech:stripe-node"
   ],
   "baas": [
     "tech:supabase"
@@ -517,18 +584,17 @@
     "tech:tailwindcss"
   ],
   "state-management": [
-    "tech:tanstack-query"
-  ],
-  "caching": [
     "tech:tanstack-query",
-    "tech:turborepo",
-    "tech:valkey"
+    "tech:zustand"
   ],
   "rpc": [
     "tech:trpc"
   ],
   "gpu-inference": [
     "tech:vllm"
+  ],
+  "vue": [
+    "tech:vue"
   ],
   "editor": [
     "tech:zed"

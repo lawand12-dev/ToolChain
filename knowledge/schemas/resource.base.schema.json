@@ -204,6 +204,8 @@
           "enum": ["semver", "calver", "major_minor", "rolling", "date_based", "unversioned"]
         },
         "latest_stable": { "type": ["string", "null"] },
+        "recommended_version": { "type": ["string", "null"] },
+        "minimum_supported": { "type": ["string", "null"] },
         "lts": { "type": ["string", "null"] },
         "tracked_majors": {
           "type": "array",
@@ -216,6 +218,7 @@
               "status": { "enum": ["current", "supported", "maintenance", "eol"] },
               "released_at": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
               "eol_at": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+              "docs_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] },
               "snapshot_path": { "type": ["string", "null"] },
               "migration_url": { "anyOf": [{ "$ref": "#/$defs/httpsUrl" }, { "type": "null" }] }
             }

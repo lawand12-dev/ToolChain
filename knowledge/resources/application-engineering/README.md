@@ -11,18 +11,22 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [React](./frontend-frameworks/react.md) | `tech:react` | `library` | `19.2.6` | `MIT` | active (verified) | Declarative component library for building user interfaces with hooks, concurrent rendering, Actions, and React Server Components across web and native targets. |
+| [Vue.js](./frontend-frameworks/vue.md) | `tech:vue` | `framework` | `3.5.46` | `MIT` | active (verified) | Progressive component-based JavaScript UI framework featuring fine-grained Proxy reactivity, Single-File Components, and the Composition API. |
 
 ## UI & Styling (`ui-styling/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [Tailwind CSS](./ui-styling/tailwindcss.md) | `tech:tailwindcss` | `library` | `4.3.0` | `MIT` | active (verified) | Utility-first CSS framework and Rust-accelerated Oxide compiler generating minimal static stylesheets directly from template class usage with CSS-first @theme tokens. |
+| [Tailwind CSS](./ui-styling/tailwindcss.md) | `tech:tailwindcss` | `library` | `4.3.5` | `MIT` | active (verified) | Utility-first CSS framework and Rust-accelerated Oxide compiler generating minimal static stylesheets directly from template class usage with CSS-first @theme tokens. |
 
 ## State & Data Fetching (`state-data-fetching/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [React Router](./state-data-fetching/react-router.md) | `tech:react-router` | `library` | `8.5.3` | `MIT` | active (verified) | Multi-strategy router and optional Vite full-stack framework for React supporting Declarative, Data, and Framework modes with nested layouts, loaders, and actions. |
 | [TanStack Query](./state-data-fetching/tanstack-query.md) | `tech:tanstack-query` | `library` | `5.62.2` | `MIT` | active (verified) | Asynchronous server-state management library providing request deduplication, stale-while-revalidate caching, pagination, optimistic mutations, and SSR hydration. |
+| [TanStack Router](./state-data-fetching/tanstack-router.md) | `tech:tanstack-router` | `library` | `1.169.0` | `MIT` | active (verified) | End-to-end type-safe React router with validated URL search parameters, built-in data caching, nested route trees, and optional full-stack SSR via TanStack Start. |
+| [Zustand](./state-data-fetching/zustand.md) | `tech:zustand` | `library` | `5.1.0` | `MIT` | active (verified) | Small, unopinionated React state-management library using hook-based external stores with selector subscriptions, middleware, and zero context providers. |
 
 ## Backend Frameworks (`backend-frameworks/`)
 
@@ -42,6 +46,7 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Stripe Node SDK](./api-protocols/stripe-node.md) | `tech:stripe-node` | `library` | `23.0.1` | `MIT` | active (verified) | Official TypeScript and Node.js SDK for the Stripe payments, subscriptions, Checkout, Billing, Connect, and webhook verification APIs. |
 | [tRPC](./api-protocols/trpc.md) | `tech:trpc` | `library` | `11.32.2` | `MIT` | active (verified) | End-to-end typesafe RPC library for TypeScript monorepos that shares router types directly between server and client without code generation. |
 
 ## Auth & Identity (`auth-identity/`)

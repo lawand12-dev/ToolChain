@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "run.toolchain/catalog",
-  "title": "ToolChain Engineering Knowledge Catalog",
-  "description": "Read-only evidence-first engineering knowledge catalog: 9 categories, 60 subcategories, compatibility edges, version deltas, and explicit unknowns.",
+  "title": "ToolChain Engineering Knowledge & Project Preparation Catalog",
+  "description": "Read-only evidence-first engineering knowledge catalog and zero-LLM project blueprint server: 72 verified records across 9 categories, version/EOL checks, compatibility edges, and explicit unknowns.",
   "repository": {
     "url": "https://github.com/lawand12-dev/ToolChain",
     "source": "github"

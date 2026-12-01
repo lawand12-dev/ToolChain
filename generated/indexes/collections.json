@@ -378,6 +378,151 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "multi-tenant-saas-blueprint",
+    "title": "Multi-Tenant SaaS Starter Stack (Auth, Billing, Data, CI, MCP)",
+    "collection_type": "reference_stack",
+    "summary": "End-to-end TypeScript SaaS reference stack covering full-stack React UI, ACID PostgreSQL with Drizzle ORM, Better Auth, Stripe billing, Vitest/Playwright verification, GitHub Actions CI, and coding-agent MCP servers.",
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-01",
+    "members": [
+      {
+        "id": "tech:nextjs",
+        "role": "Full-stack React framework for SSR, routing, and API route handlers."
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Primary ACID relational database with Row-Level Security for multi-tenant isolation."
+      },
+      {
+        "id": "tech:drizzle-orm",
+        "role": "Type-safe SQL query builder and schema migration kit."
+      },
+      {
+        "id": "tech:better-auth",
+        "role": "Self-hosted TypeScript authentication, organizations, and session management."
+      },
+      {
+        "id": "tech:stripe-node",
+        "role": "Server-side subscription billing, Checkout, and webhook verification SDK."
+      },
+      {
+        "id": "tech:tailwindcss",
+        "role": "Build-time utility CSS framework and design token compiler."
+      },
+      {
+        "id": "tech:vitest",
+        "role": "Fast TypeScript unit and integration test runner."
+      },
+      {
+        "id": "tech:playwright",
+        "role": "Cross-browser end-to-end verification for auth and billing flows."
+      },
+      {
+        "id": "tech:github-actions",
+        "role": "Automated pull-request lint, typecheck, test, and security CI gates."
+      },
+      {
+        "id": "mcp:upstash-context7",
+        "role": "Versioned live library documentation retrieval for coding agents."
+      },
+      {
+        "id": "mcp:github-mcp-server",
+        "role": "Structured GitHub PR, issue, and CI inspection for coding agents."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:nextjs",
+        "role": "Full-stack React framework for SSR, routing, and API route handlers.",
+        "name": "Next.js",
+        "kind": "framework",
+        "summary": "React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers.",
+        "path": "knowledge/resources/application-engineering/fullstack-frameworks/nextjs.md"
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Primary ACID relational database with Row-Level Security for multi-tenant isolation.",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md"
+      },
+      {
+        "id": "tech:drizzle-orm",
+        "role": "Type-safe SQL query builder and schema migration kit.",
+        "name": "Drizzle ORM",
+        "kind": "library",
+        "summary": "Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility.",
+        "path": "knowledge/resources/data-systems/orms-query-builders/drizzle-orm.md"
+      },
+      {
+        "id": "tech:better-auth",
+        "role": "Self-hosted TypeScript authentication, organizations, and session management.",
+        "name": "Better Auth",
+        "kind": "library",
+        "summary": "Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database.",
+        "path": "knowledge/resources/application-engineering/auth-identity/better-auth.md"
+      },
+      {
+        "id": "tech:stripe-node",
+        "role": "Server-side subscription billing, Checkout, and webhook verification SDK.",
+        "name": "Stripe Node SDK",
+        "kind": "library",
+        "summary": "Official TypeScript and Node.js SDK for the Stripe payments, subscriptions, Checkout, Billing, Connect, and webhook verification APIs.",
+        "path": "knowledge/resources/application-engineering/api-protocols/stripe-node.md"
+      },
+      {
+        "id": "tech:tailwindcss",
+        "role": "Build-time utility CSS framework and design token compiler.",
+        "name": "Tailwind CSS",
+        "kind": "library",
+        "summary": "Utility-first CSS framework and Rust-accelerated Oxide compiler generating minimal static stylesheets directly from template class usage with CSS-first @theme tokens.",
+        "path": "knowledge/resources/application-engineering/ui-styling/tailwindcss.md"
+      },
+      {
+        "id": "tech:vitest",
+        "role": "Fast TypeScript unit and integration test runner.",
+        "name": "Vitest",
+        "kind": "developer_tool",
+        "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
+        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md"
+      },
+      {
+        "id": "tech:playwright",
+        "role": "Cross-browser end-to-end verification for auth and billing flows.",
+        "name": "Playwright",
+        "kind": "framework",
+        "summary": "Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer.",
+        "path": "knowledge/resources/quality-security/browser-e2e-testing/playwright.md"
+      },
+      {
+        "id": "tech:github-actions",
+        "role": "Automated pull-request lint, typecheck, test, and security CI gates.",
+        "name": "GitHub Actions",
+        "kind": "cloud_service",
+        "summary": "Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners.",
+        "path": "knowledge/resources/infrastructure-ops/ci-cd/github-actions.md"
+      },
+      {
+        "id": "mcp:upstash-context7",
+        "role": "Versioned live library documentation retrieval for coding agents.",
+        "name": "Context7 MCP",
+        "kind": "mcp_server",
+        "summary": "Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/upstash-context7.md"
+      },
+      {
+        "id": "mcp:github-mcp-server",
+        "role": "Structured GitHub PR, issue, and CI inspection for coding agents.",
+        "name": "GitHub MCP Server",
+        "kind": "mcp_server",
+        "summary": "Official GitHub Model Context Protocol server giving coding agents structured access to repositories, issues, pull requests, code search, and Actions workflows.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/github-mcp-server.md"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "python-ai-agent-backend",
     "title": "Python AI Agent & API Reference Stack",
     "collection_type": "reference_stack",

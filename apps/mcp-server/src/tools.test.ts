@@ -21,6 +21,7 @@ import {
   getCompatibilityTool,
   getResource,
   listTaxonomyTool,
+  prepareProjectBlueprintTool,
   searchResources,
 } from "./tools";
 
@@ -190,5 +191,27 @@ describe("mcp tools v2", () => {
     expect("collections" in list && list.collections?.length === 1).toBe(true);
     const one = getCollectionTool(c, "test-kit");
     expect("found" in one && one.found).toBe(true);
+  });
+
+  it("prepare_project_blueprint returns deterministic layers and security notes", () => {
+    const bp = prepareProjectBlueprintTool(c, {
+      description: "TypeScript testing and ORM project",
+      languages: ["TypeScript"],
+    });
+    expect(bp.schema_version).toBe("1.0.0");
+    expect(bp.layers.length).toBeGreaterThan(0);
+    expect(bp.note).toContain("No universal winner");
+  });
+
+  it("get_resource includes version_check when installedVersion is supplied", () => {
+    const res = getResource(c, "tech:alpha", {
+      detail: "summary",
+      installedVersion: "1.2.0",
+    });
+    expect(res.found).toBe(true);
+    if (res.found) {
+      expect(res.version_check?.installed_version).toBe("1.2.0");
+      expect(res.version_snapshot?.applies_to_major).toBe("1");
+    }
   });
 });

@@ -1,12 +1,17 @@
 /**
  * Stateless read-only Streamable HTTP MCP endpoint for Vercel (https://toolchain.run/api/mcp).
- * Serves the exact 6 read-only ToolChain v2.0.0 tools directly from compiled catalog JSON/indexes.
+ * Serves the exact 7 read-only ToolChain v2.0.0 tools directly from compiled catalog JSON/indexes.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import { compareResources, searchResources } from "@toolchain/catalog-core";
+import {
+  checkVersionStatus,
+  compareResources,
+  prepareProjectBlueprint,
+  searchResources,
+} from "@toolchain/catalog-core";
 import type {
   CatalogRecord,
   CollectionManifest,
@@ -183,12 +188,13 @@ function buildHttpMcpServer(): McpServer {
     {
       title: "Get resource",
       description:
-        "Progressive fetch: summary (default), section, or full, with optional software_version delta.",
+        "Progressive fetch: summary (default), section, or full, with optional software_version or installed_version delta and EOL advisory.",
       inputSchema: {
         id: z.string(),
         detail: z.enum(["summary", "section", "full"]).optional(),
         section: z.string().optional(),
         software_version: z.string().optional(),
+        installed_version: z.string().optional(),
       },
       annotations: READ_ONLY,
     },
@@ -204,9 +210,13 @@ function buildHttpMcpServer(): McpServer {
         };
       }
       const mode = args.section ? "section" : (args.detail ?? "summary");
-      const major = args.software_version?.replace(/^v/i, "").split(".")[0];
+      const queriedVer = args.installed_version ?? args.software_version;
+      const major = queriedVer?.replace(/^v/i, "").split(".")[0];
       const snap = major
         ? ((rec._version_snapshots ?? []).find((s) => s.applies_to_major === major) ?? null)
+        : null;
+      const versionCheck = args.installed_version
+        ? checkVersionStatus(rec, args.installed_version)
         : null;
       const sections = (rec._sections ?? []).map((s) => s.name);
 
@@ -220,9 +230,11 @@ function buildHttpMcpServer(): McpServer {
               id: rec.id,
               resolved_from: resolvedFrom,
               latest_stable: rec.versions?.latest_stable ?? null,
+              recommended_version: rec.versions?.recommended_version ?? null,
               section: sec.name,
               body: sec.body,
               available_sections: sections,
+              version_check: versionCheck,
               version_snapshot: snap,
             }
           : {
@@ -243,6 +255,7 @@ function buildHttpMcpServer(): McpServer {
               found: true,
               id: rec.id,
               resolved_from: resolvedFrom,
+              version_check: versionCheck,
               version_snapshot: snap,
               resource: rec,
             }
@@ -250,19 +263,30 @@ function buildHttpMcpServer(): McpServer {
               found: true,
               id: rec.id,
               resolved_from: resolvedFrom,
+              record_revision: rec.record_revision ?? 1,
               name: rec.name,
               kind: rec.kind,
               primary_category: rec.primary_category,
               subcategory: rec.subcategory,
               summary: rec.summary,
               latest_stable: rec.versions?.latest_stable ?? null,
+              recommended_version: rec.versions?.recommended_version ?? null,
+              minimum_supported: rec.versions?.minimum_supported ?? null,
+              lts: rec.versions?.lts ?? null,
+              software_status: rec.software_status?.state ?? rec.lifecycle.status,
+              verification_status: rec.verification?.status ?? "unknown",
+              last_verified_at: rec.verification?.last_verified_at ?? rec.lifecycle.checked_at,
+              content_trust: "reviewed_catalog_record" as const,
               license: rec.license ?? null,
               pricing: rec.pricing ?? null,
+              platforms: rec.profile?.platforms ?? [],
+              languages: rec.profile?.languages ?? [],
               fit: rec.fit ?? null,
               security: rec.security ?? null,
               unknowns: rec.unknowns ?? [],
               available_sections: sections,
               links: rec.links,
+              version_check: versionCheck,
               version_snapshot: snap,
             };
       return {
@@ -388,7 +412,47 @@ function buildHttpMcpServer(): McpServer {
           isError: true,
         };
       }
-      const out = { found: true, collection: col };
+      const members = col.members.map((m) => {
+        const rec = data.byId.get(m.id);
+        return {
+          id: m.id,
+          role: m.role,
+          name: rec?.name ?? null,
+          kind: rec?.kind ?? null,
+          summary: rec?.summary ?? null,
+          latest_stable: rec?.versions?.latest_stable ?? null,
+          software_status: rec?.software_status?.state ?? rec?.lifecycle.status ?? "unknown",
+        };
+      });
+      const out = { found: true, collection: { ...col, members } };
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+      };
+    },
+  );
+
+  server.registerTool(
+    "prepare_project_blueprint",
+    {
+      title: "Prepare project blueprint",
+      description:
+        "Deterministic, zero-LLM engineering preparation blueprint across candidate stacks, trade-offs, versions, Agent Skills, MCP servers, and unresolved decisions.",
+      inputSchema: {
+        description: z.string().min(5),
+        requirements: z.array(z.string()).optional(),
+        languages: z.array(z.string()).optional(),
+        deployment: z.string().optional(),
+        constraints: z.array(z.string()).optional(),
+        existing_stack: z.array(z.string()).optional(),
+        include_skills: z.boolean().optional(),
+        include_mcp: z.boolean().optional(),
+        max_candidates_per_layer: z.number().int().min(1).max(5).optional(),
+      },
+      annotations: READ_ONLY,
+    },
+    async (args) => {
+      const out = prepareProjectBlueprint(data.records, data.collections, args);
       return {
         content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
         structuredContent: out,
@@ -419,6 +483,7 @@ export async function GET(): Promise<Response> {
       "compare_resources",
       "get_compatibility",
       "get_collection",
+      "prepare_project_blueprint",
     ],
   });
 }

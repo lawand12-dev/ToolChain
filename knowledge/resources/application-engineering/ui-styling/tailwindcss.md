@@ -60,9 +60,25 @@ verification:
   review_interval_days: 90
 versions:
   scheme: "semver"
-  latest_stable: "4.3.0"
+  latest_stable: "4.3.5"
+  recommended_version: "4.x"
+  minimum_supported: "3.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "4"
+      status: "current"
+      released_at: "2025-01-22"
+      eol_at: null
+      docs_url: "https://tailwindcss.com/docs"
+      snapshot_path: null
+      migration_url: "https://tailwindcss.com/docs/upgrade-guide"
+    - major: "3"
+      status: "maintenance"
+      released_at: "2021-12-09"
+      eol_at: null
+      docs_url: "https://v3.tailwindcss.com/docs"
+      snapshot_path: "knowledge/versions/tech-tailwindcss/3.md"
+      migration_url: "https://tailwindcss.com/docs/upgrade-guide"
 fit:
   use_when:
     - statement: "You want consistent spacing, color, and typography design tokens compiled into a small static CSS bundle without runtime CSS-in-JS overhead."

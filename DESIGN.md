@@ -1,132 +1,69 @@
-# Design system
+# Design System (Monochrome Linear + Vercel Craft)
 
 ## Product brief
 
-This is an evidence-first field guide to engineering tools. People use it to find candidates, compare concrete facts, and inspect sources before deciding what fits their project. The interface should feel calm, precise, and independent, with evidence and unknowns easy to see.
+ToolChain (`toolchain.run`) is an open-source, evidence-first engineering knowledge and project preparation infrastructure for developers and AI coding agents. Developers use it to discover tools, inspect verified release versions, compare factual trade-offs, and compile deterministic engineering blueprints before writing code.
 
-The product has a local browser UI, a local MCP server, and a CLI. They use the same downloaded catalog. A public static browse site can use that catalog too. No surface should imply that the product has checked, tested, or certified a tool when it has not.
+The product spans a browser UI, Streamable HTTP MCP (`/api/mcp`), offline stdio MCP, and a CLI, all reading the same compiled catalog. No surface implies that ToolChain has certified a tool when it has not, and no surface crowns a universal winner.
 
-## Visual direction
+## Visual direction (User-requested Linear & Vercel monochrome system)
 
-Use an editorial research-library layout: compact navigation, a clear search area, structured result rows, readable detail pages, and comparison tables. Give content room to breathe while keeping tool facts easy to scan. The interface should look like a reliable engineering reference, not an analytics dashboard or a generic AI chat product.
+ToolChain follows a disciplined black-and-white monochrome design language derived from live styleguide inspection of Linear (`#08090a` deep obsidian canvas, `#0f1011` charcoal surfaces, `#f7f8f8` crisp white ink, 1px architectural hairlines) and Vercel (`#fafafa` near-white light canvas, `#171717` ink, sharp 6px controls, tight negative display tracking).
 
-Use a warm near-white canvas, dark ink text, restrained pine-green actions, and neutral dividers. Use monospace only for IDs, versions, package names, transports, and timestamps. Use small line icons from one icon set. Avoid decorative illustrations, gradients, glowing effects, and logos as the only way to identify an entry.
+This aligns directly with the monochrome black-and-white ToolChain gear-and-T logo (`assets/brand/`).
+
+- **Antislop dials:** `ENERGY 2 (Balanced)` / `RHYTHM 2 (Consistent hairline grid with deliberate full-width and split breaks)` / `MOTION 1 (Tactile 120ms hover/focus/active transitions only, zero decorative loops)`.
+- **Theme default:** Dark-first default (`#08090a`) for a developer engineering instrument, paired with a complete, high-contrast light mode (`#fafafa`) toggle that works across every component, logo lockup, and breakpoint.
+- **No decorative color:** Monochrome black, white, and calibrated neutral grays carry all layout, typography, borders, and primary actions. Functional semantic colors (green/amber/red/blue) appear ONLY on real verification/lifecycle states paired with explicit text and icons.
+- **Typography:** Clean geometric system sans (`Geist`, `Inter`, `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, `sans-serif`) with OpenType `"cv01", "ss03"` and tight negative display tracking (`-0.035em` on hero H1). Monospace is reserved strictly for resource IDs, versions, commands, package names, transports, and JSON/MCP schemas.
+- **Elevation & radii:** Flat architectural surfaces separated by `1px` hairline borders rather than heavy drop shadows. Controls and buttons use `6px` (`rounded-md`); panels and dialogs use `8px–10px`. Backdrop blur is capped strictly to the single sticky navigation header (R-10).
 
 ## Product structure
 
 Top-level navigation:
 
-- **Browse** — search, filter, and explore all records.
-- **Compare** — compare selected records by factual dimensions.
-- **Project choices** — inspect locally saved choices and update alerts.
+- **Browse** (`/browse`): search, filter, and explore all canonical records.
+- **Prepare** (`/prepare`): deterministic, zero-LLM Engineering Project Preparation Blueprint generator with Markdown and JSON export.
+- **Compare** (`/compare`): compare 2 to 5 selected records side by side across factual dimensions.
+- **Stacks** (`/collections`): curated reference stacks and workflow kits hydrated from canonical IDs.
+- **Choices** (`/choices`): locally stored architecture choices and evidence-change alerts.
+- **Docs & MCP** (`/docs`): live `/api/mcp` probe, 7-tool MCP reference, CLI examples, and static export links.
 
-Show the dataset version, last update, and local/offline state in the application chrome. Do not display account, team, or cloud-sync controls.
+## Semantic tokens (WCAG 2.2 AA verified)
 
-### Browse
+All pairings were verified against WCAG 2.2 AA (normal text >= 4.5:1, non-text UI controls >= 3.0:1):
 
-- Keep the search field prominent and make it accept plain task descriptions, names, and capabilities.
-- Place common filters beside or just above results: kind, language, platform, license, hosting model, transport, and capability.
-- Render results as dense, readable rows rather than a decorative card grid. Each row shows the name, kind, short purpose, fit signal, license/price summary when known, and freshness state.
-- Explain why a result matched. Do not show an unexplained percentage or universal quality score.
-- Keep query and filter state in the URL so refresh, back/forward, and sharing preserve the search.
+| Token                      | Dark theme (default) | Light theme | Use                                                   |
+| -------------------------- | -------------------: | ----------: | ----------------------------------------------------- |
+| `--color-bg`               |            `#08090a` |   `#fafafa` | Primary page canvas                                   |
+| `--color-surface`          |            `#0f1011` |   `#ffffff` | Panels, tables, and primary containers                |
+| `--color-surface-subtle`   |            `#16181a` |   `#f2f2f3` | Recessed headers, code blocks, hover fills            |
+| `--color-surface-elevated` |            `#1c1e21` |   `#ffffff` | Modals and command palette surfaces                   |
+| `--color-text`             |            `#f7f8f8` |   `#171717` | Primary text (18.73:1 dark, 17.9:1 light)             |
+| `--color-text-muted`       |            `#9ba1a6` |   `#52525b` | Supporting metadata (7.29:1 dark, 7.6:1 light)        |
+| `--color-border`           |            `#232629` |   `#e4e4e7` | Hairline architectural dividers                       |
+| `--color-border-control`   |            `#636970` |   `#71717a` | Interactive inputs & button borders (>= 3.4:1)        |
+| `--color-action`           |            `#ededed` |   `#171717` | Primary monochrome button fill & high-contrast accent |
+| `--color-on-action`        |            `#08090a` |   `#ffffff` | Label ink on primary monochrome buttons               |
+| `--color-success`          |            `#4cc38a` |   `#166534` | Verified / active status (always paired with text)    |
+| `--color-warning`          |            `#f0b429` |   `#854d0e` | Stale / maintenance / caution status                  |
+| `--color-danger`           |            `#f87171` |   `#b91c1c` | Disputed / EOL / error status                         |
+| `--color-info`             |            `#7dd3fc` |   `#1d4ed8` | Informational status                                  |
 
-### Record details
+## Brand logo assets (`assets/brand/`)
 
-Every record page uses the same order:
+Derived from `toolchain-logo.png` and synced to `apps/catalog-web/public/` on build:
 
-1. Name, kind, one-sentence description, canonical links, and lifecycle state.
-2. What it does and when it fits.
-3. When it is a poor fit, known limits, and unknowns.
-4. Compatibility and related alternatives, with conditions and versions.
-5. Permissions and data access for runnable tools.
-6. Price and software license as separate facts.
-7. Evidence: claim, source, scope, verification state, and checked date.
-8. Setup links and version history.
-
-Keep the source attached to the claim it supports. “Unknown,” “stale,” “disputed,” and “not inspected” are explicit values, never hidden as empty space or implied by color alone.
-
-### Compare
-
-- Compare two to four user-selected records in a side-by-side table.
-- Pin dimension names on narrow screens and keep the selected record names visible while scrolling.
-- Show evidence links at the fact level. Distinguish conditional facts and unknowns.
-- Never crown a winner. The user supplies requirements and makes the choice.
-- Encode selected records in the URL. Allow removal and clearing without losing the rest of the comparison.
-
-### Project choices
-
-- State plainly that choices are stored locally and are not uploaded.
-- Show the chosen item, project, rationale, constraints, alternatives, and saved date.
-- Show an alert only when a cited source change may affect a saved choice. Explain the changed fact and link to its evidence.
-- Let the user dismiss an alert or mark it reviewed. Never silently replace a saved choice.
-
-## Frontend stack
-
-- **Vite + React + TypeScript** for one interactive UI that can be built as static assets.
-- **React Router** for browse, detail, compare, and project-choice routes. Put search and filter state in URL search parameters.
-- **Tailwind CSS v4** with semantic CSS-variable tokens as the only source of component color and spacing.
-- **Base UI 1.9 primitives with shadcn-style composition** for accessible component building
-  blocks. Components live in the repo and are adapted to this design; no shadcn components are
-  vendored yet. Do not mix Base UI and Radix primitives within the same component system.
-- **Zod** for user-entered forms and runtime validation at UI boundaries. Author each catalog profile in Markdown with schema-validated YAML frontmatter. Keep the public catalog contract in JSON Schema and validate frontmatter with Ajv; do not maintain a second, hand-copied Zod definition for every catalog record.
-- Use React component state for local interaction and React Router URL state for searches and comparisons. Add **Zustand only if** multiple screens need shared transient state that cannot reasonably live in the URL or the local data layer. Do not introduce a global store by default.
-- Use a single line-icon family. Do not add an animation library for basic hover, focus, or disclosure behavior.
-
-The frontend talks to a `CatalogRepository` interface. The local app implementation calls a small Node process bound to `127.0.0.1`; that process queries the generated SQLite/FTS5 file. The public static build loads published catalog data directly. Both paths return the same typed record and evidence shapes. No remote API is required.
-
-## Tokens
-
-Treat these values as the initial design contract. Define them as semantic CSS custom properties and map Tailwind utilities to them. Components must use semantic tokens rather than literal colors.
-
-| Token                    | Light theme | Dark theme | Use                                                      |
-| ------------------------ | ----------: | ---------: | -------------------------------------------------------- |
-| `--color-bg`             |   `#F4F6F3` |  `#101713` | Page canvas                                              |
-| `--color-surface`        |   `#FFFFFF` |  `#18221C` | Main panels and inputs                                   |
-| `--color-surface-subtle` |   `#EDF1ED` |  `#222D26` | Quiet selected or grouped areas                          |
-| `--color-text`           |   `#17231D` |  `#EFF5F0` | Primary text                                             |
-| `--color-text-muted`     |   `#526158` |  `#B7C3BA` | Supporting copy                                          |
-| `--color-border`         |   `#D6DED8` |  `#39483E` | Quiet section dividers                                   |
-| `--color-border-control` |   `#838F86` |  `#7A8B80` | Inputs and boundaries that define an interactive control |
-| `--color-action`         |   `#176B54` |  `#65CDA8` | Primary action and links                                 |
-| `--color-success`        |   `#246B45` |  `#6FCC8A` | Verified or healthy state                                |
-| `--color-warning`        |   `#805500` |  `#EBC36B` | Stale or needs review                                    |
-| `--color-danger`         |   `#B42318` |  `#F18D88` | Disputed or failed state                                 |
-| `--color-info`           |   `#2859A5` |  `#86B7FF` | Informational state                                      |
-
-Follow the operating-system theme preference initially; a manual theme toggle can override it. The documented text colors meet WCAG 2.2 AA on their default surfaces; verify every actual text, control, focus-ring, and state pairing before release. Body text needs 4.5:1 contrast; large text and meaningful UI boundaries need 3:1.
-
-Other tokens:
-
-- Font: system UI sans stack for prose; system monospace for identifiers and technical values. Bundle no remote fonts, so the UI remains offline.
-- Body: 16px minimum, 1.5 line-height. Keep long-form text near 70 characters per line.
-- Spacing: 4px base scale; common gaps 8, 12, 16, 24, 32, and 48px.
-- Radius: 4px small controls, 8px inputs/buttons, 12px panels. Avoid pill shapes except compact status labels.
-- Content width: up to 1440px for browse/compare; around 760px for long-form record text.
-- Motion: 120–200ms for small state changes; no motion when `prefers-reduced-motion` is enabled.
+- `logo-horizontal-dark.png` / `logo-horizontal-light.png`: header navbar lockups.
+- `logo-mark-dark.png` / `logo-mark-light.png`: square gear+T emblem for footer, docs, and compact badges.
+- `logo-full-dark.png` / `logo-full-light.png`: full vertical lockup with wordmark and tagline for README and brand references.
+- `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: browser & PWA icons.
+- `og-image.png` (1200x630): monochrome social/Open Graph preview card.
 
 ## Interaction and accessibility rules
 
-- Use semantic HTML. Links navigate; buttons perform actions. Never make a clickable `div`.
-- Every control works with a keyboard, has a visible focus ring, and has a programmatic label.
-- Follow the native keyboard pattern for search suggestions, menus, dialogs, tabs, and comboboxes. Escape closes dismissible overlays and returns focus to the trigger.
-- Do not use color alone to convey evidence or lifecycle state. Pair each state color with text and, where useful, an icon.
-- Use inline explanations for unknown or stale facts. Tooltips may clarify a label but must not carry evidence or other essential information.
-- Provide loading, empty, no-match, stale-data, corrupt-dataset, and update-failed states with a clear next action.
-- At narrow widths, filters move to a labeled drawer; result rows become stacked; comparison remains horizontally scrollable with row labels kept visible.
-- Respect reduced motion, browser zoom, and a 320px viewport. Do not hide essential facts behind hover.
-
-## Copy rules
-
-- Use direct labels: “Browse tools,” “Compare,” “Checked 3 days ago,” “Source unavailable.”
-- Distinguish “license” from “price.” Say “Price not verified” when the official pricing source has not been checked.
-- Use action labels that name the result: “Add to compare,” “Save project choice,” “Check for updates.”
-- Errors say what failed and how to recover. Avoid celebratory copy, unsupported trust claims, and claims of completeness.
-
-## Do not build
-
-- No universal “best” badge, aggregate safety score, or unexplained match score.
-- No dashboard charts unrelated to a user decision.
-- No AI chat pane; the coding agent is the conversational interface.
-- No marketing card wall, gradient hero, fake activity metrics, or decorative logo tiles.
-- No server account or cloud sync in the local product.
-- No UI fact that is not present in the record/evidence model.
+- Native HTML semantics: `<button>` for actions, `<a href>` for navigation, visible `<label>` on every field.
+- Minimum `44px` touch targets, `cursor: pointer` on enabled controls, `cursor: not-allowed` on disabled controls.
+- High-contrast `:focus-visible` outlines in both dark and light modes; `Escape` closes all modals and drawers.
+- Every data view provides explicit loading, empty, and error states with next actions.
+- Zero em dashes, zero fabricated metrics, zero decorative emoji, zero hover-only evidence.

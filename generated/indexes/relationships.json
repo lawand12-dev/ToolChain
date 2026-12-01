@@ -1,4 +1,31 @@
 {
+  "mcp:github-mcp-server": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements MCP over stdio and hosted/remote HTTP transports.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:github-actions",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Can inspect GitHub Actions workflow runs and logs when enabled.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:microsoft-playwright": {
     "outgoing": [
       {
@@ -138,6 +165,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:github-mcp-server",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements MCP over stdio and hosted/remote HTTP transports.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "mcp:microsoft-playwright",
         "target_id": "resource:mcp-specification",
@@ -641,6 +680,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:stripe-node",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "source_version_range": ">=20.0",
+        "target_version_range": null,
+        "conditions": "Supports Fetch HTTP client and async constructEventAsync for edge/WebCrypto runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
   },
@@ -701,6 +752,18 @@
         ]
       },
       {
+        "source_id": "tech:github-actions",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Builds and publishes OCI images to GHCR or external registries with OIDC signing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:go",
         "target_id": "tech:docker",
         "relation": "works_with",
@@ -710,6 +773,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:kubernetes",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Runs OCI container images built with Docker or BuildKit via containerd/CRI-O.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -1156,6 +1231,46 @@
       }
     ]
   },
+  "tech:github-actions": {
+    "outgoing": [
+      {
+        "target_id": "tech:osv-scanner",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Runs OSV-Scanner on pull requests and schedules to block known dependency vulnerabilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Builds and publishes OCI images to GHCR or external registries with OIDC signing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "mcp:github-mcp-server",
+        "target_id": "tech:github-actions",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Can inspect GitHub Actions workflow runs and logs when enabled.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:go": {
     "outgoing": [
       {
@@ -1306,6 +1421,57 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:kubernetes": {
+    "outgoing": [
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Runs OCI container images built with Docker or BuildKit via containerd/CRI-O.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:opentofu",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenTofu provisions underlying VPCs, IAM, and managed Kubernetes clusters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:prometheus",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Prometheus scrapes Kubernetes node, pod, and control-plane metrics natively.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:prometheus",
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Discovers pods, nodes, and endpoints automatically via Kubernetes service discovery.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -1550,6 +1716,18 @@
         ]
       },
       {
+        "source_id": "tech:stripe-node",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=20.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Use inside Route Handlers or Server Actions; read raw request.text() for webhook signature verification.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:tailwindcss",
         "target_id": "tech:nextjs",
         "relation": "works_with",
@@ -1683,6 +1861,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:stripe-node",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": ">=20.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Official server-side SDK for Node.js backends.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
   },
@@ -1776,6 +1966,18 @@
         ]
       },
       {
+        "source_id": "tech:prometheus",
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Prometheus 3 supports native OTLP metrics ingestion and OpenTelemetry Collector exporters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:pydantic-ai",
         "target_id": "tech:opentelemetry",
         "relation": "works_with",
@@ -1814,7 +2016,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:kubernetes",
+        "target_id": "tech:opentofu",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenTofu provisions underlying VPCs, IAM, and managed Kubernetes clusters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:osv-scanner": {
     "outgoing": [
@@ -1863,7 +2078,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:github-actions",
+        "target_id": "tech:osv-scanner",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Runs OSV-Scanner on pull requests and schedules to block known dependency vulnerabilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:playwright": {
     "outgoing": [
@@ -2077,6 +2305,18 @@
         ]
       },
       {
+        "source_id": "tech:redis",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Commonly paired as a hot read cache, session store, or rate limiter in front of PostgreSQL.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:sqlite",
         "target_id": "tech:postgresql",
         "relation": "alternative_to",
@@ -2159,6 +2399,46 @@
         "source_version_range": ">=1.0",
         "target_version_range": ">=5.0",
         "conditions": "Includes an official Prisma adapter and schema generation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:prometheus": {
+    "outgoing": [
+      {
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Prometheus 3 supports native OTLP metrics ingestion and OpenTelemetry Collector exporters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Discovers pods, nodes, and endpoints automatically via Kubernetes service discovery.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:kubernetes",
+        "target_id": "tech:prometheus",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Prometheus scrapes Kubernetes node, pod, and control-plane metrics natively.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -2467,6 +2747,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:react-router",
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": ">=8.0",
+        "target_version_range": ">=19.2.7",
+        "conditions": "React Router v8 baseline requires React 19.2.7+ (v7 supports React 18+ and 19).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:tailwindcss",
         "target_id": "tech:react",
         "relation": "works_with",
@@ -2485,6 +2777,18 @@
         "source_version_range": ">=5.0",
         "target_version_range": ">=18.0",
         "conditions": "Consumed via @tanstack/react-query hooks including useQuery, useMutation, and useSuspenseQuery.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tanstack-router",
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Targets React 18 and 19 applications.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -2513,8 +2817,110 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:vue",
+        "target_id": "tech:react",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are mature component-based frontend UI frameworks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:zustand",
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Zustand v5 relies on React 18/19 useSyncExternalStore.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
+  },
+  "tech:react-router": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": ">=8.0",
+        "target_version_range": ">=19.2.7",
+        "conditions": "React Router v8 baseline requires React 19.2.7+ (v7 supports React 18+ and 19).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=8.0",
+        "target_version_range": ">=7.0",
+        "conditions": "Framework mode runs as a Vite plugin requiring Vite 7+ in React Router v8.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-router",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide nested React routing and optional Vite full-stack modes with different type-safety designs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:tanstack-router",
+        "target_id": "tech:react-router",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both offer nested React routing and optional Vite SSR full-stack frameworks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:redis": {
+    "outgoing": [
+      {
+        "target_id": "tech:valkey",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Valkey is the Linux Foundation BSD-3-Clause wire-compatible fork of Redis 7.2.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Commonly paired as a hot read cache, session store, or rate limiter in front of PostgreSQL.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:ripgrep": {
     "outgoing": [
@@ -2713,6 +3119,44 @@
       }
     ]
   },
+  "tech:stripe-node": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": ">=20.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Official server-side SDK for Node.js backends.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=20.0",
+        "target_version_range": ">=14.0",
+        "conditions": "Use inside Route Handlers or Server Actions; read raw request.text() for webhook signature verification.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "source_version_range": ">=20.0",
+        "target_version_range": null,
+        "conditions": "Supports Fetch HTTP client and async constructEventAsync for edge/WebCrypto runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:supabase": {
     "outgoing": [
       {
@@ -2890,6 +3334,18 @@
         ]
       },
       {
+        "source_id": "tech:tanstack-router",
+        "target_id": "tech:tanstack-query",
+        "relation": "integrates_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Route loaders prefetch TanStack Query caches cleanly for instant navigation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:trpc",
         "target_id": "tech:tanstack-query",
         "relation": "works_with",
@@ -2899,6 +3355,80 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:zustand",
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Common pairing: TanStack Query manages server state while Zustand handles shared client UI state.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:tanstack-router": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Targets React 18 and 19 applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-query",
+        "relation": "integrates_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Route loaders prefetch TanStack Query caches cleanly for instant navigation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=1.169",
+        "target_version_range": ">=6.0",
+        "conditions": "Official @tanstack/router-plugin requires Vite 6+ for route-tree generation and code splitting.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:react-router",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both offer nested React routing and optional Vite SSR full-stack frameworks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:react-router",
+        "target_id": "tech:tanstack-router",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide nested React routing and optional Vite full-stack modes with different type-safety designs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ]
@@ -3325,7 +3855,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:redis",
+        "target_id": "tech:valkey",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Valkey is the Linux Foundation BSD-3-Clause wire-compatible fork of Redis 7.2.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:vercel-ai-sdk": {
     "outgoing": [
@@ -3452,6 +3995,18 @@
         ]
       },
       {
+        "source_id": "tech:react-router",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=8.0",
+        "target_version_range": ">=7.0",
+        "conditions": "Framework mode runs as a Vite plugin requiring Vite 7+ in React Router v8.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:tailwindcss",
         "target_id": "tech:vite",
         "relation": "works_with",
@@ -3461,6 +4016,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:tanstack-router",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=1.169",
+        "target_version_range": ">=6.0",
+        "conditions": "Official @tanstack/router-plugin requires Vite 6+ for route-tree generation and code splitting.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -3485,6 +4052,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:vue",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Vite is the official build toolchain for Vue 3 via @vitejs/plugin-vue.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -3592,6 +4171,33 @@
     ],
     "incoming": []
   },
+  "tech:vue": {
+    "outgoing": [
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Vite is the official build toolchain for Vue 3 via @vitejs/plugin-vue.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are mature component-based frontend UI frameworks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:zed": {
     "outgoing": [
       {
@@ -3632,5 +4238,32 @@
         ]
       }
     ]
+  },
+  "tech:zustand": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "requires",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=18.0",
+        "conditions": "Zustand v5 relies on React 18/19 useSyncExternalStore.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Common pairing: TanStack Query manages server state while Zustand handles shared client UI state.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   }
 }
