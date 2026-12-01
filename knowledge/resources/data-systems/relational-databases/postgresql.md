@@ -137,7 +137,7 @@ evidence:
     claim: Official documentation confirms MVCC, ACID compliance, JSONB, and extension architecture.
     source_url: https://www.postgresql.org/docs/current/intro-whatis.html
     source_tier: tier1_official_primary
-    version_scope: 17.x
+    version_scope: 19.x
     observed_at: '2026-12-01'
   - id: ev-003
     claim: Drizzle ORM officially documents PostgreSQL dialect and drivers.
@@ -146,7 +146,7 @@ evidence:
     version_scope: '>=13'
     observed_at: '2026-12-01'
 unknowns:
-  - Exact PostgreSQL 18 GA release status and feature freeze were not re-verified in this revision.
+  - Managed cloud provider GA rollout timelines for PostgreSQL 19.x vary by vendor and are not tracked in this record.
 spec:
   data_model: relational
   query_languages:
