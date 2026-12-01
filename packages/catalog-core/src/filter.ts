@@ -56,10 +56,17 @@ export function filterResources(records: CatalogRecord[], filters: SearchFilters
       if (!spdx || !eqCI(spdx, filters.licenseSpdx)) return false;
     }
 
+    if (filters.pricingModel) {
+      const model = r.pricing?.model ?? null;
+      if (!model || !eqCI(model, filters.pricingModel)) return false;
+    }
+
     if (filters.openSource === true) {
       const spdx = (r.license?.spdx ?? "").toLowerCase();
       const open =
-        r.categories.includes("open-source") || (spdx !== "" && !spdx.includes("proprietary"));
+        r.categories.includes("open-source") ||
+        (r.tags ?? []).includes("open-source") ||
+        (spdx !== "" && !spdx.includes("proprietary"));
       if (!open || r.license?.status !== "verified") return false;
     }
 
@@ -67,6 +74,7 @@ export function filterResources(records: CatalogRecord[], filters: SearchFilters
       const selfHosted =
         r.categories.includes("self-hostable") ||
         r.categories.includes("self-hosted") ||
+        (r.tags ?? []).includes("self-hosted") ||
         r.spec?.["self_hostable"] === true;
       if (!selfHosted) return false;
     }

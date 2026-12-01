@@ -20,7 +20,7 @@ const records = JSON.parse(fs.readFileSync(CATALOG, "utf8"));
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-const categoriesPath = "data/categories/registry.json";
+const categoriesPath = "generated/indexes/categories.json";
 const categories = fs.existsSync(categoriesPath)
   ? JSON.parse(fs.readFileSync(categoriesPath, "utf8"))
   : null;

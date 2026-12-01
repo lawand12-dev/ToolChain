@@ -86,6 +86,10 @@ describe("searchResources", () => {
     const many = Array.from({ length: 10 }, (_, i) => makeTestRecord({ id: `x-${i}` }));
     expect(searchResources(many, {}).length).toBe(5);
   });
+
+  it("returns zero results when a query matches no records", () => {
+    expect(searchResources(records, { query: "nonexistent-query-token" })).toEqual([]);
+  });
 });
 
 describe("compareResources", () => {

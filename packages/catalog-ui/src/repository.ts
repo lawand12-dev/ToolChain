@@ -27,10 +27,32 @@ export interface CatalogRepository {
 /** Adapter over a static generated catalog.json + localStorage choices. */
 export class StaticCatalogRepository implements CatalogRepository {
   #records: CatalogRecord[] | null = null;
+  #redirects: Map<string, string> | null = null;
   constructor(
     private readonly url = "/catalog.json",
     private readonly storageKey = "catalog.choices.v1",
+    private readonly redirectsUrl = "/downloads/latest/redirects.json",
   ) {}
+
+  async #loadRedirects(): Promise<Map<string, string>> {
+    if (this.#redirects) return this.#redirects;
+    const map = new Map<string, string>();
+    try {
+      const res = await fetch(this.redirectsUrl);
+      if (res.ok) {
+        const data = (await res.json()) as {
+          redirects?: { from_id?: string | null; to_id?: string }[];
+        };
+        for (const r of data.redirects ?? []) {
+          if (r.from_id && r.to_id) map.set(r.from_id, r.to_id);
+        }
+      }
+    } catch {
+      // redirects are optional in tests and minimal deployments
+    }
+    this.#redirects = map;
+    return map;
+  }
 
   async list(): Promise<CatalogRecord[]> {
     if (!this.#records) {
@@ -41,7 +63,12 @@ export class StaticCatalogRepository implements CatalogRepository {
     return this.#records;
   }
   async getResource(id: string): Promise<CatalogRecord | null> {
-    return (await this.list()).find((r) => r.id === id) ?? null;
+    const records = await this.list();
+    const direct = records.find((r) => r.id === id);
+    if (direct) return direct;
+    const redirects = await this.#loadRedirects();
+    const targetId = redirects.get(id);
+    return targetId ? (records.find((r) => r.id === targetId) ?? null) : null;
   }
   async search(filters: SearchFilters): Promise<ScoredRecord[]> {
     return searchResources(await this.list(), filters);
