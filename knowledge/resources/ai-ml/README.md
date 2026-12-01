@@ -6,10 +6,16 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 - **Include:** Foundation models, inference runtimes, AI SDKs, RAG ingestion/scraping APIs, training, and LLM observability.
 - **Exclude:** MCP servers, Agent Skills, agent plugins, and agent harnesses (agent-ecosystem).
 
+## Inference Engines (`inference-engines/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Ollama](./inference-engines/ollama.md) | `tech:ollama` | `developer_tool` | `0.40.19` | `MIT` | active (verified) | Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs. |
+
 ## RAG & Web Context Retrieval (`rag-retrieval/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [context.dev](./rag-retrieval/context-dev.md) | `tech:context-dev` | `cloud_service` | `v1 API / v2 SDKs` | `Apache-2.0` | active (verified) | Unified hosted web context API for AI agents and LLMs providing scraping, crawling, web search, brand intelligence, and structured Markdown/JSON output. |
-| [Firecrawl](./rag-retrieval/firecrawl.md) | `tech:firecrawl` | `cloud_service` | `v1/v2 API` | `AGPL-3.0` | active (partially_verified) | Web scraping and crawling API that converts websites into clean LLM-ready Markdown and schema-validated JSON. |
+| [Firecrawl](./rag-retrieval/firecrawl.md) | `tech:firecrawl` | `cloud_service` | `v1/v2 API` | `AGPL-3.0` | active (verified) | Web scraping and crawling API that converts websites into clean LLM-ready Markdown and schema-validated JSON. |
 

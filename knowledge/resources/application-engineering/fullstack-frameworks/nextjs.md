@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:nextjs
-record_revision: 4
+record_revision: 5
 kind: framework
 name: Next.js
 aliases:
@@ -60,7 +60,7 @@ verification:
   review_interval_days: 90
 versions:
   scheme: semver
-  latest_stable: 15.x
+  latest_stable: 16.4.6
   lts: null
   tracked_majors:
     - major: '15'

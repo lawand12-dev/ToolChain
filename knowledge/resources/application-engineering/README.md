@@ -6,9 +6,21 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 - **Include:** Application frameworks, UI/state libraries, API protocols, and authentication/identity tools.
 - **Exclude:** Underlying storage engines (data-systems); cloud hosting platforms (infrastructure-ops); LLM SDKs (ai-ml).
 
+## Backend Frameworks (`backend-frameworks/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Hono](./backend-frameworks/hono.md) | `tech:hono` | `framework` | `4.13.23` | `MIT` | active (verified) | Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge. |
+
 ## Full-Stack Frameworks (`fullstack-frameworks/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [Next.js](./fullstack-frameworks/nextjs.md) | `tech:nextjs` | `framework` | `15.x` | `MIT` | active (verified) | React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers. |
+| [Next.js](./fullstack-frameworks/nextjs.md) | `tech:nextjs` | `framework` | `16.4.6` | `MIT` | active (verified) | React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers. |
+
+## Auth & Identity (`auth-identity/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Better Auth](./auth-identity/better-auth.md) | `tech:better-auth` | `library` | `1.7.29` | `MIT` | active (verified) | Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database. |
 

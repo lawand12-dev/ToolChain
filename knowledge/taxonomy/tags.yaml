@@ -139,3 +139,42 @@ tags:
   - slug: security
     group: capability
     description: Security auditing, vulnerability detection, or trust verification.
+  - slug: runtime
+    group: capability
+    description: Language or application execution runtime.
+  - slug: bundler
+    group: capability
+    description: Asset and module bundler or frontend build system.
+  - slug: embedded
+    group: capability
+    description: Runs in-process without a separate server daemon.
+  - slug: vector-search
+    group: capability
+    description: Vector similarity indexing and nearest-neighbor retrieval.
+  - slug: local-inference
+    group: agent
+    description: Runs open-weight AI models on local CPU or GPU hardware.
+  - slug: browser-automation
+    group: capability
+    description: Controls headless or live web browsers for testing or agent tasks.
+  - slug: containers
+    group: capability
+    description: OCI container runtime, image builder, or orchestration tool.
+  - slug: linting
+    group: capability
+    description: Static code linting and rule enforcement.
+  - slug: formatting
+    group: capability
+    description: Deterministic source-code formatting.
+  - slug: editor
+    group: capability
+    description: Interactive code editor or IDE.
+  - slug: static-site
+    group: capability
+    description: Generates static HTML/CSS/JS sites at build time.
+  - slug: open-standard
+    group: distribution
+    description: Public technical specification or open protocol standard.
+  - slug: http-framework
+    group: capability
+    description: Web or HTTP API routing and middleware framework.

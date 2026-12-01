@@ -1,9 +1,63 @@
 {
+  "open-source": [
+    "mcp:microsoft-playwright",
+    "mcp:upstash-context7",
+    "resource:mcp-specification",
+    "skill:samber-caveman",
+    "skill:samber-ponytail",
+    "skill:toolchain-catalog-research",
+    "tech:astro-starlight",
+    "tech:better-auth",
+    "tech:biome",
+    "tech:bun",
+    "tech:docker",
+    "tech:drizzle-orm",
+    "tech:firecrawl",
+    "tech:hono",
+    "tech:nextjs",
+    "tech:ollama",
+    "tech:postgresql",
+    "tech:prisma",
+    "tech:qdrant",
+    "tech:rust",
+    "tech:sqlite",
+    "tech:supabase",
+    "tech:vite",
+    "tech:vitest",
+    "tech:zed"
+  ],
   "mcp": [
-    "mcp:upstash-context7"
+    "mcp:microsoft-playwright",
+    "mcp:upstash-context7",
+    "resource:mcp-specification"
+  ],
+  "browser-automation": [
+    "mcp:microsoft-playwright"
+  ],
+  "testing": [
+    "mcp:microsoft-playwright",
+    "tech:vitest"
+  ],
+  "typescript": [
+    "mcp:microsoft-playwright",
+    "mcp:upstash-context7",
+    "tech:astro-starlight",
+    "tech:better-auth",
+    "tech:biome",
+    "tech:bun",
+    "tech:context-dev",
+    "tech:drizzle-orm",
+    "tech:firecrawl",
+    "tech:hono",
+    "tech:nextjs",
+    "tech:prisma",
+    "tech:vite",
+    "tech:vitest"
   ],
   "documentation": [
-    "mcp:upstash-context7"
+    "mcp:upstash-context7",
+    "resource:mcp-specification",
+    "tech:astro-starlight"
   ],
   "version-aware": [
     "mcp:upstash-context7"
@@ -12,26 +66,8 @@
     "mcp:upstash-context7",
     "skill:toolchain-catalog-research"
   ],
-  "typescript": [
-    "mcp:upstash-context7",
-    "tech:context-dev",
-    "tech:drizzle-orm",
-    "tech:firecrawl",
-    "tech:nextjs",
-    "tech:vitest"
-  ],
-  "open-source": [
-    "mcp:upstash-context7",
-    "skill:samber-caveman",
-    "skill:samber-ponytail",
-    "skill:toolchain-catalog-research",
-    "tech:drizzle-orm",
-    "tech:firecrawl",
-    "tech:nextjs",
-    "tech:postgresql",
-    "tech:rust",
-    "tech:supabase",
-    "tech:vitest"
+  "open-standard": [
+    "resource:mcp-specification"
   ],
   "agent-skill": [
     "skill:samber-caveman",
@@ -49,16 +85,87 @@
   "cli-first": [
     "skill:samber-caveman",
     "skill:samber-ponytail",
+    "tech:biome",
+    "tech:bun",
+    "tech:docker",
+    "tech:ollama",
+    "tech:vite",
     "tech:vitest"
   ],
   "code-review": [
     "skill:samber-ponytail"
   ],
   "mcp-client": [
-    "skill:toolchain-catalog-research"
+    "skill:toolchain-catalog-research",
+    "tech:zed"
   ],
   "evidence-first": [
     "skill:toolchain-catalog-research"
+  ],
+  "static-site": [
+    "tech:astro-starlight"
+  ],
+  "vite": [
+    "tech:astro-starlight",
+    "tech:vite",
+    "tech:vitest"
+  ],
+  "auth": [
+    "tech:better-auth",
+    "tech:supabase"
+  ],
+  "self-hosted": [
+    "tech:better-auth",
+    "tech:docker",
+    "tech:ollama",
+    "tech:postgresql",
+    "tech:qdrant",
+    "tech:supabase"
+  ],
+  "postgresql": [
+    "tech:better-auth",
+    "tech:drizzle-orm",
+    "tech:postgresql",
+    "tech:prisma",
+    "tech:supabase"
+  ],
+  "sqlite": [
+    "tech:better-auth",
+    "tech:drizzle-orm",
+    "tech:prisma",
+    "tech:sqlite"
+  ],
+  "rust": [
+    "tech:biome",
+    "tech:qdrant",
+    "tech:rust",
+    "tech:zed"
+  ],
+  "linting": [
+    "tech:biome"
+  ],
+  "formatting": [
+    "tech:biome"
+  ],
+  "javascript": [
+    "tech:biome",
+    "tech:bun",
+    "tech:vite",
+    "tech:vitest"
+  ],
+  "local-first": [
+    "tech:biome",
+    "tech:ollama",
+    "tech:sqlite",
+    "tech:vitest",
+    "tech:zed"
+  ],
+  "runtime": [
+    "tech:bun"
+  ],
+  "bundler": [
+    "tech:bun",
+    "tech:vite"
   ],
   "managed-saas": [
     "tech:context-dev"
@@ -66,6 +173,9 @@
   "api-first": [
     "tech:context-dev",
     "tech:firecrawl",
+    "tech:hono",
+    "tech:ollama",
+    "tech:qdrant",
     "tech:supabase"
   ],
   "web-scraping": [
@@ -74,7 +184,8 @@
   ],
   "rag": [
     "tech:context-dev",
-    "tech:firecrawl"
+    "tech:firecrawl",
+    "tech:qdrant"
   ],
   "free-tier": [
     "tech:context-dev",
@@ -85,23 +196,25 @@
     "tech:context-dev",
     "tech:firecrawl"
   ],
+  "containers": [
+    "tech:docker"
+  ],
   "sql": [
     "tech:drizzle-orm",
-    "tech:postgresql"
+    "tech:postgresql",
+    "tech:prisma",
+    "tech:sqlite"
   ],
   "edge-compatible": [
-    "tech:drizzle-orm"
-  ],
-  "postgresql": [
     "tech:drizzle-orm",
-    "tech:postgresql",
-    "tech:supabase"
-  ],
-  "sqlite": [
-    "tech:drizzle-orm"
+    "tech:hono"
   ],
   "mysql": [
-    "tech:drizzle-orm"
+    "tech:drizzle-orm",
+    "tech:prisma"
+  ],
+  "http-framework": [
+    "tech:hono"
   ],
   "react": [
     "tech:nextjs"
@@ -115,12 +228,12 @@
   "fullstack": [
     "tech:nextjs"
   ],
-  "acid": [
-    "tech:postgresql"
+  "local-inference": [
+    "tech:ollama"
   ],
-  "self-hosted": [
+  "acid": [
     "tech:postgresql",
-    "tech:supabase"
+    "tech:sqlite"
   ],
   "extensible": [
     "tech:postgresql"
@@ -128,8 +241,8 @@
   "jsonb": [
     "tech:postgresql"
   ],
-  "rust": [
-    "tech:rust"
+  "vector-search": [
+    "tech:qdrant"
   ],
   "memory-safe": [
     "tech:rust"
@@ -140,22 +253,13 @@
   "webassembly": [
     "tech:rust"
   ],
+  "embedded": [
+    "tech:sqlite"
+  ],
   "baas": [
     "tech:supabase"
   ],
-  "auth": [
-    "tech:supabase"
-  ],
-  "testing": [
-    "tech:vitest"
-  ],
-  "vite": [
-    "tech:vitest"
-  ],
-  "javascript": [
-    "tech:vitest"
-  ],
-  "local-first": [
-    "tech:vitest"
+  "editor": [
+    "tech:zed"
   ]
 }

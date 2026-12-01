@@ -10,5 +10,11 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [Vitest](./testing-frameworks/vitest.md) | `tech:vitest` | `developer_tool` | `3.x` | `MIT` | active (verified) | Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API. |
+| [Vitest](./testing-frameworks/vitest.md) | `tech:vitest` | `developer_tool` | `5.1.2` | `MIT` | active (verified) | Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API. |
+
+## Linting & Formatting (`linting-formatting/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Biome](./linting-formatting/biome.md) | `tech:biome` | `developer_tool` | `2.6.9` | `MIT OR Apache-2.0` | active (verified) | Fast Rust-based formatter and linter for JavaScript, TypeScript, JSX, JSON, and CSS replacing Prettier and ESLint in one binary. |
 

@@ -11,6 +11,7 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Context7 MCP](./mcp-servers/upstash-context7.md) | `mcp:upstash-context7` | `mcp_server` | `4.0.3` | `MIT` | active (verified) | Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents. |
+| [Playwright MCP](./mcp-servers/microsoft-playwright.md) | `mcp:microsoft-playwright` | `mcp_server` | `0.0.86` | `Apache-2.0` | active (verified) | Official Microsoft MCP server enabling coding agents to automate Chromium, Firefox, and WebKit via structured accessibility snapshots. |
 
 ## Agent Skills (`agent-skills/`)
 

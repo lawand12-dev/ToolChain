@@ -86,6 +86,152 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "local-first-developer-toolkit",
+    "title": "Local-First Fast Developer Toolkit",
+    "collection_type": "use_case",
+    "summary": "Offline-capable, native-speed engineering tools for editing, linting, testing, and embedded storage with zero cloud account dependency.",
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-01",
+    "members": [
+      {
+        "id": "tech:zed",
+        "role": "Native Rust GPU-accelerated editor with LSP and MCP support."
+      },
+      {
+        "id": "tech:biome",
+        "role": "Sub-100ms Rust formatter and linter replacing ESLint + Prettier."
+      },
+      {
+        "id": "tech:vitest",
+        "role": "Vite-native unit and integration test runner."
+      },
+      {
+        "id": "tech:sqlite",
+        "role": "Embedded single-file ACID SQL engine with FTS5 search."
+      },
+      {
+        "id": "tech:ollama",
+        "role": "Local open-weight LLM inference runner."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:zed",
+        "role": "Native Rust GPU-accelerated editor with LSP and MCP support.",
+        "name": "Zed",
+        "kind": "developer_tool",
+        "summary": "GPU-accelerated open-source code editor written in Rust with native LSP, tree-sitter syntax, multiplayer editing, and MCP/agent integration.",
+        "path": "knowledge/resources/developer-tools/ides-editors/zed.md"
+      },
+      {
+        "id": "tech:biome",
+        "role": "Sub-100ms Rust formatter and linter replacing ESLint + Prettier.",
+        "name": "Biome",
+        "kind": "developer_tool",
+        "summary": "Fast Rust-based formatter and linter for JavaScript, TypeScript, JSX, JSON, and CSS replacing Prettier and ESLint in one binary.",
+        "path": "knowledge/resources/quality-security/linting-formatting/biome.md"
+      },
+      {
+        "id": "tech:vitest",
+        "role": "Vite-native unit and integration test runner.",
+        "name": "Vitest",
+        "kind": "developer_tool",
+        "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
+        "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md"
+      },
+      {
+        "id": "tech:sqlite",
+        "role": "Embedded single-file ACID SQL engine with FTS5 search.",
+        "name": "SQLite",
+        "kind": "database_engine",
+        "summary": "Self-contained, serverless, public-domain embedded ACID SQL database engine with built-in FTS5 full-text search and single-file storage.",
+        "path": "knowledge/resources/data-systems/relational-databases/sqlite.md"
+      },
+      {
+        "id": "tech:ollama",
+        "role": "Local open-weight LLM inference runner.",
+        "name": "Ollama",
+        "kind": "developer_tool",
+        "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
+        "path": "knowledge/resources/ai-ml/inference-engines/ollama.md"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "modern-edge-and-api-stack",
+    "title": "TypeScript Edge API, Auth & Data Stack",
+    "collection_type": "reference_stack",
+    "summary": "Portable Web-Standards TypeScript API stack pairing Hono, Better Auth, Drizzle ORM, PostgreSQL, and Bun or Node.",
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-01",
+    "members": [
+      {
+        "id": "tech:hono",
+        "role": "Zero-dependency Web Standards HTTP/RPC router."
+      },
+      {
+        "id": "tech:better-auth",
+        "role": "Self-hosted TypeScript authentication storing sessions in your DB."
+      },
+      {
+        "id": "tech:drizzle-orm",
+        "role": "Zero-binary TypeScript SQL ORM for edge and serverless runtimes."
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Primary ACID relational database."
+      },
+      {
+        "id": "tech:bun",
+        "role": "Fast local and server TypeScript runtime and package manager."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:hono",
+        "role": "Zero-dependency Web Standards HTTP/RPC router.",
+        "name": "Hono",
+        "kind": "framework",
+        "summary": "Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge.",
+        "path": "knowledge/resources/application-engineering/backend-frameworks/hono.md"
+      },
+      {
+        "id": "tech:better-auth",
+        "role": "Self-hosted TypeScript authentication storing sessions in your DB.",
+        "name": "Better Auth",
+        "kind": "library",
+        "summary": "Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database.",
+        "path": "knowledge/resources/application-engineering/auth-identity/better-auth.md"
+      },
+      {
+        "id": "tech:drizzle-orm",
+        "role": "Zero-binary TypeScript SQL ORM for edge and serverless runtimes.",
+        "name": "Drizzle ORM",
+        "kind": "library",
+        "summary": "Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility.",
+        "path": "knowledge/resources/data-systems/orms-query-builders/drizzle-orm.md"
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Primary ACID relational database.",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md"
+      },
+      {
+        "id": "tech:bun",
+        "role": "Fast local and server TypeScript runtime and package manager.",
+        "name": "Bun",
+        "kind": "runtime_toolchain",
+        "summary": "All-in-one JavaScript and TypeScript runtime built on JavaScriptCore and Zig, bundling a package manager, bundler, and test runner.",
+        "path": "knowledge/resources/foundations/runtimes/bun.md"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "typescript-postgres-web-stack",
     "title": "TypeScript + PostgreSQL Full-Stack Web Reference Stack",
     "collection_type": "reference_stack",

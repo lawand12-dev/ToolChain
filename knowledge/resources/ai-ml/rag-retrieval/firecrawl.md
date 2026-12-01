@@ -34,7 +34,7 @@ links:
   security_advisories: https://github.com/mendableai/firecrawl/security/advisories
 license:
   spdx: AGPL-3.0
-  status: disputed
+  status: verified
   evidence_ids:
     - ev-002
 pricing:
@@ -56,7 +56,7 @@ software_status:
   replaced_by: null
   note: Verify exact self-hosting feature parity vs hosted cloud service.
 verification:
-  status: partially_verified
+  status: verified
   last_verified_at: '2026-12-01'
   review_interval_days: 90
 versions:

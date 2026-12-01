@@ -1,8 +1,29 @@
 {
-  "generated_at": "2026-12-01T10:11:05.044Z",
+  "generated_at": "2026-12-01T10:33:59.502Z",
   "schema_version": "2.0.0",
-  "total_resources": 12,
+  "total_resources": 26,
   "items": [
+    {
+      "id": "mcp:microsoft-playwright",
+      "name": "Playwright MCP",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/microsoft-playwright.md",
+      "tags": [
+        "open-source",
+        "mcp",
+        "browser-automation",
+        "testing",
+        "typescript"
+      ],
+      "summary": "Official Microsoft MCP server enabling coding agents to automate Chromium, Firefox, and WebKit via structured accessibility snapshots.",
+      "latest_stable": "0.0.86",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
     {
       "id": "mcp:upstash-context7",
       "name": "Context7 MCP",
@@ -20,6 +41,26 @@
       ],
       "summary": "Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents.",
       "latest_stable": "4.0.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:mcp-specification",
+      "name": "Model Context Protocol (MCP) Specification",
+      "kind": "engineering_resource",
+      "primary_category": "engineering-resources",
+      "subcategory": "open-standards-specs",
+      "path": "knowledge/resources/engineering-resources/open-standards-specs/mcp-specification.md",
+      "tags": [
+        "open-source",
+        "open-standard",
+        "mcp",
+        "documentation"
+      ],
+      "summary": "Open JSON-RPC protocol specification defining how AI host applications connect to external tools, resources, resource templates, and prompts.",
+      "latest_stable": "2026-07-28",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
@@ -90,6 +131,95 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:astro-starlight",
+      "name": "Astro Starlight",
+      "kind": "framework",
+      "primary_category": "developer-tools",
+      "subcategory": "docs-authoring",
+      "path": "knowledge/resources/developer-tools/docs-authoring/astro-starlight.md",
+      "tags": [
+        "open-source",
+        "documentation",
+        "static-site",
+        "typescript",
+        "vite"
+      ],
+      "summary": "Documentation site framework built on Astro shipping zero client JavaScript by default with built-in Pagefind static search.",
+      "latest_stable": "0.43.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:better-auth",
+      "name": "Better Auth",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/better-auth.md",
+      "tags": [
+        "open-source",
+        "typescript",
+        "auth",
+        "self-hosted",
+        "postgresql",
+        "sqlite"
+      ],
+      "summary": "Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database.",
+      "latest_stable": "1.7.29",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:biome",
+      "name": "Biome",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/biome.md",
+      "tags": [
+        "open-source",
+        "rust",
+        "linting",
+        "formatting",
+        "typescript",
+        "javascript",
+        "cli-first",
+        "local-first"
+      ],
+      "summary": "Fast Rust-based formatter and linter for JavaScript, TypeScript, JSX, JSON, and CSS replacing Prettier and ESLint in one binary.",
+      "latest_stable": "2.6.9",
+      "license_spdx": "MIT OR Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:bun",
+      "name": "Bun",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "runtimes",
+      "path": "knowledge/resources/foundations/runtimes/bun.md",
+      "tags": [
+        "open-source",
+        "runtime",
+        "typescript",
+        "javascript",
+        "bundler",
+        "cli-first"
+      ],
+      "summary": "All-in-one JavaScript and TypeScript runtime built on JavaScriptCore and Zig, bundling a package manager, bundler, and test runner.",
+      "latest_stable": "1.4.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:context-dev",
       "name": "context.dev",
       "kind": "cloud_service",
@@ -113,6 +243,26 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:docker",
+      "name": "Docker Engine (Moby)",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "containers-orchestration",
+      "path": "knowledge/resources/infrastructure-ops/containers-orchestration/docker.md",
+      "tags": [
+        "open-source",
+        "containers",
+        "cli-first",
+        "self-hosted"
+      ],
+      "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
+      "latest_stable": "29.10.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:drizzle-orm",
       "name": "Drizzle ORM",
       "kind": "library",
@@ -129,7 +279,7 @@
         "mysql"
       ],
       "summary": "Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility.",
-      "latest_stable": "0.x",
+      "latest_stable": "0.45.4",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
@@ -155,7 +305,28 @@
       "latest_stable": "v1/v2 API",
       "license_spdx": "AGPL-3.0",
       "software_status": "active",
-      "verification_status": "partially_verified",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:hono",
+      "name": "Hono",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/hono.md",
+      "tags": [
+        "open-source",
+        "typescript",
+        "edge-compatible",
+        "http-framework",
+        "api-first"
+      ],
+      "summary": "Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge.",
+      "latest_stable": "4.13.23",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -174,7 +345,29 @@
         "fullstack"
       ],
       "summary": "React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers.",
-      "latest_stable": "15.x",
+      "latest_stable": "16.4.6",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:ollama",
+      "name": "Ollama",
+      "kind": "developer_tool",
+      "primary_category": "ai-ml",
+      "subcategory": "inference-engines",
+      "path": "knowledge/resources/ai-ml/inference-engines/ollama.md",
+      "tags": [
+        "open-source",
+        "local-inference",
+        "local-first",
+        "cli-first",
+        "api-first",
+        "self-hosted"
+      ],
+      "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
+      "latest_stable": "0.40.19",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
@@ -197,8 +390,52 @@
         "postgresql"
       ],
       "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
-      "latest_stable": "17.x",
+      "latest_stable": "19.x",
       "license_spdx": "PostgreSQL",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:prisma",
+      "name": "Prisma ORM",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "orms-query-builders",
+      "path": "knowledge/resources/data-systems/orms-query-builders/prisma.md",
+      "tags": [
+        "open-source",
+        "typescript",
+        "sql",
+        "postgresql",
+        "sqlite",
+        "mysql"
+      ],
+      "summary": "Schema-first TypeScript ORM featuring declarative Prisma Schema Language, generated type-safe client queries, and automated SQL migrations.",
+      "latest_stable": "7.10.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:qdrant",
+      "name": "Qdrant",
+      "kind": "database_engine",
+      "primary_category": "data-systems",
+      "subcategory": "vector-databases",
+      "path": "knowledge/resources/data-systems/vector-databases/qdrant.md",
+      "tags": [
+        "open-source",
+        "rust",
+        "vector-search",
+        "rag",
+        "self-hosted",
+        "api-first"
+      ],
+      "summary": "Open-source Rust vector similarity search engine supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval.",
+      "latest_stable": "1.20.2",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -218,8 +455,30 @@
         "webassembly"
       ],
       "summary": "Compiled systems programming language enforcing compile-time memory safety and thread safety via ownership and borrowing without a garbage collector.",
-      "latest_stable": "1.x",
+      "latest_stable": "1.100.1",
       "license_spdx": "MIT OR Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:sqlite",
+      "name": "SQLite",
+      "kind": "database_engine",
+      "primary_category": "data-systems",
+      "subcategory": "relational-databases",
+      "path": "knowledge/resources/data-systems/relational-databases/sqlite.md",
+      "tags": [
+        "open-source",
+        "sql",
+        "acid",
+        "embedded",
+        "local-first",
+        "sqlite"
+      ],
+      "summary": "Self-contained, serverless, public-domain embedded ACID SQL database engine with built-in FTS5 full-text search and single-file storage.",
+      "latest_stable": "3.54.1",
+      "license_spdx": "blessing",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
@@ -248,6 +507,28 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:vite",
+      "name": "Vite",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/vite.md",
+      "tags": [
+        "open-source",
+        "bundler",
+        "vite",
+        "typescript",
+        "javascript",
+        "cli-first"
+      ],
+      "summary": "Frontend build tool and dev server offering instant native ESM Hot Module Replacement and optimized production bundling.",
+      "latest_stable": "8.4.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:vitest",
       "name": "Vitest",
       "kind": "developer_tool",
@@ -264,8 +545,29 @@
         "local-first"
       ],
       "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
-      "latest_stable": "3.x",
+      "latest_stable": "5.1.2",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:zed",
+      "name": "Zed",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "ides-editors",
+      "path": "knowledge/resources/developer-tools/ides-editors/zed.md",
+      "tags": [
+        "open-source",
+        "rust",
+        "editor",
+        "local-first",
+        "mcp-client"
+      ],
+      "summary": "GPU-accelerated open-source code editor written in Rust with native LSP, tree-sitter syntax, multiplayer editing, and MCP/agent integration.",
+      "latest_stable": "1.30.2",
+      "license_spdx": "GPL-3.0-only",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"

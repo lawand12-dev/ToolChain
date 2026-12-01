@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:rust
-record_revision: 1
+record_revision: 2
 kind: language
 name: Rust
 aliases:
@@ -57,7 +57,7 @@ verification:
   review_interval_days: 365
 versions:
   scheme: semver
-  latest_stable: 1.x
+  latest_stable: 1.100.1
   lts: null
   tracked_majors: []
 fit:
