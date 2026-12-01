@@ -7,33 +7,136 @@ const { DatabaseSync } = createRequire(`${process.cwd()}/`)("node:sqlite") as {
 
 import { makeTestRecord } from "@toolchain/catalog-core";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
-import { FTS_POPULATE_SQL, insertsForRecord, SCHEMA_SQL } from "@toolchain/catalog-store-sqlite";
-import { compareResourcesTool, getResource, searchResources } from "./tools";
+import {
+  FTS_POPULATE_SQL,
+  insertsForCollections,
+  insertsForRecord,
+  insertsForRedirects,
+  insertsForTaxonomy,
+  SCHEMA_SQL,
+} from "@toolchain/catalog-store-sqlite";
+import {
+  compareResourcesTool,
+  getCollectionTool,
+  getCompatibilityTool,
+  getResource,
+  listTaxonomyTool,
+  searchResources,
+} from "./tools";
 
 let c: CatalogDb;
 beforeAll(() => {
   const db = new DatabaseSync(":memory:");
   db.exec(`PRAGMA foreign_keys = ON;${SCHEMA_SQL}`);
   const a = makeTestRecord({
-    id: "a",
+    id: "tech:alpha",
     name: "Alpha",
     kind: "developer_tool",
+    primary_category: "quality-security",
+    subcategory: "testing-frameworks",
     summary: "alpha testing tool",
+    profile: {
+      compatibility: [
+        {
+          target_id: "tech:beta",
+          relation: "works_with",
+          status: "verified",
+          version_constraint: ">=2",
+          conditions: "Tested together",
+          evidence_ids: ["ev-1"],
+        },
+      ],
+    },
+    _sections: [{ name: "installation-and-setup", file: "alpha.md", body: "npm install alpha" }],
+    _version_snapshots: [
+      {
+        resource_id: "tech:alpha",
+        applies_to_major: "1",
+        status: "maintenance",
+        migration_url: "https://example.org/migrate",
+        last_verified_at: "2026-12-01",
+        body: "Alpha v1 breaking delta.",
+        path: "knowledge/versions/tech-alpha/1.md",
+      },
+    ],
   });
-  const b = makeTestRecord({ id: "b", name: "Beta", kind: "library", summary: "beta library" });
+  const b = makeTestRecord({
+    id: "tech:beta",
+    name: "Beta",
+    kind: "library",
+    primary_category: "data-systems",
+    subcategory: "orms-query-builders",
+    summary: "beta library",
+  });
   db.exec("BEGIN");
   for (const r of [a, b]) for (const s of insertsForRecord(r)) db.exec(s);
+  for (const s of insertsForRedirects([
+    {
+      type: "id_alias",
+      from_id: "legacy-alpha",
+      to_id: "tech:alpha",
+      to_path: "knowledge/resources/quality-security/testing-frameworks/alpha.md",
+      moved_at: "2026-12-01",
+      reason: "Test alias",
+    },
+  ])) {
+    db.exec(s);
+  }
+  for (const s of insertsForTaxonomy([
+    {
+      slug: "quality-security",
+      label: "Quality & Security",
+      description: "Testing and security tools",
+      include: "Testing",
+      exclude: "Hosting",
+      subcategories: [
+        {
+          slug: "testing-frameworks",
+          label: "Testing Frameworks",
+          description: "Runners",
+          examples: ["vitest"],
+        },
+      ],
+    },
+  ])) {
+    db.exec(s);
+  }
+  for (const s of insertsForCollections([
+    {
+      schema_version: "1.0.0",
+      slug: "test-kit",
+      title: "Test Kit",
+      collection_type: "use_case",
+      summary: "Test collection for MCP verification.",
+      maintained_by: "@maintainers",
+      last_reviewed_at: "2026-12-01",
+      members: [
+        { id: "tech:alpha", role: "Runner" },
+        { id: "tech:beta", role: "Library" },
+      ],
+    },
+  ])) {
+    db.exec(s);
+  }
   db.exec("COMMIT");
   db.exec(FTS_POPULATE_SQL);
   c = { db };
 });
 afterAll(() => c.db.close());
 
-describe("mcp tools", () => {
+describe("mcp tools v2", () => {
+  it("list_taxonomy returns categories, subcategories, and counts", () => {
+    const out = listTaxonomyTool(c, "quality-security");
+    expect(out.total_resources).toBe(2);
+    expect(out.categories[0]?.slug).toBe("quality-security");
+    expect(out.categories[0]?.count).toBe(1);
+    expect(out.kinds.length).toBe(12);
+  });
+
   it("search_resources returns items + meta + match_reasons", () => {
     const out = searchResources(c, { query: "alpha", limit: 5 });
     expect(out.meta.returned).toBe(out.items.length);
-    expect(out.items[0]?.id).toBe("a");
+    expect(out.items[0]?.id).toBe("tech:alpha");
     expect(Array.isArray(out.items[0]?.match_reasons)).toBe(true);
     expect(out.items[0]?.evidence_ids.length).toBeGreaterThan(0);
   });
@@ -43,18 +146,49 @@ describe("mcp tools", () => {
     expect(out.items.length).toBeLessThanOrEqual(20);
   });
 
-  it("get_resource returns full profile", () => {
-    const out = getResource(c, "a");
-    expect(out.found).toBe(true);
+  it("get_resource supports summary, section, version snapshot, and redirect resolution", () => {
+    const summary = getResource(c, "legacy-alpha", { detail: "summary", softwareVersion: "1" });
+    expect(summary.found).toBe(true);
+    if (summary.found) {
+      expect(summary.id).toBe("tech:alpha");
+      expect(summary.resolved_from).toBe("legacy-alpha");
+      expect(summary.version_snapshot?.applies_to_major).toBe("1");
+    }
+
+    const sec = getResource(c, "tech:alpha", {
+      detail: "section",
+      section: "installation-and-setup",
+    });
+    expect(sec.found).toBe(true);
+    if (sec.found && "body" in sec) {
+      expect(sec.body).toContain("npm install alpha");
+    }
   });
 
   it("get_resource not found", () => {
     expect(getResource(c, "nope").found).toBe(false);
   });
 
-  it("compare_resources returns ids + missing", () => {
-    const out = compareResourcesTool(c, ["a", "b", "missing"]);
-    expect(out.ids).toEqual(["a", "b"]);
+  it("compare_resources resolves redirects and reports missing", () => {
+    const out = compareResourcesTool(c, ["legacy-alpha", "tech:beta", "missing"]);
+    expect(out.ids).toEqual(["tech:alpha", "tech:beta"]);
     expect(out.missing_ids).toEqual(["missing"]);
+  });
+
+  it("get_compatibility returns outgoing and incoming edges", () => {
+    const out = getCompatibilityTool(c, "tech:beta");
+    expect(out.found).toBe(true);
+    if (out.found) {
+      expect(
+        out.edges.some((e) => e.direction === "incoming" && e.source_id === "tech:alpha"),
+      ).toBe(true);
+    }
+  });
+
+  it("get_collection lists and hydrates curated collections", () => {
+    const list = getCollectionTool(c);
+    expect("collections" in list && list.collections?.length === 1).toBe(true);
+    const one = getCollectionTool(c, "test-kit");
+    expect("found" in one && one.found).toBe(true);
   });
 });

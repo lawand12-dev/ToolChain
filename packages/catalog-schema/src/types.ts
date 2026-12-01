@@ -1,4 +1,4 @@
-import type { Kind } from "./kinds";
+import type { Kind, KindV2 } from "./kinds";
 
 export type Verification =
   | "verified_from_official_source"
@@ -22,6 +22,12 @@ export type SourceType =
   | "pricing_page"
   | "community_source";
 
+export type SourceTier =
+  | "tier1_official_primary"
+  | "tier2_registry_advisory"
+  | "tier3_independent_audit"
+  | "tier4_community_unverified";
+
 export type EvidenceScope = {
   versions?: string[];
   platforms?: string[];
@@ -37,6 +43,17 @@ export type Evidence = {
   observed_at: string;
   verification: Verification;
   confidence: Confidence;
+  source_tier?: SourceTier;
+  version_scope?: string | null;
+};
+
+export type EvidenceV2 = {
+  id: string;
+  claim: string;
+  source_url: string;
+  source_tier: SourceTier;
+  version_scope?: string | null;
+  observed_at: string;
 };
 
 export type Links = {
@@ -49,6 +66,7 @@ export type Links = {
   pricing?: string | null;
   license?: string | null;
   advisories?: string | null;
+  security_advisories?: string | null;
   changelog?: string | null;
 };
 
@@ -62,18 +80,21 @@ export type License = {
 
 export type PricingModel =
   | "open_source"
+  | "open_source_free"
   | "free"
   | "free_tier"
+  | "freemium"
   | "paid"
   | "usage_based"
+  | "enterprise"
   | "unknown";
 
 export type Pricing = {
   summary: string | null;
   model: PricingModel;
-  source_url: string | null;
-  checked_at: string | null;
-  evidence_ids: string[];
+  source_url?: string | null;
+  checked_at?: string | null;
+  evidence_ids?: string[];
   status: FactState;
 };
 
@@ -90,6 +111,49 @@ export type Lifecycle = {
   checked_at: string;
 };
 
+export type SoftwareStatusState =
+  | "active"
+  | "maintenance"
+  | "experimental"
+  | "deprecated"
+  | "archived"
+  | "discontinued";
+
+export type SoftwareStatus = {
+  state: SoftwareStatusState;
+  replaced_by?: string | null;
+  note?: string | null;
+};
+
+export type VerificationStatus =
+  | "verified"
+  | "partially_verified"
+  | "unverified"
+  | "stale"
+  | "disputed";
+
+export type VerificationInfo = {
+  status: VerificationStatus;
+  last_verified_at: string;
+  review_interval_days: number;
+};
+
+export type TrackedMajor = {
+  major: string;
+  status: "current" | "supported" | "maintenance" | "eol";
+  released_at?: string | null;
+  eol_at?: string | null;
+  snapshot_path?: string | null;
+  migration_url?: string | null;
+};
+
+export type VersionInfo = {
+  scheme: "semver" | "calver" | "major_minor" | "rolling" | "date_based" | "unversioned";
+  latest_stable: string | null;
+  lts?: string | null;
+  tracked_majors?: TrackedMajor[];
+};
+
 export type FitStatement = {
   statement: string;
   evidence_ids: string[];
@@ -101,6 +165,7 @@ export type Relation =
   | "alternative_to"
   | "integrates_with"
   | "replaces"
+  | "supersedes"
   | "incompatible_with";
 
 export type CompatibilityStatus = "verified" | "conditional" | "unknown" | "stale" | "disputed";
@@ -109,9 +174,38 @@ export type Compatibility = {
   target_id: string;
   relation: Relation;
   version_constraint?: string | null;
-  conditions?: string;
+  source_version_range?: string | null;
+  target_version_range?: string | null;
+  conditions?: string | null;
   status: CompatibilityStatus;
   evidence_ids: string[];
+};
+
+export type SecurityInfo = {
+  execution_model?:
+    | "local_code"
+    | "remote_api"
+    | "network_service"
+    | "prompt_instructions"
+    | "static_reference"
+    | "mixed";
+  osv_ecosystem?: string | null;
+  openssf_scorecard?: number | null;
+  permissions_required?: string[];
+  trust_notes?: string | null;
+};
+
+export type ExternalIds = {
+  purl?: string;
+  mcp_registry_name?: string;
+  github_repo?: string;
+  wikidata_qid?: string;
+};
+
+export type MaintainerInfo = {
+  name: string;
+  type: "foundation" | "company" | "community" | "individual" | "unknown";
+  url?: string | null;
 };
 
 export type PackageInfo = {
@@ -127,6 +221,7 @@ export type Profile = {
   capabilities?: FitStatement[];
   use_when?: FitStatement[];
   avoid_when?: FitStatement[];
+  tradeoffs?: FitStatement[];
   unknowns?: string[];
   compatibility?: Compatibility[];
   transports?: string[];
@@ -181,22 +276,84 @@ export type Api = {
   };
 };
 
-export type Resource = {
-  schema_version: "1.0.0";
+/** Canonical v2.0.0 YAML frontmatter shape. */
+export type ResourceV2 = {
+  schema_version: "2.0.0";
   id: string;
+  record_revision: number;
+  kind: KindV2;
+  name: string;
+  aliases?: string[];
+  summary: string;
+  primary_category: string;
+  subcategory: string;
+  tags: string[];
+  maintainer?: MaintainerInfo;
+  external_ids?: ExternalIds;
+  links: Links;
+  license: License;
+  pricing?: Pricing;
+  platforms?: string[];
+  languages?: string[];
+  software_status: SoftwareStatus;
+  verification: VerificationInfo;
+  versions: VersionInfo;
+  fit: {
+    use_when: FitStatement[];
+    avoid_when: FitStatement[];
+    tradeoffs?: FitStatement[];
+  };
+  relationships?: Compatibility[];
+  security?: SecurityInfo;
+  evidence: EvidenceV2[];
+  unknowns: string[];
+  spec?: Record<string, unknown>;
+};
+
+export type Resource = {
+  schema_version: "1.0.0" | "2.0.0";
+  id: string;
+  record_revision?: number;
   kind: Kind;
   name: string;
   aliases?: string[];
   summary: string;
   categories: string[];
   primary_category?: string;
+  subcategory?: string;
+  tags?: string[];
+  maintainer?: MaintainerInfo;
+  external_ids?: ExternalIds;
   links: Links;
   evidence: Evidence[];
   license?: License;
   pricing?: Pricing;
   lifecycle: Lifecycle;
+  software_status?: SoftwareStatus;
+  verification?: VerificationInfo;
+  versions?: VersionInfo;
+  fit?: {
+    use_when: FitStatement[];
+    avoid_when: FitStatement[];
+    tradeoffs?: FitStatement[];
+  };
+  relationships?: Compatibility[];
+  security?: SecurityInfo;
+  unknowns?: string[];
+  spec?: Record<string, unknown>;
   profile: Profile;
   api?: Api;
+};
+
+export type VersionSnapshot = {
+  resource_id: string;
+  applies_to_major: string;
+  status: string;
+  superseded_by_major?: string | null;
+  migration_url?: string | null;
+  last_verified_at: string;
+  body: string;
+  path: string;
 };
 
 /** Markdown body + per-section output attached by the build step. */
@@ -206,4 +363,59 @@ export type CatalogRecord = Resource & {
   _form?: "single-file" | "folder";
   _kind_dir?: string;
   _slug?: string;
+  _path?: string;
+  _version_snapshots?: VersionSnapshot[];
+};
+
+export type TaxonomySubcategory = {
+  slug: string;
+  label: string;
+  description: string;
+  examples: string[];
+};
+
+export type TaxonomyCategory = {
+  slug: string;
+  label: string;
+  description: string;
+  include: string;
+  exclude: string;
+  subcategories: TaxonomySubcategory[];
+};
+
+export type TaxonomyRegistry = {
+  schema_version: string;
+  taxonomy_version: string;
+  categories: TaxonomyCategory[];
+};
+
+export type CollectionMember = {
+  id: string;
+  role: string;
+};
+
+export type CollectionManifest = {
+  schema_version: string;
+  slug: string;
+  title: string;
+  collection_type: "use_case" | "reference_stack";
+  summary: string;
+  maintained_by: string;
+  last_reviewed_at: string;
+  members: CollectionMember[];
+};
+
+export type RedirectEntry = {
+  type: "path_move" | "id_alias" | "merge";
+  from_id?: string;
+  from_path?: string;
+  to_id: string;
+  to_path: string;
+  moved_at: string;
+  reason: string;
+};
+
+export type RedirectsRegistry = {
+  schema_version: string;
+  redirects: RedirectEntry[];
 };

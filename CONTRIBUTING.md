@@ -32,44 +32,29 @@ git checkout -b feat/short-description
 
 ## Add or edit a catalog entry
 
-Each resource is one Markdown file in `data/entries/<kind>/`, or a folder with section files. The
-kind folders are:
+Each resource is **one canonical Markdown file** at `knowledge/resources/<primary_category>/<subcategory>/<slug>.md`.
+See [`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml) for the 9 categories and 60 subcategories, and [`docs/architecture/knowledge-repository-architecture.md`](docs/architecture/knowledge-repository-architecture.md) for full rules.
 
-`languages/`, `frameworks/`, `libraries/`, `tools/`, `mcp-servers/`, `skills/`, `repositories/`,
-`stack-recipes/`.
-
-1. Copy the template:
+1. Copy the v2.0.0 authoring template:
 
    ```bash
-   cp data/entries/templates/TEMPLATE.md data/entries/tools/my-tool.md
+   cp templates/resource-template.md knowledge/resources/<category>/<subcategory>/<slug>.md
    ```
 
-2. Fill in the YAML frontmatter. Use `null` for unknown strings/numbers and `[]` for unknown
-   arrays. Never leave a field blank.
+2. Fill in the YAML frontmatter (`schema_version: "2.0.0"`, immutable `id: "<namespace>:<slug>"`, `primary_category`, `subcategory`, controlled `tags` from `knowledge/taxonomy/tags.yaml`, `versions`, `software_status`, `verification`, `fit`, `evidence`, `unknowns`, and `kind`-specific `spec`).
 
-3. Cite every factual claim with an evidence ID. Each evidence item needs a real source URL, a
-   verification state, and an observation date.
+3. Cite every factual claim with an `ev-NNN` evidence ID pointing to a primary source URL and `observed_at` date. List unverified facts explicitly in `unknowns`.
 
-4. List unknowns explicitly in `profile.unknowns`. Do not hide uncertainty.
+4. Keep the body under 400 lines (hard CI cap 600 lines) using the 9 required `##` headings: `Overview`, `When to use`, `When to avoid`, `Installation and setup`, `Configuration and usage`, `Limitations and trade-offs`, `Security and trust`, `Version notes`, and `Sources and unknowns`.
 
-5. Use category slugs from `data/categories/registry.json`. `primary_category` must be one of the
-   record's `categories`.
+5. Never hand-edit generated outputs (`CATALOG.md`, category `README.md`, `generated/`, `site-data/`).
 
-6. Keep the body aligned with the template structure: overview, why, capabilities, quickstart,
-   limitations, evidence, and next steps.
-
-### Validate an entry
+### Validate and build
 
 ```bash
-npx tsx scripts/validate-entry.ts data/entries/tools/my-tool.md
-```
-
-Then run the full checks:
-
-```bash
+npm run validate
 npm run lint
 npm run typecheck
-npm run validate
 npm test
 npm run build
 ```

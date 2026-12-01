@@ -1,167 +1,427 @@
 #!/usr/bin/env node
 /**
- * Builds normalized catalog output from data/entries/.
+ * Builds normalized catalog outputs and all 7 machine indexes + generated READMEs
+ * from canonical v2.0.0 Markdown records in knowledge/resources/<category>/<subcategory>/<slug>.md.
  *
- * Supports BOTH forms:
- *   1. single-file:  data/entries/<kind>/<slug>.md           (frontmatter + body)
- *   2. folder-form:  data/entries/<kind>/<slug>/_index.md    + numbered NN-*.md sections
- *
- * Validates YAML frontmatter against packages/catalog-schema/resource.schema.json,
- * canonicalizes kind (kinds.ts), emits:
- *   generated/catalog/<kind>/<slug>.md   normalized single markdown
- *   generated/catalog.json               machine-readable array of records
- *
- * Run: npx tsx scripts/build-catalog.ts
+ * Emits:
+ *   generated/catalog.json
+ *   generated/indexes/{catalog-index,categories,types,tags,collections,relationships,lifecycle}.json
+ *   CATALOG.md
+ *   knowledge/resources/<category>/README.md
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
-import type { Kind } from "@toolchain/catalog-schema";
-import { canonicalKind, validateResource } from "@toolchain/catalog-schema";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, join, relative } from "node:path";
+import type {
+  CatalogRecord,
+  CollectionManifest,
+  RedirectsRegistry,
+  ResourceV2,
+  TaxonomyRegistry,
+  VersionSnapshot,
+} from "@toolchain/catalog-schema";
+import {
+  normalizeV2Record,
+  validateCollection,
+  validateRedirects,
+  validateResourceV2,
+  validateTaxonomy,
+} from "@toolchain/catalog-schema";
 import yaml from "js-yaml";
 
-const ENTRIES_DIR = "data/entries";
-const TEMPLATES_DIR = join(ENTRIES_DIR, "templates");
-const OUT_DIR = "generated/catalog";
+const RESOURCES_DIR = "knowledge/resources";
+const TAXONOMY_FILE = "knowledge/taxonomy/categories.yaml";
+const COLLECTIONS_DIR = "knowledge/collections";
+const REDIRECTS_FILE = "knowledge/redirects.json";
 const OUT_JSON = "generated/catalog.json";
+const INDEXES_DIR = "generated/indexes";
 const FRONTMATTER_RE = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/;
+const MAX_LINES = 600;
+const MAX_BYTES = 49152;
 
-type RawEntry = { frontmatter: Record<string, unknown>; body: string };
-type Section = { name: string; file: string; body: string };
-type Entry = {
+type ParsedMd = {
   frontmatter: Record<string, unknown>;
   body: string;
-  sections: Section[];
-  kind: string;
-  slug: string;
-  form: "folder" | "single-file";
+  lines: number;
+  bytes: number;
 };
+type Section = { name: string; file: string; body: string };
 
-function isIgnored(p: string): boolean {
-  return (
-    p.includes("templates") ||
-    basename(p) === "README.md" ||
-    basename(p) === "TEMPLATE.md" ||
-    basename(p) === "_index.template.md"
+function readFrontmatter(filePath: string): ParsedMd {
+  const content = readFileSync(filePath, "utf8");
+  const m = content.match(FRONTMATTER_RE);
+  if (!m) throw new Error(`Missing YAML frontmatter in ${filePath}`);
+  const fm = (yaml.load(m[1] ?? "") as Record<string, unknown>) ?? {};
+  return {
+    frontmatter: fm,
+    body: (m[2] ?? "").trim(),
+    lines: content.split("\n").length,
+    bytes: Buffer.byteLength(content, "utf8"),
+  };
+}
+
+function slugifyHeading(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function extractSections(body: string, filename: string): Section[] {
+  const sections: Section[] = [];
+  const lines = body.split("\n");
+  let currentName: string | null = null;
+  let buf: string[] = [];
+
+  const flush = () => {
+    if (currentName) {
+      sections.push({ name: currentName, file: filename, body: buf.join("\n").trim() });
+    }
+  };
+
+  for (const line of lines) {
+    const h2 = line.match(/^##\s+(.+)$/);
+    if (h2) {
+      flush();
+      currentName = slugifyHeading(h2[1] ?? "");
+      buf = [];
+    } else if (currentName) {
+      buf.push(line);
+    }
+  }
+  flush();
+  return sections;
+}
+
+function walkResourceFiles(rootDir: string): string[] {
+  if (!existsSync(rootDir)) return [];
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.isFile() && entry.name.endsWith(".md") && entry.name !== "README.md") {
+        files.push(full);
+      }
+    }
+  };
+  walk(rootDir);
+  return files.sort();
+}
+
+function loadVersionSnapshots(rec: ResourceV2): VersionSnapshot[] {
+  const out: VersionSnapshot[] = [];
+  for (const tm of rec.versions.tracked_majors ?? []) {
+    if (!tm.snapshot_path || !existsSync(tm.snapshot_path)) continue;
+    const parsed = readFrontmatter(tm.snapshot_path);
+    const fm = parsed.frontmatter;
+    out.push({
+      resource_id: String(fm["resource_id"] ?? rec.id),
+      applies_to_major: String(fm["applies_to_major"] ?? tm.major),
+      status: String(fm["status"] ?? tm.status),
+      superseded_by_major: (fm["superseded_by_major"] as string | null) ?? null,
+      migration_url: (fm["migration_url"] as string | null) ?? tm.migration_url ?? null,
+      last_verified_at: String(fm["last_verified_at"] ?? rec.verification.last_verified_at),
+      body: parsed.body,
+      path: tm.snapshot_path,
+    });
+  }
+  return out;
+}
+
+function generateCategoryReadmes(taxonomy: TaxonomyRegistry, records: CatalogRecord[]): void {
+  const byCat = new Map<string, CatalogRecord[]>();
+  for (const r of records) {
+    const cat = r.primary_category ?? "uncategorized";
+    const list = byCat.get(cat) ?? [];
+    list.push(r);
+    byCat.set(cat, list);
+  }
+
+  for (const cat of taxonomy.categories) {
+    const catDir = join(RESOURCES_DIR, cat.slug);
+    mkdirSync(catDir, { recursive: true });
+    const catRecords = byCat.get(cat.slug) ?? [];
+    const lines: string[] = [
+      "<!-- GENERATED BY scripts/build-catalog.ts. DO NOT EDIT MANUALLY. -->",
+      `# ${cat.label}`,
+      "",
+      cat.description,
+      "",
+      `- **Include:** ${cat.include}`,
+      `- **Exclude:** ${cat.exclude}`,
+      "",
+    ];
+
+    for (const sub of cat.subcategories) {
+      const subRecs = catRecords
+        .filter((r) => r.subcategory === sub.slug)
+        .sort((a, b) => a.name.localeCompare(b.name));
+      if (subRecs.length === 0) continue;
+      lines.push(`## ${sub.label} (\`${sub.slug}/\`)`, "");
+      lines.push("| Resource | ID | Kind | Latest | License | Status | Summary |");
+      lines.push("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |");
+      for (const r of subRecs) {
+        const fileSlug = r._slug ?? r.id.split(":")[1] ?? r.id;
+        const ver = r.versions?.latest_stable ?? "unknown";
+        const lic = r.license?.spdx ?? "unknown";
+        const st = `${r.software_status?.state ?? r.lifecycle.status} (${r.verification?.status ?? "unknown"})`;
+        lines.push(
+          `| [${r.name}](./${sub.slug}/${fileSlug}.md) | \`${r.id}\` | \`${r.kind}\` | \`${ver}\` | \`${lic}\` | ${st} | ${r.summary} |`,
+        );
+      }
+      lines.push("");
+    }
+    writeFileSync(join(catDir, "README.md"), `${lines.join("\n")}\n`);
+  }
+}
+
+function generateRootCatalogMd(
+  taxonomy: TaxonomyRegistry,
+  records: CatalogRecord[],
+  collections: CollectionManifest[],
+): void {
+  const lines: string[] = [
+    "<!-- GENERATED BY scripts/build-catalog.ts. DO NOT EDIT MANUALLY. -->",
+    "# ToolChain Engineering Knowledge Catalog",
+    "",
+    `Total verified canonical resources: **${records.length}** across **${taxonomy.categories.length}** top-level categories and **${collections.length}** curated collections.`,
+    "",
+    "## Categories",
+    "",
+    "| Category | Subcategories | Resources | Scope |",
+    "| :--- | :---: | :---: | :--- |",
+  ];
+  for (const cat of taxonomy.categories) {
+    const count = records.filter((r) => r.primary_category === cat.slug).length;
+    lines.push(
+      `| [${cat.label}](./knowledge/resources/${cat.slug}/README.md) | ${cat.subcategories.length} | ${count} | ${cat.description} |`,
+    );
+  }
+  if (collections.length > 0) {
+    lines.push("", "## Curated collections", "");
+    lines.push("| Collection | Type | Members | Summary |");
+    lines.push("| :--- | :--- | :---: | :--- |");
+    for (const col of collections) {
+      lines.push(
+        `| [\`${col.slug}\`](./knowledge/collections/${col.slug}.yaml) | \`${col.collection_type}\` | ${col.members.length} | ${col.summary} |`,
+      );
+    }
+  }
+  lines.push("");
+  writeFileSync("CATALOG.md", `${lines.join("\n")}\n`);
+}
+
+function writeIndexes(
+  taxonomy: TaxonomyRegistry,
+  records: CatalogRecord[],
+  collections: CollectionManifest[],
+): void {
+  mkdirSync(INDEXES_DIR, { recursive: true });
+  const generatedAt = new Date().toISOString();
+
+  // 1. catalog-index.json (Layer 1 compact discovery)
+  const catalogIndex = {
+    generated_at: generatedAt,
+    schema_version: "2.0.0",
+    total_resources: records.length,
+    items: records.map((r) => ({
+      id: r.id,
+      name: r.name,
+      kind: r.kind,
+      primary_category: r.primary_category ?? null,
+      subcategory: r.subcategory ?? null,
+      path: r._path ?? null,
+      tags: r.tags ?? [],
+      summary: r.summary,
+      latest_stable: r.versions?.latest_stable ?? null,
+      license_spdx: r.license?.spdx ?? null,
+      software_status: r.software_status?.state ?? r.lifecycle.status,
+      verification_status: r.verification?.status ?? "unknown",
+      last_verified_at: r.verification?.last_verified_at ?? r.lifecycle.checked_at,
+    })),
+  };
+  writeFileSync(
+    join(INDEXES_DIR, "catalog-index.json"),
+    `${JSON.stringify(catalogIndex, null, 2)}\n`,
+  );
+
+  // 2. categories.json
+  const categoriesIndex = {
+    generated_at: generatedAt,
+    taxonomy_version: taxonomy.taxonomy_version,
+    categories: taxonomy.categories.map((cat) => {
+      const catRecs = records.filter((r) => r.primary_category === cat.slug);
+      return {
+        slug: cat.slug,
+        label: cat.label,
+        description: cat.description,
+        count: catRecs.length,
+        subcategories: cat.subcategories.map((sub) => {
+          const subIds = catRecs.filter((r) => r.subcategory === sub.slug).map((r) => r.id);
+          return { slug: sub.slug, label: sub.label, count: subIds.length, resource_ids: subIds };
+        }),
+      };
+    }),
+  };
+  writeFileSync(
+    join(INDEXES_DIR, "categories.json"),
+    `${JSON.stringify(categoriesIndex, null, 2)}\n`,
+  );
+
+  // 3. types.json
+  const byType: Record<string, string[]> = {};
+  for (const r of records) {
+    byType[r.kind] = [...(byType[r.kind] ?? []), r.id];
+  }
+  writeFileSync(join(INDEXES_DIR, "types.json"), `${JSON.stringify(byType, null, 2)}\n`);
+
+  // 4. tags.json
+  const byTag: Record<string, string[]> = {};
+  for (const r of records) {
+    for (const tag of r.tags ?? []) {
+      byTag[tag] = [...(byTag[tag] ?? []), r.id];
+    }
+  }
+  writeFileSync(join(INDEXES_DIR, "tags.json"), `${JSON.stringify(byTag, null, 2)}\n`);
+
+  // 5. collections.json
+  const byId = new Map(records.map((r) => [r.id, r]));
+  const collectionsIndex = collections.map((col) => ({
+    ...col,
+    resolved_members: col.members.map((m) => {
+      const rec = byId.get(m.id);
+      return {
+        id: m.id,
+        role: m.role,
+        name: rec?.name ?? null,
+        kind: rec?.kind ?? null,
+        summary: rec?.summary ?? null,
+        path: rec?._path ?? null,
+      };
+    }),
+  }));
+  writeFileSync(
+    join(INDEXES_DIR, "collections.json"),
+    `${JSON.stringify(collectionsIndex, null, 2)}\n`,
+  );
+
+  // 6. relationships.json
+  const relGraph: Record<string, { outgoing: unknown[]; incoming: unknown[] }> = {};
+  for (const r of records) {
+    relGraph[r.id] = relGraph[r.id] ?? { outgoing: [], incoming: [] };
+  }
+  for (const r of records) {
+    for (const edge of r.relationships ?? []) {
+      relGraph[r.id]?.outgoing.push(edge);
+      relGraph[edge.target_id] = relGraph[edge.target_id] ?? { outgoing: [], incoming: [] };
+      relGraph[edge.target_id]?.incoming.push({ source_id: r.id, ...edge });
+    }
+  }
+  writeFileSync(join(INDEXES_DIR, "relationships.json"), `${JSON.stringify(relGraph, null, 2)}\n`);
+
+  // 7. lifecycle.json
+  const lifecycleIndex = {
+    generated_at: generatedAt,
+    recently_verified: [...records]
+      .sort((a, b) =>
+        (b.verification?.last_verified_at ?? "").localeCompare(
+          a.verification?.last_verified_at ?? "",
+        ),
+      )
+      .map((r) => ({
+        id: r.id,
+        last_verified_at: r.verification?.last_verified_at ?? r.lifecycle.checked_at,
+      })),
+    stale_or_disputed: records
+      .filter((r) => ["stale", "disputed", "unverified"].includes(r.verification?.status ?? ""))
+      .map((r) => ({ id: r.id, verification_status: r.verification?.status })),
+    deprecated_or_archived: records
+      .filter((r) =>
+        ["deprecated", "archived", "discontinued"].includes(r.software_status?.state ?? ""),
+      )
+      .map((r) => ({ id: r.id, software_status: r.software_status?.state })),
+  };
+  writeFileSync(
+    join(INDEXES_DIR, "lifecycle.json"),
+    `${JSON.stringify(lifecycleIndex, null, 2)}\n`,
   );
 }
 
-function readFrontmatter(filePath: string): RawEntry {
-  const content = readFileSync(filePath, "utf8");
-  const m = content.match(FRONTMATTER_RE);
-  if (!m) return { frontmatter: {}, body: content.trim() };
-  let fm: Record<string, unknown> = {};
-  try {
-    fm = (yaml.load(m[1] ?? "") as Record<string, unknown>) ?? {};
-  } catch (e) {
-    throw new Error(`YAML error in ${filePath}: ${(e as Error).message}`);
-  }
-  return { frontmatter: fm, body: (m[2] ?? "").trim() };
-}
-
-function listKindDirs(): string[] {
-  return readdirSync(ENTRIES_DIR, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && d.name !== "templates")
-    .map((d) => d.name);
-}
-
-const sectionSort = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true });
-
-function buildFolderEntry(folderPath: string, kind: string): Entry {
-  const { frontmatter } = readFrontmatter(join(folderPath, "_index.md"));
-  const slug = basename(folderPath);
-  const sectionFiles = readdirSync(folderPath)
-    .filter(
-      (f) => f.endsWith(".md") && f !== "_index.md" && f !== "CONTRIBUTING.md" && f !== "README.md",
-    )
-    .sort(sectionSort);
-  const sections: Section[] = sectionFiles.map((file) => ({
-    name: file.replace(/\.md$/, "").replace(/^\d+[-_]?/, ""),
-    file,
-    body: readFileSync(join(folderPath, file), "utf8").trim(),
-  }));
-  const body = sections
-    .map((s) => s.body)
-    .filter(Boolean)
-    .join("\n\n");
-  return { frontmatter, body, sections, kind, slug, form: "folder" };
-}
-
-function buildSingleEntry(filePath: string, kind: string): Entry {
-  const { frontmatter, body } = readFrontmatter(filePath);
-  const slug = basename(filePath, ".md");
-  const sections: Section[] = body ? [{ name: "main", file: `${slug}.md`, body }] : [];
-  return { frontmatter, body, sections, kind, slug, form: "single-file" };
-}
-
-function collectEntries(): Entry[] {
-  const entries: Entry[] = [];
-  for (const kind of listKindDirs()) {
-    const kindDir = join(ENTRIES_DIR, kind);
-    for (const child of readdirSync(kindDir, { withFileTypes: true })) {
-      const full = join(kindDir, child.name);
-      if (isIgnored(full)) continue;
-      if (child.isDirectory()) {
-        if (existsSync(join(full, "_index.md"))) entries.push(buildFolderEntry(full, kind));
-      } else if (child.isFile() && child.name.endsWith(".md")) {
-        if (child.name === "README.md" || child.name === "TEMPLATE.md") continue;
-        entries.push(buildSingleEntry(full, kind));
-      }
-    }
-  }
-  return entries;
-}
-
 function main(): void {
-  void TEMPLATES_DIR;
-  const entries = collectEntries();
-  const outRecords: Record<string, unknown>[] = [];
-  const errors: { slug: string; kind: string; errors: unknown }[] = [];
-
-  rmSync(OUT_DIR, { recursive: true, force: true });
-  mkdirSync(OUT_DIR, { recursive: true });
-
-  for (const entry of entries) {
-    const record: Record<string, unknown> = { ...entry.frontmatter };
-    const rawKind = (record["kind"] as string) ?? entry.kind;
-    const kind: Kind | null = canonicalKind(rawKind) ?? canonicalKind(entry.kind);
-    if (kind) record["kind"] = kind;
-    if (!record["kind"]) record["kind"] = rawKind;
-    if (!record["id"]) record["id"] = `${record["kind"] ?? entry.kind}-${entry.slug}`;
-
-    const canonKind = String(record["kind"] ?? entry.kind);
-    const slug = entry.slug;
-    const { valid, errors: verrs } = validateResource(record);
-    if (!valid) {
-      errors.push({ slug, kind: canonKind, errors: verrs });
-      console.error(`✗ INVALID ${canonKind}/${slug}`);
-      for (const e of verrs) console.error(`   - ${e.path}: ${e.message}`);
-    }
-
-    const fmYaml = (yaml.dump(record, { lineWidth: -1 }) as string).trim();
-    const md = `---\n${fmYaml}\n---\n\n${entry.body}\n`;
-    const outKindDir = join(OUT_DIR, canonKind);
-    mkdirSync(outKindDir, { recursive: true });
-    writeFileSync(join(outKindDir, `${slug}.md`), md);
-
-    outRecords.push({
-      ...record,
-      _body: entry.body,
-      _sections: entry.sections,
-      _form: entry.form,
-      _kind_dir: entry.kind,
-      _slug: slug,
-    });
+  const taxonomy = yaml.load(readFileSync(TAXONOMY_FILE, "utf8")) as TaxonomyRegistry;
+  const taxVal = validateTaxonomy(taxonomy);
+  if (!taxVal.valid) {
+    throw new Error(`Invalid taxonomy: ${JSON.stringify(taxVal.errors)}`);
   }
 
-  outRecords.sort((a, b) => String(a["id"] ?? "").localeCompare(String(b["id"] ?? "")));
-  writeFileSync(OUT_JSON, `${JSON.stringify(outRecords, null, 2)}\n`);
+  const redirects = JSON.parse(readFileSync(REDIRECTS_FILE, "utf8")) as RedirectsRegistry;
+  const redVal = validateRedirects(redirects);
+  if (!redVal.valid) {
+    throw new Error(`Invalid redirects.json: ${JSON.stringify(redVal.errors)}`);
+  }
 
-  console.log(`✓ Built ${outRecords.length} entries → ${OUT_DIR} + ${OUT_JSON}`);
-  if (errors.length) {
-    console.error(`\n✗ ${errors.length} invalid entr${errors.length === 1 ? "y" : "ies"}`);
+  const collections: CollectionManifest[] = [];
+  if (existsSync(COLLECTIONS_DIR)) {
+    for (const file of readdirSync(COLLECTIONS_DIR)
+      .filter((f) => f.endsWith(".yaml"))
+      .sort()) {
+      const col = yaml.load(
+        readFileSync(join(COLLECTIONS_DIR, file), "utf8"),
+      ) as CollectionManifest;
+      const colVal = validateCollection(col);
+      if (!colVal.valid) {
+        throw new Error(`Invalid collection ${file}: ${JSON.stringify(colVal.errors)}`);
+      }
+      collections.push(col);
+    }
+  }
+
+  const resourceFiles = walkResourceFiles(RESOURCES_DIR);
+  const outRecords: CatalogRecord[] = [];
+  const errors: string[] = [];
+
+  for (const filePath of resourceFiles) {
+    const parsed = readFrontmatter(filePath);
+    if (parsed.lines > MAX_LINES || parsed.bytes > MAX_BYTES) {
+      errors.push(`${filePath}: exceeds size cap (${parsed.lines} lines / ${parsed.bytes} bytes)`);
+    }
+    const res = validateResourceV2(parsed.frontmatter);
+    if (!res.valid) {
+      for (const e of res.errors) errors.push(`${filePath}: ${e.path}: ${e.message}`);
+      continue;
+    }
+
+    const v2 = parsed.frontmatter as unknown as ResourceV2;
+    const relPath = relative(".", filePath).replace(/\\/g, "/");
+    const slug = basename(filePath, ".md");
+    const expectedPath = `${RESOURCES_DIR}/${v2.primary_category}/${v2.subcategory}/${v2.id.split(":")[1]}.md`;
+    if (relPath !== expectedPath) {
+      errors.push(`${relPath}: canonical path mismatch (expected ${expectedPath})`);
+    }
+
+    const sections = extractSections(parsed.body, `${slug}.md`);
+    const record = normalizeV2Record(v2, { body: parsed.body, sections, path: relPath, slug });
+    const snapshots = loadVersionSnapshots(v2);
+    if (snapshots.length > 0) record._version_snapshots = snapshots;
+    outRecords.push(record);
+  }
+
+  if (errors.length > 0) {
+    for (const err of errors) process.stderr.write(`INVALID: ${err}\n`);
     process.exit(1);
   }
-  console.log(`✓ All ${outRecords.length} entries validate against the schema`);
+
+  outRecords.sort((a, b) => a.id.localeCompare(b.id));
+  mkdirSync("generated", { recursive: true });
+  writeFileSync(OUT_JSON, `${JSON.stringify(outRecords, null, 2)}\n`);
+  writeIndexes(taxonomy, outRecords, collections);
+  generateCategoryReadmes(taxonomy, outRecords);
+  generateRootCatalogMd(taxonomy, outRecords, collections);
+
+  process.stdout.write(
+    `Built ${outRecords.length} canonical resources -> ${OUT_JSON}, ${INDEXES_DIR}/ (7 indexes), CATALOG.md, and ${taxonomy.categories.length} category READMEs\n`,
+  );
 }
 
 main();

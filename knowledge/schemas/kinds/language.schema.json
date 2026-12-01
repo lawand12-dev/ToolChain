@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toolchain.dev/schemas/v2.0.0/kinds/language.schema.json",
+  "title": "Language Spec Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["paradigms", "typing_discipline", "memory_model", "execution_modes"],
+  "properties": {
+    "paradigms": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "typing_discipline": { "type": "string" },
+    "memory_model": { "type": "string" },
+    "execution_modes": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "standard_body": { "type": ["string", "null"] },
+    "package_ecosystems": { "type": "array", "items": { "type": "string" } },
+    "interop_targets": { "type": "array", "items": { "type": "string" } },
+    "edition_or_spec": { "type": ["string", "null"] }
+  }
+}

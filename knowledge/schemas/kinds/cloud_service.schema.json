@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toolchain.dev/schemas/v2.0.0/kinds/cloud_service.schema.json",
+  "title": "Cloud Service Spec Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["service_model", "self_hostable", "api_styles", "auth_methods"],
+  "properties": {
+    "service_model": { "enum": ["iaas", "paas", "baas", "saas_api", "edge", "serverless"] },
+    "self_hostable": { "type": "boolean" },
+    "api_styles": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "auth_methods": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "regions_summary": { "type": ["string", "null"] },
+    "compliance_certifications": { "type": "array", "items": { "type": "string" } },
+    "sla_uptime": { "type": ["string", "null"] },
+    "free_tier_limits": { "type": ["string", "null"] },
+    "data_portability": { "type": ["string", "null"] }
+  }
+}

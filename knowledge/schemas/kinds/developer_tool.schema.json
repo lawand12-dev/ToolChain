@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toolchain.dev/schemas/v2.0.0/kinds/developer_tool.schema.json",
+  "title": "Developer Tool Spec Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["interface", "install_methods", "primary_workflows"],
+  "properties": {
+    "interface": { "enum": ["cli", "gui", "tui", "browser", "daemon"] },
+    "install_methods": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "primary_workflows": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "config_files": { "type": "array", "items": { "type": "string" } },
+    "ci_integration": { "type": ["boolean", "null"] },
+    "offline_capable": { "type": ["boolean", "null"] },
+    "lsp_or_ide_support": { "type": ["boolean", "null"] }
+  }
+}

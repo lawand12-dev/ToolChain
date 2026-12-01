@@ -1,0 +1,141 @@
+schema_version: "1.0.0"
+tags:
+  # Licensing & hosting traits
+  - slug: open-source
+    group: distribution
+    description: Released under an OSI-approved open-source license.
+  - slug: self-hosted
+    group: distribution
+    description: Can be deployed and operated on user-owned infrastructure.
+  - slug: managed-saas
+    group: distribution
+    description: Offered primarily as a vendor-hosted cloud service.
+  - slug: local-first
+    group: distribution
+    description: Operates locally/offline without requiring cloud connectivity.
+  - slug: free-tier
+    group: distribution
+    description: Hosted product includes a documented non-paid usage tier.
+
+  # Ecosystems & languages
+  - slug: typescript
+    group: ecosystem
+    description: First-class TypeScript support or implementation.
+  - slug: javascript
+    group: ecosystem
+    description: JavaScript ecosystem tool or runtime.
+  - slug: python
+    group: ecosystem
+    description: Python ecosystem tool or library.
+  - slug: rust
+    group: ecosystem
+    description: Rust ecosystem or Rust-implemented native binary.
+  - slug: go
+    group: ecosystem
+    description: Go ecosystem tool or library.
+  - slug: sql
+    group: ecosystem
+    description: Structured Query Language support.
+  - slug: react
+    group: ecosystem
+    description: Built for or tightly integrated with React.
+  - slug: vite
+    group: ecosystem
+    description: Built on or native to the Vite build pipeline.
+  - slug: postgresql
+    group: ecosystem
+    description: PostgreSQL database or PostgreSQL-compatible integration.
+  - slug: sqlite
+    group: ecosystem
+    description: SQLite embedded database or integration.
+  - slug: mysql
+    group: ecosystem
+    description: MySQL-compatible database or integration.
+
+  # Architecture & capability facets
+  - slug: acid
+    group: capability
+    description: Supports ACID transactional guarantees.
+  - slug: jsonb
+    group: capability
+    description: Supports binary JSON indexing and querying.
+  - slug: extensible
+    group: capability
+    description: Supports first-class plugins or extensions.
+  - slug: ssr
+    group: capability
+    description: Supports server-side rendering.
+  - slug: rsc
+    group: capability
+    description: Supports React Server Components.
+  - slug: fullstack
+    group: capability
+    description: Covers both client UI and backend server endpoints.
+  - slug: edge-compatible
+    group: capability
+    description: Runs cleanly in edge/isolate runtimes without native OS binaries.
+  - slug: baas
+    group: capability
+    description: Backend-as-a-Service bundling database, auth, storage, or functions.
+  - slug: auth
+    group: capability
+    description: Includes authentication or authorization capabilities.
+  - slug: cli-first
+    group: capability
+    description: Designed primarily for terminal and CI command-line workflows.
+  - slug: api-first
+    group: capability
+    description: Exposed primarily via programmable HTTP/RPC APIs.
+  - slug: memory-safe
+    group: capability
+    description: Enforces compile-time or runtime memory safety.
+  - slug: systems-programming
+    group: capability
+    description: Suitable for low-level systems, compilers, and infrastructure binaries.
+  - slug: webassembly
+    group: capability
+    description: Compiles to or executes WebAssembly targets.
+
+  # AI & Agent facets
+  - slug: mcp
+    group: agent
+    description: Implements or consumes the Model Context Protocol.
+  - slug: agent-skill
+    group: agent
+    description: Packaged as a portable SKILL.md agent instruction bundle.
+  - slug: agentskills-io
+    group: agent
+    description: Conforms to the agentskills.io specification.
+  - slug: mcp-client
+    group: agent
+    description: Interacts with or instructs agents to query MCP servers.
+  - slug: read-only
+    group: agent
+    description: Performs read-only operations with zero mutations.
+  - slug: version-aware
+    group: agent
+    description: Scopes knowledge or documentation to explicit software versions.
+  - slug: documentation
+    group: agent
+    description: Retrieves, builds, or structures technical documentation.
+  - slug: evidence-first
+    group: agent
+    description: Links assertions explicitly to verifiable primary sources.
+  - slug: web-scraping
+    group: agent
+    description: Extracts clean Markdown or structured data from live web pages.
+  - slug: rag
+    group: agent
+    description: Supports retrieval-augmented generation workflows.
+  - slug: context-compression
+    group: agent
+    description: Reduces LLM prompt/response token usage.
+  - slug: code-review
+    group: agent
+    description: Assists with code review, auditing, or quality enforcement.
+  - slug: testing
+    group: capability
+    description: Automated unit, integration, or end-to-end testing.
+  - slug: security
+    group: capability
+    description: Security auditing, vulnerability detection, or trust verification.

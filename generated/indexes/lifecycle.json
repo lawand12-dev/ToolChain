@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-01T10:11:05.044Z",
+  "recently_verified": [
+    {
+      "id": "mcp:upstash-context7",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "skill:samber-caveman",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "skill:samber-ponytail",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "skill:toolchain-catalog-research",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:context-dev",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:drizzle-orm",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:firecrawl",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:nextjs",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:postgresql",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:rust",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:supabase",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:vitest",
+      "last_verified_at": "2026-12-01"
+    }
+  ],
+  "stale_or_disputed": [],
+  "deprecated_or_archived": []
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toolchain.dev/schemas/v2.0.0/kinds/agent_skill.schema.json",
+  "title": "Agent Skill Spec Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_standard", "compatible_agents", "trigger_summary", "has_executable_scripts"],
+  "properties": {
+    "spec_standard": { "enum": ["agentskills.io", "custom"] },
+    "compatible_agents": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "trigger_summary": { "type": "string", "minLength": 10, "maxLength": 240 },
+    "has_executable_scripts": { "type": "boolean" },
+    "install_command": { "type": ["string", "null"] },
+    "allowed_tools": { "type": "array", "items": { "type": "string" } },
+    "bundled_dirs": { "type": "array", "items": { "enum": ["scripts", "references", "assets"] } },
+    "content_hash_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+  }
+}

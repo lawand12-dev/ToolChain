@@ -19,7 +19,14 @@
   },
   "overrides": [
     {
-      "includes": ["data/**"],
+      "includes": [
+        "data/**",
+        "knowledge/**/*.md",
+        "templates/**/*.md",
+        "skills/**/*.md",
+        "docs/architecture/**",
+        "CATALOG.md"
+      ],
       "formatter": { "enabled": false },
       "linter": { "enabled": false },
       "assist": { "enabled": false }

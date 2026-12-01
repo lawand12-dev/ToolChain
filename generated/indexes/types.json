@@ -1,0 +1,30 @@
+{
+  "mcp_server": [
+    "mcp:upstash-context7"
+  ],
+  "agent_skill": [
+    "skill:samber-caveman",
+    "skill:samber-ponytail",
+    "skill:toolchain-catalog-research"
+  ],
+  "cloud_service": [
+    "tech:context-dev",
+    "tech:firecrawl",
+    "tech:supabase"
+  ],
+  "library": [
+    "tech:drizzle-orm"
+  ],
+  "framework": [
+    "tech:nextjs"
+  ],
+  "database_engine": [
+    "tech:postgresql"
+  ],
+  "language": [
+    "tech:rust"
+  ],
+  "developer_tool": [
+    "tech:vitest"
+  ]
+}

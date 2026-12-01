@@ -9,9 +9,32 @@ const { DatabaseSync } = nodeRequire("node:sqlite") as { DatabaseSync: typeof Da
 
 import type { ScoredRecord, SearchFilters } from "@toolchain/catalog-core";
 import { filterResources, rankResources } from "@toolchain/catalog-core";
-import type { CatalogRecord } from "@toolchain/catalog-schema";
+import type {
+  CatalogRecord,
+  CollectionManifest,
+  TaxonomyCategory,
+} from "@toolchain/catalog-schema";
 
 export type CatalogDb = { db: DatabaseSyncType };
+
+export type CompatibilityEdgeRow = {
+  direction: "outgoing" | "incoming";
+  source_id: string;
+  target_id: string;
+  relation: string;
+  status: string;
+  version_constraint: string | null;
+  conditions: string | null;
+};
+
+export type VersionSnapshotRow = {
+  resource_id: string;
+  applies_to_major: string;
+  status: string;
+  migration_url: string | null;
+  last_verified_at: string;
+  body: string;
+};
 
 export function openCatalog(dbPath: string): CatalogDb {
   const db = new DatabaseSync(dbPath, { readOnly: true });
@@ -22,6 +45,26 @@ export function closeCatalog(c: CatalogDb): void {
   c.db.close();
 }
 
+function tableExists(c: CatalogDb, name: string): boolean {
+  const row = c.db
+    .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?")
+    .get(name) as { name: string } | undefined;
+  return Boolean(row);
+}
+
+/** Resolve an ID through the redirects table when present. */
+export function resolveRedirectId(
+  c: CatalogDb,
+  id: string,
+): { canonicalId: string; redirectedFrom: string | null } {
+  if (!tableExists(c, "redirects")) return { canonicalId: id, redirectedFrom: null };
+  const row = c.db.prepare("SELECT to_id FROM redirects WHERE from_id = ? LIMIT 1").get(id) as
+    | { to_id: string }
+    | undefined;
+  if (row && row.to_id !== id) return { canonicalId: row.to_id, redirectedFrom: id };
+  return { canonicalId: id, redirectedFrom: null };
+}
+
 /** Full canonical records (from the stored JSON), ordered by id. */
 export function allRecords(c: CatalogDb): CatalogRecord[] {
   const rows = c.db.prepare("SELECT json FROM resources ORDER BY id").all() as { json: string }[];
@@ -29,16 +72,97 @@ export function allRecords(c: CatalogDb): CatalogRecord[] {
 }
 
 export function getResource(c: CatalogDb, id: string): CatalogRecord | null {
-  const row = c.db.prepare("SELECT json FROM resources WHERE id = ?").get(id) as
+  const direct = c.db.prepare("SELECT json FROM resources WHERE id = ?").get(id) as
     | { json: string }
     | undefined;
-  return row ? (JSON.parse(row.json) as CatalogRecord) : null;
+  if (direct) return JSON.parse(direct.json) as CatalogRecord;
+
+  const { canonicalId } = resolveRedirectId(c, id);
+  if (canonicalId === id) return null;
+  const aliased = c.db.prepare("SELECT json FROM resources WHERE id = ?").get(canonicalId) as
+    | { json: string }
+    | undefined;
+  return aliased ? (JSON.parse(aliased.json) as CatalogRecord) : null;
 }
 
 export function getSections(c: CatalogDb, id: string): { name: string; body: string }[] {
+  const { canonicalId } = resolveRedirectId(c, id);
   return c.db
     .prepare("SELECT name, body FROM sections WHERE resource_id = ? ORDER BY name")
-    .all(id) as { name: string; body: string }[];
+    .all(canonicalId) as { name: string; body: string }[];
+}
+
+export function getVersionSnapshot(
+  c: CatalogDb,
+  id: string,
+  major: string,
+): VersionSnapshotRow | null {
+  if (!tableExists(c, "version_snapshots")) return null;
+  const { canonicalId } = resolveRedirectId(c, id);
+  const row = c.db
+    .prepare(
+      "SELECT resource_id, applies_to_major, status, migration_url, last_verified_at, body FROM version_snapshots WHERE resource_id = ? AND applies_to_major = ?",
+    )
+    .get(canonicalId, major) as VersionSnapshotRow | undefined;
+  return row ?? null;
+}
+
+export function getCompatibilityEdges(
+  c: CatalogDb,
+  id: string,
+  opts: { targetId?: string; relation?: string[] } = {},
+): CompatibilityEdgeRow[] {
+  const { canonicalId } = resolveRedirectId(c, id);
+  const outRows = c.db
+    .prepare(
+      "SELECT resource_id AS source_id, target_id, relation, status, version_constraint, conditions FROM compatibility WHERE resource_id = ?",
+    )
+    .all(canonicalId) as Omit<CompatibilityEdgeRow, "direction">[];
+  const inRows = c.db
+    .prepare(
+      "SELECT resource_id AS source_id, target_id, relation, status, version_constraint, conditions FROM compatibility WHERE target_id = ?",
+    )
+    .all(canonicalId) as Omit<CompatibilityEdgeRow, "direction">[];
+
+  let edges: CompatibilityEdgeRow[] = [
+    ...outRows.map((r) => ({ ...r, direction: "outgoing" as const })),
+    ...inRows.map((r) => ({ ...r, direction: "incoming" as const })),
+  ];
+  if (opts.targetId) {
+    const resolvedTarget = resolveRedirectId(c, opts.targetId).canonicalId;
+    edges = edges.filter(
+      (e) =>
+        (e.direction === "outgoing" && e.target_id === resolvedTarget) ||
+        (e.direction === "incoming" && e.source_id === resolvedTarget),
+    );
+  }
+  if (opts.relation && opts.relation.length > 0) {
+    const allowed = new Set(opts.relation);
+    edges = edges.filter((e) => allowed.has(e.relation));
+  }
+  return edges;
+}
+
+export function listTaxonomy(c: CatalogDb): TaxonomyCategory[] {
+  if (!tableExists(c, "taxonomy")) return [];
+  const rows = c.db.prepare("SELECT json FROM taxonomy ORDER BY slug").all() as { json: string }[];
+  return rows.map((r) => JSON.parse(r.json) as TaxonomyCategory);
+}
+
+export function listCollections(c: CatalogDb): CollectionManifest[] {
+  if (!tableExists(c, "collections")) return [];
+  const rows = c.db.prepare("SELECT json FROM collections ORDER BY slug").all() as {
+    json: string;
+  }[];
+  return rows.map((r) => JSON.parse(r.json) as CollectionManifest);
+}
+
+export function getCollection(c: CatalogDb, slug: string): CollectionManifest | null {
+  if (!tableExists(c, "collections")) return null;
+  const row = c.db.prepare("SELECT json FROM collections WHERE slug = ?").get(slug) as
+    | { json: string }
+    | undefined;
+  return row ? (JSON.parse(row.json) as CollectionManifest) : null;
 }
 
 /** FTS5 bm25 candidate ids for a query, best first. */
@@ -50,7 +174,6 @@ export function searchFts(c: CatalogDb, query: string, limit = 50): string[] {
       "SELECT rowid AS rid, bm25(resources_fts) AS rank FROM resources_fts WHERE resources_fts MATCH ? ORDER BY rank LIMIT ?",
     )
     .all(q, limit) as { rid: number; rank: number }[];
-  // map rowid -> id
   const ids = c.db.prepare("SELECT id FROM resources WHERE rowid = ?");
   return rows
     .map((r) => (ids.get(r.rid) as { id: string } | undefined)?.id)
@@ -74,7 +197,7 @@ export function searchCatalog(c: CatalogDb, filters: SearchFilters = {}): Scored
   if (query?.trim()) {
     const ids = new Set(searchFts(c, query, 200));
     const filtered = all.filter((r) => ids.has(r.id));
-    candidates = filtered.length ? filtered : all; // fall back to in-memory if FTS misses
+    candidates = filtered.length ? filtered : all;
   }
   const hardFiltered = filterResources(candidates, rest);
   const ranked = rankResources(hardFiltered, query);

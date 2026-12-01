@@ -1,0 +1,459 @@
+{
+  "generated_at": "2026-12-01T10:11:05.044Z",
+  "taxonomy_version": "2.0.0",
+  "categories": [
+    {
+      "slug": "foundations",
+      "label": "Foundations",
+      "description": "Programming languages, execution runtimes, compilers, package managers, build systems, and monorepo task runners.",
+      "count": 1,
+      "subcategories": [
+        {
+          "slug": "languages",
+          "label": "Programming Languages",
+          "count": 1,
+          "resource_ids": [
+            "tech:rust"
+          ]
+        },
+        {
+          "slug": "runtimes",
+          "label": "Execution Runtimes",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "compilers-toolchains",
+          "label": "Compilers & Toolchains",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "package-managers",
+          "label": "Package Managers",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "build-systems",
+          "label": "Build Systems & Bundlers",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "monorepo-task-runners",
+          "label": "Monorepo & Task Runners",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    },
+    {
+      "slug": "application-engineering",
+      "label": "Application Engineering",
+      "description": "Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API protocols, and auth.",
+      "count": 1,
+      "subcategories": [
+        {
+          "slug": "frontend-frameworks",
+          "label": "Frontend Frameworks",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "ui-styling",
+          "label": "UI & Styling",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "state-data-fetching",
+          "label": "State & Data Fetching",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "backend-frameworks",
+          "label": "Backend Frameworks",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "fullstack-frameworks",
+          "label": "Full-Stack Frameworks",
+          "count": 1,
+          "resource_ids": [
+            "tech:nextjs"
+          ]
+        },
+        {
+          "slug": "mobile-frameworks",
+          "label": "Mobile Frameworks",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "desktop-frameworks",
+          "label": "Desktop Frameworks",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "api-protocols",
+          "label": "API Protocols & Realtime",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "auth-identity",
+          "label": "Auth & Identity",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    },
+    {
+      "slug": "data-systems",
+      "label": "Data Systems",
+      "description": "Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, and messaging pipelines.",
+      "count": 2,
+      "subcategories": [
+        {
+          "slug": "relational-databases",
+          "label": "Relational Databases",
+          "count": 1,
+          "resource_ids": [
+            "tech:postgresql"
+          ]
+        },
+        {
+          "slug": "nosql-databases",
+          "label": "NoSQL & Analytical Databases",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "graph-databases",
+          "label": "Graph Databases",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "vector-databases",
+          "label": "Vector Databases",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "search-engines",
+          "label": "Search Engines",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "caching-kv",
+          "label": "Caching & Key-Value",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "orms-query-builders",
+          "label": "ORMs & Query Builders",
+          "count": 1,
+          "resource_ids": [
+            "tech:drizzle-orm"
+          ]
+        },
+        {
+          "slug": "messaging-pipelines",
+          "label": "Messaging & Data Pipelines",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    },
+    {
+      "slug": "ai-ml",
+      "label": "AI & Machine Learning",
+      "description": "Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval, fine-tuning, and evals.",
+      "count": 2,
+      "subcategories": [
+        {
+          "slug": "model-providers",
+          "label": "Model Providers & Gateways",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "open-weight-models",
+          "label": "Open-Weight Models",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "inference-engines",
+          "label": "Inference Engines",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "ai-sdks-frameworks",
+          "label": "AI SDKs & ML Frameworks",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "rag-retrieval",
+          "label": "RAG & Web Context Retrieval",
+          "count": 2,
+          "resource_ids": [
+            "tech:context-dev",
+            "tech:firecrawl"
+          ]
+        },
+        {
+          "slug": "fine-tuning-training",
+          "label": "Fine-Tuning & Training",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "ai-evaluation-observability",
+          "label": "AI Evaluation & Observability",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    },
+    {
+      "slug": "agent-ecosystem",
+      "label": "AI Agent Ecosystem",
+      "description": "MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and execution sandboxes.",
+      "count": 4,
+      "subcategories": [
+        {
+          "slug": "mcp-servers",
+          "label": "MCP Servers",
+          "count": 1,
+          "resource_ids": [
+            "mcp:upstash-context7"
+          ]
+        },
+        {
+          "slug": "agent-skills",
+          "label": "Agent Skills",
+          "count": 3,
+          "resource_ids": [
+            "skill:samber-caveman",
+            "skill:samber-ponytail",
+            "skill:toolchain-catalog-research"
+          ]
+        },
+        {
+          "slug": "agent-plugins",
+          "label": "Agent Plugins & Extensions",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "agent-frameworks",
+          "label": "Agent Frameworks",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "agent-rules-configs",
+          "label": "Agent Rules & Config Harnesses",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "agent-sandboxes-evals",
+          "label": "Agent Sandboxes & Evals",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    },
+    {
+      "slug": "infrastructure-ops",
+      "label": "Infrastructure & Operations",
+      "description": "Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secret management.",
+      "count": 1,
+      "subcategories": [
+        {
+          "slug": "cloud-hosting",
+          "label": "Cloud & Hosting Platforms",
+          "count": 1,
+          "resource_ids": [
+            "tech:supabase"
+          ]
+        },
+        {
+          "slug": "containers-orchestration",
+          "label": "Containers & Orchestration",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "iac-provisioning",
+          "label": "IaC & GitOps Provisioning",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "ci-cd",
+          "label": "CI/CD & Release Automation",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "observability-telemetry",
+          "label": "Observability & Telemetry",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "networking-edge",
+          "label": "Networking, Proxies & Edge",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "secrets-config",
+          "label": "Secrets & Feature Flags",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    },
+    {
+      "slug": "quality-security",
+      "label": "Quality & Security",
+      "description": "Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and supply-chain security.",
+      "count": 1,
+      "subcategories": [
+        {
+          "slug": "testing-frameworks",
+          "label": "Testing Frameworks",
+          "count": 1,
+          "resource_ids": [
+            "tech:vitest"
+          ]
+        },
+        {
+          "slug": "browser-e2e-testing",
+          "label": "Browser, E2E & Load Testing",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "linting-formatting",
+          "label": "Linting & Formatting",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "static-analysis-typing",
+          "label": "Static Analysis & Typing",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "appsec-scanning",
+          "label": "AppSec & Vulnerability Scanning",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "supply-chain-security",
+          "label": "Supply-Chain Security",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    },
+    {
+      "slug": "developer-tools",
+      "label": "Developer Tools",
+      "description": "IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API dev clients.",
+      "count": 0,
+      "subcategories": [
+        {
+          "slug": "ides-editors",
+          "label": "IDEs & Code Editors",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "terminal-shells",
+          "label": "Terminals & CLI Utilities",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "git-code-review",
+          "label": "Git & Code Review",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "debugging-profiling",
+          "label": "Debugging & Profiling",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "docs-authoring",
+          "label": "Documentation Authoring",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "api-dev-clients",
+          "label": "API Dev & Mocking Clients",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    },
+    {
+      "slug": "engineering-resources",
+      "label": "Engineering Resources",
+      "description": "Starter templates, reference applications, open standards, benchmarks, and authoritative references.",
+      "count": 0,
+      "subcategories": [
+        {
+          "slug": "starter-templates",
+          "label": "Starter Templates",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "reference-implementations",
+          "label": "Reference Implementations",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "open-standards-specs",
+          "label": "Open Standards & Specs",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "curated-datasets-benchmarks",
+          "label": "Benchmarks & Datasets",
+          "count": 0,
+          "resource_ids": []
+        },
+        {
+          "slug": "learning-references",
+          "label": "Authoritative References",
+          "count": 0,
+          "resource_ids": []
+        }
+      ]
+    }
+  ]
+}

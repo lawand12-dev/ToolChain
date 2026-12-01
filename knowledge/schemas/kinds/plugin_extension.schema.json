@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toolchain.dev/schemas/v2.0.0/kinds/plugin_extension.schema.json",
+  "title": "Plugin & Extension Spec Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["host_product_id", "extension_format", "install_method"],
+  "properties": {
+    "host_product_id": { "type": "string" },
+    "extension_format": { "type": "string" },
+    "install_method": { "type": "string" },
+    "marketplace_url": { "type": ["string", "null"], "pattern": "^https://" },
+    "permissions_manifest": { "type": "array", "items": { "type": "string" } },
+    "config_keys": { "type": "array", "items": { "type": "string" } }
+  }
+}

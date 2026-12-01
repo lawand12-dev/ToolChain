@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toolchain.dev/schemas/v2.0.0/kinds/runtime_toolchain.schema.json",
+  "title": "Runtime Toolchain Spec Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["role", "target_languages", "install_methods"],
+  "properties": {
+    "role": { "enum": ["runtime", "compiler", "bundler", "package_manager", "task_runner"] },
+    "target_languages": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "install_methods": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "lockfile_formats": { "type": "array", "items": { "type": "string" } },
+    "supported_specs": { "type": "array", "items": { "type": "string" } },
+    "native_targets": { "type": "array", "items": { "type": "string" } }
+  }
+}

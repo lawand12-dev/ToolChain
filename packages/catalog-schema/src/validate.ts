@@ -1,20 +1,223 @@
-import type { ErrorObject } from "ajv";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import type { ErrorObject, ValidateFunction } from "ajv";
 import Ajv from "ajv";
-import schema from "../resource.schema.json";
+import Ajv2020 from "ajv/dist/2020";
+import schemaV1 from "../resource.schema.json";
+import type {
+  CatalogRecord,
+  Evidence,
+  LifecycleStatus,
+  ResourceV2,
+  SoftwareStatusState,
+} from "./types";
 
-const ajv = new Ajv({ strict: false, allErrors: true });
-const validateSchema = ajv.compile(schema);
+const ajvV1 = new Ajv({ strict: false, allErrors: true });
+const validateV1 = ajvV1.compile(schemaV1);
+
+const ajv2020 = new Ajv2020({ strict: false, allErrors: true });
 
 export type ValidationResult = {
   valid: boolean;
   errors: { path: string; message: string }[];
 };
 
-export function validateResource(obj: unknown): ValidationResult {
-  const valid = validateSchema(obj) as boolean;
-  const errors = (validateSchema.errors ?? []).map((e: ErrorObject) => ({
-    path: e.instancePath || "(root)",
+function findSchemasRoot(): string | null {
+  const candidates = [
+    resolve(process.cwd(), "knowledge/schemas"),
+    resolve(dirname(fileURLToPath(import.meta.url)), "../../../knowledge/schemas"),
+    resolve(dirname(fileURLToPath(import.meta.url)), "../../../../knowledge/schemas"),
+  ];
+  for (const dir of candidates) {
+    if (existsSync(join(dir, "resource.base.schema.json"))) return dir;
+  }
+  return null;
+}
+
+const validatorCache = new Map<string, ValidateFunction>();
+
+function loadValidator(relPath: string): ValidateFunction {
+  const cached = validatorCache.get(relPath);
+  if (cached) return cached;
+  const root = findSchemasRoot();
+  if (!root) {
+    throw new Error(`Unable to locate knowledge/schemas directory for ${relPath}`);
+  }
+  const raw = JSON.parse(readFileSync(join(root, relPath), "utf8")) as Record<string, unknown>;
+  const fn = ajv2020.compile(raw);
+  validatorCache.set(relPath, fn);
+  return fn;
+}
+
+function formatErrors(
+  errs: ErrorObject[] | null | undefined,
+  prefix = "",
+): { path: string; message: string }[] {
+  return (errs ?? []).map((e) => ({
+    path: `${prefix}${e.instancePath}` || "(root)",
     message: e.message ?? "invalid",
   }));
-  return { valid, errors };
+}
+
+export function validateResourceV2(obj: unknown): ValidationResult {
+  const validateBase = loadValidator("resource.base.schema.json");
+  const baseValid = validateBase(obj) as boolean;
+  const errors = formatErrors(validateBase.errors);
+
+  if (obj && typeof obj === "object") {
+    const rec = obj as Record<string, unknown>;
+    const kind = rec["kind"];
+    const spec = rec["spec"];
+    if (typeof kind === "string" && spec !== undefined) {
+      const root = findSchemasRoot();
+      const kindRel = `kinds/${kind}.schema.json`;
+      if (root && existsSync(join(root, kindRel))) {
+        const validateSpec = loadValidator(kindRel);
+        const specValid = validateSpec(spec) as boolean;
+        if (!specValid) {
+          errors.push(...formatErrors(validateSpec.errors, "/spec"));
+        }
+      }
+    }
+  }
+
+  return { valid: baseValid && errors.length === 0, errors };
+}
+
+export function validateResource(obj: unknown): ValidationResult {
+  if (
+    obj &&
+    typeof obj === "object" &&
+    (obj as Record<string, unknown>)["schema_version"] === "2.0.0"
+  ) {
+    return validateResourceV2(obj);
+  }
+  const valid = validateV1(obj) as boolean;
+  return { valid, errors: formatErrors(validateV1.errors) };
+}
+
+export function validateCollection(obj: unknown): ValidationResult {
+  const fn = loadValidator("collection.schema.json");
+  const valid = fn(obj) as boolean;
+  return { valid, errors: formatErrors(fn.errors) };
+}
+
+export function validateTaxonomy(obj: unknown): ValidationResult {
+  const fn = loadValidator("taxonomy.schema.json");
+  const valid = fn(obj) as boolean;
+  return { valid, errors: formatErrors(fn.errors) };
+}
+
+export function validateRedirects(obj: unknown): ValidationResult {
+  const fn = loadValidator("redirects.schema.json");
+  const valid = fn(obj) as boolean;
+  return { valid, errors: formatErrors(fn.errors) };
+}
+
+function mapSoftwareStateToLifecycle(state: SoftwareStatusState): LifecycleStatus {
+  if (state === "deprecated") return "deprecated";
+  if (state === "archived" || state === "discontinued") return "unavailable";
+  return "active";
+}
+
+function mapTierToVerification(tier: string): Evidence["verification"] {
+  if (tier === "tier1_official_primary") return "verified_from_official_source";
+  if (tier === "tier2_registry_advisory") return "verified_from_registry";
+  if (tier === "tier3_independent_audit") return "observed_by_automated_check";
+  return "community_report";
+}
+
+/**
+ * Normalize a canonical v2.0.0 frontmatter record into a unified CatalogRecord
+ * compatible with search, comparison, SQLite, CLI, MCP, and Web UI surfaces.
+ */
+export function normalizeV2Record(
+  rec: ResourceV2,
+  meta: {
+    body: string;
+    sections: { name: string; file: string; body: string }[];
+    path: string;
+    slug: string;
+  },
+): CatalogRecord {
+  const categories = [...new Set([rec.primary_category, rec.subcategory, ...rec.tags])];
+  const evidence: Evidence[] = rec.evidence.map((e) => ({
+    id: e.id,
+    claim: e.claim,
+    source_url: e.source_url,
+    source_type:
+      e.source_tier === "tier2_registry_advisory" ? "package_registry" : "official_documentation",
+    scope: e.version_scope ? { versions: [e.version_scope] } : {},
+    observed_at: e.observed_at,
+    verification: mapTierToVerification(e.source_tier),
+    confidence: e.source_tier === "tier1_official_primary" ? "high" : "medium",
+    source_tier: e.source_tier,
+    version_scope: e.version_scope ?? null,
+  }));
+
+  const lifecycleStatus: LifecycleStatus =
+    rec.verification.status === "stale"
+      ? "stale"
+      : rec.verification.status === "disputed"
+        ? "disputed"
+        : mapSoftwareStateToLifecycle(rec.software_status.state);
+
+  const specTransports = Array.isArray(rec.spec?.["transports"])
+    ? (rec.spec?.["transports"] as string[])
+    : [];
+
+  return {
+    schema_version: "2.0.0",
+    id: rec.id,
+    record_revision: rec.record_revision,
+    kind: rec.kind,
+    name: rec.name,
+    aliases: rec.aliases,
+    summary: rec.summary,
+    categories,
+    primary_category: rec.primary_category,
+    subcategory: rec.subcategory,
+    tags: rec.tags,
+    maintainer: rec.maintainer,
+    external_ids: rec.external_ids,
+    links: {
+      ...rec.links,
+      advisories: rec.links.security_advisories ?? rec.links.advisories ?? null,
+    },
+    evidence,
+    license: rec.license,
+    pricing: rec.pricing,
+    lifecycle: {
+      status: lifecycleStatus,
+      checked_at: rec.verification.last_verified_at,
+    },
+    software_status: rec.software_status,
+    verification: rec.verification,
+    versions: rec.versions,
+    fit: rec.fit,
+    relationships: rec.relationships ?? [],
+    security: rec.security,
+    unknowns: rec.unknowns,
+    spec: rec.spec,
+    profile: {
+      languages: rec.languages ?? [],
+      platforms: rec.platforms ?? [],
+      use_when: rec.fit.use_when,
+      avoid_when: rec.fit.avoid_when,
+      tradeoffs: rec.fit.tradeoffs ?? [],
+      unknowns: rec.unknowns,
+      compatibility: (rec.relationships ?? []).map((rel) => ({
+        ...rel,
+        version_constraint: rel.target_version_range ?? rel.source_version_range ?? null,
+      })),
+      transports: specTransports,
+    },
+    _body: meta.body,
+    _sections: meta.sections,
+    _form: "single-file",
+    _kind_dir: rec.primary_category,
+    _slug: meta.slug,
+    _path: meta.path,
+  };
 }

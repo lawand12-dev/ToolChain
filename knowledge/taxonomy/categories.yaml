@@ -1,0 +1,305 @@
+schema_version: "1.0.0"
+taxonomy_version: "2.0.0"
+categories:
+  - slug: foundations
+    label: Foundations
+    description: Programming languages, execution runtimes, compilers, package managers, build systems, and monorepo task runners.
+    include: Languages, VMs, compilers, package managers, bundlers, and workspace build orchestrators.
+    exclude: Application HTTP/UI frameworks (application-engineering); linters and test runners (quality-security).
+    subcategories:
+      - slug: languages
+        label: Programming Languages
+        description: General-purpose and domain-specific programming languages and language specifications.
+        examples: [rust, typescript, go, python]
+      - slug: runtimes
+        label: Execution Runtimes
+        description: Language runtimes, virtual machines, and WebAssembly engines.
+        examples: [nodejs, bun, deno, wasmtime]
+      - slug: compilers-toolchains
+        label: Compilers & Toolchains
+        description: Native compilers, transpilers, and core language toolchains.
+        examples: [llvm, swc, esbuild, oxc]
+      - slug: package-managers
+        label: Package Managers
+        description: Dependency installers, lockfile managers, and environment managers.
+        examples: [pnpm, uv, cargo, nix]
+      - slug: build-systems
+        label: Build Systems & Bundlers
+        description: Application bundlers and multi-language build graph tools.
+        examples: [vite, bazel, cmake, rolldown]
+      - slug: monorepo-task-runners
+        label: Monorepo & Task Runners
+        description: Workspace task orchestrators and remote build caching tools.
+        examples: [turborepo, nx, moon, just]
+
+  - slug: application-engineering
+    label: Application Engineering
+    description: Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API protocols, and auth.
+    include: Application frameworks, UI/state libraries, API protocols, and authentication/identity tools.
+    exclude: Underlying storage engines (data-systems); cloud hosting platforms (infrastructure-ops); LLM SDKs (ai-ml).
+    subcategories:
+      - slug: frontend-frameworks
+        label: Frontend Frameworks
+        description: Web UI component frameworks and rendering libraries.
+        examples: [react, vue, svelte, solid]
+      - slug: ui-styling
+        label: UI & Styling
+        description: CSS engines, accessible component primitives, and design system kits.
+        examples: [tailwindcss, radix-ui, shadcn-ui]
+      - slug: state-data-fetching
+        label: State & Data Fetching
+        description: Client state containers, server-state caches, and client routers.
+        examples: [tanstack-query, zustand, react-router]
+      - slug: backend-frameworks
+        label: Backend Frameworks
+        description: HTTP, REST, and RPC web server frameworks.
+        examples: [fastapi, hono, express, nestjs, axum]
+      - slug: fullstack-frameworks
+        label: Full-Stack Frameworks
+        description: Integrated SSR, SSG, hybrid routing, and server-action meta-frameworks.
+        examples: [nextjs, nuxt, astro, sveltekit, laravel]
+      - slug: mobile-frameworks
+        label: Mobile Frameworks
+        description: Native and cross-platform iOS and Android frameworks.
+        examples: [flutter, react-native, expo, swiftui]
+      - slug: desktop-frameworks
+        label: Desktop Frameworks
+        description: Cross-platform desktop application shells and GUI frameworks.
+        examples: [tauri, electron, wails, qt]
+      - slug: api-protocols
+        label: API Protocols & Realtime
+        description: API interface contracts, RPC frameworks, GraphQL, and realtime transports.
+        examples: [openapi, grpc, trpc, graphql]
+      - slug: auth-identity
+        label: Auth & Identity
+        description: Authentication libraries, OAuth/OIDC servers, and identity providers.
+        examples: [better-auth, clerk, keycloak, auth0]
+
+  - slug: data-systems
+    label: Data Systems
+    description: Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, and messaging pipelines.
+    include: Persistent databases, caches, full-text search engines, ORMs/query builders, queues, and ETL pipelines.
+    exclude: Managed all-in-one BaaS hosting platforms (infrastructure-ops/cloud-hosting); web scraping RAG APIs (ai-ml/rag-retrieval).
+    subcategories:
+      - slug: relational-databases
+        label: Relational Databases
+        description: ACID SQL RDBMS engines and serverless SQL platforms.
+        examples: [postgresql, sqlite, mysql, neon]
+      - slug: nosql-databases
+        label: NoSQL & Analytical Databases
+        description: Document, wide-column, time-series, and columnar analytical databases.
+        examples: [mongodb, clickhouse, duckdb, dynamodb]
+      - slug: graph-databases
+        label: Graph Databases
+        description: Property graph and RDF triple stores.
+        examples: [neo4j, memgraph, surrealdb]
+      - slug: vector-databases
+        label: Vector Databases
+        description: Dedicated vector similarity and hybrid retrieval stores.
+        examples: [qdrant, milvus, weaviate, lancedb]
+      - slug: search-engines
+        label: Search Engines
+        description: Full-text, lexical, and static site search engines.
+        examples: [meilisearch, typesense, opensearch, pagefind]
+      - slug: caching-kv
+        label: Caching & Key-Value
+        description: In-memory caches and distributed key-value stores.
+        examples: [redis, valkey, dragonfly, upstash]
+      - slug: orms-query-builders
+        label: ORMs & Query Builders
+        description: Type-safe database clients, schema builders, and migration tools.
+        examples: [drizzle-orm, prisma, sqlalchemy, sqlc]
+      - slug: messaging-pipelines
+        label: Messaging & Data Pipelines
+        description: Message brokers, event streaming platforms, job queues, and workflow/ETL engines.
+        examples: [kafka, nats, rabbitmq, temporal, dbt]
+
+  - slug: ai-ml
+    label: AI & Machine Learning
+    description: Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval, fine-tuning, and evals.
+    include: Foundation models, inference runtimes, AI SDKs, RAG ingestion/scraping APIs, training, and LLM observability.
+    exclude: MCP servers, Agent Skills, agent plugins, and agent harnesses (agent-ecosystem).
+    subcategories:
+      - slug: model-providers
+        label: Model Providers & Gateways
+        description: Hosted LLM APIs and multi-provider routing gateways.
+        examples: [anthropic-api, openai-api, openrouter]
+      - slug: open-weight-models
+        label: Open-Weight Models
+        description: Downloadable foundation, coding, and embedding model families.
+        examples: [llama, qwen, deepseek, mistral]
+      - slug: inference-engines
+        label: Inference Engines
+        description: Local and GPU model serving engines.
+        examples: [vllm, llama-cpp, ollama, sglang]
+      - slug: ai-sdks-frameworks
+        label: AI SDKs & ML Frameworks
+        description: Application-level LLM SDKs and deep learning frameworks.
+        examples: [vercel-ai-sdk, pytorch, transformers]
+      - slug: rag-retrieval
+        label: RAG & Web Context Retrieval
+        description: Document parsing, web scraping APIs, chunking, and external context retrieval.
+        examples: [context-dev, firecrawl, unstructured]
+      - slug: fine-tuning-training
+        label: Fine-Tuning & Training
+        description: Post-training, LoRA, RLHF, and distributed training frameworks.
+        examples: [axolotl, unsloth, trl, deepspeed]
+      - slug: ai-evaluation-observability
+        label: AI Evaluation & Observability
+        description: LLM evaluation harnesses, prompt testing, tracing, and guardrails.
+        examples: [promptfoo, langfuse, braintrust]
+
+  - slug: agent-ecosystem
+    label: AI Agent Ecosystem
+    description: MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and execution sandboxes.
+    include: Interoperability servers, SKILL.md packs, agent plugins, multi-agent frameworks, rules, and sandboxes.
+    exclude: General LLM APIs or inference runtimes (ai-ml); general IDEs (developer-tools/ides-editors).
+    subcategories:
+      - slug: mcp-servers
+        label: MCP Servers
+        description: Model Context Protocol servers exposing tools, resources, and prompts.
+        examples: [upstash-context7, oraios-serena, playwright-mcp]
+      - slug: agent-skills
+        label: Agent Skills
+        description: Portable SKILL.md procedural instruction packages following agentskills.io.
+        examples: [toolchain-catalog-research, caveman, ponytail]
+      - slug: agent-plugins
+        label: Agent Plugins & Extensions
+        description: Bundled agent plugins combining skills, MCP configs, and hooks.
+        examples: [agent-plugins-spec]
+      - slug: agent-frameworks
+        label: Agent Frameworks
+        description: Programmatic stateful agent orchestration and workflow libraries.
+        examples: [langgraph, pydantic-ai, mastra]
+      - slug: agent-rules-configs
+        label: Agent Rules & Config Harnesses
+        description: Repository instruction standards, skill CLIs, and harness configurations.
+        examples: [agents-md, skills-cli]
+      - slug: agent-sandboxes-evals
+        label: Agent Sandboxes & Evals
+        description: Isolated code execution sandboxes and coding-agent benchmarks.
+        examples: [e2b, daytona, swe-bench]
+
+  - slug: infrastructure-ops
+    label: Infrastructure & Operations
+    description: Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secret management.
+    include: Cloud platforms, managed hosting/BaaS, container orchestration, IaC, CI/CD, telemetry, and secrets.
+    exclude: Standalone database engines (data-systems); security scanning & testing tools (quality-security).
+    subcategories:
+      - slug: cloud-hosting
+        label: Cloud & Hosting Platforms
+        description: IaaS, PaaS, edge compute, and Backend-as-a-Service platforms.
+        examples: [supabase, cloudflare-workers, vercel, fly-io]
+      - slug: containers-orchestration
+        label: Containers & Orchestration
+        description: OCI container runtimes and workload schedulers.
+        examples: [docker, podman, kubernetes, nomad]
+      - slug: iac-provisioning
+        label: IaC & GitOps Provisioning
+        description: Infrastructure as Code, package charts, and declarative GitOps controllers.
+        examples: [opentofu, terraform, pulumi, argo-cd]
+      - slug: ci-cd
+        label: CI/CD & Release Automation
+        description: Continuous integration runners, programmable pipelines, and release tools.
+        examples: [github-actions, dagger, changesets]
+      - slug: observability-telemetry
+        label: Observability & Telemetry
+        description: Metrics, logs, distributed tracing, and error monitoring platforms.
+        examples: [opentelemetry, prometheus, grafana, sentry]
+      - slug: networking-edge
+        label: Networking, Proxies & Edge
+        description: Reverse proxies, API gateways, service meshes, and overlay networks.
+        examples: [nginx, caddy, envoy, tailscale]
+      - slug: secrets-config
+        label: Secrets & Feature Flags
+        description: Secret vaults, environment managers, and runtime feature flag engines.
+        examples: [vault, infisical, openfeature]
+
+  - slug: quality-security
+    label: Quality & Security
+    description: Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and supply-chain security.
+    include: Automated verification, testing, linting, type checking, vulnerability scanning, and SBOM/provenance tools.
+    exclude: Production APM/observability (infrastructure-ops); runtime auth libraries (application-engineering).
+    subcategories:
+      - slug: testing-frameworks
+        label: Testing Frameworks
+        description: Unit, integration, contract, and property-based test runners.
+        examples: [vitest, jest, pytest, junit]
+      - slug: browser-e2e-testing
+        label: Browser, E2E & Load Testing
+        description: Headless browser testing, component sandboxes, and load generators.
+        examples: [playwright, cypress, k6, storybook]
+      - slug: linting-formatting
+        label: Linting & Formatting
+        description: Code formatters and style/correctness linters.
+        examples: [biome, eslint, ruff, clippy]
+      - slug: static-analysis-typing
+        label: Static Analysis & Typing
+        description: Type checkers, SAST engines, and formal analysis tools.
+        examples: [typescript-tsc, mypy, semgrep, codeql]
+      - slug: appsec-scanning
+        label: AppSec & Vulnerability Scanning
+        description: DAST scanners, secret leak detectors, and container scanners.
+        examples: [owasp-zap, gitleaks, trivy]
+      - slug: supply-chain-security
+        label: Supply-Chain Security
+        description: Advisory databases, SBOM tools, signing, and build provenance standards.
+        examples: [osv-scanner, openssf-scorecard, sigstore, slsa]
+
+  - slug: developer-tools
+    label: Developer Tools
+    description: IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API dev clients.
+    include: Interactive developer productivity tools for writing, navigating, debugging, and documenting code.
+    exclude: CI build compilers (foundations); automated test/lint gates (quality-security).
+    subcategories:
+      - slug: ides-editors
+        label: IDEs & Code Editors
+        description: Code editors, IDEs, and editor platforms.
+        examples: [vscode, neovim, zed, cursor]
+      - slug: terminal-shells
+        label: Terminals & CLI Utilities
+        description: Terminal emulators, multiplexers, shells, and search utilities.
+        examples: [ghostty, tmux, ripgrep, jq]
+      - slug: git-code-review
+        label: Git & Code Review
+        description: Version control systems, stacked-diff tools, and Git CLIs/TUIs.
+        examples: [git, jujutsu, gh-cli, lazygit]
+      - slug: debugging-profiling
+        label: Debugging & Profiling
+        description: Interactive debuggers, profilers, and packet/binary analyzers.
+        examples: [chrome-devtools, gdb, perf, wireshark]
+      - slug: docs-authoring
+        label: Documentation Authoring
+        description: Static documentation site generators and diagramming tools.
+        examples: [astro-starlight, vitepress, docusaurus, mermaid]
+      - slug: api-dev-clients
+        label: API Dev & Mocking Clients
+        description: Local HTTP/GraphQL/gRPC request clients and API mock servers.
+        examples: [bruno, hoppscotch, msw]
+
+  - slug: engineering-resources
+    label: Engineering Resources
+    description: Starter templates, reference applications, open standards, benchmarks, and authoritative references.
+    include: Non-software-tool knowledge artifacts such as boilerplates, specs, datasets, and references.
+    exclude: Installable libraries, runtimes, CLIs, or hosted services (place in their functional category).
+    subcategories:
+      - slug: starter-templates
+        label: Starter Templates
+        description: Maintained project boilerplates and opinionated starter kits.
+        examples: [t3-stack, starlight-template]
+      - slug: reference-implementations
+        label: Reference Implementations
+        description: Canonical full-system sample apps and architectural blueprints.
+        examples: [opentelemetry-demo, realworld]
+      - slug: open-standards-specs
+        label: Open Standards & Specs
+        description: Protocols, data formats, and formal engineering specifications.
+        examples: [mcp-specification, agentskills-spec, purl-spec, spdx]
+      - slug: curated-datasets-benchmarks
+        label: Benchmarks & Datasets
+        description: Reproducible public engineering and AI evaluation benchmarks.
+        examples: [swe-bench, techempower, clickbench]
+      - slug: learning-references
+        label: Authoritative References
+        description: Primary engineering reference handbooks and security baselines.
+        examples: [mdn-web-docs, owasp-asvs, twelve-factor]
