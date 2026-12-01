@@ -1,0 +1,114 @@
+import { describe, expect, it } from "vitest";
+import { filterResources } from "./filter";
+import { makeTestRecord } from "./make-test-record";
+
+const openRecord = makeTestRecord({
+  id: "tool-open",
+  name: "Open Tool",
+  categories: ["open-source", "self-hostable"],
+  profile: { languages: ["TypeScript"], platforms: ["linux"] },
+  license: { spdx: "MIT", status: "verified", evidence_ids: [] },
+});
+
+const proprietaryRecord = makeTestRecord({
+  id: "tool-proprietary",
+  name: "Proprietary Tool",
+  categories: ["developer-tool"],
+  profile: { languages: ["Go"], platforms: ["macos"] },
+  license: { spdx: "Proprietary", status: "verified", evidence_ids: [] },
+});
+
+const unknownLicenseRecord = makeTestRecord({
+  id: "tool-unknown-license",
+  name: "Unknown License Tool",
+  categories: ["developer-tool"],
+  profile: {},
+  license: { spdx: "MIT", status: "unknown", evidence_ids: [] },
+});
+
+const noLicenseRecord = makeTestRecord({
+  id: "tool-no-license",
+  name: "No License Tool",
+  categories: ["developer-tool"],
+  profile: {},
+});
+
+const deprecatedRecord = makeTestRecord({
+  id: "tool-deprecated",
+  name: "Deprecated Tool",
+  categories: ["developer-tool"],
+  profile: {},
+  lifecycle: { status: "deprecated", checked_at: "2026-11-30" },
+});
+
+const records = [
+  openRecord,
+  proprietaryRecord,
+  unknownLicenseRecord,
+  noLicenseRecord,
+  deprecatedRecord,
+];
+
+describe("filterResources", () => {
+  it("ignores empty filter arrays", () => {
+    expect(filterResources(records, { kind: [], categories: [], lifecycle: [] })).toHaveLength(
+      records.length,
+    );
+  });
+
+  it("filters by platform case-insensitively", () => {
+    expect(filterResources(records, { platform: "LINUX" }).map((r) => r.id)).toEqual(["tool-open"]);
+  });
+
+  it("rejects a platform mismatch and a record with no platform facts", () => {
+    expect(filterResources(records, { platform: "windows" })).toEqual([]);
+  });
+
+  it("rejects a language mismatch and a record with no language facts", () => {
+    expect(filterResources(records, { language: "rust" })).toEqual([]);
+  });
+
+  it("matches a license by SPDX id", () => {
+    expect(filterResources(records, { licenseSpdx: "mit" }).map((r) => r.id)).toEqual([
+      "tool-open",
+      "tool-unknown-license",
+    ]);
+  });
+
+  it("rejects records with no license when filtering by SPDX id", () => {
+    expect(filterResources(records, { licenseSpdx: "Apache-2.0" })).toEqual([]);
+  });
+
+  it("keeps open-source records with a verified license", () => {
+    expect(filterResources(records, { openSource: true }).map((r) => r.id)).toEqual(["tool-open"]);
+  });
+
+  it("rejects a verified license that is not categorised open source", () => {
+    expect(filterResources([noLicenseRecord], { openSource: true })).toEqual([]);
+  });
+
+  it("treats the open-source category as authoritative for a verified license", () => {
+    const categorised = makeTestRecord({
+      id: "tool-categorised",
+      categories: ["open-source"],
+      license: { spdx: "Proprietary", status: "verified", evidence_ids: [] },
+    });
+    expect(filterResources([categorised], { openSource: true }).map((r) => r.id)).toEqual([
+      "tool-categorised",
+    ]);
+  });
+
+  it("rejects an open-source record whose license is unverified", () => {
+    expect(filterResources([unknownLicenseRecord], { openSource: true })).toEqual([]);
+  });
+
+  it("filters by lifecycle status", () => {
+    expect(filterResources(records, { lifecycle: ["deprecated"] }).map((r) => r.id)).toEqual([
+      "tool-deprecated",
+    ]);
+  });
+
+  it("rejects a lifecycle mismatch", () => {
+    expect(filterResources([openRecord], { lifecycle: ["deprecated"] })).toEqual([]);
+  });
+});
