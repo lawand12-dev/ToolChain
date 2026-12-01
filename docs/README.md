@@ -6,7 +6,7 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 - [`getting-started.md`](getting-started.md): local setup, build, Web UI, Remote and stdio MCP, CLI, and quality gates.
 - [`../README.md`](../README.md): repository overview and quickstart.
-- [`../CATALOG.md`](../CATALOG.md): generated master catalog index across all 9 categories and 62 verified records.
+- [`../CATALOG.md`](../CATALOG.md): generated master catalog index across all 9 categories and 107 verified records.
 - [`../DESIGN.md`](../DESIGN.md): editorial visual system, semantic tokens, and accessibility rules.
 
 ## Guides
@@ -17,7 +17,7 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 ## Architecture and system specification
 
-- [`architecture/knowledge-repository-architecture.md`](architecture/knowledge-repository-architecture.md): canonical v2.0.0 knowledge repository specification (9 categories, 60 subcategories, 12 kinds, 6 MCP tools).
+- [`architecture/knowledge-repository-architecture.md`](architecture/knowledge-repository-architecture.md): canonical v2.0.0 knowledge repository specification (9 categories, 60 subcategories, 12 kinds). The shipped v2.1.0 server adds `prepare_project_blueprint` and `get_playbook` for 8 tools plus 5 URI templates.
 - [`system/overview.md`](system/overview.md): product boundary and runtime request flow.
 - [`system/architecture.md`](system/architecture.md): system architecture index.
 - [`system/technology-stack.md`](system/technology-stack.md): verified stack decisions and dependency versions.
@@ -29,7 +29,7 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 ## Plans and roadmap
 
-- [`plans/ROADMAP.md`](plans/ROADMAP.md): active v2.0.0 roadmap, competitor gap analysis, and serving strategy.
+- [`plans/ROADMAP.md`](plans/ROADMAP.md): active v2.1.0 roadmap, competitor gap analysis, and serving strategy.
 - [`plans/archive/pre-coding-product-blueprint.md`](plans/archive/pre-coding-product-blueprint.md): historical v1 pre-coding blueprint (archived).
 - [`plans/archive/repo-first-public-launch-plan.md`](plans/archive/repo-first-public-launch-plan.md): historical v1 launch plan (archived).
 

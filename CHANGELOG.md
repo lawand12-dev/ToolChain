@@ -56,6 +56,23 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 - commitlint body line length (72 chars max) on all commit messages
 
+## [2.1.0] - 2026-12-01
+
+### Added
+
+- Expanded the canonical catalog to 107 records across all 9 categories, with 9 curated
+  collections, 6 engineering problem playbooks, and refreshed brand/SEO assets
+- `search_resources` now returns `total`, `returned`, and `has_more` pagination metadata plus
+  a hint when no records match
+- Shared query tokenizer that preserves technology symbols (`C++`, `C#`, `F#`, `.NET`,
+  `Node.js`, `react-router`)
+
+### Fixed
+
+- Search no longer returns unrelated catalog-order records when a query has no matches; the
+  CLI, MCP server, and local web API now return an empty result set
+- One-letter queries no longer match every document as a substring
+
 ## [0.1.0] - 2026-11-30
 
 ### Added
