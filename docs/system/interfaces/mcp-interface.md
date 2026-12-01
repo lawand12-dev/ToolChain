@@ -6,6 +6,9 @@ local stdio. AI coding agents can query the same catalog without hosted infrastr
 ## Transport
 
 - **Protocol:** MCP over stdio
+- **Protocol revision exercised by CI:** `2025-11-25`. The current SDK build
+  negotiates down from `2026-07-28`; see the
+  [SDK support decision](../../adr/20261201-mcp-sdk-protocol-support.md).
 - **Direction:** Read-only. No writes, no outbound calls during a user query.
 - **Sandbox:** The server never executes cataloged code and never inspects project files.
 
