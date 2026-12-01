@@ -1,80 +1,269 @@
-# AI-agents
+# ToolChain
 
-Evidence-first field guide to engineering tools. A local-first catalog of engineering resources
-(languages, frameworks, libraries, MCP servers, agent skills, plugins, repositories) with search,
-filtering, comparison, and project-choice tracking — no hosted API, no vector DB, no cloud sync.
+**Evidence-first field guide to engineering tools.**
 
-## What this is
+ToolChain is a local-first catalog of engineering resources — languages, frameworks, libraries,
+MCP servers, agent skills, plugins, repositories, and stack recipes — with sources, freshness, and
+explicit unknowns. It is a knowledge provider, not a coding agent: your existing agent asks focused
+questions, ToolChain returns sourced candidates, and the agent decides.
 
-A downloadable product with three surfaces that share one downloaded catalog:
+- No hosted API, vector database, or cloud sync required
+- No account required
+- No LLM in the query path
+- No third-party code executed
 
-- **Local browser UI** (`apps/catalog-web`) — search, browse, compare, inspect sources. Served from a
-  small Node process bound to `127.0.0.1` over a local SQLite/FTS5 snapshot.
-- **MCP server** (`apps/mcp-server`) — read-only stdio adapter so a coding agent can query the same
-  catalog without hosted infrastructure.
-- **CLI** (`apps/catalog-cli`) — launch the browser, update data, validate records, check decisions.
+## Status
 
-Shared libraries live in `packages/`; the editable source of truth is `data/entries/` (one Markdown
-profile per resource, YAML frontmatter validated against `packages/catalog-schema`).
+`v0.1.0` — a working local-first vertical slice, not a finished catalog.
+
+| Area            | State                                                              |
+| --------------- | ------------------------------------------------------------------ |
+| Catalog records | 8 reviewed entries across frameworks, libraries, tools, and skills |
+| Categories      | 100 categories across 18 groups                                    |
+| Surfaces        | Web UI, MCP server, CLI, static site, JSON/SQLite downloads        |
+| Tests           | 54 passing                                                         |
+| Coverage target | 80%+ on shared packages                                            |
+
+The catalog is intentionally small. Breadth comes after the evidence and review loop is proven.
+See [Roadmap](#roadmap) for what is deliberately deferred.
+
+## Three surfaces, one catalog
+
+| Surface                               | What it does                                                                                                   |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Local web UI** (`apps/catalog-web`) | Search, browse, compare, and inspect sources. Static React app with an optional local `127.0.0.1` node server. |
+| **MCP server** (`apps/mcp-server`)    | Read-only stdio MCP with `search_resources`, `get_resource`, and `compare_resources`.                          |
+| **CLI** (`apps/catalog-cli`)          | Search, inspect, compare, validate, build, and record local project choices.                                   |
+
+All three read from the same generated catalog. The editable source of truth is
+`data/entries/` — one Markdown profile per resource, with YAML frontmatter validated against
+[`packages/catalog-schema/resource.schema.json`](packages/catalog-schema/resource.schema.json).
+
+## Quickstart
+
+Requirements: Node.js ≥ 22.12 and npm ≥ 10.
+
+```bash
+git clone https://github.com/lawand12-dev/ToolChain.git
+cd ToolChain
+npm install
+npm run build
+```
+
+`npm run build` parses the Markdown records, validates them, and generates:
+
+- `generated/catalog.json` — normalized records
+- `generated/catalog.sqlite` — SQLite + FTS5 index
+- `site-data/` — public site, JSON, SQLite downloads, and `llms.txt`
+- `apps/*/dist/` — built web, MCP, and CLI bundles
+
+### Run the web UI
+
+```bash
+npm run dev --workspace=@toolchain/catalog-web
+```
+
+Or build and serve the static assets plus the local `127.0.0.1` API:
+
+```bash
+npm run serve --workspace=@toolchain/catalog-web
+# http://127.0.0.1:4173
+```
+
+The UI currently reads the generated static `catalog.json`. The local SQLite-backed API
+(`/api/resources`, `/api/search`) is implemented; wiring the UI to it is on the roadmap.
+
+### Run the CLI
+
+```bash
+npm run catalog -- search "postgres"
+npm run catalog -- get lib-postgresql
+npm run catalog -- compare lib-postgresql fw-nextjs
+npm run catalog -- sections lib-postgresql
+npm run catalog -- --help
+```
+
+Project choices are stored locally and never uploaded:
+
+```bash
+npm run catalog -- choose --resource lib-postgresql --project my-api --rationale "team familiarity"
+npm run catalog -- choices
+```
+
+### Connect the MCP server
+
+Build first, then point your MCP client at the bundled stdio server:
+
+```json
+{
+  "mcpServers": {
+    "toolchain": {
+      "command": "node",
+      "args": ["/absolute/path/to/ToolChain/apps/mcp-server/dist/index.js"],
+      "env": {
+        "CATALOG_DB": "/absolute/path/to/ToolChain/generated/catalog.sqlite"
+      }
+    }
+  }
+}
+```
+
+The server is read-only, makes no outbound calls during a query, and never executes cataloged code.
+
+## How it fits together
+
+```text
+Reviewed Markdown records (data/entries/)
+        │
+        ├── validate (JSON Schema + Ajv)
+        ├── build → generated/catalog.json
+        ├── build → generated/catalog.sqlite (FTS5)
+        └── build → site-data/ (static site + downloads)
+                │
+        ┌───────┴────────┬──────────────┐
+        ▼                ▼              ▼
+   Web UI           MCP server        CLI
+ (React + Vite)   (stdio, read-only) (Commander)
+```
+
+Search is deterministic: hard filters, FTS5 candidates where available, shared ranking, and
+explainable match reasons. There is no universal score and no declared winner.
 
 ## Repository layout
 
 ```text
 .
-├── README.md                 # this file — project overview and structure map
-├── DESIGN.md                 # design system contract (tokens, UI rules, copy rules)
-├── .gitignore
-├── .serena/                  # Serena agent project configuration
-├── .github/workflows/        # CI: validation and scheduled discovery
-├── apps/                     # deployable surfaces (each owns its entrypoint)
-│   ├── catalog-web/          # React browser UI + localhost API / static server
-│   ├── mcp-server/           # MCP lifecycle and tool registration (stdio)
-│   └── catalog-cli/          # launch browser, update data, validate, check decisions
-├── packages/                 # shared libraries, no deployable entrypoint of their own
-│   ├── catalog-schema/       # JSON Schema, TS types, validation (exists)
-│   ├── catalog-core/         # search, filtering, comparison, compatibility
-│   ├── catalog-store-sqlite/ # database build/read/query adapter
-│   ├── catalog-ui/           # shared React pages, components, tokens, data hooks
-│   └── source-adapters/      # read-only GitHub/registry/advisory ingestion
-├── data/                     # editable source of truth (hand-edited)
-│   ├── entries/              # one Markdown profile per resource, grouped by kind
-│   │   ├── languages/
-│   │   ├── frameworks/
-│   │   ├── libraries/
-│   │   ├── tools/
-│   │   ├── mcp-servers/
-│   │   ├── skills/
-│   │   ├── repositories/
-│   │   └── stack-recipes/
-│   ├── sources/              # source manifests and provenance observations
-│   └── relationships/        # versioned relationship facts
-├── site-data/                # generated public JSON/search assets for static deployment
-├── migrations/sqlite/        # reviewed SQL migrations
-├── generated/                # generated SQLite snapshot; never hand-edit (not committed)
-├── skills/catalog-research/  # optional thin Agent Skill; no duplicated catalog
-├── evals/                    # frozen query set, human judgments, run snapshots
-│   ├── queries.jsonl
-│   ├── judgments.jsonl
-│   └── runs/
-└── docs/
-    ├── engineering-intelligence-research.md
-    ├── pre-coding-product-blueprint.md
-    ├── repo-first-public-launch-plan.md
-    ├── system/               # product boundary, architecture, technology stack
-    ├── research/             # market, competitor, risk, governance research
-    └── adr/                  # decisions that change a system boundary
+├── apps/
+│   ├── catalog-web/           React UI, static build, optional local 127.0.0.1 server
+│   ├── mcp-server/            Read-only MCP stdio server
+│   └── catalog-cli/           CLI for search, build, validate, and choices
+├── packages/
+│   ├── catalog-schema/        JSON Schema, TS types, validation
+│   ├── catalog-core/          Search, filters, ranking, comparison
+│   ├── catalog-store-sqlite/  SQLite/FTS5 build and query adapter
+│   ├── catalog-ui/            Shared React components, tokens, data seam
+│   └── source-adapters/       Read-only ingestion parsers and staging seam
+├── data/
+│   ├── entries/               Editable Markdown profiles by kind
+│   ├── categories/            Category registry (100 categories)
+│   ├── sources/               Provenance manifests
+│   ├── relationships/         Versioned relationship facts
+│   └── staging/               Untrusted ingestion output for review
+├── generated/                 Build output; never hand-edit
+├── site-data/                 Public static site, JSON, SQLite, llms.txt
+├── migrations/sqlite/         Reviewed SQL migrations
+├── skills/catalog-research/   Optional Agent Skill for querying the catalog
+├── evals/                     Frozen queries, judgments, and run snapshots
+├── scripts/                   Build, validate, and authoring tooling
+└── docs/                      Product, architecture, research, and ADRs
 ```
 
-## Conventions
+See [`docs/system/repository-structure.md`](docs/system/repository-structure.md) for rationale.
 
-- **No empty scaffolding.** Create a directory only with its first working vertical slice, plus a
-  `README.md` stating what belongs there.
-- **Immutability.** Create new objects; never mutate shared state.
-- **Validate input.** Zod at UI boundaries; Ajv against the record JSON Schema for catalog frontmatter.
-- **No secrets in code.** Use environment variables only.
-- **Tests first.** Unit + integration + E2E; target 80%+ coverage.
+## Data model
 
-## Docs
+Each record is one Markdown file with YAML frontmatter. The frontmatter carries stable identity,
+links, lifecycle, pricing, license, categories, compatibility, and evidence. The Markdown body
+carries the readable explanation.
 
-See `docs/system/repository-structure.md` for the full layout rationale and
-`docs/system/overview.md` for the product boundary and architecture.
+- **Evidence is per claim** — each fact points to a source URL, a verification state, and an
+  observation date.
+- **Unknowns stay unknown** — `unknown`, `stale`, `disputed`, and `not inspected` are first-class.
+- **Price ≠ license** — they are separate facts.
+- **No quality score** — popularity and registry presence are never converted into a rating.
+
+Folder-per-tool entries with numbered section files are also supported. See
+[`docs/system/catalog/entry-format.md`](docs/system/catalog/entry-format.md).
+
+### Add an entry
+
+```bash
+cp data/entries/templates/TEMPLATE.md data/entries/tools/my-tool.md
+npx tsx scripts/validate-entry.ts data/entries/tools/my-tool.md
+npm run validate
+npm run build
+```
+
+## Stack
+
+Verified 2026-12-01. See [`docs/system/technology-stack.md`](docs/system/technology-stack.md) for
+the rationale and trade-offs.
+
+| Layer              | Choice                                                   |
+| ------------------ | -------------------------------------------------------- |
+| Runtime            | Node.js ≥ 22.12, npm 10 workspaces                       |
+| Language           | TypeScript 7.0                                           |
+| Web UI             | React 19.3, React Router 8.5, Vite 8.4                   |
+| Styling            | Tailwind CSS 4.3, Base UI 1.9 (shadcn-style composition) |
+| Validation         | Zod 4.6 (app boundaries), Ajv 8.20 (catalog records)     |
+| Authoring          | Markdown + YAML frontmatter via js-yaml 5.5              |
+| Storage and search | SQLite + FTS5 via `node:sqlite` (experimental)           |
+| MCP                | `@modelcontextprotocol/sdk` 1.32.2 over stdio            |
+| CLI                | Commander 15.1                                           |
+| Quality            | Vitest 5.1, Biome 2.6, Husky 9, commitlint 21            |
+
+**Known risk:** `node:sqlite` is still experimental in Node 22. The build and tests pass, but the
+API can change. The planned mitigation is a driver decision or a JSON-only fallback before a
+public binary release.
+
+## Quality gates
+
+```bash
+npm run lint        # Biome 2
+npm run typecheck   # TypeScript 7
+npm run validate    # schema + reference integrity
+npm test            # Vitest
+npm run test:coverage
+npm run build       # packages + catalog + apps
+```
+
+## Roadmap
+
+Built now:
+
+- Reviewed Markdown records with schema validation and evidence
+- Deterministic search, filtering, ranking, and comparison
+- JSON, SQLite/FTS5, static site, and versioned downloads
+- Local web UI, read-only MCP stdio server, and CLI
+- Local project choices
+- Frozen evaluation queries and judgments
+
+Deferred until evidence justifies it:
+
+- A larger reviewed catalog (the current 8 records are a proof of the loop, not a product)
+- Real network source adapters (GitHub, npm, PyPI, OSV, MCP Registry)
+- Scheduled discovery and freshness checks in CI
+- Wiring the web UI to the local SQLite API
+- First-party accounts, sync, and change alerts
+- Vector or hybrid retrieval
+- Community ratings and suitability scores
+
+Explicitly out of scope:
+
+- An LLM, autonomous agent, repository analyzer, or architecture chooser
+- Installing or executing third-party tools
+- A hosted API, account system, or cloud database for the core loop
+
+## Contributing
+
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Every record needs evidence and review. Contributions
+that add claims without sources are not merged.
+
+- Commit messages follow [Conventional Commits](COMMIT_CONVENTION.md).
+- Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` before opening a PR.
+- Report security issues privately — see [`SECURITY.md`](SECURITY.md).
+
+## License
+
+- **Source code:** [MIT](LICENSE)
+- **Catalog data:** [CC BY 4.0](LICENSE-DATA)
+
+Third-party names and linked documentation remain the property of their owners.
+
+## Links
+
+- Repository: <https://github.com/lawand12-dev/ToolChain>
+- Issues: <https://github.com/lawand12-dev/ToolChain/issues>
+- Design contract: [`DESIGN.md`](DESIGN.md)
+- Architecture: [`docs/system/architecture.md`](docs/system/architecture.md)
+- Getting started: [`docs/getting-started.md`](docs/getting-started.md)

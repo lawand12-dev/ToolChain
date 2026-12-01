@@ -58,25 +58,25 @@ That gives developers a way to inspect what the system knows and why. The public
 
 ### Suggested repository layout
 
-| Path | Responsibility |
-|---|---|
-| `README.md` | What it does, short demo, install/use quickstart, supported agents/runtime, links, coverage limits, status. |
-| `LICENSE` | Code license and scope. State clearly how original records are licensed and how third-party facts/text are handled. |
-| `CONTRIBUTING.md` | How to add/correct a record, run validation, propose a source, and what maintainers can review. |
-| `CODE_OF_CONDUCT.md` | Participation standards and an enforceable reporting route. |
-| `SECURITY.md` | Supported versions, private vulnerability reporting, response process/contact. |
-| `catalog/entries/` | Canonical Markdown profiles by taxonomy; frontmatter carries searchable fields and claim evidence. |
-| `data/sources/` | Source definitions, retrieval policy, and source-specific update behavior. |
-| `schemas/` | Versioned JSON Schema for records, compatibility edges, evidence, and capability manifests. |
-| `packages/core/` | Typed loading, validation, filters, compatibility logic, search interface, explanation data. |
-| `packages/indexer/` | Deterministic SQLite/FTS5 build and snapshot verification. |
-| `packages/cli/` | Install/init, inspect, recommend, compare, explain, refresh, and update flows. |
-| `packages/mcp-server/` | Local read-only MCP tools over the same core/index. |
-| `skills/` | Focused agent skills and references; each includes support/evaluation metadata. |
-| `plugins/` | Agent Plugins-compatible bundles and minimal client-specific adapters, if needed. |
-| `site/` | Static browse/search/docs interface generated from the canonical catalog. |
-| `docs/` | Architecture, data model, evidence policy, security model, release and contributor guides. |
-| `.github/` | PR/issue templates, code owners when appropriate, workflows, funding/discussion settings. |
+| Path                   | Responsibility                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `README.md`            | What it does, short demo, install/use quickstart, supported agents/runtime, links, coverage limits, status.         |
+| `LICENSE`              | Code license and scope. State clearly how original records are licensed and how third-party facts/text are handled. |
+| `CONTRIBUTING.md`      | How to add/correct a record, run validation, propose a source, and what maintainers can review.                     |
+| `CODE_OF_CONDUCT.md`   | Participation standards and an enforceable reporting route.                                                         |
+| `SECURITY.md`          | Supported versions, private vulnerability reporting, response process/contact.                                      |
+| `catalog/entries/`     | Canonical Markdown profiles by taxonomy; frontmatter carries searchable fields and claim evidence.                  |
+| `data/sources/`        | Source definitions, retrieval policy, and source-specific update behavior.                                          |
+| `schemas/`             | Versioned JSON Schema for records, compatibility edges, evidence, and capability manifests.                         |
+| `packages/core/`       | Typed loading, validation, filters, compatibility logic, search interface, explanation data.                        |
+| `packages/indexer/`    | Deterministic SQLite/FTS5 build and snapshot verification.                                                          |
+| `packages/cli/`        | Install/init, inspect, recommend, compare, explain, refresh, and update flows.                                      |
+| `packages/mcp-server/` | Local read-only MCP tools over the same core/index.                                                                 |
+| `skills/`              | Focused agent skills and references; each includes support/evaluation metadata.                                     |
+| `plugins/`             | Agent Plugins-compatible bundles and minimal client-specific adapters, if needed.                                   |
+| `site/`                | Static browse/search/docs interface generated from the canonical catalog.                                           |
+| `docs/`                | Architecture, data model, evidence policy, security model, release and contributor guides.                          |
+| `.github/`             | PR/issue templates, code owners when appropriate, workflows, funding/discussion settings.                           |
 
 Do not create a giant monorepo with many empty packages on day one. Start with `data/`, `schemas/`, `packages/core`, `packages/cli`, and `.github`; split packages when boundaries become real.
 
@@ -118,12 +118,12 @@ Generate the catalog site and machine-readable JSON from the same records. Host 
 
 The public release should offer four complementary paths:
 
-| Surface | User | Distribution |
-|---|---|---|
-| GitHub repository | Contributors, auditors, self-hosters | Source records, code, schema, docs, decisions, issues/discussions. |
-| Public catalog website | People researching a technology or MCP | Static, browsable, searchable catalog with evidence links and coverage caveat. |
-| npm CLI + local MCP | Coding-agent users | `npx` or global install; local data snapshot; config for supported agents. |
-| GitHub Release artifacts | Offline/pinned users, CI | Versioned JSON shards, SQLite snapshot, checksums, changelog, optional attestations. |
+| Surface                  | User                                   | Distribution                                                                         |
+| ------------------------ | -------------------------------------- | ------------------------------------------------------------------------------------ |
+| GitHub repository        | Contributors, auditors, self-hosters   | Source records, code, schema, docs, decisions, issues/discussions.                   |
+| Public catalog website   | People researching a technology or MCP | Static, browsable, searchable catalog with evidence links and coverage caveat.       |
+| npm CLI + local MCP      | Coding-agent users                     | `npx` or global install; local data snapshot; config for supported agents.           |
+| GitHub Release artifacts | Offline/pinned users, CI               | Versioned JSON shards, SQLite snapshot, checksums, changelog, optional attestations. |
 
 Do not require an account or network connection for the local search/recommendation path. An optional update check can fetch release metadata and a new snapshot; let users pin a dataset version or disable network refresh.
 
@@ -280,11 +280,11 @@ The **source of truth** for vendor claims is the vendor's official documentation
 
 ### Proposed for evaluation; not yet accepted
 
-| Candidate | User value | Existing overlap | Evaluation gate |
-|---|---|---|---|
-| **Task-aware MCP permission preview** — before connecting, show which requested actions match the task, what data they read/write, credentials/scopes needed, and what seems excessive. | Helps the user select the least powerful suitable MCP and understand the consequences before authorizing it. | MCP scanners, registries, and tool annotations already provide security and permission signals; the possible gap is mapping them to the user's immediate task. Annotations/scans are not proof of runtime safety. | Preview should correctly identify read/write/destructive capabilities and flag excess access in reviewed scenarios; hard boundaries must be enforced by client/server controls, not a warning badge alone. Sources: [MCP tool annotations](https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/), [Supabase MCP security guidance](https://supabase.com/docs/guides/ai-tools/mcp). |
-| **Integration doctor** — diagnose a selected MCP/plugin connection: unsupported transport/client, missing auth, wrong project, stale version, or failed safe read-only check; show a fix and test again. | Reduces the gap between “agent recommended it” and “it actually works.” | Agent clients and service CLIs have their own setup/troubleshooting; no comprehensive cross-agent experience was verified. | Test against a small supported host matrix with intentionally broken configurations; only claim diagnostics for failure classes reproduced by the tool. |
-| **Portable project policy pack** — carry approved tools, license/security rules, preferred services, and architecture constraints into the agent’s project context. | Avoids re-entering team preferences and makes recommendations comply with local standards. | Agent-specific settings, platform catalogs, and governance/security products cover parts; portability is the possible advantage. | Start only after individual-user workflow validates; measure whether policy changes decisions and reduces rejected recommendations without blocking legitimate work. |
+| Candidate                                                                                                                                                                                                | User value                                                                                                   | Existing overlap                                                                                                                                                                                                  | Evaluation gate                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Task-aware MCP permission preview** — before connecting, show which requested actions match the task, what data they read/write, credentials/scopes needed, and what seems excessive.                  | Helps the user select the least powerful suitable MCP and understand the consequences before authorizing it. | MCP scanners, registries, and tool annotations already provide security and permission signals; the possible gap is mapping them to the user's immediate task. Annotations/scans are not proof of runtime safety. | Preview should correctly identify read/write/destructive capabilities and flag excess access in reviewed scenarios; hard boundaries must be enforced by client/server controls, not a warning badge alone. Sources: [MCP tool annotations](https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/), [Supabase MCP security guidance](https://supabase.com/docs/guides/ai-tools/mcp). |
+| **Integration doctor** — diagnose a selected MCP/plugin connection: unsupported transport/client, missing auth, wrong project, stale version, or failed safe read-only check; show a fix and test again. | Reduces the gap between “agent recommended it” and “it actually works.”                                      | Agent clients and service CLIs have their own setup/troubleshooting; no comprehensive cross-agent experience was verified.                                                                                        | Test against a small supported host matrix with intentionally broken configurations; only claim diagnostics for failure classes reproduced by the tool.                                                                                                                                                                                                                                               |
+| **Portable project policy pack** — carry approved tools, license/security rules, preferred services, and architecture constraints into the agent’s project context.                                      | Avoids re-entering team preferences and makes recommendations comply with local standards.                   | Agent-specific settings, platform catalogs, and governance/security products cover parts; portability is the possible advantage.                                                                                  | Start only after individual-user workflow validates; measure whether policy changes decisions and reduces rejected recommendations without blocking legitimate work.                                                                                                                                                                                                                                  |
 
 ### Core workflow, already in product scope
 

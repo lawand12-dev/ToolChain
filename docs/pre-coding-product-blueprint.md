@@ -24,12 +24,12 @@ REA is a different class of capability. The installed REA connector on this mach
 
 ## What the product serves
 
-| Interface | Job | Recommendation |
-|---|---|---|
-| Public searchable catalog | Let people browse the same evidence the agents use | Generate from canonical records; show coverage, sources, and checked dates. |
-| Read-only MCP | Let compatible agents search, compare, and retrieve profiles on demand | Main agent interface. Keep queries narrow and outputs compact. |
+| Interface                        | Job                                                                      | Recommendation                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Public searchable catalog        | Let people browse the same evidence the agents use                       | Generate from canonical records; show coverage, sources, and checked dates.             |
+| Read-only MCP                    | Let compatible agents search, compare, and retrieve profiles on demand   | Main agent interface. Keep queries narrow and outputs compact.                          |
 | Public machine-readable snapshot | Let other clients and offline tools consume records without our protocol | Publish versioned JSON first. Consider SQLite when real offline query needs justify it. |
-| Optional CLI | Search a downloaded snapshot and help diagnose local data freshness | Later interface, not a prerequisite for serving knowledge. |
+| Optional CLI                     | Search a downloaded snapshot and help diagnose local data freshness      | Later interface, not a prerequisite for serving knowledge.                              |
 
 The implementation can share one query core. Start with a static catalog and public read-only MCP if the project can operate and monitor the endpoint. Keep it stateless and do not require accounts to read public records. Add request limits and minimal, disclosed service logs. Keep a local stdio server or CLI as an offline path if user evidence warrants the extra packaging surface. The MCP protocol defines Streamable HTTP for remote servers and stdio for local servers; client support still needs to be checked in practice ([transport specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http)).
 
@@ -66,13 +66,13 @@ Its schema is intentionally too small for our goal: it does not capture action-l
 
 Use primary sources for claims: official vendor documentation for behavior and setup; official repository and package registry for release and package facts; the tool's pricing page for price; OSV or vendor advisories for vulnerabilities. Automated checks can report what they observed, not certify the result:
 
-| Signal | It can establish | It cannot establish |
-|---|---|---|
-| Release/version metadata | A release or package version is published, with a source-reported date | Security, compatibility, or continued maintenance |
-| License detection | A registry or repository declares a license signal | Legal compliance or whether the user's use is permitted |
-| Security advisory | A known issue has been published in the queried source | That no unknown or unreported vulnerability exists |
-| OpenSSF Scorecard | An automated set of repository security practices was checked | Functional correctness, safe behavior, or task suitability ([checks](https://github.com/ossf/scorecard/blob/main/docs/checks.md)) |
-| Package provenance | Published artifact origin/build claims can be verified where provenance exists | Safe or correct source code ([npm provenance](https://docs.npmjs.com/viewing-package-provenance/), [PyPI provenance](https://docs.pypi.org/using-pypi/package-security/provenance/)) |
+| Signal                   | It can establish                                                               | It cannot establish                                                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Release/version metadata | A release or package version is published, with a source-reported date         | Security, compatibility, or continued maintenance                                                                                                                                    |
+| License detection        | A registry or repository declares a license signal                             | Legal compliance or whether the user's use is permitted                                                                                                                              |
+| Security advisory        | A known issue has been published in the queried source                         | That no unknown or unreported vulnerability exists                                                                                                                                   |
+| OpenSSF Scorecard        | An automated set of repository security practices was checked                  | Functional correctness, safe behavior, or task suitability ([checks](https://github.com/ossf/scorecard/blob/main/docs/checks.md))                                                    |
+| Package provenance       | Published artifact origin/build claims can be verified where provenance exists | Safe or correct source code ([npm provenance](https://docs.npmjs.com/viewing-package-provenance/), [PyPI provenance](https://docs.pypi.org/using-pypi/package-security/provenance/)) |
 
 Use a visible pipeline such as `discovered -> metadata_checked -> source_checked -> reviewed -> stale/deprecated/disputed`. Only records with an adequate evidence bar should be described as reviewed or included in curated stack recipes. Let users browse discovered records with an explicit status rather than hiding them or silently upgrading them to recommended.
 
@@ -119,17 +119,17 @@ Do not pull these into the first working release if they would delay the catalog
 
 There are 176 `SKILL.md` files across the local `.agents/skills` and `.codex/skills` trees. The useful subset for this project is:
 
-| Local skill | Use for this project | Boundary |
-|---|---|---|
-| `competitor-profiling` | Dated competitor claims, pricing, features, source/fact separation | Its default workflow assumes Firecrawl and SEO vendors; adapt it to Context.dev and primary sources available here. |
-| `customer-research` | Validate real user pain and distinguish demand from interest | Use representative evidence; community posts are not market size. |
-| `find-skills` | Discover existing skills and canonical install sources | Its popularity thresholds are not quality evidence; inspect the source and license before recommending. |
-| `mcp-builder` | Later, design and evaluate the catalog's own MCP interface | Verify current MCP protocol and SDK docs at implementation time; the skill is guidance, not the authority. |
-| `karpathy-guidelines` | Keep future implementation focused, assumption-aware, and small | The local file describes itself as derived from Andrej Karpathy's observations; it is not an official Karpathy skill or endorsement. |
-| `karpathy-llm-wiki` | Ideas for a source-backed, compounding knowledge base | It specifies a personal wiki workflow; do not adopt its raw/wiki/log structure automatically for a public catalog. |
-| `ponytail` and `ponytail-review` | Resist overbuilding and review for the smallest complete design/change | Local developer workflow, not a capability to bundle with the product. |
-| `technical-writing` | Keep product/architecture docs clear, source-grounded, and non-duplicative | Applies to project documentation, not catalog quality validation. |
-| `schema`, `domain-modeling`, `security-threat-model` | Design the record contract, entities, and threat model before implementation | Use when writing the actual schema and implementation plan. |
+| Local skill                                          | Use for this project                                                         | Boundary                                                                                                                             |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `competitor-profiling`                               | Dated competitor claims, pricing, features, source/fact separation           | Its default workflow assumes Firecrawl and SEO vendors; adapt it to Context.dev and primary sources available here.                  |
+| `customer-research`                                  | Validate real user pain and distinguish demand from interest                 | Use representative evidence; community posts are not market size.                                                                    |
+| `find-skills`                                        | Discover existing skills and canonical install sources                       | Its popularity thresholds are not quality evidence; inspect the source and license before recommending.                              |
+| `mcp-builder`                                        | Later, design and evaluate the catalog's own MCP interface                   | Verify current MCP protocol and SDK docs at implementation time; the skill is guidance, not the authority.                           |
+| `karpathy-guidelines`                                | Keep future implementation focused, assumption-aware, and small              | The local file describes itself as derived from Andrej Karpathy's observations; it is not an official Karpathy skill or endorsement. |
+| `karpathy-llm-wiki`                                  | Ideas for a source-backed, compounding knowledge base                        | It specifies a personal wiki workflow; do not adopt its raw/wiki/log structure automatically for a public catalog.                   |
+| `ponytail` and `ponytail-review`                     | Resist overbuilding and review for the smallest complete design/change       | Local developer workflow, not a capability to bundle with the product.                                                               |
+| `technical-writing`                                  | Keep product/architecture docs clear, source-grounded, and non-duplicative   | Applies to project documentation, not catalog quality validation.                                                                    |
+| `schema`, `domain-modeling`, `security-threat-model` | Design the record contract, entities, and threat model before implementation | Use when writing the actual schema and implementation plan.                                                                          |
 
 These are locally installed instructions. They have not been copied into this repository, validated against their upstream repositories, or approved for redistribution. The product should catalog external skills by canonical source and let users choose them. A small first-party skill that teaches agents to query this knowledge service can be considered after the MCP contract is stable.
 

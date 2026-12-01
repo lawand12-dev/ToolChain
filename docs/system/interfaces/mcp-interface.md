@@ -1,6 +1,6 @@
 # MCP Server Interface
 
-The AI-agents catalog exposes a read-only MCP (Model Context Protocol) server over
+The ToolChain catalog exposes a read-only MCP (Model Context Protocol) server over
 local stdio. AI coding agents can query the same catalog without hosted infrastructure.
 
 ## Transport
@@ -17,12 +17,12 @@ Search the catalog for engineering resources.
 
 **Input:**
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `query` | string | No | Plain task description, name, or capability |
-| `kind` | string[] | No | Filter by resource kind |
-| `categories` | string[] | No | Filter by category (OR logic within same kind) |
-| `limit` | number | No | Max results (default 5, max 20) |
+| Field        | Type     | Required | Description                                    |
+| ------------ | -------- | -------- | ---------------------------------------------- |
+| `query`      | string   | No       | Plain task description, name, or capability    |
+| `kind`       | string[] | No       | Filter by resource kind                        |
+| `categories` | string[] | No       | Filter by category (OR logic within same kind) |
+| `limit`      | number   | No       | Max results (default 5, max 20)                |
 
 **Output:**
 
@@ -62,13 +62,14 @@ Fetch a full profile for one resource.
 
 **Input:**
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `id` | string | Yes | Stable resource ID |
+| Field | Type   | Required | Description        |
+| ----- | ------ | -------- | ------------------ |
+| `id`  | string | Yes      | Stable resource ID |
 
 **Output:**
 
 The full Markdown entry (frontmatter + body) as structured data, including:
+
 - All evidence with source URLs and verification states
 - Capabilities, use_when, avoid_when, unknowns
 - Compatibility relationships
@@ -81,13 +82,14 @@ Compare up to 5 known candidates side by side.
 
 **Input:**
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `ids` | string[] | Yes | 2-5 resource IDs |
+| Field | Type     | Required | Description      |
+| ----- | -------- | -------- | ---------------- |
+| `ids` | string[] | Yes      | 2-5 resource IDs |
 
 **Output:**
 
 A side-by-side comparison table with:
+
 - Dimension names pinned for narrow screens
 - Evidence links at the fact level
 - Conditional facts and unknowns distinguished

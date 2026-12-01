@@ -3,50 +3,61 @@
 ## Supported versions
 
 | Version | Supported |
-|---------|-----------|
-| main    | Yes       |
+| ------- | --------- |
+| `main`  | Yes       |
+
+ToolChain is pre-1.0. Security fixes land on `main`; there are no maintained release branches yet.
 
 ## Reporting a vulnerability
 
-Please do **not** open a public issue for security vulnerabilities.
+Please do **not** open a public issue for a security vulnerability.
 
-Email: **security@opsradar.co** (or use GitHub's private vulnerability reporting)
+- Email: **lawandsoran110@gmail.com**
+- Or use GitHub's private vulnerability reporting:
+  <https://github.com/lawand12-dev/ToolChain/security/advisories/new>
 
 Include:
-- Description of the vulnerability
+
+- A description of the vulnerability
 - Steps to reproduce
 - Affected files or components
 - Potential impact
-- Suggested fix (if any)
+- A suggested fix, if you have one
 
 ## Response timeline
 
-- **Acknowledgment:** within 72 hours
-- **Initial assessment:** within 5 business days
-- **Fix or workaround:** depends on severity
+- Acknowledgment: within 72 hours
+- Initial assessment: within 5 business days
+- Fix or workaround: depends on severity
 
 ## Scope
 
 ### In scope
-- Catalog entry validation and schema
-- MCP server input handling
-- Web application (when built)
-- CLI tooling
+
+- Catalog schema and validation
+- The build pipeline and generated SQLite/JSON output
+- MCP server input handling and tool contracts
+- The local web server and web UI
+- The CLI and local project-choice storage
 
 ### Out of scope
-- Third-party tools cataloged in `data/entries/` (we do not control their security)
+
+- Third-party tools cataloged in `data/entries/` — we do not control their security
 - External websites linked in evidence
-- User's local environment
+- A user's local machine or network configuration
+- Vulnerabilities that require a compromised local account
 
-## Policy
+## Security practices
 
-- No hardcoded secrets in code (use environment variables)
-- All user inputs validated (Zod at UI boundaries, Ajv for catalog frontmatter)
-- Error messages do not leak sensitive data
-- SQL injection prevention via parameterized queries
-- XSS prevention via sanitized HTML output
+- No hardcoded secrets; use environment variables.
+- Validate input at boundaries (Zod for app input, Ajv for catalog records).
+- Do not leak sensitive data in error messages.
+- Use parameterized SQL queries.
+- Sanitize rendered HTML.
+- The local web server binds only to `127.0.0.1`.
+- The MCP server is read-only and makes no outbound calls during a user query.
+- Dependencies are checked in CI and with `npm audit`.
 
 ## Recognition
 
-Security researchers who responsibly disclose vulnerabilities will be acknowledged
-in our release notes (with permission).
+Responsible disclosures will be acknowledged in release notes with your permission.

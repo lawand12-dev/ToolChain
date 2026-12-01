@@ -1,11 +1,12 @@
 ---
+
 name: catalog-research
-description: Query the AI-agents evidence-first engineering catalog. Use when you need to find, compare, or inspect engineering tools/frameworks with verifiable evidence and explicit unknowns.
+description: Query the ToolChain evidence-first engineering catalog. Use when you need to find, compare, or inspect engineering tools/frameworks with verifiable evidence and explicit unknowns.
 ---
 
 # Catalog Research skill
 
-Use the read-only AI-agents catalog to find engineering tools, frameworks, libraries, MCP servers, and agent skills — with evidence, not opinions.
+Use the read-only ToolChain catalog to find engineering tools, frameworks, libraries, MCP servers, and agent skills — with evidence, not opinions.
 
 ## When to use
 
@@ -19,19 +20,23 @@ Use the read-only AI-agents catalog to find engineering tools, frameworks, libra
 This skill pairs with the read-only MCP server (`apps/mcp-server`, stdio). Prefer MCP tools; or read `generated/catalog.json`.
 
 ### `search_resources`
+
 ```
 { "query": "vector database", "kind": ["library"], "categories": ["vector-database"], "limit": 5 }
 ```
+
 - Hard filters first; deterministic ordering; **no unexplained score.**
 - Returns up to 5 (max 20); includes `fit.matched` reasons + evidence IDs.
 
 ### `get_resource`
+
 ```
 { "id": "devtool-supabase" }                 # full profile
 { "id": "devtool-supabase", "section": "error-handling" }  # one section
 ```
 
 ### `compare_resources`
+
 ```
 { "ids": ["devtool-supabase", "lib-postgresql"] }   # up to 5; never crowns a winner
 ```
@@ -52,7 +57,7 @@ Folder-per-tool entries expose sections (`overview`, `why`, `capabilities`, `qui
 ## Build locally
 
 ```bash
-node scripts/build-catalog.js
-node scripts/build-sqlite.js
+npx tsx scripts/build-catalog.ts
+npx tsx scripts/build-sqlite.mjs
 node scripts/check-freshness.js
 ```

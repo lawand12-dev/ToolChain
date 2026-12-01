@@ -1,107 +1,162 @@
 # Getting Started
 
-Set up the AI-agents catalog locally for development, contribution, or self-hosting.
+Set up ToolChain locally for development, contribution, or self-hosting.
 
 ## Prerequisites
 
-- Node.js ≥ 22 (for `node:sqlite`)
-- npm, pnpm, or yarn
+- Node.js ≥ 22.12 (required by `node:sqlite` and the current toolchain)
+- npm ≥ 10 (the repository uses npm workspaces)
 
-## Install
+## Install and build
 
 ```bash
-git clone git@github.com:lawand12-dev/AI-agents.git
-cd AI-agents
+git clone https://github.com/lawand12-dev/ToolChain.git
+cd ToolChain
 npm install
+npm run build
 ```
 
-## Available scripts
+The build validates every Markdown record and generates:
 
-| Script | Purpose |
-|--------|---------|
-| `npm run format` | Format all files with Biome |
-| `npm run lint` | Check formatting and linting with Biome |
-| `npm run lint:fix` | Auto-fix formatting and lint issues |
-| `npm run typecheck` | TypeScript type check |
-| `npm run commitlint` | Lint the latest commit message |
+- `generated/catalog.json`
+- `generated/catalog.sqlite` (SQLite + FTS5)
+- `site-data/` (static site, JSON, SQLite downloads, `llms.txt`)
+- `apps/*/dist/` (web, MCP, and CLI bundles)
+
+## Scripts
+
+| Script                  | Purpose                                  |
+| ----------------------- | ---------------------------------------- |
+| `npm run format`        | Format files with Biome                  |
+| `npm run lint`          | Check formatting and lint                |
+| `npm run lint:fix`      | Auto-fix formatting and lint             |
+| `npm run typecheck`     | TypeScript type check                    |
+| `npm run validate`      | Validate records and reference integrity |
+| `npm test`              | Run the test suite                       |
+| `npm run test:coverage` | Run tests with coverage thresholds       |
+| `npm run build`         | Build packages, catalog, and apps        |
+| `npm run commitlint`    | Lint the latest commit message           |
 
 ## Validate a catalog entry
 
-Catalog entries are Markdown files with YAML frontmatter. Validate against the JSON schema:
-
-```bash
-# Install Ajv CLI globally (one-time)
-npm install -g ajv-cli
-
-# Validate an entry
-ajv validate -s packages/catalog-schema/resource.schema.json -d data/entries/tools/vitest.md
-```
-
-Or use the catalog CLI:
+Records are Markdown files with YAML frontmatter. Validate one record directly:
 
 ```bash
 npx tsx scripts/validate-entry.ts data/entries/tools/vitest.md
-# or
+```
+
+Validate the whole catalog and its references:
+
+```bash
 npm run validate
 ```
 
-## Run the MCP server (read-only)
-
-```bash
-npm run build
-node apps/mcp-server/dist/index.js   # reads generated/catalog.sqlite
-```
-
-The MCP server exposes `search_resources`, `get_resource`, and `compare_resources`
-over stdio. It makes no outbound calls during a user query.
-
 ## Run the web UI
 
+Development server:
+
 ```bash
-npm run build
-npm run serve --workspace=@ai-agents/catalog-web   # http://127.0.0.1:4173
+npm run dev --workspace=@toolchain/catalog-web
 ```
 
-The web UI is a Vite + React app built as static assets. It can run locally on
-`127.0.0.1` or be deployed as a static site.
+Build the static assets and serve them with the local `127.0.0.1` API:
+
+```bash
+npm run serve --workspace=@toolchain/catalog-web
+# http://127.0.0.1:4173
+```
+
+The UI currently reads the generated static `catalog.json`. The local SQLite-backed API is
+available at `/api/resources` and `/api/search`; wiring the UI to it is on the roadmap.
+
+## Run the MCP server
+
+```bash
+npm run build
+node apps/mcp-server/dist/index.js
+```
+
+It reads `generated/catalog.sqlite` by default. Override the path with `CATALOG_DB`. It exposes
+three read-only tools over stdio:
+
+- `search_resources`
+- `get_resource`
+- `compare_resources`
+
+Example MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "toolchain": {
+      "command": "node",
+      "args": ["/absolute/path/to/ToolChain/apps/mcp-server/dist/index.js"],
+      "env": {
+        "CATALOG_DB": "/absolute/path/to/ToolChain/generated/catalog.sqlite"
+      }
+    }
+  }
+}
+```
 
 ## Run the CLI
 
 ```bash
 npm run build
-node apps/catalog-cli/dist/index.cjs search "testing"
-node apps/catalog-cli/dist/index.cjs --help
+npm run catalog -- search "testing"
+npm run catalog -- get devtool-vitest
+npm run catalog -- compare devtool-vitest fw-nextjs
+npm run catalog -- sections devtool-vitest
+npm run catalog -- --help
 ```
 
-The CLI launches the browser, updates catalog data, validates records, and checks
-project decisions stored locally.
+Or call the built binary directly:
+
+```bash
+node apps/catalog-cli/dist/index.cjs search "testing"
+```
+
+Project choices stay local:
+
+```bash
+npm run catalog -- choose --resource devtool-vitest --project my-api --rationale "fast tests"
+npm run catalog -- choices
+```
 
 ## Run tests
 
 ```bash
-npm test            # unit + integration
-npm run test:coverage   # 80%+ thresholds
+npm test
+npm run test:coverage
 ```
-
-Target coverage: 80%+.
 
 ## Project structure
 
-```
+```text
 .
-├── apps/              # Deployable surfaces (web, MCP server, CLI)
-├── packages/          # Shared libraries (schema, core, store, UI, adapters)
-├── data/              # Editable source of truth (entries, sources, relationships)
-├── data/categories/   # Category registry
-├── data/entries/      # One Markdown file per tool/resource
-├── generated/         # Generated SQLite snapshot (gitignored)
-├── site-data/         # Generated public JSON assets (gitignored)
-├── migrations/        # SQL migrations
-├── evals/             # Evaluation queries, judgments, runs
-├── docs/              # Documentation
-└── .github/workflows/ # CI/CD
+├── apps/                 # Web UI, MCP server, CLI
+├── packages/             # Schema, core, SQLite store, UI, source adapters
+├── data/                 # Editable records, categories, sources, relationships
+├── generated/            # Build output (do not edit)
+├── site-data/            # Public static site and downloads
+├── migrations/           # SQL migrations
+├── evals/                # Frozen queries, judgments, runs
+├── scripts/              # Build and validation tooling
+├── skills/               # Optional catalog-research Agent Skill
+└── docs/                 # Product, architecture, research, ADRs
 ```
+
+## Troubleshooting
+
+**`node:sqlite` experimental warning** — expected on Node 22. The build and tests pass; the API is
+still experimental and is a tracked release risk.
+
+**`No catalog at generated/catalog.sqlite`** — run `npm run build` first.
+
+**Generated files differ after a build** — commit the regenerated `generated/` and `site-data/`
+output, or confirm they are gitignored in your environment. Never hand-edit generated files.
 
 ## Need help?
 
-Open an issue or start a discussion. Contributions welcome — see `CONTRIBUTING.md`.
+Open an issue: <https://github.com/lawand12-dev/ToolChain/issues>. See
+[`CONTRIBUTING.md`](../CONTRIBUTING.md) before sending a pull request.

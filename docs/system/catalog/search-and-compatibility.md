@@ -23,7 +23,10 @@ Store a versioned directed edge:
   "from_id": "framework.web.nextjs",
   "relation": "requires",
   "to_id": "library.ui.react",
-  "constraint": {"version_range": "documented range", "scope": "framework version and target runtime"},
+  "constraint": {
+    "version_range": "documented range",
+    "scope": "framework version and target runtime"
+  },
   "conditions": ["only for the cited supported deployment mode"],
   "status": "verified",
   "evidence_ids": ["ev-next-docs"],

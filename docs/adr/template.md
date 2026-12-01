@@ -15,9 +15,9 @@ Describe the decision. What was chosen, and what was the rationale?
 ## Alternatives considered
 
 | Alternative | Pros | Cons |
-|-------------|------|------|
-| Option A | ... | ... |
-| Option B | ... | ... |
+| ----------- | ---- | ---- |
+| Option A    | ...  | ...  |
+| Option B    | ...  | ...  |
 
 ## Consequences
 

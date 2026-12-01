@@ -1,68 +1,97 @@
-# Contributing to AI-agents
+# Contributing to ToolChain
 
-Thank you for contributing! This is an evidence-first catalog of engineering tools.
-Every entry must be backed by sources, and every claim must be traceable.
+Thanks for helping build an evidence-first catalog. Every record must be backed by sources, and
+every claim must be traceable. Contributions that add claims without evidence are not merged.
 
-## How to contribute
+By participating, you agree to follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
-### 1. Fork and clone
+## Ways to contribute
+
+- Add a reviewed catalog entry.
+- Add or correct evidence for an existing entry.
+- Improve the schema, build pipeline, web UI, MCP server, or CLI.
+- Add evaluation queries and human judgments.
+- Report a bug or a security issue (privately — see [`SECURITY.md`](SECURITY.md)).
+
+## Development setup
+
+Requirements: Node.js ≥ 22.12 and npm ≥ 10.
 
 ```bash
-git clone git@github.com:lawand12-dev/AI-agents.git
-cd AI-agents
-git checkout -b feat/your-contribution
-```
-
-### 2. Install dependencies
-
-```bash
+git clone https://github.com/lawand12-dev/ToolChain.git
+cd ToolChain
 npm install
+npm run build
 ```
 
-### 3. Add or edit a catalog entry
-
-Each tool gets one Markdown file in `data/entries/<kind>/`.
-
-1. Copy `data/entries/templates/TEMPLATE.md` to the appropriate kind folder:
-   - `languages/`
-   - `frameworks/`
-   - `libraries/`
-   - `tools/`
-   - `mcp-servers/`
-   - `skills/`
-   - `repositories/`
-   - `stack-recipes/`
-
-2. Name the file: `<kind>-<slug>.md` (e.g., `tools-vitest.md`, `frameworks-nextjs.md`)
-
-3. Fill in every field. If you don't know a value, write `null` for strings/numbers
-   or `[]` for arrays — do not leave it blank.
-
-4. Every factual claim needs an evidence ID linking to the `evidence` array.
-
-5. List unknowns explicitly in `profile.unknowns` — never hide uncertainty.
-
-6. Categories must reference slugs from `data/categories/registry.json`.
-   A record may belong to multiple categories; `primary_category` picks the badge.
-
-### 4. Validate locally
+Create a branch:
 
 ```bash
-# Format and lint
-npm run lint:fix
-
-# Type check
-npm run typecheck
-
-# Validate the catalog entry against the JSON schema
-node scripts/validate-entry.js data/entries/<kind>/<slug>.md
-
-# Validate commit message (if committing)
-npm run commitlint
+git checkout -b feat/short-description
 ```
 
+## Add or edit a catalog entry
 
-### 5. Commit
+Each resource is one Markdown file in `data/entries/<kind>/`, or a folder with section files. The
+kind folders are:
+
+`languages/`, `frameworks/`, `libraries/`, `tools/`, `mcp-servers/`, `skills/`, `repositories/`,
+`stack-recipes/`.
+
+1. Copy the template:
+
+   ```bash
+   cp data/entries/templates/TEMPLATE.md data/entries/tools/my-tool.md
+   ```
+
+2. Fill in the YAML frontmatter. Use `null` for unknown strings/numbers and `[]` for unknown
+   arrays. Never leave a field blank.
+
+3. Cite every factual claim with an evidence ID. Each evidence item needs a real source URL, a
+   verification state, and an observation date.
+
+4. List unknowns explicitly in `profile.unknowns`. Do not hide uncertainty.
+
+5. Use category slugs from `data/categories/registry.json`. `primary_category` must be one of the
+   record's `categories`.
+
+6. Keep the body aligned with the template structure: overview, why, capabilities, quickstart,
+   limitations, evidence, and next steps.
+
+### Validate an entry
+
+```bash
+npx tsx scripts/validate-entry.ts data/entries/tools/my-tool.md
+```
+
+Then run the full checks:
+
+```bash
+npm run lint
+npm run typecheck
+npm run validate
+npm test
+npm run build
+```
+
+## Add a category
+
+Categories are Markdown files in `data/categories/<group>/`; the build generates
+`data/categories/registry.json`.
+
+```bash
+node scripts/add-category.js          # interactive
+node scripts/generate-categories.js   # regenerate the registry
+```
+
+Rules:
+
+- One Markdown file per category; `slug` matches the filename.
+- A category's `applies_to` must include the record's `kind`.
+- Colors come from [`DESIGN.md`](DESIGN.md).
+- Maximum 8 categories per kind group and 100 total.
+
+## Commit convention
 
 Use [Conventional Commits](COMMIT_CONVENTION.md):
 
@@ -71,105 +100,45 @@ git add .
 git commit -m "feat(tools): add vitest entry"
 ```
 
-Wait — the project rule requires you to propose the commit and wait for approval
-before running it if you're an AI agent. Human contributors can commit directly.
+Allowed types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
 
-### 6. Open a pull request
+If you are an AI agent working in this repository, propose the commit and wait for approval before
+running it.
 
-Push your branch and open a PR against `main`. Include:
-- A clear description of what you added or changed
-- Which entries you created/modified
-- Whether you added new categories
-- Test plan (if applicable)
+## Pull request checklist
 
-## Entry review checklist
-
-Before a PR is approved, reviewers check:
-
-- [ ] File is in the correct `data/entries/<kind>/` folder
-- [ ] Filename matches `<kind>-<slug>.md`
-- [ ] YAML frontmatter validates against `packages/catalog-schema/resource.schema.json`
-- [ ] `categories` slugs exist in `data/categories/registry.json`
-- [ ] `primary_category` is one of the `categories` values
+- [ ] Entry is in the correct `data/entries/<kind>/` folder
+- [ ] Frontmatter validates against `packages/catalog-schema/resource.schema.json`
 - [ ] Every factual claim has an evidence ID
-- [ ] Evidence `source_url` is a real, accessible URL
-- [ ] Unknowns are listed explicitly (not hidden as empty space)
-- [ ] No unexplained quality scores or "best" badges
-- [ ] No hardcoded secrets (API keys, passwords, tokens)
-- [ ] Markdown body follows `data/entries/templates/TEMPLATE.md` structure
+- [ ] Evidence links are real and accessible
+- [ ] Unknowns are explicit
+- [ ] Categories reference the registry and `primary_category` is valid
+- [ ] No unexplained quality scores, "best" badges, or popularity claims
+- [ ] No hardcoded secrets
+- [ ] `npm run lint`, `npm run typecheck`, `npm run validate`, `npm test`, and `npm run build` pass
 
-## Adding a new category
+## Code contributions
 
-Categories live as individual Markdown files in `data/categories/<group>/`. A build script generates `data/categories/registry.json` from them.
+- Follow the immutability rule: create new objects; never mutate shared state.
+- Validate input at boundaries (Zod for app input, Ajv for catalog frontmatter).
+- No `console.log` in committed application code.
+- Keep files under 800 lines, functions under 50 lines, and nesting at ≤ 4 levels.
+- Add tests for new behavior. Target 80%+ coverage on shared packages.
+- Do not add an LLM, repository analyzer, third-party installer, or execution sandbox. See
+  `docs/system/overview.md` for the product boundary.
 
-### Option 1: Interactive (recommended)
+## Review and evidence standard
 
-```bash
-node scripts/add-category.js
-```
+Reviewers check suitability, compatibility claims, pricing, licensing, and source quality. A
+record is published only when its evidence bar is met. Discovery alone does not make a record
+reviewed.
 
-It will prompt you for every field, create the Markdown file, regenerate the JSON, and tell you what to commit.
+## License
 
-### Option 2: Manual
+By contributing code, you agree that your contribution is licensed under the [MIT License](LICENSE).
+By contributing catalog records, you agree that they are licensed under
+[CC BY 4.0](LICENSE-DATA).
 
-1. **Copy the template**
-   ```bash
-   cp data/categories/TEMPLATE.md data/categories/<group>/<slug>.md
-   ```
+## Questions
 
-2. **Edit the frontmatter** — fill in every field:
-
-   | Field | Example | Notes |
-   |-------|---------|-------|
-   | `slug` | `test-runner` | kebab-case, must match filename |
-   | `label` | `Test Runner` | human-readable display name |
-   | `description` | `"Runs test suites."` | one sentence, in quotes |
-   | `applies_to` | `["tool", "library"]` | array of valid `kind` values |
-   | `group` | `testing-quality` | one of the 18 group directories |
-   | `color` | `"#176B54"` | hex color from `DESIGN.md` |
-   | `examples` | `["vitest", "jest"]` | array of tool names |
-
-3. **Regenerate the JSON registry**
-   ```bash
-   node scripts/generate-categories.js
-   ```
-
-4. **Commit both files**
-   ```bash
-   git add data/categories/<group>/<slug>.md data/categories/registry.json
-   git commit -m "feat(categories): add <slug> category"
-   ```
-
-### Valid groups
-
-`testing-quality`, `build-package`, `database-data`, `api-service`, `ai-ml-agents`,
-`web-frontend`, `web-backend`, `full-stack`, `mobile-desktop`, `languages-runtimes`,
-`security-identity`, `payments-billing`, `observability`, `content-cms`,
-`communication`, `devops-infrastructure`, `ecommerce`, `business-model`
-
-### Valid `applies_to` kinds
-
-`language`, `framework`, `library`, `mcp_server`, `agent_skill`, `plugin`,
-`developer_tool`, `repository`, `stack_recipe`
-
-### Rules
-
-- One Markdown file per category
-- `slug` must match the filename (without `.md`)
-- `primary_category` in catalog entries must be one of these slugs
-- A category's `applies_to` must include the record's `kind`
-- Maximum 8 categories per kind group; maximum 100 total
-- Colors must use tokens from `DESIGN.md`
-
-
-## Code contributions (apps and packages)
-
-- Follow the immutability rule: create new objects, never mutate shared state.
-- Validate all user input (Zod at UI boundaries, Ajv for catalog frontmatter).
-- No `console.log` statements in committed code.
-- Files under 800 lines; functions under 50 lines; nesting ≤ 4 levels.
-- Target 80%+ test coverage.
-
-## Questions?
-
-Open an issue or start a discussion. We're glad you're here.
+Open an issue or start a discussion. Include the record ID or file path when reporting a problem.

@@ -13,27 +13,27 @@ Categories are defined as **Markdown files** in `data/categories/<group>/<slug>.
 
 Each category Markdown file has YAML frontmatter:
 
-| Field | Meaning |
-|-------|---------|
-| `slug` | Unique identifier (matches filename) |
-| `label` | Human-readable display name |
-| `description` | One-sentence definition for editors and users |
-| `applies_to` | Which `kind` values this category is valid for |
-| `group` | UI filter group (Testing & Quality, Databases & Data, AI, etc.) |
-| `color` | Badge color token from `DESIGN.md` |
-| `examples` | Example tool names that fit this category |
+| Field         | Meaning                                                         |
+| ------------- | --------------------------------------------------------------- |
+| `slug`        | Unique identifier (matches filename)                            |
+| `label`       | Human-readable display name                                     |
+| `description` | One-sentence definition for editors and users                   |
+| `applies_to`  | Which `kind` values this category is valid for                  |
+| `group`       | UI filter group (Testing & Quality, Databases & Data, AI, etc.) |
+| `color`       | Badge color token from `DESIGN.md`                              |
+| `examples`    | Example tool names that fit this category                       |
 
 ## Multi-category support
 
 A tool can legitimately belong to more than one category. Examples:
 
-| Record | `categories` | `primary_category` | Why |
-|--------|-------------|-------------------|-----|
-| Vitest | `["test-runner", "javascript", "typescript", "open-source"]` | `test-runner` | Core function is testing; language tags aid discovery |
-| PostgreSQL | `["relational-database", "open-source", "self-hostable"]` | `relational-database` | Core function is a relational DB |
-| Firecrawl | `["web-scraping-api", "startup", "api-first"]` | `web-scraping-api` | Core function is scraping; startup and API-first are business model tags |
-| Ponytail | `["ai-agent-skill", "code-review-ai", "open-source", "cli-first", "indie-hack"]` | `ai-agent-skill` | Core function is an agent skill |
-| context.dev | `["research-api", "startup", "api-first"]` | `research-api` | Core function is research; business model tags describe the company |
+| Record      | `categories`                                                                     | `primary_category`    | Why                                                                      |
+| ----------- | -------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------ |
+| Vitest      | `["test-runner", "javascript", "typescript", "open-source"]`                     | `test-runner`         | Core function is testing; language tags aid discovery                    |
+| PostgreSQL  | `["relational-database", "open-source", "self-hostable"]`                        | `relational-database` | Core function is a relational DB                                         |
+| Firecrawl   | `["web-scraping-api", "startup", "api-first"]`                                   | `web-scraping-api`    | Core function is scraping; startup and API-first are business model tags |
+| Ponytail    | `["ai-agent-skill", "code-review-ai", "open-source", "cli-first", "indie-hack"]` | `ai-agent-skill`      | Core function is an agent skill                                          |
+| context.dev | `["research-api", "startup", "api-first"]`                                       | `research-api`        | Core function is research; business model tags describe the company      |
 
 ### Validation rules
 
@@ -51,17 +51,17 @@ Filter state is kept in URL search parameters so refresh, back/forward, and shar
 /browse?kind=tool&category=test-runner&category=linter
 ```
 
-Multiple `category` params use **OR** logic within the same kind: a record matches if it has *any* of the selected categories.
+Multiple `category` params use **OR** logic within the same kind: a record matches if it has _any_ of the selected categories.
 
 ### Frontend rendering
 
-| Surface | Category behavior |
-|---------|------------------|
-| Browse result row | Show `primary_category` as a colored badge. Hover/tooltip lists all categories. |
-| Browse filter sidebar | Group pills by `group` (Testing & Quality, Databases & Data, API & Integration, AI/ML/Agents, etc.). |
-| Record detail page | Show all categories as clickable tags. Clicking a tag re-runs the browse query filtered to that category. |
-| Compare table | Show `primary_category` badge per record; expand to show all categories. |
-| MCP server | `search_resources` accepts `categories: string[]` and applies hard filters before ranking. |
+| Surface               | Category behavior                                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| Browse result row     | Show `primary_category` as a colored badge. Hover/tooltip lists all categories.                           |
+| Browse filter sidebar | Group pills by `group` (Testing & Quality, Databases & Data, API & Integration, AI/ML/Agents, etc.).      |
+| Record detail page    | Show all categories as clickable tags. Clicking a tag re-runs the browse query filtered to that category. |
+| Compare table         | Show `primary_category` badge per record; expand to show all categories.                                  |
+| MCP server            | `search_resources` accepts `categories: string[]` and applies hard filters before ranking.                |
 
 ### Limits
 

@@ -37,11 +37,11 @@ The recommended product has **both a local CLI and an MCP server** over the same
 
 Keep the exposed tools few and decision-shaped, for example:
 
-| MCP tool | Input | Output |
-|---|---|---|
-| `search_tools` | Task, capability, category, platform, cost, or other filters | Small relevant set of tool/MCP/skill records with source and freshness metadata |
-| `get_tool_profile` | Stable catalog ID | Capability details, fit and non-fit conditions, permissions, price/license, official links, lifecycle state |
-| `compare_tools` / `get_setup_guidance` | Candidate IDs and optional task constraints | Evidence-linked differences or official setup path and prerequisites |
+| MCP tool                               | Input                                                        | Output                                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `search_tools`                         | Task, capability, category, platform, cost, or other filters | Small relevant set of tool/MCP/skill records with source and freshness metadata                             |
+| `get_tool_profile`                     | Stable catalog ID                                            | Capability details, fit and non-fit conditions, permissions, price/license, official links, lifecycle state |
+| `compare_tools` / `get_setup_guidance` | Candidate IDs and optional task constraints                  | Evidence-linked differences or official setup path and prerequisites                                        |
 
 Avoid a separate tool for every catalog item and avoid returning full records by default. The agent asks a focused question, receives a small relevant set, then fetches more evidence only when needed. The agent—not our MCP—decides what to recommend and whether to connect it. If the host supports dynamic discovery or server-side filtering, use it, while still measuring context costs.
 

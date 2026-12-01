@@ -64,16 +64,16 @@ The normalizer does not merge different kinds into a flat list of strings. It pr
 
 ## What each profile stores
 
-| Kind | Profile-specific information | Example |
-|---|---|---|
-| `language` | Language purpose, paradigms, implementations, runtimes, versions, package managers, platforms, and related tools | Python |
-| `framework` | Ecosystem, supported language/runtime versions, capabilities, use and avoid conditions, integrations, compatibility | FastAPI |
-| `library` | Package coordinates, supported runtimes, API purpose, peer dependencies, version constraints, compatibility | Pydantic |
-| `developer_tool` | Tool category, local/hosted model, supported platforms, integrations, account/auth needs, license and price | uv |
-| `mcp_server` | Package or endpoint, transports, declared tools/resources/prompts, host support, setup, data access, required permissions | A filesystem MCP server |
-| `agent_skill` | Canonical repository/path/revision, format status, compatible hosts, trigger, scripts, required tools, license | A repository skill |
-| `repository` | Repository identity, project role, release and archive state, package links, maintenance observations, declared license | A library source repository |
-| `stack_recipe` | Referenced resource IDs, intended project conditions, ordering/integration notes, alternatives, evidence | Python API stack |
+| Kind             | Profile-specific information                                                                                              | Example                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `language`       | Language purpose, paradigms, implementations, runtimes, versions, package managers, platforms, and related tools          | Python                      |
+| `framework`      | Ecosystem, supported language/runtime versions, capabilities, use and avoid conditions, integrations, compatibility       | FastAPI                     |
+| `library`        | Package coordinates, supported runtimes, API purpose, peer dependencies, version constraints, compatibility               | Pydantic                    |
+| `developer_tool` | Tool category, local/hosted model, supported platforms, integrations, account/auth needs, license and price               | uv                          |
+| `mcp_server`     | Package or endpoint, transports, declared tools/resources/prompts, host support, setup, data access, required permissions | A filesystem MCP server     |
+| `agent_skill`    | Canonical repository/path/revision, format status, compatible hosts, trigger, scripts, required tools, license            | A repository skill          |
+| `repository`     | Repository identity, project role, release and archive state, package links, maintenance observations, declared license   | A library source repository |
+| `stack_recipe`   | Referenced resource IDs, intended project conditions, ordering/integration notes, alternatives, evidence                  | Python API stack            |
 
 Price and software license remain separate facts. Permissions and runtime behavior are captured where relevant; an unexecuted MCP or skill is clearly marked as not dynamically inspected.
 

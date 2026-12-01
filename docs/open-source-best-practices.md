@@ -1,37 +1,37 @@
 # Open Source Best Practices
 
-This document defines best practices for cataloging and evaluating open source tools in the AI-agents catalog. It synthesizes patterns from context.dev's production standards, our own DESIGN.md contract, and industry-wide open source practices.
+This document defines best practices for cataloging and evaluating open source tools in the ToolChain catalog. It synthesizes patterns from context.dev's production standards, our own DESIGN.md contract, and industry-wide open source practices.
 
 ## 1. Tool evaluation criteria
 
 Every open source tool entry must address these dimensions:
 
-| Dimension | What to check | Evidence source |
-|-----------|--------------|-----------------|
-| License | SPDX identifier, OSI-approved, compatibility | Repository LICENSE file |
-| Maintenance | Release cadence, issue response time, last release date | GitHub releases, issues |
-| Community | Stars, forks, contributors, Discord/Slack activity | GitHub, community platforms |
-| Documentation | Quickstart, API reference, examples, changelog | docs site, README |
-| Security | Advisories, vulnerability policy, SLA | Security advisories, trust center |
-| Compliance | SOC2, GDPR, HIPAA, etc. | Trust center, compliance page |
-| Self-hostable | Can run on your own infrastructure | Hosting docs, Docker files |
-| API first | Primary interface is an API, not a UI | API docs, SDK availability |
-| Pricing | Free tier, paid plans, usage limits | Pricing page |
+| Dimension     | What to check                                           | Evidence source                   |
+| ------------- | ------------------------------------------------------- | --------------------------------- |
+| License       | SPDX identifier, OSI-approved, compatibility            | Repository LICENSE file           |
+| Maintenance   | Release cadence, issue response time, last release date | GitHub releases, issues           |
+| Community     | Stars, forks, contributors, Discord/Slack activity      | GitHub, community platforms       |
+| Documentation | Quickstart, API reference, examples, changelog          | docs site, README                 |
+| Security      | Advisories, vulnerability policy, SLA                   | Security advisories, trust center |
+| Compliance    | SOC2, GDPR, HIPAA, etc.                                 | Trust center, compliance page     |
+| Self-hostable | Can run on your own infrastructure                      | Hosting docs, Docker files        |
+| API first     | Primary interface is an API, not a UI                   | API docs, SDK availability        |
+| Pricing       | Free tier, paid plans, usage limits                     | Pricing page                      |
 
 ## 2. Open source license classification
 
 Use SPDX identifiers consistently:
 
-| SPDX | Meaning | Commercial use | Modification | Distribution | Patent grant |
-|------|---------|---------------|--------------|--------------|--------------|
-| MIT | Permissive | Yes | Yes | Yes | No explicit |
-| Apache-2.0 | Permissive + patent grant | Yes | Yes | Yes | Yes |
-| GPL-3.0 | Copyleft | Yes | Yes | Yes (must share) | Yes |
-| AGPL-3.0 | Network copyleft | Yes | Yes | Yes (network use) | Yes |
-| BSD-3-Clause | Permissive | Yes | Yes | Yes | No explicit |
-| ISC | Permissive (like MIT) | Yes | Yes | Yes | No |
-| Unlicense | Public domain | Yes | Yes | Yes | No |
-| Proprietary | Closed source | Varies | Varies | Varies | Varies |
+| SPDX         | Meaning                   | Commercial use | Modification | Distribution      | Patent grant |
+| ------------ | ------------------------- | -------------- | ------------ | ----------------- | ------------ |
+| MIT          | Permissive                | Yes            | Yes          | Yes               | No explicit  |
+| Apache-2.0   | Permissive + patent grant | Yes            | Yes          | Yes               | Yes          |
+| GPL-3.0      | Copyleft                  | Yes            | Yes          | Yes (must share)  | Yes          |
+| AGPL-3.0     | Network copyleft          | Yes            | Yes          | Yes (network use) | Yes          |
+| BSD-3-Clause | Permissive                | Yes            | Yes          | Yes               | No explicit  |
+| ISC          | Permissive (like MIT)     | Yes            | Yes          | Yes               | No           |
+| Unlicense    | Public domain             | Yes            | Yes          | Yes               | No           |
+| Proprietary  | Closed source             | Varies         | Varies       | Varies            | Varies       |
 
 For catalog entries, `license.spdx` should match the repository's LICENSE file exactly.
 
@@ -69,13 +69,13 @@ Unsupported languages should not be listed — don't infer community SDKs as off
 
 For open source tools with commercial offerings:
 
-| Field | Requirement |
-|-------|-------------|
-| `pricing.model` | `open_source` if fully free, `free_tier` if limited free + paid |
-| `pricing.summary` | Human-readable one-liner |
-| `pricing.source_url` | Official pricing page URL |
-| `pricing.checked_at` | Date pricing was last verified |
-| `pricing.evidence_ids` | Evidence backing pricing claims |
+| Field                  | Requirement                                                     |
+| ---------------------- | --------------------------------------------------------------- |
+| `pricing.model`        | `open_source` if fully free, `free_tier` if limited free + paid |
+| `pricing.summary`      | Human-readable one-liner                                        |
+| `pricing.source_url`   | Official pricing page URL                                       |
+| `pricing.checked_at`   | Date pricing was last verified                                  |
+| `pricing.evidence_ids` | Evidence backing pricing claims                                 |
 
 Never guess pricing. If unknown, write `unknown` and list it in `profile.unknowns`.
 
@@ -157,11 +157,11 @@ Before merging a catalog entry, verify:
 
 ## 13. Anti-patterns to avoid
 
-| Anti-pattern | Why it's bad | Correct approach |
-|-------------|-------------|------------------|
-| Universal "best" badge | No tool is best for everyone | List fit signals and use cases |
-| Unexplained match score | Users can't verify the math | Show evidence and fit signals |
-| Guessed pricing | Users may be surprised by cost | Mark as `unknown` if unverified |
-| Missing unknowns | Hidden risks surface later | List unknowns explicitly |
-| Community SDK as official | May be unmaintained or insecure | List only official SDKs |
-| No security policy | Users don't know how to report issues | Document vulnerability disclosure |
+| Anti-pattern              | Why it's bad                          | Correct approach                  |
+| ------------------------- | ------------------------------------- | --------------------------------- |
+| Universal "best" badge    | No tool is best for everyone          | List fit signals and use cases    |
+| Unexplained match score   | Users can't verify the math           | Show evidence and fit signals     |
+| Guessed pricing           | Users may be surprised by cost        | Mark as `unknown` if unverified   |
+| Missing unknowns          | Hidden risks surface later            | List unknowns explicitly          |
+| Community SDK as official | May be unmaintained or insecure       | List only official SDKs           |
+| No security policy        | Users don't know how to report issues | Document vulnerability disclosure |
