@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://toolchain.dev/schemas/v2.0.0/kinds/language.schema.json",
+  "$id": "https://toolchain.run/schemas/v2.0.0/kinds/language.schema.json",
   "title": "Language Spec Schema",
   "type": "object",
   "additionalProperties": false,

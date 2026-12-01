@@ -1,0 +1,420 @@
+/**
+ * Stateless read-only Streamable HTTP MCP endpoint for Vercel (https://toolchain.run/api/mcp).
+ * Serves the exact 6 read-only ToolChain v2.0.0 tools directly from compiled catalog JSON/indexes.
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { compareResources, searchResources } from "@toolchain/catalog-core";
+import type {
+  CatalogRecord,
+  CollectionManifest,
+  Kind,
+  RedirectsRegistry,
+} from "@toolchain/catalog-schema";
+import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema";
+import { z } from "zod";
+
+type CategoriesIndex = {
+  taxonomy_version: string;
+  categories: {
+    slug: string;
+    label: string;
+    description: string;
+    count: number;
+    subcategories: { slug: string; label: string; count: number; resource_ids: string[] }[];
+  }[];
+};
+
+type CachedData = {
+  records: CatalogRecord[];
+  byId: Map<string, CatalogRecord>;
+  redirects: Map<string, string>;
+  taxonomy: CategoriesIndex;
+  collections: CollectionManifest[];
+};
+
+let cache: CachedData | null = null;
+
+function loadData(): CachedData {
+  if (cache) return cache;
+  const root = process.cwd();
+  const records = JSON.parse(
+    readFileSync(join(root, "generated/catalog.json"), "utf8"),
+  ) as CatalogRecord[];
+  const taxonomy = JSON.parse(
+    readFileSync(join(root, "generated/indexes/categories.json"), "utf8"),
+  ) as CategoriesIndex;
+  const collections = JSON.parse(
+    readFileSync(join(root, "generated/indexes/collections.json"), "utf8"),
+  ) as CollectionManifest[];
+  const redFile = JSON.parse(
+    readFileSync(join(root, "knowledge/redirects.json"), "utf8"),
+  ) as RedirectsRegistry;
+
+  const redirects = new Map<string, string>();
+  for (const r of redFile.redirects ?? []) {
+    if (r.from_id) redirects.set(r.from_id, r.to_id);
+  }
+  cache = {
+    records,
+    byId: new Map(records.map((r) => [r.id, r])),
+    redirects,
+    taxonomy,
+    collections,
+  };
+  return cache;
+}
+
+const READ_ONLY = {
+  readOnlyHint: true,
+  idempotentHint: true,
+  destructiveHint: false,
+  openWorldHint: false,
+} as const;
+
+function buildHttpMcpServer(): McpServer {
+  const data = loadData();
+  const resolveId = (raw: string) => ({
+    canonicalId: data.redirects.get(raw) ?? raw,
+    resolvedFrom: data.redirects.has(raw) ? raw : null,
+  });
+
+  const server = new McpServer(
+    { name: "toolchain-catalog", version: "2.0.0" },
+    { capabilities: { tools: {} } },
+  );
+
+  server.registerTool(
+    "list_taxonomy",
+    {
+      title: "List taxonomy",
+      description: "List the 9 engineering categories, 60 subcategories, counts, and 12 kinds.",
+      inputSchema: { category: z.string().optional() },
+      annotations: READ_ONLY,
+    },
+    async ({ category }) => {
+      const cats = category
+        ? data.taxonomy.categories.filter((c) => c.slug.toLowerCase() === category.toLowerCase())
+        : data.taxonomy.categories;
+      const out = {
+        total_resources: data.records.length,
+        kinds: [...CANONICAL_KINDS_V2],
+        categories: cats,
+      };
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+      };
+    },
+  );
+
+  server.registerTool(
+    "search_resources",
+    {
+      title: "Search resources",
+      description: "Hard pre-filters + deterministic ranking returning compact Layer 1 cards.",
+      inputSchema: {
+        query: z.string().optional(),
+        category: z.string().optional(),
+        subcategory: z.string().optional(),
+        kind: z.array(z.string()).optional(),
+        tags: z.array(z.string()).optional(),
+        license_spdx: z.string().optional(),
+        compatible_with: z.string().optional(),
+        limit: z.number().int().min(1).max(20).optional(),
+      },
+      annotations: READ_ONLY,
+    },
+    async (args) => {
+      const hits = searchResources(data.records, {
+        query: args.query,
+        category: args.category,
+        subcategory: args.subcategory,
+        kind: args.kind as Kind[] | undefined,
+        tags: args.tags,
+        licenseSpdx: args.license_spdx,
+        compatibleWith: args.compatible_with,
+        limit: Math.min(args.limit ?? 5, 20),
+      });
+      const out = {
+        meta: { total: hits.length, returned: hits.length, query: args.query ?? null },
+        items: hits.map((s) => ({
+          id: s.record.id,
+          name: s.record.name,
+          kind: s.record.kind,
+          primary_category: s.record.primary_category ?? null,
+          subcategory: s.record.subcategory ?? null,
+          summary: s.record.summary,
+          latest_stable: s.record.versions?.latest_stable ?? null,
+          license_spdx: s.record.license?.spdx ?? null,
+          software_status: s.record.software_status?.state ?? s.record.lifecycle.status,
+          verification_status: s.record.verification?.status ?? "unknown",
+          match_reasons: s.fit.matched,
+        })),
+      };
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+      };
+    },
+  );
+
+  server.registerTool(
+    "get_resource",
+    {
+      title: "Get resource",
+      description:
+        "Progressive fetch: summary (default), section, or full, with optional software_version delta.",
+      inputSchema: {
+        id: z.string(),
+        detail: z.enum(["summary", "section", "full"]).optional(),
+        section: z.string().optional(),
+        software_version: z.string().optional(),
+      },
+      annotations: READ_ONLY,
+    },
+    async (args) => {
+      const { canonicalId, resolvedFrom } = resolveId(args.id);
+      const rec = data.byId.get(canonicalId);
+      if (!rec) {
+        const err = { found: false, id: args.id, error: `not found: ${args.id}` };
+        return {
+          content: [{ type: "text", text: JSON.stringify(err) }],
+          structuredContent: err,
+          isError: true,
+        };
+      }
+      const mode = args.section ? "section" : (args.detail ?? "summary");
+      const major = args.software_version?.replace(/^v/i, "").split(".")[0];
+      const snap = major
+        ? ((rec._version_snapshots ?? []).find((s) => s.applies_to_major === major) ?? null)
+        : null;
+      const sections = (rec._sections ?? []).map((s) => s.name);
+
+      if (mode === "section") {
+        const sec = (rec._sections ?? []).find(
+          (s) => s.name.toLowerCase() === (args.section ?? "").toLowerCase(),
+        );
+        const out = sec
+          ? {
+              found: true,
+              id: rec.id,
+              resolved_from: resolvedFrom,
+              latest_stable: rec.versions?.latest_stable ?? null,
+              section: sec.name,
+              body: sec.body,
+              available_sections: sections,
+              version_snapshot: snap,
+            }
+          : {
+              found: true,
+              id: rec.id,
+              error: `no section "${args.section}"`,
+              available_sections: sections,
+            };
+        return {
+          content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+          structuredContent: out,
+        };
+      }
+
+      const out =
+        mode === "full"
+          ? {
+              found: true,
+              id: rec.id,
+              resolved_from: resolvedFrom,
+              version_snapshot: snap,
+              resource: rec,
+            }
+          : {
+              found: true,
+              id: rec.id,
+              resolved_from: resolvedFrom,
+              name: rec.name,
+              kind: rec.kind,
+              primary_category: rec.primary_category,
+              subcategory: rec.subcategory,
+              summary: rec.summary,
+              latest_stable: rec.versions?.latest_stable ?? null,
+              license: rec.license ?? null,
+              pricing: rec.pricing ?? null,
+              fit: rec.fit ?? null,
+              security: rec.security ?? null,
+              unknowns: rec.unknowns ?? [],
+              available_sections: sections,
+              links: rec.links,
+              version_snapshot: snap,
+            };
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+      };
+    },
+  );
+
+  server.registerTool(
+    "compare_resources",
+    {
+      title: "Compare resources",
+      description:
+        "Compare 2-5 resources side by side with explicit unknowns. Never declares a winner.",
+      inputSchema: {
+        ids: z.array(z.string()).min(2).max(5),
+        dimensions: z.array(z.string()).optional(),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ ids, dimensions }) => {
+      const resolved = ids.map((i) => resolveId(i).canonicalId);
+      const known = resolved.filter((i) => data.byId.has(i));
+      const missing = ids.filter((_, idx) => !data.byId.has(resolved[idx] ?? ""));
+      const out = {
+        ...compareResources(data.records, known, dimensions),
+        missing_ids: missing,
+        note: "No winner is declared; the caller decides.",
+      };
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+      };
+    },
+  );
+
+  server.registerTool(
+    "get_compatibility",
+    {
+      title: "Get compatibility",
+      description: "Traverse outgoing and incoming verified compatibility edges for a resource.",
+      inputSchema: {
+        id: z.string(),
+        target_id: z.string().optional(),
+        relation: z.array(z.string()).optional(),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ id, target_id, relation }) => {
+      const { canonicalId, resolvedFrom } = resolveId(id);
+      const rec = data.byId.get(canonicalId);
+      if (!rec) {
+        const err = { found: false, id, error: `not found: ${id}` };
+        return {
+          content: [{ type: "text", text: JSON.stringify(err) }],
+          structuredContent: err,
+          isError: true,
+        };
+      }
+      const outgoing = (rec.relationships ?? []).map((e) => ({
+        direction: "outgoing" as const,
+        source_id: rec.id,
+        ...e,
+      }));
+      const incoming = data.records.flatMap((other) =>
+        (other.relationships ?? [])
+          .filter((e) => e.target_id === rec.id)
+          .map((e) => ({ direction: "incoming" as const, source_id: other.id, ...e })),
+      );
+      let edges = [...outgoing, ...incoming];
+      if (target_id) {
+        const t = resolveId(target_id).canonicalId;
+        edges = edges.filter(
+          (e) =>
+            (e.direction === "outgoing" && e.target_id === t) ||
+            (e.direction === "incoming" && e.source_id === t),
+        );
+      }
+      if (relation?.length) {
+        const set = new Set(relation);
+        edges = edges.filter((e) => set.has(e.relation));
+      }
+      const out = { found: true, id: rec.id, resolved_from: resolvedFrom, edges };
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+      };
+    },
+  );
+
+  server.registerTool(
+    "get_collection",
+    {
+      title: "Get curated collection",
+      description: "List curated collections or inspect one collection by slug.",
+      inputSchema: { slug: z.string().optional() },
+      annotations: READ_ONLY,
+    },
+    async ({ slug }) => {
+      if (!slug) {
+        const out = {
+          total: data.collections.length,
+          collections: data.collections.map((c) => ({
+            slug: c.slug,
+            title: c.title,
+            collection_type: c.collection_type,
+            summary: c.summary,
+            member_count: c.members.length,
+          })),
+        };
+        return {
+          content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+          structuredContent: out,
+        };
+      }
+      const col = data.collections.find((c) => c.slug === slug);
+      if (!col) {
+        const err = { found: false, slug, error: `collection not found: ${slug}` };
+        return {
+          content: [{ type: "text", text: JSON.stringify(err) }],
+          structuredContent: err,
+          isError: true,
+        };
+      }
+      const out = { found: true, collection: col };
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+      };
+    },
+  );
+
+  return server;
+}
+
+export async function OPTIONS(): Promise<Response> {
+  return new Response(null, { status: 204 });
+}
+
+export async function GET(): Promise<Response> {
+  const data = loadData();
+  return Response.json({
+    name: "toolchain-catalog",
+    version: "2.0.0",
+    endpoint: "https://toolchain.run/api/mcp",
+    transport: "streamable-http",
+    read_only: true,
+    total_resources: data.records.length,
+    tools: [
+      "list_taxonomy",
+      "search_resources",
+      "get_resource",
+      "compare_resources",
+      "get_compatibility",
+      "get_collection",
+    ],
+  });
+}
+
+export async function POST(request: Request): Promise<Response> {
+  const transport = new WebStandardStreamableHTTPServerTransport({
+    enableJsonResponse: true,
+  });
+  const server = buildHttpMcpServer();
+  await server.connect(transport);
+  try {
+    return await transport.handleRequest(request);
+  } finally {
+    await server.close();
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "apps/catalog-web/dist",
+  "rewrites": [
+    { "source": "/api/mcp", "destination": "/api/mcp" },
+    {
+      "source": "/((?!api/|indexes/|schemas/|downloads/|llms\\.txt|catalog\\.json|server\\.json|assets/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(api/mcp|catalog\\.json|llms\\.txt|server\\.json|indexes/.*|schemas/.*|downloads/.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Accept, Mcp-Session-Id" }
+      ]
+    }
+  ]
+}

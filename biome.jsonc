@@ -46,6 +46,11 @@
       "!**/site-data",
       "!**/coverage",
       "!**/public/catalog.json",
+      "!**/public/indexes",
+      "!**/public/schemas",
+      "!**/public/downloads",
+      "!**/public/llms.txt",
+      "!**/public/server.json",
       "!**/package-lock.json"
     ]
   }

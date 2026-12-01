@@ -45,5 +45,10 @@ site-data/downloads/
 site-data/llms.txt
 
 apps/catalog-web/public/catalog.json
+apps/catalog-web/public/indexes/
+apps/catalog-web/public/schemas/
+apps/catalog-web/public/downloads/
+apps/catalog-web/public/llms.txt
+apps/catalog-web/public/server.json
 
 apps/catalog-web/dist-server/
