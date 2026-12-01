@@ -1,0 +1,192 @@
+---
+schema_version: 2.0.0
+id: tech:openai-api
+record_revision: 1
+kind: cloud_service
+name: OpenAI API
+aliases:
+  - OpenAI Platform
+  - OpenAI Responses API
+summary: Hosted multimodal LLM and reasoning model platform offering the Responses API, Structured Outputs, embeddings, audio, and official TypeScript/Python SDKs.
+primary_category: ai-ml
+subcategory: model-providers
+tags:
+  - managed-saas
+  - api-first
+  - llm-api
+  - llm-sdk
+  - python
+  - typescript
+  - rag
+maintainer:
+  name: OpenAI
+  type: company
+  url: https://openai.com
+external_ids:
+  github_repo: openai/openai-python
+  purl: pkg:pypi/openai
+links:
+  official_site: https://platform.openai.com
+  documentation: https://platform.openai.com/docs
+  repository: https://github.com/openai/openai-python
+  changelog: https://platform.openai.com/docs/changelog
+  pricing: https://openai.com/api/pricing
+  security_advisories: https://trust.openai.com
+license:
+  spdx: Apache-2.0
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: usage_based
+  summary: Pay-per-token API billing by model tier with prompt caching discounts and Batch API savings; official client SDKs are Apache-2.0.
+  status: verified
+  evidence_ids:
+    - ev-002
+platforms:
+  - cloud
+  - edge
+  - linux
+  - macos
+  - windows
+languages:
+  - Python
+  - TypeScript
+  - JavaScript
+  - Go
+  - Java
+software_status:
+  state: active
+  replaced_by: null
+  note: Proprietary frontier model API whose OpenAI-compatible wire schema is also widely emulated by self-hosted gateways.
+verification:
+  status: verified
+  last_verified_at: 2026-12-01
+  review_interval_days: 90
+versions:
+  scheme: semver
+  latest_stable: 3.61.0
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: You need hosted multimodal reasoning, JSON Schema-constrained Structured Outputs, tool calling, and embeddings behind one unified API.
+      evidence_ids:
+        - ev-001
+    - statement: You want broad ecosystem compatibility across agent frameworks and gateways that speak the OpenAI API schema.
+      evidence_ids:
+        - ev-001
+  avoid_when:
+    - statement: Data residency or air-gapped security policies forbid sending prompts to external US-hosted model APIs (consider vLLM with open-weight models).
+      evidence_ids:
+        - ev-002
+    - statement: You require fixed predictable self-hosted GPU costs at sustained high throughput.
+      evidence_ids:
+        - ev-002
+  tradeoffs:
+    - statement: Proprietary model snapshots can be deprecated on vendor timelines, requiring pinned model IDs and regression evals.
+      evidence_ids:
+        - ev-001
+relationships:
+  - target_id: tech:anthropic-api
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: Frontier model provider alternative with strong coding and long-context capabilities.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:vercel-ai-sdk
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: First-class provider adapter in Vercel AI SDK.
+    status: verified
+    evidence_ids:
+      - ev-001
+security:
+  execution_model: remote_api
+  osv_ecosystem: PyPI
+  openssf_scorecard: null
+  permissions_required:
+    - network_access
+    - api_secret_key
+  trust_notes: Never call the OpenAI API directly from browser code with long-lived keys; treat model tool-call arguments as untrusted input.
+evidence:
+  - id: ev-001
+    claim: OpenAI Platform exposes the Responses API, Structured Outputs, and Apache-2.0 SDKs (openai Python SDK 3.61.0).
+    source_url: https://platform.openai.com/docs
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: 2026-12-01
+  - id: ev-002
+    claim: OpenAI API pricing is pay-per-token across model tiers with cached input and batch discounts.
+    source_url: https://openai.com/api/pricing
+    source_tier: tier1_official_primary
+    version_scope: all
+    observed_at: 2026-12-01
+unknowns:
+  - Specific model token prices, context limits, and deprecation schedules change frequently and must be checked per model snapshot.
+spec:
+  service_model: saas_api
+  self_hostable: false
+  api_styles:
+    - REST
+    - SSE
+    - WebSockets
+  auth_methods:
+    - api_key
+  free_tier_limits: No permanent free production tier; prepaid usage credits required
+  data_portability: Prompts and fine-tuned checkpoints are not portable as raw weights; wire format is widely compatible with self-hosted gateways
+---
+
+# OpenAI API
+
+## Overview
+The OpenAI API is a hosted AI model platform offering text, vision, audio, embedding, and reasoning models via the Responses and Chat Completions APIs. It provides strict JSON Schema Structured Outputs, parallel tool calling, prompt caching, and official SDKs in Python and TypeScript.
+
+## When to use
+- Production AI applications requiring reliable structured JSON outputs, multimodal inputs, and broad third-party framework support.
+- Teams building multi-provider routing layers that standardize on OpenAI-compatible request schemas.
+
+## When to avoid
+- Regulated or air-gapped environments that prohibit sending customer payloads to external commercial APIs.
+- High-volume workloads where self-hosting open-weight models on dedicated GPUs yields lower marginal cost.
+
+## Installation and setup
+```bash
+pip install openai
+# or TypeScript:
+npm install openai
+```
+
+## Configuration and usage
+```python
+from openai import OpenAI
+
+client = OpenAI()
+response = client.responses.create(
+    model="gpt-4.1-mini",
+    input="Summarize the trade-offs of connection pooling in serverless Postgres.",
+)
+print(response.output_text)
+```
+
+## Limitations and trade-offs
+- Model aliases can silently change behavior unless pinned to dated model snapshots.
+- Rate limits (RPM/TPM) scale by organization usage tier and require exponential backoff with jitter.
+
+## Security and trust
+- Enforce per-project API keys with spend limits and never embed `OPENAI_API_KEY` in client-side bundles.
+- Validate all LLM-generated tool arguments with Zod or Pydantic before executing database or shell operations.
+
+## Version notes
+- `openai 3.61.0` (verified 2026-12-01 via PyPI): active official Python client SDK.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Responses API, Structured Outputs, `openai 3.61.0` SDK | OpenAI Platform docs / PyPI | 2026-12-01 |
+| `ev-002` | Usage-based token pricing and batch/cache discounts | OpenAI API pricing | 2026-12-01 |
+
+**Unknowns:** Specific model token prices, context limits, and deprecation schedules change frequently and must be checked per model snapshot.

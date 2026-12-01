@@ -6,6 +6,21 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 - **Include:** Foundation models, inference runtimes, AI SDKs, RAG ingestion/scraping APIs, training, and LLM observability.
 - **Exclude:** MCP servers, Agent Skills, agent plugins, and agent harnesses (agent-ecosystem).
 
+## Model Providers & Gateways (`model-providers/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Anthropic Claude API](./model-providers/anthropic-api.md) | `tech:anthropic-api` | `cloud_service` | `2.16.0` | `MIT` | active (verified) | Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration. |
+| [Google Gemini API](./model-providers/gemini-api.md) | `tech:gemini-api` | `cloud_service` | `3.6.1` | `Apache-2.0` | active (verified) | Google's native multimodal AI platform offering long-context (1M+ token) text, image, audio, video, and code models through the unified google-genai SDK. |
+| [OpenAI API](./model-providers/openai-api.md) | `tech:openai-api` | `cloud_service` | `3.61.0` | `Apache-2.0` | active (verified) | Hosted multimodal LLM and reasoning model platform offering the Responses API, Structured Outputs, embeddings, audio, and official TypeScript/Python SDKs. |
+
+## Open-Weight Models (`open-weight-models/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [DeepSeek (V3 & R1 Open-Weight Family)](./open-weight-models/deepseek.md) | `tech:deepseek` | `ai_model` | `DeepSeek-V3.2` | `MIT` | active (verified) | MIT-licensed open-weight Mixture-of-Experts (MoE) and reasoning model family offering frontier coding and math performance for self-hosted GPU clusters or API serving. |
+| [Qwen (Qwen3 & Qwen3-Coder Open-Weight Family)](./open-weight-models/qwen.md) | `tech:qwen` | `ai_model` | `Qwen3` | `Apache-2.0` | active (verified) | Apache-2.0 open-weight dense and MoE model family spanning 0.6B laptop models to 256K-context coding-agent and multimodal checkpoints. |
+
 ## Inference Engines (`inference-engines/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
@@ -25,6 +40,13 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [context.dev](./rag-retrieval/context-dev.md) | `tech:context-dev` | `cloud_service` | `v1 API / v2 SDKs` | `Apache-2.0` | active (verified) | Unified hosted web context API for AI agents and LLMs providing scraping, crawling, web search, brand intelligence, and structured Markdown/JSON output. |
 | [Firecrawl](./rag-retrieval/firecrawl.md) | `tech:firecrawl` | `cloud_service` | `v1/v2 API` | `AGPL-3.0` | active (verified) | Web scraping and crawling API that converts websites into clean LLM-ready Markdown and schema-validated JSON. |
+
+## Fine-Tuning & Training (`fine-tuning-training/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Axolotl](./fine-tuning-training/axolotl.md) | `tech:axolotl` | `developer_tool` | `0.21.1` | `Apache-2.0` | active (verified) | Declarative YAML-driven open-source LLM post-training toolkit supporting multi-GPU FSDP, DeepSpeed, LoRA/QLoRA, DPO, and GRPO pipelines. |
+| [Unsloth](./fine-tuning-training/unsloth.md) | `tech:unsloth` | `library` | `2026.11.13` | `Apache-2.0` | active (verified) | Python fine-tuning library with hand-written Triton GPU kernels that accelerates LoRA, QLoRA, and GRPO training while cutting VRAM usage on open-weight LLMs. |
 
 ## AI Evaluation & Observability (`ai-evaluation-observability/`)
 

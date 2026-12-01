@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { DetailSidebar } from "../components/DetailSidebar";
 import { DetailVersionSection } from "../components/DetailVersionSection";
 import { MarkdownContent } from "../components/MarkdownContent";
+import { ResourceIcon } from "../components/ResourceIcon";
 import { StatusBadge } from "../components/StatusBadge";
 import type { RelationshipsGraph } from "../data";
 import {
@@ -184,16 +185,24 @@ export function DetailPage() {
           </nav>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-3xl font-semibold text-[var(--color-text)]">{rec.name}</h1>
-                <StatusBadge status={rec.software_status?.state ?? rec.lifecycle.status} />
-                <StatusBadge status={rec.verification?.status} />
+            <div className="flex items-start gap-3.5">
+              <ResourceIcon
+                name={rec.name}
+                iconUrl={rec._icon_url}
+                iconMode={rec._icon_mode}
+                size="lg"
+              />
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h1 className="text-3xl font-semibold text-[var(--color-text)]">{rec.name}</h1>
+                  <StatusBadge status={rec.software_status?.state ?? rec.lifecycle.status} />
+                  <StatusBadge status={rec.verification?.status} />
+                </div>
+                <p className="font-mono text-xs text-[var(--color-text-muted)]">
+                  {rec.id} · {formatKindLabel(rec.kind)} · latest v{getRecordVersion(rec)} · checked{" "}
+                  {rec.verification?.last_verified_at ?? rec.lifecycle.checked_at}
+                </p>
               </div>
-              <p className="font-mono text-xs text-[var(--color-text-muted)]">
-                {rec.id} · {formatKindLabel(rec.kind)} · latest v{getRecordVersion(rec)} · checked{" "}
-                {rec.verification?.last_verified_at ?? rec.lifecycle.checked_at}
-              </p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button

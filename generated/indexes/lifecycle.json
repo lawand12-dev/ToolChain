@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T16:16:20.819Z",
+  "generated_at": "2026-12-01T17:24:20.799Z",
   "recently_verified": [
     {
       "id": "mcp:github-mcp-server",
@@ -18,11 +18,35 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "plugin:claude-code-plugins",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:agents-md",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "resource:agentskills-spec",
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "resource:create-t3-app",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "resource:mcp-specification",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:opentelemetry-demo",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:owasp-asvs",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:swe-bench",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -38,11 +62,19 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:anthropic-api",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:astro",
       "last_verified_at": "2026-12-01"
     },
     {
       "id": "tech:astro-starlight",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:axolotl",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -66,7 +98,19 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:chrome-devtools",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:clerk",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:clickhouse",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:cloudflare-r2",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -75,6 +119,10 @@
     },
     {
       "id": "tech:context-dev",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:deepseek",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -94,11 +142,35 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:electron",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:esbuild",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:expo",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:fastapi",
       "last_verified_at": "2026-12-01"
     },
     {
       "id": "tech:firecrawl",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:flutter",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:gemini-api",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:gh-cli",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -110,11 +182,27 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:gitleaks",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:go",
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:hashicorp-vault",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:hono",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:infisical",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:jujutsu",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -134,6 +222,18 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:memgraph",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:mypy",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:neo4j",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:nextjs",
       "last_verified_at": "2026-12-01"
     },
@@ -143,6 +243,10 @@
     },
     {
       "id": "tech:ollama",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:openai-api",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -158,6 +262,10 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:oxc",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:playwright",
       "last_verified_at": "2026-12-01"
     },
@@ -167,6 +275,10 @@
     },
     {
       "id": "tech:postgresql",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:posthog",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -190,6 +302,10 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:qwen",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:react",
       "last_verified_at": "2026-12-01"
     },
@@ -202,6 +318,10 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:resend",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:ripgrep",
       "last_verified_at": "2026-12-01"
     },
@@ -211,6 +331,14 @@
     },
     {
       "id": "tech:rust",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:semgrep",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:sentry",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -238,7 +366,15 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:tauri",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:temporal",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:trivy",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -251,6 +387,10 @@
     },
     {
       "id": "tech:typescript",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:unsloth",
       "last_verified_at": "2026-12-01"
     },
     {

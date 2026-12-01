@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-01T16:16:20.819Z",
+  "generated_at": "2026-12-01T17:24:20.799Z",
   "taxonomy_version": "2.0.0",
-  "total_verified_edges": 167,
+  "total_verified_edges": 227,
   "categories": [
     {
       "slug": "foundations",
       "label": "Foundations",
       "description": "Programming languages, execution runtimes, compilers, package managers, build systems, and monorepo task runners.",
-      "count": 10,
+      "count": 12,
       "subcategories": [
         {
           "slug": "languages",
@@ -32,8 +32,11 @@
         {
           "slug": "compilers-toolchains",
           "label": "Compilers & Toolchains",
-          "count": 0,
-          "resource_ids": []
+          "count": 2,
+          "resource_ids": [
+            "tech:esbuild",
+            "tech:oxc"
+          ]
         },
         {
           "slug": "package-managers",
@@ -66,7 +69,7 @@
       "slug": "application-engineering",
       "label": "Application Engineering",
       "description": "Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API protocols, and auth.",
-      "count": 14,
+      "count": 20,
       "subcategories": [
         {
           "slug": "frontend-frameworks",
@@ -117,20 +120,27 @@
         {
           "slug": "mobile-frameworks",
           "label": "Mobile Frameworks",
-          "count": 0,
-          "resource_ids": []
+          "count": 2,
+          "resource_ids": [
+            "tech:expo",
+            "tech:flutter"
+          ]
         },
         {
           "slug": "desktop-frameworks",
           "label": "Desktop Frameworks",
-          "count": 0,
-          "resource_ids": []
+          "count": 2,
+          "resource_ids": [
+            "tech:electron",
+            "tech:tauri"
+          ]
         },
         {
           "slug": "api-protocols",
           "label": "API Protocols & Realtime",
-          "count": 2,
+          "count": 3,
           "resource_ids": [
+            "tech:resend",
             "tech:stripe-node",
             "tech:trpc"
           ]
@@ -138,9 +148,10 @@
         {
           "slug": "auth-identity",
           "label": "Auth & Identity",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
-            "tech:better-auth"
+            "tech:better-auth",
+            "tech:clerk"
           ]
         }
       ]
@@ -149,7 +160,7 @@
       "slug": "data-systems",
       "label": "Data Systems",
       "description": "Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, and messaging pipelines.",
-      "count": 11,
+      "count": 13,
       "subcategories": [
         {
           "slug": "relational-databases",
@@ -172,8 +183,11 @@
         {
           "slug": "graph-databases",
           "label": "Graph Databases",
-          "count": 0,
-          "resource_ids": []
+          "count": 2,
+          "resource_ids": [
+            "tech:memgraph",
+            "tech:neo4j"
+          ]
         },
         {
           "slug": "vector-databases",
@@ -223,19 +237,26 @@
       "slug": "ai-ml",
       "label": "AI & Machine Learning",
       "description": "Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval, fine-tuning, and evals.",
-      "count": 6,
+      "count": 13,
       "subcategories": [
         {
           "slug": "model-providers",
           "label": "Model Providers & Gateways",
-          "count": 0,
-          "resource_ids": []
+          "count": 3,
+          "resource_ids": [
+            "tech:anthropic-api",
+            "tech:gemini-api",
+            "tech:openai-api"
+          ]
         },
         {
           "slug": "open-weight-models",
           "label": "Open-Weight Models",
-          "count": 0,
-          "resource_ids": []
+          "count": 2,
+          "resource_ids": [
+            "tech:deepseek",
+            "tech:qwen"
+          ]
         },
         {
           "slug": "inference-engines",
@@ -266,8 +287,11 @@
         {
           "slug": "fine-tuning-training",
           "label": "Fine-Tuning & Training",
-          "count": 0,
-          "resource_ids": []
+          "count": 2,
+          "resource_ids": [
+            "tech:axolotl",
+            "tech:unsloth"
+          ]
         },
         {
           "slug": "ai-evaluation-observability",
@@ -283,7 +307,7 @@
       "slug": "agent-ecosystem",
       "label": "AI Agent Ecosystem",
       "description": "MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and execution sandboxes.",
-      "count": 10,
+      "count": 12,
       "subcategories": [
         {
           "slug": "mcp-servers",
@@ -309,8 +333,10 @@
         {
           "slug": "agent-plugins",
           "label": "Agent Plugins & Extensions",
-          "count": 0,
-          "resource_ids": []
+          "count": 1,
+          "resource_ids": [
+            "plugin:claude-code-plugins"
+          ]
         },
         {
           "slug": "agent-frameworks",
@@ -324,8 +350,10 @@
         {
           "slug": "agent-rules-configs",
           "label": "Agent Rules & Config Harnesses",
-          "count": 0,
-          "resource_ids": []
+          "count": 1,
+          "resource_ids": [
+            "resource:agents-md"
+          ]
         },
         {
           "slug": "agent-sandboxes-evals",
@@ -341,13 +369,14 @@
       "slug": "infrastructure-ops",
       "label": "Infrastructure & Operations",
       "description": "Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secret management.",
-      "count": 9,
+      "count": 14,
       "subcategories": [
         {
           "slug": "cloud-hosting",
           "label": "Cloud & Hosting Platforms",
-          "count": 2,
+          "count": 3,
           "resource_ids": [
+            "tech:cloudflare-r2",
             "tech:cloudflare-workers",
             "tech:supabase"
           ]
@@ -380,10 +409,12 @@
         {
           "slug": "observability-telemetry",
           "label": "Observability & Telemetry",
-          "count": 2,
+          "count": 4,
           "resource_ids": [
             "tech:opentelemetry",
-            "tech:prometheus"
+            "tech:posthog",
+            "tech:prometheus",
+            "tech:sentry"
           ]
         },
         {
@@ -397,8 +428,11 @@
         {
           "slug": "secrets-config",
           "label": "Secrets & Feature Flags",
-          "count": 0,
-          "resource_ids": []
+          "count": 2,
+          "resource_ids": [
+            "tech:hashicorp-vault",
+            "tech:infisical"
+          ]
         }
       ]
     },
@@ -406,7 +440,7 @@
       "slug": "quality-security",
       "label": "Quality & Security",
       "description": "Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and supply-chain security.",
-      "count": 5,
+      "count": 9,
       "subcategories": [
         {
           "slug": "testing-frameworks",
@@ -436,14 +470,20 @@
         {
           "slug": "static-analysis-typing",
           "label": "Static Analysis & Typing",
-          "count": 0,
-          "resource_ids": []
+          "count": 2,
+          "resource_ids": [
+            "tech:mypy",
+            "tech:semgrep"
+          ]
         },
         {
           "slug": "appsec-scanning",
           "label": "AppSec & Vulnerability Scanning",
-          "count": 0,
-          "resource_ids": []
+          "count": 2,
+          "resource_ids": [
+            "tech:gitleaks",
+            "tech:trivy"
+          ]
         },
         {
           "slug": "supply-chain-security",
@@ -459,7 +499,7 @@
       "slug": "developer-tools",
       "label": "Developer Tools",
       "description": "IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API dev clients.",
-      "count": 5,
+      "count": 8,
       "subcategories": [
         {
           "slug": "ides-editors",
@@ -481,14 +521,19 @@
         {
           "slug": "git-code-review",
           "label": "Git & Code Review",
-          "count": 0,
-          "resource_ids": []
+          "count": 2,
+          "resource_ids": [
+            "tech:gh-cli",
+            "tech:jujutsu"
+          ]
         },
         {
           "slug": "debugging-profiling",
           "label": "Debugging & Profiling",
-          "count": 0,
-          "resource_ids": []
+          "count": 1,
+          "resource_ids": [
+            "tech:chrome-devtools"
+          ]
         },
         {
           "slug": "docs-authoring",
@@ -512,19 +557,23 @@
       "slug": "engineering-resources",
       "label": "Engineering Resources",
       "description": "Starter templates, reference applications, open standards, benchmarks, and authoritative references.",
-      "count": 2,
+      "count": 6,
       "subcategories": [
         {
           "slug": "starter-templates",
           "label": "Starter Templates",
-          "count": 0,
-          "resource_ids": []
+          "count": 1,
+          "resource_ids": [
+            "resource:create-t3-app"
+          ]
         },
         {
           "slug": "reference-implementations",
           "label": "Reference Implementations",
-          "count": 0,
-          "resource_ids": []
+          "count": 1,
+          "resource_ids": [
+            "resource:opentelemetry-demo"
+          ]
         },
         {
           "slug": "open-standards-specs",
@@ -538,14 +587,18 @@
         {
           "slug": "curated-datasets-benchmarks",
           "label": "Benchmarks & Datasets",
-          "count": 0,
-          "resource_ids": []
+          "count": 1,
+          "resource_ids": [
+            "resource:swe-bench"
+          ]
         },
         {
           "slug": "learning-references",
           "label": "Authoritative References",
-          "count": 0,
-          "resource_ids": []
+          "count": 1,
+          "resource_ids": [
+            "resource:owasp-asvs"
+          ]
         }
       ]
     }

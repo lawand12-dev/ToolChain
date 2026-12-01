@@ -25,6 +25,20 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 | [Biome](./linting-formatting/biome.md) | `tech:biome` | `developer_tool` | `2.6.9` | `MIT OR Apache-2.0` | active (verified) | Fast Rust-based formatter and linter for JavaScript, TypeScript, JSX, JSON, and CSS replacing Prettier and ESLint in one binary. |
 | [Ruff](./linting-formatting/ruff.md) | `tech:ruff` | `developer_tool` | `0.17.3` | `MIT` | active (verified) | Extremely fast Rust-implemented Python linter and code formatter replacing Flake8, Black, isort, pyupgrade, and dozens of plugins in a single binary. |
 
+## Static Analysis & Typing (`static-analysis-typing/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [mypy](./static-analysis-typing/mypy.md) | `tech:mypy` | `developer_tool` | `2.4.1` | `MIT` | active (verified) | Reference static type checker for Python implementing PEP 484+ gradual typing, strict mode checks, and plugin hooks for Pydantic and SQLAlchemy. |
+| [Semgrep](./static-analysis-typing/semgrep.md) | `tech:semgrep` | `developer_tool` | `1.187.0` | `LGPL-2.1-only` | active (verified) | Fast polyglot static analysis (SAST) engine supporting lightweight YAML code-pattern rules across 30+ languages for security bug hunting and CI guardrails. |
+
+## AppSec & Vulnerability Scanning (`appsec-scanning/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Gitleaks](./appsec-scanning/gitleaks.md) | `tech:gitleaks` | `developer_tool` | `8.30.1` | `MIT` | active (verified) | Fast MIT-licensed secret scanner written in Go for detecting API keys, tokens, and private keys in staged commits, directories, and full Git history. |
+| [Trivy](./appsec-scanning/trivy.md) | `tech:trivy` | `developer_tool` | `0.77.0` | `Apache-2.0` | active (verified) | All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation. |
+
 ## Supply-Chain Security (`supply-chain-security/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |

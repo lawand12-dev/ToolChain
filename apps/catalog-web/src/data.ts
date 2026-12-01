@@ -45,6 +45,32 @@ export type HydratedCollection = {
     name: string | null;
     kind: string | null;
     summary: string | null;
+    icon_url?: string | null;
+    icon_mode?: "light" | "dark" | "opaque" | null;
+  }[];
+};
+
+export type HydratedPlaybook = {
+  slug: string;
+  title: string;
+  domain: string;
+  summary: string;
+  symptoms: string[];
+  pitfalls: { title: string; detail: string }[];
+  recommended_patterns: string[];
+  related_resource_ids: string[];
+  verification_checklist: string[];
+  sources: { label: string; url: string }[];
+  last_reviewed_at: string;
+  body: string;
+  path: string;
+  resolved_resources: {
+    id: string;
+    name: string | null;
+    kind: string | null;
+    summary: string | null;
+    icon_url?: string | null;
+    icon_mode?: "light" | "dark" | "opaque" | null;
   }[];
 };
 
@@ -67,6 +93,7 @@ export type RelationshipsGraph = Record<
 
 let categoriesPromise: Promise<CategoriesIndexPayload> | null = null;
 let collectionsPromise: Promise<HydratedCollection[]> | null = null;
+let playbooksPromise: Promise<HydratedPlaybook[]> | null = null;
 let relationshipsPromise: Promise<RelationshipsGraph> | null = null;
 
 export function fetchCategoriesIndex(): Promise<CategoriesIndexPayload> {
@@ -87,6 +114,16 @@ export function fetchCollectionsIndex(): Promise<HydratedCollection[]> {
     });
   }
   return collectionsPromise;
+}
+
+export function fetchPlaybooksIndex(): Promise<HydratedPlaybook[]> {
+  if (!playbooksPromise) {
+    playbooksPromise = fetch("/indexes/playbooks.json").then((res) => {
+      if (!res.ok) throw new Error(`Failed to load playbooks index (${res.status})`);
+      return res.json() as Promise<HydratedPlaybook[]>;
+    });
+  }
+  return playbooksPromise;
 }
 
 export function fetchRelationshipsIndex(): Promise<RelationshipsGraph> {

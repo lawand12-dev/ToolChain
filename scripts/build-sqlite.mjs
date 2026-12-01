@@ -9,6 +9,7 @@ import { DatabaseSync } from "node:sqlite";
 import {
   FTS_POPULATE_SQL,
   insertsForCollections,
+  insertsForPlaybooks,
   insertsForRecord,
   insertsForRedirects,
   insertsForTaxonomy,
@@ -59,6 +60,11 @@ if (existsSync("knowledge/collections")) {
   stmts.push(...insertsForCollections(cols));
 }
 
+if (existsSync("generated/indexes/playbooks.json")) {
+  const pbs = JSON.parse(readFileSync("generated/indexes/playbooks.json", "utf8"));
+  stmts.push(...insertsForPlaybooks(pbs));
+}
+
 db.exec("BEGIN");
 for (const sql of stmts) db.exec(sql);
 db.exec("COMMIT");
@@ -69,7 +75,8 @@ const count = db.prepare("SELECT COUNT(*) AS n FROM resources").get();
 const fts = db.prepare("SELECT COUNT(*) AS n FROM resources_fts").get();
 const redCount = db.prepare("SELECT COUNT(*) AS n FROM redirects").get();
 const colCount = db.prepare("SELECT COUNT(*) AS n FROM collections").get();
+const pbCount = db.prepare("SELECT COUNT(*) AS n FROM playbooks").get();
 db.close();
 process.stdout.write(
-  `Built ${OUT} with ${count?.n ?? 0} resources, ${fts?.n ?? 0} FTS5 rows, ${redCount?.n ?? 0} redirects, ${colCount?.n ?? 0} collections\n`,
+  `Built ${OUT} with ${count?.n ?? 0} resources, ${fts?.n ?? 0} FTS5 rows, ${redCount?.n ?? 0} redirects, ${colCount?.n ?? 0} collections, ${pbCount?.n ?? 0} playbooks\n`,
 );

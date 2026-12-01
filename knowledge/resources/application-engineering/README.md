@@ -42,10 +42,25 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | [Astro](./fullstack-frameworks/astro.md) | `tech:astro` | `framework` | `7.4.13` | `MIT` | active (verified) | Content-focused web framework using Islands Architecture to ship zero client JavaScript by default while supporting static generation, on-demand SSR, and multi-UI framework hydration. |
 | [Next.js](./fullstack-frameworks/nextjs.md) | `tech:nextjs` | `framework` | `16.4.6` | `MIT` | active (verified) | React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers. |
 
+## Mobile Frameworks (`mobile-frameworks/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Expo](./mobile-frameworks/expo.md) | `tech:expo` | `framework` | `58.1.0` | `MIT` | active (verified) | Open-source React Native framework and toolchain providing file-based routing, native module APIs, and optional EAS cloud builds and OTA updates. |
+| [Flutter](./mobile-frameworks/flutter.md) | `tech:flutter` | `framework` | `3.x` | `BSD-3-Clause` | active (verified) | Google-backed open-source Dart UI toolkit compiling ahead-of-time to native ARM/x64 code with its own Impeller graphics rendering engine. |
+
+## Desktop Frameworks (`desktop-frameworks/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Electron](./desktop-frameworks/electron.md) | `tech:electron` | `framework` | `45.5.0` | `MIT` | active (verified) | OpenJS Foundation framework for building cross-platform desktop apps with JavaScript, HTML, and CSS by bundling Chromium and Node.js. |
+| [Tauri](./desktop-frameworks/tauri.md) | `tech:tauri` | `framework` | `2.13.0` | `Apache-2.0 OR MIT` | active (verified) | Rust-backed framework for small, memory-safe cross-platform desktop and mobile apps pairing any web frontend with the OS native WebView. |
+
 ## API Protocols & Realtime (`api-protocols/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Resend](./api-protocols/resend.md) | `tech:resend` | `cloud_service` | `6.41.0` | `MIT` | active (verified) | Developer-focused transactional and broadcast email delivery API with TypeScript/React Email templates, webhooks, and domain DKIM/SPF verification. |
 | [Stripe Node SDK](./api-protocols/stripe-node.md) | `tech:stripe-node` | `library` | `23.0.1` | `MIT` | active (verified) | Official TypeScript and Node.js SDK for the Stripe payments, subscriptions, Checkout, Billing, Connect, and webhook verification APIs. |
 | [tRPC](./api-protocols/trpc.md) | `tech:trpc` | `library` | `11.32.2` | `MIT` | active (verified) | End-to-end typesafe RPC library for TypeScript monorepos that shares router types directly between server and client without code generation. |
 
@@ -54,4 +69,5 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Better Auth](./auth-identity/better-auth.md) | `tech:better-auth` | `library` | `1.7.29` | `MIT` | active (verified) | Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database. |
+| [Clerk](./auth-identity/clerk.md) | `tech:clerk` | `cloud_service` | `7.10.11` | `MIT` | active (verified) | Managed authentication and user-management platform offering drop-in UI components, B2B organizations, MFA, SSO, and Next.js/React/Express SDKs. |
 

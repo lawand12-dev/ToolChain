@@ -10,7 +10,7 @@ if (getRes.status !== 200) {
   throw new Error(`GET /api/mcp failed: HTTP ${getRes.status}`);
 }
 const meta = await getRes.json();
-if (!Array.isArray(meta.tools) || meta.tools.length !== 7 || meta.total_resources < 1) {
+if (!Array.isArray(meta.tools) || meta.tools.length !== 8 || meta.total_resources < 1) {
   throw new Error(`Unexpected GET /api/mcp payload: ${JSON.stringify(meta)}`);
 }
 
@@ -28,8 +28,10 @@ if (listRes.status !== 200) {
 }
 const listJson = await listRes.json();
 const toolNames = (listJson.result?.tools ?? []).map((t) => t.name);
-if (toolNames.length !== 7) {
-  throw new Error(`Expected 7 tools from tools/list, got ${toolNames.length}`);
+if (toolNames.length !== 8 || !toolNames.includes("get_playbook")) {
+  throw new Error(
+    `Expected 8 tools including get_playbook from tools/list, got ${toolNames.length}`,
+  );
 }
 
 const callReq = new Request("https://toolchain.run/api/mcp", {
@@ -54,6 +56,28 @@ if (callJson.error || callJson.result?.isError) {
   throw new Error(`POST tools/call returned error: ${JSON.stringify(callJson)}`);
 }
 
+const pbReq = new Request("https://toolchain.run/api/mcp", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    Accept: "application/json, text/event-stream",
+  },
+  body: JSON.stringify({
+    jsonrpc: "2.0",
+    id: 3,
+    method: "tools/call",
+    params: { name: "get_playbook", arguments: { slug: "multi-tenant-rls" } },
+  }),
+});
+const pbRes = await mod.POST(pbReq);
+if (pbRes.status !== 200) {
+  throw new Error(`POST get_playbook failed: HTTP ${pbRes.status}`);
+}
+const pbJson = await pbRes.json();
+if (pbJson.error || pbJson.result?.isError) {
+  throw new Error(`POST get_playbook returned error: ${JSON.stringify(pbJson)}`);
+}
+
 process.stdout.write(
-  `HTTP MCP smoke OK (${meta.total_resources} resources, ${toolNames.length} tools verified)\n`,
+  `HTTP MCP smoke OK (${meta.total_resources} resources, ${meta.total_playbooks} playbooks, ${toolNames.length} tools verified)\n`,
 );

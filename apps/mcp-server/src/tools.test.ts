@@ -10,6 +10,7 @@ import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import {
   FTS_POPULATE_SQL,
   insertsForCollections,
+  insertsForPlaybooks,
   insertsForRecord,
   insertsForRedirects,
   insertsForTaxonomy,
@@ -19,6 +20,7 @@ import {
   compareResourcesTool,
   getCollectionTool,
   getCompatibilityTool,
+  getPlaybookTool,
   getResource,
   listTaxonomyTool,
   prepareProjectBlueprintTool,
@@ -119,6 +121,26 @@ beforeAll(() => {
   ])) {
     db.exec(s);
   }
+  for (const s of insertsForPlaybooks([
+    {
+      schema_version: "1.0.0",
+      slug: "multi-tenant-rls",
+      title: "Multi-Tenant Isolation with RLS",
+      domain: "data-architecture",
+      summary: "Prevent cross-tenant leaks with PostgreSQL RLS.",
+      symptoms: ["Cross-tenant data exposure"],
+      pitfalls: [{ title: "BYPASSRLS", detail: "Avoid superuser connections." }],
+      recommended_patterns: ["Use SET LOCAL"],
+      related_resource_ids: ["tech:alpha"],
+      verification_checklist: ["Test tenant A vs B"],
+      sources: [{ label: "Docs", url: "https://example.org/rls" }],
+      last_reviewed_at: "2026-12-01",
+      body: "# Multi-Tenant RLS",
+      path: "knowledge/problems/multi-tenant-rls.md",
+    },
+  ])) {
+    db.exec(s);
+  }
   db.exec("COMMIT");
   db.exec(FTS_POPULATE_SQL);
   c = { db };
@@ -213,5 +235,16 @@ describe("mcp tools v2", () => {
       expect(res.version_check?.installed_version).toBe("1.2.0");
       expect(res.version_snapshot?.applies_to_major).toBe("1");
     }
+  });
+
+  it("get_playbook lists, filters by query, and fetches by slug", () => {
+    const all = getPlaybookTool(c);
+    expect("playbooks" in all && all.playbooks?.length === 1).toBe(true);
+    const filtered = getPlaybookTool(c, { query: "tenant rls" });
+    expect("playbooks" in filtered && filtered.playbooks?.length === 1).toBe(true);
+    const one = getPlaybookTool(c, { slug: "multi-tenant-rls" });
+    expect("found" in one && one.found).toBe(true);
+    const missing = getPlaybookTool(c, { slug: "nope" });
+    expect("found" in missing && missing.found === false).toBe(true);
   });
 });

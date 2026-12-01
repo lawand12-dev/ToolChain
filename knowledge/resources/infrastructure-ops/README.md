@@ -10,6 +10,7 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Cloudflare R2](./cloud-hosting/cloudflare-r2.md) | `tech:cloudflare-r2` | `cloud_service` | `GA` | `Proprietary` | active (verified) | S3-compatible distributed object storage with zero egress bandwidth fees, integrated natively with Cloudflare Workers and global CDN caching. |
 | [Cloudflare Workers](./cloud-hosting/cloudflare-workers.md) | `tech:cloudflare-workers` | `cloud_service` | `rolling` | `Apache-2.0` | active (verified) | Globally distributed V8 isolate serverless compute platform running TypeScript, JavaScript, Python, and WebAssembly across Cloudflare's edge network. |
 | [Supabase](./cloud-hosting/supabase.md) | `tech:supabase` | `cloud_service` | `2.x` | `Apache-2.0` | active (verified) | Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object storage, realtime, and Deno edge functions. |
 
@@ -37,11 +38,20 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [OpenTelemetry](./observability-telemetry/opentelemetry.md) | `tech:opentelemetry` | `library` | `1.x` | `Apache-2.0` | active (verified) | CNCF vendor-neutral observability framework providing standard APIs, language SDKs, semantic conventions, and the OTLP wire protocol for traces, metrics, and logs. |
+| [PostHog](./observability-telemetry/posthog.md) | `tech:posthog` | `cloud_service` | `1.456.4` | `MIT` | active (verified) | Open-source all-in-one product analytics, feature flags, A/B experimentation, session replay, and LLM observability suite backed by ClickHouse. |
 | [Prometheus](./observability-telemetry/prometheus.md) | `tech:prometheus` | `developer_tool` | `3.16.0` | `Apache-2.0` | active (verified) | Open-source pull-based time-series monitoring engine and PromQL query system for infrastructure, Kubernetes, and application metrics with native OTLP ingestion. |
+| [Sentry](./observability-telemetry/sentry.md) | `tech:sentry` | `cloud_service` | `26.11.0` | `FSL-1.1-ALv2` | active (verified) | Application error tracking, distributed tracing, session replay, and release health platform with official SDKs across web, mobile, and backend runtimes. |
 
 ## Networking, Proxies & Edge (`networking-edge/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Caddy](./networking-edge/caddy.md) | `tech:caddy` | `developer_tool` | `2.11.9` | `Apache-2.0` | active (verified) | Memory-safe Go web server and reverse proxy with automatic HTTPS via ACME, HTTP/3 support, concise Caddyfile syntax, and zero-downtime JSON admin API. |
+
+## Secrets & Feature Flags (`secrets-config/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [HashiCorp Vault](./secrets-config/hashicorp-vault.md) | `tech:hashicorp-vault` | `developer_tool` | `2.2.2` | `BSL-1.1` | active (verified) | Enterprise secrets management, dynamic database credentials, encryption-as-a-service (Transit), and PKI engine with multi-cloud IAM integration. |
+| [Infisical](./secrets-config/infisical.md) | `tech:infisical` | `developer_tool` | `0.167.18` | `MIT` | active (verified) | Open-source secrets management, internal PKI, and KMS platform that syncs encrypted environment variables across local dev, CI/CD, Kubernetes, and cloud providers. |
 

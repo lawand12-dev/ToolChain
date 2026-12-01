@@ -97,9 +97,9 @@ export function ConnectAgentSection() {
             Connect your coding agent, terminal, or local SQLite snapshot
           </h2>
           <p className="mt-1 max-w-[68ch] text-sm text-[var(--color-text-muted)]">
-            Your existing coding agent handles reasoning and editing. ToolChain serves 7 read-only
+            Your existing coding agent handles reasoning and editing. ToolChain serves 8 read-only
             MCP tools: list_taxonomy, search_resources, get_resource, compare_resources,
-            get_compatibility, get_collection, and prepare_project_blueprint.
+            get_compatibility, get_collection, prepare_project_blueprint, and get_playbook.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">

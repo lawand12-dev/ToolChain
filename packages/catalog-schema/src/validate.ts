@@ -115,6 +115,12 @@ export function validateRedirects(obj: unknown): ValidationResult {
   return { valid, errors: formatErrors(fn.errors) };
 }
 
+export function validatePlaybook(obj: unknown): ValidationResult {
+  const fn = loadValidator("playbook.schema.json");
+  const valid = fn(obj) as boolean;
+  return { valid, errors: formatErrors(fn.errors) };
+}
+
 function mapSoftwareStateToLifecycle(state: SoftwareStatusState): LifecycleStatus {
   if (state === "deprecated") return "deprecated";
   if (state === "archived" || state === "discontinued") return "unavailable";

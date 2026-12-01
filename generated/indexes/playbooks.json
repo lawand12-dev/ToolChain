@@ -1,0 +1,631 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "slug": "auth-session-security",
+    "title": "Web & API Authentication, Session Cookies & Token Hardening",
+    "domain": "application-security",
+    "summary": "Avoid session hijacking, XSS token theft, CSRF, and OAuth misconfigurations when implementing authentication with Better Auth, Clerk, or custom OAuth2/OIDC flows.",
+    "symptoms": [
+      "Access or refresh tokens stored in localStorage can be exfiltrated by any third-party script or XSS bug.",
+      "Logout does not actually invalidate stolen stateless JWTs until their long expiration window lapses.",
+      "Cross-site POST requests succeed using ambient cookies because CSRF tokens or Origin checks were skipped."
+    ],
+    "pitfalls": [
+      {
+        "title": "Storing bearer session tokens in browser localStorage",
+        "detail": "Any injected script or compromised npm widget can read localStorage directly; prefer HttpOnly, Secure, SameSite=Lax cookies for browser sessions."
+      },
+      {
+        "title": "Long-lived stateless JWTs without revocation",
+        "detail": "Issuing 30-day stateless JWTs prevents instant session revocation on password reset, compromised account, or role downgrade."
+      },
+      {
+        "title": "Skipping OAuth2 state and PKCE verification",
+        "detail": "Omitting cryptographic state validation enables login CSRF, while omitting PKCE exposes authorization codes on mobile and SPA redirects."
+      },
+      {
+        "title": "Weak password hashing or missing rate limits",
+        "detail": "Using unsalted SHA-256 or unthrottled login endpoints permits rapid credential stuffing; use Argon2id or scrypt plus per-IP and per-account throttling."
+      }
+    ],
+    "recommended_patterns": [
+      "Store browser sessions in HttpOnly, Secure, SameSite=Lax cookies backed by server-side revocable session IDs (or short 5-15 minute JWTs paired with rotated HttpOnly refresh tokens).",
+      "Rotate session identifiers upon login and privilege elevation (MFA step-up, password change) to prevent session fixation.",
+      "Validate Origin/Referer headers and anti-CSRF tokens on every cookie-authenticated state-changing endpoint.",
+      "Use Argon2id (or scrypt/bcrypt) for password hashing, enforce OAuth2 PKCE + state + strict redirect URI allowlists, and verify JWT alg/iss/aud claims explicitly."
+    ],
+    "related_resource_ids": [
+      "tech:better-auth",
+      "tech:clerk",
+      "resource:owasp-asvs",
+      "tech:semgrep",
+      "tech:nextjs"
+    ],
+    "verification_checklist": [
+      "Inspect Set-Cookie headers in DevTools Network tab to confirm HttpOnly, Secure, and SameSite=Lax (or Strict).",
+      "Verify password reset and sign-out immediately invalidate active sessions on subsequent API requests.",
+      "Confirm state-changing cookie endpoints reject cross-origin POST requests without valid CSRF proof.",
+      "Verify login, password-reset, and OTP verification endpoints enforce rate limiting and constant-time secret comparisons."
+    ],
+    "sources": [
+      {
+        "label": "OWASP Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      },
+      {
+        "label": "OWASP ASVS Authentication & Session Verification",
+        "url": "https://owasp.org/www-project-application-security-verification-standard/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-01",
+    "body": "# Web & API Authentication, Session Cookies & Token Hardening\n\n## Cookies vs localStorage for browser apps\nFor browser applications (SPAs and SSR frameworks alike), **HttpOnly, Secure cookies** remain the safest default session transport because JavaScript cannot read them even if an XSS vulnerability occurs. Reserve `Authorization: Bearer` headers for non-browser API clients, mobile apps using OS Keychain/Keystore (`expo-secure-store`), or server-to-server service tokens.\n\n## Hardened cookie baseline\n```http\nSet-Cookie: __Host-session=<opaque-high-entropy-token>; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800\n```\n- The `__Host-` prefix forces browsers to require `Secure`, `Path=/`, and zero `Domain` attribute (preventing subdomain cookie tossing).\n- Pair with a strict Content-Security-Policy (CSP) and server-side session lookup in PostgreSQL or Redis/Valkey so compromised sessions can be revoked instantaneously.\n\n## Critical invariants to test in CI\n1. **Session rotation:** Logging in issues a brand-new session token and discards any pre-authentication token.\n2. **Explicit JWT verification:** Always pass an explicit algorithm allowlist (`algorithms: [\"EdDSA\"]` or `[\"RS256\"]`), issuer (`iss`), and audience (`aud`); never accept `alg: \"none\"`.\n3. **OAuth redirect safety:** Match `redirect_uri` against exact pre-registered origins rather than substring or wildcard matches to prevent open-redirect token theft.",
+    "path": "knowledge/problems/auth-session-security.md",
+    "resolved_resources": [
+      {
+        "id": "tech:better-auth",
+        "name": "Better Auth",
+        "kind": "library",
+        "summary": "Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:clerk",
+        "name": "Clerk",
+        "kind": "cloud_service",
+        "summary": "Managed authentication and user-management platform offering drop-in UI components, B2B organizations, MFA, SSO, and Next.js/React/Express SDKs.",
+        "icon_url": "https://media.brand.dev/b20fc2e4-92a5-419d-a9ed-8d0a42878aee.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "resource:owasp-asvs",
+        "name": "OWASP ASVS (Application Security Verification Standard)",
+        "kind": "engineering_resource",
+        "summary": "Authoritative open security verification standard providing testable, tiered (Level 1-3) requirements for web apps, APIs, authentication, session management, and cryptography.",
+        "icon_url": "https://media.brand.dev/db305c95-0dcd-477a-931b-ea85c281232f.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:semgrep",
+        "name": "Semgrep",
+        "kind": "developer_tool",
+        "summary": "Fast polyglot static analysis (SAST) engine supporting lightweight YAML code-pattern rules across 30+ languages for security bug hunting and CI guardrails.",
+        "icon_url": "https://media.brand.dev/2a0272c4-49bc-45ec-abaa-78de402611d2.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:nextjs",
+        "name": "Next.js",
+        "kind": "framework",
+        "summary": "React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers.",
+        "icon_url": "https://media.brand.dev/068dd4f9-083b-4490-b584-a29fa54a79d7.png",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "multi-tenant-rls",
+    "title": "Multi-Tenant Isolation with PostgreSQL Row-Level Security (RLS)",
+    "domain": "data-architecture",
+    "summary": "Prevent cross-tenant data leaks in shared-database B2B SaaS by pairing least-privilege PostgreSQL roles, transaction-scoped SET LOCAL tenant context, and RLS policies.",
+    "symptoms": [
+      "A single missing WHERE tenant_id = ? predicate in an ORM query or raw SQL report exposes another organization's rows.",
+      "Connection poolers in transaction mode leak previous tenant context when SET SESSION is used instead of SET LOCAL.",
+      "Application connects as a table owner or superuser role, silently bypassing all RLS policies."
+    ],
+    "pitfalls": [
+      {
+        "title": "Connecting as table owner or BYPASSRLS role",
+        "detail": "PostgreSQL table owners bypass RLS by default unless FORCE ROW LEVEL SECURITY is enabled, and superusers or roles with BYPASSRLS always bypass RLS."
+      },
+      {
+        "title": "Using SET instead of SET LOCAL with connection poolers",
+        "detail": "In PgBouncer or Supavisor transaction pooling, session-level SET leaks across pooled requests; always bind tenant context inside a transaction via SET LOCAL."
+      },
+      {
+        "title": "Missing WITH CHECK clause on writes",
+        "detail": "A USING policy alone guards reads and updates of existing rows, while INSERT and new UPDATE values require explicit WITH CHECK predicates."
+      },
+      {
+        "title": "Unindexed tenant_id leading columns",
+        "detail": "RLS appends tenant predicates to every query; without composite indexes leading with tenant_id, tables degrade to full sequential scans."
+      }
+    ],
+    "recommended_patterns": [
+      "Run migrations as an admin role and execute application traffic as a dedicated NOBYPASSRLS runtime role that does not own tables.",
+      "Wrap each request query unit in a transaction and execute SELECT set_config('app.tenant_id', $1, true) (is_local = true) before touching tenant tables.",
+      "Use current_setting('app.tenant_id', true) with NULLIF and strict UUID casting so unset tenant context fails closed (returns zero rows) instead of crashing or returning all rows.",
+      "Index every tenant table with composite B-tree indexes starting with tenant_id (e.g. (tenant_id, created_at DESC))."
+    ],
+    "related_resource_ids": [
+      "tech:postgresql",
+      "tech:drizzle-orm",
+      "tech:prisma",
+      "tech:supabase",
+      "resource:owasp-asvs"
+    ],
+    "verification_checklist": [
+      "Verify the runtime DB role has rolsuper = false and rolbypassrls = false in pg_roles.",
+      "Write automated integration tests attempting to read, update, and insert Tenant B rows while authenticated as Tenant A.",
+      "Write a test running a query with no app.tenant_id set and confirm zero rows are returned (fail-closed).",
+      "Inspect EXPLAIN (ANALYZE, BUFFERS) on hot queries to confirm index scans on (tenant_id, ...) rather than sequential scans."
+    ],
+    "sources": [
+      {
+        "label": "PostgreSQL Row Security Policies documentation",
+        "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+      },
+      {
+        "label": "OWASP ASVS Access Control verification requirements",
+        "url": "https://owasp.org/www-project-application-security-verification-standard/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-01",
+    "body": "# Multi-Tenant Isolation with PostgreSQL Row-Level Security (RLS)\n\n## Why application-only filtering fails\nRelying exclusively on `WHERE tenant_id = $1` across every repository method, GraphQL resolver, background worker, and ad-hoc analytics query guarantees an eventual omission. PostgreSQL Row-Level Security (RLS) turns tenant isolation into a database-enforced invariant that acts as defense-in-depth even when application code forgets a filter.\n\n## Canonical SQL setup\n```sql\n-- 1. Create a dedicated non-owner runtime role without BYPASSRLS\nCREATE ROLE app_runtime NOINHERIT LOGIN PASSWORD '...';\n\n-- 2. Enable and force RLS on every tenant-scoped table\nALTER TABLE invoices ENABLE ROW LEVEL SECURITY;\nALTER TABLE invoices FORCE ROW LEVEL SECURITY;\n\n-- 3. Fail-closed policy using transaction-local config\nCREATE POLICY tenant_isolation ON invoices\n  FOR ALL\n  TO app_runtime\n  USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)\n  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);\n\n-- 4. Lead composite indexes with tenant_id\nCREATE INDEX CONCURRENTLY idx_invoices_tenant_created\n  ON invoices (tenant_id, created_at DESC);\n```\n\n## Safe transaction wrapper (Drizzle / node-postgres)\n```ts\nexport async function withTenant<T>(\n  tenantId: string,\n  fn: (tx: DbTransaction) => Promise<T>,\n): Promise<T> {\n  return db.transaction(async (tx) => {\n    await tx.execute(sql`SELECT set_config('app.tenant_id', ${tenantId}, true)`);\n    return fn(tx);\n  });\n}\n```\n\n## Operational trade-offs\n- Background jobs spanning multiple tenants (billing sweeps, admin metrics) should iterate per tenant using `withTenant()` rather than granting the worker `BYPASSRLS`.\n- Always test query plans with realistic multi-tenant row distributions because RLS predicates can disable certain cross-table planner shortcuts if policies invoke volatile functions.",
+    "path": "knowledge/problems/multi-tenant-rls.md",
+    "resolved_resources": [
+      {
+        "id": "tech:postgresql",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:drizzle-orm",
+        "name": "Drizzle ORM",
+        "kind": "library",
+        "summary": "Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility.",
+        "icon_url": "https://media.brand.dev/59f11bd1-f389-4406-a1e6-694c10239977.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:prisma",
+        "name": "Prisma ORM",
+        "kind": "library",
+        "summary": "Schema-first TypeScript ORM featuring declarative Prisma Schema Language, generated type-safe client queries, and automated SQL migrations.",
+        "icon_url": "https://media.brand.dev/e2e36852-a64a-4a4a-a884-41dcdc3ef5cf.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:supabase",
+        "name": "Supabase",
+        "kind": "cloud_service",
+        "summary": "Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object storage, realtime, and Deno edge functions.",
+        "icon_url": "https://media.brand.dev/bb15d3f7-a402-476e-ac4e-bbf0b51f5729.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "resource:owasp-asvs",
+        "name": "OWASP ASVS (Application Security Verification Standard)",
+        "kind": "engineering_resource",
+        "summary": "Authoritative open security verification standard providing testable, tiered (Level 1-3) requirements for web apps, APIs, authentication, session management, and cryptography.",
+        "icon_url": "https://media.brand.dev/db305c95-0dcd-477a-931b-ea85c281232f.svg",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "rag-hybrid-retrieval",
+    "title": "Production Hybrid RAG Retrieval, Chunking & Prompt-Injection Defense",
+    "domain": "ai-engineering",
+    "summary": "Fix low recall and hallucinated answers in RAG pipelines by combining lexical BM25 search with dense vectors via Reciprocal Rank Fusion (RRF), metadata filtering, and eval harnesses.",
+    "symptoms": [
+      "Vector-only search misses exact error codes, SKUs, function names, or acronyms that exist verbatim in the corpus.",
+      "Retrieved chunks cut off headings or tables mid-sentence, causing the LLM to hallucinate missing numbers.",
+      "Untrusted scraped web pages or PDFs inject instructions that hijack agent tool calls."
+    ],
+    "pitfalls": [
+      {
+        "title": "Relying on dense embeddings alone",
+        "detail": "Semantic embeddings compress exact identifiers (like ERR_TLS_CERT_ALTNAME_INVALID or invoice IDs); pairing BM25 full-text search with dense vectors lifts recall sharply."
+      },
+      {
+        "title": "Applying tenant or ACL filters after vector top-K search",
+        "detail": "Post-filtering top-10 vector matches leaks unauthorized documents or returns zero results; enforce hard metadata/tenant pre-filters inside the index query."
+      },
+      {
+        "title": "Blind fixed-character chunking without document context",
+        "detail": "Splitting every 500 characters detaches paragraphs from their document title, section heading, and version metadata."
+      },
+      {
+        "title": "Shipping RAG without an offline retrieval eval set",
+        "detail": "Changing chunk size, embedding model, or reranker without measuring Recall@K and citation faithfulness leads to silent quality regressions."
+      }
+    ],
+    "recommended_patterns": [
+      "Combine lexical BM25 (PostgreSQL tsvector/ParadeDB, Meilisearch, or Qdrant sparse vectors) with dense vector search and merge ranked lists with Reciprocal Rank Fusion (RRF: 1 / (k + rank)).",
+      "Split documents structurally by Markdown/HTML headings and prepend document title + section path + version date to every chunk before embedding.",
+      "Apply hard tenant, permission, and version filters before scoring candidates, and optionally run a cross-encoder reranker on the top 20-50 fused candidates.",
+      "Wrap retrieved context in explicit data delimiters and run deterministic server-side authorization checks on every tool call."
+    ],
+    "related_resource_ids": [
+      "tech:qdrant",
+      "tech:postgresql",
+      "tech:meilisearch",
+      "tech:langfuse",
+      "tech:vercel-ai-sdk",
+      "tech:openai-api",
+      "tech:anthropic-api"
+    ],
+    "verification_checklist": [
+      "Maintain a golden eval dataset of 50+ real user queries (including exact identifiers, multi-hop questions, and unanswerable queries) measuring Recall@5 and MRR.",
+      "Verify cross-tenant ACL isolation by querying with Tenant A credentials against a corpus containing Tenant B documents.",
+      "Test retrieval on an adversarial prompt-injection document embedded in the corpus and confirm no unauthorized tool calls occur.",
+      "Confirm every generated answer cites source chunk IDs and admits uncertainty when retrieval returns no relevant evidence."
+    ],
+    "sources": [
+      {
+        "label": "Qdrant Hybrid Queries and Reciprocal Rank Fusion documentation",
+        "url": "https://qdrant.tech/documentation/concepts/hybrid-queries/"
+      },
+      {
+        "label": "PostgreSQL Full Text Search (tsvector / tsquery) documentation",
+        "url": "https://www.postgresql.org/docs/current/textsearch.html"
+      }
+    ],
+    "last_reviewed_at": "2026-12-01",
+    "body": "# Production Hybrid RAG Retrieval, Chunking & Prompt-Injection Defense\n\n## Why vector-only RAG disappoints in production\nPure dense-embedding search excels at paraphrases (\"how do I speed up cold starts?\") but frequently fails on exact technical literals (\"PostgreSQL error 53300\", `pg_stat_activity`, `v2.106.0`). Combining lexical BM25 with dense vector retrieval via Reciprocal Rank Fusion (RRF) captures both semantic intent and exact-term precision.\n\n## Reciprocal Rank Fusion (RRF) formula\n```ts\nexport function fuseRrf(\n  lexicalIds: string[],\n  vectorIds: string[],\n  k = 60,\n): { id: string; score: number }[] {\n  const scores = new Map<string, number>();\n  const add = (ids: string[]) => {\n    ids.forEach((id, idx) => {\n      scores.set(id, (scores.get(id) ?? 0) + 1 / (k + idx + 1));\n    });\n  };\n  add(lexicalIds);\n  add(vectorIds);\n  return [...scores.entries()]\n    .map(([id, score]) => ({ id, score }))\n    .sort((a, b) => b.score - a.score);\n}\n```\n\n## Context-preserving chunking\nInstead of naive fixed character windows:\n1. Parse Markdown or HTML by heading hierarchy (`H1 > H2 > H3`).\n2. Keep code blocks and Markdown tables intact inside a single chunk whenever possible.\n3. Prefix each chunk with structured provenance: `[Doc: Stripe Webhooks | Section: Signature Verification | Updated: 2026-12-01]`.\n\n## Prompt-injection hygiene\n- Never concatenate raw scraped web pages into the system prompt; place retrieved chunks strictly inside data-delimited user/tool content blocks.\n- Track retrieval latency, top-K scores, and user thumbs-up/down traces in an observability tool such as Langfuse so retrieval failures are separated from generation failures.",
+    "path": "knowledge/problems/rag-hybrid-retrieval.md",
+    "resolved_resources": [
+      {
+        "id": "tech:qdrant",
+        "name": "Qdrant",
+        "kind": "database_engine",
+        "summary": "Open-source Rust vector similarity search engine supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:postgresql",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:meilisearch",
+        "name": "Meilisearch",
+        "kind": "database_engine",
+        "summary": "MIT-licensed Rust full-text and hybrid vector search engine delivering typo-tolerant, faceted, search-as-you-type queries out of the box.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:langfuse",
+        "name": "Langfuse",
+        "kind": "developer_tool",
+        "summary": "Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vercel-ai-sdk",
+        "name": "Vercel AI SDK",
+        "kind": "library",
+        "summary": "Open-source TypeScript toolkit providing a unified provider API for LLM text generation, structured outputs, tool calling, and streaming UI hooks.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openai-api",
+        "name": "OpenAI API",
+        "kind": "cloud_service",
+        "summary": "Hosted multimodal LLM and reasoning model platform offering the Responses API, Structured Outputs, embeddings, audio, and official TypeScript/Python SDKs.",
+        "icon_url": "https://media.brand.dev/f8259c33-850d-47d0-8bcd-6106143f96af.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:anthropic-api",
+        "name": "Anthropic Claude API",
+        "kind": "cloud_service",
+        "summary": "Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration.",
+        "icon_url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+        "icon_mode": "opaque"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "serverless-postgres-pooling",
+    "title": "Connection Pooling & Prepared Statements in Serverless PostgreSQL",
+    "domain": "data-architecture",
+    "summary": "Prevent max_connections exhaustion, prepared-statement errors, and cold-start latency spikes when connecting Vercel, Cloudflare Workers, or AWS Lambda functions to PostgreSQL.",
+    "symptoms": [
+      "Production errors reporting 'FATAL: sorry, too many clients already' or 'remaining connection slots are reserved'.",
+      "Intermittent 'prepared statement s0 already exists' or 'does not exist' errors when routing through PgBouncer or Supavisor.",
+      "High p99 latency caused by repeating TCP + TLS + SCRAM handshakes on every serverless invocation."
+    ],
+    "pitfalls": [
+      {
+        "title": "Opening direct TCP pools inside stateless functions",
+        "detail": "Each concurrent serverless isolate spawns its own connection pool; 200 warm isolates times 10 pooled connections instantly exhausts a standard Postgres instance."
+      },
+      {
+        "title": "Leaving protocol-level prepared statements enabled on incompatible poolers",
+        "detail": "Transaction-mode poolers multiplex clients onto different backend connections between transactions, breaking unnamed or session-scoped prepared statements unless explicitly supported or disabled."
+      },
+      {
+        "title": "Running DDL migrations through a transaction pooler",
+        "detail": "Schema migrations often rely on advisory locks and session-scoped settings that fail or deadlock under transaction pooling; always use a direct session URL for migrations."
+      }
+    ],
+    "recommended_patterns": [
+      "Separate DATABASE_URL (pooled transaction endpoint for runtime queries) from DIRECT_DATABASE_URL (direct/session endpoint strictly for migrations and CLI maintenance).",
+      "Keep per-isolate pool max very small (1 to 3 connections) in serverless Node runtimes, or use an HTTP/WebSocket serverless driver on edge isolates.",
+      "Disable client prepared statements (`prepare: false` in postgres.js / `?pgbouncer=true` in Prisma) when connecting through transaction-mode poolers that do not support protocol-level statement tracking.",
+      "Configure explicit connect_timeout, idle_timeout, and statement_timeout budgets so wedged queries never starve the pool."
+    ],
+    "related_resource_ids": [
+      "tech:postgresql",
+      "tech:supabase",
+      "tech:drizzle-orm",
+      "tech:prisma",
+      "tech:cloudflare-workers"
+    ],
+    "verification_checklist": [
+      "Confirm runtime deploys use the pooled connection string while CI migrations use DIRECT_DATABASE_URL.",
+      "Load-test concurrent serverless requests (50-200 parallel requests) and monitor pg_stat_activity connection counts.",
+      "Verify statement_timeout and idle_in_transaction_session_timeout are configured on the application role.",
+      "Confirm zero 'prepared statement already exists' errors across repeated warm invocations."
+    ],
+    "sources": [
+      {
+        "label": "PostgreSQL Server Configuration: Connections and Authentication",
+        "url": "https://www.postgresql.org/docs/current/runtime-config-connection.html"
+      },
+      {
+        "label": "Supabase Connecting to Postgres (Transaction vs Session Pooler)",
+        "url": "https://supabase.com/docs/guides/database/connecting-to-postgres"
+      }
+    ],
+    "last_reviewed_at": "2026-12-01",
+    "body": "# Connection Pooling & Prepared Statements in Serverless PostgreSQL\n\n## Why serverless breaks classic database pools\nTraditional long-lived backend servers hold a fixed pool (for example, 20 connections per instance across 4 instances = 80 connections). Serverless functions scale horizontally per concurrent request and freeze or evict isolates unpredictably, turning naive per-process pools into connection storms that crash PostgreSQL under modest traffic spikes.\n\n## Dual connection URL pattern\nAlways configure two environment variables:\n- `DATABASE_URL`: Transaction-mode pooler (port `6543` on Supavisor, PgBouncer, or RDS Proxy) for all application requests.\n- `DIRECT_DATABASE_URL`: Direct PostgreSQL or session-mode endpoint (port `5432`) used exclusively by `drizzle-kit migrate` or `prisma migrate deploy` in CI.\n\n## Safe Drizzle + `postgres.js` configuration\n```ts\nimport postgres from \"postgres\";\nimport { drizzle } from \"drizzle-orm/postgres-js\";\n\nconst client = postgres(process.env.DATABASE_URL!, {\n  prepare: false, // Required for transaction-mode poolers\n  max: 1, // Keep low inside short-lived serverless functions\n  idle_timeout: 20,\n  connect_timeout: 10,\n});\n\nexport const db = drizzle(client);\n```\n\n## Guardrails on PostgreSQL itself\n```sql\nALTER ROLE app_runtime SET statement_timeout = '15s';\nALTER ROLE app_runtime SET idle_in_transaction_session_timeout = '30s';\n```\nThese role-level timeouts prevent a single abandoned serverless invocation from holding a pooled backend slot open indefinitely.",
+    "path": "knowledge/problems/serverless-postgres-pooling.md",
+    "resolved_resources": [
+      {
+        "id": "tech:postgresql",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:supabase",
+        "name": "Supabase",
+        "kind": "cloud_service",
+        "summary": "Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object storage, realtime, and Deno edge functions.",
+        "icon_url": "https://media.brand.dev/bb15d3f7-a402-476e-ac4e-bbf0b51f5729.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:drizzle-orm",
+        "name": "Drizzle ORM",
+        "kind": "library",
+        "summary": "Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility.",
+        "icon_url": "https://media.brand.dev/59f11bd1-f389-4406-a1e6-694c10239977.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:prisma",
+        "name": "Prisma ORM",
+        "kind": "library",
+        "summary": "Schema-first TypeScript ORM featuring declarative Prisma Schema Language, generated type-safe client queries, and automated SQL migrations.",
+        "icon_url": "https://media.brand.dev/e2e36852-a64a-4a4a-a884-41dcdc3ef5cf.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:cloudflare-workers",
+        "name": "Cloudflare Workers",
+        "kind": "cloud_service",
+        "summary": "Globally distributed V8 isolate serverless compute platform running TypeScript, JavaScript, Python, and WebAssembly across Cloudflare's edge network.",
+        "icon_url": "https://media.brand.dev/f8704dcb-de29-4517-b2ca-a6a6122fa79d.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "stripe-webhook-idempotency",
+    "title": "Idempotent Stripe Billing & Webhook Processing",
+    "domain": "payments-reliability",
+    "summary": "Build crash-safe, duplicate-proof Stripe webhook handlers using raw-body HMAC verification, database event deduplication, and decoupled durable state updates.",
+    "symptoms": [
+      "Duplicate customer emails, double credit grants, or conflicting subscription statuses when Stripe retries a webhook.",
+      "Webhook signature verification fails in Next.js, Fastify, or Express because JSON body-parsing middleware altered raw bytes.",
+      "Out-of-order events (for example, invoice.paid arriving before customer.subscription.created) leave subscription rows stale."
+    ],
+    "pitfalls": [
+      {
+        "title": "Parsing JSON before verifying Stripe-Signature",
+        "detail": "HMAC verification requires the exact raw UTF-8 request bytes; running express.json() or req.json() first breaks constructEvent()."
+      },
+      {
+        "title": "Trusting webhook delivery to happen once and in order",
+        "detail": "Stripe explicitly guarantees at-least-once delivery and does not guarantee strict event ordering; handlers must be idempotent and state-reconciling."
+      },
+      {
+        "title": "Doing slow external work before returning HTTP 200",
+        "detail": "Sending emails, calling third-party APIs, or running heavy reports inline causes webhook timeouts, triggering retry storms."
+      },
+      {
+        "title": "Trusting redirect query strings on Checkout success pages",
+        "detail": "Never activate paid access from a client-side redirect URL alone; treat signed webhooks (or server-side Stripe API retrieval) as the source of truth."
+      }
+    ],
+    "recommended_patterns": [
+      "Verify the raw request body with stripe.webhooks.constructEvent(rawBody, sig, STRIPE_WEBHOOK_SECRET) before touching any business logic.",
+      "Persist event.id into a processed_webhook_events table with a PRIMARY KEY constraint inside the same database transaction as the state mutation (ON CONFLICT DO NOTHING).",
+      "Design updates as state convergence (fetch or upsert the canonical subscription object keyed by stripe_subscription_id and compare event.created timestamps) rather than blind counters.",
+      "Pass deterministic Idempotency-Key headers on all outbound Stripe mutation calls (checkout sessions, refunds, transfers)."
+    ],
+    "related_resource_ids": [
+      "tech:stripe-node",
+      "tech:postgresql",
+      "tech:nextjs",
+      "tech:temporal",
+      "tech:resend"
+    ],
+    "verification_checklist": [
+      "Replay the exact same Stripe webhook event payload 3 times via Stripe CLI and confirm zero duplicate credits or side effects.",
+      "Send a tampered payload or invalid Stripe-Signature header and verify the route returns HTTP 400 immediately.",
+      "Confirm webhook response latency stays under 500ms by offloading email/provisioning work to a durable queue.",
+      "Verify outbound Stripe charge/refund calls attach deterministic idempotency keys."
+    ],
+    "sources": [
+      {
+        "label": "Stripe Webhooks best practices and signature verification",
+        "url": "https://docs.stripe.com/webhooks"
+      },
+      {
+        "label": "Stripe API Idempotent Requests guide",
+        "url": "https://docs.stripe.com/api/idempotent_requests"
+      }
+    ],
+    "last_reviewed_at": "2026-12-01",
+    "body": "# Idempotent Stripe Billing & Webhook Processing\n\n## Core invariant\nEvery Stripe webhook can arrive twice, arrive late, or arrive out of order. A production billing handler must verify the raw HMAC signature, deduplicate `event.id` atomically in PostgreSQL, and reconcile canonical subscription state without blocking the HTTP response on slow downstream APIs.\n\n## Transactional deduplication schema\n```sql\nCREATE TABLE processed_webhook_events (\n  event_id TEXT PRIMARY KEY,\n  event_type TEXT NOT NULL,\n  processed_at TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n```\n\n## Raw-body route handler (Next.js App Router)\n```ts\nimport Stripe from \"stripe\";\n\nconst stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);\n\nexport async function POST(req: Request): Promise<Response> {\n  const rawBody = await req.text(); // Must stay raw for HMAC check\n  const sig = req.headers.get(\"stripe-signature\");\n  if (!sig) return new Response(\"Missing signature\", { status: 400 });\n\n  let event: Stripe.Event;\n  try {\n    event = stripe.webhooks.constructEvent(rawBody, sig, process.env.STRIPE_WEBHOOK_SECRET!);\n  } catch {\n    return new Response(\"Invalid signature\", { status: 400 });\n  }\n\n  await db.transaction(async (tx) => {\n    const inserted = await tx.execute(sql`\n      INSERT INTO processed_webhook_events (event_id, event_type)\n      VALUES (${event.id}, ${event.type})\n      ON CONFLICT (event_id) DO NOTHING\n      RETURNING event_id\n    `);\n    if (inserted.length === 0) return; // Already processed safely\n    await applyBillingEvent(tx, event);\n  });\n\n  return Response.json({ received: true });\n}\n```\n\n## Handling out-of-order events\nInstead of incrementing balances blindly on `invoice.paid`, store the authoritative Stripe subscription status, `current_period_end`, and `last_event_created` timestamp, or call `stripe.subscriptions.retrieve(subId)` when reconciling ambiguous state transitions.",
+    "path": "knowledge/problems/stripe-webhook-idempotency.md",
+    "resolved_resources": [
+      {
+        "id": "tech:stripe-node",
+        "name": "Stripe Node SDK",
+        "kind": "library",
+        "summary": "Official TypeScript and Node.js SDK for the Stripe payments, subscriptions, Checkout, Billing, Connect, and webhook verification APIs.",
+        "icon_url": "https://media.brand.dev/e771957c-f997-45f8-9bbb-7705933d17eb.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:postgresql",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:nextjs",
+        "name": "Next.js",
+        "kind": "framework",
+        "summary": "React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers.",
+        "icon_url": "https://media.brand.dev/068dd4f9-083b-4490-b584-a29fa54a79d7.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:temporal",
+        "name": "Temporal",
+        "kind": "framework",
+        "summary": "Open-source durable execution platform and workflow framework that preserves long-running application state across crashes, retries, and deployments.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:resend",
+        "name": "Resend",
+        "kind": "cloud_service",
+        "summary": "Developer-focused transactional and broadcast email delivery API with TypeScript/React Email templates, webhooks, and domain DKIM/SPF verification.",
+        "icon_url": "https://media.brand.dev/000a34d4-2bb5-4ee0-944f-66a4ecef05b1.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "zero-downtime-migrations",
+    "title": "Zero-Downtime Expand-and-Contract Database Migrations",
+    "domain": "database-operations",
+    "summary": "Roll out SQL schema changes on live production databases without locking traffic or breaking in-flight rolling application deployments.",
+    "symptoms": [
+      "A simple ALTER TABLE or CREATE INDEX blocks all reads and writes on a hot table, triggering cascading 504 timeouts.",
+      "Rolling deployments crash for 30-120 seconds because older app pods query a column that the migration already renamed or dropped.",
+      "A migration waits behind a long-running analytics query and queues every subsequent production query behind its ACCESS EXCLUSIVE lock."
+    ],
+    "pitfalls": [
+      {
+        "title": "Running CREATE INDEX without CONCURRENTLY",
+        "detail": "Standard CREATE INDEX acquires a SHARE lock that blocks all INSERT, UPDATE, and DELETE statements on the table for the entire index build."
+      },
+      {
+        "title": "Renaming or dropping columns in the same deploy as application code",
+        "detail": "During rolling deployments, old (N-1) and new (N) application code run simultaneously against the same database schema."
+      },
+      {
+        "title": "Omitting lock_timeout on DDL statements",
+        "detail": "Even a fast metadata-only ALTER TABLE queues behind an open transaction and blocks every new query behind it unless lock_timeout fails fast and retries."
+      },
+      {
+        "title": "Backfilling millions of rows in one giant transaction",
+        "detail": "Single-transaction backfills create massive WAL spikes, dead tuple bloat, replication lag, and long-held row locks."
+      }
+    ],
+    "recommended_patterns": [
+      "Follow the 3-phase Expand, Migrate/Backfill, Contract sequence across separate deployments: add nullable columns first, dual-write and backfill in small batches, then drop legacy columns only after all old code is gone.",
+      "Set SET lock_timeout = '2s' and retry failed DDL migrations rather than queueing production traffic indefinitely.",
+      "Always build indexes with CREATE INDEX CONCURRENTLY (outside a transaction block) and add constraints using NOT VALID followed by VALIDATE CONSTRAINT.",
+      "Run batched backfills (1,000-5,000 rows per transaction with short pauses) keyed by primary key range rather than OFFSET."
+    ],
+    "related_resource_ids": [
+      "tech:postgresql",
+      "tech:drizzle-orm",
+      "tech:prisma",
+      "tech:github-actions"
+    ],
+    "verification_checklist": [
+      "Verify every DDL migration file sets a short lock_timeout (for example 2s-5s) and avoids destructive drops in the same release as code changes.",
+      "Confirm all new indexes on live tables use CREATE INDEX CONCURRENTLY.",
+      "Test the migration against a production-sized staging snapshot and check lock types in pg_locks.",
+      "Confirm rollback safety: ensure code version N-1 still boots and serves traffic after running the expand migration."
+    ],
+    "sources": [
+      {
+        "label": "PostgreSQL Explicit Locking & Concurrency Control",
+        "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
+      },
+      {
+        "label": "PostgreSQL CREATE INDEX CONCURRENTLY reference",
+        "url": "https://www.postgresql.org/docs/current/sql-createindex.html"
+      }
+    ],
+    "last_reviewed_at": "2026-12-01",
+    "body": "# Zero-Downtime Expand-and-Contract Database Migrations\n\n## The lock-queue trap\nIn PostgreSQL, a brief `ALTER TABLE` needs an `ACCESS EXCLUSIVE` lock. If a slow report query is currently holding a read lock (`ACCESS SHARE`), the `ALTER TABLE` waits in line, and **every new `SELECT`, `INSERT`, and `UPDATE` queues behind the waiting `ALTER TABLE`**, causing an immediate site-wide outage even if the DDL itself would take 5 milliseconds.\n\n## Safe DDL patterns\n```sql\n-- 1. Always bound lock wait time so DDL fails fast instead of queueing traffic\nSET lock_timeout = '2s';\n\n-- 2. Add NOT NULL or CHECK constraints without blocking writes\nALTER TABLE orders\n  ADD CONSTRAINT orders_total_nonnegative CHECK (total_cents >= 0) NOT VALID;\n\nALTER TABLE orders\n  VALIDATE CONSTRAINT orders_total_nonnegative;\n\n-- 3. Build indexes without blocking writes (must run outside BEGIN/COMMIT)\nCREATE INDEX CONCURRENTLY IF NOT EXISTS idx_orders_org_status\n  ON orders (organization_id, status);\n```\n\n## Three-release Expand-and-Contract workflow\n1. **Release 1 (Expand):** Add the new nullable column (`new_email`) and deploy code that writes both `old_email` and `new_email` while reading `COALESCE(new_email, old_email)`.\n2. **Release 2 (Backfill & Switch):** Run a throttled keyset-paginated backfill script (`WHERE id > $cursor LIMIT 2000`), add `NOT VALID` + `VALIDATE CONSTRAINT`, and switch reads strictly to `new_email`.\n3. **Release 3 (Contract):** Once 100% of running pods no longer reference `old_email`, drop the obsolete column in a separate migration.",
+    "path": "knowledge/problems/zero-downtime-migrations.md",
+    "resolved_resources": [
+      {
+        "id": "tech:postgresql",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:drizzle-orm",
+        "name": "Drizzle ORM",
+        "kind": "library",
+        "summary": "Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility.",
+        "icon_url": "https://media.brand.dev/59f11bd1-f389-4406-a1e6-694c10239977.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:prisma",
+        "name": "Prisma ORM",
+        "kind": "library",
+        "summary": "Schema-first TypeScript ORM featuring declarative Prisma Schema Language, generated type-safe client queries, and automated SQL migrations.",
+        "icon_url": "https://media.brand.dev/e2e36852-a64a-4a4a-a884-41dcdc3ef5cf.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:github-actions",
+        "name": "GitHub Actions",
+        "kind": "cloud_service",
+        "summary": "Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners.",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "icon_mode": "dark"
+      }
+    ]
+  }
+]

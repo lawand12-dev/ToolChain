@@ -41,12 +41,19 @@ const MCP_TOOLS = [
     purpose:
       "Deterministic, zero-LLM project preparation blueprint across architecture layers, skills, MCP servers, and open decisions.",
   },
+  {
+    name: "get_playbook",
+    args: '{ "slug": "multi-tenant-rls" }',
+    purpose:
+      "Fetch canonical engineering problem playbooks (pitfalls, SQL/code patterns, and checklists) before choosing libraries.",
+  },
 ];
 
 const STATIC_EXPORTS = [
   { path: "/api/mcp", desc: "Streamable HTTP MCP endpoint (GET metadata, POST JSON-RPC)" },
   { path: "/server.json", desc: "Official MCP Registry server discovery card" },
   { path: "/llms.txt", desc: "AnswerDotAI llms.txt compact index for agents and crawlers" },
+  { path: "/sitemap.xml", desc: "Pre-rendered XML sitemap for all routes and resource profiles" },
   { path: "/catalog.json", desc: "Normalized v2.0.0 catalog JSON array" },
   { path: "/indexes/catalog-index.json", desc: "Layer 1 compact discovery index" },
   {
@@ -54,6 +61,7 @@ const STATIC_EXPORTS = [
     desc: "9-category / 60-subcategory taxonomy with live counts",
   },
   { path: "/indexes/collections.json", desc: "Hydrated reference stacks and workflow kits" },
+  { path: "/indexes/playbooks.json", desc: "Canonical engineering problem playbooks index" },
   { path: "/indexes/relationships.json", desc: "Outgoing and incoming compatibility edge graph" },
   {
     path: "/downloads/latest/catalog.sqlite",

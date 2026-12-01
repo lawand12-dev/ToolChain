@@ -364,6 +364,8 @@ export type CatalogRecord = Resource & {
   _body?: string;
   _sections?: { name: string; file: string; body: string }[];
   _sections_count?: number;
+  _icon_url?: string | null;
+  _icon_mode?: "light" | "dark" | "opaque" | null;
   _form?: "single-file" | "folder";
   _kind_dir?: string;
   _slug?: string;
@@ -426,4 +428,34 @@ export type RedirectEntry = {
 export type RedirectsRegistry = {
   schema_version: string;
   redirects: RedirectEntry[];
+};
+
+export type PlaybookPitfall = {
+  title: string;
+  detail: string;
+};
+
+export type PlaybookSource = {
+  label: string;
+  url: string;
+};
+
+export type PlaybookManifest = {
+  schema_version: string;
+  slug: string;
+  title: string;
+  domain: string;
+  summary: string;
+  symptoms: string[];
+  pitfalls: PlaybookPitfall[];
+  recommended_patterns: string[];
+  related_resource_ids: string[];
+  verification_checklist: string[];
+  sources: PlaybookSource[];
+  last_reviewed_at: string;
+};
+
+export type PlaybookRecord = PlaybookManifest & {
+  body: string;
+  path: string;
 };

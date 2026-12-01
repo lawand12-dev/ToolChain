@@ -9,6 +9,7 @@ import { makeTestRecord } from "@toolchain/catalog-core";
 import {
   FTS_POPULATE_SQL,
   insertsForCollections,
+  insertsForPlaybooks,
   insertsForRecord,
   insertsForRedirects,
   insertsForTaxonomy,
@@ -18,10 +19,12 @@ import {
   allRecords,
   getCollection,
   getCompatibilityEdges,
+  getPlaybook,
   getResource,
   getSections,
   getVersionSnapshot,
   listCollections,
+  listPlaybooks,
   listTaxonomy,
   resolveRedirectId,
   searchCatalog,
@@ -112,6 +115,26 @@ function memDb() {
   ])) {
     db.exec(s);
   }
+  for (const s of insertsForPlaybooks([
+    {
+      schema_version: "1.0.0",
+      slug: "rls-guide",
+      title: "Multi-Tenant RLS Guide",
+      domain: "data-architecture",
+      summary: "Safe multi-tenant PostgreSQL RLS isolation guide.",
+      symptoms: ["Cross-tenant leak"],
+      pitfalls: [{ title: "BYPASSRLS", detail: "Do not connect as superuser." }],
+      recommended_patterns: ["Use SET LOCAL"],
+      related_resource_ids: ["tech:alpha"],
+      verification_checklist: ["Test Tenant A vs Tenant B"],
+      sources: [{ label: "Docs", url: "https://example.org/rls" }],
+      last_reviewed_at: "2026-12-01",
+      body: "# RLS",
+      path: "knowledge/problems/rls-guide.md",
+    },
+  ])) {
+    db.exec(s);
+  }
   db.exec("COMMIT");
   db.exec(FTS_POPULATE_SQL);
   return db;
@@ -163,6 +186,9 @@ describe("store", () => {
     expect(listCollections({ db }).length).toBe(1);
     expect(getCollection({ db }, "test-kit")?.title).toBe("Test Kit");
     expect(getCollection({ db }, "missing")).toBeNull();
+    expect(listPlaybooks({ db }).length).toBe(1);
+    expect(getPlaybook({ db }, "rls-guide")?.title).toBe("Multi-Tenant RLS Guide");
+    expect(getPlaybook({ db }, "missing")).toBeNull();
     db.close();
   });
 
@@ -174,6 +200,8 @@ describe("store", () => {
     expect(listTaxonomy({ db })).toEqual([]);
     expect(listCollections({ db })).toEqual([]);
     expect(getCollection({ db }, "any")).toBeNull();
+    expect(listPlaybooks({ db })).toEqual([]);
+    expect(getPlaybook({ db }, "any")).toBeNull();
     db.close();
   });
 });

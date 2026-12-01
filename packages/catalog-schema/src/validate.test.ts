@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateResource } from "./validate";
+import { validatePlaybook, validateResource } from "./validate";
 
 const minimalValid = {
   schema_version: "1.0.0",
@@ -51,5 +51,26 @@ describe("validateResource", () => {
   it("accepts api block", () => {
     const r = validateResource({ ...minimalValid, api: { authentication: ["none"] } });
     expect(r.valid).toBe(true);
+  });
+});
+
+describe("validatePlaybook", () => {
+  it("accepts a valid playbook manifest and rejects missing fields", () => {
+    const ok = validatePlaybook({
+      schema_version: "1.0.0",
+      slug: "multi-tenant-rls",
+      title: "Multi-Tenant Isolation with RLS",
+      domain: "data-architecture",
+      summary: "Prevent cross-tenant leaks in PostgreSQL using RLS and SET LOCAL.",
+      symptoms: ["Cross-tenant row leaks"],
+      pitfalls: [{ title: "BYPASSRLS", detail: "Table owners bypass RLS unless forced." }],
+      recommended_patterns: ["Wrap queries in SET LOCAL transactions."],
+      related_resource_ids: ["tech:postgresql"],
+      verification_checklist: ["Verify non-owner runtime role."],
+      sources: [{ label: "PostgreSQL Docs", url: "https://www.postgresql.org/docs/" }],
+      last_reviewed_at: "2026-12-01",
+    });
+    expect(ok.valid).toBe(true);
+    expect(validatePlaybook({ slug: "bad" }).valid).toBe(false);
   });
 });

@@ -1,6 +1,7 @@
 import type {
   CatalogRecord,
   CollectionManifest,
+  PlaybookRecord,
   RedirectEntry,
   TaxonomyCategory,
 } from "@toolchain/catalog-schema";
@@ -88,6 +89,14 @@ CREATE TABLE IF NOT EXISTS version_snapshots (
   last_verified_at TEXT NOT NULL,
   body TEXT NOT NULL,
   PRIMARY KEY (resource_id, applies_to_major)
+);
+
+CREATE TABLE IF NOT EXISTS playbooks (
+  slug TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  domain TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  json TEXT NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_categories ON categories(category);
@@ -223,6 +232,19 @@ export function insertsForTaxonomy(categories: TaxonomyCategory[]): string[] {
         sqlString(cat.label),
         sqlString(cat.description),
         sqlString(JSON.stringify(cat)),
+      ].join(", ")});`,
+  );
+}
+
+export function insertsForPlaybooks(playbooks: PlaybookRecord[]): string[] {
+  return playbooks.map(
+    (pb) =>
+      `INSERT INTO playbooks (slug, title, domain, summary, json) VALUES (${[
+        sqlString(pb.slug),
+        sqlString(pb.title),
+        sqlString(pb.domain),
+        sqlString(pb.summary),
+        sqlString(JSON.stringify(pb)),
       ].join(", ")});`,
   );
 }

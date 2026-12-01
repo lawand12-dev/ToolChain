@@ -2,6 +2,7 @@
 /** `catalog` CLI v2.0.0. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { join } from "node:path";
 import {
   checkVersionStatus,
   compareResources,
@@ -17,14 +18,23 @@ import {
   searchCatalog,
   getResource as storeGet,
   getCollection as storeGetCollection,
+  getPlaybook as storeGetPlaybook,
   listCollections as storeListCollections,
+  listPlaybooks as storeListPlaybooks,
   listTaxonomy as storeListTaxonomy,
 } from "@toolchain/catalog-store-sqlite";
 import { Command } from "commander";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, saveChoice } from "./choices";
 
-const DB = process.env["CATALOG_DB"] ?? "generated/catalog.sqlite";
+function resolveDbPath(): string {
+  if (process.env["CATALOG_DB"]) return process.env["CATALOG_DB"];
+  if (existsSync("generated/catalog.sqlite")) return "generated/catalog.sqlite";
+  if (typeof __dirname === "string") return join(__dirname, "catalog.sqlite");
+  return "generated/catalog.sqlite";
+}
+
+const DB = resolveDbPath();
 
 function db(): CatalogDb {
   if (!existsSync(DB)) {
@@ -295,6 +305,29 @@ program
     }
     const col = storeGetCollection(c, slug);
     out(col ? JSON.stringify(col, null, 2) : `collection not found: ${slug}`);
+    c.db.close();
+  });
+
+program
+  .command("playbooks")
+  .alias("problems")
+  .description("List engineering problem playbooks or inspect one playbook by slug")
+  .argument("[slug]")
+  .action((slug?: string) => {
+    const c = db();
+    if (!slug) {
+      out(JSON.stringify(storeListPlaybooks(c), null, 2));
+      c.db.close();
+      return;
+    }
+    const pb = storeGetPlaybook(c, slug);
+    if (!pb) {
+      out(`playbook not found: ${slug}`);
+      c.db.close();
+      process.exitCode = 1;
+      return;
+    }
+    out(JSON.stringify(pb, null, 2));
     c.db.close();
   });
 

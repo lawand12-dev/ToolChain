@@ -19,6 +19,19 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 | [Ghostty](./terminal-shells/ghostty.md) | `tech:ghostty` | `developer_tool` | `1.4.0` | `MIT` | active (verified) | GPU-accelerated, native-UI cross-platform terminal emulator written in Zig with standards-compliant VT handling, Kitty graphics protocol, and zero-config defaults. |
 | [ripgrep](./terminal-shells/ripgrep.md) | `tech:ripgrep` | `developer_tool` | `16.0.0` | `MIT` | active (verified) | Line-oriented Rust regex search CLI (rg) that recursively searches repositories while respecting .gitignore rules and skipping binary or hidden files by default. |
 
+## Git & Code Review (`git-code-review/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [GitHub CLI (gh)](./git-code-review/gh-cli.md) | `tech:gh-cli` | `developer_tool` | `2.106.0` | `MIT` | active (verified) | Official MIT-licensed command-line client for GitHub enabling pull request reviews, Actions workflow inspection, releases, and API scripting directly from the terminal. |
+| [Jujutsu (jj)](./git-code-review/jujutsu.md) | `tech:jujutsu` | `developer_tool` | `0.47.1` | `Apache-2.0` | active (verified) | Git-compatible next-generation version control system written in Rust featuring automatic working-copy snapshots, first-class conflicts, stacked diffs, and full operation undo. |
+
+## Debugging & Profiling (`debugging-profiling/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Chrome DevTools & DevTools Protocol (CDP)](./debugging-profiling/chrome-devtools.md) | `tech:chrome-devtools` | `developer_tool` | `evergreen` | `BSD-3-Clause` | active (verified) | Built-in Chromium browser inspection, network waterfall, memory heap profiling, Core Web Vitals performance tracing, and programmatic DevTools Protocol suite. |
+
 ## Documentation Authoring (`docs-authoring/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |

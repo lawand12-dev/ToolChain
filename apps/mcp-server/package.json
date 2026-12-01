@@ -1,37 +1,58 @@
 {
   "name": "@toolchain/mcp-server",
   "private": false,
-  "description": "Read-only MCP server over local stdio for the catalog.",
-  "version": "0.1.0",
+  "description": "Read-only evidence-first ToolChain engineering knowledge catalog & problem playbook MCP server (stdio + bundled SQLite snapshot).",
+  "version": "2.1.0",
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lawand12-dev/ToolChain.git",
+    "directory": "apps/mcp-server"
+  },
+  "homepage": "https://toolchain.run/docs",
+  "bugs": {
+    "url": "https://github.com/lawand12-dev/ToolChain/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "toolchain",
+    "engineering-catalog",
+    "developer-tools",
+    "playbooks"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/index.js && esbuild src/http.ts --bundle --platform=node --format=esm --target=node22 --minify --external:@modelcontextprotocol/sdk --external:zod --outfile=../../api/_mcp-bundle.mjs",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/index.js && esbuild src/http.ts --bundle --platform=node --format=esm --target=node22 --minify --external:@modelcontextprotocol/sdk --external:zod --outfile=../../api/_mcp-bundle.mjs && node -e \"const fs=require('node:fs');if(fs.existsSync('../../generated/catalog.sqlite'))fs.copyFileSync('../../generated/catalog.sqlite','dist/catalog.sqlite');\"",
     "start": "node dist/index.js",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
+  "dependencies": {},
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@toolchain/catalog-core": "*",
     "@toolchain/catalog-schema": "*",
     "@toolchain/catalog-store-sqlite": "*",
-    "@modelcontextprotocol/sdk": "^1.32.2",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
     "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
   },
   "bin": {
+    "toolchain-mcp": "dist/index.js",
     "toolchain-catalog": "dist/index.js"
   },
   "main": "dist/index.js",
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "publishConfig": {
     "access": "public"

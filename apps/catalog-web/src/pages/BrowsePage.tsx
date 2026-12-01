@@ -3,6 +3,7 @@ import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema/kinds";
 import { Button } from "@toolchain/catalog-ui";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
+import { ResourceIcon } from "../components/ResourceIcon";
 import { StatusBadge } from "../components/StatusBadge";
 import type { CategoriesIndexPayload } from "../data";
 import {
@@ -383,6 +384,12 @@ export function BrowsePage() {
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                   <div className="min-w-0 space-y-2">
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                      <ResourceIcon
+                        name={r.name}
+                        iconUrl={r._icon_url}
+                        iconMode={r._icon_mode}
+                        size="sm"
+                      />
                       <Link
                         to={`/resources/${encodeURIComponent(r.id)}`}
                         className="text-base font-semibold text-[var(--color-action)] hover:underline"

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
+import { ResourceIcon } from "../components/ResourceIcon";
 import type { HydratedCollection } from "../data";
 import { fetchCollectionsIndex, formatKindLabel } from "../data";
 
@@ -147,13 +148,21 @@ export function CollectionsPage() {
                     key={m.id}
                     className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-3.5"
                   >
-                    <div className="flex items-baseline justify-between gap-2">
-                      <Link
-                        to={`/resources/${encodeURIComponent(m.id)}`}
-                        className="text-sm font-semibold text-[var(--color-action)] hover:underline"
-                      >
-                        {m.name ?? m.id}
-                      </Link>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <ResourceIcon
+                          name={m.name ?? m.id}
+                          iconUrl={m.icon_url}
+                          iconMode={m.icon_mode}
+                          size="sm"
+                        />
+                        <Link
+                          to={`/resources/${encodeURIComponent(m.id)}`}
+                          className="truncate text-sm font-semibold text-[var(--color-action)] hover:underline"
+                        >
+                          {m.name ?? m.id}
+                        </Link>
+                      </div>
                       {m.kind && (
                         <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
                           {formatKindLabel(m.kind)}

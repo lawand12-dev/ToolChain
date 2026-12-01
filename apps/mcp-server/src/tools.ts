@@ -14,8 +14,10 @@ import {
   resolveRedirectId,
   searchCatalog,
   getCollection as storeGetCollection,
+  getPlaybook as storeGetPlaybook,
   getResource as storeGetResource,
   listCollections as storeListCollections,
+  listPlaybooks as storeListPlaybooks,
   listTaxonomy as storeListTaxonomy,
 } from "@toolchain/catalog-store-sqlite";
 
@@ -281,4 +283,55 @@ export function prepareProjectBlueprintTool(c: CatalogDb, request: BlueprintRequ
   const records = allRecords(c);
   const collections = storeListCollections(c);
   return prepareProjectBlueprint(records, collections, request);
+}
+
+/** List engineering problem playbooks or retrieve a specific playbook by slug or keyword query. */
+export function getPlaybookTool(c: CatalogDb, opts: { slug?: string; query?: string } = {}) {
+  if (opts.slug) {
+    const pb = storeGetPlaybook(c, opts.slug);
+    if (!pb)
+      return { found: false as const, slug: opts.slug, error: `playbook not found: ${opts.slug}` };
+    const related_resources = pb.related_resource_ids.map((rid) => {
+      const rec = storeGetResource(c, rid);
+      return {
+        id: rid,
+        name: rec?.name ?? null,
+        kind: rec?.kind ?? null,
+        latest_stable: rec?.versions?.latest_stable ?? null,
+      };
+    });
+    return { found: true as const, playbook: { ...pb, related_resources } };
+  }
+
+  let list = storeListPlaybooks(c);
+  if (opts.query?.trim()) {
+    const q = opts.query.trim().toLowerCase();
+    const tokens = q.split(/\s+/).filter(Boolean);
+    list = list.filter((pb) => {
+      const hay = [
+        pb.slug,
+        pb.title,
+        pb.domain,
+        pb.summary,
+        ...pb.symptoms,
+        ...pb.pitfalls.map((p) => `${p.title} ${p.detail}`),
+        ...pb.related_resource_ids,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return tokens.every((t) => hay.includes(t));
+    });
+  }
+  return {
+    total: list.length,
+    playbooks: list.map((pb) => ({
+      slug: pb.slug,
+      title: pb.title,
+      domain: pb.domain,
+      summary: pb.summary,
+      pitfall_count: pb.pitfalls.length,
+      related_resource_ids: pb.related_resource_ids,
+      last_reviewed_at: pb.last_reviewed_at,
+    })),
+  };
 }
