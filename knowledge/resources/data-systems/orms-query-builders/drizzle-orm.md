@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:drizzle-orm
-record_revision: 2
+record_revision: 3
 kind: library
 name: Drizzle ORM
 aliases:
@@ -60,7 +60,7 @@ verification:
   review_interval_days: 90
 versions:
   scheme: semver
-  latest_stable: 0.x
+  latest_stable: 0.45.4
   lts: null
   tracked_majors: []
 fit:

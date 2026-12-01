@@ -1,8 +1,16 @@
 {
-  "generated_at": "2026-12-01T10:11:05.044Z",
+  "generated_at": "2026-12-01T10:33:59.502Z",
   "recently_verified": [
     {
+      "id": "mcp:microsoft-playwright",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "mcp:upstash-context7",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "resource:mcp-specification",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -18,7 +26,27 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:astro-starlight",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:better-auth",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:biome",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:bun",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:context-dev",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:docker",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -30,7 +58,15 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:hono",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:nextjs",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:ollama",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -38,7 +74,19 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:prisma",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:qdrant",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:rust",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:sqlite",
       "last_verified_at": "2026-12-01"
     },
     {
@@ -46,7 +94,15 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:vite",
+      "last_verified_at": "2026-12-01"
+    },
+    {
       "id": "tech:vitest",
+      "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:zed",
       "last_verified_at": "2026-12-01"
     }
   ],

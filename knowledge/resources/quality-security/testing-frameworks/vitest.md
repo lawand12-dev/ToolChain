@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:vitest
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Vitest
 aliases:
@@ -60,7 +60,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: 3.x
+  latest_stable: 5.1.2
   lts: null
   tracked_majors: []
 fit:

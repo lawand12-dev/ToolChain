@@ -10,11 +10,19 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [PostgreSQL](./relational-databases/postgresql.md) | `tech:postgresql` | `database_engine` | `17.x` | `PostgreSQL` | active (verified) | Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem. |
+| [PostgreSQL](./relational-databases/postgresql.md) | `tech:postgresql` | `database_engine` | `19.x` | `PostgreSQL` | active (verified) | Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem. |
+| [SQLite](./relational-databases/sqlite.md) | `tech:sqlite` | `database_engine` | `3.54.1` | `blessing` | active (verified) | Self-contained, serverless, public-domain embedded ACID SQL database engine with built-in FTS5 full-text search and single-file storage. |
+
+## Vector Databases (`vector-databases/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Qdrant](./vector-databases/qdrant.md) | `tech:qdrant` | `database_engine` | `1.20.2` | `Apache-2.0` | active (verified) | Open-source Rust vector similarity search engine supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval. |
 
 ## ORMs & Query Builders (`orms-query-builders/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [Drizzle ORM](./orms-query-builders/drizzle-orm.md) | `tech:drizzle-orm` | `library` | `0.x` | `Apache-2.0` | active (verified) | Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility. |
+| [Drizzle ORM](./orms-query-builders/drizzle-orm.md) | `tech:drizzle-orm` | `library` | `0.45.4` | `Apache-2.0` | active (verified) | Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility. |
+| [Prisma ORM](./orms-query-builders/prisma.md) | `tech:prisma` | `library` | `7.10.1` | `Apache-2.0` | active (verified) | Schema-first TypeScript ORM featuring declarative Prisma Schema Language, generated type-safe client queries, and automated SQL migrations. |
 

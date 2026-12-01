@@ -6,3 +6,15 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 - **Include:** Interactive developer productivity tools for writing, navigating, debugging, and documenting code.
 - **Exclude:** CI build compilers (foundations); automated test/lint gates (quality-security).
 
+## IDEs & Code Editors (`ides-editors/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Zed](./ides-editors/zed.md) | `tech:zed` | `developer_tool` | `1.30.2` | `GPL-3.0-only` | active (verified) | GPU-accelerated open-source code editor written in Rust with native LSP, tree-sitter syntax, multiplayer editing, and MCP/agent integration. |
+
+## Documentation Authoring (`docs-authoring/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Astro Starlight](./docs-authoring/astro-starlight.md) | `tech:astro-starlight` | `framework` | `0.43.2` | `MIT` | active (verified) | Documentation site framework built on Astro shipping zero client JavaScript by default with built-in Pagefind static search. |
+

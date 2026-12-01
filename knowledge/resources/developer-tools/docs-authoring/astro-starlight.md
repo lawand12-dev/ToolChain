@@ -1,0 +1,132 @@
+---
+schema_version: "2.0.0"
+id: "tech:astro-starlight"
+record_revision: 1
+kind: "framework"
+name: "Astro Starlight"
+aliases: ["@astrojs/starlight", "starlight"]
+summary: "Documentation site framework built on Astro shipping zero client JavaScript by default with built-in Pagefind static search."
+primary_category: "developer-tools"
+subcategory: "docs-authoring"
+tags: ["open-source", "documentation", "static-site", "typescript", "vite"]
+maintainer:
+  name: "The Astro Technology Company"
+  type: "company"
+  url: "https://astro.build"
+external_ids:
+  purl: "pkg:npm/%40astrojs/starlight"
+  github_repo: "withastro/starlight"
+links:
+  official_site: "https://starlight.astro.build"
+  documentation: "https://starlight.astro.build/getting-started/"
+  repository: "https://github.com/withastro/starlight"
+  changelog: "https://github.com/withastro/starlight/releases"
+  security_advisories: "https://github.com/withastro/starlight/security/advisories"
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "MIT-licensed open-source documentation framework."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows", "browser"]
+languages: ["TypeScript", "Markdown", "MDX"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Pre-1.0 SemVer with frequent releases and wide open-source docs adoption."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-01"
+  review_interval_days: 90
+versions:
+  scheme: "semver"
+  latest_stable: "0.43.2"
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: "You are publishing large Markdown/MDX engineering documentation or knowledge catalogs needing fast HTML delivery and offline Pagefind search without Algolia."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "You are building a highly stateful client-side web application rather than content-driven documentation."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Zero-JS static output and Astro Islands allow embedding React/Vue interactive widgets selectively while pre-1.0 minors occasionally adjust theme slots."
+      evidence_ids: ["ev-002"]
+relationships:
+  - target_id: "tech:vite"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: ">=6"
+    conditions: "Astro compiles Starlight sites on top of Vite."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["static_build_pipeline"]
+  trust_notes: "Outputs static HTML/CSS/assets with minimal client JS attack surface."
+evidence:
+  - id: "ev-001"
+    claim: "GitHub release @astrojs/starlight@0.43.2 published 2026-11-26 under MIT license."
+    source_url: "https://github.com/withastro/starlight/releases/tag/%40astrojs/starlight%400.43.2"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.43.2"
+    observed_at: "2026-12-01"
+  - id: "ev-002"
+    claim: "Official Starlight docs confirm Astro Islands architecture, Markdown/MDX collections, i18n, and Pagefind search."
+    source_url: "https://starlight.astro.build/getting-started/"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-01"
+unknowns:
+  - "Exact 1.0.0 stable release timeline is not pinned."
+spec:
+  domain: "documentation_static_site"
+  primary_languages: ["TypeScript", "Markdown", "MDX"]
+  rendering_or_execution_model: "Static HTML + optional Astro Islands hydration"
+  install_command: "npm create astro@latest -- --template starlight"
+  routing_model: "filesystem_content_collections"
+  deployment_targets: ["vercel", "cloudflare_pages", "github_pages", "netlify"]
+  built_in_capabilities: ["pagefind_search", "i18n", "sidebar_generation", "dark_mode"]
+---
+
+# Astro Starlight
+
+## Overview
+Astro Starlight is an MIT-licensed documentation framework built on Astro that compiles Markdown and MDX collections into lightweight static HTML with built-in Pagefind chunked search and selective interactive islands.
+
+## When to use
+- Public technical documentation, architecture handbooks, and large Markdown knowledge bases deployed to Vercel or Cloudflare Pages.
+
+## When to avoid
+- Interactive SaaS dashboards better suited to full SPA/SSR frameworks.
+
+## Installation and setup
+```bash
+npm create astro@latest -- --template starlight
+```
+
+## Configuration and usage
+Place `.md` or `.mdx` files under `src/content/docs/` and configure navigation in `astro.config.mjs`.
+
+## Limitations and trade-offs
+- Pre-1.0 (`0.43.x`) versions evolve quickly; review Starlight changelogs on minor upgrades.
+
+## Security and trust
+- Generates static assets with zero runtime backend required; sanitize any raw HTML embedded inside MDX.
+
+## Version notes
+- `v0.43.2` released 2026-11-26.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Release `0.43.2` & MIT license | GitHub release | 2026-12-01 |
+| `ev-002` | Pagefind search & Astro Islands | starlight.astro.build | 2026-12-01 |
+
+**Unknowns:** Exact 1.0.0 GA milestone date.

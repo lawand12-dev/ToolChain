@@ -12,3 +12,9 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Supabase](./cloud-hosting/supabase.md) | `tech:supabase` | `cloud_service` | `2.x` | `Apache-2.0` | active (verified) | Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object storage, realtime, and Deno edge functions. |
 
+## Containers & Orchestration (`containers-orchestration/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Docker Engine (Moby)](./containers-orchestration/docker.md) | `tech:docker` | `developer_tool` | `29.10.1` | `Apache-2.0` | active (verified) | Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment. |
+

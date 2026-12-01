@@ -6,3 +6,9 @@ Starter templates, reference applications, open standards, benchmarks, and autho
 - **Include:** Non-software-tool knowledge artifacts such as boilerplates, specs, datasets, and references.
 - **Exclude:** Installable libraries, runtimes, CLIs, or hosted services (place in their functional category).
 
+## Open Standards & Specs (`open-standards-specs/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Model Context Protocol (MCP) Specification](./open-standards-specs/mcp-specification.md) | `resource:mcp-specification` | `engineering_resource` | `2026-07-28` | `MIT` | active (verified) | Open JSON-RPC protocol specification defining how AI host applications connect to external tools, resources, resource templates, and prompts. |
+

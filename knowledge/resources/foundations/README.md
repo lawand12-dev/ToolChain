@@ -10,5 +10,17 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [Rust](./languages/rust.md) | `tech:rust` | `language` | `1.x` | `MIT OR Apache-2.0` | active (verified) | Compiled systems programming language enforcing compile-time memory safety and thread safety via ownership and borrowing without a garbage collector. |
+| [Rust](./languages/rust.md) | `tech:rust` | `language` | `1.100.1` | `MIT OR Apache-2.0` | active (verified) | Compiled systems programming language enforcing compile-time memory safety and thread safety via ownership and borrowing without a garbage collector. |
+
+## Execution Runtimes (`runtimes/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Bun](./runtimes/bun.md) | `tech:bun` | `runtime_toolchain` | `1.4.5` | `MIT` | active (verified) | All-in-one JavaScript and TypeScript runtime built on JavaScriptCore and Zig, bundling a package manager, bundler, and test runner. |
+
+## Build Systems & Bundlers (`build-systems/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Vite](./build-systems/vite.md) | `tech:vite` | `runtime_toolchain` | `8.4.0` | `MIT` | active (verified) | Frontend build tool and dev server offering instant native ESM Hot Module Replacement and optimized production bundling. |
 

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:postgresql
-record_revision: 3
+record_revision: 4
 kind: database_engine
 name: PostgreSQL
 aliases:
@@ -61,21 +61,27 @@ verification:
   review_interval_days: 180
 versions:
   scheme: major_minor
-  latest_stable: 17.x
-  lts: 17.x (supported until 2029-11)
+  latest_stable: 19.x
+  lts: 19.x (supported until 2031-11-19)
   tracked_majors:
-    - major: '17'
+    - major: '19'
       status: current
+      released_at: '2026-11-19'
+      eol_at: '2031-11-19'
+      snapshot_path: null
+      migration_url: https://www.postgresql.org/docs/19/upgrading.html
+    - major: '18'
+      status: supported
+      released_at: '2025-09-25'
+      eol_at: '2030-11-14'
+      snapshot_path: null
+      migration_url: https://www.postgresql.org/docs/18/upgrading.html
+    - major: '17'
+      status: supported
       released_at: '2024-09-26'
       eol_at: '2029-11-08'
       snapshot_path: null
       migration_url: https://www.postgresql.org/docs/17/upgrading.html
-    - major: '16'
-      status: supported
-      released_at: '2023-09-14'
-      eol_at: '2028-11-09'
-      snapshot_path: null
-      migration_url: https://www.postgresql.org/docs/16/upgrading.html
 fit:
   use_when:
     - statement: Workloads require strong ACID transactions, relational integrity, complex joins, or concurrent mixed read/write traffic.

@@ -1,4 +1,20 @@
 {
+  "mcp:microsoft-playwright": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Runs over standard MCP stdio or HTTP transports.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:upstash-context7": {
     "outgoing": [
       {
@@ -15,6 +31,18 @@
     ],
     "incoming": [
       {
+        "source_id": "resource:mcp-specification",
+        "target_id": "mcp:upstash-context7",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Reference production MCP server supporting stdio and streamable-http.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "skill:toolchain-catalog-research",
         "target_id": "mcp:upstash-context7",
         "relation": "works_with",
@@ -24,6 +52,35 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      }
+    ]
+  },
+  "resource:mcp-specification": {
+    "outgoing": [
+      {
+        "target_id": "mcp:upstash-context7",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Reference production MCP server supporting stdio and streamable-http.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "mcp:microsoft-playwright",
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Runs over standard MCP stdio or HTTP transports.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ]
@@ -115,6 +172,119 @@
       }
     ]
   },
+  "tech:astro-starlight": {
+    "outgoing": [
+      {
+        "target_id": "tech:vite",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": ">=6",
+        "conditions": "Astro compiles Starlight sites on top of Vite.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:vite",
+        "target_id": "tech:astro-starlight",
+        "relation": "works_with",
+        "source_version_range": ">=6",
+        "target_version_range": null,
+        "conditions": "Astro and Starlight run on Vite under the hood.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:better-auth": {
+    "outgoing": [
+      {
+        "target_id": "tech:drizzle-orm",
+        "relation": "integrates_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=0.30",
+        "conditions": "Includes an official Drizzle database adapter and schema CLI generator.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:prisma",
+        "relation": "integrates_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Includes an official Prisma adapter and schema generation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=14",
+        "conditions": "Mounts via Next.js App Router catch-all route handler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:hono",
+        "target_id": "tech:better-auth",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=1.0",
+        "conditions": "Better Auth mounts directly on Hono route handlers using Fetch Request/Response.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:biome": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:bun": {
+    "outgoing": [
+      {
+        "target_id": "tech:hono",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=4.0",
+        "conditions": "Hono runs natively on Bun.serve using Web Standards Request/Response.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:hono",
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=1.0",
+        "conditions": "Runs natively via Bun.serve with zero adapter overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:context-dev": {
     "outgoing": [
       {
@@ -144,6 +314,22 @@
       }
     ]
   },
+  "tech:docker": {
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Standard local development runner for pinned PostgreSQL container images.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:drizzle-orm": {
     "outgoing": [
       {
@@ -171,6 +357,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:better-auth",
+        "target_id": "tech:drizzle-orm",
+        "relation": "integrates_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=0.30",
+        "conditions": "Includes an official Drizzle database adapter and schema CLI generator.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:nextjs",
         "target_id": "tech:drizzle-orm",
         "relation": "works_with",
@@ -192,6 +390,30 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:prisma",
+        "target_id": "tech:drizzle-orm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Prisma's declarative PSL workflow vs Drizzle's zero-codegen SQL-like TypeScript builder.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sqlite",
+        "target_id": "tech:drizzle-orm",
+        "relation": "works_with",
+        "source_version_range": ">=3.35",
+        "target_version_range": ">=0.30",
+        "conditions": "Supports node:sqlite, better-sqlite3, bun:sqlite, and libSQL drivers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -237,6 +459,46 @@
       }
     ]
   },
+  "tech:hono": {
+    "outgoing": [
+      {
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=1.0",
+        "conditions": "Runs natively via Bun.serve with zero adapter overhead.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:better-auth",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=1.0",
+        "conditions": "Better Auth mounts directly on Hono route handlers using Fetch Request/Response.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:bun",
+        "target_id": "tech:hono",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=4.0",
+        "conditions": "Hono runs natively on Bun.serve using Web Standards Request/Response.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:nextjs": {
     "outgoing": [
       {
@@ -264,6 +526,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:better-auth",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=14",
+        "conditions": "Mounts via Next.js App Router catch-all route handler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:vitest",
         "target_id": "tech:nextjs",
         "relation": "works_with",
@@ -276,6 +550,10 @@
         ]
       }
     ]
+  },
+  "tech:ollama": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:postgresql": {
     "outgoing": [
@@ -304,6 +582,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:docker",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Standard local development runner for pinned PostgreSQL container images.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:drizzle-orm",
         "target_id": "tech:postgresql",
         "relation": "works_with",
@@ -313,6 +603,42 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:prisma",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=13",
+        "conditions": "First-class PostgreSQL provider and driver adapters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:qdrant",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=1.10",
+        "target_version_range": ">=15",
+        "conditions": "Commonly paired with PostgreSQL as the primary source of truth for metadata and transactional state.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sqlite",
+        "target_id": "tech:postgresql",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "SQLite excels for embedded/single-file; PostgreSQL excels for multi-writer networked backends.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -329,8 +655,104 @@
       }
     ]
   },
+  "tech:prisma": {
+    "outgoing": [
+      {
+        "target_id": "tech:drizzle-orm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Prisma's declarative PSL workflow vs Drizzle's zero-codegen SQL-like TypeScript builder.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=13",
+        "conditions": "First-class PostgreSQL provider and driver adapters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:better-auth",
+        "target_id": "tech:prisma",
+        "relation": "integrates_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Includes an official Prisma adapter and schema generation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:qdrant": {
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=1.10",
+        "target_version_range": ">=15",
+        "conditions": "Commonly paired with PostgreSQL as the primary source of truth for metadata and transactional state.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:rust": {
     "outgoing": [],
+    "incoming": [
+      {
+        "source_id": "tech:zed",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Built-in rust-analyzer LSP integration with minimal configuration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:sqlite": {
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "SQLite excels for embedded/single-file; PostgreSQL excels for multi-writer networked backends.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:drizzle-orm",
+        "relation": "works_with",
+        "source_version_range": ">=3.35",
+        "target_version_range": ">=0.30",
+        "conditions": "Supports node:sqlite, better-sqlite3, bun:sqlite, and libSQL drivers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:supabase": {
@@ -385,6 +807,46 @@
       }
     ]
   },
+  "tech:vite": {
+    "outgoing": [
+      {
+        "target_id": "tech:vitest",
+        "relation": "integrates_with",
+        "source_version_range": ">=6",
+        "target_version_range": ">=3",
+        "conditions": "Vitest reuses Vite's config, aliases, and transform pipeline.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:astro-starlight",
+        "relation": "works_with",
+        "source_version_range": ">=6",
+        "target_version_range": null,
+        "conditions": "Astro and Starlight run on Vite under the hood.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:astro-starlight",
+        "target_id": "tech:vite",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": ">=6",
+        "conditions": "Astro compiles Starlight sites on top of Vite.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:vitest": {
     "outgoing": [
       {
@@ -411,7 +873,35 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:vite",
+        "target_id": "tech:vitest",
+        "relation": "integrates_with",
+        "source_version_range": ">=6",
+        "target_version_range": ">=3",
+        "conditions": "Vitest reuses Vite's config, aliases, and transform pipeline.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
+  },
+  "tech:zed": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Built-in rust-analyzer LSP integration with minimal configuration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   }
 }
