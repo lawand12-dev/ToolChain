@@ -12,7 +12,7 @@ import {
   checkVersionStatus,
   compareResources,
   prepareProjectBlueprint,
-  searchResources,
+  searchResourcesWithMeta,
 } from "@toolchain/catalog-core";
 import { CANONICAL_KINDS_V2, type Kind } from "@toolchain/catalog-schema/kinds";
 import type {
@@ -22,6 +22,8 @@ import type {
   RedirectsRegistry,
 } from "@toolchain/catalog-schema/types";
 import { z } from "zod";
+import { buildSearchPayload } from "./cards";
+import { SERVER_NAME, SERVER_VERSION } from "./version";
 
 type CategoriesIndex = {
   taxonomy_version: string;
@@ -133,7 +135,7 @@ function buildHttpMcpServer(): McpServer {
   });
 
   const server = new McpServer(
-    { name: "toolchain-catalog", version: "2.0.0" },
+    { name: SERVER_NAME, version: SERVER_VERSION },
     { capabilities: { tools: {} } },
   );
 
@@ -165,7 +167,8 @@ function buildHttpMcpServer(): McpServer {
     "search_resources",
     {
       title: "Search resources",
-      description: "Hard pre-filters + deterministic ranking returning compact Layer 1 cards.",
+      description:
+        "Layer 1 search: hard pre-filters + deterministic ranking, returning compact discovery cards (default 5, max 20) with total/returned/has_more metadata. Empty results include a hint.",
       inputSchema: {
         query: z.string().optional(),
         category: z.string().optional(),
@@ -179,32 +182,18 @@ function buildHttpMcpServer(): McpServer {
       annotations: READ_ONLY,
     },
     async (args) => {
-      const hits = searchResources(data.records, {
-        query: args.query,
-        category: args.category,
-        subcategory: args.subcategory,
-        kind: args.kind as Kind[] | undefined,
-        tags: args.tags,
-        licenseSpdx: args.license_spdx,
-        compatibleWith: args.compatible_with,
-        limit: Math.min(args.limit ?? 5, 20),
-      });
-      const out = {
-        meta: { total: hits.length, returned: hits.length, query: args.query ?? null },
-        items: hits.map((s) => ({
-          id: s.record.id,
-          name: s.record.name,
-          kind: s.record.kind,
-          primary_category: s.record.primary_category ?? null,
-          subcategory: s.record.subcategory ?? null,
-          summary: s.record.summary,
-          latest_stable: s.record.versions?.latest_stable ?? null,
-          license_spdx: s.record.license?.spdx ?? null,
-          software_status: s.record.software_status?.state ?? s.record.lifecycle.status,
-          verification_status: s.record.verification?.status ?? "unknown",
-          match_reasons: s.fit.matched,
-        })),
-      };
+      const out = buildSearchPayload(
+        searchResourcesWithMeta(data.records, {
+          query: args.query,
+          category: args.category,
+          subcategory: args.subcategory,
+          kind: args.kind as Kind[] | undefined,
+          tags: args.tags,
+          licenseSpdx: args.license_spdx,
+          compatibleWith: args.compatible_with,
+          limit: Math.min(args.limit ?? 5, 20),
+        }),
+      );
       return {
         content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
         structuredContent: out,
@@ -575,8 +564,8 @@ export async function GET(): Promise<Response> {
   const data = loadData();
   return Response.json(
     {
-      name: "toolchain-catalog",
-      version: "2.1.0",
+      name: SERVER_NAME,
+      version: SERVER_VERSION,
       endpoint: "https://toolchain.run/api/mcp",
       transport: "streamable-http",
       read_only: true,

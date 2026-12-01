@@ -20,6 +20,7 @@ import {
   listPlaybooks as storeListPlaybooks,
   listTaxonomy as storeListTaxonomy,
 } from "@toolchain/catalog-store-sqlite";
+import { buildSearchPayload } from "./cards";
 
 export type SearchArgs = {
   query?: string;
@@ -84,42 +85,7 @@ export function searchResources(c: CatalogDb, args: SearchArgs) {
     compatibleWith: args.compatibleWith,
     limit,
   });
-  const items = result.items.map((s) => ({
-    id: s.record.id,
-    kind: s.record.kind,
-    name: s.record.name,
-    summary: s.record.summary,
-    primary_category: s.record.primary_category ?? null,
-    subcategory: s.record.subcategory ?? null,
-    categories: s.record.categories,
-    latest_stable: s.record.versions?.latest_stable ?? null,
-    match_reasons: s.fit.matched,
-    matched_fields: s.fit.matchedFields,
-    license_spdx: s.record.license?.spdx ?? null,
-    license_status: s.record.license?.status ?? "unknown",
-    pricing_model: s.record.pricing?.model ?? "unknown",
-    lifecycle_status: s.record.lifecycle.status,
-    software_status: s.record.software_status?.state ?? s.record.lifecycle.status,
-    verification_status: s.record.verification?.status ?? "unknown",
-    freshness: `checked ${s.record.verification?.last_verified_at ?? s.record.lifecycle.checked_at}`,
-    evidence_ids: (s.record.evidence ?? []).map((e) => e.id),
-    links: {
-      official_site: s.record.links?.official_site ?? null,
-      documentation: s.record.links?.documentation ?? null,
-    },
-  }));
-  return {
-    items,
-    meta: {
-      total: result.total,
-      returned: items.length,
-      has_more: result.has_more,
-      query: result.query,
-      ...(result.total === 0
-        ? { hint: "No records matched. Try broader terms or call list_taxonomy first." }
-        : {}),
-    },
-  };
+  return buildSearchPayload(result);
 }
 
 /** Layer 2 / 3 / 4: Progressive resource retrieval with redirect and major-version support. */

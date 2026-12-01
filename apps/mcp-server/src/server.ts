@@ -13,8 +13,9 @@ import {
   prepareProjectBlueprintTool,
   searchResources,
 } from "./tools";
+import { SERVER_NAME, SERVER_VERSION } from "./version";
 
-export const SERVER_INFO = { name: "toolchain-catalog", version: "2.0.0" };
+export const SERVER_INFO = { name: SERVER_NAME, version: SERVER_VERSION };
 
 const READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,
