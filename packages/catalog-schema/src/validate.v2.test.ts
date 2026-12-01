@@ -1,0 +1,117 @@
+import { describe, expect, it } from "vitest";
+import type { ResourceV2 } from "./types";
+import {
+  normalizeV2Record,
+  validateCollection,
+  validateRedirects,
+  validateResource,
+  validateResourceV2,
+} from "./validate";
+
+const validV2Mcp: ResourceV2 = {
+  schema_version: "2.0.0",
+  id: "mcp:example-docs",
+  record_revision: 1,
+  kind: "mcp_server",
+  name: "Example Docs MCP",
+  summary: "Read-only MCP server for verifying versioned documentation retrieval in tests.",
+  primary_category: "agent-ecosystem",
+  subcategory: "mcp-servers",
+  tags: ["mcp", "read-only"],
+  links: { official_site: "https://example.org" },
+  license: { spdx: "MIT", status: "verified", evidence_ids: ["ev-001"] },
+  software_status: { state: "active", replaced_by: null, note: null },
+  verification: { status: "verified", last_verified_at: "2026-12-01", review_interval_days: 90 },
+  versions: { scheme: "semver", latest_stable: "1.0.0", lts: null, tracked_majors: [] },
+  fit: {
+    use_when: [{ statement: "Need read-only docs retrieval via MCP.", evidence_ids: ["ev-001"] }],
+    avoid_when: [{ statement: "Need offline air-gapped operation.", evidence_ids: ["ev-001"] }],
+  },
+  evidence: [
+    {
+      id: "ev-001",
+      claim: "Official docs confirm read-only stdio transport.",
+      source_url: "https://example.org/docs",
+      source_tier: "tier1_official_primary",
+      version_scope: "1.0.0",
+      observed_at: "2026-12-01",
+    },
+  ],
+  unknowns: ["Rate limits are unverified."],
+  spec: {
+    transports: ["stdio"],
+    read_only: true,
+    auth_methods: ["none"],
+    capabilities: ["tools"],
+    blast_radius: { filesystem: "none", network: "allowlisted_api", external_mutations: false },
+  },
+};
+
+describe("v2.0.0 schema validation", () => {
+  it("validates a complete v2.0.0 mcp_server record including kind spec", () => {
+    const res = validateResource(validV2Mcp);
+    expect(res.valid).toBe(true);
+    expect(res.errors).toEqual([]);
+  });
+
+  it("rejects invalid kind-specific spec fields", () => {
+    const bad = {
+      ...validV2Mcp,
+      spec: { transports: ["stdio"], read_only: true },
+    };
+    const res = validateResourceV2(bad);
+    expect(res.valid).toBe(false);
+    expect(res.errors.some((e) => e.path.startsWith("/spec"))).toBe(true);
+  });
+
+  it("rejects invalid immutable ID namespace format", () => {
+    const res = validateResourceV2({ ...validV2Mcp, id: "invalid_id" });
+    expect(res.valid).toBe(false);
+  });
+
+  it("validates collection and redirect manifests", () => {
+    const col = validateCollection({
+      schema_version: "1.0.0",
+      slug: "test-stack",
+      title: "Test Reference Stack",
+      collection_type: "reference_stack",
+      summary: "Reference collection for automated schema verification.",
+      maintained_by: "@maintainers",
+      last_reviewed_at: "2026-12-01",
+      members: [
+        { id: "tech:postgresql", role: "Primary relational store." },
+        { id: "tech:drizzle-orm", role: "TypeScript SQL query layer." },
+      ],
+    });
+    expect(col.valid).toBe(true);
+
+    const red = validateRedirects({
+      schema_version: "1.0.0",
+      redirects: [
+        {
+          type: "id_alias",
+          from_id: "lib-postgresql",
+          to_id: "tech:postgresql",
+          to_path: "knowledge/resources/data-systems/relational-databases/postgresql.md",
+          moved_at: "2026-12-01",
+          reason: "Migrated to v2.0.0 immutable ID.",
+        },
+      ],
+    });
+    expect(red.valid).toBe(true);
+  });
+
+  it("normalizes v2 record into unified CatalogRecord", () => {
+    const norm = normalizeV2Record(validV2Mcp, {
+      body: "## Overview\nExample.",
+      sections: [{ name: "overview", file: "example-docs.md", body: "Example." }],
+      path: "knowledge/resources/agent-ecosystem/mcp-servers/example-docs.md",
+      slug: "example-docs",
+    });
+    expect(norm.primary_category).toBe("agent-ecosystem");
+    expect(norm.subcategory).toBe("mcp-servers");
+    expect(norm.categories).toContain("mcp-servers");
+    expect(norm.lifecycle.status).toBe("active");
+    expect(norm._path).toBe("knowledge/resources/agent-ecosystem/mcp-servers/example-docs.md");
+  });
+});

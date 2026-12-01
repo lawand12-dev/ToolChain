@@ -1,0 +1,160 @@
+---
+schema_version: 2.0.0
+id: tech:rust
+record_revision: 1
+kind: language
+name: Rust
+aliases:
+  - rust-lang
+summary: Compiled systems programming language enforcing compile-time memory safety and thread safety via ownership and borrowing without a garbage collector.
+primary_category: foundations
+subcategory: languages
+tags:
+  - open-source
+  - rust
+  - memory-safe
+  - systems-programming
+  - webassembly
+maintainer:
+  name: Rust Foundation
+  type: foundation
+  url: https://foundation.rust-lang.org
+external_ids:
+  github_repo: rust-lang/rust
+  wikidata_qid: Q575650
+links:
+  official_site: https://www.rust-lang.org
+  documentation: https://doc.rust-lang.org
+  repository: https://github.com/rust-lang/rust
+  changelog: https://releases.rs
+  security_advisories: https://rustsec.org
+license:
+  spdx: MIT OR Apache-2.0
+  status: verified
+  evidence_ids:
+    - ev-001
+pricing:
+  model: open_source_free
+  summary: Dual-licensed under MIT and Apache-2.0.
+  status: verified
+  evidence_ids:
+    - ev-001
+platforms:
+  - linux
+  - macos
+  - windows
+  - wasm
+  - cross-platform
+languages:
+  - Rust
+software_status:
+  state: active
+  replaced_by: null
+  note: 6-week release train with backward-compatible editions (2021, 2024).
+verification:
+  status: verified
+  last_verified_at: '2026-12-01'
+  review_interval_days: 365
+versions:
+  scheme: semver
+  latest_stable: 1.x
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: You need predictable low-latency native performance, small static binaries, and compile-time memory safety without GC pauses.
+      evidence_ids:
+        - ev-002
+  avoid_when:
+    - statement: Your team optimizes for rapid web CRUD prototyping where compile times and borrow-checker onboarding slow iteration.
+      evidence_ids:
+        - ev-002
+  tradeoffs:
+    - statement: Longer release build compile times and steeper initial learning curve around lifetimes and async traits.
+      evidence_ids:
+        - ev-002
+relationships: []
+security:
+  execution_model: local_code
+  osv_ecosystem: crates.io
+  openssf_scorecard: null
+  permissions_required:
+    - native_compiler_toolchain
+  trust_notes: Safe Rust eliminates spatial/temporal memory bugs; audit any unsafe blocks and track RustSec advisories.
+evidence:
+  - id: ev-001
+    claim: Rust compiler and standard library are dual-licensed MIT OR Apache-2.0.
+    source_url: https://github.com/rust-lang/rust/blob/master/COPYRIGHT
+    source_tier: tier1_official_primary
+    version_scope: all
+    observed_at: '2026-12-01'
+  - id: ev-002
+    claim: Official Rust docs confirm ownership-based memory safety, Cargo toolchain, and WebAssembly target support.
+    source_url: https://doc.rust-lang.org/book/
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: '2026-12-01'
+unknowns:
+  - Specific latest minor release number beyond the 1.x rolling release train is updated dynamically.
+spec:
+  paradigms:
+    - systems
+    - functional
+    - imperative
+    - concurrent
+  typing_discipline: static, strong, inferred, algebraic data types
+  memory_model: ownership and RAII borrowing without garbage collection
+  execution_modes:
+    - ahead_of_time_native
+    - webassembly
+  standard_body: Rust Project
+  package_ecosystems:
+    - crates.io
+  interop_targets:
+    - C ABI
+    - WebAssembly
+    - Python (PyO3)
+    - Node.js (napi-rs)
+  edition_or_spec: Rust 2024 Edition
+---
+
+# Rust
+
+## Overview
+Rust is a statically typed, ahead-of-time compiled systems language that enforces memory safety and data-race freedom at compile time through ownership and borrowing rules, without a runtime garbage collector.
+
+## When to use
+- High-throughput infrastructure services, CLIs, linters/bundlers, WebAssembly modules, and security-sensitive native libraries.
+
+## When to avoid
+- Early-stage business CRUD applications where team velocity in TypeScript or Python outweighs native binary efficiency.
+
+## Installation and setup
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+## Configuration and usage
+```rust
+fn main() {
+    println!("Hello from Rust");
+}
+```
+
+## Limitations and trade-offs
+- Cold release builds and heavy proc-macro dependency trees compile slower than Go or TypeScript.
+- Async ecosystem fragmentation across runtimes requires choosing a primary runtime such as Tokio.
+
+## Security and trust
+- Safe Rust eliminates null-pointer dereferences and use-after-free vulnerabilities; audit `unsafe` blocks and monitor `https://rustsec.org`.
+
+## Version notes
+- Ships on a 6-week stable release train with opt-in backward-compatible Editions (`2021`, `2024`).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | MIT OR Apache-2.0 dual license | Rust COPYRIGHT | 2026-12-01 |
+| `ev-002` | Ownership safety, Cargo, Wasm | The Rust Book | 2026-12-01 |
+
+**Unknowns:** Exact latest `1.xx.x` minor version number rolls every 6 weeks.

@@ -1,4 +1,9 @@
-import type { CatalogRecord } from "@toolchain/catalog-schema";
+import type {
+  CatalogRecord,
+  CollectionManifest,
+  RedirectEntry,
+  TaxonomyCategory,
+} from "@toolchain/catalog-schema";
 
 /** SQL schema for the generated SQLite snapshot. */
 export const SCHEMA_SQL = `
@@ -50,9 +55,46 @@ CREATE TABLE IF NOT EXISTS sections (
   body TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS redirects (
+  from_id TEXT,
+  from_path TEXT,
+  to_id TEXT NOT NULL,
+  to_path TEXT NOT NULL,
+  type TEXT NOT NULL,
+  moved_at TEXT NOT NULL,
+  reason TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS collections (
+  slug TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  collection_type TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS taxonomy (
+  slug TEXT PRIMARY KEY,
+  label TEXT NOT NULL,
+  description TEXT NOT NULL,
+  json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS version_snapshots (
+  resource_id TEXT NOT NULL REFERENCES resources(id) ON DELETE CASCADE,
+  applies_to_major TEXT NOT NULL,
+  status TEXT NOT NULL,
+  migration_url TEXT,
+  last_verified_at TEXT NOT NULL,
+  body TEXT NOT NULL,
+  PRIMARY KEY (resource_id, applies_to_major)
+);
+
 CREATE INDEX IF NOT EXISTS idx_categories ON categories(category);
 CREATE INDEX IF NOT EXISTS idx_evidence_resource ON evidence(resource_id);
 CREATE INDEX IF NOT EXISTS idx_compat_target ON compatibility(target_id);
+CREATE INDEX IF NOT EXISTS idx_compat_source ON compatibility(resource_id);
+CREATE INDEX IF NOT EXISTS idx_redirects_from_id ON redirects(from_id);
 
 CREATE VIRTUAL TABLE IF NOT EXISTS resources_fts USING fts5(name, summary, body, categories);
 `.trim();
@@ -129,7 +171,60 @@ export function insertsForRecord(r: CatalogRecord): string[] {
     );
   }
 
+  for (const snap of r._version_snapshots ?? []) {
+    out.push(
+      `INSERT INTO version_snapshots (resource_id, applies_to_major, status, migration_url, last_verified_at, body) VALUES (${[
+        sqlString(r.id),
+        sqlString(snap.applies_to_major),
+        sqlString(snap.status),
+        sqlStringOrNull(snap.migration_url ?? null),
+        sqlString(snap.last_verified_at),
+        sqlString(snap.body),
+      ].join(", ")});`,
+    );
+  }
+
   return out;
+}
+
+export function insertsForRedirects(entries: RedirectEntry[]): string[] {
+  return entries.map(
+    (e) =>
+      `INSERT INTO redirects (from_id, from_path, to_id, to_path, type, moved_at, reason) VALUES (${[
+        sqlStringOrNull(e.from_id ?? null),
+        sqlStringOrNull(e.from_path ?? null),
+        sqlString(e.to_id),
+        sqlString(e.to_path),
+        sqlString(e.type),
+        sqlString(e.moved_at),
+        sqlString(e.reason),
+      ].join(", ")});`,
+  );
+}
+
+export function insertsForCollections(collections: CollectionManifest[]): string[] {
+  return collections.map(
+    (col) =>
+      `INSERT INTO collections (slug, title, collection_type, summary, json) VALUES (${[
+        sqlString(col.slug),
+        sqlString(col.title),
+        sqlString(col.collection_type),
+        sqlString(col.summary),
+        sqlString(JSON.stringify(col)),
+      ].join(", ")});`,
+  );
+}
+
+export function insertsForTaxonomy(categories: TaxonomyCategory[]): string[] {
+  return categories.map(
+    (cat) =>
+      `INSERT INTO taxonomy (slug, label, description, json) VALUES (${[
+        sqlString(cat.slug),
+        sqlString(cat.label),
+        sqlString(cat.description),
+        sqlString(JSON.stringify(cat)),
+      ].join(", ")});`,
+  );
 }
 
 /** SQL to populate the FTS5 index from resources + categories (run after inserts). */

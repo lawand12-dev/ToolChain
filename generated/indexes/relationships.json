@@ -1,0 +1,417 @@
+{
+  "mcp:upstash-context7": {
+    "outgoing": [
+      {
+        "target_id": "skill:toolchain-catalog-research",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Use ToolChain catalog to choose a library and Context7 to inspect versioned API syntax.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "skill:toolchain-catalog-research",
+        "target_id": "mcp:upstash-context7",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pairs ToolChain comparative discovery with Context7 versioned API syntax retrieval.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "skill:samber-caveman": {
+    "outgoing": [
+      {
+        "target_id": "skill:samber-ponytail",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Commonly paired for minimal code changes plus concise responses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "skill:samber-ponytail",
+        "target_id": "skill:samber-caveman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pairs minimal code diffs with terse communication.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "skill:samber-ponytail": {
+    "outgoing": [
+      {
+        "target_id": "skill:samber-caveman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pairs minimal code diffs with terse communication.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "skill:samber-caveman",
+        "target_id": "skill:samber-ponytail",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Commonly paired for minimal code changes plus concise responses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "skill:toolchain-catalog-research": {
+    "outgoing": [
+      {
+        "target_id": "mcp:upstash-context7",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pairs ToolChain comparative discovery with Context7 versioned API syntax retrieval.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "mcp:upstash-context7",
+        "target_id": "skill:toolchain-catalog-research",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Use ToolChain catalog to choose a library and Context7 to inspect versioned API syntax.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:context-dev": {
+    "outgoing": [
+      {
+        "target_id": "tech:firecrawl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both turn live websites into LLM-ready Markdown and structured JSON.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:firecrawl",
+        "target_id": "tech:context-dev",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Direct web-scraping and LLM-Markdown API alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:drizzle-orm": {
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=0.30",
+        "target_version_range": ">=13",
+        "conditions": "Supports node-postgres, postgres.js, Neon, and PGlite drivers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:supabase",
+        "relation": "works_with",
+        "source_version_range": ">=0.30",
+        "target_version_range": null,
+        "conditions": "Connects directly to Supabase Postgres via postgres.js or Supavisor pooler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:drizzle-orm",
+        "relation": "works_with",
+        "source_version_range": ">=14",
+        "target_version_range": ">=0.30",
+        "conditions": "Works inside Server Components, Route Handlers, and Server Actions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:postgresql",
+        "target_id": "tech:drizzle-orm",
+        "relation": "works_with",
+        "source_version_range": ">=13",
+        "target_version_range": ">=0.30",
+        "conditions": "Via node-postgres, postgres.js, or serverless HTTP drivers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:supabase",
+        "target_id": "tech:drizzle-orm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": ">=0.30",
+        "conditions": "Connect Drizzle directly via Supabase Postgres connection string or Supavisor pooler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:firecrawl": {
+    "outgoing": [
+      {
+        "target_id": "tech:context-dev",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Direct web-scraping and LLM-Markdown API alternative.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:context-dev",
+        "target_id": "tech:firecrawl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both turn live websites into LLM-ready Markdown and structured JSON.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:nextjs": {
+    "outgoing": [
+      {
+        "target_id": "tech:drizzle-orm",
+        "relation": "works_with",
+        "source_version_range": ">=14",
+        "target_version_range": ">=0.30",
+        "conditions": "Works inside Server Components, Route Handlers, and Server Actions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vitest",
+        "relation": "works_with",
+        "source_version_range": ">=14",
+        "target_version_range": ">=2",
+        "conditions": "Supported for unit and component testing; async Server Components require E2E tests.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:vitest",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=2",
+        "target_version_range": ">=14",
+        "conditions": "Covers unit and synchronous component tests; async Server Components need E2E tests.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:postgresql": {
+    "outgoing": [
+      {
+        "target_id": "tech:drizzle-orm",
+        "relation": "works_with",
+        "source_version_range": ">=13",
+        "target_version_range": ">=0.30",
+        "conditions": "Via node-postgres, postgres.js, or serverless HTTP drivers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:supabase",
+        "relation": "integrates_with",
+        "source_version_range": ">=15",
+        "target_version_range": null,
+        "conditions": "Supabase runs managed or self-hosted PostgreSQL as its core database layer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:drizzle-orm",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": ">=0.30",
+        "target_version_range": ">=13",
+        "conditions": "Supports node-postgres, postgres.js, Neon, and PGlite drivers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:supabase",
+        "target_id": "tech:postgresql",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": ">=15",
+        "conditions": "PostgreSQL is the core storage and RLS engine behind Supabase.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:rust": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:supabase": {
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": ">=15",
+        "conditions": "PostgreSQL is the core storage and RLS engine behind Supabase.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:drizzle-orm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": ">=0.30",
+        "conditions": "Connect Drizzle directly via Supabase Postgres connection string or Supavisor pooler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:drizzle-orm",
+        "target_id": "tech:supabase",
+        "relation": "works_with",
+        "source_version_range": ">=0.30",
+        "target_version_range": null,
+        "conditions": "Connects directly to Supabase Postgres via postgres.js or Supavisor pooler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:postgresql",
+        "target_id": "tech:supabase",
+        "relation": "integrates_with",
+        "source_version_range": ">=15",
+        "target_version_range": null,
+        "conditions": "Supabase runs managed or self-hosted PostgreSQL as its core database layer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:vitest": {
+    "outgoing": [
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": ">=2",
+        "target_version_range": ">=14",
+        "conditions": "Covers unit and synchronous component tests; async Server Components need E2E tests.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:nextjs",
+        "target_id": "tech:vitest",
+        "relation": "works_with",
+        "source_version_range": ">=14",
+        "target_version_range": ">=2",
+        "conditions": "Supported for unit and component testing; async Server Components require E2E tests.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toolchain.dev/schemas/v2.0.0/kinds/mcp_server.schema.json",
+  "title": "MCP Server Spec Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["transports", "read_only", "auth_methods", "capabilities", "blast_radius"],
+  "properties": {
+    "transports": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["stdio", "streamable_http", "sse"] }
+    },
+    "read_only": { "type": "boolean" },
+    "auth_methods": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["none", "api_key", "bearer_token", "oauth2", "local_session", "env_credentials"]
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["tools", "resources", "prompts", "sampling"] }
+    },
+    "blast_radius": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filesystem", "network", "external_mutations"],
+      "properties": {
+        "filesystem": { "enum": ["none", "read_only", "workspace_write", "host_write"] },
+        "network": { "enum": ["none", "allowlisted_api", "arbitrary_outbound"] },
+        "external_mutations": { "type": "boolean" }
+      }
+    },
+    "install_command": { "type": ["string", "null"] },
+    "remote_url": { "type": ["string", "null"], "pattern": "^https://" },
+    "env_vars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "required", "secret"],
+        "properties": {
+          "name": { "type": "string" },
+          "required": { "type": "boolean" },
+          "secret": { "type": "boolean" },
+          "purpose": { "type": "string", "maxLength": 160 }
+        }
+      }
+    }
+  }
+}

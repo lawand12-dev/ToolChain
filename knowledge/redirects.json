@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "redirects": [
+    {
+      "type": "id_alias",
+      "from_id": "lib-postgresql",
+      "from_path": "data/entries/libraries/postgresql.md",
+      "to_id": "tech:postgresql",
+      "to_path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+      "moved_at": "2026-12-01",
+      "reason": "Migrated from v0.1 kind-first layout to v2.0 primary-category taxonomy and immutable namespace:slug ID."
+    },
+    {
+      "type": "id_alias",
+      "from_id": "fw-nextjs",
+      "from_path": "data/entries/frameworks/nextjs.md",
+      "to_id": "tech:nextjs",
+      "to_path": "knowledge/resources/application-engineering/fullstack-frameworks/nextjs.md",
+      "moved_at": "2026-12-01",
+      "reason": "Migrated from v0.1 kind-first layout to v2.0 primary-category taxonomy."
+    },
+    {
+      "type": "id_alias",
+      "from_id": "devtool-supabase",
+      "from_path": "data/entries/tools/supabase.md",
+      "to_id": "tech:supabase",
+      "to_path": "knowledge/resources/infrastructure-ops/cloud-hosting/supabase.md",
+      "moved_at": "2026-12-01",
+      "reason": "Migrated from v0.1 kind-first layout to v2.0 primary-category taxonomy."
+    },
+    {
+      "type": "id_alias",
+      "from_id": "tool-vitest",
+      "from_path": "data/entries/tools/vitest.md",
+      "to_id": "tech:vitest",
+      "to_path": "knowledge/resources/quality-security/testing-frameworks/vitest.md",
+      "moved_at": "2026-12-01",
+      "reason": "Migrated from v0.1 kind-first layout to v2.0 primary-category taxonomy."
+    },
+    {
+      "type": "id_alias",
+      "from_id": "devtool-context-dev",
+      "from_path": "data/entries/tools/context-dev.md",
+      "to_id": "tech:context-dev",
+      "to_path": "knowledge/resources/ai-ml/rag-retrieval/context-dev.md",
+      "moved_at": "2026-12-01",
+      "reason": "Migrated from v0.1 kind-first layout to v2.0 primary-category taxonomy."
+    },
+    {
+      "type": "id_alias",
+      "from_id": "devtool-firecrawl",
+      "from_path": "data/entries/tools/firecrawl.md",
+      "to_id": "tech:firecrawl",
+      "to_path": "knowledge/resources/ai-ml/rag-retrieval/firecrawl.md",
+      "moved_at": "2026-12-01",
+      "reason": "Migrated from v0.1 kind-first layout to v2.0 primary-category taxonomy."
+    },
+    {
+      "type": "id_alias",
+      "from_id": "skill-caveman",
+      "from_path": "data/entries/skills/caveman.md",
+      "to_id": "skill:samber-caveman",
+      "to_path": "knowledge/resources/agent-ecosystem/agent-skills/samber-caveman.md",
+      "moved_at": "2026-12-01",
+      "reason": "Migrated from v0.1 kind-first layout to v2.0 primary-category taxonomy."
+    },
+    {
+      "type": "id_alias",
+      "from_id": "skill-ponytail",
+      "from_path": "data/entries/skills/ponytail.md",
+      "to_id": "skill:samber-ponytail",
+      "to_path": "knowledge/resources/agent-ecosystem/agent-skills/samber-ponytail.md",
+      "moved_at": "2026-12-01",
+      "reason": "Migrated from v0.1 kind-first layout to v2.0 primary-category taxonomy."
+    }
+  ]
+}

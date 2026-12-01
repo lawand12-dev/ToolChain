@@ -6,7 +6,11 @@ export type { CatalogRecord, Kind };
 export type SearchFilters = {
   query?: string;
   kind?: Kind[];
+  category?: string;
+  subcategory?: string;
   categories?: string[]; // OR within categories
+  tags?: string[]; // AND within tags
+  compatibleWith?: string;
   language?: string;
   platform?: string;
   licenseSpdx?: string;

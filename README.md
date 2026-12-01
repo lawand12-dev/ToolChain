@@ -14,30 +14,32 @@ questions, ToolChain returns sourced candidates, and the agent decides.
 
 ## Status
 
-`v0.1.0` — a working local-first vertical slice, not a finished catalog.
+`v2.0.0-alpha` - local-first engineering knowledge architecture with 9 top-level categories, 60 subcategories, 12 specialized resource kinds, and progressive 4-layer MCP retrieval.
 
-| Area            | State                                                              |
-| --------------- | ------------------------------------------------------------------ |
-| Catalog records | 8 reviewed entries across frameworks, libraries, tools, and skills |
-| Categories      | 100 categories across 18 groups                                    |
-| Surfaces        | Web UI, MCP server, CLI, static site, JSON/SQLite downloads        |
-| Tests           | 54 passing                                                         |
-| Coverage target | 80%+ on shared packages                                            |
+| Area            | State                                                                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalog records | 12 canonical v2.0.0 entries in `knowledge/resources/<category>/<subcategory>/`                                                           |
+| Taxonomy        | 9 top-level categories, 60 subcategories (`knowledge/taxonomy/categories.yaml`)                                                          |
+| Resource kinds  | 12 schema-differentiated kinds (`knowledge/schemas/kinds/*.schema.json`)                                                                 |
+| MCP surface     | 6 read-only tools + 4 URI Resource Templates + thin `skills/catalog-research/`                                                           |
+| Indexes         | `generated/catalog.sqlite` (FTS5 + redirects + collections + snapshots) + 7 JSONs                                                        |
+| Surfaces        | Web UI, MCP server, CLI, generated `CATALOG.md` + category READMEs, `llms.txt`                                                           |
+| Architecture    | Full specification in [`docs/architecture/knowledge-repository-architecture.md`](docs/architecture/knowledge-repository-architecture.md) |
 
-The catalog is intentionally small. Breadth comes after the evidence and review loop is proven.
-See [Roadmap](#roadmap) for what is deliberately deferred.
+The catalog is intentionally curated. Breadth comes after the evidence, versioning, and review loop is proven.
+See [`CATALOG.md`](CATALOG.md) for the generated master index.
 
 ## Three surfaces, one catalog
 
-| Surface                               | What it does                                                                                                   |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Local web UI** (`apps/catalog-web`) | Search, browse, compare, and inspect sources. Static React app with an optional local `127.0.0.1` node server. |
-| **MCP server** (`apps/mcp-server`)    | Read-only stdio MCP with `search_resources`, `get_resource`, and `compare_resources`.                          |
-| **CLI** (`apps/catalog-cli`)          | Search, inspect, compare, validate, build, and record local project choices.                                   |
+| Surface                               | What it does                                                                                                                                                                        |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Local web UI** (`apps/catalog-web`) | Search, browse, compare, and inspect sources. Static React app with an optional local `127.0.0.1` node server.                                                                      |
+| **MCP server** (`apps/mcp-server`)    | Read-only stdio MCP with 6 progressive tools (`list_taxonomy`, `search_resources`, `get_resource`, `compare_resources`, `get_compatibility`, `get_collection`) and 4 URI templates. |
+| **CLI** (`apps/catalog-cli`)          | Search, inspect, compare, validate, build, and record local project choices.                                                                                                        |
 
 All three read from the same generated catalog. The editable source of truth is
-`data/entries/` — one Markdown profile per resource, with YAML frontmatter validated against
-[`packages/catalog-schema/resource.schema.json`](packages/catalog-schema/resource.schema.json).
+`knowledge/resources/<category>/<subcategory>/<slug>.md` - one canonical Markdown profile per resource, with YAML frontmatter validated against
+[`knowledge/schemas/resource.base.schema.json`](knowledge/schemas/resource.base.schema.json) and its matching `knowledge/schemas/kinds/<kind>.schema.json`.
 
 ## Quickstart
 

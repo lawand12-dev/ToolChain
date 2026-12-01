@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toolchain.dev/schemas/v2.0.0/kinds/engineering_resource.schema.json",
+  "title": "Engineering Resource Spec Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["resource_subtype", "format", "intended_audience"],
+  "properties": {
+    "resource_subtype": {
+      "enum": [
+        "repository",
+        "starter_template",
+        "reference_app",
+        "open_standard",
+        "benchmark",
+        "learning_reference"
+      ]
+    },
+    "format": { "type": "string" },
+    "intended_audience": { "type": "string" },
+    "included_stack_ids": { "type": "array", "items": { "type": "string" } },
+    "spec_version": { "type": ["string", "null"] },
+    "standard_body": { "type": ["string", "null"] },
+    "last_major_update": { "type": ["string", "null"] }
+  }
+}

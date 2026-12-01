@@ -1,36 +1,14 @@
-## Description
+## Resource change summary
 
-Briefly describe what this PR does.
+- **Action:** [ ] Add new resource [ ] Update existing resource [ ] Move/deprecate [ ] Collection/taxonomy change
+- **Canonical ID:** `e.g. tech:drizzle-orm`
+- **Canonical Path:** `knowledge/resources/<category>/<subcategory>/<slug>.md`
 
-## Type of change
+## Evidence and quality checklist
 
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Documentation (changes to docs only)
-- [ ] Catalog entry (new or modified tool/resource)
-- [ ] Chore (build, config, tooling, dependencies)
-
-## Catalog entries changed
-
-| File                            | Action | Kind | Categories                          |
-| ------------------------------- | ------ | ---- | ----------------------------------- |
-| `data/entries/tools/example.md` | Create | tool | test-runner, open-source            |
-| `data/entries/tools/vitest.md`  | Modify | tool | test-runner, javascript, typescript |
-
-## Checklist
-
-- [ ] My code follows the project's coding standards
-- [ ] I have run `npm run lint:fix` and `npm run typecheck`
-- [ ] I have run `npm run commitlint` on my commit(s)
-- [ ] My commit messages follow Conventional Commits
-- [ ] I have added/updated tests for my changes
-- [ ] My changes maintain 80%+ test coverage
-- [ ] Catalog entries validate against the JSON schema
-- [ ] No hardcoded secrets in code
-- [ ] No `console.log` statements left in code
-- [ ] Changes are immutable (no mutation of shared state)
-
-## Additional context
-
-Add any other context about the PR here.
+- [ ] Every claim in `fit.use_when`, `fit.avoid_when`, `license`, `pricing`, and `relationships` cites an `evidence_id` from a primary source (`official_site`, `documentation`, `repository`, or registry).
+- [ ] Unverified facts are listed explicitly in `unknowns` (no guessed numbers, compliance badges, or pricing).
+- [ ] Software version (`versions.latest_stable`) and `verification.last_verified_at` reflect today's verification check.
+- [ ] Canonical file stays under 400 lines (hard limit 600 lines) and includes all required `##` H2 sections.
+- [ ] Generated files (`CATALOG.md`, category `README.md`, `generated/`) were not hand-edited.
+- [ ] `npm run validate` and `npm test` pass locally.

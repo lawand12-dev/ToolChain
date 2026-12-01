@@ -1,0 +1,161 @@
+{
+  "mcp": [
+    "mcp:upstash-context7"
+  ],
+  "documentation": [
+    "mcp:upstash-context7"
+  ],
+  "version-aware": [
+    "mcp:upstash-context7"
+  ],
+  "read-only": [
+    "mcp:upstash-context7",
+    "skill:toolchain-catalog-research"
+  ],
+  "typescript": [
+    "mcp:upstash-context7",
+    "tech:context-dev",
+    "tech:drizzle-orm",
+    "tech:firecrawl",
+    "tech:nextjs",
+    "tech:vitest"
+  ],
+  "open-source": [
+    "mcp:upstash-context7",
+    "skill:samber-caveman",
+    "skill:samber-ponytail",
+    "skill:toolchain-catalog-research",
+    "tech:drizzle-orm",
+    "tech:firecrawl",
+    "tech:nextjs",
+    "tech:postgresql",
+    "tech:rust",
+    "tech:supabase",
+    "tech:vitest"
+  ],
+  "agent-skill": [
+    "skill:samber-caveman",
+    "skill:samber-ponytail",
+    "skill:toolchain-catalog-research"
+  ],
+  "agentskills-io": [
+    "skill:samber-caveman",
+    "skill:samber-ponytail",
+    "skill:toolchain-catalog-research"
+  ],
+  "context-compression": [
+    "skill:samber-caveman"
+  ],
+  "cli-first": [
+    "skill:samber-caveman",
+    "skill:samber-ponytail",
+    "tech:vitest"
+  ],
+  "code-review": [
+    "skill:samber-ponytail"
+  ],
+  "mcp-client": [
+    "skill:toolchain-catalog-research"
+  ],
+  "evidence-first": [
+    "skill:toolchain-catalog-research"
+  ],
+  "managed-saas": [
+    "tech:context-dev"
+  ],
+  "api-first": [
+    "tech:context-dev",
+    "tech:firecrawl",
+    "tech:supabase"
+  ],
+  "web-scraping": [
+    "tech:context-dev",
+    "tech:firecrawl"
+  ],
+  "rag": [
+    "tech:context-dev",
+    "tech:firecrawl"
+  ],
+  "free-tier": [
+    "tech:context-dev",
+    "tech:firecrawl",
+    "tech:supabase"
+  ],
+  "python": [
+    "tech:context-dev",
+    "tech:firecrawl"
+  ],
+  "sql": [
+    "tech:drizzle-orm",
+    "tech:postgresql"
+  ],
+  "edge-compatible": [
+    "tech:drizzle-orm"
+  ],
+  "postgresql": [
+    "tech:drizzle-orm",
+    "tech:postgresql",
+    "tech:supabase"
+  ],
+  "sqlite": [
+    "tech:drizzle-orm"
+  ],
+  "mysql": [
+    "tech:drizzle-orm"
+  ],
+  "react": [
+    "tech:nextjs"
+  ],
+  "ssr": [
+    "tech:nextjs"
+  ],
+  "rsc": [
+    "tech:nextjs"
+  ],
+  "fullstack": [
+    "tech:nextjs"
+  ],
+  "acid": [
+    "tech:postgresql"
+  ],
+  "self-hosted": [
+    "tech:postgresql",
+    "tech:supabase"
+  ],
+  "extensible": [
+    "tech:postgresql"
+  ],
+  "jsonb": [
+    "tech:postgresql"
+  ],
+  "rust": [
+    "tech:rust"
+  ],
+  "memory-safe": [
+    "tech:rust"
+  ],
+  "systems-programming": [
+    "tech:rust"
+  ],
+  "webassembly": [
+    "tech:rust"
+  ],
+  "baas": [
+    "tech:supabase"
+  ],
+  "auth": [
+    "tech:supabase"
+  ],
+  "testing": [
+    "tech:vitest"
+  ],
+  "vite": [
+    "tech:vitest"
+  ],
+  "javascript": [
+    "tech:vitest"
+  ],
+  "local-first": [
+    "tech:vitest"
+  ]
+}

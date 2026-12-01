@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toolchain.dev/schemas/v2.0.0/collection.schema.json",
+  "title": "Curated Engineering Collection Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slug",
+    "title",
+    "collection_type",
+    "summary",
+    "maintained_by",
+    "last_reviewed_at",
+    "members"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 4, "maxLength": 120 },
+    "collection_type": { "enum": ["use_case", "reference_stack"] },
+    "summary": { "type": "string", "minLength": 20, "maxLength": 300 },
+    "maintained_by": { "type": "string", "minLength": 2 },
+    "last_reviewed_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "members": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "role"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(tech|mcp|skill|plugin|resource):[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "role": { "type": "string", "minLength": 8, "maxLength": 200 }
+        }
+      }
+    }
+  }
+}
