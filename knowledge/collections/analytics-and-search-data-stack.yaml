@@ -3,6 +3,16 @@ slug: "analytics-and-search-data-stack"
 title: "Analytics, Search & Caching Data Stack"
 collection_type: "use_case"
 summary: "Complementary data engines combining PostgreSQL for OLTP, DuckDB and ClickHouse for OLAP, Valkey for caching, and Meilisearch for typo-tolerant search."
+problem_statement: "Running heavy analytical aggregations, typo-tolerant faceted search, and high-QPS rate limiting directly against a primary OLTP database degrades transactional checkout and API latency."
+architecture_notes: "PostgreSQL remains the ACID source of truth; hot reads and rate-limit counters offload to Valkey; user-facing catalog search indexes sync into Meilisearch; local/batch Parquet analytics run in-process with DuckDB while high-throughput real-time event streams ingest into ClickHouse."
+setup_order:
+  - "Keep PostgreSQL as the single authoritative write store before adding specialized read engines."
+  - "Add Valkey for cache-aside lookups and distributed rate limiting with explicit TTLs."
+  - "Sync public searchable documents to Meilisearch asynchronously via outbox or queue workers."
+  - "Use DuckDB for single-node Parquet ETL/BI first; introduce ClickHouse once event volume exceeds single-node limits."
+tradeoffs:
+  - "Every additional specialized store introduces eventual-consistency sync logic and operational surface area."
+  - "Small products under a few million rows can often stay on PostgreSQL alone (GIN/pg_trgm + materialized views) until measurements justify splitting."
 maintained_by: "@lawand12-dev"
 last_reviewed_at: "2026-12-01"
 members:

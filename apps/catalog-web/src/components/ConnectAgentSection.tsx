@@ -135,7 +135,7 @@ export function ConnectAgentSection() {
                 setActive(tab);
                 setCopied(false);
               }}
-              className={`min-h-[40px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
+              className={`min-h-[44px] rounded-md px-3.5 py-2 text-xs font-medium transition-colors duration-150 ${
                 isSelected
                   ? "bg-[var(--color-action)] text-[var(--color-on-action)]"
                   : "border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text)] hover:border-[var(--color-border-control)]"

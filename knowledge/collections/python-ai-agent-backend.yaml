@@ -3,6 +3,16 @@ slug: "python-ai-agent-backend"
 title: "Python AI Agent & API Reference Stack"
 collection_type: "reference_stack"
 summary: "Modern Python backend and stateful agent stack pairing uv, Ruff, FastAPI, PydanticAI, Langfuse, and PostgreSQL."
+problem_statement: "Production AI backends fail quietly when untyped LLM outputs break downstream handlers, slow pip/poetry environments stall CI, and missing trace observability makes prompt regressions impossible to debug."
+architecture_notes: "FastAPI exposes typed async HTTP and SSE streaming endpoints; PydanticAI executes model calls with validated structured outputs and typed tool dependencies; Langfuse captures every span, token count, and eval score asynchronously; PostgreSQL stores user accounts, conversation checkpoints, and audit logs; uv and Ruff keep local and CI environments deterministic."
+setup_order:
+  - "Initialize the workspace with uv (`uv init`) and enforce Ruff linting/formatting in CI."
+  - "Define FastAPI routes and Pydantic request/response contracts with PostgreSQL persistence."
+  - "Add PydanticAI agents with typed result models and explicit tool permission boundaries."
+  - "Instrument every agent run with Langfuse traces and build a small golden eval dataset before shipping."
+tradeoffs:
+  - "Python async code requires non-blocking DB and HTTP drivers (asyncpg, httpx) to avoid stalling FastAPI event loops."
+  - "Self-hosting Langfuse adds ClickHouse and worker operational footprint compared to its managed cloud tier."
 maintained_by: "@lawand12-dev"
 last_reviewed_at: "2026-12-01"
 members:

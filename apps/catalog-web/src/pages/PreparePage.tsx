@@ -209,7 +209,7 @@ export function PreparePage() {
                       setDeployment(p.deployment);
                       setConstraints(p.constraints);
                     }}
-                    className="min-h-[36px] rounded-md border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-2.5 py-1 text-xs text-[var(--color-text)] transition-colors hover:border-[var(--color-border-control)]"
+                    className="min-h-[44px] rounded-md border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1.5 text-xs text-[var(--color-text)] transition-colors hover:border-[var(--color-border-control)]"
                   >
                     {p.label}
                   </button>
@@ -247,7 +247,7 @@ export function PreparePage() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => toggleItem(languages, lang, setLanguages)}
-                      className={`min-h-[36px] rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
+                      className={`min-h-[44px] rounded-md px-3 py-1.5 font-mono text-xs transition-colors ${
                         active
                           ? "bg-[var(--color-action)] text-[var(--color-on-action)]"
                           : "border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text)] hover:border-[var(--color-border-control)]"
@@ -289,7 +289,7 @@ export function PreparePage() {
                 {CONSTRAINT_OPTIONS.map((c) => (
                   <label
                     key={c.id}
-                    className="flex min-h-[36px] items-center gap-2 text-xs text-[var(--color-text)]"
+                    className="flex min-h-[44px] items-center gap-2 text-xs text-[var(--color-text)]"
                   >
                     <input
                       type="checkbox"
@@ -321,7 +321,7 @@ export function PreparePage() {
             </div>
 
             <div className="flex flex-wrap gap-4 border-t border-[var(--color-border)] pt-3 text-xs">
-              <label className="flex min-h-[36px] items-center gap-2 text-[var(--color-text)]">
+              <label className="flex min-h-[44px] items-center gap-2 text-[var(--color-text)]">
                 <input
                   type="checkbox"
                   checked={includeMcp}
@@ -330,7 +330,7 @@ export function PreparePage() {
                 />
                 <span>Include MCP servers</span>
               </label>
-              <label className="flex min-h-[36px] items-center gap-2 text-[var(--color-text)]">
+              <label className="flex min-h-[44px] items-center gap-2 text-[var(--color-text)]">
                 <input
                   type="checkbox"
                   checked={includeSkills}
@@ -393,7 +393,7 @@ export function PreparePage() {
                           {layer.candidates.length >= 2 && (
                             <Link
                               to={`/compare?ids=${encodeURIComponent(compareIds)}`}
-                              className="inline-flex min-h-[36px] shrink-0 items-center rounded-md border border-[var(--color-border-control)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)]"
+                              className="inline-flex min-h-[44px] shrink-0 items-center rounded-md border border-[var(--color-border-control)] px-3.5 py-2 text-xs font-medium text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)]"
                             >
                               Compare options
                             </Link>

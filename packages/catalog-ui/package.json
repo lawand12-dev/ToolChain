@@ -16,7 +16,6 @@
   "dependencies": {
     "@toolchain/catalog-core": "*",
     "@toolchain/catalog-schema": "*",
-    "@base-ui/react": "^1.9.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

@@ -116,6 +116,31 @@ export function CollectionsPage() {
                 </div>
               </div>
 
+              {(col.problem_statement || col.architecture_notes) && (
+                <div className="mt-4 grid gap-4 border-b border-[var(--color-border)] pb-4 md:grid-cols-2">
+                  {col.problem_statement && (
+                    <div className="space-y-1">
+                      <h3 className="font-mono text-[11px] font-medium text-[var(--color-text-muted)]">
+                        PROBLEM THIS STACK SOLVES
+                      </h3>
+                      <p className="text-xs leading-relaxed text-[var(--color-text)]">
+                        {col.problem_statement}
+                      </p>
+                    </div>
+                  )}
+                  {col.architecture_notes && (
+                    <div className="space-y-1">
+                      <h3 className="font-mono text-[11px] font-medium text-[var(--color-text-muted)]">
+                        ARCHITECTURE &amp; INTEGRATION FLOW
+                      </h3>
+                      <p className="text-xs leading-relaxed text-[var(--color-text)]">
+                        {col.architecture_notes}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {col.resolved_members.map((m) => (
                   <li
@@ -142,6 +167,35 @@ export function CollectionsPage() {
                   </li>
                 ))}
               </ul>
+
+              {((col.setup_order ?? []).length > 0 || (col.tradeoffs ?? []).length > 0) && (
+                <div className="mt-4 grid gap-4 border-t border-[var(--color-border)] pt-4 md:grid-cols-2">
+                  {(col.setup_order ?? []).length > 0 && (
+                    <div className="space-y-1.5">
+                      <h3 className="font-mono text-[11px] font-medium text-[var(--color-text-muted)]">
+                        RECOMMENDED WIRE-UP ORDER
+                      </h3>
+                      <ol className="list-decimal space-y-1 pl-4 text-xs text-[var(--color-text-muted)]">
+                        {(col.setup_order ?? []).map((step, i) => (
+                          <li key={i}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                  {(col.tradeoffs ?? []).length > 0 && (
+                    <div className="space-y-1.5">
+                      <h3 className="font-mono text-[11px] font-medium text-[var(--color-text-muted)]">
+                        KNOWN STACK TRADE-OFFS
+                      </h3>
+                      <ul className="list-disc space-y-1 pl-4 text-xs text-[var(--color-text-muted)]">
+                        {(col.tradeoffs ?? []).map((t, i) => (
+                          <li key={i}>{t}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <p className="mt-4 font-mono text-xs text-[var(--color-text-muted)]">
                 Slug: {col.slug} · {col.resolved_members.length} members · reviewed{" "}

@@ -16,7 +16,10 @@ generated/*.sqlite
 generated/*.sqlite.*
 generated/catalog/
 generated/catalog.json
+generated/resources/
+generated/indexes/catalog-lite.json
 site-data/*.json
+api/_mcp-bundle.mjs
 
 # Environment
 .env
@@ -38,14 +41,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Serena
-.serena/memories/
+# Local agent / IDE tooling
+.serena/
 site-data/site/
 site-data/downloads/
 site-data/llms.txt
 
 apps/catalog-web/public/catalog.json
 apps/catalog-web/public/indexes/
+apps/catalog-web/public/resources-data/
 apps/catalog-web/public/schemas/
 apps/catalog-web/public/downloads/
 apps/catalog-web/public/llms.txt

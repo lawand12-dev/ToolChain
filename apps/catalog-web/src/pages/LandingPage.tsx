@@ -5,11 +5,10 @@ import { Link, useNavigate } from "react-router";
 import { BrandLogo } from "../components/BrandLogo";
 import { ConnectAgentSection } from "../components/ConnectAgentSection";
 import { StatusBadge } from "../components/StatusBadge";
-import type { CategoriesIndexPayload, HydratedCollection, RelationshipsGraph } from "../data";
+import type { CategoriesIndexPayload, HydratedCollection } from "../data";
 import {
   fetchCategoriesIndex,
   fetchCollectionsIndex,
-  fetchRelationshipsIndex,
   formatKindLabel,
   formatPricingModel,
   getRecordVersion,
@@ -37,7 +36,6 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
   const [records, setRecords] = useState<CatalogRecord[]>([]);
   const [taxonomy, setTaxonomy] = useState<CategoriesIndexPayload | null>(null);
   const [collections, setCollections] = useState<HydratedCollection[]>([]);
-  const [relationships, setRelationships] = useState<RelationshipsGraph>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [quickQuery, setQuickQuery] = useState("");
@@ -46,17 +44,11 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
   const [pairIdx, setPairIdx] = useState(0);
 
   useEffect(() => {
-    Promise.all([
-      repo.list(),
-      fetchCategoriesIndex(),
-      fetchCollectionsIndex(),
-      fetchRelationshipsIndex(),
-    ])
-      .then(([recs, tax, cols, rels]) => {
+    Promise.all([repo.list(), fetchCategoriesIndex(), fetchCollectionsIndex()])
+      .then(([recs, tax, cols]) => {
         setRecords(recs);
         setTaxonomy(tax);
         setCollections(cols);
-        setRelationships(rels);
       })
       .catch((e) => setError(e instanceof Error ? e.message : String(e)))
       .finally(() => setLoading(false));
@@ -94,8 +86,10 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
   );
 
   const totalVerifiedEdges = useMemo(
-    () => Object.values(relationships).reduce((sum, node) => sum + (node.outgoing?.length ?? 0), 0),
-    [relationships],
+    () =>
+      taxonomy?.total_verified_edges ??
+      records.reduce((sum, r) => sum + (r.relationships?.length ?? 0), 0),
+    [taxonomy, records],
   );
 
   const activeCategory = useMemo(
@@ -125,7 +119,7 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
       <section className="grid gap-10 border-b border-[var(--color-border)] pb-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start">
         <div className="space-y-6">
           <div className="flex items-center gap-3">
-            <BrandLogo theme={theme} variant="mark" className="h-7 w-7" />
+            <BrandLogo theme={theme} variant="mark" priority className="h-7 w-7" />
             <p className="font-mono text-xs text-[var(--color-text-muted)]">
               toolchain.run · Schema v2.0.0 · MIT / CC-BY-4.0 · Zero accounts
             </p>
@@ -234,7 +228,7 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setAnatomyId(cand.id)}
-                    className={`min-h-[32px] rounded px-2 py-1 font-mono text-xs transition-colors ${
+                    className={`min-h-[44px] rounded px-2.5 py-1.5 font-mono text-xs transition-colors ${
                       active
                         ? "bg-[var(--color-action)] text-[var(--color-on-action)]"
                         : "border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
@@ -329,7 +323,8 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] pt-3 text-xs">
                   <span className="font-mono text-[var(--color-text-muted)]">
                     {sampleRecord.evidence.length} primary sources ·{" "}
-                    {(sampleRecord._sections ?? []).length} H2 sections
+                    {sampleRecord._sections_count ?? (sampleRecord._sections ?? []).length} H2
+                    sections
                   </span>
                   <Link
                     to={`/resources/${encodeURIComponent(sampleRecord.id)}`}
@@ -387,11 +382,11 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
           </Link>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
           <div
             role="tablist"
             aria-label="Engineering categories"
-            className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
+            className="flex min-w-0 gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
           >
             {(taxonomy?.categories ?? []).map((cat) => {
               const active = activeCategory?.slug === cat.slug;
@@ -402,7 +397,7 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCatSlug(cat.slug)}
-                  className={`flex min-h-[42px] shrink-0 items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-xs transition-colors ${
+                  className={`flex min-h-[44px] shrink-0 items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-xs transition-colors ${
                     active
                       ? "bg-[var(--color-action)] font-medium text-[var(--color-on-action)]"
                       : "border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:border-[var(--color-border-control)] hover:text-[var(--color-text)]"
@@ -415,7 +410,7 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
             })}
           </div>
 
-          <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]">
+          <div className="min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]">
             {activeCategory && (
               <div className="flex flex-col gap-2 border-b border-[var(--color-border)] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -488,7 +483,7 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
                   type="button"
                   aria-pressed={pairIdx === idx}
                   onClick={() => setPairIdx(idx)}
-                  className={`min-h-[36px] rounded-md px-2.5 py-1 text-xs transition-colors ${
+                  className={`min-h-[44px] rounded-md px-3 py-1.5 text-xs transition-colors ${
                     pairIdx === idx
                       ? "bg-[var(--color-action)] font-medium text-[var(--color-on-action)]"
                       : "border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:border-[var(--color-border-control)] hover:text-[var(--color-text)]"
