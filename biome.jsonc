@@ -43,6 +43,7 @@
       "!**/.git",
       "!**/generated",
       "!**/site-data",
+      "!evals/runs",
       "!**/coverage",
       "!**/public/catalog.json",
       "!**/public/indexes",

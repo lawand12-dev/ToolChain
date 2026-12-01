@@ -56,6 +56,33 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 - commitlint body line length (72 chars max) on all commit messages
 
+## [2.1.0] - 2026-12-01
+
+### Added
+
+- Expanded the canonical catalog to 107 records across all 9 categories, with 9 curated
+  collections, 6 engineering problem playbooks, and refreshed brand/SEO assets
+- `search_resources` now returns `total`, `returned`, and `has_more` pagination metadata plus
+  a hint when no records match
+- Shared query tokenizer that preserves technology symbols (`C++`, `C#`, `F#`, `.NET`,
+  `Node.js`, `react-router`)
+
+### Changed
+
+- Search ranking now ignores common English stopwords, raising the frozen retrieval
+  evaluation to Recall@5 1.00 and MRR 1.00 on the current 10-query set
+
+### Fixed
+
+- Search no longer returns unrelated catalog-order records when a query has no matches; the
+  CLI, MCP server, and local web API now return an empty result set
+- One-letter queries no longer match every document as a substring
+- The remote Streamable HTTP MCP server (`/api/mcp`) now returns the same discovery-card
+  payload and `total`/`returned`/`has_more` metadata as the offline stdio server; it
+  previously reported `total` equal to `returned` and omitted most card fields
+- Both MCP transports now read their advertised version from `package.json`, so the
+  `initialize` handshake no longer reports the stale `2.0.0`
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

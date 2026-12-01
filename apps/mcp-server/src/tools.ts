@@ -3,29 +3,18 @@ import {
   checkVersionStatus,
   compareResources,
   prepareProjectBlueprint,
+  recordEdges,
 } from "@toolchain/catalog-core";
-import type { Kind } from "@toolchain/catalog-schema";
 import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema";
-import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
-import {
-  allRecords,
-  getCompatibilityEdges,
-  getVersionSnapshot,
-  resolveRedirectId,
-  searchCatalog,
-  getCollection as storeGetCollection,
-  getPlaybook as storeGetPlaybook,
-  getResource as storeGetResource,
-  listCollections as storeListCollections,
-  listPlaybooks as storeListPlaybooks,
-  listTaxonomy as storeListTaxonomy,
-} from "@toolchain/catalog-store-sqlite";
+import type { CollectionManifest } from "@toolchain/catalog-schema/types";
+import { buildSearchPayload } from "./cards";
+import type { CatalogSource } from "./source";
 
 export type SearchArgs = {
   query?: string;
   category?: string;
   subcategory?: string;
-  kind?: Kind[];
+  kind?: string[];
   categories?: string[];
   tags?: string[];
   licenseSpdx?: string;
@@ -41,12 +30,11 @@ export type GetResourceOpts = {
 };
 
 /** Layer 0: Discover top-level categories, subcategories, resource counts, and kinds. */
-export function listTaxonomyTool(c: CatalogDb, category?: string) {
-  const tax = storeListTaxonomy(c);
-  const records = allRecords(c);
+export function listTaxonomyTool(source: CatalogSource, category?: string) {
+  const records = source.records;
   const filtered = category
-    ? tax.filter((t) => t.slug.toLowerCase() === category.toLowerCase())
-    : tax;
+    ? source.taxonomy.filter((t) => t.slug.toLowerCase() === category.toLowerCase())
+    : source.taxonomy;
 
   const categories = filtered.map((cat) => {
     const catRecs = records.filter((r) => r.primary_category === cat.slug);
@@ -71,66 +59,41 @@ export function listTaxonomyTool(c: CatalogDb, category?: string) {
 }
 
 /** Layer 1: Compact search discovery cards with hard pre-filtering. */
-export function searchResources(c: CatalogDb, args: SearchArgs) {
-  const results = searchCatalog(c, {
+export function searchResources(source: CatalogSource, args: SearchArgs) {
+  const limit = Math.min(args.limit ?? 5, 20);
+  const result = source.search({
     query: args.query,
     category: args.category,
     subcategory: args.subcategory,
-    kind: args.kind,
+    kind: args.kind as never,
     categories: args.categories,
     tags: args.tags,
     licenseSpdx: args.licenseSpdx,
     compatibleWith: args.compatibleWith,
-    limit: Math.min(args.limit ?? 5, 20),
+    limit,
   });
-  const items = results.map((s) => ({
-    id: s.record.id,
-    kind: s.record.kind,
-    name: s.record.name,
-    summary: s.record.summary,
-    primary_category: s.record.primary_category ?? null,
-    subcategory: s.record.subcategory ?? null,
-    categories: s.record.categories,
-    latest_stable: s.record.versions?.latest_stable ?? null,
-    match_reasons: s.fit.matched,
-    matched_fields: s.fit.matchedFields,
-    license_spdx: s.record.license?.spdx ?? null,
-    license_status: s.record.license?.status ?? "unknown",
-    pricing_model: s.record.pricing?.model ?? "unknown",
-    lifecycle_status: s.record.lifecycle.status,
-    software_status: s.record.software_status?.state ?? s.record.lifecycle.status,
-    verification_status: s.record.verification?.status ?? "unknown",
-    freshness: `checked ${s.record.verification?.last_verified_at ?? s.record.lifecycle.checked_at}`,
-    evidence_ids: (s.record.evidence ?? []).map((e) => e.id),
-    links: {
-      official_site: s.record.links?.official_site ?? null,
-      documentation: s.record.links?.documentation ?? null,
-    },
-  }));
-  return {
-    items,
-    meta: { total: items.length, returned: items.length, query: args.query ?? null },
-  };
+  return buildSearchPayload(result);
 }
 
 /** Layer 2 / 3 / 4: Progressive resource retrieval with redirect and major-version support. */
-export function getResource(c: CatalogDb, id: string, sectionOrOpts?: string | GetResourceOpts) {
+export function getResource(
+  source: CatalogSource,
+  id: string,
+  sectionOrOpts?: string | GetResourceOpts,
+) {
   const opts: GetResourceOpts =
     typeof sectionOrOpts === "string"
       ? { detail: "section", section: sectionOrOpts }
       : (sectionOrOpts ?? {});
-  const { canonicalId, redirectedFrom } = resolveRedirectId(c, id);
-  const rec = storeGetResource(c, canonicalId);
+  const { canonicalId, redirectedFrom } = source.resolveId(id);
+  const rec = source.records.find((r) => r.id === canonicalId) ?? null;
   if (!rec) return { found: false as const, id, error: `not found: ${id}` };
 
   const availableSections = (rec._sections ?? []).map((s) => s.name);
   const queriedVersion = opts.installedVersion ?? opts.softwareVersion;
-  const versionDelta = queriedVersion
-    ? getVersionSnapshot(
-        c,
-        rec.id,
-        queriedVersion.replace(/^v/i, "").split(".")[0] ?? queriedVersion,
-      )
+  const major = queriedVersion?.replace(/^v/i, "").split(".")[0];
+  const versionDelta = major
+    ? ((rec._version_snapshots ?? []).find((s) => s.applies_to_major === major) ?? null)
     : null;
   const versionCheck = opts.installedVersion
     ? checkVersionStatus(rec, opts.installedVersion)
@@ -218,25 +181,47 @@ export function getResource(c: CatalogDb, id: string, sectionOrOpts?: string | G
 }
 
 /** Side-by-side factual comparison for 2-5 resources. Never declares a winner. */
-export function compareResourcesTool(c: CatalogDb, ids: string[], dimensions?: string[]) {
-  const records = allRecords(c);
-  const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
-  const known = resolved.filter((id) => records.some((r) => r.id === id));
-  const missing = ids.filter((_, idx) => !records.some((r) => r.id === resolved[idx]));
-  const result = compareResources(records, known.slice(0, 5), dimensions);
+export function compareResourcesTool(source: CatalogSource, ids: string[], dimensions?: string[]) {
+  const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
+  const known = resolved.filter((id) => source.records.some((r) => r.id === id));
+  const missing = ids.filter((_, idx) => !source.records.some((r) => r.id === resolved[idx]));
+  const result = compareResources(source.records, known.slice(0, 5), dimensions);
   return { ...result, missing_ids: missing, note: "No winner is declared; the caller decides." };
 }
 
 /** Directed compatibility & relationship graph traversal. */
 export function getCompatibilityTool(
-  c: CatalogDb,
+  source: CatalogSource,
   id: string,
   opts: { targetId?: string; relation?: string[] } = {},
 ) {
-  const { canonicalId, redirectedFrom } = resolveRedirectId(c, id);
-  const rec = storeGetResource(c, canonicalId);
+  const { canonicalId, redirectedFrom } = source.resolveId(id);
+  const rec = source.records.find((r) => r.id === canonicalId);
   if (!rec) return { found: false as const, id, error: `not found: ${id}` };
-  const edges = getCompatibilityEdges(c, canonicalId, opts);
+
+  const outgoing = recordEdges(rec).map((edge) => ({
+    direction: "outgoing" as const,
+    source_id: rec.id,
+    ...edge,
+  }));
+  const incoming = source.records.flatMap((other) =>
+    recordEdges(other)
+      .filter((edge) => edge.target_id === rec.id)
+      .map((edge) => ({ direction: "incoming" as const, source_id: other.id, ...edge })),
+  );
+
+  let edges = [...outgoing, ...incoming];
+  if (opts.targetId) {
+    const target = source.resolveId(opts.targetId).canonicalId;
+    edges = edges.filter((edge) =>
+      edge.direction === "outgoing" ? edge.target_id === target : edge.source_id === target,
+    );
+  }
+  if (opts.relation?.length) {
+    const allowed = new Set(opts.relation);
+    edges = edges.filter((edge) => allowed.has(edge.relation));
+  }
+
   return {
     found: true as const,
     id: canonicalId,
@@ -247,12 +232,11 @@ export function getCompatibilityTool(
 }
 
 /** List curated collections or fetch one collection with hydrated Layer 1 members. */
-export function getCollectionTool(c: CatalogDb, slug?: string) {
+export function getCollectionTool(source: CatalogSource, slug?: string) {
   if (!slug) {
-    const all = storeListCollections(c);
     return {
-      total: all.length,
-      collections: all.map((col) => ({
+      total: source.collections.length,
+      collections: source.collections.map((col) => ({
         slug: col.slug,
         title: col.title,
         collection_type: col.collection_type,
@@ -261,13 +245,13 @@ export function getCollectionTool(c: CatalogDb, slug?: string) {
       })),
     };
   }
-  const col = storeGetCollection(c, slug);
+  const col = source.collections.find((candidate) => candidate.slug === slug);
   if (!col) return { found: false as const, slug, error: `collection not found: ${slug}` };
-  const members = col.members.map((m) => {
-    const rec = storeGetResource(c, m.id);
+  const members = col.members.map((member) => {
+    const rec = source.records.find((r) => r.id === member.id);
     return {
-      id: m.id,
-      role: m.role,
+      id: member.id,
+      role: member.role,
       name: rec?.name ?? null,
       kind: rec?.kind ?? null,
       summary: rec?.summary ?? null,
@@ -275,24 +259,30 @@ export function getCollectionTool(c: CatalogDb, slug?: string) {
       software_status: rec?.software_status?.state ?? rec?.lifecycle.status ?? "unknown",
     };
   });
-  return { found: true as const, collection: { ...col, members } };
+  // The web build adds `resolved_members` to collections.json; the MCP payload
+  // hydrates members itself, so drop the web-only field to keep transports equal.
+  const { resolved_members: _ignored, ...manifest } = col as CollectionManifest & {
+    resolved_members?: unknown;
+  };
+  return { found: true as const, collection: { ...manifest, members } };
 }
 
 /** Deterministic project preparation blueprint across architecture layers, skills, and MCP servers. */
-export function prepareProjectBlueprintTool(c: CatalogDb, request: BlueprintRequest) {
-  const records = allRecords(c);
-  const collections = storeListCollections(c);
-  return prepareProjectBlueprint(records, collections, request);
+export function prepareProjectBlueprintTool(source: CatalogSource, request: BlueprintRequest) {
+  return prepareProjectBlueprint(source.records, source.collections, request);
 }
 
 /** List engineering problem playbooks or retrieve a specific playbook by slug or keyword query. */
-export function getPlaybookTool(c: CatalogDb, opts: { slug?: string; query?: string } = {}) {
+export function getPlaybookTool(
+  source: CatalogSource,
+  opts: { slug?: string; query?: string } = {},
+) {
   if (opts.slug) {
-    const pb = storeGetPlaybook(c, opts.slug);
+    const pb = source.playbooks.find((candidate) => candidate.slug === opts.slug);
     if (!pb)
       return { found: false as const, slug: opts.slug, error: `playbook not found: ${opts.slug}` };
     const related_resources = pb.related_resource_ids.map((rid) => {
-      const rec = storeGetResource(c, rid);
+      const rec = source.records.find((r) => r.id === rid);
       return {
         id: rid,
         name: rec?.name ?? null,
@@ -303,10 +293,9 @@ export function getPlaybookTool(c: CatalogDb, opts: { slug?: string; query?: str
     return { found: true as const, playbook: { ...pb, related_resources } };
   }
 
-  let list = storeListPlaybooks(c);
+  let list = source.playbooks;
   if (opts.query?.trim()) {
-    const q = opts.query.trim().toLowerCase();
-    const tokens = q.split(/\s+/).filter(Boolean);
+    const tokens = opts.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     list = list.filter((pb) => {
       const hay = [
         pb.slug,

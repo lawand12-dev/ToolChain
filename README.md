@@ -21,28 +21,29 @@ ToolChain is a knowledge and preparation layer, not a coding agent:
 - No aggregate quality scores or hardcoded universal winners
 - No automatic execution of third-party installation commands
 
-## Current release status (`v2.0.0`)
+## Current release status (`v2.1.0`)
 
 | Area                       | State                                                                                                                                          |
 | :------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| Canonical records          | **72** verified v2.0.0 Markdown profiles in [`knowledge/resources/`](knowledge/resources/)                                                     |
+| Canonical records          | **107** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/)                                                           |
 | Controlled taxonomy        | **9** top-level categories, **60** subcategories ([`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml))                  |
 | Curated reference stacks   | **9** hydrated reference stacks and workflow kits ([`knowledge/collections/`](knowledge/collections/))                                         |
+| Engineering playbooks      | **6** problem playbooks ([`knowledge/problems/`](knowledge/problems/)) with pitfalls, patterns, and verification checklists                    |
 | Tracked version snapshots  | **5** major-version delta files ([`knowledge/versions/`](knowledge/versions/)) covering React Router v6/v7, Next.js 14/15, and Tailwind CSS v3 |
 | Resource schemas           | **12** schema-differentiated kinds ([`knowledge/schemas/kinds/`](knowledge/schemas/kinds/)) validated with JSON Schema Draft 2020-12 + Ajv     |
-| MCP surface                | **7** read-only tools over Streamable HTTP (`/api/mcp`) and offline stdio (`apps/mcp-server`) + 4 URI templates                                |
+| MCP surface                | **8** read-only tools over Streamable HTTP (`/api/mcp`) and offline stdio (`apps/mcp-server`) + 5 URI templates                                |
 | Project preparation engine | Deterministic zero-LLM blueprint engine across Web (`/prepare`), MCP (`prepare_project_blueprint`), and CLI (`catalog prepare`)                |
-| Compiled artifacts         | `generated/catalog.sqlite` (SQLite + FTS5 + redirects + collections + version snapshots), `generated/catalog.json`, 7 JSON indexes, `llms.txt` |
+| Compiled artifacts         | `generated/catalog.sqlite` (SQLite + FTS5 + redirects + collections + version snapshots), `generated/catalog.json`, 8 JSON indexes, `llms.txt` |
 
-See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 72 records.
+See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 107 records.
 
 ## Serving surfaces, one compiled catalog
 
 | Surface                                        | What it provides                                                                                                                                                                                                                                            |
 | :--------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Web UI (`apps/catalog-web`)**                | Monochrome Linear/Vercel-inspired dark & light interface with instant search, `/prepare` project blueprint workbench, installed-version checker, difference-highlighting compare, curated stacks, local ADR choices, quick-jump (`/`), and live MCP tester. |
-| **Remote HTTP MCP (`api/mcp.mjs`)**            | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` (pre-bundled from `apps/mcp-server/src/http.ts`) with 7 progressive tools.                                                                                           |
-| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 7 tools and 4 cacheable URI resource templates.                                                                                                                                       |
+| **Remote HTTP MCP (`api/mcp.mjs`)**            | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` (pre-bundled from `apps/mcp-server/src/http.ts`) with 8 progressive tools.                                                                                           |
+| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 8 tools and 5 cacheable URI resource templates.                                                                                                                                       |
 | **CLI (`apps/catalog-cli`)**                   | Terminal search (`--format human\|json`), version/EOL audits (`version --installed`), compatibility graph traversal, comparisons, and Markdown/JSON engineering blueprints (`prepare`).                                                                     |
 | **Static exports (`apps/catalog-web/public`)** | Direct CORS-enabled `/llms.txt`, `/catalog.json`, `/server.json`, `/indexes/*.json`, `/schemas/v2.0.0/*`, `/brand/*`, and `/downloads/latest/catalog.sqlite`.                                                                                               |
 
@@ -129,7 +130,7 @@ npm run catalog -- choose --resource tech:postgresql --project billing-api --rat
 Reviewed Markdown records (knowledge/resources/) + version deltas + collections
         │
         ├── validate (JSON Schema Draft 2020-12 + Ajv + taxonomy + ref + prompt-injection checks)
-        ├── build -> generated/catalog.json + generated/indexes/ (7 machine indexes)
+        ├── build -> generated/catalog.json + generated/indexes/ (8 machine indexes)
         ├── build -> generated/catalog.sqlite (SQLite + FTS5 + redirects + snapshots)
         └── build -> site-data/ + apps/catalog-web/public/ (static exports + brand assets + llms.txt)
                 │
@@ -146,7 +147,7 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 ├── api/                       Vercel serverless Streamable HTTP MCP endpoint (/api/mcp)
 ├── apps/
 │   ├── catalog-web/           React 19 + Vite 8 + Tailwind 4 UI & local 127.0.0.1 server
-│   ├── mcp-server/            Read-only offline stdio MCP server (7 tools + 4 URI templates)
+│   ├── mcp-server/            Read-only offline stdio MCP server (8 tools + 5 URI templates)
 │   └── catalog-cli/           Terminal CLI for search, version audits, compare, blueprints, choices
 ├── assets/brand/              Monochrome logo lockups (dark/light), favicons, PWA icons, OG banner
 ├── packages/
@@ -156,7 +157,7 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 │   ├── catalog-ui/            Shared Base UI primitives, monochrome tokens, repository seam
 │   └── source-adapters/       Read-only upstream parsers and staging seam
 ├── knowledge/
-│   ├── resources/             72 canonical v2.0.0 Markdown profiles across 9 categories
+│   ├── resources/             107 canonical Markdown profiles across 9 categories
 │   ├── collections/           9 curated reference stacks and workflow kits (YAML)
 │   ├── taxonomy/              Controlled 9-category / 60-subcategory & tag registries
 │   ├── schemas/               JSON Schema Draft 2020-12 base + 12 kind contracts

@@ -3,7 +3,7 @@ import { compareResources } from "./compare";
 import { filterResources } from "./filter";
 import { makeTestRecord } from "./make-test-record";
 import { rankResources } from "./rank";
-import { searchResources } from "./search";
+import { searchResources, searchResourcesWithMeta } from "./search";
 
 const records = [
   makeTestRecord({
@@ -89,6 +89,61 @@ describe("searchResources", () => {
 
   it("returns zero results when a query matches no records", () => {
     expect(searchResources(records, { query: "nonexistent-query-token" })).toEqual([]);
+  });
+
+  it("returns zero results for punctuation-only queries", () => {
+    expect(searchResources(records, { query: "!!!" })).toEqual([]);
+  });
+
+  it("matches symbol technology tokens instead of arbitrary records", () => {
+    const symbolRecords = [
+      makeTestRecord({
+        id: "lib-cpp-bindings",
+        name: "Native Bindings",
+        summary: "C++ interop layer for Node.js",
+        _body: "Works with C++ and Rust.",
+      }),
+    ];
+    const hit = searchResources(symbolRecords, { query: "C++" });
+    expect(hit.map((x) => x.record.id)).toEqual(["lib-cpp-bindings"]);
+    expect(hit[0]?.fit.matchedFields).toContain("summary");
+  });
+
+  it("does not treat a one-letter query as a universal substring", () => {
+    expect(searchResources(records, { query: "C" })).toEqual([]);
+  });
+});
+
+describe("searchResourcesWithMeta", () => {
+  it("reports the pre-limit total and has_more when truncating", () => {
+    const result = searchResourcesWithMeta(records, { query: "open source", limit: 1 });
+    expect(result.returned).toBe(1);
+    expect(result.total).toBeGreaterThan(1);
+    expect(result.has_more).toBe(true);
+    expect(result.query).toBe("open source");
+  });
+
+  it("reports an exact total when results fit within the limit", () => {
+    const result = searchResourcesWithMeta(records, { query: "database", kind: ["library"] });
+    expect(result.total).toBe(1);
+    expect(result.returned).toBe(1);
+    expect(result.has_more).toBe(false);
+  });
+
+  it("returns zero metadata for a no-match query", () => {
+    const result = searchResourcesWithMeta(records, { query: "nonexistent-query-token" });
+    expect(result.items).toEqual([]);
+    expect(result.total).toBe(0);
+    expect(result.returned).toBe(0);
+    expect(result.has_more).toBe(false);
+  });
+
+  it("returns all records and a null query when no query is present", () => {
+    const result = searchResourcesWithMeta(records, { limit: 2 });
+    expect(result.query).toBeNull();
+    expect(result.total).toBe(records.length);
+    expect(result.returned).toBe(2);
+    expect(result.has_more).toBe(true);
   });
 });
 

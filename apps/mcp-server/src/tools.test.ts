@@ -16,6 +16,7 @@ import {
   insertsForTaxonomy,
   SCHEMA_SQL,
 } from "@toolchain/catalog-store-sqlite";
+import { sqliteSource } from "./source-sqlite";
 import {
   compareResourcesTool,
   getCollectionTool,
@@ -28,6 +29,7 @@ import {
 } from "./tools";
 
 let c: CatalogDb;
+let source: ReturnType<typeof sqliteSource>;
 beforeAll(() => {
   const db = new DatabaseSync(":memory:");
   db.exec(`PRAGMA foreign_keys = ON;${SCHEMA_SQL}`);
@@ -144,12 +146,13 @@ beforeAll(() => {
   db.exec("COMMIT");
   db.exec(FTS_POPULATE_SQL);
   c = { db };
+  source = sqliteSource(c);
 });
 afterAll(() => c.db.close());
 
 describe("mcp tools v2", () => {
   it("list_taxonomy returns categories, subcategories, and counts", () => {
-    const out = listTaxonomyTool(c, "quality-security");
+    const out = listTaxonomyTool(source, "quality-security");
     expect(out.total_resources).toBe(2);
     expect(out.categories[0]?.slug).toBe("quality-security");
     expect(out.categories[0]?.count).toBe(1);
@@ -157,20 +160,41 @@ describe("mcp tools v2", () => {
   });
 
   it("search_resources returns items + meta + match_reasons", () => {
-    const out = searchResources(c, { query: "alpha", limit: 5 });
+    const out = searchResources(source, { query: "alpha", limit: 5 });
     expect(out.meta.returned).toBe(out.items.length);
+    expect(out.meta.total).toBe(1);
+    expect(out.meta.has_more).toBe(false);
     expect(out.items[0]?.id).toBe("tech:alpha");
     expect(Array.isArray(out.items[0]?.match_reasons)).toBe(true);
     expect(out.items[0]?.evidence_ids.length).toBeGreaterThan(0);
   });
 
+  it("search_resources reports empty results and a hint for no matches", () => {
+    const out = searchResources(source, { query: "zzznomatch", limit: 5 });
+    expect(out.items).toEqual([]);
+    expect(out.meta.total).toBe(0);
+    expect(out.meta.returned).toBe(0);
+    expect(out.meta.has_more).toBe(false);
+    expect(out.meta.hint).toBeDefined();
+  });
+
+  it("search_resources reports truncation metadata", () => {
+    const out = searchResources(source, { limit: 1 });
+    expect(out.meta.total).toBe(2);
+    expect(out.meta.returned).toBe(1);
+    expect(out.meta.has_more).toBe(true);
+  });
+
   it("search_resources clamps limit to 20", () => {
-    const out = searchResources(c, { limit: 999 });
+    const out = searchResources(source, { limit: 999 });
     expect(out.items.length).toBeLessThanOrEqual(20);
   });
 
   it("get_resource supports summary, section, version snapshot, and redirect resolution", () => {
-    const summary = getResource(c, "legacy-alpha", { detail: "summary", softwareVersion: "1" });
+    const summary = getResource(source, "legacy-alpha", {
+      detail: "summary",
+      softwareVersion: "1",
+    });
     expect(summary.found).toBe(true);
     if (summary.found) {
       expect(summary.id).toBe("tech:alpha");
@@ -178,7 +202,7 @@ describe("mcp tools v2", () => {
       expect(summary.version_snapshot?.applies_to_major).toBe("1");
     }
 
-    const sec = getResource(c, "tech:alpha", {
+    const sec = getResource(source, "tech:alpha", {
       detail: "section",
       section: "installation-and-setup",
     });
@@ -189,17 +213,17 @@ describe("mcp tools v2", () => {
   });
 
   it("get_resource not found", () => {
-    expect(getResource(c, "nope").found).toBe(false);
+    expect(getResource(source, "nope").found).toBe(false);
   });
 
   it("compare_resources resolves redirects and reports missing", () => {
-    const out = compareResourcesTool(c, ["legacy-alpha", "tech:beta", "missing"]);
+    const out = compareResourcesTool(source, ["legacy-alpha", "tech:beta", "missing"]);
     expect(out.ids).toEqual(["tech:alpha", "tech:beta"]);
     expect(out.missing_ids).toEqual(["missing"]);
   });
 
   it("get_compatibility returns outgoing and incoming edges", () => {
-    const out = getCompatibilityTool(c, "tech:beta");
+    const out = getCompatibilityTool(source, "tech:beta");
     expect(out.found).toBe(true);
     if (out.found) {
       expect(
@@ -209,14 +233,14 @@ describe("mcp tools v2", () => {
   });
 
   it("get_collection lists and hydrates curated collections", () => {
-    const list = getCollectionTool(c);
+    const list = getCollectionTool(source);
     expect("collections" in list && list.collections?.length === 1).toBe(true);
-    const one = getCollectionTool(c, "test-kit");
+    const one = getCollectionTool(source, "test-kit");
     expect("found" in one && one.found).toBe(true);
   });
 
   it("prepare_project_blueprint returns deterministic layers and security notes", () => {
-    const bp = prepareProjectBlueprintTool(c, {
+    const bp = prepareProjectBlueprintTool(source, {
       description: "TypeScript testing and ORM project",
       languages: ["TypeScript"],
     });
@@ -226,7 +250,7 @@ describe("mcp tools v2", () => {
   });
 
   it("get_resource includes version_check when installedVersion is supplied", () => {
-    const res = getResource(c, "tech:alpha", {
+    const res = getResource(source, "tech:alpha", {
       detail: "summary",
       installedVersion: "1.2.0",
     });
@@ -238,13 +262,13 @@ describe("mcp tools v2", () => {
   });
 
   it("get_playbook lists, filters by query, and fetches by slug", () => {
-    const all = getPlaybookTool(c);
+    const all = getPlaybookTool(source);
     expect("playbooks" in all && all.playbooks?.length === 1).toBe(true);
-    const filtered = getPlaybookTool(c, { query: "tenant rls" });
+    const filtered = getPlaybookTool(source, { query: "tenant rls" });
     expect("playbooks" in filtered && filtered.playbooks?.length === 1).toBe(true);
-    const one = getPlaybookTool(c, { slug: "multi-tenant-rls" });
+    const one = getPlaybookTool(source, { slug: "multi-tenant-rls" });
     expect("found" in one && one.found).toBe(true);
-    const missing = getPlaybookTool(c, { slug: "nope" });
+    const missing = getPlaybookTool(source, { slug: "nope" });
     expect("found" in missing && missing.found === false).toBe(true);
   });
 });

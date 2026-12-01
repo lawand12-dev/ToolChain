@@ -1,0 +1,59 @@
+/**
+ * Backend-agnostic catalog access for the MCP tools.
+ *
+ * The stdio server reads a SQLite snapshot while the Vercel HTTP server reads
+ * the generated JSON artifacts. Both expose the same `CatalogSource`, so the
+ * tool implementations in `tools.ts` and the registrations in `register.ts`
+ * are shared and cannot drift.
+ */
+import type { CatalogSearchResult, SearchFilters } from "@toolchain/catalog-core";
+import { searchResourcesWithMeta } from "@toolchain/catalog-core";
+import type {
+  CatalogRecord,
+  CollectionManifest,
+  PlaybookRecord,
+} from "@toolchain/catalog-schema/types";
+
+/** The taxonomy fields the tools actually read, independent of index shape. */
+export type TaxonomyEntry = {
+  slug: string;
+  label: string;
+  description: string;
+  subcategories: { slug: string; label: string }[];
+};
+
+export type CatalogSource = {
+  records: CatalogRecord[];
+  taxonomy: TaxonomyEntry[];
+  collections: CollectionManifest[];
+  playbooks: PlaybookRecord[];
+  /** Resolve an alias/redirect to its canonical record ID. */
+  resolveId(raw: string): { canonicalId: string; redirectedFrom: string | null };
+  /** Full search with pagination metadata. */
+  search(filters: SearchFilters): CatalogSearchResult;
+};
+
+export type JsonCatalogData = {
+  records: CatalogRecord[];
+  taxonomy: TaxonomyEntry[];
+  collections: CollectionManifest[];
+  playbooks: PlaybookRecord[];
+  redirects: Map<string, string>;
+};
+
+/** Build a source over the generated JSON artifacts used by the HTTP transport. */
+export function jsonSource(data: JsonCatalogData): CatalogSource {
+  return {
+    records: data.records,
+    taxonomy: data.taxonomy,
+    collections: data.collections,
+    playbooks: data.playbooks,
+    resolveId(raw) {
+      const canonicalId = data.redirects.get(raw) ?? raw;
+      return { canonicalId, redirectedFrom: canonicalId === raw ? null : raw };
+    },
+    search(filters) {
+      return searchResourcesWithMeta(data.records, filters);
+    },
+  };
+}

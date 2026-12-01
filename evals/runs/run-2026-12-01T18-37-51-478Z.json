@@ -1,0 +1,157 @@
+{
+  "summary": {
+    "run_id": "run-2026-12-01T18-37-51-478Z",
+    "queries": 10,
+    "with_expectations": 10,
+    "recall_at_5": 1,
+    "mrr": 1,
+    "note": "Honest baseline. Not a claim of improvement. expected_tools may reference records not in this small catalog."
+  },
+  "detail": [
+    {
+      "id": "q-001",
+      "returned": [
+        "tech:vitest",
+        "tech:bruno",
+        "tech:biome",
+        "tech:langfuse",
+        "tech:semgrep"
+      ],
+      "expected": [
+        "vitest"
+      ],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-002",
+      "returned": [
+        "tech:better-auth",
+        "tech:trpc",
+        "tech:react",
+        "tech:vercel-ai-sdk",
+        "tech:zustand"
+      ],
+      "expected": [
+        "better-auth"
+      ],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-003",
+      "returned": [
+        "tech:postgresql",
+        "tech:sqlite",
+        "tech:neo4j",
+        "tech:duckdb",
+        "tech:clickhouse"
+      ],
+      "expected": [
+        "postgresql",
+        "sqlite"
+      ],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-004",
+      "returned": [
+        "tech:context-dev",
+        "tech:fastapi",
+        "tech:gemini-api",
+        "tech:openai-api",
+        "tech:firecrawl"
+      ],
+      "expected": [
+        "firecrawl",
+        "context-dev"
+      ],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-005",
+      "returned": [
+        "tech:nextjs",
+        "tech:vue",
+        "tech:astro",
+        "tech:expo",
+        "tech:fastapi"
+      ],
+      "expected": [
+        "nextjs",
+        "astro"
+      ],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-006",
+      "returned": [
+        "tech:react-router",
+        "tech:tanstack-router",
+        "tech:react",
+        "tech:prisma",
+        "tech:tanstack-query"
+      ],
+      "expected": [
+        "react-router",
+        "tanstack-router"
+      ],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-007",
+      "returned": [
+        "mcp:github-mcp-server",
+        "mcp:microsoft-playwright",
+        "mcp:oraios-serena",
+        "mcp:upstash-context7"
+      ],
+      "expected": [
+        "microsoft-playwright",
+        "github-mcp-server"
+      ],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-008",
+      "returned": [
+        "skill:samber-ponytail",
+        "skill:samber-caveman",
+        "skill:toolchain-catalog-research"
+      ],
+      "expected": [
+        "samber-caveman",
+        "samber-ponytail"
+      ],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-009",
+      "returned": [
+        "tech:valkey",
+        "tech:redis",
+        "tech:neo4j",
+        "tech:meilisearch",
+        "tech:clickhouse"
+      ],
+      "expected": [
+        "valkey",
+        "redis"
+      ],
+      "unknowns_preserved": true
+    },
+    {
+      "id": "q-010",
+      "returned": [
+        "tech:drizzle-orm",
+        "tech:prisma",
+        "tech:better-auth",
+        "tech:stripe-node",
+        "tech:vercel-ai-sdk"
+      ],
+      "expected": [
+        "drizzle-orm",
+        "prisma"
+      ],
+      "unknowns_preserved": true
+    }
+  ]
+}
