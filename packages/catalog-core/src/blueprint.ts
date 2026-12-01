@@ -5,7 +5,7 @@ import {
   scoreCandidate,
   toCandidate,
   tokenize,
-} from "./blueprint-layers";
+} from "./blueprint-layers.js";
 
 export type BlueprintRequest = {
   description: string;

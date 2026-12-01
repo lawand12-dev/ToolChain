@@ -1,4 +1,4 @@
-import type { CatalogRecord } from "./types";
+import type { CatalogRecord } from "./types.js";
 
 /** Days between two ISO dates (YYYY-MM-DD). Returns null if unparseable. */
 export function daysBetween(fromIso: string, toIso: string): number | null {

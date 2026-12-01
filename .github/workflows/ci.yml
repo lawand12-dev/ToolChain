@@ -18,6 +18,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run validate
       - run: npm run build
+      - run: npx tsx scripts/eval-retrieval.ts
+      - run: npx tsx scripts/benchmark-scenarios.ts
       # Ignore only build timestamps; all generated content must match.
       - run: npm run build:catalog
       - run: node scripts/check-generated-drift.mjs

@@ -5,7 +5,7 @@
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { SourceObservation } from "./parse";
+import type { SourceObservation } from "./parse.js";
 
 export interface SourceAdapter {
   readonly name: string;

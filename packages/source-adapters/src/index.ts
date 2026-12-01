@@ -1,3 +1,3 @@
-export * from "./adapter";
-export * from "./freshness";
-export * from "./parse";
+export * from "./adapter.js";
+export * from "./freshness.js";
+export * from "./parse.js";

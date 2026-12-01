@@ -1,4 +1,4 @@
-import type { CatalogRecord, CompareResult } from "./types";
+import type { CatalogRecord, CompareResult } from "./types.js";
 
 const DEFAULT_DIMENSIONS = [
   "name",

@@ -1,7 +1,7 @@
-export * from "./freshness";
-export * from "./kinds";
-export * from "./types";
-export type { ValidationResult } from "./validate";
+export * from "./freshness.js";
+export * from "./kinds.js";
+export * from "./types.js";
+export type { ValidationResult } from "./validate.js";
 export {
   normalizeV2Record,
   validateCollection,
@@ -10,4 +10,4 @@ export {
   validateResource,
   validateResourceV2,
   validateTaxonomy,
-} from "./validate";
+} from "./validate.js";

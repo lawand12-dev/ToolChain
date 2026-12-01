@@ -1,4 +1,4 @@
-import type { CatalogRecord, SearchFilters } from "./types";
+import type { CatalogRecord, SearchFilters } from "./types.js";
 
 function eqCI(a: string, b: string): boolean {
   return a.toLowerCase() === b.toLowerCase();

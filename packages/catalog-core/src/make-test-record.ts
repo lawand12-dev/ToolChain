@@ -1,4 +1,4 @@
-import type { CatalogRecord } from "./types";
+import type { CatalogRecord } from "./types.js";
 
 let counter = 0;
 

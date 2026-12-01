@@ -1,6 +1,6 @@
-import { filterResources } from "./filter";
-import { rankResources } from "./rank";
-import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types";
+import { filterResources } from "./filter.js";
+import { rankResources } from "./rank.js";
+import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types.js";
 
 /** Search the catalog: HARD filters first, then deterministic ranking. */
 export function searchResources(

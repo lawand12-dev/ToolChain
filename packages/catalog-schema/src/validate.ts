@@ -11,7 +11,7 @@ import type {
   LifecycleStatus,
   ResourceV2,
   SoftwareStatusState,
-} from "./types";
+} from "./types.js";
 
 const ajvV1 = new Ajv({ strict: false, allErrors: true });
 const validateV1 = ajvV1.compile(schemaV1);

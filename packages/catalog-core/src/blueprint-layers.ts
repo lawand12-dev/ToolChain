@@ -1,5 +1,5 @@
 import type { CatalogRecord } from "@toolchain/catalog-schema";
-import type { BlueprintCandidate } from "./blueprint";
+import type { BlueprintCandidate } from "./blueprint.js";
 
 export type LayerDef = {
   layer: string;
