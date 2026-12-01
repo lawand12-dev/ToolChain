@@ -151,7 +151,7 @@ function renderInline(text: string): React.ReactNode[] {
       nodes.push(
         <code
           key={key++}
-          className="rounded bg-[var(--color-surface-subtle)] px-1.5 py-0.5 font-mono text-[0.85em] text-[var(--color-text)]"
+          className="break-words [overflow-wrap:anywhere] rounded bg-[var(--color-surface-subtle)] px-1.5 py-0.5 font-mono text-[0.85em] text-[var(--color-text)]"
         >
           {match[4]}
         </code>,

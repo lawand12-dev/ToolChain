@@ -181,7 +181,7 @@ export function DocsPage() {
             >
               <a
                 href={item.path}
-                className="font-mono text-xs font-semibold text-[var(--color-action)] hover:underline"
+                className="break-all font-mono text-xs font-semibold text-[var(--color-action)] hover:underline"
               >
                 {item.path}
               </a>
@@ -199,7 +199,7 @@ export function DocsPage() {
         <ol className="list-decimal space-y-1.5 pl-5 text-sm text-[var(--color-text)]">
           <li>
             Place one Markdown file under{" "}
-            <code className="font-mono text-xs">
+            <code className="break-all font-mono text-xs">
               knowledge/resources/&lt;category&gt;/&lt;subcategory&gt;/&lt;slug&gt;.md
             </code>{" "}
             matching the JSON Schema Draft 2020-12 base and kind schemas.

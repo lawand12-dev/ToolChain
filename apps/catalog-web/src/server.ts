@@ -3,7 +3,7 @@ import { existsSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 /** Local web service bound to 127.0.0.1. Serves built UI + read-only catalog API from SQLite. */
 import { createServer } from "node:http";
-import { extname, join, resolve, sep } from "node:path";
+import { dirname, extname, join, resolve, sep } from "node:path";
 import type { Kind } from "@toolchain/catalog-schema";
 import {
   allRecords,
@@ -12,10 +12,35 @@ import {
   searchCatalog,
 } from "@toolchain/catalog-store-sqlite";
 
-const DB = process.env["CATALOG_DB"] ?? "generated/catalog.sqlite";
-const ROOT = resolve(
-  process.env["CATALOG_WEB_ROOT"] ?? join(process.cwd(), "apps/catalog-web/dist"),
-);
+function resolveFirstExisting(candidates: string[], fallback: string): string {
+  for (const c of candidates) {
+    if (existsSync(c)) return c;
+  }
+  return fallback;
+}
+
+const DB =
+  process.env["CATALOG_DB"] ??
+  resolveFirstExisting(
+    [
+      resolve(process.cwd(), "generated/catalog.sqlite"),
+      resolve(process.cwd(), "../../generated/catalog.sqlite"),
+    ],
+    resolve(process.cwd(), "generated/catalog.sqlite"),
+  );
+
+const ROOT =
+  process.env["CATALOG_WEB_ROOT"] !== undefined
+    ? resolve(process.env["CATALOG_WEB_ROOT"])
+    : dirname(
+        resolveFirstExisting(
+          [
+            resolve(process.cwd(), "dist/index.html"),
+            resolve(process.cwd(), "apps/catalog-web/dist/index.html"),
+          ],
+          resolve(process.cwd(), "dist/index.html"),
+        ),
+      );
 const PORT = Number(process.env["PORT"] ?? 4173);
 
 const catalog = existsSync(DB) ? openCatalog(DB) : null;

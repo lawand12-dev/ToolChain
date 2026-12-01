@@ -150,7 +150,7 @@ export function DetailPage() {
   };
 
   return (
-    <div className="grid gap-8 pb-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 pb-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
       {/* Main editorial column */}
       <article className="min-w-0 space-y-8">
         {/* 1. Identity, breadcrumbs, canonical links, and actions */}
@@ -555,7 +555,10 @@ export function DetailPage() {
       </article>
 
       {/* Sticky Right Reference Sidebar */}
-      <aside aria-label="Record metadata and navigation" className="space-y-4 lg:sticky lg:top-20">
+      <aside
+        aria-label="Record metadata and navigation"
+        className="min-w-0 space-y-4 lg:sticky lg:top-20"
+      >
         {/* Quick Specs Ledger */}
         <div className="space-y-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-xs">
           <h2 className="font-mono text-xs font-semibold text-[var(--color-text-muted)]">
