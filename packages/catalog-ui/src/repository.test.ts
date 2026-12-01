@@ -48,6 +48,72 @@ describe("StaticCatalogRepository", () => {
     await repo.removeChoice("c1");
     expect((await repo.listChoices()).length).toBe(0);
   });
+  it("deduplicates concurrent list() fetches and loads split resources on demand", async () => {
+    const a = makeTestRecord({ id: "tech:alpha", name: "Alpha", summary: "testing tool" });
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.endsWith("/resources-data/tech--alpha.json")) {
+        return { ok: true, json: async () => ({ ...a, _body: "Full markdown body" }) };
+      }
+      if (url.endsWith("/catalog-lite.json")) {
+        return { ok: true, json: async () => [a] };
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const repo = new StaticCatalogRepository(
+      "/catalog-lite.json",
+      "catalog.choices.v1",
+      "/redirects.json",
+      "/resources-data",
+    );
+    const [list1, list2] = await Promise.all([repo.list(), repo.list()]);
+    expect(list1.length).toBe(1);
+    expect(list2.length).toBe(1);
+    expect(fetchMock.mock.calls.filter(([u]) => u === "/catalog-lite.json").length).toBe(1);
+
+    const full = await repo.getResource("tech:alpha");
+    expect(full?._body).toBe("Full markdown body");
+    // Second getResource hits in-memory cache without another fetch
+    expect((await repo.getResource("tech:alpha"))?.id).toBe("tech:alpha");
+    expect(await repo.getResource("tech:missing")).toBeNull();
+  });
+
+  it("resolves redirects for split resources and recovers after failed list fetch", async () => {
+    const target = makeTestRecord({ id: "tech:new-id", name: "New Tool" });
+    let shouldFail = true;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        if (url === "/catalog-lite.json") {
+          if (shouldFail) {
+            shouldFail = false;
+            return { ok: false, status: 503, json: async () => [] };
+          }
+          return { ok: true, json: async () => [target] };
+        }
+        if (url === "/redirects.json") {
+          return {
+            ok: true,
+            json: async () => ({ redirects: [{ from_id: "tech:old-id", to_id: "tech:new-id" }] }),
+          };
+        }
+        if (url.endsWith("/resources-data/tech--new-id.json")) {
+          return { ok: true, json: async () => target };
+        }
+        return { ok: false, status: 404, json: async () => ({}) };
+      }),
+    );
+
+    const repo = new StaticCatalogRepository(
+      "/catalog-lite.json",
+      "catalog.choices.v1",
+      "/redirects.json",
+      "/resources-data",
+    );
+    await expect(repo.list()).rejects.toThrow("failed to load catalog: 503");
+    expect((await repo.list()).length).toBe(1);
+    expect((await repo.getResource("tech:old-id"))?.id).toBe("tech:new-id");
+  });
 });
 
 describe("LocalApiCatalogRepository", () => {

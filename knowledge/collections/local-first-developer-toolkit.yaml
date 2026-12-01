@@ -3,6 +3,15 @@ slug: "local-first-developer-toolkit"
 title: "Local-First Fast Developer Toolkit"
 collection_type: "use_case"
 summary: "Offline-capable, native-speed engineering tools for editing, linting, testing, and embedded storage with zero cloud account dependency."
+problem_statement: "Cloud-tethered editors, sluggish JS linters, and remote-only test databases break offline work on flights or restricted networks and add latency to every save-and-test loop."
+architecture_notes: "Zed provides native GPU-accelerated editing with built-in LSP and MCP support; Biome formats and lints in sub-100ms native Rust; Vitest executes instant local unit tests; SQLite + FTS5 stores local project state and full-text indexes in a single file; Ollama runs open-weight models locally when offline inference is needed."
+setup_order:
+  - "Configure Biome and Vitest in the repository so every save and test stays local and fast."
+  - "Use SQLite with WAL mode and FTS5 for embedded local data or offline catalog indexes."
+  - "Pull one quantized coding model in Ollama if offline LLM assistance is required."
+tradeoffs:
+  - "Local open-weight models in Ollama require substantial unified memory/VRAM and lag frontier hosted models on complex multi-file refactors."
+  - "Zed's plugin ecosystem is smaller than VS Code's for niche enterprise extensions."
 maintained_by: "@lawand12-dev"
 last_reviewed_at: "2026-12-01"
 members:

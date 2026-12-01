@@ -111,7 +111,7 @@ export function BrowsePage() {
   const toggleCompare = (id: string) => {
     setSelectedCompare((prev) => {
       if (prev.includes(id)) return prev.filter((x) => x !== id);
-      if (prev.length >= 4) return prev;
+      if (prev.length >= 5) return prev;
       return [...prev, id];
     });
   };
@@ -271,7 +271,7 @@ export function BrowsePage() {
               type="button"
               aria-pressed={openSourceOnly}
               onClick={() => updateParam("oss", openSourceOnly ? "" : "1")}
-              className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`min-h-[44px] rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
                 openSourceOnly
                   ? "bg-[var(--color-action)] text-[var(--color-on-action)]"
                   : "border border-[var(--color-border-control)] bg-[var(--color-surface-subtle)] text-[var(--color-text)] hover:bg-[var(--color-surface)]"
@@ -283,7 +283,7 @@ export function BrowsePage() {
               type="button"
               aria-pressed={selfHostableOnly}
               onClick={() => updateParam("selfhost", selfHostableOnly ? "" : "1")}
-              className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`min-h-[44px] rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
                 selfHostableOnly
                   ? "bg-[var(--color-action)] text-[var(--color-on-action)]"
                   : "border border-[var(--color-border-control)] bg-[var(--color-surface-subtle)] text-[var(--color-text)] hover:bg-[var(--color-surface)]"
@@ -295,7 +295,7 @@ export function BrowsePage() {
               <button
                 type="button"
                 onClick={() => updateParam("tag", "")}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[var(--color-action)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--color-on-action)]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--color-action)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--color-on-action)]"
               >
                 <span>Tag: {tag}</span>
                 <span aria-hidden="true">×</span>
@@ -312,14 +312,14 @@ export function BrowsePage() {
           className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--color-action)] bg-[var(--color-surface)] p-3.5"
         >
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="font-medium">Selected ({selectedCompare.length}/4):</span>
+            <span className="font-medium">Selected ({selectedCompare.length}/5):</span>
             {selectedCompare.map((id) => (
               <button
                 key={id}
                 type="button"
                 aria-label={`Remove ${id} from compare selection`}
                 onClick={() => toggleCompare(id)}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded border border-[var(--color-border-control)] bg-[var(--color-surface-subtle)] px-2.5 py-1 font-mono text-xs text-[var(--color-text)] hover:bg-[var(--color-surface)]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--color-border-control)] bg-[var(--color-surface-subtle)] px-3 py-1.5 font-mono text-xs text-[var(--color-text)] hover:bg-[var(--color-surface)]"
               >
                 <span>{id}</span>
                 <span aria-hidden="true">×</span>
@@ -477,7 +477,7 @@ export function BrowsePage() {
                       variant={isPicked ? "default" : "ghost"}
                       onClick={() => toggleCompare(r.id)}
                       aria-pressed={isPicked}
-                      disabled={!isPicked && selectedCompare.length >= 4}
+                      disabled={!isPicked && selectedCompare.length >= 5}
                     >
                       {isPicked ? "In compare" : "Add to compare"}
                     </Button>

@@ -3,6 +3,15 @@ slug: "modern-edge-and-api-stack"
 title: "TypeScript Edge API, Auth & Data Stack"
 collection_type: "reference_stack"
 summary: "Portable Web-Standards TypeScript API stack pairing Hono, Better Auth, Drizzle ORM, PostgreSQL, and Bun or Node."
+problem_statement: "Traditional Node-only HTTP frameworks and heavy binary ORMs fail to run across edge isolates, Cloudflare Workers, Bun, and Node containers without rewrites or cold-start penalties."
+architecture_notes: "Hono handles routing, middleware, and typed RPC clients using standard Web Request/Response APIs; Drizzle ORM generates lightweight SQL with zero native query-engine binaries; Better Auth runs as mounted Hono route handlers backed by PostgreSQL over HTTP or pooled TCP drivers."
+setup_order:
+  - "Scaffold Hono routes with strict request schema validation and error handling."
+  - "Connect Drizzle ORM to PostgreSQL using a runtime-appropriate driver (pooled TCP for containers, HTTP/Hyperdrive for edge)."
+  - "Mount Better Auth handlers on `/api/auth/*` and enforce session checks in Hono middleware."
+tradeoffs:
+  - "Edge isolates still incur network RTT to centralized PostgreSQL instances unless paired with regional read replicas or connection pools."
+  - "Hono stays intentionally minimal: teams must pick their own background queue, logging, and OpenTelemetry middleware."
 maintained_by: "@lawand12-dev"
 last_reviewed_at: "2026-12-01"
 members:

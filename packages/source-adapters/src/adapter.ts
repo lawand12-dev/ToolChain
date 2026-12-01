@@ -1,6 +1,6 @@
 /**
  * SourceAdapter seam. Read-only; produces UNVERIFIED SourceObservations into staging.
- * Staging -> schema validation -> HUMAN REVIEW PR -> canonical data/.entries.
+ * Staging -> schema validation -> HUMAN REVIEW PR -> canonical knowledge/resources.
  * Nothing auto-verifies; no LLM; no third-party execution.
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -13,9 +13,9 @@ export interface SourceAdapter {
   collect(): Promise<SourceObservation[]>;
 }
 
-export const STAGING_DIR = "data/staging";
+export const STAGING_DIR = "staging";
 
-/** Write observations to data/staging/<adapter>/ for human review. Never touches data/entries. */
+/** Write observations to staging/<adapter>/ for human review. Never touches knowledge/resources. */
 export function toStaging(
   adapter: string,
   observations: SourceObservation[],

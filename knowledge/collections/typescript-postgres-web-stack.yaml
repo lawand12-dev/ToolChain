@@ -3,6 +3,16 @@ slug: "typescript-postgres-web-stack"
 title: "TypeScript + PostgreSQL Full-Stack Web Reference Stack"
 collection_type: "reference_stack"
 summary: "Cohesive TypeScript full-stack web building blocks combining Next.js, Drizzle ORM, PostgreSQL/Supabase, and Vitest."
+problem_statement: "Teams building data-backed web apps want end-to-end TypeScript type safety from SQL tables to React components without adopting proprietary NoSQL lock-in."
+architecture_notes: "Next.js renders SSR/RSC views and API route handlers; Drizzle ORM defines relational schemas in TypeScript and compiles directly to parameterized SQL against PostgreSQL (self-hosted or managed via Supabase); Vitest validates business logic and schema contracts."
+setup_order:
+  - "Model core relational entities in Drizzle schema files and generate versioned SQL migrations."
+  - "Connect Next.js Server Components and route handlers through a shared database module."
+  - "Optionally enable Supabase for managed Postgres, storage, and realtime subscriptions without breaking standard SQL portability."
+  - "Add Vitest tests covering query logic and form/API input validation."
+tradeoffs:
+  - "Adopting Supabase-specific RLS/Edge Functions increases convenience but adds migration work if moving to raw self-hosted Postgres later."
+  - "Full-stack React frameworks bundle more server conventions than a standalone Vite SPA + separate API."
 maintained_by: "@lawand12-dev"
 last_reviewed_at: "2026-12-01"
 members:

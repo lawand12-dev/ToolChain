@@ -3,6 +3,15 @@ slug: "agent-context-and-skills-kit"
 title: "Coding Agent Context, Documentation & Skills Kit"
 collection_type: "use_case"
 summary: "Verified MCP servers, web context APIs, and portable SKILL.md packs used by coding agents for fresh docs, live web retrieval, and lean output."
+problem_statement: "Coding agents frequently hallucinate deprecated APIs from stale training cutoffs, waste context windows reading raw HTML pages, or over-engineer simple edits."
+architecture_notes: "ToolChain catalog research skill routes discovery and architecture checks through progressive MCP calls; Context7 fetches version-pinned library docs on demand; context.dev or Firecrawl converts live web pages into clean Markdown when external research is needed; compact output and minimal-diff skills keep token spend and code churn low."
+setup_order:
+  - "Attach ToolChain MCP (`https://toolchain.run/api/mcp`) and Context7 MCP to your coding agent."
+  - "Install the thin `catalog-research` SKILL.md so agents fetch summaries and sections progressively."
+  - "Add a web-extraction API (context.dev or Firecrawl) only for tasks requiring live external page inspection."
+tradeoffs:
+  - "Every enabled MCP server injects tool definitions into model context; keep active MCP servers curated per workspace."
+  - "External web scraping APIs require API keys and explicit domain/content-trust boundaries against prompt injection."
 maintained_by: "@lawand12-dev"
 last_reviewed_at: "2026-12-01"
 members:

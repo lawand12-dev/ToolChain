@@ -2,7 +2,12 @@ import type { CatalogRecord } from "@toolchain/catalog-schema";
 import type { CatalogRepository } from "@toolchain/catalog-ui";
 import { StaticCatalogRepository } from "@toolchain/catalog-ui";
 
-export const repo: CatalogRepository = new StaticCatalogRepository("/catalog.json");
+export const repo: CatalogRepository = new StaticCatalogRepository(
+  "/indexes/catalog-lite.json",
+  "catalog.choices.v1",
+  "/downloads/latest/redirects.json",
+  "/resources-data",
+);
 
 export type CategorySummary = {
   slug: string;
@@ -20,6 +25,7 @@ export type CategorySummary = {
 export type CategoriesIndexPayload = {
   generated_at: string;
   taxonomy_version: string;
+  total_verified_edges?: number;
   categories: CategorySummary[];
 };
 
@@ -28,6 +34,10 @@ export type HydratedCollection = {
   title: string;
   collection_type: "use_case" | "reference_stack";
   summary: string;
+  problem_statement?: string;
+  architecture_notes?: string;
+  tradeoffs?: string[];
+  setup_order?: string[];
   last_reviewed_at: string;
   resolved_members: {
     id: string;

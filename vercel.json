@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "apps/catalog-web/dist",
   "functions": {
-    "api/mcp.ts": {
+    "api/mcp.mjs": {
       "includeFiles": "{generated/catalog.json,generated/indexes/**,knowledge/redirects.json}"
     }
   },
@@ -12,13 +12,55 @@
     { "source": "/api/mcp", "destination": "/api/mcp" },
     { "source": "/.well-known/mcp/server-card.json", "destination": "/server.json" },
     {
-      "source": "/((?!api/|indexes/|schemas/|downloads/|brand/|\\.well-known/|llms\\.txt|catalog\\.json|server\\.json|site\\.webmanifest|favicon\\.ico|favicon-[0-9x]+\\.png|apple-touch-icon\\.png|icon-[0-9]+\\.png|og-image\\.png|assets/).*)",
+      "source": "/((?!api/|indexes/|resources-data/|schemas/|downloads/|brand/|\\.well-known/|llms\\.txt|catalog\\.json|server\\.json|site\\.webmanifest|favicon\\.ico|favicon-[0-9x]+\\.png|apple-touch-icon\\.png|icon-[0-9]+\\.png|og-image\\.png|assets/).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/(api/mcp|catalog\\.json|llms\\.txt|server\\.json|\\.well-known/.*|indexes/.*|schemas/.*|downloads/.*)",
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-ieXtNW6XNkpoPfe8ywA6O8cKbelu770gKTf2CDaIvWE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/brand/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(indexes/.*|resources-data/.*|catalog\\.json|llms\\.txt|server\\.json|\\.well-known/.*|schemas/.*|downloads/.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Accept" },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/api/mcp",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },

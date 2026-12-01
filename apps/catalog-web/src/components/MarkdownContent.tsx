@@ -210,7 +210,7 @@ function CodeBlock({ lang, content }: { lang: string; content: string }) {
           type="button"
           onClick={handleCopy}
           aria-live="polite"
-          className="min-h-[32px] rounded px-2 py-1 font-mono text-xs font-medium text-[var(--color-action)] transition-colors hover:bg-[var(--color-surface-subtle)]"
+          className="min-h-[44px] min-w-[44px] rounded px-2.5 py-1 font-mono text-xs font-medium text-[var(--color-action)] transition-colors hover:bg-[var(--color-surface-subtle)]"
         >
           {copied ? "Copied" : "Copy"}
         </button>
