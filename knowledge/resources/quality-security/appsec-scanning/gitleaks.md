@@ -25,7 +25,7 @@ external_ids:
   github_repo: gitleaks/gitleaks
 links:
   official_site: https://gitleaks.io
-  documentation: https://github.com/gitleaks/gitleaks#readme
+  documentation: null
   repository: https://github.com/gitleaks/gitleaks
   changelog: https://github.com/gitleaks/gitleaks/releases
   pricing: null

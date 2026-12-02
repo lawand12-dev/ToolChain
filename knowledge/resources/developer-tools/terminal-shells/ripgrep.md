@@ -17,7 +17,7 @@ external_ids:
   purl: "pkg:cargo/ripgrep"
   github_repo: "BurntSushi/ripgrep"
 links:
-  official_site: "https://github.com/BurntSushi/ripgrep"
+  official_site: null
   documentation: "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md"
   repository: "https://github.com/BurntSushi/ripgrep"
   changelog: "https://github.com/BurntSushi/ripgrep/releases"

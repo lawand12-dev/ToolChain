@@ -145,9 +145,7 @@ for (const r of records) {
   }
 
   for (const linkIssue of auditResourceLinks(r)) {
-    if (linkIssue.severity === "error") {
-      problems.push(`${r.id}: ${linkIssue.detail}`);
-    }
+    problems.push(`${r.id}: ${linkIssue.detail}`);
   }
 
   const sectionNames = new Set((r._sections ?? []).map((s) => s.name));
@@ -211,6 +209,12 @@ if (existsSync(BRAND_ICONS_FILE)) {
       problems.push(`brand-icons.json: orphan asset key "${iconId}" does not exist in catalog`);
     }
   }
+}
+
+for (const extraFile of ["AGENTS.md", "skills/catalog-research/SKILL.md"]) {
+  if (!existsSync(extraFile)) continue;
+  const hits = scanContentForInjection(readFileSync(extraFile, "utf8"));
+  for (const h of hits) problems.push(`${extraFile}: prompt-injection check failed (${h})`);
 }
 
 if (problems.length > 0) {

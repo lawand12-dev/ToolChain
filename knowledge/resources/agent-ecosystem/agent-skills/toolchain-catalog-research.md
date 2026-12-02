@@ -23,7 +23,7 @@ maintainer:
 external_ids:
   github_repo: lawand12-dev/ToolChain
 links:
-  official_site: https://github.com/lawand12-dev/ToolChain
+  official_site: null
   documentation: https://github.com/lawand12-dev/ToolChain/blob/main/skills/catalog-research/SKILL.md
   repository: https://github.com/lawand12-dev/ToolChain
 license:

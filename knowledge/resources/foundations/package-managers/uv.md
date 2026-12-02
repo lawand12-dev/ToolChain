@@ -23,7 +23,7 @@ external_ids:
   purl: "pkg:pypi/uv"
   github_repo: "astral-sh/uv"
 links:
-  official_site: "https://docs.astral.sh/uv/"
+  official_site: null
   documentation: "https://docs.astral.sh/uv/"
   repository: "https://github.com/astral-sh/uv"
   changelog: "https://github.com/astral-sh/uv/releases"

@@ -25,7 +25,7 @@ external_ids:
   github_repo: OWASP/ASVS
 links:
   official_site: https://owasp.org/www-project-application-security-verification-standard/
-  documentation: https://github.com/OWASP/ASVS
+  documentation: null
   repository: https://github.com/OWASP/ASVS
   changelog: https://github.com/OWASP/ASVS/releases
   pricing: null

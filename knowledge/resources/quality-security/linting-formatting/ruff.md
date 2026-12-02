@@ -17,7 +17,7 @@ external_ids:
   purl: "pkg:pypi/ruff"
   github_repo: "astral-sh/ruff"
 links:
-  official_site: "https://docs.astral.sh/ruff/"
+  official_site: null
   documentation: "https://docs.astral.sh/ruff/"
   repository: "https://github.com/astral-sh/ruff"
   changelog: "https://github.com/astral-sh/ruff/releases"

@@ -27,7 +27,7 @@ external_ids:
   github_repo: "pydantic/pydantic-ai"
 links:
   official_site: "https://ai.pydantic.dev"
-  documentation: "https://ai.pydantic.dev/"
+  documentation: null
   repository: "https://github.com/pydantic/pydantic-ai"
   changelog: "https://github.com/pydantic/pydantic-ai/releases"
   security_advisories: "https://github.com/pydantic/pydantic-ai/security/advisories"

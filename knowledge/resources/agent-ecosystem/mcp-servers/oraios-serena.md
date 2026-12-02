@@ -16,8 +16,8 @@ maintainer:
 external_ids:
   github_repo: "oraios/serena"
 links:
-  official_site: "https://github.com/oraios/serena"
-  documentation: "https://github.com/oraios/serena#readme"
+  official_site: null
+  documentation: null
   repository: "https://github.com/oraios/serena"
   changelog: "https://github.com/oraios/serena/releases"
   security_advisories: "https://github.com/oraios/serena/security/advisories"

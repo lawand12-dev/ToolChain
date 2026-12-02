@@ -159,9 +159,12 @@ export function resolveEntity(
           .replace(/\/.*$/, "")
       : null;
   if (domainQuery) {
-    const domainHits = records.filter(
-      (r) => extractHostDomain(r.links.official_site) === domainQuery,
-    );
+    const domainHits = records.filter((r) => {
+      const primaryHost = extractHostDomain(r.links.official_site);
+      if (primaryHost === domainQuery) return true;
+      const docsHost = extractHostDomain(r.links.documentation);
+      return Boolean(docsHost && docsHost !== "github.com" && docsHost === domainQuery);
+    });
     if (domainHits.length === 1 && domainHits[0]) {
       return {
         status: "resolved",

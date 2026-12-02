@@ -24,7 +24,7 @@ maintainer:
 external_ids:
   github_repo: ChromeDevTools/devtools-frontend
 links:
-  official_site: https://developer.chrome.com/docs/devtools
+  official_site: null
   documentation: https://developer.chrome.com/docs/devtools
   repository: https://github.com/ChromeDevTools/devtools-frontend
   changelog: https://developer.chrome.com/blog/new-in-devtools
