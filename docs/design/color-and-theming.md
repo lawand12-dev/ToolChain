@@ -33,13 +33,16 @@
 
 ## Live capture evidence (Craft Anything, 2026-12-02)
 
-| Site     | Background signals                                     | Text/foreground signals                    | Accent/status signals                                                     |
-| -------- | ------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------- |
-| Vercel   | `#ffffff`, `#fafafa`, `#171717`                        | `#171717`, `#4d4d4d`, `#666666`, `#8f8f8f` | blue/amber/green/teal/purple/pink/red scale tokens present                |
-| Linear   | `#08090a`, `#0f1011`, `#161718`, subtle white overlays | `#f7f8f8`, `#e2e4e7`, `#8a8f98`, `#62666d` | blue/green/red/yellow/orange/indigo/teal tokens present                   |
-| Supabase | `#fdfdfd`, `#ffffff`, subtle black overlays            | `#030303`, `#696969`, `#525252`, `#a0a0a0` | green brand (`#0e7e4e/#3fcf8e`), amber/crimson/indigo/violet scale tokens |
+| Site        | Background signals                                     | Text/foreground signals                    | Accent/status signals                                                     |
+| ----------- | ------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------- |
+| Vercel      | `#ffffff`, `#fafafa`, `#171717`                        | `#171717`, `#4d4d4d`, `#666666`, `#8f8f8f` | blue/amber/green/teal/purple/pink/red scale tokens present                |
+| Linear      | `#08090a`, `#0f1011`, `#161718`, subtle white overlays | `#f7f8f8`, `#e2e4e7`, `#8a8f98`, `#62666d` | blue/green/red/yellow/orange/indigo/teal tokens present                   |
+| Supabase    | `#fdfdfd`, `#ffffff`, subtle black overlays            | `#030303`, `#696969`, `#525252`, `#a0a0a0` | green brand (`#0e7e4e/#3fcf8e`), amber/crimson/indigo/violet scale tokens |
+| Primer      | `#ffffff`, `#f6f8fa`, `#f2f5f3`                        | `#000000`, `#58635b`, `#0055d5`            | blue/green/red/yellow/orange/purple/coral/pink scale tokens               |
+| shadcn/ui   | `#ffffff`, `#fafafa`, `#f5f5f5`, `#171717`             | `#0a0a0a`, `#737373`, `#fafafa`            | neutral-first semantic tokens + chart/status accents                      |
+| Stripe Docs | `#f7fafc`, `#ffffff`, `#d4dee9`                        | `#1a2c44`, `#414552`, `#50617a`, `#5469d4` | blue/purple accents, docs-friendly muted neutrals                         |
 
-**Observed patterns:** neutral foundation dominates; accents are semantic/restrained; dark and light systems both rely on layered surfaces and muted text tiers.
+**Observed patterns:** neutral foundation dominates; accents are semantic/restrained; dev-tool systems favor layered surfaces, muted text tiers, and clear focus/action colors.
 
 ## Best-practice checklist
 

@@ -33,13 +33,16 @@
 
 ## Live capture evidence (Craft Anything, 2026-12-02)
 
-| Site     | Primary fonts          | Mono/code fonts | Common sizes (px)                  | Common weights          |
-| -------- | ---------------------- | --------------- | ---------------------------------- | ----------------------- |
-| Vercel   | GeistSans (+ fallback) | Geist Mono      | 14, 16, 24, 56, 13, 11, 64, 12     | 400, 500, 450, 600      |
-| Linear   | Inter Variable         | Berkeley Mono   | 12, 14, 13, 15, 10, 18, 48, 16, 24 | 400, 510, 500, 590, 300 |
-| Supabase | Inter, Manrope         | Source Code Pro | 14, 13, 12, 15, 16, 34, 22, 46     | 450, 500, 600           |
+| Site        | Primary fonts           | Mono/code fonts                 | Common sizes (px)                  | Common weights          |
+| ----------- | ----------------------- | ------------------------------- | ---------------------------------- | ----------------------- |
+| Vercel      | GeistSans (+ fallback)  | Geist Mono                      | 14, 16, 24, 56, 13, 11, 64, 12     | 400, 500, 450, 600      |
+| Linear      | Inter Variable          | Berkeley Mono                   | 12, 14, 13, 15, 10, 18, 48, 16, 24 | 400, 510, 500, 590, 300 |
+| Supabase    | Inter, Manrope          | Source Code Pro                 | 14, 13, 12, 15, 16, 34, 22, 46     | 450, 500, 600           |
+| Primer      | Mona Sans, Mona Sans VF | Mona Sans Mono (system)         | 16, 22, 34, 28, 14, 56             | 400, 480, 500, 440, 600 |
+| shadcn/ui   | Geist                   | Geist Mono (tokens)             | 14, 12, 16, 18, 30, 48, 36, 24     | 400, 500, 600           |
+| Stripe Docs | System UI stack         | Menlo/Consolas, Source Code Pro | 13, 14, 16, 21, 32, 24, 12         | 400, 500, 600, 700      |
 
-**Observed patterns:** all three use a sans + mono pairing; body/UI clusters around 13–16px; heavier weights are used sparingly for emphasis/labels.
+**Observed patterns:** sans+mono pairing is consistent; body/UI clusters around 13–16px; display sizes vary by brand voice; docs interfaces (Stripe/Primer) keep tight, readable type ramps.
 
 ## Best-practice checklist
 

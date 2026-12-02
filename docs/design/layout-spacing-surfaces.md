@@ -26,13 +26,16 @@
 
 ## Live capture evidence (Craft Anything, 2026-12-02)
 
-| Site     | Spacing signals                          | Radius signals                     | Surface/shadow signals                                                  |
-| -------- | ---------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------- |
-| Vercel   | frequent `2,4,6,8,12,16,24,32,40px`      | `4,6,8,20px`, pill `9999px`        | subtle 1px border-like shadows, translucent dark overlays               |
-| Linear   | frequent `2,4,6,8,10,12,14,16,24,32px`   | `4,6,8,12,16px`, pill/circle       | dark layered surfaces, inset/overlay shadows, low-contrast borders      |
-| Supabase | frequent `4,8,12,16,20,24,32,40,64,96px` | `5.33,8,10.67,16px`, pill `9999px` | light layered surfaces, soft elevation, subtle 1px inset/border shadows |
+| Site        | Spacing signals                             | Radius signals                     | Surface/shadow signals                                                  |
+| ----------- | ------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------- |
+| Vercel      | frequent `2,4,6,8,12,16,24,32,40px`         | `4,6,8,20px`, pill `9999px`        | subtle 1px border-like shadows, translucent dark overlays               |
+| Linear      | frequent `2,4,6,8,10,12,14,16,24,32px`      | `4,6,8,12,16px`, pill/circle       | dark layered surfaces, inset/overlay shadows, low-contrast borders      |
+| Supabase    | frequent `4,8,12,16,20,24,32,40,64,96px`    | `5.33,8,10.67,16px`, pill `9999px` | light layered surfaces, soft elevation, subtle 1px inset/border shadows |
+| Primer      | frequent `4,8,12,16,24,32,48,56,96px`       | `6,8,12,24px`                      | clean light surfaces, minimal shadows, strong layout spacing            |
+| shadcn/ui   | frequent `4,6,8,10,12,14,16,20,24,48px`     | `6,8,10,18,24,9999px`              | tokenized semantic surfaces, subtle border/shadow separation            |
+| Stripe Docs | frequent `1,2,4,6,8,10,12,16,20,24,32,48px` | `4,6,7,8,14px`                     | docs-optimized surfaces, clear borders, restrained elevation            |
 
-**Observed patterns:** 4px-derived spacing rhythm; pill radius for chips/buttons; borders/shadows are subtle and used to separate layers, not decorate.
+**Observed patterns:** 4px-derived spacing rhythm is common; pill radii appear for controls/chips; borders/shadows are subtle and separate layers, not decorate.
 
 ## Best-practice checklist
 
