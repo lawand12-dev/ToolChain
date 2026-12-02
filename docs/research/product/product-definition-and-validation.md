@@ -4,7 +4,7 @@
 
 **Recommendation: conditional go.** The product is a **source-backed engineering knowledge service for existing coding agents**, delivered through our MCP server, public catalog, and downloadable data. It teaches agents what technologies, MCPs, skills, plugins, and tools exist; what they do; when they fit; how they compare; and how to get started. The user's existing agent supplies project context, makes the final choice, and performs any implementation or connection. Our product is not another autonomous coding agent, project generator, or external-tool execution gateway.
 
-For the tightened product boundary, serving model, local skill audit, and pre-coding decisions, see the [pre-coding product blueprint](../../pre-coding-product-blueprint.md).
+For the tightened product boundary, serving model, local skill audit, and pre-coding decisions, see the [pre-coding product blueprint](../../plans/archive/pre-coding-product-blueprint.md).
 
 The problem is real in pieces. Dated first-hand discussions describe substantial MCP schema/context overhead and difficulty selecting tools among large MCP sets. Users also report unsafe or opaque skill installation and cross-agent installation friction. However, the research found weak direct evidence that developers frequently seek an independent product for broad stack recommendations, and no evidence of willingness to pay. Tool directories, documentation retrieval, code intelligence, package metadata, skill installers, and internal catalogs already serve neighboring jobs.
 

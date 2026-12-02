@@ -2,7 +2,7 @@
 
 **Kind:** Design proposal. **Audience:** Project owner and future contributors. **Purpose:** Set a product and architecture boundary before implementation. **Non-goals:** Build code, mirror vendors' documentation, or promise an exhaustive index of every tool.
 
-**Research snapshot:** 2026-11-30. Context.dev was used as the primary live research system, with official documentation used to check product and protocol facts. This document adds decisions and gaps to the [engineering intelligence research](engineering-intelligence-research.md) and [public launch plan](repo-first-public-launch-plan.md).
+**Research snapshot:** 2026-11-30. Context.dev was used as the primary live research system, with official documentation used to check product and protocol facts. This document adds decisions and gaps to the [engineering intelligence research](../../research/engineering-intelligence-research.md) and [public launch plan](repo-first-public-launch-plan.md).
 
 ## Decision
 

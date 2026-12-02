@@ -11,8 +11,10 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 ## Guides
 
+- [`guides/README.md`](guides/README.md): guide index.
 - [`guides/vercel-deployment.md`](guides/vercel-deployment.md): deploying `toolchain.run` (static web UI, `/api/mcp`, static exports) on Vercel.
 - [`guides/mcp-and-agent-serving.md`](guides/mcp-and-agent-serving.md): connecting Claude Code, Cursor, Codex, OpenCode, VS Code, CLI, and offline SQLite caches.
+- [`guides/publishing.md`](guides/publishing.md): package/release publishing workflow.
 - [`guides/open-source-best-practices.md`](guides/open-source-best-practices.md): cataloging, evidence verification, and open-source maintenance standards.
 
 ## Design
@@ -22,6 +24,8 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 ## Architecture and system specification
 
+- [`system/README.md`](system/README.md): current system/runtime specification index.
+- [`architecture/README.md`](architecture/README.md): architecture-level specifications index.
 - [`engineering-intelligence/README.md`](engineering-intelligence/README.md): Engineering Intelligence workstream (19 specifications, live Context.dev provenance audit, technical demonstrations A-H, and ToolChain integration blueprint).
 - [`architecture/knowledge-repository-architecture.md`](architecture/knowledge-repository-architecture.md): canonical v2.0.0 knowledge repository specification (9 categories, 60 subcategories, 12 kinds). The shipped v2.1.0 server adds `prepare_project_blueprint` and `get_playbook` for 10 tools plus 6 URI templates.
 - [`system/overview.md`](system/overview.md): product boundary and runtime request flow.
@@ -55,4 +59,5 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 ## Research
 
+- [`research/README.md`](research/README.md): research index and area map.
 - [`research/`](research/): market, competitor, schema, freshness, and governance research notes (including [`research/engineering-intelligence-research.md`](research/engineering-intelligence-research.md)).

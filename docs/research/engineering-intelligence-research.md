@@ -27,4 +27,4 @@ The recommended prototype is a reviewed TypeScript/JavaScript catalog, JSON Sche
 
 The research is separated from the implementation specification. The system spec contains the proposed data contract, MCP tool schemas and behavior, system/data-flow diagrams, module boundaries, trust model, and smallest credible prototype: [docs/system/architecture.md](../system/architecture.md).
 
-The earlier product blueprint remains at [docs/pre-coding-product-blueprint.md](../pre-coding-product-blueprint.md).
+The earlier product blueprint remains at [docs/plans/archive/pre-coding-product-blueprint.md](../plans/archive/pre-coding-product-blueprint.md).

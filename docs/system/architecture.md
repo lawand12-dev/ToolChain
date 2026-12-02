@@ -2,7 +2,7 @@
 
 **Status:** Accepted; see `docs/adr/`. Implemented local-first core; remaining items tracked in `docs/system/operations/validation-and-scope.md`.  
 **Research snapshot:** 2026-11-30  
-**Research evidence:** [topic-based research index](../engineering-intelligence-research.md)
+**Research evidence:** [topic-based research index](../research/engineering-intelligence-research.md)
 
 This directory separates the implementation design by system responsibility. The connected coding agent owns task interpretation, repository understanding, reasoning, final decisions, and implementation. This infrastructure owns discovery, evidence, verification, structured retrieval, and freshness.
 

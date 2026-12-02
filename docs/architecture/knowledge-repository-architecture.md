@@ -2,7 +2,7 @@
 
 > **Epistemic convention used throughout this specification:** Every major claim and design decision is explicitly tagged as `[Verified Finding]` (directly observed in inspected repositories, specifications, or live ToolChain workspace files), `[Research-Based Recommendation]` (synthesized from verified ecosystem evidence), `[Architectural Assumption]` (explicit design premise), or `[Experiment Required]` (decision requiring empirical validation once populated).
 >
-> **Research environment note:** Direct primary-source inspection in this session was performed via the GitHub API against live upstream repositories (`modelcontextprotocol/registry`, `upstash/context7`, `mdn/content`, `mdn/browser-compat-data`, `Homebrew/homebrew-core`, `cncf/landscape`, `sindresorhus/awesome`, `freeCodeCamp/devdocs`, `vercel-labs/skills`, `package-url/purl-spec`, `ossf/osv-schema`, `AnswerDotAI/llms-txt`), Context7 MCP (MCP specification `2025-11-25`), web search against primary specifications (`agentskills.io`, `glama.ai`, `trynia.ai`, `backstage.io`, `schema.org`, Wikidata, OpenSSF Scorecard, OSV, Sigstore/SLSA), and direct inspection of the existing local [ToolChain](file:///home/lawand/ToolChain/README.md) repository. A live Context.dev API key was not configured in this workspace; Context.dev's capabilities were verified from its existing catalog record [context-dev.md](file:///home/lawand/ToolChain/data/entries/tools/context-dev.md) and documentation references.
+> **Research environment note:** Direct primary-source inspection in this session was performed via the GitHub API against live upstream repositories (`modelcontextprotocol/registry`, `upstash/context7`, `mdn/content`, `mdn/browser-compat-data`, `Homebrew/homebrew-core`, `cncf/landscape`, `sindresorhus/awesome`, `freeCodeCamp/devdocs`, `vercel-labs/skills`, `package-url/purl-spec`, `ossf/osv-schema`, `AnswerDotAI/llms-txt`), Context7 MCP (MCP specification `2025-11-25`), web search against primary specifications (`agentskills.io`, `glama.ai`, `trynia.ai`, `backstage.io`, `schema.org`, Wikidata, OpenSSF Scorecard, OSV, Sigstore/SLSA), and direct inspection of the existing local [ToolChain](../../README.md) repository. A live Context.dev API key was not configured in this workspace; Context.dev's capabilities were verified from its existing catalog record [context-dev.md](../../knowledge/resources/ai-ml/rag-retrieval/context-dev.md) and documentation references.
 
 ---
 
@@ -14,11 +14,11 @@ Humans browse and edit clean Git-hosted Markdown files plus an **Astro Starlight
 
 ### Reconciliation with the current ToolChain repository
 
-`[Verified Finding]` Inspecting the live workspace ([README.md](file:///home/lawand/ToolChain/README.md), [resource.schema.json](file:///home/lawand/ToolChain/packages/catalog-schema/resource.schema.json), [data/categories/README.md](file:///home/lawand/ToolChain/data/categories/README.md), and [apps/mcp-server/src/tools.ts](file:///home/lawand/ToolChain/apps/mcp-server/src/tools.ts)) shows ToolChain `v0.1.0` already nailed several critical primitives: Markdown + Ajv YAML frontmatter, evidence-backed claims with `unknown` vs `false` distinction, generated `catalog.json` + SQLite FTS5, and a read-only MCP server.
+`[Verified Finding]` Inspecting the live workspace ([README.md](../../README.md), [resource.schema.json](../../packages/catalog-schema/resource.schema.json), [knowledge/taxonomy/categories.yaml](../../knowledge/taxonomy/categories.yaml), and [apps/mcp-server/src/tools.ts](../../apps/mcp-server/src/tools.ts)) shows ToolChain `v0.1.0` already nailed several critical primitives: Markdown + Ajv YAML frontmatter, evidence-backed claims with `unknown` vs `false` distinction, generated `catalog.json` + SQLite FTS5, and a read-only MCP server.
 
 However, four structural issues in `v0.1.0` will degrade maintainability and discoverability if left unchanged:
 
-1. **Taxonomy leakage:** `data/categories/` currently defines 18 groups and 100 categories, mixing technical domains with business attributes (`business-model`, `ecommerce`, and tags like `startup`, `vc-backed`, `api-first` inside [context-dev.md](file:///home/lawand/ToolChain/data/entries/tools/context-dev.md)).
+1. **Taxonomy leakage:** `data/categories/` currently defines 18 groups and 100 categories, mixing technical domains with business attributes (`business-model`, `ecommerce`, and tags like `startup`, `vc-backed`, `api-first` inside [context-dev.md](../../knowledge/resources/ai-ml/rag-retrieval/context-dev.md)).
 2. **Kind-first directory layout:** `data/entries/` stores files by `kind` (`frameworks/`, `libraries/`, `tools/`) rather than primary domain category, separating closely compared tools (for example, `postgresql.md` sits in `libraries/` while `supabase.md` sits in `tools/`).
 3. **Missing versioning & redirect layer:** `resource.schema.json` has `schema_version` (`1.0.0`) and `lifecycle.checked_at`, but lacks distinct tracking for `record_revision`, upstream `software_versions`, version-specific snapshots, and `redirects.json` for renames or moves.
 4. **Coarse MCP retrieval:** `apps/mcp-server/src/tools.ts` exposes 3 tools (`search_resources`, `get_resource`, `compare_resources`) without taxonomy discovery (`list_taxonomy`), compatibility graph traversal (`get_compatibility`), collection lookup (`get_collection`), field projection, or MCP `outputSchema`/`structuredContent`.
@@ -123,7 +123,7 @@ All repositories and standards below were inspected directly to extract concrete
 ### Decision summary
 
 - **Recommendation:** Adopt **9 top-level categories** and **60 subcategories** as the mutually exclusive primary engineering taxonomy. `[Research-Based Recommendation]`
-- **Evidence:** Auditing ToolChain's existing 18 groups ([data/categories/README.md](file:///home/lawand/ToolChain/data/categories/README.md)) revealed group fragmentation (`web-frontend`, `web-backend`, `full-stack`, `mobile-desktop`, `api-service` are all application engineering layers) and orthogonal trait leakage (`business-model`, `ecommerce`, `payments-billing` describe domain verticals or commercial models, not engineering tool taxonomy). Conversely, collapsing into 4-5 mega-categories (e.g., "Software", "Data", "Infra", "AI") creates 2,000-file dumping grounds where humans cannot browse and AI agents cannot prune search space. Nine categories match natural engineering team and architecture boundaries, keep cognitive load within Miller's Law (7 +/- 2), and average 6-7 subcategories each (60 total).
+- **Evidence:** Auditing ToolChain's existing 18 groups ([knowledge/taxonomy/categories.yaml](../../knowledge/taxonomy/categories.yaml)) revealed group fragmentation (`web-frontend`, `web-backend`, `full-stack`, `mobile-desktop`, `api-service` are all application engineering layers) and orthogonal trait leakage (`business-model`, `ecommerce`, `payments-billing` describe domain verticals or commercial models, not engineering tool taxonomy). Conversely, collapsing into 4-5 mega-categories (e.g., "Software", "Data", "Infra", "AI") creates 2,000-file dumping grounds where humans cannot browse and AI agents cannot prune search space. Nine categories match natural engineering team and architecture boundaries, keep cognitive load within Miller's Law (7 +/- 2), and average 6-7 subcategories each (60 total).
 - **Alternatives considered:**
   - *Keep ToolChain's 18 groups / 100 categories:* Rejected. Mixes business attributes (`vc-backed`, `startup`) with technical roles and forces arbitrary splits between `web-frontend`, `web-backend`, and `full-stack`.
   - *Organize primarily by `kind` (current `data/entries/<kind>/`):* Rejected. Separates direct alternatives into different folders (e.g., PostgreSQL in `libraries/`, Supabase in `tools/`, Neon in `cloud/`), breaking human comparison and category browsing.
@@ -2184,8 +2184,8 @@ Persistent stores, caches, search engines, ORMs/query builders, and messaging/da
 
 | Resource | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [PostgreSQL](./relational-databases/postgresql.md) | `database_engine` | `17.x` | `PostgreSQL` | active (verified) | Open-source ACID-compliant object-relational database with MVCC concurrency, JSONB, and extensions. |
-| [SQLite](./relational-databases/sqlite.md) | `database_engine` | `3.x` | `blessing` | active (verified) | Serverless embedded single-file ACID SQL database engine with FTS5 full-text search. |
+| [PostgreSQL](../../knowledge/resources/data-systems/relational-databases/postgresql.md) | `database_engine` | `17.x` | `PostgreSQL` | active (verified) | Open-source ACID-compliant object-relational database with MVCC concurrency, JSONB, and extensions. |
+| [SQLite](../../knowledge/resources/data-systems/relational-databases/sqlite.md) | `database_engine` | `3.x` | `blessing` | active (verified) | Serverless embedded single-file ACID SQL database engine with FTS5 full-text search. |
 ```
 
 #### Resource type index (`generated/indexes/types.json` slice)
@@ -2291,7 +2291,7 @@ Do not rebuild solved infrastructure. Adopt existing open standards wherever the
 
 ## 22. Competitor and adjacent-system analysis
 
-`[Verified Finding]` Based on direct repository/spec inspection and [docs/research/ecosystem/discovery-and-competitors.md](file:///home/lawand/ToolChain/docs/research/ecosystem/discovery-and-competitors.md):
+`[Verified Finding]` Based on direct repository/spec inspection and [docs/research/ecosystem/discovery-and-competitors.md](../research/ecosystem/discovery-and-competitors.md):
 
 | System | Primary Job Solved | What They Already Do Better Than Us | Verified Gap We Fill | Build vs Integrate Verdict |
 | :--- | :--- | :--- | :--- | :--- |
@@ -2325,7 +2325,7 @@ Do not introduce distributed databases, search clusters, or multi-repo tooling p
 
 1. **Create taxonomy & schema core:**
    - Replace `data/categories/` (18 groups, 100 files) with `knowledge/taxonomy/categories.yaml` (9 categories, 60 subcategories) and `knowledge/taxonomy/tags.yaml` (controlled facets; strip `startup`/`vc-backed` business-model noise into optional tags only if factual, never categories).
-   - Upgrade [packages/catalog-schema/resource.schema.json](file:///home/lawand/ToolChain/packages/catalog-schema/resource.schema.json) from `1.0.0` to `knowledge/schemas/resource.base.schema.json` (`2.0.0`) + the 12 `knowledge/schemas/kinds/*.schema.json` files.
+   - Upgrade [packages/catalog-schema/resource.schema.json](../../packages/catalog-schema/resource.schema.json) from `1.0.0` to `knowledge/schemas/resource.base.schema.json` (`2.0.0`) + the 12 `knowledge/schemas/kinds/*.schema.json` files.
 2. **Migrate canonical records & create `redirects.json`:**
    - Write a one-time codemod script (`scripts/migrations/v1-to-v2.ts`) moving the 8 existing records in `data/entries/` (e.g., `data/entries/libraries/postgresql.md` -> `knowledge/resources/data-systems/relational-databases/postgresql.md` with `id: tech:postgresql`), populating `record_revision: 1`, `versions`, and `spec`, and writing old->new mappings into `knowledge/redirects.json`.
 3. **Seed initial curated collections & templates:**
@@ -2333,8 +2333,8 @@ Do not introduce distributed databases, search clusters, or multi-repo tooling p
 4. **Upgrade build & validation pipeline:**
    - Update `scripts/build-catalog.ts` to validate base+kind schemas, check path==frontmatter invariant, verify redirects/duplicates/prompt-injection, build the 8 JSON indexes + `generated/catalog.sqlite` (adding `sections` and normalized `relationships` tables), and auto-generate `CATALOG.md`, category `README.md`s, and `llms.txt`.
 5. **Upgrade MCP server & thin Skill:**
-   - Expand [apps/mcp-server/src/tools.ts](file:///home/lawand/ToolChain/apps/mcp-server/src/tools.ts) from 3 tools to the **10 read-only tools** (`list_taxonomy`, `search_resources`, `get_resource`, `compare_resources`, `get_compatibility`, `get_collection`, `prepare_project_blueprint`, `get_playbook`, `resolve_entity`, `audit_project_manifest`) with MCP `2025-11-25` `readOnlyHint` annotations and `outputSchema`/`structuredContent`, plus the **6 URI Resource Templates**.
-   - Update [skills/catalog-research/SKILL.md](file:///home/lawand/ToolChain/skills/catalog-research/SKILL.md) to reflect the core tools, 4-layer progressive workflow, and untrusted-data handling.
+   - Expand [apps/mcp-server/src/tools.ts](../../apps/mcp-server/src/tools.ts) from 3 tools to the **10 read-only tools** (`list_taxonomy`, `search_resources`, `get_resource`, `compare_resources`, `get_compatibility`, `get_collection`, `prepare_project_blueprint`, `get_playbook`, `resolve_entity`, `audit_project_manifest`) with MCP `2025-11-25` `readOnlyHint` annotations and `outputSchema`/`structuredContent`, plus the **6 URI Resource Templates**.
+   - Update [skills/catalog-research/SKILL.md](../../skills/catalog-research/SKILL.md) to reflect the core tools, 4-layer progressive workflow, and untrusted-data handling.
 6. **Add Astro Starlight + Pagefind web surface:**
    - Wire `apps/web-site/` (Astro Starlight) directly to `knowledge/resources/` and mount the existing React comparison view from `packages/catalog-ui/` as an interactive island.
 
