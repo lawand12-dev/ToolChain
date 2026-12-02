@@ -27,6 +27,7 @@ jobs:
           node-version: "26"
           cache: "npm"
       - run: npm ci
+      - run: npm run audit
       - run: npm run lint
       - run: npm run typecheck
       - run: npx ajv compile -s packages/catalog-schema/resource.schema.json

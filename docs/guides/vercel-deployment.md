@@ -11,15 +11,16 @@ ToolChain deploys to Vercel as a configured monorepo serving the static React ca
   4. Builds the React SPA with Vite (`apps/catalog-web/dist`), plus the stdio MCP and CLI bundles.
 - **Output directory**: `apps/catalog-web/dist`
 - **Install command**: `npm ci --include=dev` installs the exact workspace lockfile, including the compilers and build tools needed by the root build script.
-- **Node.js**: `26.x`. The repository pins Vercel and CI to Node.js `26.x` (Vercel's current GA default).
+- **Node.js**: Vercel and CI build on Node.js `26.x`; the repository requires `>=22.12.0` in `package.json` engines so contributors on current LTS releases can build locally.
 - **Serverless function bundling**:
   `apps/mcp-server` bundles `apps/mcp-server/src/http.ts` into a self-contained native ESM bundle (`api/_mcp-bundle.mjs`, ~28 KB) re-exported by `api/mcp.mjs`, so Vercel Functions never fail resolving monorepo TypeScript workspace packages. `functions["api/mcp.mjs"].includeFiles` packages `generated/catalog.json`, `generated/indexes/**`, and `knowledge/redirects.json` into the Lambda bundle.
 - **Security & caching headers**:
   `vercel.json` sets HSTS, strict Content-Security-Policy (SHA-256 script hash, no `unsafe-inline` scripts), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `Permissions-Policy`, plus 1-year immutable caching on `/assets/*` and CDN SWR caching on `/indexes/*`, `/resources-data/*`, and `/brand/*`.
 - **SPA & discovery rewrites**:
-  - `/api/mcp` routes directly to `api/mcp.ts`.
-  - `/.well-known/mcp/server-card.json` rewrites to `/server.json`.
-  - All other non-asset routes rewrite to `/index.html` for client-side React Router navigation.
+  - `/api/mcp` routes directly to the `api/mcp.mjs` serverless function (the pre-bundled `api/_mcp-bundle.mjs`).
+  - `/.well-known/mcp/server-card.json` is a real generated file in `apps/catalog-web/public/`, so no rewrite is needed.
+  - Every other path rewrites to `/index.html` for client-side React Router navigation. Vercel resolves existing files before rewrites, so static exports (`/llms.txt`, `/catalog.json`, `/indexes/*`, `/badges/*`, `/downloads/*`, `/assets/*`) are still served directly.
+  - Do **not** reintroduce negative-lookahead rewrites: Vercel's router does not evaluate them reliably, and they previously caused `/compare` and `/choices` to return the platform 404. `npm run check:config` enforces the contract in CI.
 
 ## Step-by-step deployment
 
@@ -50,3 +51,13 @@ curl -sSI https://toolchain.run/downloads/latest/catalog.sqlite
 ```
 
 All endpoints should return HTTP `200` with `Access-Control-Allow-Origin: *`.
+
+### Full route verification
+
+After deploying, check every user-facing route (including `/compare` and `/choices`) and every machine export in one command:
+
+```bash
+node scripts/verify-web-routes.mjs --base https://toolchain.run
+```
+
+This same check runs against a local build in CI and against production on a daily schedule.

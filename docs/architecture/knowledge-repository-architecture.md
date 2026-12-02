@@ -1744,7 +1744,7 @@ Modeled on `agentskills.io`'s progressive loading and Context7's resolve-then-fe
 
 ### Nine concrete token-efficiency mechanisms
 
-1. **Compact tool definitions:** Restrict the MCP server to **6 tools** with terse JSON schemas (~650-850 tokens total tool-schema overhead per turn, compared to 4,000-8,000+ tokens on bloated 30-tool servers).
+1. **Compact tool definitions:** Restrict the MCP server to a **small, focused tool surface** — the 6 core read tools below, extended in v2.1.0 to 10 total — with terse JSON schemas (~650-850 tokens total tool-schema overhead per turn, compared to 4,000-8,000+ tokens on bloated 30-tool servers).
 2. **Search-first Layer 1 projection:** Default `search_resources` returns strictly 8 compact fields (`id`, `name`, `kind`, `subcategory`, `summary`, `latest_stable`, `status`, `match_reasons`) and caps `limit` at default `5` (hard max `20`) with cursor pagination.
 3. **Hard metadata pre-filtering before ranking:** Filter SQLite indexes by `category`, `subcategory`, `kind`, `tags`, `license`, `software_status`, and `compatible_with` before FTS5 ranking so irrelevant entries never consume context.
 4. **Field projection (`fields[]`):** `get_resource` and `compare_resources` accept optional `fields` / `dimensions` allowlists so agents omit sections they do not need.
@@ -1774,16 +1774,16 @@ Modeled on `agentskills.io`'s progressive loading and Context7's resolve-then-fe
 
 | Interface | What It Exposes | What It Must NEVER Do |
 | :--- | :--- | :--- |
-| **MCP Tools (6)** | Dynamic filtered search, progressive detail/section retrieval, side-by-side comparison, compatibility traversal, collection lookup. | Never mutate files, run shell commands, call external network APIs during query, or crown a "winner". |
-| **MCP Resource Templates (4)** | Direct URI-addressable, cacheable canonical reads (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`). | Never list thousands of individual URIs eagerly in `resources/list` (use Resource Templates!). |
-| **MCP Prompts (2 optional)** | Reusable user-triggered workflow templates (`compare-candidates`, `audit-stack-compatibility`). | Never inject raw catalog dumps into prompt text. |
-| **Agent Skill (`SKILL.md`, 1 file <150 lines)** | Teaches agents *when* to call the 6 tools, how to follow progressive disclosure, and how to honor `unknowns` and untrusted-data boundaries. | **NEVER duplicate catalog records or tool lists inside `SKILL.md`.** |
-| **CLI (`catalog`)** | Mirrors the exact 6 core queries for offline scripts, CI pipelines, and human terminal usage (`--json` or Markdown output). | Never diverge from `packages/catalog-core` ranking/filter logic. |
+| **MCP Tools (6 core, 10 shipped in v2.1.0)** | Dynamic filtered search, progressive detail/section retrieval, side-by-side comparison, compatibility traversal, collection lookup, plus project preparation, manifest audit, and playbooks. | Never mutate files, run shell commands, call external network APIs during query, or crown a "winner". |
+| **MCP Resource Templates (4 core, 6 shipped in v2.1.0)** | Direct URI-addressable, cacheable canonical reads (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`, plus playbook and skill templates). | Never list thousands of individual URIs eagerly in `resources/list` (use Resource Templates!). |
+| **MCP Prompts (2 core, 3 shipped in v2.1.0)** | Reusable user-triggered workflow templates (`compare-candidates`, `audit-stack`, `prepare-project`). | Never inject raw catalog dumps into prompt text. |
+| **Agent Skill (`SKILL.md`, 1 file <150 lines)** | Teaches agents *when* to call the core tools, how to follow progressive disclosure, and how to honor `unknowns` and untrusted-data boundaries. | **NEVER duplicate catalog records or tool lists inside `SKILL.md`.** |
+| **CLI (`catalog`)** | Mirrors the exact core queries for offline scripts, CI pipelines, and human terminal usage (`--json` or Markdown output). | Never diverge from `packages/catalog-core` ranking/filter logic. |
 | **Static `llms.txt`** | Zero-MCP web fallback listing taxonomy, collections, and canonical Markdown URLs. | Never duplicate full resource bodies into `llms-full.txt` beyond ~500 entries. |
 
-### The 6 MCP tools (MCP `2025-11-25` spec compliant)
+### The 6 core MCP tools (MCP `2025-11-25` spec compliant)
 
-All 6 tools set `annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false }` and declare JSON Schema 2020-12 `outputSchema` returning typed `structuredContent` (plus compact serialized JSON text fallback for older clients).
+All tools set `annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false }` and declare JSON Schema 2020-12 `outputSchema` returning typed `structuredContent` (plus compact serialized JSON text fallback for older clients).
 
 1. **`list_taxonomy`**: Arguments `{ category?: string, include_counts?: boolean }`. Returns Layer 0 categories, subcategories, resource counts, and valid `kind` enums.
 2. **`search_resources`**: Arguments `{ query?: string, category?: string, subcategory?: string, kind?: string[], tags?: string[], license_spdx?: string[], status?: string[], compatible_with?: string, limit?: number (default 5, max 20), cursor?: string }`. Returns Layer 1 compact cards + `next_cursor` + `total_matches`.
@@ -1791,6 +1791,13 @@ All 6 tools set `annotations: { readOnlyHint: true, idempotentHint: true, destru
 4. **`compare_resources`**: Arguments `{ ids: string[] (min 2, max 5), dimensions?: string[] }`. Returns aligned factual matrix, shared/diverging compatibility, and explicit unknowns. Never returns a numeric score or winner.
 5. **`get_compatibility`**: Arguments `{ id: string, target_id?: string, relation?: string[], software_version?: string }`. Traverses both outgoing and incoming verified edges in SQLite's `relationships` table.
 6. **`get_collection`**: Arguments `{ slug?: string }`. Without `slug`, lists available curated collections (15-30 items, ~300 tokens). With `slug`, returns the collection rationale + Layer 1 cards for its member IDs.
+
+### Additional tools shipped in v2.1.0
+
+7. **`prepare_project_blueprint`**: Arguments `{ description: string, requirements?: string[], languages?: string[], deployment?: string, constraints?: string[], existing_stack?: string[], include_skills?: boolean, include_mcp?: boolean, max_candidates_per_layer?: number }`. Returns a deterministic, zero-LLM stack recommendation with compatibility edges, trade-offs, security notes, and unresolved decisions.
+8. **`get_playbook`**: Arguments `{ slug?: string, query?: string }`. Lists engineering problem playbooks or returns one by slug/keyword with pitfalls, patterns, templates, and verification checklists.
+9. **`resolve_entity`**: Arguments `{ query: string }`. Resolves a name, alias, domain, PURL, GitHub repo, or legacy ID to a canonical resource, refusing to merge on ambiguity.
+10. **`audit_project_manifest`**: Arguments `{ filename?: string, content?: string, dependencies?: Record<string, string>, ecosystem?: "npm" | "pypi" | "cargo" | "golang" | "unknown" }`. Flags EOL majors, SemVer range mismatches, copyleft licenses, and stack conflicts, and emits CycloneDX 1.6 SBOM components.
 
 ### Example MCP tool calls and compact responses
 
@@ -2009,7 +2016,7 @@ toolchain/
 │   ├── source-adapters/                       # Read-only fetchers (GitHub, npm, PyPI, MCP Registry, OSV)
 │   └── catalog-ui/                            # Shared comparison table UI components
 ├── apps/
-│   ├── mcp-server/                            # Read-only stdio + streamable-http MCP server (6 tools, 4 URIs)
+│   ├── mcp-server/                            # Read-only stdio + streamable-http MCP server (10 tools, 6 URI templates)
 │   ├── catalog-cli/                           # Local CLI (search, get, compare, new, validate, build)
 │   └── web-site/                              # Astro Starlight + Pagefind static web catalog
 ├── generated/                                 # 100% GENERATED BUILD OUTPUT (never hand-edit)
@@ -2046,7 +2053,7 @@ toolchain/
 | `knowledge/versions/` | Breaking delta overrides for supported older major releases | Patch-level changelogs or full copies of canonical files | Build script, MCP `get_resource` | Maintainers on major release transitions | Manual (rare) | Referenced from canonical `versions.tracked_majors[].snapshot_path` |
 | `knowledge/redirects.json` | Append-only old `id`/path -> current `id`/path mappings | Deletions or reused IDs | Build script, MCP, CLI, Starlight redirects | Contributors/maintainers during moves/merges | Manual (append-only) | `redirects.schema.json` + cycle detection + target exists |
 | `staging/` | Untrusted bot-fetched drafts awaiting human verification | Production catalog data | Reviewers & triage scripts only | Automated ingestion bots (`source-adapters`) | Generated / Quarantined | Injection scan + schema draft check; **blocked from production build** |
-| `generated/` | `catalog.sqlite`, 7 JSON indexes, `llms.txt` | Hand-edited files | MCP server, CLI, Web UI, external downloaders | `scripts/build-catalog.ts` ONLY | 100% Generated | CI diff check ensures deterministic reproducible build |
+| `generated/` | `catalog.sqlite`, 8 JSON indexes, `llms.txt` | Hand-edited files | MCP server, CLI, Web UI, external downloaders | `scripts/build-catalog.ts` ONLY | 100% Generated | CI diff check ensures deterministic reproducible build |
 
 ### 15 realistic canonical resource paths across all 9 categories
 
@@ -2324,10 +2331,10 @@ Do not introduce distributed databases, search clusters, or multi-repo tooling p
 3. **Seed initial curated collections & templates:**
    - Add 12 copy-paste templates in `templates/<kind>.md` and 4-6 initial collections in `knowledge/collections/*.yaml`.
 4. **Upgrade build & validation pipeline:**
-   - Update `scripts/build-catalog.ts` to validate base+kind schemas, check path==frontmatter invariant, verify redirects/duplicates/prompt-injection, build the 7 JSON indexes + `generated/catalog.sqlite` (adding `sections` and normalized `relationships` tables), and auto-generate `CATALOG.md`, category `README.md`s, and `llms.txt`.
+   - Update `scripts/build-catalog.ts` to validate base+kind schemas, check path==frontmatter invariant, verify redirects/duplicates/prompt-injection, build the 8 JSON indexes + `generated/catalog.sqlite` (adding `sections` and normalized `relationships` tables), and auto-generate `CATALOG.md`, category `README.md`s, and `llms.txt`.
 5. **Upgrade MCP server & thin Skill:**
-   - Expand [apps/mcp-server/src/tools.ts](file:///home/lawand/ToolChain/apps/mcp-server/src/tools.ts) from 3 tools to the **6 read-only tools** (`list_taxonomy`, `search_resources`, `get_resource`, `compare_resources`, `get_compatibility`, `get_collection`) with MCP `2025-11-25` `readOnlyHint` annotations and `outputSchema`/`structuredContent`, plus the **4 URI Resource Templates**.
-   - Update [skills/catalog-research/SKILL.md](file:///home/lawand/ToolChain/skills/catalog-research/SKILL.md) to reflect the 6 tools, 4-layer progressive workflow, and untrusted-data handling.
+   - Expand [apps/mcp-server/src/tools.ts](file:///home/lawand/ToolChain/apps/mcp-server/src/tools.ts) from 3 tools to the **10 read-only tools** (`list_taxonomy`, `search_resources`, `get_resource`, `compare_resources`, `get_compatibility`, `get_collection`, `prepare_project_blueprint`, `get_playbook`, `resolve_entity`, `audit_project_manifest`) with MCP `2025-11-25` `readOnlyHint` annotations and `outputSchema`/`structuredContent`, plus the **6 URI Resource Templates**.
+   - Update [skills/catalog-research/SKILL.md](file:///home/lawand/ToolChain/skills/catalog-research/SKILL.md) to reflect the core tools, 4-layer progressive workflow, and untrusted-data handling.
 6. **Add Astro Starlight + Pagefind web surface:**
    - Wire `apps/web-site/` (Astro Starlight) directly to `knowledge/resources/` and mount the existing React comparison view from `packages/catalog-ui/` as an interactive island.
 
@@ -2394,7 +2401,7 @@ Do not introduce distributed databases, search clusters, or multi-repo tooling p
     - `knowledge/schemas/resource.base.schema.json` + 12 `kinds/*.schema.json`,
     - `knowledge/redirects.json`,
     - 15-30 high-priority canonical `.md` records across key subcategories + 3 initial `knowledge/collections/*.yaml`,
-    - `scripts/validate-catalog.ts` (Ajv + path/ref/duplicate/injection checks) + `scripts/build-catalog.ts` (emitting `generated/catalog.sqlite`, 7 JSON indexes, `CATALOG.md`, category `README.md`s, and `llms.txt`),
-    - `apps/mcp-server/` exposing the 6 read-only tools + 4 URI templates over `generated/catalog.sqlite`,
+    - `scripts/validate-catalog.ts` (Ajv + path/ref/duplicate/injection checks) + `scripts/build-catalog.ts` (emitting `generated/catalog.sqlite`, 8 JSON indexes, `CATALOG.md`, category `README.md`s, and `llms.txt`),
+    - `apps/mcp-server/` exposing the 10 read-only tools + 6 URI templates over `generated/catalog.sqlite`,
     - `skills/toolchain-knowledge/SKILL.md` (<150 lines), and
     - `.github/workflows/ci-validate.yml` + `build-and-deploy.yml` (building Astro Starlight + Pagefind).

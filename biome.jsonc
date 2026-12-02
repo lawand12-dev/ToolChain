@@ -40,6 +40,7 @@
       "!**/build",
       "!**/out",
       "!**/.serena",
+      "!**/.playwright-mcp",
       "!**/.git",
       "!**/generated",
       "!**/site-data",
@@ -52,6 +53,7 @@
       "!**/public/downloads",
       "!**/public/llms.txt",
       "!**/public/server.json",
+      "!**/public/.well-known",
       "!api/_mcp-bundle.mjs",
       "!**/package-lock.json"
     ]

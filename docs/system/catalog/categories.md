@@ -1,112 +1,81 @@
-# Catalog categories
+# Catalog taxonomy
 
-This document defines how categories are used to organize, filter, and serve catalog entries. Categories are the primary browse taxonomy for the product.
+The taxonomy is a controlled, two-level vocabulary defined in **one** file: [`knowledge/taxonomy/categories.yaml`](../../../knowledge/taxonomy/categories.yaml). Tags are a separate controlled vocabulary in [`knowledge/taxonomy/tags.yaml`](../../../knowledge/taxonomy/tags.yaml).
+
+There is no `data/categories/` directory and no `registry.json`; generated JSON lives in `generated/indexes/`.
 
 ## Category model
 
-Every catalog record has:
+Every canonical record declares exactly one position in the tree plus free tags:
 
-- **`categories`** — an array of category slugs. A record may belong to **multiple** categories. This is required (min 1).
-- **`primary_category`** — optional. One slug from `categories`. Used for the badge color, default sort group, and UI emphasis.
+| Field              | Requirement | Meaning                                                                                                 |
+| :----------------- | :---------- | :------------------------------------------------------------------------------------------------------ |
+| `primary_category` | Required    | One of the 9 top-level category slugs. Drives routing and browse groups.                                |
+| `subcategory`      | Required    | A subcategory slug that belongs to `primary_category`.                                                  |
+| `tags`             | 1–12 unique | Controlled facets from `knowledge/taxonomy/tags.yaml` (licensing, ecosystem, capability, agent traits). |
 
-Categories are defined as **Markdown files** in `data/categories/<group>/<slug>.md`. These Markdown files are the human-editable source of truth. A build script (`scripts/generate-categories.js`) generates `data/categories/registry.json` from them, which is the machine-readable file consumed by schema validation and the frontend filter UI.
+`primary_category` is a closed enum in [`resource.base.schema.json`](../../../knowledge/schemas/resource.base.schema.json). `subcategory` is shape-validated and then checked against the taxonomy tree at build time.
 
-Each category Markdown file has YAML frontmatter:
+## The 9 categories and 60 subcategories
 
-| Field         | Meaning                                                         |
-| ------------- | --------------------------------------------------------------- |
-| `slug`        | Unique identifier (matches filename)                            |
-| `label`       | Human-readable display name                                     |
-| `description` | One-sentence definition for editors and users                   |
-| `applies_to`  | Which `kind` values this category is valid for                  |
-| `group`       | UI filter group (Testing & Quality, Databases & Data, AI, etc.) |
-| `color`       | Badge color token from `DESIGN.md`                              |
-| `examples`    | Example tool names that fit this category                       |
+| Category                  | Subcategories                                                                                                                                                       |
+| :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `foundations`             | languages, runtimes, compilers-toolchains, package-managers, build-systems, monorepo-task-runners                                                                   |
+| `application-engineering` | frontend-frameworks, ui-styling, state-data-fetching, backend-frameworks, fullstack-frameworks, mobile-frameworks, desktop-frameworks, api-protocols, auth-identity |
+| `data-systems`            | relational-databases, nosql-databases, graph-databases, vector-databases, search-engines, caching-kv, orms-query-builders, messaging-pipelines                      |
+| `ai-ml`                   | model-providers, open-weight-models, inference-engines, ai-sdks-frameworks, rag-retrieval, fine-tuning-training, ai-evaluation-observability                        |
+| `agent-ecosystem`         | mcp-servers, agent-skills, agent-plugins, agent-frameworks, agent-rules-configs, agent-sandboxes-evals                                                              |
+| `infrastructure-ops`      | cloud-hosting, containers-orchestration, iac-provisioning, ci-cd, observability-telemetry, networking-edge, secrets-config                                          |
+| `quality-security`        | testing-frameworks, browser-e2e-testing, linting-formatting, static-analysis-typing, appsec-scanning, supply-chain-security                                         |
+| `developer-tools`         | ides-editors, terminal-shells, git-code-review, debugging-profiling, docs-authoring, api-dev-clients                                                                |
+| `engineering-resources`   | starter-templates, reference-implementations, open-standards-specs, curated-datasets-benchmarks, learning-references                                                |
 
-## Multi-category support
+Each entry in `categories.yaml` also carries `label`, `description`, `include`, and `exclude` guidance so authors can decide where a record belongs before opening a PR. Read that text before choosing a subcategory.
 
-A tool can legitimately belong to more than one category. Examples:
+## Tags
 
-| Record      | `categories`                                                                     | `primary_category`    | Why                                                                      |
-| ----------- | -------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------ |
-| Vitest      | `["test-runner", "javascript", "typescript", "open-source"]`                     | `test-runner`         | Core function is testing; language tags aid discovery                    |
-| PostgreSQL  | `["relational-database", "open-source", "self-hostable"]`                        | `relational-database` | Core function is a relational DB                                         |
-| Firecrawl   | `["web-scraping-api", "startup", "api-first"]`                                   | `web-scraping-api`    | Core function is scraping; startup and API-first are business model tags |
-| Ponytail    | `["ai-agent-skill", "code-review-ai", "open-source", "cli-first", "indie-hack"]` | `ai-agent-skill`      | Core function is an agent skill                                          |
-| context.dev | `["research-api", "startup", "api-first"]`                                       | `research-api`        | Core function is research; business model tags describe the company      |
+Tags are not categories. They are factual cross-cutting facets grouped as `distribution`, `ecosystem`, `capability`, and `agent`. Tags never encode quality, popularity, or business model judgments that cannot be evidenced.
 
-### Validation rules
+## Validation rules
 
-1. `primary_category` must be one of the values in `categories`.
-2. Every slug in `categories` must exist in `data/categories/registry.json`.
-3. A category's `applies_to` must include the record's `kind`. For example, `llm-wiki` is valid for `agent_skill` and `repository`, but not for `library`.
+`scripts/build-catalog.ts` and `npm run validate` enforce:
+
+1. `primary_category` is one of the 9 slugs.
+2. `subcategory` exists under `primary_category` in `categories.yaml`.
+3. Every tag exists in `tags.yaml`, and the array has 1–12 unique entries.
+4. The record path matches frontmatter: `knowledge/resources/<primary_category>/<subcategory>/<slug>.md`.
+5. `id` matches `^(tech|mcp|skill|plugin|resource):<slug>$` and is unique.
 
 ## Serving and filtering
 
 ### URL state
 
-Filter state is kept in URL search parameters so refresh, back/forward, and sharing preserve the selection:
+Filter state lives in URL search parameters, so refresh, back/forward, and sharing preserve it:
 
 ```
-/browse?kind=tool&category=test-runner&category=linter
+/browse?category=quality-security&subcategory=supply-chain-security&kind=developer_tool
 ```
 
-Multiple `category` params use **OR** logic within the same kind: a record matches if it has _any_ of the selected categories.
+Multiple `tag` params combine with **AND**; multiple values inside one facet use **OR**.
 
-### Frontend rendering
+### Surface behavior
 
-| Surface               | Category behavior                                                                                         |
-| --------------------- | --------------------------------------------------------------------------------------------------------- |
-| Browse result row     | Show `primary_category` as a colored badge. Hover/tooltip lists all categories.                           |
-| Browse filter sidebar | Group pills by `group` (Testing & Quality, Databases & Data, API & Integration, AI/ML/Agents, etc.).      |
-| Record detail page    | Show all categories as clickable tags. Clicking a tag re-runs the browse query filtered to that category. |
-| Compare table         | Show `primary_category` badge per record; expand to show all categories.                                  |
-| MCP server            | `search_resources` accepts `categories: string[]` and applies hard filters before ranking.                |
+| Surface                | Category behavior                                                          |
+| :--------------------- | :------------------------------------------------------------------------- |
+| Browse                 | Filter by category, then subcategory, then tags; state is URL-encoded.     |
+| Record detail          | Breadcrumb `category / subcategory`, with clickable tag facets.            |
+| Compare                | Rows grouped by subcategory; no score or ranking is implied.               |
+| MCP `search_resources` | Accepts `category`, `subcategory`, `kind`, and `tags` as hard pre-filters. |
+| Static indexes         | `generated/indexes/categories.json` and `generated/indexes/tags.json`.     |
 
-### Limits
+## Adding or changing a category
 
-- **Per kind**: maximum 8 categories shown in any single filter group.
-- **Total**: maximum 100 categories across the registry.
+1. Edit [`knowledge/taxonomy/categories.yaml`](../../../knowledge/taxonomy/categories.yaml) (and `tags.yaml` for tags).
+2. Run `npm run validate`; it rebuilds and re-validates every record against the tree.
+3. Update this table if the category set changes.
+4. If records move, add old→new entries to `knowledge/redirects.json` in the same PR so links and MCP IDs keep resolving.
 
-### No unexplained scores
+## Related
 
-Categories are factual tags, not quality signals. Never infer a "best" or "score" from a category alone. Per `DESIGN.md`, do not display universal quality scores or unexplained percentages.
-
-## Current groups (18)
-
-1. **Testing & Quality** — test-runner, assertion-library, mocking-library, coverage-tool, linter, formatter, type-checker, security-scanner
-2. **Build & Package** — build-tool, task-runner, package-manager, container-tool, code-generator, cli-framework
-3. **Databases & Data** — relational-database, vector-database, key-value-store, document-database, graph-database, time-series-database, search-engine, cache, data-warehouse, etl-pipeline, orm, database-client
-4. **API & Integration** — web-scraping-api, research-api, search-as-service, http-client, api-gateway, webhook-service, integration-platform
-5. **AI, ML & Agents** — ai-agent-skill, llm-wiki, code-review-ai, summarization, prompt-engineering, embedding-model, vector-search, ai-inference-api, data-enrichment
-6. **Web Frontend** — web-frontend-framework, ui-component-library, css-framework, state-management
-7. **Web Backend** — web-backend-framework, graphql-server, grpc-framework, web-server, reverse-proxy, message-queue, job-scheduler
-8. **Full-Stack** — full-stack-framework, baas, edge-framework
-9. **Mobile & Desktop** — mobile-framework, desktop-framework
-10. **Languages & Runtimes** — compiled-language, interpreted-language, typed-language, scripting-language, systems-language, javascript-runtime
-11. **Security & Identity** — authentication, authorization, secrets-management, sso
-12. **Payments & Billing** — payment-processor, billing-subscription, tax-compliance
-13. **Observability** — logging, metrics-monitoring, tracing, error-tracking, uptime-monitoring
-14. **Content & CMS** — cms, headless-cms, static-site-generator
-15. **Communication** — email-service, sms-service, push-notification, chat-sdk
-16. **DevOps & Infrastructure** — ci-cd, iac, service-mesh, feature-flag, local-development
-17. **E-commerce** — ecommerce-platform, headless-ecommerce, subscription-commerce
-18. **Business Model** — startup, open-source, api-first, self-hostable, saas-platform, cli-first, enterprise, indie-hack, vc-backed
-
-## Adding a new category
-
-1. Create `data/categories/<group>/<slug>.md` with YAML frontmatter (see `data/categories/README.md` for the template).
-2. Run `node scripts/generate-categories.js` to regenerate `data/categories/registry.json`.
-3. Update this document if the new group needs UI guidance.
-4. Validate existing records still pass schema checks (their `primary_category` must remain in their `categories` array).
-5. Keep per-kind groups under 8 categories and total under 100.
-
-## Regenerating the JSON registry
-
-Whenever you add, edit, or delete a category Markdown file, regenerate the JSON:
-
-```bash
-node scripts/generate-categories.js
-```
-
-Then commit both the Markdown file(s) and the updated `registry.json`.
+- [Entry format](entry-format.md) — how a canonical record is authored.
+- [Resource serving](resource-serving.md) — how the tree becomes JSON, SQLite, MCP, and web output.

@@ -51,6 +51,11 @@ export {
   traverseCompatibilityGraph,
 } from "./impact.js";
 export { makeTestRecord } from "./make-test-record.js";
+export {
+  MCP_PROMPT_NAMES,
+  MCP_TOOL_NAMES,
+  MCP_URI_TEMPLATES,
+} from "./mcp-contract.js";
 export type { OnboardingStarterKit } from "./onboarding.js";
 export {
   buildOnboardingStarterKit,

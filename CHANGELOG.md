@@ -5,7 +5,7 @@ All notable changes to the ToolChain catalog are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.1.0] - 2026-12-02
 
 ### Added
 
@@ -16,93 +16,69 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - MCP server upgrades: 10 read-only tools (`resolve_entity`, `audit_project_manifest`, multi-hop/path/impact on `get_compatibility`), 3 prompts, argument completions, Skills-over-MCP (`toolchain://skill/catalog-research`), SHA-256 tool catalog fingerprint, MCP `2026-07-28` cache hints/CORS headers, and hybrid SEP-1649 Server Cards (`/.well-known/mcp/server-card.json` & `/.well-known/mcp.json`)
 - Machine discovery feeds: `/llms-full.txt`, `/opensearch.xml`, `<link rel="describedby">` / `rel="alternate"`, and embeddable monochrome SVG badges (`/badges/<id>.svg`)
 - Interactive multi-hop compatibility graph & shortest-path explorer on resource detail pages with `lucide-react` UI icons and `context.dev` brand logo provenance tooltips
-- 3 major-version delta snapshots (React 18→19, Prisma 6→7, TypeScript 5→7) and 5 verified comparable catalog records (`tech:jest`, `tech:nx`, `tech:typesense`, `tech:pgvector`, `tech:traefik`) bringing the catalog to 112 records and 106/112 verified `context.dev` brand logos
+- 3 major-version delta snapshots (React 18→19, Prisma 6→7, TypeScript 5→7) and 5 verified comparable catalog records (`tech:jest`, `tech:nx`, `tech:typesense`, `tech:pgvector`, `tech:traefik`), bringing the catalog to 112 records, 8 version snapshots, and 106/112 verified `context.dev` brand logos
 - Hardened static prompt-injection scanner (`@toolchain/catalog-schema/security`) detecting Unicode Tag (`U+E0000-U+E007F`) and Variation Selector smuggling across `knowledge/`, `skills/`, `AGENTS.md`, and `staging/`
 - Upstream freshness extensions for `crates.io`, Go module proxy, OpenSSF Scorecard, live HTTP link health, and `analyzeChangeImpact` blast-radius reports
 - `LICENSE-DATA` (CC BY 4.0) alongside the MIT code license
 - Architecture decision record for the ToolChain rename and stack upgrade
 - Node.js `>=22.12` engine constraint and explicit `types: ["node"]` for per-package builds
+- `npm run check:config` guard for the Vercel SPA/MCP routing contract, and `npm run verify:routes` for full route verification
+- CI web-route smoke test, daily production route monitoring, Dependabot, CodeQL, and `npm audit` in the security workflow
 
 ### Changed
 
-- Renamed the project from AI-agents to ToolChain across docs, links, package names, and the MCP
-  server identity (`toolchain-catalog`)
+- Renamed the project from AI-agents to ToolChain across docs, links, package names, and the MCP server identity (`toolchain-catalog`)
 - Renamed the npm workspace scope from `@ai-agents/*` to `@toolchain/*`
-- Upgraded the toolchain: TypeScript 7.0, React 19.3, React Router 8.5, Vite 8.4, Tailwind 4.3,
-  Vitest 5.1, Biome 2.6, Commander 15.1, js-yaml 5.5, commitlint 21, lint-staged 17, jsdom 31,
-  `@types/node` 26
+- Upgraded the toolchain: TypeScript 7.0, React 19.3, React Router 8.5, Vite 8.4, Tailwind 4.3, Vitest 5.1, Biome 2.6, Commander 15.1, js-yaml 5.5, commitlint 21, lint-staged 17, jsdom 31, `@types/node` 26
 - Migrated the web UI from `react-router-dom` (v7) to `react-router` v8
 - Replaced the ad-hoc `catalog` CLI start path with `dist/index.cjs`
-- Rewrote the README, contributing guide, security policy, and getting-started guide to match the
-  current implementation
+- Rewrote the README, contributing guide, security policy, getting-started guide, roadmap, and system docs to match the current implementation and shipped counts
+- Unified all workspace package versions at `2.1.0`
+- Generated indexes now use a deterministic build timestamp (`SOURCE_DATE_EPOCH`, else last `knowledge/` commit), so rebuilds are byte-identical and do not dirty the working tree
+- Expanded the canonical catalog to 112 records across all 9 categories, with 9 curated collections, 6 engineering problem playbooks, and refreshed brand/SEO assets
+- `search_resources` now returns `total`, `returned`, and `has_more` pagination metadata plus a hint when no records match
+- Shared query tokenizer that preserves technology symbols (`C++`, `C#`, `F#`, `.NET`, `Node.js`, `react-router`)
+- Search ranking now ignores common English stopwords, raising the frozen retrieval evaluation to Recall@5 1.00 and MRR 1.00 on the current 10-query set
 
 ### Fixed
 
 - Removed 2 high-severity advisories via a `fast-json-patch` override for `ajv-cli`
 - Added a Vite CSS side-effect declaration so TypeScript 7 can type-check the web entrypoint
-- Excluded `data/` Markdown from Biome formatting so YAML frontmatter cannot be mangled
-- Excluded generated catalog JSON and build output from Biome checks
+- Excluded generated catalog JSON, `.well-known` server cards, and build output from Biome checks
+- Search no longer returns unrelated catalog-order records when a query has no matches; the CLI, MCP server, and local web API now return an empty result set
+- One-letter queries no longer match every document as a substring
+- The remote Streamable HTTP MCP server (`/api/mcp`) now returns the same discovery-card payload and `total`/`returned`/`has_more` metadata as the offline stdio server; it previously reported `total` equal to `returned` and omitted most card fields
+- Both MCP transports now read their advertised version from `package.json`, so the `initialize` handshake no longer reports the stale `2.0.0`
+- Vercel SPA deep links (`/compare`, `/choices`) no longer return the platform 404: the unreliable negative-lookahead rewrite was replaced with a plain catch-all
+- Publish workflow no longer fails on a missing `NPM_TOKEN`; tag/version mismatches fail fast and GitHub releases are created with the correct permissions
 
-### Added (initial scaffold)
+## [0.1.0] - 2026-11-30
 
-- Repository structure (apps/, packages/, data/, site-data/, migrations/, generated/, skills/, evals/)
+### Added
+
+- Initial project scaffolding (apps/, packages/, knowledge/, site-data/, migrations/, generated/, skills/, evals/)
 - Commit convention (Conventional Commits) with commitlint and CI enforcement
 - Biome formatter and linter configuration
-- Agent instructions (AGENTS.md) with mandatory post-change commit rule
-- Category registry (100 categories across 18 groups) with multi-category support
+- Agent instructions (`AGENTS.md`) with mandatory post-change commit rule
+- Category registry with multi-category support
 - Catalog JSON Schema with `primary_category` field
-- Entry template (TEMPLATE.md) and Supabase example entry
-- Contributing guide, getting started guide, MCP interface documentation
+- Entry template and first example entry
+- Contributing guide, getting-started guide, MCP interface documentation
 - CI workflow (lint, typecheck, tests, schema validation)
 - ADR template, evaluation methodology, security policy
-- Per-app READMEs for catalog-web, mcp-server, catalog-cli
+- Per-app READMEs for catalog-web, mcp-server, and catalog-cli
+- `DESIGN.md` design system contract
+- `docs/system/` repository structure, overview, architecture, and technology stack
+- `docs/research/` market, competitor, risk, and governance research
 
 ### Changed
 
-- Upgraded category registry from 20 to 100 categories across 18 groups
 - Replaced Prettier/ESLint with Biome for unified formatting and linting
 
 ### Fixed
 
 - commitlint body line length (72 chars max) on all commit messages
 
-## [2.1.0] - 2026-12-01
-
-### Added
-
-- Expanded the canonical catalog to 107 records across all 9 categories, with 9 curated
-  collections, 6 engineering problem playbooks, and refreshed brand/SEO assets
-- `search_resources` now returns `total`, `returned`, and `has_more` pagination metadata plus
-  a hint when no records match
-- Shared query tokenizer that preserves technology symbols (`C++`, `C#`, `F#`, `.NET`,
-  `Node.js`, `react-router`)
-
-### Changed
-
-- Search ranking now ignores common English stopwords, raising the frozen retrieval
-  evaluation to Recall@5 1.00 and MRR 1.00 on the current 10-query set
-
-### Fixed
-
-- Search no longer returns unrelated catalog-order records when a query has no matches; the
-  CLI, MCP server, and local web API now return an empty result set
-- One-letter queries no longer match every document as a substring
-- The remote Streamable HTTP MCP server (`/api/mcp`) now returns the same discovery-card
-  payload and `total`/`returned`/`has_more` metadata as the offline stdio server; it
-  previously reported `total` equal to `returned` and omitted most card fields
-- Both MCP transports now read their advertised version from `package.json`, so the
-  `initialize` handshake no longer reports the stale `2.0.0`
-
-## [0.1.0] - 2026-11-30
-
-### Added
-
-- Initial project scaffolding
-- DESIGN.md design system contract
-- packages/catalog-schema/resource.schema.json
-- docs/system/ repository structure, overview, architecture, technology stack
-- docs/research/ market, competitor, risk, governance research
-- .serena project configuration
-
-[Unreleased]: https://github.com/lawand12-dev/ToolChain/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/lawand12-dev/ToolChain/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/lawand12-dev/ToolChain/releases/tag/v2.1.0
 [0.1.0]: https://github.com/lawand12-dev/ToolChain/releases/tag/v0.1.0

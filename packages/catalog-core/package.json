@@ -2,7 +2,7 @@
   "name": "@toolchain/catalog-core",
   "private": true,
   "description": "TypeScript query library: deterministic search, filtering, ranking, comparison, and compatibility.",
-  "version": "0.1.0",
+  "version": "2.1.0",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "files": [

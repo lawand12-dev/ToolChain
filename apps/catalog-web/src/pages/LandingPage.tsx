@@ -1,3 +1,4 @@
+import { MCP_TOOL_NAMES } from "@toolchain/catalog-core";
 import type { CatalogRecord } from "@toolchain/catalog-schema";
 import { Button } from "@toolchain/catalog-ui";
 import { useEffect, useMemo, useState } from "react";
@@ -348,7 +349,7 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
             { label: "Subcategories", value: totalSubcategories || 60 },
             { label: "Verified edges", value: totalVerifiedEdges || "..." },
             { label: "Reference stacks", value: collections.length || 9 },
-            { label: "Read-only MCP tools", value: 7 },
+            { label: "Read-only MCP tools", value: MCP_TOOL_NAMES.length },
           ].map((item) => (
             <div key={item.label} className="bg-[var(--color-surface)] px-4 py-3.5">
               <dt className="font-mono text-[11px] text-[var(--color-text-muted)]">{item.label}</dt>

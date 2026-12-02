@@ -2,7 +2,7 @@
   "name": "toolchain",
   "private": true,
   "description": "Evidence-first field guide to engineering tools.",
-  "version": "0.1.0",
+  "version": "2.1.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -23,11 +23,15 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "dev": "npm run build:catalog && npm run dev --workspace=@toolchain/catalog-web",
     "build": "npm run build:packages && npm run build:catalog && npm run build:apps",
     "build:packages": "node scripts/build-packages.mjs",
     "build:apps": "node scripts/build-web-public.mjs && npm run build --workspace=@toolchain/catalog-web && node scripts/prerender-seo.mjs && npm run build --workspace=@toolchain/mcp-server && npm run build --workspace=@toolchain/catalog-cli",
     "build:catalog": "npx tsx scripts/build-catalog.ts && npx tsx scripts/build-sqlite.mjs && node scripts/build-site-data.js && node scripts/build-static-site.js && node scripts/build-downloads.js && node scripts/build-llms-txt.js",
     "validate": "npx tsx scripts/build-catalog.ts && npx tsx scripts/validate-references.ts",
+    "check:config": "node scripts/check-vercel-config.mjs",
+    "verify:routes": "node scripts/verify-web-routes.mjs",
+    "audit": "npm audit --audit-level=high",
     "new-entry": "node scripts/new-entry.js",
     "catalog": "node apps/catalog-cli/dist/index.cjs",
     "commitlint": "commitlint --from HEAD~1 --to HEAD",
@@ -50,7 +54,7 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": "26.x"
+    "node": ">=22.12.0"
   },
   "overrides": {
     "fast-json-patch": "^3.1.1"

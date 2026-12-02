@@ -14,10 +14,19 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "26", cache: "npm" }
       - run: npm ci
+      - run: npm run check:config
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run validate
       - run: npm run build
+      - name: Web route smoke
+        run: |
+          npm run serve --workspace=@toolchain/catalog-web &
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npm run verify:routes -- --base http://127.0.0.1:4173 --skip-api
       - run: npx tsx scripts/eval-retrieval.ts
       - run: npx tsx scripts/benchmark-scenarios.ts
       # Ignore only build timestamps; all generated content must match.

@@ -24,10 +24,16 @@ Best for immediate setup across Claude Code, Cursor, Codex, OpenCode, and VS Cod
 4. `compare_resources(ids, dimensions?)`: compare 2 to 5 resources side by side without crowning a winner.
 5. `get_compatibility(id, target_id?, relation?)`: traverse verified outgoing and incoming compatibility edges.
 6. `get_collection(slug?)`: list or inspect curated reference stacks and workflow kits.
+7. `prepare_project_blueprint(description, requirements?, languages?, deployment?, constraints?)`: deterministic, zero-LLM stack preparation with trade-offs, version constraints, security notes, and compatible Skills/MCP servers.
+8. `get_playbook(slug?, query?)`: list or fetch engineering problem playbooks with pitfalls, patterns, templates, and verification checklists.
+9. `resolve_entity(query)`: resolve a name, alias, domain, PURL, GitHub repo, or legacy ID to a canonical resource without unsafe merging.
+10. `audit_project_manifest(filename?, content?, dependencies?, ecosystem?)`: audit a dependency manifest for EOL majors, SemVer mismatches, copyleft licenses, and stack conflicts; emits CycloneDX 1.6 SBOM components.
+
+Both transports also expose 3 prompts (`compare-candidates`, `audit-stack`, `prepare-project`) and 6 URI resource templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`, `toolchain://playbook/{slug}`, `toolchain://skill/catalog-research`).
 
 ## 2. Local offline stdio MCP (SQLite + FTS5)
 
-Best for air-gapped environments, zero network latency, and full URI Resource Templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`):
+Best for air-gapped environments, zero network latency, and full URI Resource Templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`, `toolchain://playbook/{slug}`, `toolchain://skill/catalog-research`):
 
 ```bash
 npm run build
