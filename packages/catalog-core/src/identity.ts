@@ -4,7 +4,7 @@
  * without ever silently merging ambiguous matches.
  */
 import type { CatalogRecord, RedirectsRegistry } from "@toolchain/catalog-schema";
-import { extractHostDomain } from "@toolchain/catalog-schema";
+import { extractHostDomain } from "@toolchain/catalog-schema/links";
 
 export type EntityMatchKind =
   | "canonical_id"
