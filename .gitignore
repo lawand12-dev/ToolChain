@@ -58,6 +58,7 @@ apps/catalog-web/public/llms.txt
 apps/catalog-web/public/llms-full.txt
 apps/catalog-web/public/opensearch.xml
 apps/catalog-web/public/server.json
+apps/catalog-web/public/.well-known/
 apps/catalog-web/public/brand/
 apps/catalog-web/public/favicon.ico
 apps/catalog-web/public/favicon-16x16.png
