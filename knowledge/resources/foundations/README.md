@@ -46,5 +46,6 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Nx](./monorepo-task-runners/nx.md) | `tech:nx` | `runtime_toolchain` | `24.1.0` | `MIT` | active (verified) | Extensible monorepo build system and task orchestrator with affected-graph analysis, content-hashed caching, code generators, and polyglot plugin support. |
 | [Turborepo](./monorepo-task-runners/turborepo.md) | `tech:turborepo` | `runtime_toolchain` | `2.11.9` | `MIT` | active (verified) | High-performance Rust build system and task orchestrator for JavaScript and TypeScript monorepos with content-hashed local and remote caching. |
 

@@ -40,6 +40,7 @@
     "tech:go",
     "tech:hono",
     "tech:infisical",
+    "tech:jest",
     "tech:jujutsu",
     "tech:kubernetes",
     "tech:langfuse",
@@ -49,11 +50,13 @@
     "tech:neo4j",
     "tech:nextjs",
     "tech:nodejs",
+    "tech:nx",
     "tech:ollama",
     "tech:opentelemetry",
     "tech:opentofu",
     "tech:osv-scanner",
     "tech:oxc",
+    "tech:pgvector",
     "tech:playwright",
     "tech:pnpm",
     "tech:postgresql",
@@ -79,10 +82,12 @@
     "tech:tanstack-router",
     "tech:tauri",
     "tech:temporal",
+    "tech:traefik",
     "tech:trivy",
     "tech:trpc",
     "tech:turborepo",
     "tech:typescript",
+    "tech:typesense",
     "tech:unsloth",
     "tech:uv",
     "tech:valkey",
@@ -126,6 +131,7 @@
     "tech:supabase",
     "tech:temporal",
     "tech:trpc",
+    "tech:typesense",
     "tech:vercel-ai-sdk",
     "tech:vllm"
   ],
@@ -145,6 +151,7 @@
     "tech:github-actions",
     "tech:gitleaks",
     "tech:mypy",
+    "tech:nx",
     "tech:semgrep",
     "tech:trivy"
   ],
@@ -157,6 +164,7 @@
     "mcp:microsoft-playwright",
     "resource:swe-bench",
     "tech:bruno",
+    "tech:jest",
     "tech:playwright",
     "tech:vitest"
   ],
@@ -182,10 +190,12 @@
     "tech:firecrawl",
     "tech:gemini-api",
     "tech:hono",
+    "tech:jest",
     "tech:langfuse",
     "tech:langgraph",
     "tech:nextjs",
     "tech:nodejs",
+    "tech:nx",
     "tech:openai-api",
     "tech:opentelemetry",
     "tech:oxc",
@@ -251,6 +261,7 @@
     "tech:esbuild",
     "tech:flutter",
     "tech:ghostty",
+    "tech:jest",
     "tech:jujutsu",
     "tech:ollama",
     "tech:opentofu",
@@ -278,9 +289,11 @@
     "tech:gitleaks",
     "tech:hashicorp-vault",
     "tech:infisical",
+    "tech:jest",
     "tech:jujutsu",
     "tech:mypy",
     "tech:nodejs",
+    "tech:nx",
     "tech:ollama",
     "tech:opentofu",
     "tech:osv-scanner",
@@ -415,6 +428,7 @@
     "tech:docker",
     "tech:kubernetes",
     "tech:osv-scanner",
+    "tech:traefik",
     "tech:trivy"
   ],
   "kubernetes": [
@@ -422,7 +436,8 @@
     "tech:hashicorp-vault",
     "tech:infisical",
     "tech:kubernetes",
-    "tech:prometheus"
+    "tech:prometheus",
+    "tech:traefik"
   ],
   "metrics": [
     "resource:opentelemetry-demo",
@@ -549,6 +564,7 @@
     "tech:memgraph",
     "tech:neo4j",
     "tech:ollama",
+    "tech:pgvector",
     "tech:postgresql",
     "tech:posthog",
     "tech:prometheus",
@@ -558,12 +574,15 @@
     "tech:sentry",
     "tech:supabase",
     "tech:temporal",
+    "tech:traefik",
+    "tech:typesense",
     "tech:valkey",
     "tech:vllm"
   ],
   "postgresql": [
     "tech:better-auth",
     "tech:drizzle-orm",
+    "tech:pgvector",
     "tech:postgresql",
     "tech:prisma",
     "tech:supabase"
@@ -605,7 +624,9 @@
     "tech:electron",
     "tech:esbuild",
     "tech:expo",
+    "tech:jest",
     "tech:nodejs",
+    "tech:nx",
     "tech:oxc",
     "tech:playwright",
     "tech:pnpm",
@@ -634,7 +655,8 @@
     "tech:vite"
   ],
   "reverse-proxy": [
-    "tech:caddy"
+    "tech:caddy",
+    "tech:traefik"
   ],
   "go": [
     "tech:caddy",
@@ -648,6 +670,7 @@
     "tech:osv-scanner",
     "tech:semgrep",
     "tech:temporal",
+    "tech:traefik",
     "tech:trivy"
   ],
   "debugging": [
@@ -674,6 +697,7 @@
     "tech:clickhouse",
     "tech:drizzle-orm",
     "tech:duckdb",
+    "tech:pgvector",
     "tech:postgresql",
     "tech:prisma",
     "tech:sqlite"
@@ -709,6 +733,7 @@
     "tech:memgraph",
     "tech:neo4j",
     "tech:openai-api",
+    "tech:pgvector",
     "tech:qdrant",
     "tech:qwen"
   ],
@@ -730,6 +755,7 @@
     "tech:duckdb",
     "tech:memgraph",
     "tech:neo4j",
+    "tech:pgvector",
     "tech:postgresql",
     "tech:sqlite"
   ],
@@ -791,13 +817,16 @@
   ],
   "full-text-search": [
     "tech:meilisearch",
-    "tech:ripgrep"
+    "tech:ripgrep",
+    "tech:typesense"
   ],
   "vector-search": [
     "tech:meilisearch",
     "tech:neo4j",
+    "tech:pgvector",
     "tech:qdrant",
-    "tech:redis"
+    "tech:redis",
+    "tech:typesense"
   ],
   "graph-database": [
     "tech:memgraph",
@@ -806,6 +835,11 @@
   "rsc": [
     "tech:nextjs",
     "tech:react"
+  ],
+  "monorepo": [
+    "tech:nx",
+    "tech:pnpm",
+    "tech:turborepo"
   ],
   "iac": [
     "tech:opentofu",
@@ -821,10 +855,6 @@
   "package-manager": [
     "tech:pnpm",
     "tech:uv"
-  ],
-  "monorepo": [
-    "tech:pnpm",
-    "tech:turborepo"
   ],
   "jsonb": [
     "tech:postgresql"

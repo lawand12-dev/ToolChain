@@ -31,6 +31,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [pgvector](./vector-databases/pgvector.md) | `tech:pgvector` | `database_engine` | `0.8.7` | `PostgreSQL` | active (verified) | Open-source PostgreSQL extension adding vector data types and HNSW/IVFFlat approximate nearest-neighbor indexes inside ACID SQL transactions. |
 | [Qdrant](./vector-databases/qdrant.md) | `tech:qdrant` | `database_engine` | `1.20.2` | `Apache-2.0` | active (verified) | Open-source Rust vector similarity search engine supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval. |
 
 ## Search Engines (`search-engines/`)
@@ -38,6 +39,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Meilisearch](./search-engines/meilisearch.md) | `tech:meilisearch` | `database_engine` | `1.56.1` | `MIT` | active (verified) | MIT-licensed Rust full-text and hybrid vector search engine delivering typo-tolerant, faceted, search-as-you-type queries out of the box. |
+| [Typesense](./search-engines/typesense.md) | `tech:typesense` | `database_engine` | `30.2` | `GPL-3.0-only` | active (verified) | Open-source C++ in-memory search engine delivering typo-tolerant instant search, faceting, geo-search, and hybrid vector search with Raft clustering. |
 
 ## Caching & Key-Value (`caching-kv/`)
 

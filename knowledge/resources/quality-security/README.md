@@ -10,6 +10,7 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Jest](./testing-frameworks/jest.md) | `tech:jest` | `developer_tool` | `30.5.2` | `MIT` | active (verified) | OpenJS Foundation JavaScript and TypeScript testing framework with isolated test sandboxes, built-in mocking, snapshot testing, and coverage reporting. |
 | [Vitest](./testing-frameworks/vitest.md) | `tech:vitest` | `developer_tool` | `5.1.2` | `MIT` | active (verified) | Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API. |
 
 ## Browser, E2E & Load Testing (`browser-e2e-testing/`)
