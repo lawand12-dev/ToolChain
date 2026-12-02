@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./kinds": "./src/kinds.ts",
     "./links": "./src/links.ts",
+    "./security": "./src/security.ts",
     "./types": "./src/types.ts",
     "./freshness": "./src/freshness.ts"
   },

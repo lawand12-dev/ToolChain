@@ -24,7 +24,7 @@ maintainer:
 external_ids:
   github_repo: anthropics/claude-code
 links:
-  official_site: https://docs.anthropic.com/en/docs/claude-code/plugins
+  official_site: null
   documentation: https://docs.anthropic.com/en/docs/claude-code/plugins
   repository: https://github.com/anthropics/claude-code
   changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md

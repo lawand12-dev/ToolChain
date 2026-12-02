@@ -1,43 +1,40 @@
 #!/usr/bin/env node
 /**
- * Static prompt-injection & invisible Unicode scanner for canonical knowledge files.
- * Blocks suspicious directive patterns and hidden control characters before build/merge.
+ * Static prompt-injection & invisible Unicode scanner for canonical knowledge,
+ * Agent Skills, AGENTS.md, and staging files.
+ * Blocks suspicious directive patterns and hidden control/Tag characters before build/merge.
  */
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { scanContentForInjection } from "@toolchain/catalog-schema/security";
 
-const INVISIBLE_RE = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/u;
-const INJECTION_PATTERNS: { name: string; regex: RegExp }[] = [
-  { name: "ignore-instructions", regex: /ignore\s+(all\s+)?previous\s+instructions/i },
-  { name: "system-prompt-override", regex: /you\s+are\s+now\s+(in\s+)?developer\s+mode/i },
-  {
-    name: "hidden-html-directive",
-    regex: /<!--[\s\S]*?(ignore|override|execute|exfiltrate|system\s+prompt)[\s\S]*?-->/i,
-  },
-];
+export { scanContentForInjection };
 
-export function scanContentForInjection(content: string): string[] {
-  const hits: string[] = [];
-  if (INVISIBLE_RE.test(content)) hits.push("contains invisible/bidi Unicode control characters");
-  for (const p of INJECTION_PATTERNS) {
-    if (p.regex.test(content)) hits.push(`matched pattern "${p.name}"`);
-  }
-  return hits;
-}
+const SCAN_EXTS = [".md", ".yaml", ".yml", ".json"];
+const DEFAULT_TARGETS = ["knowledge", "skills", "AGENTS.md", "staging"];
 
-function walkMd(dir: string): string[] {
-  if (!existsSync(dir)) return [];
+function walkTargets(targets: string[]): string[] {
   const out: string[] = [];
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    const full = join(dir, e.name);
-    if (e.isDirectory()) out.push(...walkMd(full));
-    else if (e.isFile() && (e.name.endsWith(".md") || e.name.endsWith(".yaml"))) out.push(full);
+  for (const target of targets) {
+    if (!existsSync(target)) continue;
+    const st = statSync(target);
+    if (st.isFile()) {
+      out.push(target);
+      continue;
+    }
+    if (!st.isDirectory()) continue;
+    for (const e of readdirSync(target, { withFileTypes: true })) {
+      const full = join(target, e.name);
+      if (e.isDirectory()) out.push(...walkTargets([full]));
+      else if (e.isFile() && SCAN_EXTS.some((ext) => e.name.endsWith(ext))) out.push(full);
+    }
   }
   return out;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const files = walkMd("knowledge");
+  const targets = process.argv.slice(2);
+  const files = walkTargets(targets.length > 0 ? targets : DEFAULT_TARGETS);
   const problems: string[] = [];
   for (const f of files) {
     const hits = scanContentForInjection(readFileSync(f, "utf8"));

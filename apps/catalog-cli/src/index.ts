@@ -28,6 +28,7 @@ import {
   listTaxonomy as storeListTaxonomy,
 } from "@toolchain/catalog-store-sqlite";
 import { Command } from "commander";
+import pkg from "../package.json";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, saveChoice } from "./choices";
 
@@ -52,11 +53,15 @@ function out(text: string): void {
   process.stdout.write(`${text}\n`);
 }
 
+const CLI_VERSION: string = pkg.version;
+
 const program = new Command();
 program
   .name("catalog")
-  .description("ToolChain v2.0.0: evidence-first engineering knowledge & project preparation CLI")
-  .version("2.0.0");
+  .description(
+    `ToolChain v${CLI_VERSION}: evidence-first engineering knowledge & project preparation CLI`,
+  )
+  .version(CLI_VERSION);
 
 program
   .command("search")

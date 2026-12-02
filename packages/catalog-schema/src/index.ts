@@ -1,6 +1,7 @@
 export * from "./freshness.js";
 export * from "./kinds.js";
 export * from "./links.js";
+export * from "./security.js";
 export * from "./types.js";
 export type { ValidationResult } from "./validate.js";
 export {

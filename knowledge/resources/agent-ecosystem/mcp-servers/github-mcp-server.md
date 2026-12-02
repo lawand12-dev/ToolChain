@@ -23,8 +23,8 @@ external_ids:
   github_repo: "github/github-mcp-server"
   mcp_registry_name: "io.github.github/github-mcp-server"
 links:
-  official_site: "https://github.com/github/github-mcp-server"
-  documentation: "https://github.com/github/github-mcp-server#readme"
+  official_site: null
+  documentation: null
   repository: "https://github.com/github/github-mcp-server"
   changelog: "https://github.com/github/github-mcp-server/releases"
   security_advisories: "https://github.com/github/github-mcp-server/security/advisories"

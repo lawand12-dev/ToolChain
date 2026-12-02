@@ -1,5 +1,6 @@
 /**
- * Pure version-diff and PURL helpers for automated weekly freshness & advisory checks.
+ * Pure version-diff, PURL, upstream registry URL, and staging report helpers
+ * for automated weekly freshness, advisory, scorecard, and link-health checks.
  * Produces unverified observations for staging/ review; never mutates canonical records.
  */
 
@@ -11,15 +12,27 @@ export type ParsedPurl = {
 
 export type ReleaseChangeKind = "major" | "minor" | "patch" | "same" | "changed";
 
+export type FreshnessSource =
+  | "npm"
+  | "pypi"
+  | "cargo"
+  | "golang"
+  | "github"
+  | "osv"
+  | "scorecard"
+  | "link_health";
+
 export type FreshnessDiff = {
   resource_id: string;
   name: string;
-  source: "npm" | "pypi" | "github" | "osv";
+  source: FreshnessSource;
   source_url: string;
   recorded_version: string | null;
   observed_version: string | null;
   change_kind: ReleaseChangeKind;
   advisories: string[];
+  impact_summary?: string | null;
+  scorecard_score?: number | null;
 };
 
 const PURL_ECOSYSTEMS: Record<
@@ -47,6 +60,40 @@ export function parsePurl(purl: string | null | undefined): ParsedPurl | null {
     return { ...mapped, name: decodeURIComponent(rawName) };
   } catch {
     return { ...mapped, name: rawName };
+  }
+}
+
+/** Escape uppercase letters per Go module proxy encoding (!a for A). */
+export function encodeGoModulePath(modulePath: string): string {
+  return modulePath.replace(/[A-Z]/g, (ch) => `!${ch.toLowerCase()}`);
+}
+
+/** Build the primary upstream registry API URL for a parsed PURL. */
+export function buildRegistryEndpoint(purl: ParsedPurl): {
+  source: "npm" | "pypi" | "cargo" | "golang";
+  url: string;
+} {
+  switch (purl.ecosystem) {
+    case "npm":
+      return {
+        source: "npm",
+        url: `https://registry.npmjs.org/${encodeURIComponent(purl.name)}/latest`,
+      };
+    case "pypi":
+      return {
+        source: "pypi",
+        url: `https://pypi.org/pypi/${encodeURIComponent(purl.name)}/json`,
+      };
+    case "cargo":
+      return {
+        source: "cargo",
+        url: `https://crates.io/api/v1/crates/${encodeURIComponent(purl.name)}`,
+      };
+    case "golang":
+      return {
+        source: "golang",
+        url: `https://proxy.golang.org/${encodeGoModulePath(purl.name)}/@latest`,
+      };
   }
 }
 
@@ -90,22 +137,23 @@ export function buildStagingMarkdownReport(diffs: FreshnessDiff[], observedAt: s
   const lines = [
     `# Weekly Upstream Freshness & Advisory Report (${observedAt})`,
     "",
-    "Automated unverified observations collected from npm, PyPI, GitHub Releases, and OSV.dev.",
+    "Automated unverified observations collected from npm, PyPI, crates.io, Go proxy, GitHub Releases, OSV.dev, and optional OpenSSF Scorecard / link-health probes.",
     "Review and verify primary sources before updating any canonical record in `knowledge/resources/`.",
     "",
   ];
   if (diffs.length === 0) {
-    lines.push("No new major/minor releases or OSV advisories detected.", "");
+    lines.push("No new major/minor releases, OSV advisories, or link failures detected.", "");
     return lines.join("\n");
   }
   lines.push(
-    "| Resource | Change | Recorded | Observed | Advisories | Source |",
-    "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    "| Resource | Change | Recorded | Observed | Advisories | Downstream impact | Source |",
+    "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
   );
   for (const d of diffs) {
     const adv = d.advisories.length > 0 ? d.advisories.join(", ") : "none";
+    const impact = d.impact_summary?.trim() ? d.impact_summary : "none";
     lines.push(
-      `| \`${d.resource_id}\` (${d.name}) | \`${d.change_kind}\` | \`${d.recorded_version ?? "unknown"}\` | \`${d.observed_version ?? "n/a"}\` | ${adv} | ${d.source_url} |`,
+      `| \`${d.resource_id}\` (${d.name}) | \`${d.change_kind}\` | \`${d.recorded_version ?? "unknown"}\` | \`${d.observed_version ?? "n/a"}\` | ${adv} | ${impact} | ${d.source_url} |`,
     );
   }
   lines.push("");

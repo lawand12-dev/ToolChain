@@ -23,8 +23,8 @@ maintainer:
 external_ids:
   github_repo: samber/cc-skills-caveman
 links:
-  official_site: https://github.com/samber/cc-skills-caveman
-  documentation: https://github.com/samber/cc-skills-caveman#readme
+  official_site: null
+  documentation: null
   repository: https://github.com/samber/cc-skills-caveman
 license:
   spdx: MIT

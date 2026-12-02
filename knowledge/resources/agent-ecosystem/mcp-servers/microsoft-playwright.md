@@ -18,7 +18,7 @@ external_ids:
   github_repo: "microsoft/playwright-mcp"
 links:
   official_site: "https://playwright.dev"
-  documentation: "https://github.com/microsoft/playwright-mcp#readme"
+  documentation: null
   repository: "https://github.com/microsoft/playwright-mcp"
   changelog: "https://github.com/microsoft/playwright-mcp/releases"
   security_advisories: "https://github.com/microsoft/playwright-mcp/security/advisories"

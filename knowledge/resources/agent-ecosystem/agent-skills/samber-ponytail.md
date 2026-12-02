@@ -23,8 +23,8 @@ maintainer:
 external_ids:
   github_repo: samber/cc-skills-ponytail
 links:
-  official_site: https://github.com/samber/cc-skills-ponytail
-  documentation: https://github.com/samber/cc-skills-ponytail#readme
+  official_site: null
+  documentation: null
   repository: https://github.com/samber/cc-skills-ponytail
 license:
   spdx: MIT

@@ -24,7 +24,7 @@ external_ids:
   github_repo: agentsmd/agents.md
 links:
   official_site: https://agents.md
-  documentation: https://agents.md
+  documentation: null
   repository: https://github.com/agentsmd/agents.md
   changelog: https://github.com/agentsmd/agents.md/commits/main
   pricing: null

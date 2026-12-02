@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildRegistryEndpoint,
   buildStagingMarkdownReport,
   classifyReleaseDiff,
+  encodeGoModulePath,
   normalizeVersionTag,
   parsePurl,
 } from "./freshness";
 
 describe("freshness helpers", () => {
-  it("parses npm, scoped npm, pypi, and cargo PURLs", () => {
+  it("parses npm, scoped npm, pypi, cargo, and golang PURLs", () => {
     expect(parsePurl("pkg:npm/%40clerk/nextjs")).toEqual({
       ecosystem: "npm",
       osvEcosystem: "npm",
@@ -23,8 +25,47 @@ describe("freshness helpers", () => {
       osvEcosystem: "crates.io",
       name: "jj-cli",
     });
+    expect(parsePurl("pkg:golang/github.com/caddyserver/caddy/v2")).toEqual({
+      ecosystem: "golang",
+      osvEcosystem: "Go",
+      name: "github.com/caddyserver/caddy/v2",
+    });
     expect(parsePurl("pkg:unknown/foo")).toBeNull();
     expect(parsePurl(null)).toBeNull();
+  });
+
+  it("builds registry endpoints for npm, pypi, cargo, and golang", () => {
+    expect(
+      buildRegistryEndpoint({ ecosystem: "npm", osvEcosystem: "npm", name: "@clerk/nextjs" }),
+    ).toEqual({
+      source: "npm",
+      url: "https://registry.npmjs.org/%40clerk%2Fnextjs/latest",
+    });
+    expect(
+      buildRegistryEndpoint({ ecosystem: "pypi", osvEcosystem: "PyPI", name: "fastapi" }),
+    ).toEqual({
+      source: "pypi",
+      url: "https://pypi.org/pypi/fastapi/json",
+    });
+    expect(
+      buildRegistryEndpoint({ ecosystem: "cargo", osvEcosystem: "crates.io", name: "ripgrep" }),
+    ).toEqual({
+      source: "cargo",
+      url: "https://crates.io/api/v1/crates/ripgrep",
+    });
+    expect(encodeGoModulePath("github.com/BurntSushi/ripgrep")).toBe(
+      "github.com/!burnt!sushi/ripgrep",
+    );
+    expect(
+      buildRegistryEndpoint({
+        ecosystem: "golang",
+        osvEcosystem: "Go",
+        name: "github.com/BurntSushi/ripgrep",
+      }),
+    ).toEqual({
+      source: "golang",
+      url: "https://proxy.golang.org/github.com/!burnt!sushi/ripgrep/@latest",
+    });
   });
 
   it("normalizes release tags and classifies semver diffs", () => {
@@ -40,7 +81,7 @@ describe("freshness helpers", () => {
     expect(classifyReleaseDiff("evergreen", "2026-Q4")).toBe("changed");
   });
 
-  it("renders markdown report for empty and non-empty diffs", () => {
+  it("renders markdown report for empty and non-empty diffs with impact summary", () => {
     expect(buildStagingMarkdownReport([], "2026-12-01")).toContain("No new major/minor");
     const md = buildStagingMarkdownReport(
       [
@@ -53,11 +94,13 @@ describe("freshness helpers", () => {
           observed_version: "59.0.0",
           change_kind: "major",
           advisories: ["GHSA-1234"],
+          impact_summary: "3 resources, 1 collection",
         },
       ],
       "2026-12-01",
     );
     expect(md).toContain("tech:expo");
     expect(md).toContain("GHSA-1234");
+    expect(md).toContain("3 resources, 1 collection");
   });
 });
