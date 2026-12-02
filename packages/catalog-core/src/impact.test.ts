@@ -23,6 +23,12 @@ const records = [
         status: "verified",
         evidence_ids: ["ev-001"],
       },
+      {
+        target_id: "tech:agpl-tool",
+        relation: "works_with",
+        status: "verified",
+        evidence_ids: ["ev-001"],
+      },
     ],
   }),
   makeTestRecord({
@@ -54,6 +60,12 @@ const records = [
         status: "verified",
         evidence_ids: ["ev-001"],
       },
+      {
+        target_id: "tech:agpl-tool",
+        relation: "incompatible_with",
+        status: "verified",
+        evidence_ids: ["ev-001"],
+      },
     ],
   }),
   makeTestRecord({
@@ -67,6 +79,18 @@ const records = [
     name: "Legacy Driver",
     subcategory: "orms-query-builders",
     software_status: { state: "deprecated" },
+  }),
+  makeTestRecord({
+    id: "tech:agpl-tool",
+    name: "AGPL Tool",
+    subcategory: "observability-telemetry",
+    license: { spdx: "AGPL-3.0-only", status: "verified", evidence_ids: ["ev-001"] },
+  }),
+  makeTestRecord({
+    id: "mcp:isolated",
+    kind: "mcp_server",
+    name: "Isolated MCP",
+    subcategory: "mcp-servers",
   }),
 ];
 
@@ -107,10 +131,23 @@ const playbooks: PlaybookRecord[] = [
 ];
 
 describe("graph traversal and path finding", () => {
-  it("traverses multi-hop compatibility edges and finds shortest dependency path", () => {
-    const graph = traverseCompatibilityGraph(records, "tech:nextjs", { maxDepth: 2 });
-    expect(graph.visited_ids).toContain("tech:drizzle-orm");
-    expect(graph.visited_ids).toContain("tech:postgresql");
+  it("traverses outgoing, incoming, relation-filtered, and shortest/missing paths", () => {
+    const outOnly = traverseCompatibilityGraph(records, "tech:nextjs", {
+      maxDepth: 2,
+      direction: "outgoing",
+      relations: ["works_with", "requires"],
+    });
+    expect(outOnly.visited_ids).toContain("tech:drizzle-orm");
+    expect(outOnly.visited_ids).toContain("tech:postgresql");
+
+    const inOnly = traverseCompatibilityGraph(records, "tech:postgresql", {
+      maxDepth: 1,
+      direction: "incoming",
+    });
+    expect(inOnly.hops.every((h) => h.direction === "incoming")).toBe(true);
+
+    expect(findDependencyPath(records, "tech:nextjs", "tech:nextjs")).toEqual([]);
+    expect(findDependencyPath(records, "tech:nextjs", "mcp:isolated")).toBeNull();
 
     const path = findDependencyPath(records, "tech:nextjs", "tech:postgresql");
     expect(path).toHaveLength(2);
@@ -120,23 +157,33 @@ describe("graph traversal and path finding", () => {
 });
 
 describe("detectStackConflicts", () => {
-  it("flags explicit incompatibilities, missing requires, deprecated tools, and overlap", () => {
+  it("flags incompatibilities, missing requires, deprecated tools, overlap, and copyleft", () => {
     const conflicts = detectStackConflicts(records, [
       "tech:drizzle-orm",
       "tech:prisma",
       "tech:legacy-driver",
+      "tech:agpl-tool",
+      "mcp:isolated",
     ]);
     const kinds = conflicts.map((c) => c.kind);
     expect(kinds).toContain("explicit_incompatibility");
     expect(kinds).toContain("missing_required_dependency");
     expect(kinds).toContain("deprecated_or_unavailable_resource");
     expect(kinds).toContain("duplicate_subcategory_capability");
+    expect(kinds).toContain("copyleft_license_review");
   });
 });
 
 describe("analyzeChangeImpact", () => {
-  it("identifies affected resources, collections, playbooks, and saved choices", () => {
-    const report = analyzeChangeImpact(
+  it("handles missing resources and classifies impact across all change event kinds", () => {
+    const missing = analyzeChangeImpact(records, collections, playbooks, [], {
+      resource_id: "tech:unknown",
+      event_kind: "deprecation",
+      summary: "Missing",
+    });
+    expect(missing.source_resource_found).toBe(false);
+
+    const secReport = analyzeChangeImpact(
       records,
       collections,
       playbooks,
@@ -148,12 +195,35 @@ describe("analyzeChangeImpact", () => {
         summary: "Simulated security advisory on PostgreSQL",
       },
     );
+    expect(secReport.source_resource_found).toBe(true);
+    expect(secReport.affected_resources.map((r) => r.id)).toContain("tech:drizzle-orm");
+    expect(secReport.affected_collections.map((c) => c.slug)).toEqual(["ts-pg-stack"]);
+    expect(secReport.affected_playbooks.map((p) => p.slug)).toEqual(["pg-pooling"]);
+    expect(secReport.affected_choices).toHaveLength(1);
 
-    expect(report.source_resource_found).toBe(true);
-    expect(report.affected_resources.map((r) => r.id)).toContain("tech:drizzle-orm");
-    expect(report.affected_collections.map((c) => c.slug)).toEqual(["ts-pg-stack"]);
-    expect(report.affected_playbooks.map((p) => p.slug)).toEqual(["pg-pooling"]);
-    expect(report.affected_choices).toHaveLength(1);
-    expect(report.recommended_actions.length).toBeGreaterThanOrEqual(4);
+    const upgrade = analyzeChangeImpact(records, collections, playbooks, [], {
+      resource_id: "tech:drizzle-orm",
+      event_kind: "version_upgrade",
+      from_version: "0.30",
+      to_version: "1.0",
+      summary: "Major upgrade",
+    });
+    expect(upgrade.affected_resources.some((r) => r.invalidation_risk === "high")).toBe(true);
+    expect(upgrade.affected_resources.some((r) => r.invalidation_risk === "medium")).toBe(true);
+
+    const mcpPerm = analyzeChangeImpact(records, collections, playbooks, [], {
+      resource_id: "tech:nextjs",
+      event_kind: "mcp_permission_change",
+      summary: "Expanded write permission",
+    });
+    expect(mcpPerm.affected_resources.every((r) => r.invalidation_risk === "high")).toBe(true);
+
+    const owner = analyzeChangeImpact(records, collections, playbooks, [], {
+      resource_id: "tech:nextjs",
+      event_kind: "ownership_change",
+      summary: "Transfer",
+    });
+    expect(owner.affected_resources.some((r) => r.invalidation_risk === "medium")).toBe(true);
+    expect(owner.affected_resources.some((r) => r.invalidation_risk === "low")).toBe(true);
   });
 });

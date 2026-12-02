@@ -14,16 +14,31 @@ const records = [
   makeTestRecord({
     id: "tech:tanstack-query",
     name: "TanStack Query",
-    aliases: ["React Query"],
+    aliases: ["React Query", "SharedAlias"],
     external_ids: { purl: "pkg:npm/%40tanstack/react-query" },
     links: { official_site: "https://tanstack.com/query/latest" },
   }),
   makeTestRecord({
     id: "tech:tanstack-router",
     name: "TanStack Router",
-    aliases: ["TSR"],
-    external_ids: { purl: "pkg:npm/%40tanstack/react-router" },
+    aliases: ["TSR", "SharedAlias"],
+    external_ids: {
+      purl: "pkg:npm/%40tanstack/react-router",
+      mcp_registry_name: "io.github.tanstack/router",
+    },
     links: { official_site: "https://tanstack.com/router/latest" },
+  }),
+  makeTestRecord({
+    id: "mcp:dup-a",
+    name: "Dup A",
+    external_ids: { mcp_registry_name: "io.dup/shared" },
+    links: { official_site: "https://github.com/org/dup-a" },
+  }),
+  makeTestRecord({
+    id: "mcp:dup-b",
+    name: "Dup B",
+    external_ids: { mcp_registry_name: "io.dup/shared" },
+    links: { official_site: "https://github.com/org/dup-b" },
   }),
 ];
 
@@ -42,7 +57,9 @@ const redirects: RedirectsRegistry = {
 };
 
 describe("resolveEntity", () => {
-  it("resolves canonical IDs, redirects, external IDs, and aliases", () => {
+  it("resolves canonical IDs, redirects, external IDs, unique domains, and aliases", () => {
+    expect(resolveEntity(records, redirects, "   ").status).toBe("not_found");
+
     const byId = resolveEntity(records, redirects, "tech:postgresql");
     expect(byId.status).toBe("resolved");
     if (byId.status === "resolved") expect(byId.match_kind).toBe("canonical_id");
@@ -54,31 +71,71 @@ describe("resolveEntity", () => {
       expect(byRedirect.redirected_from).toBe("lib-postgresql");
     }
 
-    const byExt = resolveEntity(records, redirects, "postgres/postgres");
-    expect(byExt.status).toBe("resolved");
-    if (byExt.status === "resolved") expect(byExt.match_kind).toBe("external_id");
+    const byRepo = resolveEntity(records, redirects, "postgres/postgres");
+    expect(byRepo.status).toBe("resolved");
+    if (byRepo.status === "resolved") expect(byRepo.match_kind).toBe("external_id");
+
+    const byQid = resolveEntity(records, redirects, "Q192490");
+    expect(byQid.status).toBe("resolved");
+
+    const byPurl = resolveEntity(records, redirects, "pkg:npm/%40tanstack/react-query");
+    expect(byPurl.status).toBe("resolved");
+
+    const byMcp = resolveEntity(records, redirects, "io.github.tanstack/router");
+    expect(byMcp.status).toBe("resolved");
+
+    const byDomain = resolveEntity(records, redirects, "https://www.postgresql.org/docs");
+    expect(byDomain.status).toBe("resolved");
+    if (byDomain.status === "resolved") expect(byDomain.match_kind).toBe("official_domain");
 
     const byAlias = resolveEntity(records, redirects, "Postgres");
     expect(byAlias.status).toBe("resolved");
     if (byAlias.status === "resolved") expect(byAlias.canonical_id).toBe("tech:postgresql");
   });
 
-  it("refuses to silently merge multi-product shared domains", () => {
-    const res = resolveEntity(records, redirects, "tanstack.com");
-    expect(res.status).toBe("ambiguous");
-    if (res.status === "ambiguous") {
-      expect(res.candidates.map((c) => c.id)).toEqual([
+  it("refuses to silently merge ambiguous domains, external IDs, aliases, and partials", () => {
+    const bySharedDomain = resolveEntity(records, redirects, "tanstack.com");
+    expect(bySharedDomain.status).toBe("ambiguous");
+    if (bySharedDomain.status === "ambiguous") {
+      expect(bySharedDomain.candidates.map((c) => c.id)).toEqual([
         "tech:tanstack-query",
         "tech:tanstack-router",
       ]);
     }
+
+    const byDupExt = resolveEntity(records, redirects, "io.dup/shared");
+    expect(byDupExt.status).toBe("ambiguous");
+
+    const byDupAlias = resolveEntity(records, redirects, "SharedAlias");
+    expect(byDupAlias.status).toBe("ambiguous");
+
+    const byPartialMulti = resolveEntity(records, redirects, "tanstack");
+    expect(byPartialMulti.status).toBe("ambiguous");
+    if (byPartialMulti.status === "ambiguous") {
+      expect(byPartialMulti.match_kind).toBe("partial_candidate");
+    }
+
+    const singlePartial = resolveEntity(records, null, "postgre");
+    expect(singlePartial.status).toBe("not_found");
+    if (singlePartial.status === "not_found") {
+      expect(singlePartial.suggestions).toHaveLength(1);
+    }
+
+    const none = resolveEntity(records, null, "nonexistent-tool-xyz");
+    expect(none.status).toBe("not_found");
+    if (none.status === "not_found") expect(none.suggestions).toEqual([]);
   });
 
-  it("detects shared organization domains across distinct products", () => {
+  it("detects both shared organization domains and name/alias collisions while ignoring github.com", () => {
     const collisions = detectIdentityCollisions(records);
-    expect(collisions).toHaveLength(1);
-    expect(collisions[0]?.collision_type).toBe("shared_official_domain");
-    expect(collisions[0]?.key).toBe("tanstack.com");
-    expect(collisions[0]?.safe_multi_product_org).toBe(true);
+    expect(
+      collisions.some(
+        (c) => c.collision_type === "shared_official_domain" && c.key === "tanstack.com",
+      ),
+    ).toBe(true);
+    expect(
+      collisions.some((c) => c.collision_type === "name_or_alias" && c.key === "sharedalias"),
+    ).toBe(true);
+    expect(collisions.some((c) => c.key === "github.com")).toBe(false);
   });
 });

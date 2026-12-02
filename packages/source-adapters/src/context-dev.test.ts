@@ -6,7 +6,9 @@ import {
 } from "./context-dev.js";
 
 describe("context-dev adapter", () => {
-  it("detects brand title mismatch, placeholder phones, and address inconsistencies", () => {
+  it("detects missing brand, title mismatch, placeholder phones, and address inconsistencies", () => {
+    expect(detectContextDevAnomalies({}, "Next.js")).toEqual(["missing_brand_payload"]);
+
     const anomalies = detectContextDevAnomalies(
       {
         brand: {
@@ -23,9 +25,25 @@ describe("context-dev adapter", () => {
     );
     expect(anomalies.some((a) => a.startsWith("placeholder_phone_detected"))).toBe(true);
     expect(anomalies.some((a) => a.startsWith("address_country_state_mismatch"))).toBe(true);
+
+    const londonMismatch = detectContextDevAnomalies(
+      {
+        brand: {
+          domain: "pydantic.dev",
+          title: "Pydantic",
+          address: { city: "London", country_code: "US", state_code: "CA" },
+        },
+      },
+      "PydanticAI",
+    );
+    expect(londonMismatch).toEqual(["address_city_country_mismatch: city=London, country=US"]);
   });
 
-  it("prefers square HTTPS icon marks over wide wordmarks", () => {
+  it("handles empty, non-HTTPS, SVG icon, and wordmark fallback logo selection", () => {
+    expect(selectBestIcon(undefined)).toBeNull();
+    expect(selectBestIcon([])).toBeNull();
+    expect(selectBestIcon([{ url: "http://insecure.example/logo.png", type: "icon" }])).toBeNull();
+
     const chosen = selectBestIcon([
       {
         url: "https://media.brand.dev/wordmark.svg",
@@ -39,11 +57,22 @@ describe("context-dev adapter", () => {
         mode: "has_opaque_background",
         resolution: { width: 180, height: 180, aspect_ratio: 1 },
       },
+      {
+        url: "https://media.brand.dev/icon.svg",
+        type: "icon",
+        mode: "dark",
+        resolution: { width: 256, height: 256 },
+      },
     ]);
-    expect(chosen?.url).toBe("https://media.brand.dev/icon.png");
+    expect(chosen?.url).toBe("https://media.brand.dev/icon.svg");
+
+    const logoOnly = selectBestIcon([
+      { url: "https://media.brand.dev/only-logo.svg", type: "logo", mode: "dark" },
+    ]);
+    expect(logoOnly?.url).toBe("https://media.brand.dev/only-logo.svg");
   });
 
-  it("produces untrusted staging observations with full provenance and never auto-verifies", () => {
+  it("produces untrusted staging observations across dark, opaque, light, logo, and missing-asset cases", () => {
     const out = extractContextDevBrandAsset(
       "tech:nextjs",
       "Next.js",
@@ -68,7 +97,50 @@ describe("context-dev adapter", () => {
     expect(out.observation.verification).toBe("unknown");
     expect(out.observation.confidence).toBe("low");
     expect(out.asset?.verification_status).toBe("extracted_pending_review");
+    expect(out.asset?.mode).toBe("light");
     expect(out.asset?.context_dev_request_id).toBe("ce3f3e4f-65f6-460b-af03-63dd57dcb5ca");
     expect(out.anomalies).toHaveLength(1);
+
+    const darkLogo = extractContextDevBrandAsset(
+      "tech:sqlite",
+      "SQLite",
+      {
+        brand: {
+          domain: "sqlite.org",
+          title: "SQLite",
+          logos: [{ url: "https://media.brand.dev/sqlite.svg", mode: "dark", type: "logo" }],
+        },
+      },
+      "2026-12-02",
+    );
+    expect(darkLogo.asset?.mode).toBe("dark");
+    expect(darkLogo.asset?.asset_type).toBe("logo");
+    expect(darkLogo.anomalies).toEqual([]);
+
+    const opaque = extractContextDevBrandAsset(
+      "tech:ts",
+      "TypeScript",
+      {
+        brand: {
+          domain: "typescriptlang.org",
+          title: "TypeScript",
+          logos: [
+            {
+              url: "https://media.brand.dev/ts.png",
+              mode: "has_opaque_background",
+              type: "icon",
+              resolution: { width: 512, height: 512 },
+            },
+          ],
+        },
+      },
+      "2026-12-02",
+    );
+    expect(opaque.asset?.mode).toBe("opaque");
+    expect(opaque.asset?.resolution).toEqual({ width: 512, height: 512 });
+
+    const missing = extractContextDevBrandAsset("tech:none", "None", {}, "2026-12-02");
+    expect(missing.asset).toBeNull();
+    expect(missing.observation.source_url).toBe("https://www.context.dev");
   });
 });
