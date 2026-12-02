@@ -10,7 +10,7 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: "26", cache: "npm" }
       - run: npm ci
@@ -38,7 +38,7 @@ jobs:
   mcp-smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: "26", cache: "npm" }
       - run: npm ci
