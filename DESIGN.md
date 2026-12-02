@@ -67,3 +67,8 @@ Derived from `toolchain-logo.png` and synced to `apps/catalog-web/public/` on bu
 - High-contrast `:focus-visible` outlines in both dark and light modes; `Escape` closes all modals and drawers.
 - Every data view provides explicit loading, empty, and error states with next actions.
 - Zero em dashes, zero fabricated metrics, zero decorative emoji, zero hover-only evidence.
+
+## Related design docs
+
+- [`docs/design/README.md`](docs/design/README.md): rules (foundations, components, accessibility, content, motion, checklist) and external reference research.
+- [`packages/catalog-ui/tokens.css`](packages/catalog-ui/tokens.css): semantic token source of truth.

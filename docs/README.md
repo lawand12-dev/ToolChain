@@ -15,10 +15,10 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 - [`guides/mcp-and-agent-serving.md`](guides/mcp-and-agent-serving.md): connecting Claude Code, Cursor, Codex, OpenCode, VS Code, CLI, and offline SQLite caches.
 - [`guides/open-source-best-practices.md`](guides/open-source-best-practices.md): cataloging, evidence verification, and open-source maintenance standards.
 
-## Design reference
+## Design
 
-- [`design/README.md`](design/README.md): best-practice reference distilled from Vercel Geist, Linear, and Supabase (typography, icons, color/theming, layout/spacing/surfaces).
-- [`../DESIGN.md`](../DESIGN.md): ToolChain project visual system contract (canonical).
+- [`../DESIGN.md`](../DESIGN.md): canonical ToolChain visual system contract (tokens, brand, core rules).
+- [`design/README.md`](design/README.md): design docs hub - project-specific rules (foundations, components, accessibility, content, motion, checklist) plus external reference research.
 
 ## Architecture and system specification
 
