@@ -1,3 +1,4 @@
+import { MCP_TOOL_NAMES } from "@toolchain/catalog-core";
 import { Button } from "@toolchain/catalog-ui";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -8,7 +9,7 @@ const SNIPPETS: Record<TabId, { label: string; title: string; note: string; code
   "remote-mcp": {
     label: "Remote MCP",
     title: "Zero-install Streamable HTTP MCP (toolchain.run)",
-    note: "Paste into Claude Code, Cursor, Codex, OpenCode, or VS Code MCP config. Read-only endpoint serving all 7 progressive catalog and blueprint tools.",
+    note: `Paste into Claude Code, Cursor, Codex, OpenCode, or VS Code MCP config. Read-only endpoint serving all ${MCP_TOOL_NAMES.length} catalog and blueprint tools.`,
     code: `{
   "mcpServers": {
     "toolchain": {
@@ -97,9 +98,8 @@ export function ConnectAgentSection() {
             Connect your coding agent, terminal, or local SQLite snapshot
           </h2>
           <p className="mt-1 max-w-[68ch] text-sm text-[var(--color-text-muted)]">
-            Your existing coding agent handles reasoning and editing. ToolChain serves 8 read-only
-            MCP tools: list_taxonomy, search_resources, get_resource, compare_resources,
-            get_compatibility, get_collection, prepare_project_blueprint, and get_playbook.
+            Your existing coding agent handles reasoning and editing. ToolChain serves{" "}
+            {MCP_TOOL_NAMES.length} read-only MCP tools: {MCP_TOOL_NAMES.join(", ")}.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
