@@ -93,6 +93,18 @@ Before every commit, verify:
   history before review.
 - Never commit to `main` directly without a PR review.
 
+## Documentation structure
+
+When making significant changes, update the matching docs:
+
+- `docs/releases/` - per-version release records (every shipped version); keep `CHANGELOG.md` in sync.
+- `docs/plans/` - active execution plans; move completed/superseded plans to `docs/plans/archive/`.
+- `docs/rfcs/` - proposals before accepted decisions.
+- `docs/adr/` - accepted architecture/boundary decisions.
+- `docs/runbooks/` - repeatable maintainer procedures (release, deploy, freshness, rollback).
+- `docs/postmortems/` - incidents/regressions and preventive actions.
+- `docs/metrics/` - benchmark/catalog-growth snapshots over time.
+
 ## Enforcement
 
 - Local: `npm run commitlint` lints the latest commit.

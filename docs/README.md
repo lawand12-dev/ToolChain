@@ -30,12 +30,24 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 ## Plans and roadmap
 
+- [`plans/README.md`](plans/README.md): plan conventions, active plan index, and template.
 - [`plans/ROADMAP.md`](plans/ROADMAP.md): active v2.1.0 roadmap, competitor gap analysis, and serving strategy.
-- [`plans/archive/pre-coding-product-blueprint.md`](plans/archive/pre-coding-product-blueprint.md): historical v1 pre-coding blueprint (archived).
-- [`plans/archive/repo-first-public-launch-plan.md`](plans/archive/repo-first-public-launch-plan.md): historical v1 launch plan (archived).
+- [`plans/TEMPLATE.md`](plans/TEMPLATE.md): template for new execution plans.
+- [`plans/archive/`](plans/archive/): historical/superseded plans.
 
-## Decisions, research, and evaluations
+## Releases, proposals, and decisions
 
-- [`adr/`](adr/): architecture decision records (ADRs) for system boundary changes.
-- [`research/`](research/): market, competitor, schema, freshness, and governance research notes (including [`research/engineering-intelligence-research.md`](research/engineering-intelligence-research.md)).
+- [`releases/`](releases/): per-version release records (save every version) alongside root [`../CHANGELOG.md`](../CHANGELOG.md).
+- [`rfcs/`](rfcs/): proposals/design RFCs before decisions are accepted.
+- [`adr/`](adr/): architecture decision records (ADRs) for accepted system boundary changes.
+
+## Operations, metrics, and evaluations
+
+- [`runbooks/`](runbooks/): maintainer runbooks for release, deploy, freshness review, and rollback.
+- [`postmortems/`](postmortems/): incident/regression postmortems and preventive actions.
+- [`metrics/`](metrics/): benchmark and catalog-growth snapshots over time.
 - [`evals/README.md`](evals/README.md): frozen evaluation query set and judgment methodology.
+
+## Research
+
+- [`research/`](research/): market, competitor, schema, freshness, and governance research notes (including [`research/engineering-intelligence-research.md`](research/engineering-intelligence-research.md)).

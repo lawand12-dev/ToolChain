@@ -1,0 +1,22 @@
+# docs/plans/
+
+Execution plans and roadmap tracking for ToolChain.
+
+## Structure
+
+- [`ROADMAP.md`](ROADMAP.md) - active roadmap and milestones.
+- [`archive/`](archive/) - historical/superseded plans kept for context.
+- `TEMPLATE.md` - template for new plan documents.
+
+## Convention
+
+- Use plans for execution: scope, milestones, tasks, risks, and verification.
+- Use [`../rfcs/`](../rfcs/) for proposals still under discussion.
+- Use [`../adr/`](../adr/) for accepted boundary decisions.
+- When a plan is completed or superseded, move it to `archive/` and note the outcome.
+
+## Active plans
+
+| Plan                     | Status | Notes                  |
+| ------------------------ | ------ | ---------------------- |
+| [ROADMAP.md](ROADMAP.md) | Active | Current v2.1.0 roadmap |
