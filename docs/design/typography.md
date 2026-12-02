@@ -31,6 +31,16 @@
 - **Inline code:** Inline `<code>` has shared border/background/foreground defaults; it inherits surrounding weight/line-height and scales relative to surrounding text (e.g. 16px text -> 14px code, minimum `0.75rem`).
 - **Do not break code blocks:** Custom code displays can opt out with `data-code-style="plain"`; syntax-highlighting/code blocks keep their own styles.
 
+## Live capture evidence (Craft Anything, 2026-12-02)
+
+| Site     | Primary fonts          | Mono/code fonts | Common sizes (px)                  | Common weights          |
+| -------- | ---------------------- | --------------- | ---------------------------------- | ----------------------- |
+| Vercel   | GeistSans (+ fallback) | Geist Mono      | 14, 16, 24, 56, 13, 11, 64, 12     | 400, 500, 450, 600      |
+| Linear   | Inter Variable         | Berkeley Mono   | 12, 14, 13, 15, 10, 18, 48, 16, 24 | 400, 510, 500, 590, 300 |
+| Supabase | Inter, Manrope         | Source Code Pro | 14, 13, 12, 15, 16, 34, 22, 46     | 450, 500, 600           |
+
+**Observed patterns:** all three use a sans + mono pairing; body/UI clusters around 13–16px; heavier weights are used sparingly for emphasis/labels.
+
 ## Best-practice checklist
 
 - [ ] Define a **type scale** with named roles (display, heading, body, label, caption, mono).

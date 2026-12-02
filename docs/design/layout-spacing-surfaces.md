@@ -24,6 +24,16 @@
 - **Fragment/atom layering:** Compose complex UI from atoms -> fragments -> patterns to keep consistency.
 - **Spacing discipline:** Use a consistent spacing scale (4px base is common) for padding/gaps/margins.
 
+## Live capture evidence (Craft Anything, 2026-12-02)
+
+| Site     | Spacing signals                          | Radius signals                     | Surface/shadow signals                                                  |
+| -------- | ---------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------- |
+| Vercel   | frequent `2,4,6,8,12,16,24,32,40px`      | `4,6,8,20px`, pill `9999px`        | subtle 1px border-like shadows, translucent dark overlays               |
+| Linear   | frequent `2,4,6,8,10,12,14,16,24,32px`   | `4,6,8,12,16px`, pill/circle       | dark layered surfaces, inset/overlay shadows, low-contrast borders      |
+| Supabase | frequent `4,8,12,16,20,24,32,40,64,96px` | `5.33,8,10.67,16px`, pill `9999px` | light layered surfaces, soft elevation, subtle 1px inset/border shadows |
+
+**Observed patterns:** 4px-derived spacing rhythm; pill radius for chips/buttons; borders/shadows are subtle and used to separate layers, not decorate.
+
 ## Best-practice checklist
 
 - [ ] Use a **4px spacing base** (or project equivalent) and expose spacing tokens.

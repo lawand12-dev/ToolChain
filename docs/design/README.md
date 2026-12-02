@@ -12,7 +12,17 @@ Reference notes distilled from Vercel Geist, Linear, and Supabase design systems
 | Linear       | https://linear.app/brand                                                                                                              | Brand guidelines + Context.dev search highlights; Linear’s full internal product design system is not fully public. |
 | Supabase     | https://supabase.com/design-system, https://supabase.com/design-system/docs/icons, https://supabase.com/design-system/docs/typography | Official Supabase design system docs fetched via `webfetch`.                                                        |
 
-Research method: Context.dev `web-search` (request IDs: `d6d7cfe2-8020-45f2-ae3c-30e37f3b8c50`, `fc6b6491-1d8b-4cab-a2e5-d2681c6472ec`, `f0fbf7fa-1a8f-46d5-b4b5-a4710e747eb3`) plus direct page fetches. Craft Anything MCP browser inspection was attempted for `vercel.com` but returned `consent_required` in this session; no browser capture was produced.
+Research method: Context.dev `web-search` (request IDs: `d6d7cfe2-8020-45f2-ae3c-30e37f3b8c50`, `fc6b6491-1d8b-4cab-a2e5-d2681c6472ec`, `f0fbf7fa-1a8f-46d5-b4b5-a4710e747eb3`) plus direct page fetches. Craft Anything MCP browser capture (`web_site_open` + `web_site_capture`, `--allow-run`) was later used to capture live design tokens from `vercel.com`, `linear.app`, and `supabase.com` (desktop/mobile widths, `max_height: 8000`).
+
+## Live capture highlights (Craft Anything)
+
+| Site                      | Fonts observed                  | Key text colors                                        | Key radii                                     | Key spacing values                    |
+| ------------------------- | ------------------------------- | ------------------------------------------------------ | --------------------------------------------- | ------------------------------------- |
+| Vercel (`vercel.com`)     | GeistSans, Geist Mono           | `#171717`, `#4d4d4d`, `#666666`, `#8f8f8f`             | `6px`, `8px`, `20px`, `9999px`                | `2,4,6,8,12,16,24,32,40px` (4px base) |
+| Linear (`linear.app`)     | Inter Variable, Berkeley Mono   | `#f7f8f8/#e2e4e7/#d0d6e0`, `#8a8f98/#62666d` (dark UI) | `4px`, `6px`, `8px`, `12px`, `16px`, `9999px` | `2,4,6,8,10,12,14,16,24,32px`         |
+| Supabase (`supabase.com`) | Inter, Source Code Pro, Manrope | `#030303`, `#696969`, `#525252`, brand greens/purples  | `5.33px`, `8px`, `10.67px`, `16px`, `9999px`  | `4,8,12,16,20,24,32,40,64,96px`       |
+
+_Captures are point-in-time observations of public homepages; use them as evidence, not immutable spec._
 
 ## Files
 

@@ -31,6 +31,16 @@
 - **Brand/primary balance:** `text-primary` is readable on app surfaces; brighter brand fills are used for focus rings/selected controls where appropriate.
 - **Tokenized usage:** Prefer semantic Tailwind/token classes over raw color values.
 
+## Live capture evidence (Craft Anything, 2026-12-02)
+
+| Site     | Background signals                                     | Text/foreground signals                    | Accent/status signals                                                     |
+| -------- | ------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------- |
+| Vercel   | `#ffffff`, `#fafafa`, `#171717`                        | `#171717`, `#4d4d4d`, `#666666`, `#8f8f8f` | blue/amber/green/teal/purple/pink/red scale tokens present                |
+| Linear   | `#08090a`, `#0f1011`, `#161718`, subtle white overlays | `#f7f8f8`, `#e2e4e7`, `#8a8f98`, `#62666d` | blue/green/red/yellow/orange/indigo/teal tokens present                   |
+| Supabase | `#fdfdfd`, `#ffffff`, subtle black overlays            | `#030303`, `#696969`, `#525252`, `#a0a0a0` | green brand (`#0e7e4e/#3fcf8e`), amber/crimson/indigo/violet scale tokens |
+
+**Observed patterns:** neutral foundation dominates; accents are semantic/restrained; dark and light systems both rely on layered surfaces and muted text tiers.
+
 ## Best-practice checklist
 
 - [ ] Define **semantic color roles** (bg, fg, muted, border, accent, danger, success, warning).
