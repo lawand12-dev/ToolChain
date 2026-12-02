@@ -3,11 +3,15 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import type { ChangeEventKind } from "@toolchain/catalog-core";
 import {
+  analyzeChangeImpact,
   checkVersionStatus,
   compareResources,
+  detectStackConflicts,
   formatBlueprintMarkdown,
   prepareProjectBlueprint,
+  resolveEntity,
 } from "@toolchain/catalog-core";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import {
@@ -490,6 +494,114 @@ program
   .action((id: string) => {
     removeChoice(id);
     out(`removed ${id}`);
+  });
+
+program
+  .command("resolve")
+  .description("Resolve a name, alias, domain, PURL, or legacy ID to its canonical resource")
+  .argument("<query...>")
+  .action((query: string[]) => {
+    const c = db();
+    const records = allRecords(c);
+    const redirectRows = c.db
+      .prepare("SELECT from_id, from_path, to_id, to_path, type, moved_at, reason FROM redirects")
+      .all() as {
+      from_id?: string;
+      from_path?: string;
+      to_id: string;
+      to_path: string;
+      type: "path_move" | "id_alias" | "merge";
+      moved_at: string;
+      reason: string;
+    }[];
+    c.db.close();
+    const res = resolveEntity(
+      records,
+      { schema_version: "1.0.0", redirects: redirectRows },
+      query.join(" "),
+    );
+    const payload =
+      res.status === "resolved"
+        ? {
+            status: res.status,
+            query: res.query,
+            canonical_id: res.canonical_id,
+            match_kind: res.match_kind,
+            redirected_from: res.redirected_from,
+            confidence: res.confidence,
+            name: res.record.name,
+            kind: res.record.kind,
+            official_site: res.record.links.official_site ?? null,
+            repository: res.record.links.repository ?? null,
+            documentation: res.record.links.documentation ?? null,
+            maintainer: res.record.maintainer ?? null,
+            icon_url: res.record._icon_url ?? null,
+          }
+        : res;
+    out(JSON.stringify(payload, null, 2));
+  });
+
+program
+  .command("impact")
+  .description(
+    "Analyze downstream resources, edges, stacks, playbooks, and choices affected by a change",
+  )
+  .argument("<id>")
+  .option(
+    "--event <kind>",
+    "Change event: version_upgrade | security_advisory | deprecation | ownership_change | license_change | mcp_permission_change",
+    "version_upgrade",
+  )
+  .option("--from <ver>", "Previous version")
+  .option("--to <ver>", "New or target version")
+  .option("--advisory <id>", "Advisory ID (e.g. GHSA-... or CVE-...)")
+  .option(
+    "--summary <text>",
+    "Short description of the change",
+    "Simulated engineering change event",
+  )
+  .action(
+    (
+      id: string,
+      opts: { event: string; from?: string; to?: string; advisory?: string; summary: string },
+    ) => {
+      const c = db();
+      const { canonicalId } = resolveRedirectId(c, id);
+      const records = allRecords(c);
+      const collections = storeListCollections(c);
+      const playbooks = storeListPlaybooks(c);
+      c.db.close();
+      const choices = loadChoices().map((ch) => ({
+        id: ch.id,
+        resource_id: ch.resource_id,
+        project: ch.project,
+      }));
+      const report = analyzeChangeImpact(records, collections, playbooks, choices, {
+        resource_id: canonicalId,
+        event_kind: opts.event as ChangeEventKind,
+        from_version: opts.from ?? null,
+        to_version: opts.to ?? null,
+        advisory_id: opts.advisory ?? null,
+        summary: opts.summary,
+      });
+      out(JSON.stringify(report, null, 2));
+    },
+  );
+
+program
+  .command("conflicts")
+  .description(
+    "Detect incompatibilities, missing dependencies, overlap, and lifecycle risks in a stack",
+  )
+  .argument("<ids...>")
+  .action((ids: string[]) => {
+    const c = db();
+    const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
+    const conflicts = detectStackConflicts(allRecords(c), resolved);
+    c.db.close();
+    out(
+      JSON.stringify({ stack_ids: resolved, conflict_count: conflicts.length, conflicts }, null, 2),
+    );
   });
 
 program.parseAsync(process.argv).catch((e) => {

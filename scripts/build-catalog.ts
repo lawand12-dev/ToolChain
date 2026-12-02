@@ -23,6 +23,7 @@ import type {
 } from "@toolchain/catalog-schema";
 import {
   normalizeV2Record,
+  validateBrandAssets,
   validateCollection,
   validatePlaybook,
   validateRedirects,
@@ -444,15 +445,17 @@ function main(): void {
     }
   }
 
-  const brandIcons: Record<string, { url: string; mode: "light" | "dark" | "opaque" }> = existsSync(
-    BRAND_ICONS_FILE,
-  )
-    ? ((
-        JSON.parse(readFileSync(BRAND_ICONS_FILE, "utf8")) as {
-          icons?: Record<string, { url: string; mode: "light" | "dark" | "opaque" }>;
-        }
-      ).icons ?? {})
-    : {};
+  let brandIcons: Record<string, { url: string; mode: "light" | "dark" | "opaque" }> = {};
+  if (existsSync(BRAND_ICONS_FILE)) {
+    const rawBrand = JSON.parse(readFileSync(BRAND_ICONS_FILE, "utf8")) as {
+      icons?: Record<string, { url: string; mode: "light" | "dark" | "opaque" }>;
+    };
+    const brandVal = validateBrandAssets(rawBrand);
+    if (!brandVal.valid) {
+      throw new Error(`Invalid brand-icons.json: ${JSON.stringify(brandVal.errors)}`);
+    }
+    brandIcons = rawBrand.icons ?? {};
+  }
 
   const resourceFiles = walkResourceFiles(RESOURCES_DIR);
   const outRecords: CatalogRecord[] = [];

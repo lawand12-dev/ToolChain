@@ -459,3 +459,40 @@ export type PlaybookRecord = PlaybookManifest & {
   body: string;
   path: string;
 };
+
+export type BrandAssetResolution = {
+  width: number;
+  height: number;
+  aspect_ratio?: number;
+};
+
+export type BrandAssetEntry = {
+  url: string;
+  mode: "light" | "dark" | "opaque";
+  asset_type?: "icon" | "logo" | "favicon" | "org_logo" | "repo_avatar" | "screenshot";
+  source_domain?: string;
+  source_url?: string;
+  source_provider?: string;
+  source_organization?: string | null;
+  source_classification?:
+    | "official_primary"
+    | "official_domain_extracted"
+    | "community_supplied"
+    | "unverified";
+  verification_status?: "verified" | "extracted_pending_review" | "unverified" | "disputed";
+  resolution?: BrandAssetResolution;
+  retrieved_at?: string;
+  verified_at?: string | null;
+  attribution?: string | null;
+  license_notes?: string | null;
+  context_dev_request_id?: string | null;
+  observed_brand_title?: string | null;
+  anomalies?: string[];
+};
+
+export type BrandAssetsRegistry = {
+  schema_version: "1.0.0" | "1.1.0";
+  source: string;
+  verified_at: string;
+  icons: Record<string, BrandAssetEntry>;
+};

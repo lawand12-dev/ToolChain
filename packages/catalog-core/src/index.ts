@@ -9,6 +9,28 @@ export { formatBlueprintMarkdown, prepareProjectBlueprint } from "./blueprint.js
 export { compareResources } from "./compare.js";
 export { recordEdges } from "./edges.js";
 export { filterResources } from "./filter.js";
+export type {
+  EntityMatchKind,
+  EntityResolutionCandidate,
+  EntityResolutionResult,
+  IdentityCollision,
+} from "./identity.js";
+export { detectIdentityCollisions, resolveEntity } from "./identity.js";
+export type {
+  ChangeEvent,
+  ChangeEventKind,
+  ChangeImpactReport,
+  GraphHop,
+  GraphTraversalResult,
+  LocalChoiceRef,
+  StackConflict,
+} from "./impact.js";
+export {
+  analyzeChangeImpact,
+  detectStackConflicts,
+  findDependencyPath,
+  traverseCompatibilityGraph,
+} from "./impact.js";
 export { makeTestRecord } from "./make-test-record.js";
 export { applyFiltersAndRank, rankResources } from "./rank.js";
 export type { CatalogSearchResult } from "./search.js";
