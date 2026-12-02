@@ -2,7 +2,7 @@
   "name": "@toolchain/catalog-store-sqlite",
   "private": true,
   "description": "SQLite/FTS5 database build + read/query adapter for the catalog (Node node:sqlite).",
-  "version": "0.1.0",
+  "version": "2.1.0",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "files": [

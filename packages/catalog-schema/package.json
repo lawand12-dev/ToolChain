@@ -2,7 +2,7 @@
   "name": "@toolchain/catalog-schema",
   "private": true,
   "description": "JSON Schema, TypeScript types, and validation for catalog resource profiles.",
-  "version": "0.1.0",
+  "version": "2.1.0",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "exports": {

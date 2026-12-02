@@ -8,6 +8,7 @@
 import { createHash } from "node:crypto";
 import { completable } from "@modelcontextprotocol/sdk/server/completable.js";
 import { type McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES } from "@toolchain/catalog-core";
 import { canonicalJson } from "@toolchain/catalog-schema/security";
 import { z } from "zod";
 import type { CatalogSource } from "./source";
@@ -24,6 +25,8 @@ import {
   searchResources,
 } from "./tools";
 
+export { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES };
+
 const READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,
   idempotentHint: true,
@@ -35,30 +38,6 @@ export const MCP_CACHE_HINTS = {
   ttlMs: 300_000,
   cacheScope: "public" as const,
 };
-
-export const MCP_TOOL_NAMES = [
-  "list_taxonomy",
-  "search_resources",
-  "get_resource",
-  "compare_resources",
-  "get_compatibility",
-  "get_collection",
-  "prepare_project_blueprint",
-  "get_playbook",
-  "resolve_entity",
-  "audit_project_manifest",
-] as const;
-
-export const MCP_PROMPT_NAMES = ["audit-stack", "prepare-project", "compare-candidates"] as const;
-
-export const MCP_URI_TEMPLATES = [
-  "toolchain://taxonomy",
-  "toolchain://resource/{id}",
-  "toolchain://resource/{id}/section/{section}",
-  "toolchain://collection/{slug}",
-  "toolchain://playbook/{slug}",
-  "toolchain://skill/catalog-research",
-] as const;
 
 /** Deterministic SHA-256 fingerprint of the read-only MCP tool catalog contract (rug-pull check). */
 export function computeToolCatalogFingerprint(): string {
