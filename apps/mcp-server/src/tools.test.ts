@@ -222,14 +222,26 @@ describe("mcp tools v2", () => {
     expect(out.missing_ids).toEqual(["missing"]);
   });
 
-  it("get_compatibility returns outgoing and incoming edges", () => {
+  it("get_compatibility returns edges, multi-hop traversal, shortest path, and change impact", () => {
     const out = getCompatibilityTool(source, "tech:beta");
     expect(out.found).toBe(true);
-    if (out.found) {
+    if (out.found && "edges" in out && out.edges) {
       expect(
         out.edges.some((e) => e.direction === "incoming" && e.source_id === "tech:alpha"),
       ).toBe(true);
     }
+    const trav = getCompatibilityTool(source, "tech:alpha", { depth: 2 });
+    expect(
+      trav.found &&
+        "traversal" in trav &&
+        Boolean(trav.traversal?.visited_ids.includes("tech:beta")),
+    ).toBe(true);
+    const path = getCompatibilityTool(source, "tech:alpha", { pathTo: "tech:beta" });
+    expect(path.found && "path_found" in path && path.path_found).toBe(true);
+    const imp = getCompatibilityTool(source, "tech:alpha", {
+      impactEvent: { event_kind: "security_advisory", advisory_id: "GHSA-test" },
+    });
+    expect(imp.found && "impact" in imp && Boolean(imp.impact?.source_resource_found)).toBe(true);
   });
 
   it("get_collection lists and hydrates curated collections", () => {

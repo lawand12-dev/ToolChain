@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-02T08:08:43.489Z",
+  "generated_at": "2026-12-02T08:58:42.843Z",
   "schema_version": "2.0.0",
-  "total_resources": 107,
+  "total_resources": 112,
   "items": [
     {
       "id": "mcp:github-mcp-server",
@@ -1109,6 +1109,28 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:jest",
+      "name": "Jest",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/jest.md",
+      "tags": [
+        "open-source",
+        "testing",
+        "javascript",
+        "typescript",
+        "cli-first",
+        "local-first"
+      ],
+      "summary": "OpenJS Foundation JavaScript and TypeScript testing framework with isolated test sandboxes, built-in mocking, snapshot testing, and coverage reporting.",
+      "latest_stable": "30.5.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-02"
+    },
+    {
       "id": "tech:jujutsu",
       "name": "Jujutsu (jj)",
       "kind": "developer_tool",
@@ -1328,6 +1350,28 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:nx",
+      "name": "Nx",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "monorepo-task-runners",
+      "path": "knowledge/resources/foundations/monorepo-task-runners/nx.md",
+      "tags": [
+        "open-source",
+        "monorepo",
+        "typescript",
+        "javascript",
+        "cli-first",
+        "ci-cd"
+      ],
+      "summary": "Extensible monorepo build system and task orchestrator with affected-graph analysis, content-hashed caching, code generators, and polyglot plugin support.",
+      "latest_stable": "24.1.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-02"
+    },
+    {
       "id": "tech:ollama",
       "name": "Ollama",
       "kind": "developer_tool",
@@ -1463,6 +1507,29 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:pgvector",
+      "name": "pgvector",
+      "kind": "database_engine",
+      "primary_category": "data-systems",
+      "subcategory": "vector-databases",
+      "path": "knowledge/resources/data-systems/vector-databases/pgvector.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "postgresql",
+        "sql",
+        "acid",
+        "vector-search",
+        "rag"
+      ],
+      "summary": "Open-source PostgreSQL extension adding vector data types and HNSW/IVFFlat approximate nearest-neighbor indexes inside ACID SQL transactions.",
+      "latest_stable": "0.8.7",
+      "license_spdx": "PostgreSQL",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-02"
     },
     {
       "id": "tech:playwright",
@@ -2071,6 +2138,28 @@
       "last_verified_at": "2026-12-01"
     },
     {
+      "id": "tech:traefik",
+      "name": "Traefik Proxy",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "networking-edge",
+      "path": "knowledge/resources/infrastructure-ops/networking-edge/traefik.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "reverse-proxy",
+        "go",
+        "containers",
+        "kubernetes"
+      ],
+      "summary": "Cloud-native Go reverse proxy, ingress controller, and edge router with dynamic Docker/Kubernetes service discovery, automatic ACME TLS, and HTTP/3.",
+      "latest_stable": "3.8.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-02"
+    },
+    {
       "id": "tech:trivy",
       "name": "Trivy",
       "kind": "developer_tool",
@@ -2159,6 +2248,27 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-01"
+    },
+    {
+      "id": "tech:typesense",
+      "name": "Typesense",
+      "kind": "database_engine",
+      "primary_category": "data-systems",
+      "subcategory": "search-engines",
+      "path": "knowledge/resources/data-systems/search-engines/typesense.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "full-text-search",
+        "vector-search",
+        "api-first"
+      ],
+      "summary": "Open-source C++ in-memory search engine delivering typo-tolerant instant search, faceting, geo-search, and hybrid vector search with Raft clustering.",
+      "latest_stable": "30.2",
+      "license_spdx": "GPL-3.0-only",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-02"
     },
     {
       "id": "tech:unsloth",

@@ -23,19 +23,19 @@ ToolChain is a knowledge and preparation layer, not a coding agent:
 
 ## Current release status (`v2.1.0`)
 
-| Area                       | State                                                                                                                                          |
-| :------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| Canonical records          | **107** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/)                                                           |
-| Controlled taxonomy        | **9** top-level categories, **60** subcategories ([`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml))                  |
-| Curated reference stacks   | **9** hydrated reference stacks and workflow kits ([`knowledge/collections/`](knowledge/collections/))                                         |
-| Engineering playbooks      | **6** problem playbooks ([`knowledge/problems/`](knowledge/problems/)) with pitfalls, patterns, and verification checklists                    |
-| Tracked version snapshots  | **5** major-version delta files ([`knowledge/versions/`](knowledge/versions/)) covering React Router v6/v7, Next.js 14/15, and Tailwind CSS v3 |
-| Resource schemas           | **12** schema-differentiated kinds ([`knowledge/schemas/kinds/`](knowledge/schemas/kinds/)) validated with JSON Schema Draft 2020-12 + Ajv     |
-| MCP surface                | **8** read-only tools over Streamable HTTP (`/api/mcp`) and offline stdio (`apps/mcp-server`) + 5 URI templates                                |
-| Project preparation engine | Deterministic zero-LLM blueprint engine across Web (`/prepare`), MCP (`prepare_project_blueprint`), and CLI (`catalog prepare`)                |
-| Compiled artifacts         | `generated/catalog.sqlite` (SQLite + FTS5 + redirects + collections + version snapshots), `generated/catalog.json`, 8 JSON indexes, `llms.txt` |
+| Area                        | State                                                                                                                                                                 |
+| :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Canonical records           | **112** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/) with **106** verified `context.dev` brand logos                                  |
+| Controlled taxonomy         | **9** top-level categories, **60** subcategories ([`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml))                                         |
+| Curated reference stacks    | **9** hydrated reference stacks and workflow kits ([`knowledge/collections/`](knowledge/collections/))                                                                |
+| Engineering playbooks       | **6** problem playbooks ([`knowledge/problems/`](knowledge/problems/)) with pitfalls, patterns, and verification checklists                                           |
+| Tracked version snapshots   | **8** major-version delta files ([`knowledge/versions/`](knowledge/versions/)) covering React 18, Prisma 6, TypeScript 5, React Router 6/7, Next.js 14/15, Tailwind 3 |
+| Resource schemas            | **12** schema-differentiated kinds ([`knowledge/schemas/kinds/`](knowledge/schemas/kinds/)) validated with JSON Schema Draft 2020-12 + Ajv                            |
+| MCP surface                 | **10** read-only tools, **3** reusable prompts, argument completions, and **6** URI templates (including Skills-over-MCP) over Streamable HTTP + stdio                |
+| Project preparation & audit | Deterministic zero-LLM blueprint + starter kit (`AGENTS.md`, `.mcp.json`, ADR) & repo manifest auditor across Web (`/prepare`), MCP, and CLI                          |
+| Compiled artifacts          | `generated/catalog.sqlite` (SQLite + FTS5 + normalized graph + brand assets), `generated/catalog.json`, 8 JSON indexes, `llms.txt`, `llms-full.txt`, SVG badges       |
 
-See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 107 records.
+See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 112 records.
 
 ## Serving surfaces, one compiled catalog
 

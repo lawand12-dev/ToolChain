@@ -885,7 +885,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:traefik",
+        "target_id": "tech:caddy",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Traefik's Docker/Kubernetes dynamic discovery and Gateway API focus against Caddy's minimal single-node Caddyfile ergonomics.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:chrome-devtools": {
     "outgoing": [
@@ -1263,6 +1276,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:traefik",
+        "target_id": "tech:docker",
+        "relation": "integrates_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Reads container routing labels dynamically via the Docker provider.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -2193,6 +2218,33 @@
       }
     ]
   },
+  "tech:jest": {
+    "outgoing": [
+      {
+        "target_id": "tech:vitest",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Jest's standalone CommonJS/React Native maturity against Vitest's native Vite and ESM speed.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": ">=29",
+        "target_version_range": ">=18",
+        "conditions": "Pair with React Testing Library and jest-environment-jsdom for component unit tests.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:jujutsu": {
     "outgoing": [
       {
@@ -2277,6 +2329,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Discovers pods, nodes, and endpoints automatically via Kubernetes service discovery.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:traefik",
+        "target_id": "tech:kubernetes",
+        "relation": "integrates_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Supports Kubernetes Ingress, IngressRoute CRD, and Kubernetes Gateway API.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -2459,7 +2523,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:typesense",
+        "target_id": "tech:meilisearch",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Typesense's in-memory C++ + Raft clustering (GPL-3.0) against Meilisearch's LMDB disk-backed Rust engine (MIT).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:memgraph": {
     "outgoing": [
@@ -2816,6 +2893,33 @@
       }
     ]
   },
+  "tech:nx": {
+    "outgoing": [
+      {
+        "target_id": "tech:turborepo",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Nx's full plugin/generator/boundary platform against Turborepo's minimal task-caching wrapper.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:pnpm",
+        "relation": "works_with",
+        "source_version_range": ">=18",
+        "target_version_range": ">=9",
+        "conditions": "Integrates directly with pnpm workspace protocols and lockfiles.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:ollama": {
     "outgoing": [],
     "incoming": [
@@ -3148,6 +3252,44 @@
     ],
     "incoming": []
   },
+  "tech:pgvector": {
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "requires",
+        "source_version_range": ">=0.8.0",
+        "target_version_range": ">=15",
+        "conditions": "Runs as a native PostgreSQL C extension; latest mainline dropped PostgreSQL 13 and 14.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:qdrant",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare pgvector's single-database SQL + ACID simplicity against Qdrant's dedicated distributed Rust vector engine.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:supabase",
+        "relation": "works_with",
+        "source_version_range": ">=0.7",
+        "target_version_range": null,
+        "conditions": "Pre-installed extension on managed Supabase PostgreSQL instances.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:playwright": {
     "outgoing": [
       {
@@ -3246,6 +3388,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:nx",
+        "target_id": "tech:pnpm",
+        "relation": "works_with",
+        "source_version_range": ">=18",
+        "target_version_range": ">=9",
+        "conditions": "Integrates directly with pnpm workspace protocols and lockfiles.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -3361,6 +3515,18 @@
         ]
       },
       {
+        "source_id": "tech:pgvector",
+        "target_id": "tech:postgresql",
+        "relation": "requires",
+        "source_version_range": ">=0.8.0",
+        "target_version_range": ">=15",
+        "conditions": "Runs as a native PostgreSQL C extension; latest mainline dropped PostgreSQL 13 and 14.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:prisma",
         "target_id": "tech:postgresql",
         "relation": "works_with",
@@ -3430,6 +3596,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:typesense",
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": ">=14",
+        "conditions": "Commonly synchronized from PostgreSQL primary OLTP tables via change streams or background workers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -3827,6 +4005,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:pgvector",
+        "target_id": "tech:qdrant",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare pgvector's single-database SQL + ACID simplicity against Qdrant's dedicated distributed Rust vector engine.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
   },
@@ -3948,6 +4138,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Expo builds on React and React Native.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:jest",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": ">=29",
+        "target_version_range": ">=18",
+        "conditions": "Pair with React Testing Library and jest-environment-jsdom for component unit tests.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -4547,6 +4749,18 @@
         ]
       },
       {
+        "source_id": "tech:pgvector",
+        "target_id": "tech:supabase",
+        "relation": "works_with",
+        "source_version_range": ">=0.7",
+        "target_version_range": null,
+        "conditions": "Pre-installed extension on managed Supabase PostgreSQL instances.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:postgresql",
         "target_id": "tech:supabase",
         "relation": "integrates_with",
@@ -4873,6 +5087,44 @@
     ],
     "incoming": []
   },
+  "tech:traefik": {
+    "outgoing": [
+      {
+        "target_id": "tech:caddy",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Traefik's Docker/Kubernetes dynamic discovery and Gateway API focus against Caddy's minimal single-node Caddyfile ergonomics.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "integrates_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Reads container routing labels dynamically via the Docker provider.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "integrates_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Supports Kubernetes Ingress, IngressRoute CRD, and Kubernetes Gateway API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:trivy": {
     "outgoing": [
       {
@@ -5037,6 +5289,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:nx",
+        "target_id": "tech:turborepo",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Nx's full plugin/generator/boundary platform against Turborepo's minimal task-caching wrapper.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:pnpm",
         "target_id": "tech:turborepo",
         "relation": "works_with",
@@ -5196,6 +5460,33 @@
         ]
       }
     ]
+  },
+  "tech:typesense": {
+    "outgoing": [
+      {
+        "target_id": "tech:meilisearch",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Typesense's in-memory C++ + Raft clustering (GPL-3.0) against Meilisearch's LMDB disk-backed Rust engine (MIT).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": ">=14",
+        "conditions": "Commonly synchronized from PostgreSQL primary OLTP tables via change streams or background workers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:unsloth": {
     "outgoing": [
@@ -5637,6 +5928,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:jest",
+        "target_id": "tech:vitest",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Jest's standalone CommonJS/React Native maturity against Vitest's native Vite and ESM speed.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:nextjs",
         "target_id": "tech:vitest",

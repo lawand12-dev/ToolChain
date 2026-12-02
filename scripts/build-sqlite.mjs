@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import {
   FTS_POPULATE_SQL,
+  insertsForBrandAssets,
   insertsForCollections,
   insertsForPlaybooks,
   insertsForRecord,
@@ -63,6 +64,11 @@ if (existsSync("knowledge/collections")) {
 if (existsSync("generated/indexes/playbooks.json")) {
   const pbs = JSON.parse(readFileSync("generated/indexes/playbooks.json", "utf8"));
   stmts.push(...insertsForPlaybooks(pbs));
+}
+
+if (existsSync("knowledge/brand-icons.json")) {
+  const brand = JSON.parse(readFileSync("knowledge/brand-icons.json", "utf8"));
+  stmts.push(...insertsForBrandAssets(brand));
 }
 
 db.exec("BEGIN");

@@ -1,0 +1,164 @@
+---
+schema_version: 2.0.0
+id: tech:nx
+record_revision: 1
+kind: runtime_toolchain
+name: Nx
+aliases:
+  - nrwl-nx
+summary: Extensible monorepo build system and task orchestrator with affected-graph analysis, content-hashed caching, code generators, and polyglot plugin support.
+primary_category: foundations
+subcategory: monorepo-task-runners
+tags:
+  - open-source
+  - monorepo
+  - typescript
+  - javascript
+  - cli-first
+  - ci-cd
+maintainer:
+  name: Nx (Nrwl)
+  type: company
+  url: https://nx.dev
+external_ids:
+  purl: pkg:npm/nx
+  github_repo: nrwl/nx
+links:
+  official_site: https://nx.dev
+  documentation: https://nx.dev/docs
+  repository: https://github.com/nrwl/nx
+  changelog: https://github.com/nrwl/nx/releases
+  pricing: https://nx.dev/pricing
+  security_advisories: https://github.com/nrwl/nx/security/advisories
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+    - ev-002
+pricing:
+  model: freemium
+  summary: Core Nx CLI is MIT-licensed open source; Nx Cloud remote caching and distributed CI task execution are paid/freemium services.
+  status: verified
+  evidence_ids:
+    - ev-002
+platforms:
+  - linux
+  - macos
+  - windows
+languages:
+  - TypeScript
+  - JavaScript
+  - Rust
+software_status:
+  state: active
+  replaced_by: null
+  note: Actively maintained with Rust-accelerated project graph computation and polyglot plugins.
+verification:
+  status: verified
+  last_verified_at: '2026-12-02'
+  review_interval_days: 120
+versions:
+  scheme: semver
+  latest_stable: 24.1.0
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: Your organization runs a large TypeScript or polyglot monorepo needing affected-only CI runs, workspace boundary lint rules, and structured code generators.
+      evidence_ids:
+        - ev-001
+  avoid_when:
+    - statement: You have a small npm/pnpm workspace where minimal JSON task pipelines via Turborepo or native package-manager scripts are sufficient.
+      evidence_ids:
+        - ev-001
+  tradeoffs:
+    - statement: Rich plugin graph inference and generators increase automation capability while adding configuration surface compared to lightweight task runners.
+      evidence_ids:
+        - ev-001
+relationships:
+  - target_id: tech:turborepo
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: Compare Nx's full plugin/generator/boundary platform against Turborepo's minimal task-caching wrapper.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:pnpm
+    relation: works_with
+    source_version_range: '>=18'
+    target_version_range: '>=9'
+    conditions: Integrates directly with pnpm workspace protocols and lockfiles.
+    status: verified
+    evidence_ids:
+      - ev-001
+security:
+  execution_model: local_code
+  osv_ecosystem: npm
+  openssf_scorecard: null
+  permissions_required:
+    - local_workspace_read_write
+    - optional_remote_cache_network
+  trust_notes: Disable remote cache telemetry or configure self-hosted cache endpoints when working in air-gapped or strict compliance environments.
+evidence:
+  - id: ev-001
+    claim: Official Nx docs confirm affected-graph computation, task caching, boundary enforcement, and 24.1.0 release on npm/GitHub.
+    source_url: https://nx.dev/docs
+    source_tier: tier1_official_primary
+    version_scope: 24.x
+    observed_at: '2026-12-02'
+  - id: ev-002
+    claim: Core Nx repository is MIT licensed; Nx Cloud pricing is documented separately on nx.dev/pricing.
+    source_url: https://github.com/nrwl/nx/blob/master/LICENSE
+    source_tier: tier1_official_primary
+    version_scope: all
+    observed_at: '2026-12-02'
+unknowns:
+  - Exact self-hosted Nx Cloud enterprise licensing terms vary by contract and must be verified with the vendor.
+spec:
+  role: task_runner
+  target_languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - Go
+    - Python
+  install_methods:
+    - npm
+    - pnpm
+    - yarn
+    - bun
+  lockfile_formats:
+    - package-lock.json
+    - pnpm-lock.yaml
+    - yarn.lock
+---
+
+# Nx
+
+## overview
+Nx is an MIT-licensed monorepo build system and task orchestrator featuring a Rust-accelerated project graph, content-hashed local caching, affected-only CI execution, module boundary enforcement, and extensible generators.
+
+## when-to-use
+Use Nx for multi-team or polyglot monorepos that need dependency graph visualization, automated dependency migrations, module boundary lint rules, and affected-only CI pipelines.
+
+## when-to-avoid
+Avoid Nx if you prefer zero-plugin minimalism over a small JavaScript workspace where `pnpm -r` or Turborepo covers your caching needs with less abstraction.
+
+## installation-and-setup
+Initialize in an existing repository via `npx nx@latest init` or scaffold a workspace with `npx create-nx-workspace@latest`.
+
+## configuration-and-usage
+Define cacheable targets and input hashes in `nx.json` and `project.json` (or `package.json` scripts). Run `npx nx affected -t lint,test,build` in CI to execute only impacted projects.
+
+## limitations-and-trade-offs
+Nx plugins accelerate setup for supported frameworks but can introduce upgrade coupling; inferred tasks should be audited with `nx show project <name>` to keep behavior transparent.
+
+## security-and-trust
+Core Nx runs locally without cloud connectivity. When enabling Nx Cloud remote caching, treat cache artifacts as trusted build outputs and scope write tokens strictly to protected CI branches.
+
+## version-notes
+Nx `24.1.0` continues the inferred-plugin architecture (`nx.json` plugins) with native Rust graph hashing and workspace task orchestration.
+
+## sources-and-unknowns
+Primary sources: `https://nx.dev/docs`, `https://github.com/nrwl/nx`, and `https://nx.dev/pricing`. Unknowns: custom self-hosted Nx Cloud licensing tiers.

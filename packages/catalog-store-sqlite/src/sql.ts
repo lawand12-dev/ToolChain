@@ -1,4 +1,6 @@
+import { recordEdges } from "@toolchain/catalog-core";
 import type {
+  BrandAssetsRegistry,
   CatalogRecord,
   CollectionManifest,
   PlaybookRecord,
@@ -47,7 +49,10 @@ CREATE TABLE IF NOT EXISTS compatibility (
   relation TEXT NOT NULL,
   status TEXT NOT NULL,
   version_constraint TEXT,
-  conditions TEXT
+  source_version_range TEXT,
+  target_version_range TEXT,
+  conditions TEXT,
+  evidence_ids_json TEXT
 );
 
 CREATE TABLE IF NOT EXISTS sections (
@@ -99,10 +104,21 @@ CREATE TABLE IF NOT EXISTS playbooks (
   json TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS brand_assets (
+  resource_id TEXT PRIMARY KEY,
+  icon_url TEXT NOT NULL,
+  icon_mode TEXT NOT NULL,
+  provider TEXT,
+  request_id TEXT,
+  verified_at TEXT,
+  json TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_categories ON categories(category);
 CREATE INDEX IF NOT EXISTS idx_evidence_resource ON evidence(resource_id);
 CREATE INDEX IF NOT EXISTS idx_compat_target ON compatibility(target_id);
 CREATE INDEX IF NOT EXISTS idx_compat_source ON compatibility(resource_id);
+CREATE INDEX IF NOT EXISTS idx_compat_relation ON compatibility(relation);
 CREATE INDEX IF NOT EXISTS idx_redirects_from_id ON redirects(from_id);
 
 CREATE VIRTUAL TABLE IF NOT EXISTS resources_fts USING fts5(name, summary, body, categories);
@@ -161,15 +177,18 @@ export function insertsForRecord(r: CatalogRecord): string[] {
     );
   }
 
-  for (const comp of r.profile?.compatibility ?? []) {
+  for (const comp of recordEdges(r)) {
     out.push(
-      `INSERT INTO compatibility (resource_id, target_id, relation, status, version_constraint, conditions) VALUES (${[
+      `INSERT INTO compatibility (resource_id, target_id, relation, status, version_constraint, source_version_range, target_version_range, conditions, evidence_ids_json) VALUES (${[
         sqlString(r.id),
         sqlString(comp.target_id),
         sqlString(comp.relation),
         sqlString(comp.status),
         sqlStringOrNull(comp.version_constraint ?? null),
+        sqlStringOrNull(comp.source_version_range ?? null),
+        sqlStringOrNull(comp.target_version_range ?? null),
         sqlStringOrNull(comp.conditions ?? null),
+        sqlString(JSON.stringify(comp.evidence_ids ?? [])),
       ].join(", ")});`,
     );
   }
@@ -247,6 +266,23 @@ export function insertsForPlaybooks(playbooks: PlaybookRecord[]): string[] {
         sqlString(JSON.stringify(pb)),
       ].join(", ")});`,
   );
+}
+
+export function insertsForBrandAssets(registry: BrandAssetsRegistry): string[] {
+  return Object.entries(registry.icons ?? {})
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(
+      ([resourceId, entry]) =>
+        `INSERT INTO brand_assets (resource_id, icon_url, icon_mode, provider, request_id, verified_at, json) VALUES (${[
+          sqlString(resourceId),
+          sqlString(entry.url),
+          sqlString(entry.mode),
+          sqlStringOrNull(entry.source_provider ?? registry.source ?? null),
+          sqlStringOrNull(entry.context_dev_request_id ?? null),
+          sqlStringOrNull(entry.verified_at ?? registry.verified_at ?? null),
+          sqlString(JSON.stringify(entry)),
+        ].join(", ")});`,
+    );
 }
 
 /** SQL to populate the FTS5 index from resources + categories (run after inserts). */

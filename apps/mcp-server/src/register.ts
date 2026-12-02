@@ -1,14 +1,18 @@
 /**
- * Shared MCP tool and resource registration.
+ * Shared MCP tool, prompt, completion, and resource registration.
  *
  * Both the stdio (`server.ts`) and Vercel HTTP (`http.ts`) transports call
  * `registerTools` with their own `CatalogSource`, so tool schemas, descriptions,
- * annotations, and payload shaping stay identical.
+ * annotations, prompts, completions, and payload shaping stay identical.
  */
+import { createHash } from "node:crypto";
+import { completable } from "@modelcontextprotocol/sdk/server/completable.js";
 import { type McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { canonicalJson } from "@toolchain/catalog-schema/security";
 import { z } from "zod";
 import type { CatalogSource } from "./source";
 import {
+  auditProjectManifestTool,
   compareResourcesTool,
   getCollectionTool,
   getCompatibilityTool,
@@ -16,6 +20,7 @@ import {
   getResource,
   listTaxonomyTool,
   prepareProjectBlueprintTool,
+  resolveEntityTool,
   searchResources,
 } from "./tools";
 
@@ -26,7 +31,56 @@ const READ_ONLY_ANNOTATIONS = {
   openWorldHint: false,
 } as const;
 
+export const MCP_CACHE_HINTS = {
+  ttlMs: 300_000,
+  cacheScope: "public" as const,
+};
+
+export const MCP_TOOL_NAMES = [
+  "list_taxonomy",
+  "search_resources",
+  "get_resource",
+  "compare_resources",
+  "get_compatibility",
+  "get_collection",
+  "prepare_project_blueprint",
+  "get_playbook",
+  "resolve_entity",
+  "audit_project_manifest",
+] as const;
+
+export const MCP_PROMPT_NAMES = ["audit-stack", "prepare-project", "compare-candidates"] as const;
+
+export const MCP_URI_TEMPLATES = [
+  "toolchain://taxonomy",
+  "toolchain://resource/{id}",
+  "toolchain://resource/{id}/section/{section}",
+  "toolchain://collection/{slug}",
+  "toolchain://playbook/{slug}",
+  "toolchain://skill/catalog-research",
+] as const;
+
+/** Deterministic SHA-256 fingerprint of the read-only MCP tool catalog contract (rug-pull check). */
+export function computeToolCatalogFingerprint(): string {
+  const manifest = {
+    tools: [...MCP_TOOL_NAMES],
+    prompts: [...MCP_PROMPT_NAMES],
+    uri_templates: [...MCP_URI_TEMPLATES],
+    annotations: READ_ONLY_ANNOTATIONS,
+  };
+  return createHash("sha256").update(canonicalJson(manifest)).digest("hex");
+}
+
+function prefixComplete(values: string[], value: string, max = 25): string[] {
+  const q = value.trim().toLowerCase();
+  return values.filter((v) => v.toLowerCase().includes(q)).slice(0, max);
+}
+
 export function registerTools(server: McpServer, source: CatalogSource): void {
+  const resourceIds = source.records.map((r) => r.id);
+  const collectionSlugs = source.collections.map((c) => c.slug);
+  const playbookSlugs = source.playbooks.map((p) => p.slug);
+
   server.registerTool(
     "list_taxonomy",
     {
@@ -37,6 +91,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         category: z.string().optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = listTaxonomyTool(source, args.category);
@@ -65,6 +120,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         limit: z.number().int().min(1).max(20).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = searchResources(source, {
@@ -99,6 +155,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         installed_version: z.string().optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = getResource(source, args.id, {
@@ -126,6 +183,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         dimensions: z.array(z.string()).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = compareResourcesTool(source, args.ids, args.dimensions);
@@ -139,20 +197,42 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "get_compatibility",
     {
-      title: "Get compatibility",
+      title: "Get compatibility & impact",
       description:
-        "Traverse outgoing and incoming versioned compatibility, integration, and alternative edges for a resource ID.",
+        "Traverse outgoing and incoming versioned compatibility edges for a resource ID. Supports multi-hop traversal (`depth` 1-4), shortest path (`path_to`), or downstream change-impact analysis (`impact_event`).",
       inputSchema: {
         id: z.string(),
         target_id: z.string().optional(),
         relation: z.array(z.string()).optional(),
+        depth: z.number().int().min(1).max(4).optional(),
+        path_to: z.string().optional(),
+        impact_event: z
+          .object({
+            event_kind: z.enum([
+              "version_upgrade",
+              "security_advisory",
+              "deprecation",
+              "ownership_change",
+              "license_change",
+              "mcp_permission_change",
+            ]),
+            from_version: z.string().optional(),
+            to_version: z.string().optional(),
+            advisory_id: z.string().optional(),
+            summary: z.string().optional(),
+          })
+          .optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = getCompatibilityTool(source, args.id, {
         targetId: args.target_id,
         relation: args.relation,
+        depth: args.depth,
+        pathTo: args.path_to,
+        impactEvent: args.impact_event,
       });
       return {
         content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
@@ -172,6 +252,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         slug: z.string().optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = getCollectionTool(source, args.slug);
@@ -201,6 +282,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         max_candidates_per_layer: z.number().int().min(1).max(5).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = prepareProjectBlueprintTool(source, args);
@@ -222,6 +304,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         query: z.string().optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = getPlaybookTool(source, { slug: args.slug, query: args.query });
@@ -233,7 +316,59 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  // 5 URI Resource Templates for direct cacheable attachment
+  server.registerTool(
+    "resolve_entity",
+    {
+      title: "Resolve canonical entity",
+      description:
+        "Resolve a tool name, alias, domain (e.g. 'tanstack.com'), PURL, GitHub repo, or legacy ID to its canonical ToolChain resource without unsafe merging on ambiguity.",
+      inputSchema: {
+        query: z.string().min(1),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
+    },
+    async (args) => {
+      const out = resolveEntityTool(source, args.query);
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+      };
+    },
+  );
+
+  server.registerTool(
+    "audit_project_manifest",
+    {
+      title: "Audit project manifest",
+      description:
+        "Deterministic audit of package.json, pyproject.toml, Cargo.toml, go.mod content, or a dependencies map: resolves packages against verified catalog records, flags EOL/maintenance majors, SemVer range mismatches, copyleft licenses, stack conflicts, matching playbooks, and emits CycloneDX 1.6 SBOM components.",
+      inputSchema: {
+        filename: z.string().optional(),
+        content: z.string().optional(),
+        dependencies: z.record(z.string(), z.string()).optional(),
+        ecosystem: z.enum(["npm", "pypi", "cargo", "golang", "unknown"]).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
+    },
+    async (args) => {
+      const out = auditProjectManifestTool(source, [
+        {
+          filename: args.filename,
+          content: args.content,
+          dependencies: args.dependencies,
+          ecosystem: args.ecosystem,
+        },
+      ]);
+      return {
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+        structuredContent: out,
+      };
+    },
+  );
+
+  // 6 URI Resource Templates (including Skills-over-MCP) with argument completions
   server.registerResource(
     "taxonomy",
     "toolchain://taxonomy",
@@ -255,7 +390,10 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
 
   server.registerResource(
     "resource-summary",
-    new ResourceTemplate("toolchain://resource/{id}", { list: undefined }),
+    new ResourceTemplate("toolchain://resource/{id}", {
+      list: undefined,
+      complete: { id: (value) => prefixComplete(resourceIds, value) },
+    }),
     {
       title: "Canonical Resource Summary",
       description: "Layer 2 decision summary for a canonical resource ID.",
@@ -274,7 +412,33 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
 
   server.registerResource(
     "resource-section",
-    new ResourceTemplate("toolchain://resource/{id}/section/{section}", { list: undefined }),
+    new ResourceTemplate("toolchain://resource/{id}/section/{section}", {
+      list: undefined,
+      complete: {
+        id: (value) => prefixComplete(resourceIds, value),
+        section: (value, ctx) => {
+          const rid = ctx?.arguments?.["id"];
+          const rec = rid ? source.records.find((r) => r.id === rid) : undefined;
+          const names = (rec?._sections ?? []).map((s) => s.name);
+          return prefixComplete(
+            names.length > 0
+              ? names
+              : [
+                  "overview",
+                  "when-to-use",
+                  "when-to-avoid",
+                  "installation-and-setup",
+                  "configuration-and-usage",
+                  "limitations-and-trade-offs",
+                  "security-and-trust",
+                  "version-notes",
+                  "sources-and-unknowns",
+                ],
+            value,
+          );
+        },
+      },
+    }),
     {
       title: "Canonical Resource Section",
       description: "Layer 3 targeted H2 section of a canonical resource.",
@@ -297,7 +461,10 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
 
   server.registerResource(
     "collection",
-    new ResourceTemplate("toolchain://collection/{slug}", { list: undefined }),
+    new ResourceTemplate("toolchain://collection/{slug}", {
+      list: undefined,
+      complete: { slug: (value) => prefixComplete(collectionSlugs, value) },
+    }),
     {
       title: "Curated Collection",
       description: "Hydrated curated use-case or reference-stack collection.",
@@ -316,7 +483,10 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
 
   server.registerResource(
     "playbook",
-    new ResourceTemplate("toolchain://playbook/{slug}", { list: undefined }),
+    new ResourceTemplate("toolchain://playbook/{slug}", {
+      list: undefined,
+      complete: { slug: (value) => prefixComplete(playbookSlugs, value) },
+    }),
     {
       title: "Engineering Problem Playbook",
       description:
@@ -329,6 +499,125 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
           uri: uri.href,
           mimeType: "application/json",
           text: JSON.stringify(getPlaybookTool(source, { slug: String(slug) }), null, 2),
+        },
+      ],
+    }),
+  );
+
+  server.registerResource(
+    "skill-catalog-research",
+    "toolchain://skill/catalog-research",
+    {
+      title: "ToolChain Catalog Research Agent Skill (SKILL.md)",
+      description:
+        "Portable Agent Skill (agentskills.io SKILL.md) delivered over MCP teaching progressive 4-layer ToolChain querying, evidence citation, and safety boundaries.",
+      mimeType: "text/markdown",
+    },
+    async (uri) => ({
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: "text/markdown",
+          text: source.skillMarkdown,
+        },
+      ],
+    }),
+  );
+
+  // 3 Reusable MCP Prompts with argument autocompletion
+  server.registerPrompt(
+    "audit-stack",
+    {
+      title: "Audit repository dependencies & stack risks",
+      description:
+        "Guide an agent through auditing a project manifest for EOL majors, license risks, compatibility conflicts, and relevant playbooks.",
+      argsSchema: {
+        manifest_filename: z.string().optional(),
+        focus: z.string().optional(),
+      },
+    },
+    async ({ manifest_filename, focus }) => ({
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text: [
+              `Audit this repository's ${manifest_filename ?? "package.json / pyproject.toml / Cargo.toml / go.mod"} using ToolChain MCP:`,
+              "1. Call `audit_project_manifest` with the manifest file content or dependency map.",
+              "2. For any EOL or maintenance dependency, call `get_resource` with `installed_version` to fetch migration guidance.",
+              "3. For every matched playbook slug, call `get_playbook` to surface production pitfalls and verification checklists.",
+              focus ? `4. Pay special attention to: ${focus}` : "",
+              "Report exact versions, primary-source URLs, explicit unknowns, and never auto-run install commands without confirmation.",
+            ]
+              .filter(Boolean)
+              .join("\n"),
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    "prepare-project",
+    {
+      title: "Prepare an evidence-backed project blueprint",
+      description:
+        "Generate a deterministic stack blueprint, compare finalists, and attach relevant problem playbooks before scaffolding code.",
+      argsSchema: {
+        description: z.string(),
+        languages: z.string().optional(),
+        constraints: z.string().optional(),
+      },
+    },
+    async ({ description, languages, constraints }) => ({
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text: [
+              `Prepare an evidence-backed architecture blueprint for: "${description}"`,
+              languages ? `Languages: ${languages}` : "",
+              constraints ? `Constraints: ${constraints}` : "",
+              "Workflow:",
+              "1. Call `prepare_project_blueprint` with the project description, languages, and constraints.",
+              "2. Call `compare_resources` on the top 2-3 candidates for any contested layer (never crown a universal winner).",
+              "3. Call `get_playbook` for matching architectural risks (auth, RLS, pooling, billing, RAG, migrations).",
+              "4. Summarize decisions, version pins, security boundaries, and unresolved questions with primary-source URLs.",
+            ]
+              .filter(Boolean)
+              .join("\n"),
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    "compare-candidates",
+    {
+      title: "Compare two canonical catalog candidates",
+      description:
+        "Run a structured, evidence-first side-by-side comparison without crowning an arbitrary winner.",
+      argsSchema: {
+        first_id: completable(z.string(), (val) => prefixComplete(resourceIds, val)),
+        second_id: completable(z.string(), (val) => prefixComplete(resourceIds, val)),
+      },
+    },
+    async ({ first_id, second_id }) => ({
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text: [
+              `Compare \`${first_id}\` and \`${second_id}\` using ToolChain MCP:`,
+              `1. Call \`compare_resources\` with ids: ["${first_id}", "${second_id}"].`,
+              `2. Call \`get_compatibility\` on both IDs to check shared integrations or conflicts.`,
+              "3. Present factual trade-offs, version posture, license/pricing models, and explicit unknowns. Do not declare a universal winner.",
+            ].join("\n"),
+          },
         },
       ],
     }),

@@ -51,7 +51,13 @@ versions:
       released_at: "2026-10-19"
       eol_at: null
       snapshot_path: null
-      migration_url: "https://www.prisma.io/docs/orm/more/upgrade-guides"
+      migration_url: "https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7"
+    - major: "6"
+      status: "maintenance"
+      released_at: "2024-12-03"
+      eol_at: null
+      snapshot_path: "knowledge/versions/tech-prisma/6.md"
+      migration_url: "https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7"
 fit:
   use_when:
     - statement: "Your team wants a declarative schema file (schema.prisma), visual data studio, and automated migration diffs across PostgreSQL, MySQL, or SQLite."

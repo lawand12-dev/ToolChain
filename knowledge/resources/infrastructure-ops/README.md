@@ -47,6 +47,7 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Caddy](./networking-edge/caddy.md) | `tech:caddy` | `developer_tool` | `2.11.9` | `Apache-2.0` | active (verified) | Memory-safe Go web server and reverse proxy with automatic HTTPS via ACME, HTTP/3 support, concise Caddyfile syntax, and zero-downtime JSON admin API. |
+| [Traefik Proxy](./networking-edge/traefik.md) | `tech:traefik` | `developer_tool` | `3.8.0` | `MIT` | active (verified) | Cloud-native Go reverse proxy, ingress controller, and edge router with dynamic Docker/Kubernetes service discovery, automatic ACME TLS, and HTTP/3. |
 
 ## Secrets & Feature Flags (`secrets-config/`)
 

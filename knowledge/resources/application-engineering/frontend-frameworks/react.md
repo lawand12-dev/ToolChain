@@ -65,7 +65,19 @@ versions:
   scheme: "semver"
   latest_stable: "19.2.6"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "19"
+      status: "current"
+      released_at: "2024-12-05"
+      eol_at: null
+      snapshot_path: null
+      migration_url: "https://react.dev/blog/2024/04/25/react-19-upgrade-guide"
+    - major: "18"
+      status: "maintenance"
+      released_at: "2022-03-29"
+      eol_at: null
+      snapshot_path: "knowledge/versions/tech-react/18.md"
+      migration_url: "https://react.dev/blog/2024/04/25/react-19-upgrade-guide"
 fit:
   use_when:
     - statement: "You are building interactive web applications, design systems, or cross-platform UIs that benefit from the largest frontend component, testing, and hiring ecosystem."

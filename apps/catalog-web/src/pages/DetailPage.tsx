@@ -2,6 +2,7 @@ import type { CatalogRecord } from "@toolchain/catalog-schema";
 import { Button } from "@toolchain/catalog-ui";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import { CompatibilityExplorer } from "../components/CompatibilityExplorer";
 import { DetailSidebar } from "../components/DetailSidebar";
 import { DetailVersionSection } from "../components/DetailVersionSection";
 import { MarkdownContent } from "../components/MarkdownContent";
@@ -395,6 +396,7 @@ export function DetailPage() {
                 </tbody>
               </table>
             </div>
+            <CompatibilityExplorer rootId={rec.id} allRecords={allRecords} graph={relGraph} />
           </section>
         )}
 

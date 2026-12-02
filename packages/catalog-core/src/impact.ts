@@ -2,12 +2,14 @@
  * Multi-hop compatibility graph traversal, shortest dependency path lookup,
  * architecture conflict detection, and dependency-aware change impact analysis.
  */
+
+import { satisfiesVersionRange } from "@toolchain/catalog-schema/semver";
 import type {
   CatalogRecord,
   CollectionManifest,
   Compatibility,
   PlaybookRecord,
-} from "@toolchain/catalog-schema";
+} from "@toolchain/catalog-schema/types";
 import { recordEdges } from "./edges.js";
 
 export type GraphHop = {
@@ -34,6 +36,7 @@ export type StackConflict = {
   severity: "error" | "warning";
   kind:
     | "explicit_incompatibility"
+    | "version_range_mismatch"
     | "missing_required_dependency"
     | "duplicate_subcategory_capability"
     | "deprecated_or_unavailable_resource"
@@ -195,6 +198,7 @@ export function findDependencyPath(
 export function detectStackConflicts(
   records: CatalogRecord[],
   stackIds: string[],
+  installedVersions?: Record<string, string>,
 ): StackConflict[] {
   const byId = new Map(records.map((r) => [r.id, r]));
   const selectedIds = new Set(stackIds);
@@ -202,6 +206,9 @@ export function detectStackConflicts(
     .map((id) => byId.get(id))
     .filter((r): r is CatalogRecord => Boolean(r));
   const conflicts: StackConflict[] = [];
+
+  const versionFor = (id: string): string | null =>
+    installedVersions?.[id] ?? byId.get(id)?.versions?.latest_stable ?? null;
 
   for (const rec of selected) {
     const state = rec.software_status?.state ?? rec.lifecycle.status;
@@ -226,15 +233,24 @@ export function detectStackConflicts(
       });
     }
 
+    const srcVer = versionFor(rec.id);
     for (const edge of recordEdges(rec)) {
+      const srcRange = edge.source_version_range ?? edge.version_constraint ?? null;
+      const tgtRange = edge.target_version_range ?? null;
+      const tgtVer = versionFor(edge.target_id);
+
       if (edge.relation === "incompatible_with" && selectedIds.has(edge.target_id)) {
-        conflicts.push({
-          severity: "error",
-          kind: "explicit_incompatibility",
-          resource_ids: [rec.id, edge.target_id],
-          detail: `${rec.id} is marked incompatible_with ${edge.target_id}${edge.conditions ? `: ${edge.conditions}` : "."}`,
-          evidence_ids: edge.evidence_ids ?? [],
-        });
+        const srcMatches = srcRange ? satisfiesVersionRange(srcVer, srcRange) : "satisfied";
+        const tgtMatches = tgtRange ? satisfiesVersionRange(tgtVer, tgtRange) : "satisfied";
+        if (srcMatches !== "violated" && tgtMatches !== "violated") {
+          conflicts.push({
+            severity: "error",
+            kind: "explicit_incompatibility",
+            resource_ids: [rec.id, edge.target_id],
+            detail: `${rec.id} is marked incompatible_with ${edge.target_id}${edge.conditions ? `: ${edge.conditions}` : "."}`,
+            evidence_ids: edge.evidence_ids ?? [],
+          });
+        }
       }
       if (edge.relation === "requires" && !selectedIds.has(edge.target_id)) {
         conflicts.push({
@@ -244,6 +260,31 @@ export function detectStackConflicts(
           detail: `${rec.id} requires ${edge.target_id}, which is not listed in the stack.`,
           evidence_ids: edge.evidence_ids ?? [],
         });
+      }
+      if (
+        selectedIds.has(edge.target_id) &&
+        (edge.relation === "requires" ||
+          edge.relation === "works_with" ||
+          edge.relation === "integrates_with")
+      ) {
+        if (srcRange && satisfiesVersionRange(srcVer, srcRange) === "violated") {
+          conflicts.push({
+            severity: edge.relation === "requires" ? "error" : "warning",
+            kind: "version_range_mismatch",
+            resource_ids: [rec.id, edge.target_id],
+            detail: `${rec.id} version "${srcVer}" violates compatibility range "${srcRange}" for ${edge.relation} ${edge.target_id}.`,
+            evidence_ids: edge.evidence_ids ?? [],
+          });
+        }
+        if (tgtRange && satisfiesVersionRange(tgtVer, tgtRange) === "violated") {
+          conflicts.push({
+            severity: edge.relation === "requires" ? "error" : "warning",
+            kind: "version_range_mismatch",
+            resource_ids: [rec.id, edge.target_id],
+            detail: `${edge.target_id} version "${tgtVer}" violates compatibility range "${tgtRange}" required by ${rec.id}.`,
+            evidence_ids: edge.evidence_ids ?? [],
+          });
+        }
       }
     }
   }
@@ -317,6 +358,13 @@ export function analyzeChangeImpact(
     if (otherId === event.resource_id || impactedMap.has(otherId)) continue;
     const other = byId.get(otherId);
     const range = hop.source_version_range ?? hop.target_version_range ?? null;
+    const relevantRange =
+      hop.from_id === event.resource_id ? hop.source_version_range : hop.target_version_range;
+    const rangeViolated =
+      event.event_kind === "version_upgrade" &&
+      Boolean(event.to_version) &&
+      Boolean(relevantRange) &&
+      satisfiesVersionRange(event.to_version, relevantRange) === "violated";
     impactedMap.set(otherId, {
       id: otherId,
       name: other?.name ?? otherId,
@@ -324,8 +372,10 @@ export function analyzeChangeImpact(
       relation: hop.relation,
       direction: hop.direction,
       version_range: range,
-      invalidation_risk: classifyInvalidationRisk(event.event_kind, hop),
-      reason: `${hop.from_id} --[${hop.relation}]--> ${hop.to_id}${range ? ` (${range})` : ""}`,
+      invalidation_risk: rangeViolated ? "high" : classifyInvalidationRisk(event.event_kind, hop),
+      reason: rangeViolated
+        ? `${hop.from_id} --[${hop.relation}]--> ${hop.to_id}: target version ${event.to_version} violates range ${relevantRange}`
+        : `${hop.from_id} --[${hop.relation}]--> ${hop.to_id}${range ? ` (${range})` : ""}`,
     });
   }
 

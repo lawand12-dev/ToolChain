@@ -27,8 +27,9 @@ const MCP_TOOLS = [
   },
   {
     name: "get_compatibility",
-    args: '{ "id": "tech:postgresql" }',
-    purpose: "Traverse verified outgoing and incoming compatibility edges.",
+    args: '{ "id": "tech:postgresql", "depth": 2 }',
+    purpose:
+      "Traverse verified outgoing/incoming compatibility edges, multi-hop graph (`depth`), shortest path (`path_to`), or change-impact blast radius (`impact_event`).",
   },
   {
     name: "get_collection",
@@ -39,7 +40,7 @@ const MCP_TOOLS = [
     name: "prepare_project_blueprint",
     args: '{ "description": "Multi-tenant SaaS with auth and Stripe billing", "languages": ["TypeScript"] }',
     purpose:
-      "Deterministic, zero-LLM project preparation blueprint across architecture layers, skills, MCP servers, and open decisions.",
+      "Deterministic, zero-LLM project preparation blueprint across architecture layers, stack conflicts, skills, MCP servers, and open decisions.",
   },
   {
     name: "get_playbook",
@@ -47,12 +48,40 @@ const MCP_TOOLS = [
     purpose:
       "Fetch canonical engineering problem playbooks (pitfalls, SQL/code patterns, and checklists) before choosing libraries.",
   },
+  {
+    name: "resolve_entity",
+    args: '{ "query": "tanstack.com" }',
+    purpose:
+      "Resolve a name, alias, domain, PURL, GitHub repo, or legacy ID to its canonical record without unsafe merging on ambiguity.",
+  },
+  {
+    name: "audit_project_manifest",
+    args: '{ "filename": "package.json", "content": "{\\"dependencies\\":{\\"react-router\\":\\"^6.28.0\\"}}" }',
+    purpose:
+      "Audit package.json, pyproject.toml, Cargo.toml, or go.mod for EOL versions, SemVer conflicts, copyleft licenses, matching playbooks, and CycloneDX 1.6 SBOM components.",
+  },
 ];
 
 const STATIC_EXPORTS = [
-  { path: "/api/mcp", desc: "Streamable HTTP MCP endpoint (GET metadata, POST JSON-RPC)" },
-  { path: "/server.json", desc: "Official MCP Registry server discovery card" },
+  {
+    path: "/api/mcp",
+    desc: "Streamable HTTP MCP endpoint (GET metadata + SHA-256 fingerprint, POST JSON-RPC)",
+  },
+  {
+    path: "/.well-known/mcp/server-card.json",
+    desc: "Hybrid SEP-1649 MCP Server Card for agent auto-discovery",
+  },
+  { path: "/.well-known/mcp.json", desc: "Alias for hybrid MCP Server Card discovery" },
+  { path: "/server.json", desc: "Official MCP Registry server manifest" },
   { path: "/llms.txt", desc: "AnswerDotAI llms.txt compact index for agents and crawlers" },
+  {
+    path: "/llms-full.txt",
+    desc: "Full expanded Markdown catalog feed for offline/long-context ingestion",
+  },
+  {
+    path: "/opensearch.xml",
+    desc: "Browser OpenSearch description for instant address-bar lookup",
+  },
   { path: "/sitemap.xml", desc: "Pre-rendered XML sitemap for all routes and resource profiles" },
   { path: "/catalog.json", desc: "Normalized v2.0.0 catalog JSON array" },
   { path: "/indexes/catalog-index.json", desc: "Layer 1 compact discovery index" },
@@ -128,7 +157,7 @@ export function DocsPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-lg font-medium text-[var(--color-text)]">
-              Read-only MCP server (7 progressive tools)
+              Read-only MCP server (10 progressive tools, 3 prompts, Skills-over-MCP)
             </h2>
             <p className="text-xs text-[var(--color-text-muted)]">
               Endpoint:{" "}

@@ -1,4 +1,4 @@
-import type { CatalogRecord, CollectionManifest } from "@toolchain/catalog-schema";
+import type { CatalogRecord, CollectionManifest } from "@toolchain/catalog-schema/types";
 import {
   LAYER_DEFS,
   passesConstraints,
@@ -6,6 +6,8 @@ import {
   toCandidate,
   tokenize,
 } from "./blueprint-layers.js";
+import type { StackConflict } from "./impact.js";
+import { detectStackConflicts } from "./impact.js";
 
 export type BlueprintRequest = {
   description: string;
@@ -87,6 +89,7 @@ export type ProjectBlueprint = {
     permissions_required: string[];
     trust_notes: string | null;
   }[];
+  stack_conflicts: StackConflict[];
   unresolved_decisions: string[];
   evidence_references: { resource_id: string; evidence_id: string; source_url: string }[];
   note: string;
@@ -323,6 +326,14 @@ export function prepareProjectBlueprint(
     );
   }
 
+  const primaryStackIds = [
+    ...new Set([
+      ...existingIds,
+      ...layers.map((l) => l.candidates[0]?.id).filter((id): id is string => Boolean(id)),
+    ]),
+  ];
+  const stackConflicts = detectStackConflicts(records, primaryStackIds);
+
   return {
     schema_version: "1.0.0",
     generated_at: new Date().toISOString(),
@@ -338,6 +349,7 @@ export function prepareProjectBlueprint(
     mcp_servers: mcpServers,
     suggested_setup_commands: suggestedSetup,
     security_and_permissions: securityLedger,
+    stack_conflicts: stackConflicts,
     unresolved_decisions: unresolvedDecisions,
     evidence_references: evidenceRefs,
     note: "Deterministic blueprint compiled from verified ToolChain records. No universal winner is declared; review trade-offs, versions, and security boundaries before installing.",
@@ -407,6 +419,14 @@ export function formatBlueprintMarkdown(bp: ProjectBlueprint): string {
     lines.push("## Suggested setup commands (review before executing)", "");
     for (const cmd of bp.suggested_setup_commands) {
       lines.push(`- **${cmd.name}** (\`${cmd.resource_id}\`): \`${cmd.command}\``);
+    }
+    lines.push("");
+  }
+
+  if (bp.stack_conflicts.length > 0) {
+    lines.push("## Stack conflicts and compatibility checks", "");
+    for (const c of bp.stack_conflicts) {
+      lines.push(`- **[${c.severity.toUpperCase()}] ${c.kind}:** ${c.detail}`);
     }
     lines.push("");
   }

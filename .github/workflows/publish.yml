@@ -49,3 +49,9 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --workspace=@toolchain/catalog-cli --access public --provenance
+
+      - name: Publish server.json to official MCP Registry (when enabled)
+        if: startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_MCP_REGISTRY_PUBLISH == 'true'
+        run: |
+          npx -y @modelcontextprotocol/publisher login github-oidc
+          npx -y @modelcontextprotocol/publisher publish

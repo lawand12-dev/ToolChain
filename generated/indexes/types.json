@@ -66,6 +66,7 @@
     "tech:gitleaks",
     "tech:hashicorp-vault",
     "tech:infisical",
+    "tech:jest",
     "tech:jujutsu",
     "tech:kubernetes",
     "tech:langfuse",
@@ -77,6 +78,7 @@
     "tech:ripgrep",
     "tech:ruff",
     "tech:semgrep",
+    "tech:traefik",
     "tech:trivy",
     "tech:vitest",
     "tech:zed"
@@ -101,6 +103,7 @@
     "tech:bun",
     "tech:esbuild",
     "tech:nodejs",
+    "tech:nx",
     "tech:oxc",
     "tech:pnpm",
     "tech:turborepo",
@@ -114,10 +117,12 @@
     "tech:meilisearch",
     "tech:memgraph",
     "tech:neo4j",
+    "tech:pgvector",
     "tech:postgresql",
     "tech:qdrant",
     "tech:redis",
     "tech:sqlite",
+    "tech:typesense",
     "tech:valkey"
   ],
   "ai_model": [

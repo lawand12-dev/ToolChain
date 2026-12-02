@@ -3,9 +3,8 @@
  * Bundled into api/_mcp-bundle.mjs during `npm run build` so Vercel Functions never fail
  * resolving raw TypeScript workspace packages.
  *
- * Tool and resource registration is shared with the stdio server via
- * `registerTools`; this file only loads the generated JSON artifacts and serves
- * the Web-standard transport.
+ * Tool, prompt, completion, and resource registration is shared with the stdio server via
+ * `registerTools`; this file loads the generated JSON artifacts and serves the Web-standard transport.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -18,7 +17,15 @@ import type {
   PlaybookRecord,
   RedirectsRegistry,
 } from "@toolchain/catalog-schema/types";
-import { registerTools } from "./register";
+import {
+  computeToolCatalogFingerprint,
+  MCP_CACHE_HINTS,
+  MCP_PROMPT_NAMES,
+  MCP_TOOL_NAMES,
+  MCP_URI_TEMPLATES,
+  registerTools,
+} from "./register";
+import { loadSkillMarkdown } from "./skill";
 import type { JsonCatalogData } from "./source";
 import { jsonSource } from "./source";
 import { SERVER_NAME, SERVER_VERSION } from "./version";
@@ -109,6 +116,8 @@ export function loadData(): JsonCatalogData {
     collections,
     playbooks,
     redirects,
+    redirectsRegistry: redFile,
+    skillMarkdown: loadSkillMarkdown(),
   };
   return cache;
 }
@@ -116,7 +125,7 @@ export function loadData(): JsonCatalogData {
 function buildHttpMcpServer(): McpServer {
   const server = new McpServer(
     { name: SERVER_NAME, version: SERVER_VERSION },
-    { capabilities: { tools: {}, resources: {} } },
+    { capabilities: { tools: {}, resources: {}, prompts: {}, completions: {} } },
   );
   registerTools(server, jsonSource(loadData()));
   return server;
@@ -134,25 +143,19 @@ export async function GET(): Promise<Response> {
       version: SERVER_VERSION,
       endpoint: "https://toolchain.run/api/mcp",
       transport: "streamable-http",
+      stateless: true,
+      spec_compatibility: ["2025-11-25", "2026-07-28"],
       read_only: true,
+      cache_hints: MCP_CACHE_HINTS,
+      tool_catalog_sha256: computeToolCatalogFingerprint(),
       total_resources: data.records.length,
       total_playbooks: data.playbooks.length,
-      tools: [
-        "list_taxonomy",
-        "search_resources",
-        "get_resource",
-        "compare_resources",
-        "get_compatibility",
-        "get_collection",
-        "prepare_project_blueprint",
-        "get_playbook",
-      ],
-      uri_templates: [
-        "toolchain://taxonomy",
-        "toolchain://resource/{id}",
-        "toolchain://resource/{id}/section/{section}",
-        "toolchain://collection/{slug}",
-        "toolchain://playbook/{slug}",
+      tools: [...MCP_TOOL_NAMES],
+      prompts: [...MCP_PROMPT_NAMES],
+      uri_templates: [...MCP_URI_TEMPLATES],
+      server_card_urls: [
+        "https://toolchain.run/.well-known/mcp/server-card.json",
+        "https://toolchain.run/.well-known/mcp.json",
       ],
     },
     {

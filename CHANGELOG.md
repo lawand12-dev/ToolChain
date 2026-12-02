@@ -9,6 +9,16 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Manifest-based repository auditing (`auditProjectManifests`, `catalog audit`, `audit_project_manifest`, and `/prepare` Repo Manifest Auditor tab) supporting `package.json`, `pyproject.toml`, `Cargo.toml`, and `go.mod` with EOL detection, SemVer conflict checks, license alerts, matching playbooks, and CycloneDX 1.6 SBOM export
+- Deterministic onboarding starter kit generator (`AGENTS.md`, `.mcp.json`, `ADR-001`) across `@toolchain/catalog-core`, CLI (`catalog prepare --emit-starter`), and `/prepare`
+- Deterministic tri-state SemVer range evaluator (`@toolchain/catalog-schema/semver`) wired into `detectStackConflicts` and `analyzeChangeImpact`
+- SQLite migration `004_ei_graph_and_assets.sql` normalizing compatibility version ranges, evidence IDs, and `brand_assets` provenance
+- MCP server upgrades: 10 read-only tools (`resolve_entity`, `audit_project_manifest`, multi-hop/path/impact on `get_compatibility`), 3 prompts, argument completions, Skills-over-MCP (`toolchain://skill/catalog-research`), SHA-256 tool catalog fingerprint, MCP `2026-07-28` cache hints/CORS headers, and hybrid SEP-1649 Server Cards (`/.well-known/mcp/server-card.json` & `/.well-known/mcp.json`)
+- Machine discovery feeds: `/llms-full.txt`, `/opensearch.xml`, `<link rel="describedby">` / `rel="alternate"`, and embeddable monochrome SVG badges (`/badges/<id>.svg`)
+- Interactive multi-hop compatibility graph & shortest-path explorer on resource detail pages with `lucide-react` UI icons and `context.dev` brand logo provenance tooltips
+- 3 major-version delta snapshots (React 18→19, Prisma 6→7, TypeScript 5→7) and 5 verified comparable catalog records (`tech:jest`, `tech:nx`, `tech:typesense`, `tech:pgvector`, `tech:traefik`) bringing the catalog to 112 records and 106/112 verified `context.dev` brand logos
+- Hardened static prompt-injection scanner (`@toolchain/catalog-schema/security`) detecting Unicode Tag (`U+E0000-U+E007F`) and Variation Selector smuggling across `knowledge/`, `skills/`, `AGENTS.md`, and `staging/`
+- Upstream freshness extensions for `crates.io`, Go module proxy, OpenSSF Scorecard, live HTTP link health, and `analyzeChangeImpact` blast-radius reports
 - `LICENSE-DATA` (CC BY 4.0) alongside the MIT code license
 - Architecture decision record for the ToolChain rename and stack upgrade
 - Node.js `>=22.12` engine constraint and explicit `types: ["node"]` for per-package builds

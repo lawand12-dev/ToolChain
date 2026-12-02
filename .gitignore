@@ -46,14 +46,19 @@ lerna-debug.log*
 site-data/site/
 site-data/downloads/
 site-data/llms.txt
+site-data/llms-full.txt
 
 apps/catalog-web/public/catalog.json
 apps/catalog-web/public/indexes/
 apps/catalog-web/public/resources-data/
 apps/catalog-web/public/schemas/
 apps/catalog-web/public/downloads/
+apps/catalog-web/public/badges/
 apps/catalog-web/public/llms.txt
+apps/catalog-web/public/llms-full.txt
+apps/catalog-web/public/opensearch.xml
 apps/catalog-web/public/server.json
+apps/catalog-web/public/.well-known/
 apps/catalog-web/public/brand/
 apps/catalog-web/public/favicon.ico
 apps/catalog-web/public/favicon-16x16.png

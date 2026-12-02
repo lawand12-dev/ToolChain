@@ -8,6 +8,7 @@ const { DatabaseSync } = createRequire(`${process.cwd()}/`)("node:sqlite") as {
 import { makeTestRecord } from "@toolchain/catalog-core";
 import {
   FTS_POPULATE_SQL,
+  insertsForBrandAssets,
   insertsForCollections,
   insertsForPlaybooks,
   insertsForRecord,
@@ -17,6 +18,7 @@ import {
 } from "./sql";
 import {
   allRecords,
+  getBrandAsset,
   getCollection,
   getCompatibilityEdges,
   getPlaybook,
@@ -214,14 +216,52 @@ describe("store", () => {
     expect(listPlaybooks({ db }).length).toBe(1);
     expect(getPlaybook({ db }, "rls-guide")?.title).toBe("Multi-Tenant RLS Guide");
     expect(getPlaybook({ db }, "missing")).toBeNull();
+
+    for (const s of insertsForBrandAssets({
+      schema_version: "1.1.0",
+      source: "context.dev",
+      verified_at: "2026-12-02",
+      icons: {
+        "tech:alpha": {
+          url: "https://media.brand.dev/alpha.png",
+          mode: "light",
+          source_provider: "context.dev",
+          context_dev_request_id: "req-1",
+          verified_at: "2026-12-02",
+        },
+      },
+    })) {
+      db.exec(s);
+    }
+    expect(getBrandAsset({ db }, "legacy-alpha")?.url).toBe("https://media.brand.dev/alpha.png");
+    expect(getBrandAsset({ db }, "missing")).toBeNull();
     db.close();
   });
 
   it("handles legacy v1 DBs without v2 tables gracefully", () => {
     const db = new DatabaseSync(":memory:");
     db.exec("CREATE TABLE resources (id TEXT PRIMARY KEY, json TEXT NOT NULL);");
+    db.exec(
+      "CREATE TABLE compatibility (resource_id TEXT, target_id TEXT, relation TEXT, status TEXT);",
+    );
+    const rec = makeTestRecord({
+      id: "tech:legacy-a",
+      name: "Legacy A",
+      relationships: [
+        {
+          target_id: "tech:legacy-b",
+          relation: "works_with",
+          status: "verified",
+          evidence_ids: ["e1"],
+        },
+      ],
+    });
+    db.prepare("INSERT INTO resources (id, json) VALUES (?, ?)").run(rec.id, JSON.stringify(rec));
     expect(resolveRedirectId({ db }, "a")).toEqual({ canonicalId: "a", redirectedFrom: null });
     expect(getVersionSnapshot({ db }, "a", "1")).toBeNull();
+    expect(getBrandAsset({ db }, "a")).toBeNull();
+    expect(getCompatibilityEdges({ db }, "tech:legacy-a").length).toBe(1);
+    expect(getCompatibilityEdges({ db }, "tech:legacy-b").length).toBe(1);
     expect(listTaxonomy({ db })).toEqual([]);
     expect(listCollections({ db })).toEqual([]);
     expect(getCollection({ db }, "any")).toBeNull();

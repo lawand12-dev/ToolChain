@@ -63,7 +63,25 @@ versions:
   scheme: "semver"
   latest_stable: "7.0.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "7"
+      status: "current"
+      released_at: "2026-09-01"
+      eol_at: null
+      snapshot_path: null
+      migration_url: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
+    - major: "6"
+      status: "supported"
+      released_at: "2026-03-23"
+      eol_at: null
+      snapshot_path: null
+      migration_url: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
+    - major: "5"
+      status: "maintenance"
+      released_at: "2023-03-16"
+      eol_at: null
+      snapshot_path: "knowledge/versions/tech-typescript/5.md"
+      migration_url: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
 fit:
   use_when:
     - statement: "Your team builds medium-to-large JavaScript web, Node.js, or full-stack codebases that benefit from compile-time type contracts and safe IDE refactoring."

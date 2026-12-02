@@ -292,8 +292,8 @@
         "kind": "developer_tool",
         "summary": "Google's open-source vulnerability scanner matching lockfiles, SBOMs, Git commits, and container images against the distributed OSV.dev advisory database.",
         "path": "knowledge/resources/quality-security/supply-chain-security/osv-scanner.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/3f68d258-d64c-443e-9c3f-e447e0689318.png",
+        "icon_mode": "dark"
       }
     ]
   },

@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-02T08:08:43.489Z",
+  "generated_at": "2026-12-02T08:58:42.843Z",
   "taxonomy_version": "2.0.0",
-  "total_verified_edges": 227,
+  "total_verified_edges": 239,
   "categories": [
     {
       "slug": "foundations",
       "label": "Foundations",
       "description": "Programming languages, execution runtimes, compilers, package managers, build systems, and monorepo task runners.",
-      "count": 12,
+      "count": 13,
       "subcategories": [
         {
           "slug": "languages",
@@ -58,8 +58,9 @@
         {
           "slug": "monorepo-task-runners",
           "label": "Monorepo & Task Runners",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
+            "tech:nx",
             "tech:turborepo"
           ]
         }
@@ -160,7 +161,7 @@
       "slug": "data-systems",
       "label": "Data Systems",
       "description": "Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, and messaging pipelines.",
-      "count": 13,
+      "count": 15,
       "subcategories": [
         {
           "slug": "relational-databases",
@@ -192,17 +193,19 @@
         {
           "slug": "vector-databases",
           "label": "Vector Databases",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
+            "tech:pgvector",
             "tech:qdrant"
           ]
         },
         {
           "slug": "search-engines",
           "label": "Search Engines",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
-            "tech:meilisearch"
+            "tech:meilisearch",
+            "tech:typesense"
           ]
         },
         {
@@ -369,7 +372,7 @@
       "slug": "infrastructure-ops",
       "label": "Infrastructure & Operations",
       "description": "Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secret management.",
-      "count": 14,
+      "count": 15,
       "subcategories": [
         {
           "slug": "cloud-hosting",
@@ -420,9 +423,10 @@
         {
           "slug": "networking-edge",
           "label": "Networking, Proxies & Edge",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
-            "tech:caddy"
+            "tech:caddy",
+            "tech:traefik"
           ]
         },
         {
@@ -440,13 +444,14 @@
       "slug": "quality-security",
       "label": "Quality & Security",
       "description": "Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and supply-chain security.",
-      "count": 9,
+      "count": 10,
       "subcategories": [
         {
           "slug": "testing-frameworks",
           "label": "Testing Frameworks",
-          "count": 1,
+          "count": 2,
           "resource_ids": [
+            "tech:jest",
             "tech:vitest"
           ]
         },

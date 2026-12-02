@@ -1,17 +1,22 @@
 #!/usr/bin/env node
 /** `catalog` CLI v2.0.0. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import type { ChangeEventKind } from "@toolchain/catalog-core";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { basename, join } from "node:path";
+import type { ChangeEventKind, ManifestInput } from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
+  auditProjectManifests,
+  buildOnboardingStarterKit,
   checkVersionStatus,
   compareResources,
   detectStackConflicts,
+  findDependencyPath,
+  formatAuditMarkdown,
   formatBlueprintMarkdown,
   prepareProjectBlueprint,
   resolveEntity,
+  traverseCompatibilityGraph,
 } from "@toolchain/catalog-core";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import {
@@ -243,7 +248,8 @@ program
     "--relation <rel...>",
     "Filter by relation type (works_with, alternative_to, requires, ...)",
   )
-  .action((id: string, opts: { target?: string; relation?: string[] }) => {
+  .option("--depth <n>", "Multi-hop BFS traversal depth (1-4)", "1")
+  .action((id: string, opts: { target?: string; relation?: string[]; depth: string }) => {
     const c = db();
     const { canonicalId, redirectedFrom } = resolveRedirectId(c, id);
     const r = storeGet(c, canonicalId);
@@ -253,12 +259,92 @@ program
       process.exitCode = 1;
       return;
     }
+    const maxDepth = Math.min(4, Math.max(1, Number(opts.depth) || 1));
+    if (maxDepth > 1 && !opts.target) {
+      const traversal = traverseCompatibilityGraph(allRecords(c), canonicalId, {
+        maxDepth,
+        relations: opts.relation as never,
+      });
+      out(JSON.stringify({ id: canonicalId, resolved_from: redirectedFrom, traversal }, null, 2));
+      c.db.close();
+      return;
+    }
     const edges = getCompatibilityEdges(c, canonicalId, {
       targetId: opts.target ? resolveRedirectId(c, opts.target).canonicalId : undefined,
       relation: opts.relation,
     });
     out(JSON.stringify({ id: canonicalId, resolved_from: redirectedFrom, edges }, null, 2));
     c.db.close();
+  });
+
+program
+  .command("path")
+  .description("Find the shortest verified compatibility/dependency path between two resources")
+  .argument("<from>")
+  .argument("<to>")
+  .option("--max-depth <n>", "Max hop depth (1-6)", "4")
+  .action((from: string, to: string, opts: { maxDepth: string }) => {
+    const c = db();
+    const fromId = resolveRedirectId(c, from).canonicalId;
+    const toId = resolveRedirectId(c, to).canonicalId;
+    const path = findDependencyPath(
+      allRecords(c),
+      fromId,
+      toId,
+      Math.min(6, Math.max(1, Number(opts.maxDepth) || 4)),
+    );
+    c.db.close();
+    out(
+      JSON.stringify(
+        { from_id: fromId, to_id: toId, found: path !== null, hops: path ?? [] },
+        null,
+        2,
+      ),
+    );
+  });
+
+program
+  .command("audit")
+  .description(
+    "Audit a project directory or manifest (package.json, pyproject.toml, Cargo.toml, go.mod)",
+  )
+  .argument("[target]", "Directory or manifest file to audit", ".")
+  .option("--format <fmt>", "Output format: md | json | cyclonedx", "md")
+  .action((target: string, opts: { format: string }) => {
+    if (!existsSync(target)) {
+      process.stderr.write(`Target not found: ${target}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    const inputs: ManifestInput[] = [];
+    const st = statSync(target);
+    if (st.isFile()) {
+      inputs.push({ filename: basename(target), content: readFileSync(target, "utf8") });
+    } else {
+      for (const name of ["package.json", "pyproject.toml", "Cargo.toml", "go.mod"]) {
+        const full = join(target, name);
+        if (existsSync(full)) {
+          inputs.push({ filename: name, content: readFileSync(full, "utf8") });
+        }
+      }
+    }
+    if (inputs.length === 0) {
+      process.stderr.write(
+        `No supported manifests (package.json, pyproject.toml, Cargo.toml, go.mod) found in ${target}\n`,
+      );
+      process.exitCode = 1;
+      return;
+    }
+    const c = db();
+    const report = auditProjectManifests(allRecords(c), storeListPlaybooks(c), inputs);
+    c.db.close();
+    if (opts.format === "cyclonedx") {
+      out(JSON.stringify(report.cyclonedx_bom, null, 2));
+    } else if (opts.format === "json") {
+      out(JSON.stringify(report, null, 2));
+    } else {
+      out(formatAuditMarkdown(report));
+    }
   });
 
 program
@@ -356,6 +442,7 @@ program
   .option("--no-skills", "Exclude Agent Skills recommendations")
   .option("--no-mcp", "Exclude MCP server recommendations")
   .option("--format <fmt>", "Output format: md | json", "md")
+  .option("--emit-starter <dir>", "Write AGENTS.md, .mcp.json, and docs/adr/001-initial-stack.md")
   .action(
     (
       description: string[],
@@ -368,6 +455,7 @@ program
         skills: boolean;
         mcp: boolean;
         format: string;
+        emitStarter?: string;
       },
     ) => {
       const c = db();
@@ -384,6 +472,17 @@ program
         include_skills: opts.skills,
         include_mcp: opts.mcp,
       });
+      if (opts.emitStarter) {
+        const kit = buildOnboardingStarterKit(bp);
+        mkdirSync(join(opts.emitStarter, "docs/adr"), { recursive: true });
+        writeFileSync(join(opts.emitStarter, "AGENTS.md"), kit.agents_md, "utf8");
+        writeFileSync(join(opts.emitStarter, ".mcp.json"), kit.mcp_json, "utf8");
+        writeFileSync(join(opts.emitStarter, "docs/adr/001-initial-stack.md"), kit.adr_md, "utf8");
+        out(
+          `Wrote starter kit to ${opts.emitStarter}: AGENTS.md, .mcp.json, docs/adr/001-initial-stack.md`,
+        );
+        return;
+      }
       out(opts.format === "json" ? JSON.stringify(bp, null, 2) : formatBlueprintMarkdown(bp));
     },
   );

@@ -16,6 +16,7 @@ import {
   toSearchResult,
 } from "@toolchain/catalog-core";
 import type {
+  BrandAssetEntry,
   CatalogRecord,
   CollectionManifest,
   PlaybookRecord,
@@ -117,38 +118,93 @@ export function getVersionSnapshot(
   return row ?? null;
 }
 
+function hasNormalizedCompatColumns(c: CatalogDb): boolean {
+  const cols = c.db.prepare("PRAGMA table_info(compatibility)").all() as { name: string }[];
+  return cols.some((col) => col.name === "evidence_ids_json");
+}
+
+export function getBrandAsset(c: CatalogDb, id: string): BrandAssetEntry | null {
+  if (!tableExists(c, "brand_assets")) return null;
+  const { canonicalId } = resolveRedirectId(c, id);
+  const row = c.db
+    .prepare("SELECT json FROM brand_assets WHERE resource_id = ?")
+    .get(canonicalId) as { json: string } | undefined;
+  return row ? (JSON.parse(row.json) as BrandAssetEntry) : null;
+}
+
 export function getCompatibilityEdges(
   c: CatalogDb,
   id: string,
   opts: { targetId?: string; relation?: string[] } = {},
 ): CompatibilityEdgeRow[] {
   const { canonicalId } = resolveRedirectId(c, id);
-  const records = allRecords(c);
+  let edges: CompatibilityEdgeRow[] = [];
 
-  // Derive edges from canonical record JSON (identical to the HTTP transport),
-  // not the lossy normalized `compatibility` table, so version ranges and
-  // evidence ids are never dropped.
-  const outgoing: CompatibilityEdgeRow[] = [];
-  const incoming: CompatibilityEdgeRow[] = [];
-  for (const record of records) {
-    for (const edge of recordEdges(record)) {
-      const row: Omit<CompatibilityEdgeRow, "direction"> = {
-        source_id: record.id,
-        target_id: edge.target_id,
-        relation: edge.relation,
-        status: edge.status,
-        version_constraint: edge.version_constraint ?? null,
-        source_version_range: edge.source_version_range ?? null,
-        target_version_range: edge.target_version_range ?? null,
-        conditions: edge.conditions ?? null,
-        evidence_ids: edge.evidence_ids ?? [],
-      };
-      if (record.id === canonicalId) outgoing.push({ ...row, direction: "outgoing" });
-      if (edge.target_id === canonicalId) incoming.push({ ...row, direction: "incoming" });
+  if (hasNormalizedCompatColumns(c)) {
+    type RawCompatRow = {
+      resource_id: string;
+      target_id: string;
+      relation: string;
+      status: string;
+      version_constraint: string | null;
+      source_version_range: string | null;
+      target_version_range: string | null;
+      conditions: string | null;
+      evidence_ids_json: string | null;
+    };
+    const toEdge = (
+      row: RawCompatRow,
+      direction: "outgoing" | "incoming",
+    ): CompatibilityEdgeRow => ({
+      direction,
+      source_id: row.resource_id,
+      target_id: row.target_id,
+      relation: row.relation,
+      status: row.status,
+      version_constraint: row.version_constraint ?? null,
+      source_version_range: row.source_version_range ?? null,
+      target_version_range: row.target_version_range ?? null,
+      conditions: row.conditions ?? null,
+      evidence_ids: row.evidence_ids_json ? (JSON.parse(row.evidence_ids_json) as string[]) : [],
+    });
+    const outRows = c.db
+      .prepare(
+        "SELECT resource_id, target_id, relation, status, version_constraint, source_version_range, target_version_range, conditions, evidence_ids_json FROM compatibility WHERE resource_id = ? ORDER BY rowid",
+      )
+      .all(canonicalId) as RawCompatRow[];
+    const inRows = c.db
+      .prepare(
+        "SELECT resource_id, target_id, relation, status, version_constraint, source_version_range, target_version_range, conditions, evidence_ids_json FROM compatibility WHERE target_id = ? ORDER BY rowid",
+      )
+      .all(canonicalId) as RawCompatRow[];
+    edges = [
+      ...outRows.map((r) => toEdge(r, "outgoing")),
+      ...inRows.map((r) => toEdge(r, "incoming")),
+    ];
+  } else {
+    const records = allRecords(c);
+    const outgoing: CompatibilityEdgeRow[] = [];
+    const incoming: CompatibilityEdgeRow[] = [];
+    for (const record of records) {
+      for (const edge of recordEdges(record)) {
+        const row: Omit<CompatibilityEdgeRow, "direction"> = {
+          source_id: record.id,
+          target_id: edge.target_id,
+          relation: edge.relation,
+          status: edge.status,
+          version_constraint: edge.version_constraint ?? null,
+          source_version_range: edge.source_version_range ?? null,
+          target_version_range: edge.target_version_range ?? null,
+          conditions: edge.conditions ?? null,
+          evidence_ids: edge.evidence_ids ?? [],
+        };
+        if (record.id === canonicalId) outgoing.push({ ...row, direction: "outgoing" });
+        if (edge.target_id === canonicalId) incoming.push({ ...row, direction: "incoming" });
+      }
     }
+    edges = [...outgoing, ...incoming];
   }
 
-  let edges: CompatibilityEdgeRow[] = [...outgoing, ...incoming];
   if (opts.targetId) {
     const resolvedTarget = resolveRedirectId(c, opts.targetId).canonicalId;
     edges = edges.filter(

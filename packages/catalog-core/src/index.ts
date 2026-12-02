@@ -1,4 +1,23 @@
 export type {
+  CycloneDxComponent,
+  LicenseAlert,
+  ManifestInput,
+  ManifestKind,
+  ParsedDependency,
+  ProjectAuditReport,
+  ResolvedDependencyAudit,
+} from "./audit.js";
+export {
+  auditProjectManifests,
+  detectManifestKind,
+  extractVersionFromSpec,
+  formatAuditMarkdown,
+  parseCargoTomlManifest,
+  parseGoModManifest,
+  parsePackageJsonManifest,
+  parsePyprojectTomlManifest,
+} from "./audit.js";
+export type {
   BlueprintCandidate,
   BlueprintLayer,
   BlueprintRequest,
@@ -32,6 +51,13 @@ export {
   traverseCompatibilityGraph,
 } from "./impact.js";
 export { makeTestRecord } from "./make-test-record.js";
+export type { OnboardingStarterKit } from "./onboarding.js";
+export {
+  buildOnboardingStarterKit,
+  formatAgentsMd,
+  formatMcpJson,
+  formatStackAdr,
+} from "./onboarding.js";
 export { applyFiltersAndRank, rankResources } from "./rank.js";
 export type { CatalogSearchResult } from "./search.js";
 export {

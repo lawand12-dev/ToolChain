@@ -29,10 +29,19 @@ async function callTool(name: string, args: Record<string, unknown>) {
 }
 
 describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
-  it("advertises the package version in GET metadata", async () => {
-    const meta = (await (await GET()).json()) as { version: string; tools: string[] };
+  it("advertises the package version, 10 tools, prompts, and SHA-256 fingerprint in GET metadata", async () => {
+    const meta = (await (await GET()).json()) as {
+      version: string;
+      tools: string[];
+      prompts: string[];
+      tool_catalog_sha256: string;
+      stateless: boolean;
+    };
     expect(meta.version).toBe(pkg.version);
-    expect(meta.tools).toHaveLength(8);
+    expect(meta.tools).toHaveLength(10);
+    expect(meta.prompts).toHaveLength(3);
+    expect(meta.stateless).toBe(true);
+    expect(meta.tool_catalog_sha256).toMatch(/^[a-f0-9]{64}$/);
   });
 
   it("advertises the package version in the initialize handshake", async () => {
@@ -68,5 +77,34 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(payload.items).toEqual([]);
     expect(payload.meta?.total).toBe(0);
     expect(payload.meta?.hint).toBeTruthy();
+  });
+
+  it("supports resolve_entity, audit_project_manifest, prompts/list, and Skills-over-MCP resource", async () => {
+    const ambig = (await callTool("resolve_entity", { query: "tanstack.com" })) as {
+      status?: string;
+      candidates?: unknown[];
+    };
+    expect(ambig.status).toBe("ambiguous");
+    expect((ambig.candidates ?? []).length).toBeGreaterThanOrEqual(2);
+
+    const audit = (await callTool("audit_project_manifest", {
+      filename: "package.json",
+      content: JSON.stringify({ dependencies: { "react-router": "^6.28.0", react: "^19.0.0" } }),
+    })) as { summary?: { resolved_count: number; eol_count: number } };
+    expect(audit.summary?.resolved_count).toBe(2);
+    expect(audit.summary?.eol_count).toBe(1);
+
+    const promptsRes = await POST(rpc("prompts/list", {}, 10));
+    const promptsJson = (await promptsRes.json()) as { result?: { prompts?: { name: string }[] } };
+    expect((promptsJson.result?.prompts ?? []).map((p) => p.name)).toContain("audit-stack");
+
+    const skillRes = await POST(
+      rpc("resources/read", { uri: "toolchain://skill/catalog-research" }, 11),
+    );
+    const skillJson = (await skillRes.json()) as {
+      result?: { contents?: { text?: string; mimeType?: string }[] };
+    };
+    expect(skillJson.result?.contents?.[0]?.mimeType).toBe("text/markdown");
+    expect(skillJson.result?.contents?.[0]?.text).toContain("ToolChain");
   });
 });

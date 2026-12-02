@@ -47,6 +47,47 @@ if (existsSync("generated/resources")) {
 if (existsSync("site-data/llms.txt")) {
   cpSync("site-data/llms.txt", join(PUBLIC, "llms.txt"));
 }
+if (existsSync("site-data/llms-full.txt")) {
+  cpSync("site-data/llms-full.txt", join(PUBLIC, "llms-full.txt"));
+}
+
+// OpenSearch XML for browser address-bar catalog search
+writeFileSync(
+  join(PUBLIC, "opensearch.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>ToolChain</ShortName>
+  <Description>Search ToolChain verified engineering tools, versions, MCP servers, and playbooks.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Url type="text/html" template="https://toolchain.run/browse?q={searchTerms}" />
+  <Image height="32" width="32" type="image/png">https://toolchain.run/favicon-32x32.png</Image>
+</OpenSearchDescription>
+`,
+);
+
+// Embeddable monochrome SVG verification badges for open-source maintainers
+if (existsSync("generated/catalog.json")) {
+  const badgesDir = join(PUBLIC, "badges");
+  rmSync(badgesDir, { recursive: true, force: true });
+  mkdirSync(badgesDir, { recursive: true });
+  const catalogRecords = JSON.parse(readFileSync("generated/catalog.json", "utf8"));
+  const escXml = (s) =>
+    String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  for (const r of catalogRecords) {
+    const slug = r.id.replace(/:/g, "--");
+    const ver = r.versions?.latest_stable ?? "verified";
+    const rightText = `v${ver} · ${r.verification?.status ?? "verified"}`;
+    const leftW = 76;
+    const rightW = Math.max(76, rightText.length * 6.5 + 16);
+    const totalW = Math.round(leftW + rightW);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="20" role="img" aria-label="ToolChain: ${escXml(rightText)}"><title>ToolChain: ${escXml(r.name)} (${escXml(rightText)})</title><rect width="${leftW}" height="20" rx="3" fill="#0f1011"/><rect x="${leftW}" width="${Math.round(rightW)}" height="20" rx="3" fill="#232629"/><rect x="${leftW}" width="4" height="20" fill="#232629"/><g fill="#f7f8f8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11"><text x="${leftW / 2}" y="14">ToolChain</text><text x="${Math.round(leftW + rightW / 2)}" y="14">${escXml(rightText)}</text></g></svg>\n`;
+    writeFileSync(join(badgesDir, `${slug}.svg`), svg);
+  }
+}
 
 if (existsSync("knowledge/schemas")) {
   rmSync(join(PUBLIC, "schemas"), { recursive: true, force: true });
@@ -94,6 +135,74 @@ writeFileSync(
 
 if (existsSync("server.json")) {
   cpSync("server.json", join(PUBLIC, "server.json"));
+  const reg = JSON.parse(readFileSync("server.json", "utf8"));
+  const serverCard = {
+    $schema: reg.$schema,
+    name: reg.name,
+    title: reg.title,
+    description: reg.description,
+    version: reg.version,
+    websiteUrl: reg.websiteUrl,
+    repository: reg.repository,
+    packages: reg.packages,
+    remotes: reg.remotes,
+    protocolVersion: "2026-07-28",
+    supportedProtocolVersions: ["2025-11-25", "2026-07-28"],
+    serverInfo: {
+      name: "toolchain-catalog",
+      title: reg.title,
+      version: reg.version,
+    },
+    iconUrl: "https://toolchain.run/icon-192.png",
+    documentationUrl: "https://toolchain.run/docs",
+    transport: {
+      type: "streamable-http",
+      endpoint: "/api/mcp",
+      url: "https://toolchain.run/api/mcp",
+      stateless: true,
+    },
+    authentication: { required: false, schemes: [] },
+    capabilities: {
+      tools: { listChanged: false },
+      resources: { subscribe: false, listChanged: false },
+      prompts: { listChanged: false },
+      completions: {},
+    },
+    cacheHints: { ttlMs: 300_000, cacheScope: "public" },
+    tools: [
+      "list_taxonomy",
+      "search_resources",
+      "get_resource",
+      "compare_resources",
+      "get_compatibility",
+      "get_collection",
+      "prepare_project_blueprint",
+      "get_playbook",
+      "resolve_entity",
+      "audit_project_manifest",
+    ],
+    prompts: ["audit-stack", "prepare-project", "compare-candidates"],
+    resources: [
+      "toolchain://taxonomy",
+      "toolchain://resource/{id}",
+      "toolchain://resource/{id}/section/{section}",
+      "toolchain://collection/{slug}",
+      "toolchain://playbook/{slug}",
+      "toolchain://skill/catalog-research",
+    ],
+    skills: [
+      {
+        name: "toolchain-catalog-research",
+        uri: "toolchain://skill/catalog-research",
+        install: "npx skills add lawand12-dev/ToolChain --skill toolchain-catalog-research",
+      },
+    ],
+  };
+  const wellKnownMcp = join(PUBLIC, ".well-known/mcp");
+  mkdirSync(wellKnownMcp, { recursive: true });
+  const serializedCard = `${JSON.stringify(serverCard, null, 2)}\n`;
+  writeFileSync(join(wellKnownMcp, "server-card.json"), serializedCard);
+  writeFileSync(join(PUBLIC, ".well-known/mcp.json"), serializedCard);
 }
 
 process.stdout.write(

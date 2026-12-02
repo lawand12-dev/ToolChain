@@ -5,6 +5,7 @@ import { loadData } from "./http";
 import { jsonSource } from "./source";
 import { sqliteSource } from "./source-sqlite";
 import {
+  auditProjectManifestTool,
   compareResourcesTool,
   getCollectionTool,
   getCompatibilityTool,
@@ -12,6 +13,7 @@ import {
   getResource,
   listTaxonomyTool,
   prepareProjectBlueprintTool,
+  resolveEntityTool,
   searchResources,
 } from "./tools";
 
@@ -96,6 +98,29 @@ describe.skipIf(!hasCatalog)("stdio / HTTP payload parity", () => {
     };
     expect(withoutTimestamp(prepareProjectBlueprintTool(http, request))).toBe(
       withoutTimestamp(prepareProjectBlueprintTool(stdio, request)),
+    );
+
+    expect(JSON.stringify(resolveEntityTool(http, "tanstack.com"))).toBe(
+      JSON.stringify(resolveEntityTool(stdio, "tanstack.com")),
+    );
+    expect(JSON.stringify(resolveEntityTool(http, "postgresql.org"))).toBe(
+      JSON.stringify(resolveEntityTool(stdio, "postgresql.org")),
+    );
+    const auditInput = [
+      {
+        filename: "package.json",
+        content: '{"dependencies":{"drizzle-orm":"^0.45.0","vitest":"^5.1.0"}}',
+      },
+    ];
+    expect(JSON.stringify(auditProjectManifestTool(http, auditInput))).toBe(
+      JSON.stringify(auditProjectManifestTool(stdio, auditInput)),
+    );
+    expect(
+      JSON.stringify(getCompatibilityTool(http, "tech:drizzle-orm", { pathTo: "tech:postgresql" })),
+    ).toBe(
+      JSON.stringify(
+        getCompatibilityTool(stdio, "tech:drizzle-orm", { pathTo: "tech:postgresql" }),
+      ),
     );
   });
 });
