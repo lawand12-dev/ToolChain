@@ -1,5 +1,5 @@
 /**
- * Backend-agnostic catalog access for the MCP tools.
+ * Backend-agnostic catalog access for the MCP tools, prompts, and resources.
  *
  * The stdio server reads a SQLite snapshot while the Vercel HTTP server reads
  * the generated JSON artifacts. Both expose the same `CatalogSource`, so the
@@ -12,6 +12,7 @@ import type {
   CatalogRecord,
   CollectionManifest,
   PlaybookRecord,
+  RedirectsRegistry,
 } from "@toolchain/catalog-schema/types";
 
 /** The taxonomy fields the tools actually read, independent of index shape. */
@@ -27,6 +28,8 @@ export type CatalogSource = {
   taxonomy: TaxonomyEntry[];
   collections: CollectionManifest[];
   playbooks: PlaybookRecord[];
+  redirects: RedirectsRegistry;
+  skillMarkdown: string;
   /** Resolve an alias/redirect to its canonical record ID. */
   resolveId(raw: string): { canonicalId: string; redirectedFrom: string | null };
   /** Full search with pagination metadata. */
@@ -39,6 +42,8 @@ export type JsonCatalogData = {
   collections: CollectionManifest[];
   playbooks: PlaybookRecord[];
   redirects: Map<string, string>;
+  redirectsRegistry: RedirectsRegistry;
+  skillMarkdown: string;
 };
 
 /** Build a source over the generated JSON artifacts used by the HTTP transport. */
@@ -48,6 +53,8 @@ export function jsonSource(data: JsonCatalogData): CatalogSource {
     taxonomy: data.taxonomy,
     collections: data.collections,
     playbooks: data.playbooks,
+    redirects: data.redirectsRegistry,
+    skillMarkdown: data.skillMarkdown,
     resolveId(raw) {
       const canonicalId = data.redirects.get(raw) ?? raw;
       return { canonicalId, redirectedFrom: canonicalId === raw ? null : raw };

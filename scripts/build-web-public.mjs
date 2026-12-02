@@ -94,6 +94,74 @@ writeFileSync(
 
 if (existsSync("server.json")) {
   cpSync("server.json", join(PUBLIC, "server.json"));
+  const reg = JSON.parse(readFileSync("server.json", "utf8"));
+  const serverCard = {
+    $schema: reg.$schema,
+    name: reg.name,
+    title: reg.title,
+    description: reg.description,
+    version: reg.version,
+    websiteUrl: reg.websiteUrl,
+    repository: reg.repository,
+    packages: reg.packages,
+    remotes: reg.remotes,
+    protocolVersion: "2026-07-28",
+    supportedProtocolVersions: ["2025-11-25", "2026-07-28"],
+    serverInfo: {
+      name: "toolchain-catalog",
+      title: reg.title,
+      version: reg.version,
+    },
+    iconUrl: "https://toolchain.run/icon-192.png",
+    documentationUrl: "https://toolchain.run/docs",
+    transport: {
+      type: "streamable-http",
+      endpoint: "/api/mcp",
+      url: "https://toolchain.run/api/mcp",
+      stateless: true,
+    },
+    authentication: { required: false, schemes: [] },
+    capabilities: {
+      tools: { listChanged: false },
+      resources: { subscribe: false, listChanged: false },
+      prompts: { listChanged: false },
+      completions: {},
+    },
+    cacheHints: { ttlMs: 300_000, cacheScope: "public" },
+    tools: [
+      "list_taxonomy",
+      "search_resources",
+      "get_resource",
+      "compare_resources",
+      "get_compatibility",
+      "get_collection",
+      "prepare_project_blueprint",
+      "get_playbook",
+      "resolve_entity",
+      "audit_project_manifest",
+    ],
+    prompts: ["audit-stack", "prepare-project", "compare-candidates"],
+    resources: [
+      "toolchain://taxonomy",
+      "toolchain://resource/{id}",
+      "toolchain://resource/{id}/section/{section}",
+      "toolchain://collection/{slug}",
+      "toolchain://playbook/{slug}",
+      "toolchain://skill/catalog-research",
+    ],
+    skills: [
+      {
+        name: "toolchain-catalog-research",
+        uri: "toolchain://skill/catalog-research",
+        install: "npx skills add lawand12-dev/ToolChain --skill toolchain-catalog-research",
+      },
+    ],
+  };
+  const wellKnownMcp = join(PUBLIC, ".well-known/mcp");
+  mkdirSync(wellKnownMcp, { recursive: true });
+  const serializedCard = `${JSON.stringify(serverCard, null, 2)}\n`;
+  writeFileSync(join(wellKnownMcp, "server-card.json"), serializedCard);
+  writeFileSync(join(PUBLIC, ".well-known/mcp.json"), serializedCard);
 }
 
 process.stdout.write(

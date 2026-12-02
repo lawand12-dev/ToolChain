@@ -1,4 +1,4 @@
-/** MCP server construction (official @modelcontextprotocol/sdk, 8 read-only tools + 5 URI templates). */
+/** MCP server construction (official @modelcontextprotocol/sdk, 10 read-only tools + 6 URI resources + 3 prompts). */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import { openCatalog } from "@toolchain/catalog-store-sqlite";
@@ -14,7 +14,7 @@ export function openDefaultCatalog(dbPath: string): CatalogDb {
 
 export function buildServer(c: CatalogDb): McpServer {
   const server = new McpServer(SERVER_INFO, {
-    capabilities: { tools: {}, resources: {} },
+    capabilities: { tools: {}, resources: {}, prompts: {}, completions: {} },
   });
   registerTools(server, sqliteSource(c));
   return server;

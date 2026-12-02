@@ -6,14 +6,13 @@
   "cleanUrls": true,
   "functions": {
     "api/mcp.mjs": {
-      "includeFiles": "{generated/catalog.json,generated/indexes/**,knowledge/redirects.json}"
+      "includeFiles": "{generated/catalog.json,generated/indexes/**,knowledge/redirects.json,skills/catalog-research/SKILL.md}"
     }
   },
   "rewrites": [
     { "source": "/api/mcp", "destination": "/api/mcp" },
-    { "source": "/.well-known/mcp/server-card.json", "destination": "/server.json" },
     {
-      "source": "/((?!api/|indexes/|resources-data/|schemas/|downloads/|brand/|\\.well-known/|llms\\.txt|sitemap\\.xml|robots\\.txt|catalog\\.json|server\\.json|site\\.webmanifest|favicon\\.ico|favicon-[0-9x]+\\.png|apple-touch-icon\\.png|icon-[0-9]+\\.png|og-image\\.png|assets/).*)",
+      "source": "/((?!api/|indexes/|resources-data/|schemas/|downloads/|brand/|\\.well-known/|llms\\.txt|llms-full\\.txt|opensearch\\.xml|sitemap\\.xml|robots\\.txt|catalog\\.json|server\\.json|site\\.webmanifest|favicon\\.ico|favicon-[0-9x]+\\.png|apple-touch-icon\\.png|icon-[0-9]+\\.png|og-image\\.png|assets/).*)",
       "destination": "/index.html"
     }
   ],
@@ -49,7 +48,7 @@
       ]
     },
     {
-      "source": "/(indexes/.*|resources-data/.*|catalog\\.json|llms\\.txt|server\\.json|\\.well-known/.*|schemas/.*|downloads/.*)",
+      "source": "/(indexes/.*|resources-data/.*|catalog\\.json|llms\\.txt|llms-full\\.txt|opensearch\\.xml|server\\.json|\\.well-known/.*|schemas/.*|downloads/.*)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" },
@@ -65,7 +64,10 @@
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },
-        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Accept, Mcp-Session-Id" }
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Accept, Mcp-Session-Id, Mcp-Method, Mcp-Name, MCP-Protocol-Version, traceparent"
+        }
       ]
     }
   ]

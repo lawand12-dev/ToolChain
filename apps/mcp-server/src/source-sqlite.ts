@@ -1,4 +1,5 @@
 /** SQLite-backed `CatalogSource` used by the stdio transport. */
+import type { RedirectEntry } from "@toolchain/catalog-schema/types";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import {
   allRecords,
@@ -8,7 +9,20 @@ import {
   resolveRedirectId,
   searchCatalogWithMeta,
 } from "@toolchain/catalog-store-sqlite";
+import { loadSkillMarkdown } from "./skill";
 import type { CatalogSource } from "./source";
+
+function loadRedirectsFromDb(c: CatalogDb): RedirectEntry[] {
+  const exists = c.db
+    .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'redirects'")
+    .get() as { name: string } | undefined;
+  if (!exists) return [];
+  return c.db
+    .prepare(
+      "SELECT from_id, from_path, to_id, to_path, type, moved_at, reason FROM redirects ORDER BY rowid",
+    )
+    .all() as RedirectEntry[];
+}
 
 export function sqliteSource(c: CatalogDb): CatalogSource {
   return {
@@ -16,6 +30,8 @@ export function sqliteSource(c: CatalogDb): CatalogSource {
     taxonomy: listTaxonomy(c),
     collections: listCollections(c),
     playbooks: listPlaybooks(c),
+    redirects: { schema_version: "1.0.0", redirects: loadRedirectsFromDb(c) },
+    skillMarkdown: loadSkillMarkdown(),
     resolveId(raw) {
       return resolveRedirectId(c, raw);
     },

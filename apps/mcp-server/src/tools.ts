@@ -1,9 +1,14 @@
-import type { BlueprintRequest } from "@toolchain/catalog-core";
+import type { BlueprintRequest, ChangeEventKind, ManifestInput } from "@toolchain/catalog-core";
 import {
+  analyzeChangeImpact,
+  auditProjectManifests,
   checkVersionStatus,
   compareResources,
+  findDependencyPath,
   prepareProjectBlueprint,
   recordEdges,
+  resolveEntity,
+  traverseCompatibilityGraph,
 } from "@toolchain/catalog-core";
 import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema";
 import type { CollectionManifest } from "@toolchain/catalog-schema/types";
@@ -189,15 +194,78 @@ export function compareResourcesTool(source: CatalogSource, ids: string[], dimen
   return { ...result, missing_ids: missing, note: "No winner is declared; the caller decides." };
 }
 
-/** Directed compatibility & relationship graph traversal. */
+/** Directed compatibility, multi-hop traversal, shortest path, and change-impact analysis. */
 export function getCompatibilityTool(
   source: CatalogSource,
   id: string,
-  opts: { targetId?: string; relation?: string[] } = {},
+  opts: {
+    targetId?: string;
+    relation?: string[];
+    depth?: number;
+    pathTo?: string;
+    impactEvent?: {
+      event_kind: ChangeEventKind;
+      from_version?: string;
+      to_version?: string;
+      advisory_id?: string;
+      summary?: string;
+    };
+  } = {},
 ) {
   const { canonicalId, redirectedFrom } = source.resolveId(id);
   const rec = source.records.find((r) => r.id === canonicalId);
   if (!rec) return { found: false as const, id, error: `not found: ${id}` };
+
+  if (opts.impactEvent) {
+    const impact = analyzeChangeImpact(source.records, source.collections, source.playbooks, [], {
+      resource_id: canonicalId,
+      event_kind: opts.impactEvent.event_kind,
+      from_version: opts.impactEvent.from_version ?? null,
+      to_version: opts.impactEvent.to_version ?? null,
+      advisory_id: opts.impactEvent.advisory_id ?? null,
+      summary: opts.impactEvent.summary ?? `Impact check for ${canonicalId}`,
+    });
+    return {
+      found: true as const,
+      id: canonicalId,
+      resolved_from: redirectedFrom,
+      latest_stable: rec.versions?.latest_stable ?? null,
+      impact,
+    };
+  }
+
+  if (opts.pathTo) {
+    const targetId = source.resolveId(opts.pathTo).canonicalId;
+    const hops = findDependencyPath(
+      source.records,
+      canonicalId,
+      targetId,
+      Math.min(6, Math.max(1, opts.depth ?? 4)),
+    );
+    return {
+      found: true as const,
+      id: canonicalId,
+      resolved_from: redirectedFrom,
+      target_id: targetId,
+      path_found: hops !== null,
+      hops: hops ?? [],
+    };
+  }
+
+  const maxDepth = Math.min(4, Math.max(1, opts.depth ?? 1));
+  if (maxDepth > 1 && !opts.targetId) {
+    const traversal = traverseCompatibilityGraph(source.records, canonicalId, {
+      maxDepth,
+      relations: opts.relation as never,
+    });
+    return {
+      found: true as const,
+      id: canonicalId,
+      resolved_from: redirectedFrom,
+      latest_stable: rec.versions?.latest_stable ?? null,
+      traversal,
+    };
+  }
 
   const outgoing = recordEdges(rec).map((edge) => ({
     direction: "outgoing" as const,
@@ -323,4 +391,31 @@ export function getPlaybookTool(
       last_reviewed_at: pb.last_reviewed_at,
     })),
   };
+}
+
+/** Resolve a name, alias, domain, PURL, GitHub repo, or legacy ID without unsafe merging. */
+export function resolveEntityTool(source: CatalogSource, query: string) {
+  const res = resolveEntity(source.records, source.redirects, query);
+  if (res.status === "resolved") {
+    return {
+      status: res.status,
+      query: res.query,
+      canonical_id: res.canonical_id,
+      match_kind: res.match_kind,
+      redirected_from: res.redirected_from,
+      confidence: res.confidence,
+      name: res.record.name,
+      kind: res.record.kind,
+      latest_stable: res.record.versions?.latest_stable ?? null,
+      official_site: res.record.links.official_site ?? null,
+      documentation: res.record.links.documentation ?? null,
+      repository: res.record.links.repository ?? null,
+    };
+  }
+  return res;
+}
+
+/** Audit project manifest content or a dependency map for EOL versions, licenses, conflicts, and playbooks. */
+export function auditProjectManifestTool(source: CatalogSource, inputs: ManifestInput[]) {
+  return auditProjectManifests(source.records, source.playbooks, inputs);
 }
