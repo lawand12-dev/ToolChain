@@ -4,7 +4,7 @@ Set up ToolChain locally for development, cataloging, self-hosting, or Vercel de
 
 ## Prerequisites
 
-- Node.js 22.12+ (required for built-in `node:sqlite` FTS5 indexing)
+- Node.js 22.12+ (required for built-in `node:sqlite` FTS5 indexing; CI and Vercel run Node.js 26)
 - npm 10+ (npm workspaces)
 
 ## Install and build
@@ -18,7 +18,7 @@ npm run build
 
 `npm run build` compiles all 5 workspace packages, validates all canonical Markdown records in `knowledge/resources/`, and generates:
 
-- `generated/catalog.json` and `generated/indexes/` (7 machine indexes)
+- `generated/catalog.json` and `generated/indexes/` (8 machine indexes)
 - `generated/catalog.sqlite` (SQLite + FTS5 + redirects + collections + version snapshots)
 - `CATALOG.md` and `knowledge/resources/<category>/README.md`
 - `site-data/` (versioned JSON, SQLite snapshots, static fallback HTML, `llms.txt`)
@@ -30,6 +30,7 @@ npm run build
 
 | Script                  | Purpose                                               |
 | ----------------------- | ----------------------------------------------------- |
+| `npm run dev`           | Build the catalog, then start the Vite dev server     |
 | `npm run format`        | Format source files with Biome                        |
 | `npm run lint`          | Check Biome lint and formatting rules                 |
 | `npm run lint:fix`      | Auto-fix formatting and safe lint rules               |
@@ -38,6 +39,9 @@ npm run build
 | `npm test`              | Run all Vitest suites                                 |
 | `npm run test:coverage` | Run tests with 80% package coverage thresholds        |
 | `npm run build`         | Full build (packages, catalog, web, MCP, CLI)         |
+| `npm run check:config`  | Verify the Vercel SPA/MCP routing contract            |
+| `npm run verify:routes` | Check every route and static export on a running site |
+| `npm run audit`         | `npm audit --audit-level=high`                        |
 | `npm run commitlint`    | Validate the latest Conventional Commit message       |
 
 ## Run the web UI
@@ -55,6 +59,16 @@ npm run build
 npm run serve --workspace=@toolchain/catalog-web
 # http://127.0.0.1:4173
 ```
+
+Verify every SPA route and static export against the running server:
+
+```bash
+npm run verify:routes -- --base http://127.0.0.1:4173 --skip-api
+```
+
+The local static server does not host `/api/mcp`; local MCP is stdio. Omit `--skip-api` when checking a deployment.
+
+Runtime configuration is documented in [`.env.example`](../.env.example). The supported variables are `CATALOG_DB`, `CATALOG_WEB_ROOT`, `PORT`, `GITHUB_TOKEN`, and `SOURCE_DATE_EPOCH`; the local server binds to `127.0.0.1` only.
 
 ## Connect the MCP server
 
@@ -86,7 +100,7 @@ npm run serve --workspace=@toolchain/catalog-web
 }
 ```
 
-Both endpoints expose the same 6 read-only tools:
+Both endpoints expose the same 10 read-only tools:
 
 - `list_taxonomy`
 - `search_resources`
@@ -94,8 +108,12 @@ Both endpoints expose the same 6 read-only tools:
 - `compare_resources`
 - `get_compatibility`
 - `get_collection`
+- `prepare_project_blueprint`
+- `get_playbook`
+- `resolve_entity`
+- `audit_project_manifest`
 
-See [`guides/mcp-and-agent-serving.md`](guides/mcp-and-agent-serving.md) for client-specific instructions and URI templates.
+They also expose 3 prompts (`compare-candidates`, `audit-stack`, `prepare-project`) and 6 URI resource templates. See [`guides/mcp-and-agent-serving.md`](guides/mcp-and-agent-serving.md) for client-specific instructions and the full URI list.
 
 ## Run the CLI
 

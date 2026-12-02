@@ -7,7 +7,7 @@ description: Query the ToolChain v2.0.0 evidence-first engineering knowledge cat
 
 Use the read-only ToolChain MCP server (`https://toolchain.run/api/mcp` or offline `apps/mcp-server`) to retrieve structured, sourced engineering knowledge with minimal token overhead. Never duplicate catalog contents in prompts or skills.
 
-## Progressive retrieval workflow (7 read-only tools)
+## Progressive retrieval workflow (10 read-only tools)
 
 Always retrieve the narrowest layer needed for the current decision:
 
@@ -17,6 +17,9 @@ Always retrieve the narrowest layer needed for the current decision:
 4. **Layer 3 (Targeted Section):** Once a tool is selected, call `get_resource(id, detail="section", section="installation-and-setup")` or `"configuration-and-usage"` instead of fetching `detail="full"`.
 5. **Layer 4 (Version Audit & Deltas):** Always pass `installed_version` (e.g. `"6.28.0"` for React Router or `"14.2.0"` for Next.js) to `get_resource` when working in an existing repository to receive EOL warnings, migration links, and version delta snapshots.
 6. **Project Preparation Blueprint:** When starting a new application or evaluating a multi-layer stack, call `prepare_project_blueprint` with the project description, languages, deployment target, and constraints (e.g. `open-source-only`, `permissive-license`, `self-hosted`).
+7. **Ambiguous names:** Call `resolve_entity` with a tool name, alias, domain, PURL, or GitHub repo before guessing an ID. It refuses to merge ambiguous matches.
+8. **Playbooks:** Call `get_playbook` (with `slug` or `query`) before choosing libraries for a known problem domain to reuse pitfalls, patterns, and verification checklists.
+9. **Existing dependencies:** Call `audit_project_manifest` with manifest content or a dependencies map to flag EOL majors, SemVer mismatches, copyleft licenses, and stack conflicts.
 
 ## Evidence, unknowns, and security rules
 

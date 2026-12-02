@@ -4,9 +4,10 @@
 
 | Version | Supported |
 | ------- | --------- |
-| `main`  | Yes       |
+| `2.x`   | Yes       |
+| `< 2.0` | No        |
 
-ToolChain is pre-1.0. Security fixes land on `main`; there are no maintained release branches yet.
+Security fixes land on `main` and the latest `2.x` release. There are no maintained release branches yet.
 
 ## Reporting a vulnerability
 
@@ -42,7 +43,7 @@ Include:
 
 ### Out of scope
 
-- Third-party tools cataloged in `data/entries/` — we do not control their security
+- Third-party tools cataloged in `knowledge/resources/` — we do not control their security
 - External websites linked in evidence
 - A user's local machine or network configuration
 - Vulnerabilities that require a compromised local account
@@ -56,7 +57,7 @@ Include:
 - Sanitize rendered HTML.
 - The local web server binds only to `127.0.0.1`.
 - The MCP server is read-only and makes no outbound calls during a user query.
-- Dependencies are checked in CI and with `npm audit`.
+- Dependencies are audited in CI (`npm audit --audit-level=high`), monitored weekly by Dependabot, and scanned with CodeQL.
 
 ## Recognition
 

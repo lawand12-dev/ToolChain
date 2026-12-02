@@ -6,7 +6,7 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 - [`getting-started.md`](getting-started.md): local setup, build, Web UI, Remote and stdio MCP, CLI, and quality gates.
 - [`../README.md`](../README.md): repository overview and quickstart.
-- [`../CATALOG.md`](../CATALOG.md): generated master catalog index across all 9 categories and 107 verified records.
+- [`../CATALOG.md`](../CATALOG.md): generated master catalog index across all 9 categories and 112 verified records.
 - [`../DESIGN.md`](../DESIGN.md): editorial visual system, semantic tokens, and accessibility rules.
 
 ## Guides
@@ -18,7 +18,7 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 ## Architecture and system specification
 
 - [`engineering-intelligence/README.md`](engineering-intelligence/README.md): Engineering Intelligence workstream (19 specifications, live Context.dev provenance audit, technical demonstrations A-H, and ToolChain integration blueprint).
-- [`architecture/knowledge-repository-architecture.md`](architecture/knowledge-repository-architecture.md): canonical v2.0.0 knowledge repository specification (9 categories, 60 subcategories, 12 kinds). The shipped v2.1.0 server adds `prepare_project_blueprint` and `get_playbook` for 8 tools plus 5 URI templates.
+- [`architecture/knowledge-repository-architecture.md`](architecture/knowledge-repository-architecture.md): canonical v2.0.0 knowledge repository specification (9 categories, 60 subcategories, 12 kinds). The shipped v2.1.0 server adds `prepare_project_blueprint` and `get_playbook` for 10 tools plus 6 URI templates.
 - [`system/overview.md`](system/overview.md): product boundary and runtime request flow.
 - [`system/architecture.md`](system/architecture.md): system architecture index.
 - [`system/technology-stack.md`](system/technology-stack.md): verified stack decisions and dependency versions.

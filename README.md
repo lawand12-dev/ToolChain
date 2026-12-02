@@ -12,6 +12,14 @@
   <strong>Open-source, evidence-first engineering knowledge and project preparation infrastructure (<code>toolchain.run</code>).</strong>
 </p>
 
+<p align="center">
+  <a href="https://github.com/lawand12-dev/ToolChain/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/lawand12-dev/ToolChain/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/lawand12-dev/ToolChain/actions/workflows/security.yml"><img alt="Security" src="https://github.com/lawand12-dev/ToolChain/actions/workflows/security.yml/badge.svg" /></a>
+  <a href="LICENSE"><img alt="Code license: MIT" src="https://img.shields.io/badge/code-MIT-111111" /></a>
+  <a href="LICENSE-DATA"><img alt="Data license: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-111111" /></a>
+  <a href="https://toolchain.run"><img alt="Live site" src="https://img.shields.io/badge/live-toolchain.run-111111" /></a>
+</p>
+
 ToolChain helps human developers and AI coding agents discover, evaluate, verify versions for, compare, and assemble engineering technologies, repositories, MCP servers, and Agent Skills before and during software development. Every canonical record pairs primary-source URLs, verified release versions, SPDX licenses, pricing models, compatibility edges, security boundaries, and explicit unknowns.
 
 ToolChain is a knowledge and preparation layer, not a coding agent:
@@ -20,6 +28,48 @@ ToolChain is a knowledge and preparation layer, not a coding agent:
 - No user accounts, telemetry, or paid API requirements
 - No aggregate quality scores or hardcoded universal winners
 - No automatic execution of third-party installation commands
+
+<p align="center">
+  <a href="https://toolchain.run"><img alt="ToolChain homepage showing a live verified canonical record" src="assets/screenshots/home.png" width="880" /></a>
+</p>
+
+<p align="center">
+  <a href="https://toolchain.run/browse"><img alt="Browse catalog with hard filters and verified match reasons" src="assets/screenshots/browse.png" width="434" /></a>
+  <a href="https://toolchain.run/prepare"><img alt="Project preparation blueprint with starter kit and compatibility alerts" src="assets/screenshots/prepare.png" width="434" /></a>
+</p>
+
+## Try it in 60 seconds
+
+Add the zero-install, read-only remote MCP server to Claude Code, Cursor, Codex, OpenCode, or any Streamable HTTP MCP client:
+
+```json
+{
+  "mcpServers": {
+    "toolchain": {
+      "url": "https://toolchain.run/api/mcp"
+    }
+  }
+}
+```
+
+Then ask your agent: _"Find a Postgres ORM with a permissive license and compare the trade-offs."_
+
+Want the offline path instead?
+
+```bash
+git clone https://github.com/lawand12-dev/ToolChain.git
+cd ToolChain
+npm install
+npm run build
+node apps/mcp-server/dist/index.js   # 100% offline stdio MCP over generated/catalog.sqlite
+```
+
+Or query the catalog from your terminal:
+
+```bash
+npm run catalog -- search "vector database" --format human
+npm run catalog -- compare tech:drizzle-orm tech:prisma
+```
 
 ## Current release status (`v2.1.0`)
 
@@ -42,8 +92,8 @@ See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 112 rec
 | Surface                                        | What it provides                                                                                                                                                                                                                                            |
 | :--------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Web UI (`apps/catalog-web`)**                | Monochrome Linear/Vercel-inspired dark & light interface with instant search, `/prepare` project blueprint workbench, installed-version checker, difference-highlighting compare, curated stacks, local ADR choices, quick-jump (`/`), and live MCP tester. |
-| **Remote HTTP MCP (`api/mcp.mjs`)**            | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` (pre-bundled from `apps/mcp-server/src/http.ts`) with 8 progressive tools.                                                                                           |
-| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 8 tools and 5 cacheable URI resource templates.                                                                                                                                       |
+| **Remote HTTP MCP (`api/mcp.mjs`)**            | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` (pre-bundled from `apps/mcp-server/src/http.ts`) with 10 read-only tools, 3 prompts, and 6 URI templates.                                                            |
+| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 10 tools and 6 cacheable URI resource templates.                                                                                                                                      |
 | **CLI (`apps/catalog-cli`)**                   | Terminal search (`--format human\|json`), version/EOL audits (`version --installed`), compatibility graph traversal, comparisons, and Markdown/JSON engineering blueprints (`prepare`).                                                                     |
 | **Static exports (`apps/catalog-web/public`)** | Direct CORS-enabled `/llms.txt`, `/catalog.json`, `/server.json`, `/indexes/*.json`, `/schemas/v2.0.0/*`, `/brand/*`, and `/downloads/latest/catalog.sqlite`.                                                                                               |
 
@@ -63,7 +113,7 @@ npm run build
 ### Run the web UI locally
 
 ```bash
-npm run dev --workspace=@toolchain/catalog-web
+npm run dev   # builds the catalog, then starts the Vite dev server
 ```
 
 Or serve the production static bundle with the local `127.0.0.1` SQLite API:
@@ -147,7 +197,7 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 ├── api/                       Vercel serverless Streamable HTTP MCP endpoint (/api/mcp)
 ├── apps/
 │   ├── catalog-web/           React 19 + Vite 8 + Tailwind 4 UI & local 127.0.0.1 server
-│   ├── mcp-server/            Read-only offline stdio MCP server (8 tools + 5 URI templates)
+│   ├── mcp-server/            Read-only offline stdio MCP server (10 tools + 6 URI templates)
 │   └── catalog-cli/           Terminal CLI for search, version audits, compare, blueprints, choices
 ├── assets/brand/              Monochrome logo lockups (dark/light), favicons, PWA icons, OG banner
 ├── packages/
@@ -157,11 +207,11 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 │   ├── catalog-ui/            Shared Base UI primitives, monochrome tokens, repository seam
 │   └── source-adapters/       Read-only upstream parsers and staging seam
 ├── knowledge/
-│   ├── resources/             107 canonical Markdown profiles across 9 categories
+│   ├── resources/             112 canonical Markdown profiles across 9 categories
 │   ├── collections/           9 curated reference stacks and workflow kits (YAML)
 │   ├── taxonomy/              Controlled 9-category / 60-subcategory & tag registries
 │   ├── schemas/               JSON Schema Draft 2020-12 base + 12 kind contracts
-│   ├── versions/              5 tracked major-version delta snapshots
+│   ├── versions/              8 tracked major-version delta snapshots
 │   └── redirects.json         Legacy ID redirect table
 ├── generated/                 Compiled JSON, indexes, and SQLite (never hand-edit)
 ├── site-data/                 Versioned snapshots, static fallback site, llms.txt
@@ -174,22 +224,30 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 ## Quality gates & benchmarks
 
 ```bash
+npm run check:config                         # Vercel routing contract (SPA deep links + MCP)
 npm run lint                                 # Biome 2 lint and formatting
 npm run typecheck                            # TypeScript 7 strict typecheck
 npm run validate                             # JSON Schema + taxonomy + reference + prompt-injection checks
 npm test                                     # Vitest unit and integration suites
 npm run build                                # Full packages + catalog + apps build
+npm run audit                                # npm audit (high severity and above)
 node scripts/smoke-mcp-stdio.mjs             # Live MCP stdio initialize handshake check
+npm run verify:routes -- --base http://127.0.0.1:4173 --skip-api   # Every SPA route + static export
 npx tsx scripts/benchmark-scenarios.ts       # 7-scenario retrieval, version, blueprint & token benchmark
 ```
+
+CI runs all of the above, plus CodeQL, a secret scan, generated-output drift detection, and a scheduled production route smoke test.
 
 ## Contributing & governance
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Every record requires primary-source evidence and explicit unknowns; unsupported claims are not merged.
 
+New here? Start with a [`good first issue`](https://github.com/lawand12-dev/ToolChain/labels/good%20first%20issue), open a [discussion](https://github.com/lawand12-dev/ToolChain/discussions), or add a single evidence-backed record with `npm run new-entry`.
+
 - Commit messages follow [`COMMIT_CONVENTION.md`](COMMIT_CONVENTION.md) (Conventional Commits enforced via Husky + commitlint).
 - Report security issues privately via [`SECURITY.md`](SECURITY.md).
 - Participation follows [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+- Roadmap and current bottlenecks: [`docs/plans/ROADMAP.md`](docs/plans/ROADMAP.md).
 
 ## License
 
@@ -205,4 +263,6 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Every record requires primary-source 
 - MCP & agent serving guide: [`docs/guides/mcp-and-agent-serving.md`](docs/guides/mcp-and-agent-serving.md)
 - Active roadmap: [`docs/plans/ROADMAP.md`](docs/plans/ROADMAP.md)
 - Catalog index: [`CATALOG.md`](CATALOG.md)
+- Good first issues: <https://github.com/lawand12-dev/ToolChain/labels/good%20first%20issue>
+- Discussions: <https://github.com/lawand12-dev/ToolChain/discussions>
 - Issues: <https://github.com/lawand12-dev/ToolChain/issues>

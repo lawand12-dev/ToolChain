@@ -149,8 +149,11 @@ Before merging a catalog entry, verify:
 - [ ] No unexplained quality scores or "best" badges
 - [ ] License SPDX matches repository LICENSE
 - [ ] Pricing source URL is official
-- [ ] Categories reference `data/categories/registry.json`
-- [ ] `primary_category` is one of the `categories` values
+- [ ] `primary_category` is one of the 9 slugs in `knowledge/taxonomy/categories.yaml`
+- [ ] `subcategory` exists under that category in `knowledge/taxonomy/categories.yaml`
+- [ ] Every tag exists in `knowledge/taxonomy/tags.yaml`
+- [ ] File path matches `knowledge/resources/<primary_category>/<subcategory>/<slug>.md`
+- [ ] `npm run validate` passes locally
 - [ ] No hardcoded secrets in code or examples
 - [ ] No `console.log` in code examples
 - [ ] Code examples are copy-paste runnable

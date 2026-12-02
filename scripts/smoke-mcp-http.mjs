@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Smoke-tests the exact bundled Vercel HTTP MCP handler (api/mcp.mjs) in plain Node.js.
- * Verifies GET metadata, POST tools/list (all 8 tools), and POST tools/call.
+ * Verifies GET metadata, POST tools/list (all 10 tools), and POST tools/call.
  */
 const mod = await import("../api/mcp.mjs");
 
