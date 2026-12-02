@@ -1,4 +1,23 @@
 export type {
+  CycloneDxComponent,
+  LicenseAlert,
+  ManifestInput,
+  ManifestKind,
+  ParsedDependency,
+  ProjectAuditReport,
+  ResolvedDependencyAudit,
+} from "./audit.js";
+export {
+  auditProjectManifests,
+  detectManifestKind,
+  extractVersionFromSpec,
+  formatAuditMarkdown,
+  parseCargoTomlManifest,
+  parseGoModManifest,
+  parsePackageJsonManifest,
+  parsePyprojectTomlManifest,
+} from "./audit.js";
+export type {
   BlueprintCandidate,
   BlueprintLayer,
   BlueprintRequest,

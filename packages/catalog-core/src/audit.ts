@@ -1,0 +1,670 @@
+/**
+ * Deterministic, zero-LLM repository manifest auditing engine.
+ *
+ * Parses package.json, pyproject.toml, Cargo.toml, go.mod, or structured
+ * dependency maps, resolves packages against canonical ToolChain records,
+ * runs EOL/version checks, license/copyleft checks, stack conflict analysis,
+ * playbook matching, and CycloneDX 1.6 SBOM component projection.
+ */
+import type { CatalogRecord, PlaybookRecord } from "@toolchain/catalog-schema/types";
+import type { StackConflict } from "./impact.js";
+import { detectStackConflicts } from "./impact.js";
+import type { VersionStatusReport } from "./version.js";
+import { checkVersionStatus } from "./version.js";
+
+export type ManifestKind = "package.json" | "pyproject.toml" | "Cargo.toml" | "go.mod" | "manual";
+
+export type ParsedDependency = {
+  package_name: string;
+  ecosystem: "npm" | "pypi" | "cargo" | "golang" | "unknown";
+  spec: string;
+  normalized_version: string | null;
+  section: string;
+  source_manifest: ManifestKind;
+};
+
+export type ManifestInput = {
+  kind?: ManifestKind;
+  filename?: string;
+  content?: string;
+  dependencies?: Record<string, string>;
+  ecosystem?: ParsedDependency["ecosystem"];
+};
+
+export type ResolvedDependencyAudit = {
+  package_name: string;
+  ecosystem: ParsedDependency["ecosystem"];
+  installed_spec: string;
+  normalized_version: string | null;
+  source_manifest: ManifestKind;
+  resource_id: string;
+  resource_name: string;
+  kind: string;
+  license_spdx: string | null;
+  purl: string | null;
+  osv_ecosystem: string | null;
+  version_check: VersionStatusReport;
+};
+
+export type LicenseAlert = {
+  resource_id: string;
+  resource_name: string;
+  license_spdx: string;
+  severity: "warning" | "info";
+  detail: string;
+  evidence_ids: string[];
+};
+
+export type CycloneDxComponent = {
+  type: "library" | "framework" | "application";
+  name: string;
+  version: string;
+  purl?: string;
+  licenses?: { license: { id: string } }[];
+};
+
+export type ProjectAuditReport = {
+  schema_version: "1.0.0";
+  audited_at: string;
+  manifests_parsed: { kind: ManifestKind; dependency_count: number }[];
+  resolved_dependencies: ResolvedDependencyAudit[];
+  unresolved_packages: { package_name: string; spec: string; ecosystem: string }[];
+  eol_or_outdated: ResolvedDependencyAudit[];
+  license_alerts: LicenseAlert[];
+  stack_conflicts: StackConflict[];
+  recommended_playbooks: {
+    slug: string;
+    title: string;
+    domain: string;
+    matched_resource_ids: string[];
+  }[];
+  cyclonedx_bom: {
+    bomFormat: "CycloneDX";
+    specVersion: "1.6";
+    version: 1;
+    components: CycloneDxComponent[];
+  };
+  summary: {
+    total_dependencies: number;
+    resolved_count: number;
+    unresolved_count: number;
+    eol_count: number;
+    maintenance_count: number;
+    conflict_count: number;
+    license_alert_count: number;
+    playbook_count: number;
+  };
+};
+
+const COPYLEFT_OR_SOURCE_AVAILABLE = ["AGPL", "GPL", "SSPL", "BSL", "FSL", "EUPL", "LGPL"];
+
+/** Package-to-canonical-ID aliases for common ecosystem packages whose name differs from slug. */
+const WELL_KNOWN_PACKAGE_ALIASES: Record<string, string> = {
+  next: "tech:nextjs",
+  react: "tech:react",
+  "react-dom": "tech:react",
+  "react-router": "tech:react-router",
+  "react-router-dom": "tech:react-router",
+  "@tanstack/react-query": "tech:tanstack-query",
+  "@tanstack/react-router": "tech:tanstack-router",
+  "@tanstack/react-start": "tech:tanstack-router",
+  tailwindcss: "tech:tailwindcss",
+  "drizzle-orm": "tech:drizzle-orm",
+  prisma: "tech:prisma",
+  "@prisma/client": "tech:prisma",
+  pg: "tech:postgresql",
+  postgres: "tech:postgresql",
+  psycopg: "tech:postgresql",
+  psycopg2: "tech:postgresql",
+  asyncpg: "tech:postgresql",
+  "better-sqlite3": "tech:sqlite",
+  "better-auth": "tech:better-auth",
+  "@clerk/nextjs": "tech:clerk",
+  "@clerk/react": "tech:clerk",
+  "@clerk/backend": "tech:clerk",
+  stripe: "tech:stripe-node",
+  resend: "tech:resend",
+  hono: "tech:hono",
+  "@trpc/server": "tech:trpc",
+  "@trpc/client": "tech:trpc",
+  vitest: "tech:vitest",
+  "@playwright/test": "tech:playwright",
+  playwright: "tech:playwright",
+  "@biomejs/biome": "tech:biome",
+  vite: "tech:vite",
+  turbo: "tech:turborepo",
+  typescript: "tech:typescript",
+  zustand: "tech:zustand",
+  vue: "tech:vue",
+  astro: "tech:astro",
+  "@astrojs/starlight": "tech:astro-starlight",
+  electron: "tech:electron",
+  expo: "tech:expo",
+  "@tauri-apps/api": "tech:tauri",
+  "@tauri-apps/cli": "tech:tauri",
+  ai: "tech:vercel-ai-sdk",
+  openai: "tech:openai-api",
+  "@anthropic-ai/sdk": "tech:anthropic-api",
+  anthropic: "tech:anthropic-api",
+  "@google/genai": "tech:gemini-api",
+  "google-genai": "tech:gemini-api",
+  "@supabase/supabase-js": "tech:supabase",
+  ioredis: "tech:redis",
+  redis: "tech:redis",
+  "posthog-js": "tech:posthog",
+  "posthog-node": "tech:posthog",
+  "@sentry/node": "tech:sentry",
+  "@sentry/react": "tech:sentry",
+  "@sentry/nextjs": "tech:sentry",
+  "sentry-sdk": "tech:sentry",
+  "@opentelemetry/api": "tech:opentelemetry",
+  "@opentelemetry/sdk-node": "tech:opentelemetry",
+  "opentelemetry-api": "tech:opentelemetry",
+  meilisearch: "tech:meilisearch",
+  "@qdrant/js-client-rest": "tech:qdrant",
+  "qdrant-client": "tech:qdrant",
+  duckdb: "tech:duckdb",
+  "@duckdb/node-api": "tech:duckdb",
+  "neo4j-driver": "tech:neo4j",
+  neo4j: "tech:neo4j",
+  "@temporalio/client": "tech:temporal",
+  "@temporalio/worker": "tech:temporal",
+  temporalio: "tech:temporal",
+  fastapi: "tech:fastapi",
+  "pydantic-ai": "tech:pydantic-ai",
+  langgraph: "tech:langgraph",
+  langfuse: "tech:langfuse",
+  ruff: "tech:ruff",
+  mypy: "tech:mypy",
+  vllm: "tech:vllm",
+  unsloth: "tech:unsloth",
+  axolotl: "tech:axolotl",
+  e2b: "tech:e2b",
+  "@e2b/code-interpreter": "tech:e2b",
+  "@mendable/firecrawl-js": "tech:firecrawl",
+  "firecrawl-py": "tech:firecrawl",
+  esbuild: "tech:esbuild",
+  oxlint: "tech:oxc",
+  node: "tech:nodejs",
+  python: "tech:python",
+  go: "tech:go",
+  "github.com/caddyserver/caddy/v2": "tech:caddy",
+};
+
+/** Extract the first numeric version token from a dependency range spec (e.g. "^18.2.0" -> "18.2.0"). */
+export function extractVersionFromSpec(spec: string | null | undefined): string | null {
+  if (!spec?.trim()) return null;
+  const trimmed = spec.trim();
+  if (
+    trimmed === "*" ||
+    trimmed === "latest" ||
+    trimmed === "workspace:*" ||
+    trimmed.startsWith("git+") ||
+    trimmed.startsWith("http")
+  ) {
+    return null;
+  }
+  const m = trimmed.match(/(\d+(?:\.\d+){0,2})/);
+  return m?.[1] ?? null;
+}
+
+/** Parse npm package.json into normalized dependencies. */
+export function parsePackageJsonManifest(content: string): ParsedDependency[] {
+  let pkg: Record<string, unknown>;
+  try {
+    pkg = JSON.parse(content) as Record<string, unknown>;
+  } catch {
+    return [];
+  }
+  const out: ParsedDependency[] = [];
+  const sections = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"];
+  for (const sec of sections) {
+    const obj = pkg[sec];
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) continue;
+    for (const [name, specVal] of Object.entries(obj as Record<string, unknown>)) {
+      if (typeof specVal !== "string") continue;
+      out.push({
+        package_name: name,
+        ecosystem: "npm",
+        spec: specVal,
+        normalized_version: extractVersionFromSpec(specVal),
+        section: sec,
+        source_manifest: "package.json",
+      });
+    }
+  }
+  const engines = pkg["engines"];
+  if (engines && typeof engines === "object" && !Array.isArray(engines)) {
+    const nodeSpec = (engines as Record<string, unknown>)["node"];
+    if (typeof nodeSpec === "string") {
+      out.push({
+        package_name: "node",
+        ecosystem: "npm",
+        spec: nodeSpec,
+        normalized_version: extractVersionFromSpec(nodeSpec),
+        section: "engines",
+        source_manifest: "package.json",
+      });
+    }
+  }
+  return out;
+}
+
+/** Parse Python pyproject.toml (PEP 621 + Poetry) dependencies without external TOML libs. */
+export function parsePyprojectTomlManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  const reqPy = content.match(/^\s*requires-python\s*=\s*["']([^"']+)["']/m);
+  if (reqPy?.[1]) {
+    out.push({
+      package_name: "python",
+      ecosystem: "pypi",
+      spec: reqPy[1],
+      normalized_version: extractVersionFromSpec(reqPy[1]),
+      section: "project",
+      source_manifest: "pyproject.toml",
+    });
+  }
+
+  // PEP 621 dependencies = [ "fastapi>=0.115", ... ]
+  const depArrays = content.matchAll(/(?:^|\n)\s*dependencies\s*=\s*\[([\s\S]*?)\]/g);
+  for (const block of depArrays) {
+    const inner = block[1] ?? "";
+    for (const m of inner.matchAll(/["']([A-Za-z0-9_.-]+)(?:\[[^\]]+\])?\s*([^"']*)["']/g)) {
+      const name = m[1]?.trim();
+      if (!name) continue;
+      const spec = (m[2] ?? "").trim() || "*";
+      out.push({
+        package_name: name.toLowerCase(),
+        ecosystem: "pypi",
+        spec,
+        normalized_version: extractVersionFromSpec(spec),
+        section: "dependencies",
+        source_manifest: "pyproject.toml",
+      });
+    }
+  }
+
+  // Poetry [tool.poetry.dependencies]
+  const poetryMatch = content.match(/\[tool\.poetry\.dependencies\]([\s\S]*?)(?=\n\[|$)/);
+  if (poetryMatch?.[1]) {
+    for (const line of poetryMatch[1].split("\n")) {
+      const clean = line.split("#")[0]?.trim() ?? "";
+      const kv = clean.match(/^([A-Za-z0-9_.-]+)\s*=\s*(.+)$/);
+      if (!kv?.[1] || !kv[2]) continue;
+      const name = kv[1].toLowerCase();
+      const rawVal = kv[2].trim();
+      const verMatch =
+        rawVal.match(/version\s*=\s*["']([^"']+)["']/) ?? rawVal.match(/^["']([^"']+)["']$/);
+      const spec = verMatch?.[1] ?? rawVal;
+      out.push({
+        package_name: name,
+        ecosystem: "pypi",
+        spec,
+        normalized_version: extractVersionFromSpec(spec),
+        section: "tool.poetry.dependencies",
+        source_manifest: "pyproject.toml",
+      });
+    }
+  }
+  return out;
+}
+
+/** Parse Rust Cargo.toml dependencies without external TOML libs. */
+export function parseCargoTomlManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  const sectionRe =
+    /\[(dependencies|dev-dependencies|build-dependencies|workspace\.dependencies)\]([\s\S]*?)(?=\n\[|$)/g;
+  for (const match of content.matchAll(sectionRe)) {
+    const section = match[1] ?? "dependencies";
+    const body = match[2] ?? "";
+    for (const line of body.split("\n")) {
+      const clean = line.split("#")[0]?.trim() ?? "";
+      const kv = clean.match(/^([A-Za-z0-9_-]+)\s*=\s*(.+)$/);
+      if (!kv?.[1] || !kv[2]) continue;
+      const name = kv[1];
+      const val = kv[2].trim();
+      const verMatch =
+        val.match(/version\s*=\s*["']([^"']+)["']/) ?? val.match(/^["']([^"']+)["']$/);
+      const spec = verMatch?.[1] ?? val;
+      out.push({
+        package_name: name,
+        ecosystem: "cargo",
+        spec,
+        normalized_version: extractVersionFromSpec(spec),
+        section,
+        source_manifest: "Cargo.toml",
+      });
+    }
+  }
+  return out;
+}
+
+/** Parse Go go.mod directives. */
+export function parseGoModManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  const goVer = content.match(/^\s*go\s+(\d+\.\d+(?:\.\d+)?)/m);
+  if (goVer?.[1]) {
+    out.push({
+      package_name: "go",
+      ecosystem: "golang",
+      spec: goVer[1],
+      normalized_version: goVer[1],
+      section: "toolchain",
+      source_manifest: "go.mod",
+    });
+  }
+  const singleRe = /^\s*require\s+([^\s()]+)\s+([^\s/]+)/gm;
+  for (const m of content.matchAll(singleRe)) {
+    if (!m[1] || !m[2]) continue;
+    out.push({
+      package_name: m[1],
+      ecosystem: "golang",
+      spec: m[2],
+      normalized_version: extractVersionFromSpec(m[2]),
+      section: "require",
+      source_manifest: "go.mod",
+    });
+  }
+  const blockRe = /require\s*\(([\s\S]*?)\)/g;
+  for (const block of content.matchAll(blockRe)) {
+    for (const line of (block[1] ?? "").split("\n")) {
+      const clean = line.split("//")[0]?.trim() ?? "";
+      const m = clean.match(/^([^\s]+)\s+([^\s]+)$/);
+      if (!m?.[1] || !m[2]) continue;
+      out.push({
+        package_name: m[1],
+        ecosystem: "golang",
+        spec: m[2],
+        normalized_version: extractVersionFromSpec(m[2]),
+        section: "require",
+        source_manifest: "go.mod",
+      });
+    }
+  }
+  return out;
+}
+
+/** Detect manifest kind from filename or content heuristics. */
+export function detectManifestKind(input: ManifestInput): ManifestKind {
+  if (input.kind) return input.kind;
+  const fname = (input.filename ?? "").toLowerCase();
+  if (fname.endsWith("package.json")) return "package.json";
+  if (fname.endsWith("pyproject.toml")) return "pyproject.toml";
+  if (fname.endsWith("cargo.toml")) return "Cargo.toml";
+  if (fname.endsWith("go.mod")) return "go.mod";
+  const content = (input.content ?? "").trim();
+  if (content.startsWith("{")) return "package.json";
+  if (/\[tool\.poetry|requires-python|\[project\]/.test(content)) return "pyproject.toml";
+  if (/\[package\]|\[dependencies\]/.test(content)) return "Cargo.toml";
+  if (/^module\s+/m.test(content)) return "go.mod";
+  return "manual";
+}
+
+function parseManifestInput(input: ManifestInput): {
+  kind: ManifestKind;
+  deps: ParsedDependency[];
+} {
+  const kind = detectManifestKind(input);
+  if (input.dependencies && Object.keys(input.dependencies).length > 0) {
+    const eco = input.ecosystem ?? "unknown";
+    return {
+      kind,
+      deps: Object.entries(input.dependencies).map(([name, spec]) => ({
+        package_name: name,
+        ecosystem: eco,
+        spec,
+        normalized_version: extractVersionFromSpec(spec),
+        section: "dependencies",
+        source_manifest: kind,
+      })),
+    };
+  }
+  const content = input.content ?? "";
+  switch (kind) {
+    case "package.json":
+      return { kind, deps: parsePackageJsonManifest(content) };
+    case "pyproject.toml":
+      return { kind, deps: parsePyprojectTomlManifest(content) };
+    case "Cargo.toml":
+      return { kind, deps: parseCargoTomlManifest(content) };
+    case "go.mod":
+      return { kind, deps: parseGoModManifest(content) };
+    default:
+      return { kind: "manual", deps: [] };
+  }
+}
+
+function buildPackageLookup(records: CatalogRecord[]): Map<string, CatalogRecord> {
+  const map = new Map<string, CatalogRecord>();
+  const byId = new Map(records.map((r) => [r.id, r]));
+
+  for (const r of records) {
+    const slug = (r.id.split(":")[1] ?? r.id).toLowerCase();
+    map.set(r.id.toLowerCase(), r);
+    map.set(slug, r);
+    if (r.external_ids?.purl) {
+      const body = r.external_ids.purl.replace(/^pkg:[^/]+\//i, "").split("@")[0] ?? "";
+      try {
+        map.set(decodeURIComponent(body).toLowerCase(), r);
+      } catch {
+        map.set(body.toLowerCase(), r);
+      }
+    }
+    for (const alias of r.aliases ?? []) {
+      const clean = alias.trim().toLowerCase();
+      if (clean && !map.has(clean)) map.set(clean, r);
+    }
+  }
+  for (const [pkgName, canonicalId] of Object.entries(WELL_KNOWN_PACKAGE_ALIASES)) {
+    const rec = byId.get(canonicalId);
+    if (rec) map.set(pkgName.toLowerCase(), rec);
+  }
+  return map;
+}
+
+/** Audit one or more project manifests against verified ToolChain catalog records and playbooks. */
+export function auditProjectManifests(
+  records: CatalogRecord[],
+  playbooks: PlaybookRecord[],
+  inputs: ManifestInput[],
+): ProjectAuditReport {
+  const lookup = buildPackageLookup(records);
+  const manifestsParsed: { kind: ManifestKind; dependency_count: number }[] = [];
+  const allDeps: ParsedDependency[] = [];
+
+  for (const input of inputs) {
+    const parsed = parseManifestInput(input);
+    manifestsParsed.push({ kind: parsed.kind, dependency_count: parsed.deps.length });
+    allDeps.push(...parsed.deps);
+  }
+
+  const resolvedByResource = new Map<string, ResolvedDependencyAudit>();
+  const unresolved: { package_name: string; spec: string; ecosystem: string }[] = [];
+  const installedVersions: Record<string, string> = {};
+
+  for (const dep of allDeps) {
+    const key = dep.package_name.trim().toLowerCase();
+    const rec = lookup.get(key);
+    if (!rec) {
+      unresolved.push({
+        package_name: dep.package_name,
+        spec: dep.spec,
+        ecosystem: dep.ecosystem,
+      });
+      continue;
+    }
+    if (resolvedByResource.has(rec.id)) continue;
+    const versionCheck = checkVersionStatus(rec, dep.normalized_version ?? undefined);
+    if (dep.normalized_version) installedVersions[rec.id] = dep.normalized_version;
+    resolvedByResource.set(rec.id, {
+      package_name: dep.package_name,
+      ecosystem: dep.ecosystem,
+      installed_spec: dep.spec,
+      normalized_version: dep.normalized_version,
+      source_manifest: dep.source_manifest,
+      resource_id: rec.id,
+      resource_name: rec.name,
+      kind: rec.kind,
+      license_spdx: rec.license?.spdx ?? null,
+      purl: rec.external_ids?.purl ?? null,
+      osv_ecosystem: rec.security?.osv_ecosystem ?? null,
+      version_check: versionCheck,
+    });
+  }
+
+  const resolved = [...resolvedByResource.values()].sort((a, b) =>
+    a.resource_id.localeCompare(b.resource_id),
+  );
+  const resolvedIds = resolved.map((r) => r.resource_id);
+  const resolvedIdSet = new Set(resolvedIds);
+  const byId = new Map(records.map((r) => [r.id, r]));
+
+  const eolOrOutdated = resolved.filter(
+    (r) =>
+      r.version_check.installed_status === "eol" ||
+      r.version_check.installed_status === "maintenance",
+  );
+
+  const licenseAlerts: LicenseAlert[] = [];
+  for (const dep of resolved) {
+    const rec = byId.get(dep.resource_id);
+    const spdx = dep.license_spdx ?? "";
+    const upper = spdx.toUpperCase();
+    if (spdx && COPYLEFT_OR_SOURCE_AVAILABLE.some((p) => upper.includes(p))) {
+      licenseAlerts.push({
+        resource_id: dep.resource_id,
+        resource_name: dep.resource_name,
+        license_spdx: spdx,
+        severity:
+          upper.includes("AGPL") || upper.includes("GPL") || upper.includes("SSPL")
+            ? "warning"
+            : "info",
+        detail: `${dep.resource_name} is licensed under ${spdx}; review source-available or copyleft terms.`,
+        evidence_ids: rec?.license?.evidence_ids ?? [],
+      });
+    }
+  }
+
+  const stackConflicts = detectStackConflicts(records, resolvedIds, installedVersions);
+
+  const recommendedPlaybooks = playbooks
+    .map((pb) => ({
+      slug: pb.slug,
+      title: pb.title,
+      domain: pb.domain,
+      matched_resource_ids: pb.related_resource_ids.filter((rid) => resolvedIdSet.has(rid)),
+    }))
+    .filter((pb) => pb.matched_resource_ids.length > 0)
+    .sort((a, b) => b.matched_resource_ids.length - a.matched_resource_ids.length);
+
+  const components: CycloneDxComponent[] = resolved.map((dep) => ({
+    type:
+      dep.kind === "framework" ? "framework" : dep.kind === "library" ? "library" : "application",
+    name: dep.package_name,
+    version: dep.normalized_version ?? dep.version_check.latest_stable ?? "unknown",
+    ...(dep.purl
+      ? {
+          purl: dep.normalized_version
+            ? `${dep.purl.split("@")[0]}@${dep.normalized_version}`
+            : dep.purl,
+        }
+      : {}),
+    ...(dep.license_spdx ? { licenses: [{ license: { id: dep.license_spdx } }] } : {}),
+  }));
+
+  return {
+    schema_version: "1.0.0",
+    audited_at: new Date().toISOString().slice(0, 10),
+    manifests_parsed: manifestsParsed,
+    resolved_dependencies: resolved,
+    unresolved_packages: unresolved,
+    eol_or_outdated: eolOrOutdated,
+    license_alerts: licenseAlerts,
+    stack_conflicts: stackConflicts,
+    recommended_playbooks: recommendedPlaybooks,
+    cyclonedx_bom: {
+      bomFormat: "CycloneDX",
+      specVersion: "1.6",
+      version: 1,
+      components,
+    },
+    summary: {
+      total_dependencies: allDeps.length,
+      resolved_count: resolved.length,
+      unresolved_count: unresolved.length,
+      eol_count: resolved.filter((r) => r.version_check.installed_status === "eol").length,
+      maintenance_count: resolved.filter((r) => r.version_check.installed_status === "maintenance")
+        .length,
+      conflict_count: stackConflicts.length,
+      license_alert_count: licenseAlerts.length,
+      playbook_count: recommendedPlaybooks.length,
+    },
+  };
+}
+
+/** Render a concise, evidence-linked Markdown audit report. */
+export function formatAuditMarkdown(report: ProjectAuditReport): string {
+  const s = report.summary;
+  const lines: string[] = [
+    `# ToolChain Repository Manifest Audit (${report.audited_at})`,
+    "",
+    `- **Manifests parsed:** ${report.manifests_parsed.map((m) => `${m.kind} (${m.dependency_count})`).join(", ") || "none"}`,
+    `- **Catalog matches:** ${s.resolved_count} resolved, ${s.unresolved_count} outside catalog`,
+    `- **Version risk:** ${s.eol_count} EOL, ${s.maintenance_count} maintenance`,
+    `- **Stack conflicts:** ${s.conflict_count} | **License alerts:** ${s.license_alert_count} | **Matching playbooks:** ${s.playbook_count}`,
+    "",
+  ];
+
+  if (report.resolved_dependencies.length > 0) {
+    lines.push(
+      "## Resolved Dependencies",
+      "",
+      "| Package | Canonical ID | Installed | Latest | Status | License |",
+      "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    );
+    for (const d of report.resolved_dependencies) {
+      lines.push(
+        `| \`${d.package_name}\` | \`${d.resource_id}\` | \`${d.installed_spec}\` | \`${d.version_check.latest_stable ?? "unknown"}\` | \`${d.version_check.installed_status}\` | ${d.license_spdx ?? "unknown"} |`,
+      );
+    }
+    lines.push("");
+  }
+
+  if (report.eol_or_outdated.length > 0) {
+    lines.push("## EOL & Maintenance Advisories", "");
+    for (const d of report.eol_or_outdated) {
+      lines.push(
+        `- **${d.resource_name}** (\`${d.installed_spec}\` -> \`${d.version_check.installed_status}\`): ${d.version_check.advisory}${d.version_check.migration_url ? ` ([migration guide](${d.version_check.migration_url}))` : ""}`,
+      );
+    }
+    lines.push("");
+  }
+
+  if (report.stack_conflicts.length > 0) {
+    lines.push("## Stack Conflicts & Compatibility Checks", "");
+    for (const c of report.stack_conflicts) {
+      lines.push(`- **[${c.severity.toUpperCase()}] ${c.kind}:** ${c.detail}`);
+    }
+    lines.push("");
+  }
+
+  if (report.license_alerts.length > 0) {
+    lines.push("## License & Copyleft Review", "");
+    for (const l of report.license_alerts) {
+      lines.push(`- **${l.resource_name}** (\`${l.license_spdx}\`): ${l.detail}`);
+    }
+    lines.push("");
+  }
+
+  if (report.recommended_playbooks.length > 0) {
+    lines.push("## Recommended Engineering Playbooks", "");
+    for (const p of report.recommended_playbooks) {
+      lines.push(
+        `- **${p.title}** (\`${p.slug}\`, ${p.domain}) — matched via ${p.matched_resource_ids.join(", ")}`,
+      );
+    }
+    lines.push("");
+  }
+
+  return lines.join("\n");
+}

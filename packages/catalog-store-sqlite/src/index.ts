@@ -1,6 +1,7 @@
 export {
   buildSqlDump,
   FTS_POPULATE_SQL,
+  insertsForBrandAssets,
   insertsForCollections,
   insertsForPlaybooks,
   insertsForRecord,
@@ -17,6 +18,7 @@ export type {
 export {
   allRecords,
   closeCatalog,
+  getBrandAsset,
   getCollection,
   getCompatibilityEdges,
   getPlaybook,
