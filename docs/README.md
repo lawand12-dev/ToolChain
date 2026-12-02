@@ -17,6 +17,7 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 ## Architecture and system specification
 
+- [`engineering-intelligence/README.md`](engineering-intelligence/README.md): Engineering Intelligence workstream (19 specifications, live Context.dev provenance audit, technical demonstrations A-H, and ToolChain integration blueprint).
 - [`architecture/knowledge-repository-architecture.md`](architecture/knowledge-repository-architecture.md): canonical v2.0.0 knowledge repository specification (9 categories, 60 subcategories, 12 kinds). The shipped v2.1.0 server adds `prepare_project_blueprint` and `get_playbook` for 8 tools plus 5 URI templates.
 - [`system/overview.md`](system/overview.md): product boundary and runtime request flow.
 - [`system/architecture.md`](system/architecture.md): system architecture index.

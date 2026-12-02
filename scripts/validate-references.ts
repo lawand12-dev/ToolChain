@@ -10,7 +10,11 @@ import type {
   RedirectsRegistry,
   TaxonomyRegistry,
 } from "@toolchain/catalog-schema";
-import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema";
+import {
+  auditResourceLinks,
+  CANONICAL_KINDS_V2,
+  validateBrandAssets,
+} from "@toolchain/catalog-schema";
 import yaml from "js-yaml";
 import { scanContentForInjection } from "./check-prompt-injection";
 
@@ -121,6 +125,31 @@ for (const r of records) {
     }
   }
 
+  const positiveTargets = new Set(
+    (r.relationships ?? [])
+      .filter((rel) => rel.relation === "works_with" || rel.relation === "integrates_with")
+      .map((rel) => rel.target_id),
+  );
+  for (const rel of r.relationships ?? []) {
+    if (
+      rel.relation === "incompatible_with" &&
+      positiveTargets.has(rel.target_id) &&
+      rel.status !== "disputed" &&
+      !rel.source_version_range &&
+      !rel.target_version_range
+    ) {
+      problems.push(
+        `${r.id}: contradictory unscoped incompatible_with and positive edge to "${rel.target_id}" without version range or disputed status`,
+      );
+    }
+  }
+
+  for (const linkIssue of auditResourceLinks(r)) {
+    if (linkIssue.severity === "error") {
+      problems.push(`${r.id}: ${linkIssue.detail}`);
+    }
+  }
+
   const sectionNames = new Set((r._sections ?? []).map((s) => s.name));
   for (const reqSec of REQUIRED_SECTIONS) {
     if (!sectionNames.has(reqSec))
@@ -163,6 +192,24 @@ if (existsSync(PLAYBOOKS_INDEX)) {
     const hits = scanContentForInjection(pb.body ?? "");
     for (const h of hits)
       problems.push(`playbook ${pb.slug}: prompt-injection check failed (${h})`);
+  }
+}
+
+const BRAND_ICONS_FILE = "knowledge/brand-icons.json";
+if (existsSync(BRAND_ICONS_FILE)) {
+  const brandJson = JSON.parse(readFileSync(BRAND_ICONS_FILE, "utf8")) as {
+    icons?: Record<string, unknown>;
+  };
+  const brandVal = validateBrandAssets(brandJson);
+  if (!brandVal.valid) {
+    for (const err of brandVal.errors) {
+      problems.push(`brand-icons.json: ${err.path}: ${err.message}`);
+    }
+  }
+  for (const iconId of Object.keys(brandJson.icons ?? {})) {
+    if (!ids.has(iconId)) {
+      problems.push(`brand-icons.json: orphan asset key "${iconId}" does not exist in catalog`);
+    }
   }
 }
 

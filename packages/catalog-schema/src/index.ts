@@ -1,9 +1,11 @@
 export * from "./freshness.js";
 export * from "./kinds.js";
+export * from "./links.js";
 export * from "./types.js";
 export type { ValidationResult } from "./validate.js";
 export {
   normalizeV2Record,
+  validateBrandAssets,
   validateCollection,
   validatePlaybook,
   validateRedirects,

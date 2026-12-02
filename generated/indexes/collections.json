@@ -52,8 +52,8 @@
         "kind": "mcp_server",
         "summary": "Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents.",
         "path": "knowledge/resources/agent-ecosystem/mcp-servers/upstash-context7.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/360fdfdf-f906-4d9e-903d-cb0e8f1f0e8d.png",
+        "icon_mode": "light"
       },
       {
         "id": "skill:toolchain-catalog-research",
@@ -72,8 +72,8 @@
         "kind": "cloud_service",
         "summary": "Unified hosted web context API for AI agents and LLMs providing scraping, crawling, web search, brand intelligence, and structured Markdown/JSON output.",
         "path": "knowledge/resources/ai-ml/rag-retrieval/context-dev.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/a733464d-8b28-4af2-8d18-e82741ff2d8d.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:firecrawl",
@@ -82,8 +82,8 @@
         "kind": "cloud_service",
         "summary": "Web scraping and crawling API that converts websites into clean LLM-ready Markdown and schema-validated JSON.",
         "path": "knowledge/resources/ai-ml/rag-retrieval/firecrawl.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/4d9d94f8-6e5c-4e4c-85cd-349f8e68df4b.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "skill:samber-caveman",
@@ -167,8 +167,8 @@
         "kind": "database_engine",
         "summary": "In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage.",
         "path": "knowledge/resources/data-systems/nosql-databases/duckdb.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/f9cbb59e-f4e9-47aa-9ac0-187b3800b6b1.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:clickhouse",
@@ -177,8 +177,8 @@
         "kind": "database_engine",
         "summary": "Open-source distributed columnar OLAP database engineered for real-time analytical queries, observability telemetry, and high-throughput append-only ingestion.",
         "path": "knowledge/resources/data-systems/nosql-databases/clickhouse.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/bacc4765-00f5-4098-9488-d5f065277e73.svg",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:valkey",
@@ -187,8 +187,8 @@
         "kind": "database_engine",
         "summary": "Linux Foundation BSD-3-Clause in-memory key-value data store forked from Redis 7.2.4, providing sub-millisecond caching, pub/sub, streams, and cluster sharding.",
         "path": "knowledge/resources/data-systems/caching-kv/valkey.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/1dbc26a8-6524-45b2-8971-9d70c42264b1.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:meilisearch",
@@ -197,8 +197,8 @@
         "kind": "database_engine",
         "summary": "MIT-licensed Rust full-text and hybrid vector search engine delivering typo-tolerant, faceted, search-as-you-type queries out of the box.",
         "path": "knowledge/resources/data-systems/search-engines/meilisearch.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/5925089d-7863-46b6-8bd2-ae64433d7d8e.png",
+        "icon_mode": "dark"
       }
     ]
   },
@@ -252,8 +252,8 @@
         "kind": "runtime_toolchain",
         "summary": "High-performance Rust build system and task orchestrator for JavaScript and TypeScript monorepos with content-hashed local and remote caching.",
         "path": "knowledge/resources/foundations/monorepo-task-runners/turborepo.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/30bb6b6d-b916-4936-98d9-98f7d66bed0c.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:biome",
@@ -346,8 +346,8 @@
         "kind": "developer_tool",
         "summary": "GPU-accelerated open-source code editor written in Rust with native LSP, tree-sitter syntax, multiplayer editing, and MCP/agent integration.",
         "path": "knowledge/resources/developer-tools/ides-editors/zed.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/eac361d8-f259-482e-a8ca-b6b701cabf75.png",
+        "icon_mode": "light"
       },
       {
         "id": "tech:biome",
@@ -376,8 +376,8 @@
         "kind": "database_engine",
         "summary": "Self-contained, serverless, public-domain embedded ACID SQL database engine with built-in FTS5 full-text search and single-file storage.",
         "path": "knowledge/resources/data-systems/relational-databases/sqlite.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/b04eee1d-41d9-4607-bbe8-ef882e6bae1a.svg",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:ollama",
@@ -386,8 +386,8 @@
         "kind": "developer_tool",
         "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
         "path": "knowledge/resources/ai-ml/inference-engines/ollama.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/a317d1c6-497b-4764-887a-81adabe91f3a.png",
+        "icon_mode": "dark"
       }
     ]
   },
@@ -440,8 +440,8 @@
         "kind": "framework",
         "summary": "Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge.",
         "path": "knowledge/resources/application-engineering/backend-frameworks/hono.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/cad6bb83-77f8-44ac-90c5-cd81dfe274be.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:better-auth",
@@ -450,8 +450,8 @@
         "kind": "library",
         "summary": "Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database.",
         "path": "knowledge/resources/application-engineering/auth-identity/better-auth.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/dc22a657-17b0-43f5-9df5-66567d1116ef.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:drizzle-orm",
@@ -590,8 +590,8 @@
         "kind": "library",
         "summary": "Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database.",
         "path": "knowledge/resources/application-engineering/auth-identity/better-auth.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/dc22a657-17b0-43f5-9df5-66567d1116ef.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:stripe-node",
@@ -650,8 +650,8 @@
         "kind": "mcp_server",
         "summary": "Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents.",
         "path": "knowledge/resources/agent-ecosystem/mcp-servers/upstash-context7.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/360fdfdf-f906-4d9e-903d-cb0e8f1f0e8d.png",
+        "icon_mode": "light"
       },
       {
         "id": "mcp:github-mcp-server",
@@ -733,8 +733,8 @@
         "kind": "runtime_toolchain",
         "summary": "Fast Rust-based Python package and project manager replacing pip, pip-tools, pipx, pyenv, and virtualenv with universal cross-platform lockfiles and managed Python installs.",
         "path": "knowledge/resources/foundations/package-managers/uv.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/a88c056f-13ca-4618-b765-313f6ccc5463.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:ruff",
@@ -743,8 +743,8 @@
         "kind": "developer_tool",
         "summary": "Extremely fast Rust-implemented Python linter and code formatter replacing Flake8, Black, isort, pyupgrade, and dozens of plugins in a single binary.",
         "path": "knowledge/resources/quality-security/linting-formatting/ruff.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/a88c056f-13ca-4618-b765-313f6ccc5463.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:fastapi",
@@ -753,8 +753,8 @@
         "kind": "framework",
         "summary": "Modern async Python ASGI web framework built on Starlette and Pydantic that derives request validation, dependency injection, and OpenAPI schemas from Python type hints.",
         "path": "knowledge/resources/application-engineering/backend-frameworks/fastapi.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/5075d3ab-2887-4a2c-9f72-11ed7b26f48c.png",
+        "icon_mode": "light"
       },
       {
         "id": "tech:pydantic-ai",
@@ -763,8 +763,8 @@
         "kind": "framework",
         "summary": "MIT-licensed Python agent framework from the Pydantic team bringing strict type safety, validated structured outputs, dependency injection, and OpenTelemetry tracing.",
         "path": "knowledge/resources/agent-ecosystem/agent-frameworks/pydantic-ai.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/f0d3d450-f707-4d30-959f-7bc6e4c1a005.svg",
+        "icon_mode": "light"
       },
       {
         "id": "tech:langfuse",
@@ -773,8 +773,8 @@
         "kind": "developer_tool",
         "summary": "Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost.",
         "path": "knowledge/resources/ai-ml/ai-evaluation-observability/langfuse.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/8808845b-dfb8-445b-9dd9-bc4a3092220f.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:postgresql",
@@ -838,8 +838,8 @@
         "kind": "developer_tool",
         "summary": "Linux Foundation open-source Infrastructure as Code CLI forked from Terraform with HCL compatibility, native state encryption, and community provider registry.",
         "path": "knowledge/resources/infrastructure-ops/iac-provisioning/opentofu.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/0ef7dde3-2afc-43ee-ad19-2a3a9a0aa0e7.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:docker",
@@ -858,8 +858,8 @@
         "kind": "developer_tool",
         "summary": "Memory-safe Go web server and reverse proxy with automatic HTTPS via ACME, HTTP/3 support, concise Caddyfile syntax, and zero-downtime JSON admin API.",
         "path": "knowledge/resources/infrastructure-ops/networking-edge/caddy.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/76d78546-5a5a-4cc3-b350-ddca37fdb069.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:temporal",
@@ -868,8 +868,8 @@
         "kind": "framework",
         "summary": "Open-source durable execution platform and workflow framework that preserves long-running application state across crashes, retries, and deployments.",
         "path": "knowledge/resources/data-systems/messaging-pipelines/temporal.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/a7dfcf93-3cd3-45f4-aa8c-7a62ed1e8609.svg",
+        "icon_mode": "light"
       },
       {
         "id": "tech:opentelemetry",
@@ -878,8 +878,8 @@
         "kind": "library",
         "summary": "CNCF vendor-neutral observability framework providing standard APIs, language SDKs, semantic conventions, and the OTLP wire protocol for traces, metrics, and logs.",
         "path": "knowledge/resources/infrastructure-ops/observability-telemetry/opentelemetry.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/634b5d83-fe10-4e30-a9ff-ffe3954c55e2.svg",
+        "icon_mode": "light"
       }
     ]
   },

@@ -66,8 +66,8 @@
         "name": "Better Auth",
         "kind": "library",
         "summary": "Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database.",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/dc22a657-17b0-43f5-9df5-66567d1116ef.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:clerk",
@@ -276,8 +276,8 @@
         "name": "Qdrant",
         "kind": "database_engine",
         "summary": "Open-source Rust vector similarity search engine supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval.",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/fe1fefef-bec3-4d79-b37b-90ef642646e8.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:postgresql",
@@ -292,24 +292,24 @@
         "name": "Meilisearch",
         "kind": "database_engine",
         "summary": "MIT-licensed Rust full-text and hybrid vector search engine delivering typo-tolerant, faceted, search-as-you-type queries out of the box.",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/5925089d-7863-46b6-8bd2-ae64433d7d8e.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:langfuse",
         "name": "Langfuse",
         "kind": "developer_tool",
         "summary": "Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost.",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/8808845b-dfb8-445b-9dd9-bc4a3092220f.png",
+        "icon_mode": "dark"
       },
       {
         "id": "tech:vercel-ai-sdk",
         "name": "Vercel AI SDK",
         "kind": "library",
         "summary": "Open-source TypeScript toolkit providing a unified provider API for LLM text generation, structured outputs, tool calling, and streaming UI hooks.",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/2895b692-b124-47ff-8171-eb914198c049.png",
+        "icon_mode": "light"
       },
       {
         "id": "tech:openai-api",
@@ -520,8 +520,8 @@
         "name": "Temporal",
         "kind": "framework",
         "summary": "Open-source durable execution platform and workflow framework that preserves long-running application state across crashes, retries, and deployments.",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/a7dfcf93-3cd3-45f4-aa8c-7a62ed1e8609.svg",
+        "icon_mode": "light"
       },
       {
         "id": "tech:resend",
