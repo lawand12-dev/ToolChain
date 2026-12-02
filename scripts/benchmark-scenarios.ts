@@ -5,15 +5,19 @@
  */
 import { readFileSync } from "node:fs";
 import {
+  auditProjectManifests,
+  buildOnboardingStarterKit,
   checkVersionStatus,
   compareResources,
   formatBlueprintMarkdown,
   prepareProjectBlueprint,
+  resolveEntity,
 } from "@toolchain/catalog-core";
 import {
   allRecords,
   getResource,
   listCollections,
+  listPlaybooks,
   openCatalog,
   searchCatalog,
 } from "@toolchain/catalog-store-sqlite";
@@ -22,6 +26,7 @@ const DB = process.argv[2] ?? "generated/catalog.sqlite";
 const catalog = openCatalog(DB);
 const records = allRecords(catalog);
 const collections = listCollections(catalog);
+const playbooks = listPlaybooks(catalog);
 
 const approxTokens = (text: string) => Math.ceil(Buffer.byteLength(text, "utf8") / 4);
 
@@ -134,9 +139,49 @@ const reductionPct = Number(
 );
 const s7Pass = progressiveBytes < fullCatalogBytes && reductionPct > 95;
 
+// Scenario 8: Manifest-based repository auditing (EOL + copyleft + playbook + CycloneDX)
+const s8Audit = auditProjectManifests(records, playbooks, [
+  {
+    filename: "package.json",
+    content: JSON.stringify({
+      dependencies: {
+        "react-router": "^6.28.0",
+        "drizzle-orm": "^0.45.0",
+        pg: "^8.13.0",
+        ioredis: "^5.4.0",
+      },
+    }),
+  },
+]);
+const s8Pass =
+  s8Audit.summary.resolved_count === 4 &&
+  s8Audit.summary.eol_count >= 1 &&
+  s8Audit.summary.license_alert_count >= 1 &&
+  s8Audit.cyclonedx_bom.components.length === 4;
+
+// Scenario 9: Deterministic Onboarding Starter Kit (AGENTS.md + .mcp.json + ADR)
+const s9Kit = buildOnboardingStarterKit(s1);
+const s9Pass =
+  s9Kit.agents_md.includes("# AGENTS.md") &&
+  s9Kit.mcp_json.includes("https://toolchain.run/api/mcp") &&
+  s9Kit.adr_md.includes("# ADR-001:");
+
+// Scenario 10: Ambiguity-safe entity resolution
+const s10Ambig = resolveEntity(records, { schema_version: "1.0.0", redirects: [] }, "tanstack.com");
+const s10Exact = resolveEntity(
+  records,
+  { schema_version: "1.0.0", redirects: [] },
+  "postgresql.org",
+);
+const s10Pass =
+  s10Ambig.status === "ambiguous" &&
+  s10Exact.status === "resolved" &&
+  s10Exact.canonical_id === "tech:postgresql";
+
 const report = {
   catalog_records: records.length,
   collections: collections.length,
+  playbooks: playbooks.length,
   scenarios: {
     "1_stack_selection": {
       pass: s1Pass,
@@ -166,8 +211,35 @@ const report = {
       progressive_l1_l2_l3_approx_tokens: approxTokens(layer1Cards + layer2Summary + layer3Section),
       payload_reduction_percent: reductionPct,
     },
+    "8_manifest_audit": {
+      pass: s8Pass,
+      resolved: s8Audit.summary.resolved_count,
+      eol_detected: s8Audit.summary.eol_count,
+      license_alerts: s8Audit.summary.license_alert_count,
+      sbom_components: s8Audit.cyclonedx_bom.components.length,
+    },
+    "9_onboarding_starter_kit": {
+      pass: s9Pass,
+      agents_md_bytes: Buffer.byteLength(s9Kit.agents_md, "utf8"),
+      adr_md_bytes: Buffer.byteLength(s9Kit.adr_md, "utf8"),
+    },
+    "10_entity_resolution": {
+      pass: s10Pass,
+      tanstack_status: s10Ambig.status,
+      postgresql_id: s10Exact.status === "resolved" ? s10Exact.canonical_id : null,
+    },
   },
-  all_passed: s1Pass && s2Pass && s3Pass && s4Pass && s5Pass && s6Pass && s7Pass,
+  all_passed:
+    s1Pass &&
+    s2Pass &&
+    s3Pass &&
+    s4Pass &&
+    s5Pass &&
+    s6Pass &&
+    s7Pass &&
+    s8Pass &&
+    s9Pass &&
+    s10Pass,
 };
 
 catalog.db.close();

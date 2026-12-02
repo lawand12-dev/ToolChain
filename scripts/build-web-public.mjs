@@ -47,6 +47,47 @@ if (existsSync("generated/resources")) {
 if (existsSync("site-data/llms.txt")) {
   cpSync("site-data/llms.txt", join(PUBLIC, "llms.txt"));
 }
+if (existsSync("site-data/llms-full.txt")) {
+  cpSync("site-data/llms-full.txt", join(PUBLIC, "llms-full.txt"));
+}
+
+// OpenSearch XML for browser address-bar catalog search
+writeFileSync(
+  join(PUBLIC, "opensearch.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>ToolChain</ShortName>
+  <Description>Search ToolChain verified engineering tools, versions, MCP servers, and playbooks.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Url type="text/html" template="https://toolchain.run/browse?q={searchTerms}" />
+  <Image height="32" width="32" type="image/png">https://toolchain.run/favicon-32x32.png</Image>
+</OpenSearchDescription>
+`,
+);
+
+// Embeddable monochrome SVG verification badges for open-source maintainers
+if (existsSync("generated/catalog.json")) {
+  const badgesDir = join(PUBLIC, "badges");
+  rmSync(badgesDir, { recursive: true, force: true });
+  mkdirSync(badgesDir, { recursive: true });
+  const catalogRecords = JSON.parse(readFileSync("generated/catalog.json", "utf8"));
+  const escXml = (s) =>
+    String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  for (const r of catalogRecords) {
+    const slug = r.id.replace(/:/g, "--");
+    const ver = r.versions?.latest_stable ?? "verified";
+    const rightText = `v${ver} · ${r.verification?.status ?? "verified"}`;
+    const leftW = 76;
+    const rightW = Math.max(76, rightText.length * 6.5 + 16);
+    const totalW = Math.round(leftW + rightW);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="20" role="img" aria-label="ToolChain: ${escXml(rightText)}"><title>ToolChain: ${escXml(r.name)} (${escXml(rightText)})</title><rect width="${leftW}" height="20" rx="3" fill="#0f1011"/><rect x="${leftW}" width="${Math.round(rightW)}" height="20" rx="3" fill="#232629"/><rect x="${leftW}" width="4" height="20" fill="#232629"/><g fill="#f7f8f8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11"><text x="${leftW / 2}" y="14">ToolChain</text><text x="${Math.round(leftW + rightW / 2)}" y="14">${escXml(rightText)}</text></g></svg>\n`;
+    writeFileSync(join(badgesDir, `${slug}.svg`), svg);
+  }
+}
 
 if (existsSync("knowledge/schemas")) {
   rmSync(join(PUBLIC, "schemas"), { recursive: true, force: true });
