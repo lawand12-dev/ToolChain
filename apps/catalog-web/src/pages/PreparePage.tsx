@@ -1,11 +1,21 @@
 import type { ProjectBlueprint } from "@toolchain/catalog-core";
-import { formatBlueprintMarkdown, prepareProjectBlueprint } from "@toolchain/catalog-core";
-import type { CatalogRecord, CollectionManifest } from "@toolchain/catalog-schema";
+import {
+  buildOnboardingStarterKit,
+  formatBlueprintMarkdown,
+  prepareProjectBlueprint,
+} from "@toolchain/catalog-core";
+import type {
+  CatalogRecord,
+  CollectionManifest,
+  PlaybookRecord,
+} from "@toolchain/catalog-schema/types";
 import { Button } from "@toolchain/catalog-ui";
+import { AlertTriangle, Check, Copy, Download, FileCode2, FileSearch, Layers } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
+import { ManifestAuditPanel } from "../components/ManifestAuditPanel";
 import { StatusBadge } from "../components/StatusBadge";
-import { fetchCollectionsIndex, formatPricingModel, repo } from "../data";
+import { fetchCollectionsIndex, fetchPlaybooksIndex, formatPricingModel, repo } from "../data";
 
 const PRESETS: {
   label: string;
@@ -67,8 +77,10 @@ const CONSTRAINT_OPTIONS = [
 export function PreparePage() {
   const [records, setRecords] = useState<CatalogRecord[]>([]);
   const [collections, setCollections] = useState<CollectionManifest[]>([]);
+  const [playbooks, setPlaybooks] = useState<PlaybookRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<"blueprint" | "audit">("blueprint");
 
   const [description, setDescription] = useState(PRESETS[0]!.description);
   const [languages, setLanguages] = useState<string[]>(PRESETS[0]!.languages);
@@ -77,12 +89,32 @@ export function PreparePage() {
   const [existingText, setExistingText] = useState("");
   const [includeSkills, setIncludeSkills] = useState(true);
   const [includeMcp, setIncludeMcp] = useState(true);
-  const [copiedMode, setCopiedMode] = useState<"md" | "json" | null>(null);
+  const [copiedMode, setCopiedMode] = useState<"md" | "json" | "agents" | "mcp" | "adr" | null>(
+    null,
+  );
 
   useEffect(() => {
-    Promise.all([repo.list(), fetchCollectionsIndex()])
-      .then(([recs, cols]) => {
+    Promise.all([repo.list(), fetchCollectionsIndex(), fetchPlaybooksIndex().catch(() => [])])
+      .then(([recs, cols, pbs]) => {
         setRecords(recs);
+        setPlaybooks(
+          pbs.map((pb) => ({
+            schema_version: "1.0.0",
+            slug: pb.slug,
+            title: pb.title,
+            domain: pb.domain,
+            summary: pb.summary,
+            symptoms: pb.symptoms,
+            pitfalls: pb.pitfalls,
+            recommended_patterns: pb.recommended_patterns,
+            related_resource_ids: pb.related_resource_ids,
+            verification_checklist: pb.verification_checklist,
+            sources: pb.sources,
+            last_reviewed_at: pb.last_reviewed_at,
+            body: pb.body,
+            path: pb.path,
+          })),
+        );
         setCollections(
           cols.map((c) => ({
             schema_version: "1.0.0",
@@ -132,10 +164,23 @@ export function PreparePage() {
     includeMcp,
   ]);
 
-  const copyExport = async (mode: "md" | "json") => {
-    if (!blueprint) return;
+  const starterKit = useMemo(
+    () => (blueprint ? buildOnboardingStarterKit(blueprint) : null),
+    [blueprint],
+  );
+
+  const copyExport = async (mode: "md" | "json" | "agents" | "mcp" | "adr") => {
+    if (!blueprint || !starterKit) return;
     const payload =
-      mode === "md" ? formatBlueprintMarkdown(blueprint) : JSON.stringify(blueprint, null, 2);
+      mode === "md"
+        ? formatBlueprintMarkdown(blueprint)
+        : mode === "json"
+          ? JSON.stringify(blueprint, null, 2)
+          : mode === "agents"
+            ? starterKit.agents_md
+            : mode === "mcp"
+              ? starterKit.mcp_json
+              : starterKit.adr_md;
     try {
       await navigator.clipboard.writeText(payload);
       setCopiedMode(mode);
@@ -145,17 +190,23 @@ export function PreparePage() {
     }
   };
 
-  const downloadMarkdown = () => {
-    if (!blueprint) return;
-    const blob = new Blob([formatBlueprintMarkdown(blueprint)], {
-      type: "text/markdown;charset=utf-8",
-    });
+  const downloadText = (
+    filename: string,
+    content: string,
+    mime = "text/markdown;charset=utf-8",
+  ) => {
+    const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "toolchain-engineering-blueprint.md";
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const downloadMarkdown = () => {
+    if (!blueprint) return;
+    downloadText("toolchain-engineering-blueprint.md", formatBlueprintMarkdown(blueprint));
   };
 
   return (
@@ -168,11 +219,44 @@ export function PreparePage() {
           Prepare an engineering blueprint before writing code
         </h1>
         <p className="mt-2 max-w-[70ch] text-sm text-[var(--color-text-muted)]">
-          Describe your project and constraints. ToolChain evaluates all {records.length || 72}{" "}
-          verified catalog records deterministically, surfacing candidate stacks, verified versions,
-          trade-offs, Agent Skills, MCP servers, security notes, and open decisions without
+          Describe your project and constraints or paste an existing repository manifest. ToolChain
+          evaluates all {records.length || 107} verified catalog records deterministically without
           hardcoding one winner.
         </p>
+        <div
+          role="tablist"
+          aria-label="Project preparation workbench mode"
+          className="mt-5 flex flex-wrap gap-2"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "blueprint"}
+            onClick={() => setActiveTab("blueprint")}
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-md border px-4 py-2 text-xs font-medium transition-colors ${
+              activeTab === "blueprint"
+                ? "border-[var(--color-action)] bg-[var(--color-action)] text-[var(--color-on-action)]"
+                : "border-[var(--color-border-control)] bg-[var(--color-surface)] text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)]"
+            }`}
+          >
+            <Layers aria-hidden="true" className="h-4 w-4" />
+            <span>Blueprint &amp; Starter Kit</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "audit"}
+            onClick={() => setActiveTab("audit")}
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-md border px-4 py-2 text-xs font-medium transition-colors ${
+              activeTab === "audit"
+                ? "border-[var(--color-action)] bg-[var(--color-action)] text-[var(--color-on-action)]"
+                : "border-[var(--color-border-control)] bg-[var(--color-surface)] text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)]"
+            }`}
+          >
+            <FileSearch aria-hidden="true" className="h-4 w-4" />
+            <span>Repo Manifest Auditor</span>
+          </button>
+        </div>
       </header>
 
       {loading && (
@@ -189,7 +273,11 @@ export function PreparePage() {
         </p>
       )}
 
-      {!loading && !error && (
+      {!loading && !error && activeTab === "audit" && (
+        <ManifestAuditPanel records={records} playbooks={playbooks} />
+      )}
+
+      {!loading && !error && activeTab === "blueprint" && (
         <div className="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
           {/* Left configuration panel */}
           <form
@@ -355,22 +443,103 @@ export function PreparePage() {
                     <p className="font-mono text-xs text-[var(--color-text-muted)]">
                       {blueprint.layers.length} layers · {blueprint.mcp_servers.length} MCP servers
                       · {blueprint.agent_skills.length} Agent Skills ·{" "}
+                      {blueprint.stack_conflicts.length} conflict check(s) ·{" "}
                       {blueprint.unresolved_decisions.length} open decisions
                     </p>
                     <p className="text-xs text-[var(--color-text-muted)]">{blueprint.note}</p>
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-2">
                     <Button onClick={() => copyExport("md")} aria-live="polite">
+                      {copiedMode === "md" ? (
+                        <Check aria-hidden="true" className="mr-1.5 h-3.5 w-3.5" />
+                      ) : (
+                        <Copy aria-hidden="true" className="mr-1.5 h-3.5 w-3.5" />
+                      )}
                       {copiedMode === "md" ? "Copied Markdown" : "Copy Markdown"}
                     </Button>
                     <Button variant="ghost" onClick={() => copyExport("json")} aria-live="polite">
                       {copiedMode === "json" ? "Copied JSON" : "Copy JSON"}
                     </Button>
                     <Button variant="ghost" onClick={downloadMarkdown}>
+                      <Download aria-hidden="true" className="mr-1.5 h-3.5 w-3.5" />
                       Download .md
                     </Button>
                   </div>
                 </section>
+
+                {/* Agent Onboarding Starter Kit (AGENTS.md, .mcp.json, ADR-001) */}
+                {starterKit && (
+                  <section className="space-y-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <h2 className="flex items-center gap-2 text-sm font-medium text-[var(--color-text)]">
+                          <FileCode2
+                            aria-hidden="true"
+                            className="h-4 w-4 text-[var(--color-text-muted)]"
+                          />
+                          <span>Agent onboarding starter kit</span>
+                        </h2>
+                        <p className="text-xs text-[var(--color-text-muted)]">
+                          Drop verified stack pins, read-only MCP config, and ADR-001 straight into
+                          your repository.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          variant="ghost"
+                          onClick={() => copyExport("agents")}
+                          aria-live="polite"
+                        >
+                          {copiedMode === "agents" ? "Copied AGENTS.md" : "Copy AGENTS.md"}
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          onClick={() => copyExport("mcp")}
+                          aria-live="polite"
+                        >
+                          {copiedMode === "mcp" ? "Copied .mcp.json" : "Copy .mcp.json"}
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          onClick={() => copyExport("adr")}
+                          aria-live="polite"
+                        >
+                          {copiedMode === "adr" ? "Copied ADR-001" : "Copy ADR-001"}
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          onClick={() => downloadText("AGENTS.md", starterKit.agents_md)}
+                        >
+                          <Download aria-hidden="true" className="mr-1.5 h-3.5 w-3.5" />
+                          AGENTS.md
+                        </Button>
+                      </div>
+                    </div>
+                  </section>
+                )}
+
+                {/* Stack Conflicts & Compatibility Warnings */}
+                {blueprint.stack_conflicts.length > 0 && (
+                  <section className="space-y-2.5 rounded-lg border border-[var(--color-warning)] bg-[var(--color-surface)] p-5">
+                    <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--color-warning)]">
+                      <AlertTriangle aria-hidden="true" className="h-4 w-4" />
+                      <span>
+                        Stack compatibility &amp; license alerts ({blueprint.stack_conflicts.length}
+                        )
+                      </span>
+                    </h2>
+                    <ul className="space-y-1.5 text-xs text-[var(--color-text)]">
+                      {blueprint.stack_conflicts.map((c, idx) => (
+                        <li key={`${c.kind}-${idx}`} className="flex items-start gap-2">
+                          <span className="rounded border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                            {c.severity}
+                          </span>
+                          <span>{c.detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
 
                 {/* Architecture layers */}
                 <div className="space-y-4">

@@ -5,6 +5,7 @@ type ResourceIconProps = {
   iconUrl?: string | null;
   iconMode?: "light" | "dark" | "opaque" | null;
   size?: "sm" | "md" | "lg";
+  provenanceLabel?: string | null;
 };
 
 const SIZE_MAP = {
@@ -22,7 +23,13 @@ function getMonogram(name: string): string {
   return clean.slice(0, 2).toUpperCase() || "TC";
 }
 
-export function ResourceIcon({ name, iconUrl, iconMode, size = "md" }: ResourceIconProps) {
+export function ResourceIcon({
+  name,
+  iconUrl,
+  iconMode,
+  size = "md",
+  provenanceLabel,
+}: ResourceIconProps) {
   const [failed, setFailed] = useState(false);
   const spec = SIZE_MAP[size];
 
@@ -30,6 +37,7 @@ export function ResourceIcon({ name, iconUrl, iconMode, size = "md" }: ResourceI
     return (
       <span
         aria-hidden="true"
+        title={`${name} monogram fallback (no verified brand logo URL)`}
         className={`inline-flex shrink-0 items-center justify-center border border-[var(--color-border)] bg-[var(--color-surface-subtle)] font-mono font-semibold text-[var(--color-text-muted)] ${spec.box} ${spec.text}`}
       >
         {getMonogram(name)}
@@ -37,7 +45,7 @@ export function ResourceIcon({ name, iconUrl, iconMode, size = "md" }: ResourceI
     );
   }
 
-  // Light-mode logos often use dark ink; give them a clean white tile so they remain crisp in dark theme.
+  // Light-mode logos often use dark ink; give them a crisp white tile so they remain legible in dark theme.
   const surfaceClass =
     iconMode === "light"
       ? "border-slate-200/80 bg-white dark:border-slate-700"
@@ -45,8 +53,15 @@ export function ResourceIcon({ name, iconUrl, iconMode, size = "md" }: ResourceI
         ? "border-slate-700/60 bg-slate-900"
         : "border-[var(--color-border)] bg-[var(--color-surface-subtle)]";
 
+  const tooltip =
+    provenanceLabel ??
+    (iconUrl.includes("media.brand.dev")
+      ? `${name} brand logo verified via context.dev`
+      : `${name} brand logo`);
+
   return (
     <span
+      title={tooltip}
       className={`inline-flex shrink-0 items-center justify-center overflow-hidden border ${surfaceClass} ${spec.box}`}
     >
       <img

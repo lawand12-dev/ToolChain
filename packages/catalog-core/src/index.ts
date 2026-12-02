@@ -51,6 +51,13 @@ export {
   traverseCompatibilityGraph,
 } from "./impact.js";
 export { makeTestRecord } from "./make-test-record.js";
+export type { OnboardingStarterKit } from "./onboarding.js";
+export {
+  buildOnboardingStarterKit,
+  formatAgentsMd,
+  formatMcpJson,
+  formatStackAdr,
+} from "./onboarding.js";
 export { applyFiltersAndRank, rankResources } from "./rank.js";
 export type { CatalogSearchResult } from "./search.js";
 export {

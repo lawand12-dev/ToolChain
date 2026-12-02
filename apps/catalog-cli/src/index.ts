@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /** `catalog` CLI v2.0.0. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { ChangeEventKind, ManifestInput } from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
   auditProjectManifests,
+  buildOnboardingStarterKit,
   checkVersionStatus,
   compareResources,
   detectStackConflicts,
@@ -441,6 +442,7 @@ program
   .option("--no-skills", "Exclude Agent Skills recommendations")
   .option("--no-mcp", "Exclude MCP server recommendations")
   .option("--format <fmt>", "Output format: md | json", "md")
+  .option("--emit-starter <dir>", "Write AGENTS.md, .mcp.json, and docs/adr/001-initial-stack.md")
   .action(
     (
       description: string[],
@@ -453,6 +455,7 @@ program
         skills: boolean;
         mcp: boolean;
         format: string;
+        emitStarter?: string;
       },
     ) => {
       const c = db();
@@ -469,6 +472,17 @@ program
         include_skills: opts.skills,
         include_mcp: opts.mcp,
       });
+      if (opts.emitStarter) {
+        const kit = buildOnboardingStarterKit(bp);
+        mkdirSync(join(opts.emitStarter, "docs/adr"), { recursive: true });
+        writeFileSync(join(opts.emitStarter, "AGENTS.md"), kit.agents_md, "utf8");
+        writeFileSync(join(opts.emitStarter, ".mcp.json"), kit.mcp_json, "utf8");
+        writeFileSync(join(opts.emitStarter, "docs/adr/001-initial-stack.md"), kit.adr_md, "utf8");
+        out(
+          `Wrote starter kit to ${opts.emitStarter}: AGENTS.md, .mcp.json, docs/adr/001-initial-stack.md`,
+        );
+        return;
+      }
       out(opts.format === "json" ? JSON.stringify(bp, null, 2) : formatBlueprintMarkdown(bp));
     },
   );

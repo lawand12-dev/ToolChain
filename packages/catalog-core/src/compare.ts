@@ -6,6 +6,7 @@ const DEFAULT_DIMENSIONS = [
   "primary_category",
   "categories",
   "summary",
+  "versions.latest_stable",
   "license.spdx",
   "pricing.model",
   "lifecycle.status",
@@ -16,7 +17,31 @@ const DEFAULT_DIMENSIONS = [
   "profile.unknowns",
 ];
 
-/** Compare up to 5 known candidates. Never crowns a winner. */
+const KIND_EXTRA_DIMENSIONS: Record<string, string[]> = {
+  mcp_server: ["spec.transports", "spec.read_only", "spec.auth_methods", "spec.blast_radius"],
+  agent_skill: [
+    "spec.spec_standard",
+    "spec.compatible_agents",
+    "spec.has_executable_scripts",
+    "spec.allowed_tools",
+  ],
+  database_engine: ["spec.data_model", "spec.acid", "spec.deployment_models"],
+  framework: ["versions.recommended_version", "versions.lts", "security.execution_model"],
+  library: ["versions.recommended_version", "versions.lts", "security.execution_model"],
+  cloud_service: ["pricing.summary", "security.execution_model", "security.permissions_required"],
+};
+
+function defaultDimensionsFor(selected: CatalogRecord[]): string[] {
+  const uniqueKinds = new Set(selected.map((r) => r.kind));
+  if (uniqueKinds.size === 1) {
+    const onlyKind = [...uniqueKinds][0] ?? "";
+    const extra = KIND_EXTRA_DIMENSIONS[onlyKind];
+    if (extra) return [...DEFAULT_DIMENSIONS, ...extra];
+  }
+  return DEFAULT_DIMENSIONS;
+}
+
+/** Compare up to 5 known candidates with kind-aware factual dimensions. Never crowns a winner. */
 export function compareResources(
   records: CatalogRecord[],
   ids: string[],
@@ -30,6 +55,6 @@ export function compareResources(
   return {
     ids: selected.map((r) => r.id),
     records: selected,
-    dimensions: dimensions ?? DEFAULT_DIMENSIONS,
+    dimensions: dimensions ?? defaultDimensionsFor(selected),
   };
 }
