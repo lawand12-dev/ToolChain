@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * Builds normalized catalog outputs and all 7 machine indexes + generated READMEs
+ * Builds normalized catalog outputs and all 8 machine indexes + generated READMEs
  * from canonical v2.0.0 Markdown records in knowledge/resources/<category>/<subcategory>/<slug>.md.
  *
  * Emits:
  *   generated/catalog.json
- *   generated/indexes/{catalog-index,categories,types,tags,collections,relationships,lifecycle}.json
+ *   generated/indexes/{catalog-index,catalog-lite,categories,types,tags,collections,relationships,lifecycle,playbooks}.json
  *   CATALOG.md
  *   knowledge/resources/<category>/README.md
  */
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 import type {
@@ -44,6 +45,33 @@ const RESOURCES_JSON_DIR = "generated/resources";
 const FRONTMATTER_RE = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/;
 const MAX_LINES = 600;
 const MAX_BYTES = 49152;
+
+/**
+ * Stable build timestamp: SOURCE_DATE_EPOCH, else the last commit that touched
+ * knowledge/, else HEAD, else wall-clock time. This keeps generated indexes
+ * byte-identical across rebuilds and stops timestamp-only diffs in working trees.
+ */
+function getBuildTimestamp(): string {
+  const epoch = process.env["SOURCE_DATE_EPOCH"];
+  if (epoch && /^\d+$/.test(epoch)) {
+    return new Date(Number(epoch) * 1000).toISOString();
+  }
+  for (const args of [
+    ["log", "-1", "--format=%cI", "--", "knowledge"],
+    ["log", "-1", "--format=%cI"],
+  ]) {
+    try {
+      const iso = execFileSync("git", args, {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      }).trim();
+      if (iso) return new Date(iso).toISOString();
+    } catch {
+      // Git is optional (e.g. tarball builds); fall back to wall-clock time.
+    }
+  }
+  return new Date().toISOString();
+}
 
 type ParsedMd = {
   frontmatter: Record<string, unknown>;
@@ -235,7 +263,7 @@ function writeIndexes(
   playbooks: PlaybookRecord[],
 ): void {
   mkdirSync(INDEXES_DIR, { recursive: true });
-  const generatedAt = new Date().toISOString();
+  const generatedAt = getBuildTimestamp();
 
   // 1. catalog-index.json (Layer 1 compact discovery)
   const catalogIndex = {

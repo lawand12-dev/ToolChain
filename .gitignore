@@ -43,6 +43,7 @@ lerna-debug.log*
 
 # Local agent / IDE tooling
 .serena/
+.playwright-mcp/
 site-data/site/
 site-data/downloads/
 site-data/llms.txt
