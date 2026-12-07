@@ -1,0 +1,884 @@
+[
+  {
+    "source_url": "https://api.github.com/repos/github/github-mcp-server/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "mcp:github-mcp-server",
+      "name": "GitHub MCP Server",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/github/github-mcp-server/releases/latest",
+      "recorded_version": "2.0.2",
+      "observed_version": "2.3.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "9 resource(s) (1 high-risk), 1 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/%40upstash%2Fcontext7-mcp/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "mcp:upstash-context7",
+      "name": "Context7 MCP",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/%40upstash%2Fcontext7-mcp/latest",
+      "recorded_version": "4.0.3",
+      "observed_version": "4.9.7",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "8 resource(s) (1 high-risk), 2 stack(s), 1 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/anthropics/claude-code/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "plugin:claude-code-plugins",
+      "name": "Claude Code Plugin Architecture",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/anthropics/claude-code/releases/latest",
+      "recorded_version": "1.0",
+      "observed_version": "2.1.337",
+      "change_kind": "major",
+      "advisories": [],
+      "impact_summary": "7 resource(s) (1 high-risk), 1 stack(s), 1 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/OWASP/ASVS/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "resource:owasp-asvs",
+      "name": "OWASP ASVS (Application Security Verification Standard)",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/OWASP/ASVS/releases/latest",
+      "recorded_version": "5.0.0",
+      "observed_version": "latest",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "2 resource(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://pypi.org/pypi/swebench/json",
+    "source_type": "pypi_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "resource:swe-bench",
+      "name": "SWE-bench & SWE-bench Verified",
+      "source": "pypi",
+      "source_url": "https://pypi.org/pypi/swebench/json",
+      "recorded_version": "Verified",
+      "observed_version": "5.0.2",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "12 resource(s) (1 high-risk), 4 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://pypi.org/pypi/anthropic/json",
+    "source_type": "pypi_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:anthropic-api",
+      "name": "Anthropic Claude API",
+      "source": "pypi",
+      "source_url": "https://pypi.org/pypi/anthropic/json",
+      "recorded_version": "2.16.0",
+      "observed_version": "2.17.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "8 resource(s) (1 high-risk), 1 stack(s), 1 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/oven-sh/bun/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:bun",
+      "name": "Bun",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/oven-sh/bun/releases/latest",
+      "recorded_version": "1.4.5",
+      "observed_version": "bun-v1.4.5",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "11 resource(s), 5 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/%40clerk%2Fnextjs/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:clerk",
+      "name": "Clerk",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/%40clerk%2Fnextjs/latest",
+      "recorded_version": "7.10.11",
+      "observed_version": "7.12.2",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "14 resource(s) (10 high-risk), 5 stack(s), 3 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/ClickHouse/ClickHouse/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:clickhouse",
+      "name": "ClickHouse",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/ClickHouse/ClickHouse/releases/latest",
+      "recorded_version": "26.11.6.4",
+      "observed_version": "26.9.49.6-stable",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "20 resource(s) (3 high-risk), 7 stack(s), 5 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/wrangler/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:cloudflare-workers",
+      "name": "Cloudflare Workers",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/wrangler/latest",
+      "recorded_version": "rolling",
+      "observed_version": "4.171.1",
+      "change_kind": "changed",
+      "advisories": ["GHSA-8c93-4hch-xgxp"],
+      "impact_summary": "17 resource(s) (6 high-risk), 7 stack(s), 6 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/context.dev/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:context-dev",
+      "name": "context.dev",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/context.dev/latest",
+      "recorded_version": "v1 API / v2 SDKs",
+      "observed_version": "3.31.0",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "1 resource(s), 1 stack(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/deepseek-ai/DeepSeek-V3/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:deepseek",
+      "name": "DeepSeek (V3 & R1 Open-Weight Family)",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/deepseek-ai/DeepSeek-V3/releases/latest",
+      "recorded_version": "DeepSeek-V3.2",
+      "observed_version": "1.0.0",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "3 resource(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/moby/moby/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:docker",
+      "name": "Docker Engine (Moby)",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/moby/moby/releases/latest",
+      "recorded_version": "29.10.1",
+      "observed_version": "docker-v29.10.1",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "34 resource(s) (3 high-risk), 8 stack(s), 6 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://pypi.org/pypi/e2b-code-interpreter/json",
+    "source_type": "pypi_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:e2b",
+      "name": "E2B",
+      "source": "pypi",
+      "source_url": "https://pypi.org/pypi/e2b-code-interpreter/json",
+      "recorded_version": "1.0.0",
+      "observed_version": "2.11.14",
+      "change_kind": "major",
+      "advisories": [],
+      "impact_summary": "18 resource(s) (13 high-risk), 5 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/electron/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:electron",
+      "name": "Electron",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/electron/latest",
+      "recorded_version": "45.5.0",
+      "observed_version": "45.6.1",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "1 resource(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://pypi.org/pypi/fastapi/json",
+    "source_type": "pypi_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:fastapi",
+      "name": "FastAPI",
+      "source": "pypi",
+      "source_url": "https://pypi.org/pypi/fastapi/json",
+      "recorded_version": "0.117.0",
+      "observed_version": "0.165.2",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "30 resource(s) (16 high-risk), 8 stack(s), 5 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/%40mendable%2Ffirecrawl-js/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:firecrawl",
+      "name": "Firecrawl",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/%40mendable%2Ffirecrawl-js/latest",
+      "recorded_version": "v1/v2 API",
+      "observed_version": "4.58.0",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "1 resource(s), 1 stack(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/flutter/flutter/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:flutter",
+      "name": "Flutter",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/flutter/flutter/releases/latest",
+      "recorded_version": "3.x",
+      "observed_version": "3.19.0-0.1.pre",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "1 resource(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://pypi.org/pypi/google-genai/json",
+    "source_type": "pypi_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:gemini-api",
+      "name": "Google Gemini API",
+      "source": "pypi",
+      "source_url": "https://pypi.org/pypi/google-genai/json",
+      "recorded_version": "3.6.1",
+      "observed_version": "3.7.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "2 resource(s), 1 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/actions/runner/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:github-actions",
+      "name": "GitHub Actions",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/actions/runner/releases/latest",
+      "recorded_version": "rolling",
+      "observed_version": "2.338.2",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "14 resource(s) (1 high-risk), 4 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://crates.io/api/v1/crates/jj-cli",
+    "source_type": "cargo_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:jujutsu",
+      "name": "Jujutsu (jj)",
+      "source": "cargo",
+      "source_url": "https://crates.io/api/v1/crates/jj-cli",
+      "recorded_version": "0.47.1",
+      "observed_version": "0.48.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "1 resource(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/langfuse/langfuse/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:langfuse",
+      "name": "Langfuse",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/langfuse/langfuse/releases/latest",
+      "recorded_version": "3.x",
+      "observed_version": "4.94.0",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "12 resource(s) (1 high-risk), 3 stack(s), 1 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/meilisearch/meilisearch/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:meilisearch",
+      "name": "Meilisearch",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/meilisearch/meilisearch/releases/latest",
+      "recorded_version": "1.56.1",
+      "observed_version": "1.60.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "15 resource(s) (1 high-risk), 4 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/neo4j/neo4j/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:neo4j",
+      "name": "Neo4j",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/neo4j/neo4j/releases/latest",
+      "recorded_version": "2026.10.2",
+      "observed_version": "3.2.0-alpha08",
+      "change_kind": "major",
+      "advisories": [],
+      "impact_summary": "15 resource(s) (10 high-risk), 7 stack(s), 5 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/next/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:nextjs",
+      "name": "Next.js",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/next/latest",
+      "recorded_version": "16.4.6",
+      "observed_version": "16.5.1",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "37 resource(s) (6 high-risk), 8 stack(s), 6 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/nodejs/node/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:nodejs",
+      "name": "Node.js",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/nodejs/node/releases/latest",
+      "recorded_version": "26.7.0",
+      "observed_version": "27.0.0-alpha.0.2.0",
+      "change_kind": "major",
+      "advisories": [],
+      "impact_summary": "21 resource(s), 5 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://pypi.org/pypi/openai/json",
+    "source_type": "pypi_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:openai-api",
+      "name": "OpenAI API",
+      "source": "pypi",
+      "source_url": "https://pypi.org/pypi/openai/json",
+      "recorded_version": "3.61.0",
+      "observed_version": "3.65.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "4 resource(s) (1 high-risk), 1 stack(s), 1 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/%40opentelemetry%2Fsdk-node/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:opentelemetry",
+      "name": "OpenTelemetry",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/%40opentelemetry%2Fsdk-node/latest",
+      "recorded_version": "1.x",
+      "observed_version": "0.302.0",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "22 resource(s) (15 high-risk), 5 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://proxy.golang.org/github.com/google/osv-scanner/v2/@latest",
+    "source_type": "golang_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:osv-scanner",
+      "name": "OSV-Scanner",
+      "source": "golang",
+      "source_url": "https://proxy.golang.org/github.com/google/osv-scanner/v2/@latest",
+      "recorded_version": "2.6.0",
+      "observed_version": "2.7.1",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "24 resource(s) (4 high-risk), 5 stack(s), 3 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/oxlint/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:oxc",
+      "name": "Oxc",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/oxlint/latest",
+      "recorded_version": "1.96.0",
+      "observed_version": "1.97.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "13 resource(s) (10 high-risk), 3 stack(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/pnpm/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:pnpm",
+      "name": "pnpm",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/pnpm/latest",
+      "recorded_version": "12.23.0",
+      "observed_version": "12.26.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "9 resource(s) (2 high-risk), 4 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/posthog-js/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:posthog",
+      "name": "PostHog",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/posthog-js/latest",
+      "recorded_version": "1.456.4",
+      "observed_version": "1.457.12",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "4 resource(s) (1 high-risk), 2 stack(s), 1 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/prisma/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:prisma",
+      "name": "Prisma ORM",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/prisma/latest",
+      "recorded_version": "7.10.1",
+      "observed_version": "8.0.0-rc.40",
+      "change_kind": "major",
+      "advisories": [],
+      "impact_summary": "20 resource(s) (7 high-risk), 7 stack(s), 6 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://pypi.org/pypi/pydantic-ai/json",
+    "source_type": "pypi_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:pydantic-ai",
+      "name": "PydanticAI",
+      "source": "pypi",
+      "source_url": "https://pypi.org/pypi/pydantic-ai/json",
+      "recorded_version": "2.66.0",
+      "observed_version": "2.79.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "16 resource(s) (5 high-risk), 3 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/react/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:react",
+      "name": "React",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/react/latest",
+      "recorded_version": "19.2.6",
+      "observed_version": "19.3.1",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "28 resource(s) (6 high-risk), 6 stack(s), 3 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/redis/redis/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:redis",
+      "name": "Redis",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/redis/redis/releases/latest",
+      "recorded_version": "8.8.1",
+      "observed_version": "8.12.1",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "14 resource(s) (9 high-risk), 7 stack(s), 5 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/resend/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:resend",
+      "name": "Resend",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/resend/latest",
+      "recorded_version": "6.41.0",
+      "observed_version": "6.42.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "13 resource(s) (11 high-risk), 5 stack(s), 3 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://pypi.org/pypi/semgrep/json",
+    "source_type": "pypi_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:semgrep",
+      "name": "Semgrep",
+      "source": "pypi",
+      "source_url": "https://pypi.org/pypi/semgrep/json",
+      "recorded_version": "1.187.0",
+      "observed_version": "1.188.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "3 resource(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/%40sentry%2Fnode/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:sentry",
+      "name": "Sentry",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/%40sentry%2Fnode/latest",
+      "recorded_version": "26.11.0",
+      "observed_version": "11.23.0",
+      "change_kind": "major",
+      "advisories": [],
+      "impact_summary": "6 resource(s), 2 stack(s), 1 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/stripe/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:stripe-node",
+      "name": "Stripe Node SDK",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/stripe/latest",
+      "recorded_version": "23.0.1",
+      "observed_version": "23.2.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "19 resource(s) (1 high-risk), 6 stack(s), 4 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/%40supabase%2Fsupabase-js/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:supabase",
+      "name": "Supabase",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/%40supabase%2Fsupabase-js/latest",
+      "recorded_version": "2.x",
+      "observed_version": "2.120.0",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "21 resource(s) (8 high-risk), 7 stack(s), 6 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/%40tanstack%2Freact-query/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:tanstack-query",
+      "name": "TanStack Query",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/%40tanstack%2Freact-query/latest",
+      "recorded_version": "5.62.2",
+      "observed_version": "5.108.6",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "17 resource(s) (5 high-risk), 3 stack(s), 2 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/TanStack/router/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:tanstack-router",
+      "name": "TanStack Router",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/TanStack/router/releases/latest",
+      "recorded_version": "1.169.0",
+      "observed_version": "2026-12-05-1858",
+      "change_kind": "changed",
+      "advisories": [],
+      "impact_summary": "18 resource(s) (4 high-risk), 2 stack(s), 1 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/temporalio/temporal/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:temporal",
+      "name": "Temporal",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/temporalio/temporal/releases/latest",
+      "recorded_version": "1.29.x",
+      "observed_version": "1.32.2",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "33 resource(s) (21 high-risk), 8 stack(s), 5 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/%40trpc%2Fserver/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:trpc",
+      "name": "tRPC",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/%40trpc%2Fserver/latest",
+      "recorded_version": "11.32.2",
+      "observed_version": "11.36.7",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "25 resource(s) (11 high-risk), 6 stack(s), 3 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://pypi.org/pypi/unsloth/json",
+    "source_type": "pypi_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:unsloth",
+      "name": "Unsloth",
+      "source": "pypi",
+      "source_url": "https://pypi.org/pypi/unsloth/json",
+      "recorded_version": "2026.11.13",
+      "observed_version": "2026.12.4",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "3 resource(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://registry.npmjs.org/ai/latest",
+    "source_type": "npm_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:vercel-ai-sdk",
+      "name": "Vercel AI SDK",
+      "source": "npm",
+      "source_url": "https://registry.npmjs.org/ai/latest",
+      "recorded_version": "7.0.0",
+      "observed_version": "7.1.1",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "34 resource(s) (14 high-risk), 7 stack(s), 3 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://pypi.org/pypi/vllm/json",
+    "source_type": "pypi_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:vllm",
+      "name": "vLLM",
+      "source": "pypi",
+      "source_url": "https://pypi.org/pypi/vllm/json",
+      "recorded_version": "0.33.0",
+      "observed_version": "0.34.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "27 resource(s) (10 high-risk), 6 stack(s), 3 playbook(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  },
+  {
+    "source_url": "https://api.github.com/repos/zed-industries/zed/releases/latest",
+    "source_type": "github_release",
+    "observed_at": "2026-12-07",
+    "raw": {
+      "resource_id": "tech:zed",
+      "name": "Zed",
+      "source": "github",
+      "source_url": "https://api.github.com/repos/zed-industries/zed/releases/latest",
+      "recorded_version": "1.30.2",
+      "observed_version": "1.31.0",
+      "change_kind": "minor",
+      "advisories": [],
+      "impact_summary": "5 resource(s) (2 high-risk), 1 stack(s)"
+    },
+    "verification": "unknown",
+    "confidence": "low"
+  }
+]
