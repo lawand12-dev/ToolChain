@@ -11,6 +11,7 @@ import { type McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/serv
 import { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES } from "@toolchain/catalog-core";
 import { canonicalJson } from "@toolchain/catalog-schema/security";
 import { z } from "zod";
+import { AGENT_CONTRACT } from "./contract";
 import { renderErrorPayload, renderPayload } from "./format";
 import { projectFields, resolveOffset, withTokenEstimate } from "./payload";
 import type { CatalogSource } from "./source";
@@ -26,6 +27,8 @@ import {
   prepareProjectBlueprintTool,
   resolveEntityTool,
   searchResources,
+  selectStackTool,
+  upgradePlanTool,
 } from "./tools";
 
 export { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES };
@@ -243,6 +246,58 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         pathTo: args.path_to,
         impactEvent: args.impact_event,
       });
+      return {
+        ...(out.found === false ? renderErrorPayload(out) : renderPayload(withTokenEstimate(out))),
+      };
+    },
+  );
+
+  server.registerTool(
+    "select_stack",
+    {
+      title: "Select a stack under constraints",
+      description:
+        "Deterministic stack choice: one candidate per architecture layer for the stated description, languages, deployment, and hard constraints, plus rejected candidates with the reason they lost and explicit unknowns. Not a universal winner.",
+      inputSchema: {
+        description: z.string(),
+        languages: z.array(z.string()).optional(),
+        deployment: z.string().optional(),
+        requirements: z.array(z.string()).optional(),
+        constraints: z.array(z.string()).optional(),
+        existing_stack: z.array(z.string()).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
+    },
+    async (args) => {
+      const out = selectStackTool(source, {
+        description: args.description,
+        languages: args.languages,
+        deployment: args.deployment,
+        requirements: args.requirements,
+        constraints: args.constraints,
+        existing_stack: args.existing_stack,
+      });
+      return { ...renderPayload(withTokenEstimate(out)) };
+    },
+  );
+
+  server.registerTool(
+    "upgrade_plan",
+    {
+      title: "Plan an upgrade",
+      description:
+        "Compact upgrade plan for one installed version: status, ordered steps, tracked breaking-change notes, version-range edges to re-check, docs links, and unknowns. Pass `from` (required) and optional `to`.",
+      inputSchema: {
+        id: z.string(),
+        from: z.string().describe("Currently installed version, e.g. '6.28.0'"),
+        to: z.string().optional().describe("Target version; defaults to recommended/latest"),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
+    },
+    async (args) => {
+      const out = upgradePlanTool(source, args.id, { from: args.from, to: args.to });
       return {
         ...(out.found === false ? renderErrorPayload(out) : renderPayload(withTokenEstimate(out))),
       };
@@ -525,6 +580,20 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
           text: source.skillMarkdown,
         },
       ],
+    }),
+  );
+
+  server.registerResource(
+    "agent-contract",
+    "toolchain://contract",
+    {
+      title: "ToolChain Agent Contract",
+      description:
+        "One-read routing table, token budgets, failure recovery codes, and safety rules for agent clients.",
+      mimeType: "text/markdown",
+    },
+    async (uri) => ({
+      contents: [{ uri: uri.href, mimeType: "text/markdown", text: AGENT_CONTRACT }],
     }),
   );
 

@@ -2,12 +2,14 @@ import type { BlueprintRequest, ChangeEventKind, ManifestInput } from "@toolchai
 import {
   analyzeChangeImpact,
   auditProjectManifests,
+  buildUpgradePlan,
   checkVersionStatus,
   compareResources,
   findDependencyPath,
   prepareProjectBlueprint,
   recordEdges,
   resolveEntity,
+  selectStack,
   traverseCompatibilityGraph,
 } from "@toolchain/catalog-core";
 import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema";
@@ -387,6 +389,32 @@ export function getCollectionTool(source: CatalogSource, slug?: string) {
 /** Deterministic project preparation blueprint across architecture layers, skills, and MCP servers. */
 export function prepareProjectBlueprintTool(source: CatalogSource, request: BlueprintRequest) {
   return prepareProjectBlueprint(source.records, source.collections, request);
+}
+
+/** Deterministically pick one candidate per architecture layer for stated constraints. */
+export function selectStackTool(source: CatalogSource, request: BlueprintRequest) {
+  return selectStack(source.records, source.collections, request);
+}
+
+/** Compact upgrade plan for an installed version, with tracked breaking changes. */
+export function upgradePlanTool(
+  source: CatalogSource,
+  id: string,
+  opts: { from: string; to?: string | null },
+) {
+  const { canonicalId, redirectedFrom } = source.resolveId(id);
+  const plan = buildUpgradePlan(source.records, canonicalId, opts);
+  if (!plan) {
+    return {
+      found: false as const,
+      id,
+      error_code: "RESOURCE_NOT_FOUND" as const,
+      error: `not found: ${id}`,
+      did_you_mean: suggestIds(source, id),
+      next_actions: [{ tool: "search_resources", args: { query: id, limit: 5 } }],
+    };
+  }
+  return { found: true as const, resolved_from: redirectedFrom, ...plan };
 }
 
 /** List engineering problem playbooks or retrieve a specific playbook by slug or keyword query. */

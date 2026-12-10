@@ -26,6 +26,8 @@ export type {
 } from "./blueprint.js";
 export { formatBlueprintMarkdown, prepareProjectBlueprint } from "./blueprint.js";
 export { compareResources } from "./compare.js";
+export type { SelectedStack, StackRejection, UpgradePlan } from "./decide.js";
+export { buildUpgradePlan, selectStack } from "./decide.js";
 export { recordEdges } from "./edges.js";
 export { filterResources } from "./filter.js";
 export type {

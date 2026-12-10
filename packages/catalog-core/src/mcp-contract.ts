@@ -13,6 +13,8 @@ export const MCP_TOOL_NAMES = [
   "search_resources",
   "get_resource",
   "get_resources",
+  "select_stack",
+  "upgrade_plan",
   "compare_resources",
   "get_compatibility",
   "get_collection",
@@ -31,4 +33,5 @@ export const MCP_URI_TEMPLATES = [
   "toolchain://collection/{slug}",
   "toolchain://playbook/{slug}",
   "toolchain://skill/catalog-research",
+  "toolchain://contract",
 ] as const;
