@@ -23,4 +23,16 @@ jobs:
       - uses: github/codeql-action/init@v3
         with:
           languages: javascript-typescript
-      - uses: github/codeql-action/analyze@v3
+      # Scan without uploading: code scanning is a repository setting, and a
+      # missing upload target must not fail the build.
+      - id: analyze
+        uses: github/codeql-action/analyze@v3
+        with:
+          upload: never
+      # Upload when code scanning is enabled; a fork PR or disabled setting
+      # reports a warning instead of a red run.
+      - name: Upload results to code scanning
+        uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: ${{ steps.analyze.outputs.sarif-output }}
