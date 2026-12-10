@@ -8,9 +8,13 @@ function fakeSource(): CatalogSource {
       { id: "tech:b", record_revision: 2 },
       { id: "tech:a", record_revision: 1 },
     ] as never,
-    taxonomy: [],
-    collections: [{ slug: "stack" }] as never,
-    playbooks: [{ slug: "p", last_reviewed_at: "2026-12-01" }] as never,
+    taxonomy: [{ slug: "data-systems", label: "Data", description: "", subcategories: [] }],
+    collections: [
+      { slug: "stack", last_reviewed_at: "2026-12-01", members: [{ id: "tech:a" }] },
+    ] as never,
+    playbooks: [
+      { slug: "p", last_reviewed_at: "2026-12-01", related_resource_ids: ["tech:a"] },
+    ] as never,
     redirects: { schema_version: "1.0.0", redirects: [] },
     skillMarkdown: "",
     resolveId: (raw: string) => ({ canonicalId: raw, redirectedFrom: null }),
@@ -34,6 +38,48 @@ describe("catalog snapshot identity", () => {
       ],
     } as CatalogSource;
     expect(computeCatalogVersion(bumped)).not.toBe(version);
+  });
+
+  it("changes with collection membership, taxonomy, playbooks, and redirects", () => {
+    const source = fakeSource();
+    const version = computeCatalogVersion(source);
+    const variants: CatalogSource[] = [
+      {
+        ...source,
+        collections: [
+          {
+            slug: "stack",
+            last_reviewed_at: "2026-12-01",
+            members: [{ id: "tech:a" }, { id: "tech:b" }],
+          },
+        ],
+      } as CatalogSource,
+      {
+        ...source,
+        taxonomy: [
+          {
+            slug: "data-systems",
+            label: "Data",
+            description: "",
+            subcategories: [{ slug: "orms", label: "ORMs" }],
+          },
+        ],
+      },
+      {
+        ...source,
+        playbooks: [
+          { slug: "p", last_reviewed_at: "2026-12-02", related_resource_ids: ["tech:a"] },
+        ],
+      } as CatalogSource,
+      {
+        ...source,
+        redirects: {
+          schema_version: "1.0.0",
+          redirects: [{ type: "id_alias", from_id: "old", to_id: "tech:a", to_path: "x" }],
+        },
+      } as CatalogSource,
+    ];
+    for (const variant of variants) expect(computeCatalogVersion(variant)).not.toBe(version);
   });
 
   it("attaches metadata without mutating the payload", () => {

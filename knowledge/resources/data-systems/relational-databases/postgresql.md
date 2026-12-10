@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:postgresql
-record_revision: 4
+record_revision: 5
 kind: database_engine
 name: PostgreSQL
 aliases:

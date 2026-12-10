@@ -33,6 +33,7 @@ jobs:
       # Ignore only build timestamps; all generated content must match.
       - run: npm run build:catalog
       - run: npm run check:data
+      - run: npm run check:revisions
       - run: node scripts/check-generated-drift.mjs
       - run: npm run test:coverage
       - run: node scripts/secret-scan.js
