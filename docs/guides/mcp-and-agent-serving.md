@@ -29,7 +29,7 @@ Best for immediate setup across Claude Code, Cursor, Codex, OpenCode, and VS Cod
 9. `resolve_entity(query)`: resolve a name, alias, domain, PURL, GitHub repo, or legacy ID to a canonical resource without unsafe merging.
 10. `audit_project_manifest(filename?, content?, dependencies?, ecosystem?)`: audit a dependency manifest for EOL majors, SemVer mismatches, copyleft licenses, and stack conflicts; emits CycloneDX 1.6 SBOM components.
 
-Both transports also expose 3 prompts (`compare-candidates`, `audit-stack`, `prepare-project`) and 6 URI resource templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`, `toolchain://playbook/{slug}`, `toolchain://skill/catalog-research`).
+Both transports also expose 3 prompts (`compare-candidates`, `audit-stack`, `prepare-project`) and 7 URI resource templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`, `toolchain://playbook/{slug}`, `toolchain://skill/catalog-research`, `toolchain://contract`).
 
 ## 2. Local offline stdio MCP (SQLite + FTS5)
 

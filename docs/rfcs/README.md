@@ -23,6 +23,7 @@ Request for Comments (RFCs) capture proposals **before** they become ADRs, imple
 
 ## Index
 
-| RFC                       | Title                 | Status   | Outcome                               |
-| ------------------------- | --------------------- | -------- | ------------------------------------- |
-| [0001](0001-rfc-index.md) | RFC process and index | Accepted | This index establishes the RFC folder |
+| RFC                                  | Title                                               | Status   | Outcome                                                          |
+| ------------------------------------ | --------------------------------------------------- | -------- | ---------------------------------------------------------------- |
+| [0001](0001-rfc-index.md)            | RFC process and index                               | Accepted | This index establishes the RFC folder                            |
+| [0002](0002-agent-native-serving.md) | Agent-native serving, token budgets, and data depth | Accepted | Compact payloads, batch reads, decision tools, contract resource |

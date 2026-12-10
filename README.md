@@ -92,8 +92,8 @@ See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 112 rec
 | Surface                                        | What it provides                                                                                                                                                                                                                                            |
 | :--------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Web UI (`apps/catalog-web`)**                | Monochrome Linear/Vercel-inspired dark & light interface with instant search, `/prepare` project blueprint workbench, installed-version checker, difference-highlighting compare, curated stacks, local ADR choices, quick-jump (`/`), and live MCP tester. |
-| **Remote HTTP MCP (`api/mcp.mjs`)**            | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` (pre-bundled from `apps/mcp-server/src/http.ts`) with 10 read-only tools, 3 prompts, and 6 URI templates.                                                            |
-| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 10 tools and 6 cacheable URI resource templates.                                                                                                                                      |
+| **Remote HTTP MCP (`api/mcp.mjs`)**            | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` (pre-bundled from `apps/mcp-server/src/http.ts`) with 13 read-only tools, 3 prompts, and 7 URI templates.                                                            |
+| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 13 tools and 7 cacheable URI resource templates.                                                                                                                                      |
 | **CLI (`apps/catalog-cli`)**                   | Terminal search (`--format human\|json`), version/EOL audits (`version --installed`), compatibility graph traversal, comparisons, and Markdown/JSON engineering blueprints (`prepare`).                                                                     |
 | **Static exports (`apps/catalog-web/public`)** | Direct CORS-enabled `/llms.txt`, `/catalog.json`, `/server.json`, `/indexes/*.json`, `/schemas/v2.0.0/*`, `/brand/*`, and `/downloads/latest/catalog.sqlite`.                                                                                               |
 
@@ -197,7 +197,7 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 ├── api/                       Vercel serverless Streamable HTTP MCP endpoint (/api/mcp)
 ├── apps/
 │   ├── catalog-web/           React 19 + Vite 8 + Tailwind 4 UI & local 127.0.0.1 server
-│   ├── mcp-server/            Read-only offline stdio MCP server (10 tools + 6 URI templates)
+│   ├── mcp-server/            Read-only offline stdio MCP server (13 tools + 7 URI templates)
 │   └── catalog-cli/           Terminal CLI for search, version audits, compare, blueprints, choices
 ├── assets/brand/              Monochrome logo lockups (dark/light), favicons, PWA icons, OG banner
 ├── packages/

@@ -5,6 +5,26 @@ All notable changes to the ToolChain catalog are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Agent contract resource (`toolchain://contract`): one-read routing table, token budgets, recovery codes, and safety rules
+- Batch `get_resources` tool for up to 10 IDs, plus `select_stack` (deterministic stack choice with rejections and unknowns) and `upgrade_plan` (ordered steps, tracked breaking changes, edges to re-check)
+- Cursor pagination (`meta.next_cursor`), `fields` projection, and per-payload `tokens_est` on MCP results
+- `detail: "sections"` section index with one-line hints, so agents pick a section before fetching it
+- Deduped evidence maps and opaque `state` echo for stateless continuity
+- Structured recovery: `error_code`, `did_you_mean`, and exact `next_actions` on unknown resources and sections
+- CLI `init --agent` presets (Claude, Cursor, Codex, OpenCode, generic), global `--compact`, `impact --brief`, and summary cards for `playbooks` / `collections`
+- `npm run report:tokens` and `npm run report:coverage` measurement scripts
+- RFC 0002 documenting the serving contract, data-depth rules, and the 20 single-record subcategories
+
+### Changed
+
+- MCP text payloads are compact JSON and summaries drop null links and repeated evidence arrays
+- `audit_project_manifest` accepts `only: "problems"` to omit the SBOM and resolved dependency list
+- CLI list payloads: playbooks 44.3 KB to 3.4 KB, collections 22.3 KB to 3.0 KB, impact 41.8 KB to 2.9 KB with `--brief`
+
 ## [2.1.0] - 2026-12-02
 
 ### Added
