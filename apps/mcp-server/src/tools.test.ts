@@ -213,6 +213,20 @@ describe("mcp tools v2", () => {
     }
   });
 
+  it("suggests near misses and recovery actions for unknown ids", () => {
+    const out = getResource(source, "alph");
+    expect(out.found).toBe(false);
+    if (!out.found) {
+      expect(out.error_code).toBe("RESOURCE_NOT_FOUND");
+      expect(out.did_you_mean).toContain("tech:alpha");
+    }
+    const section = getResource(source, "tech:alpha", { detail: "section", section: "install" });
+    if ("error_code" in section) {
+      expect(section.error_code).toBe("SECTION_NOT_FOUND");
+      expect(section.did_you_mean).toContain("installation-and-setup");
+    }
+  });
+
   it("get_resource not found", () => {
     expect(getResource(source, "nope").found).toBe(false);
   });

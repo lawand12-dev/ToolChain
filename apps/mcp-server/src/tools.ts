@@ -35,6 +35,19 @@ export type GetResourceOpts = {
   installedVersion?: string;
 };
 
+/** Prefix/substring matches across IDs, names, and aliases (never a merge). */
+export function suggestIds(source: CatalogSource, query: string, limit = 5): string[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const hits: string[] = [];
+  for (const record of source.records) {
+    const keys = [record.id, record.name, ...(record.aliases ?? [])];
+    if (keys.some((key) => key.toLowerCase().includes(q))) hits.push(record.id);
+    if (hits.length >= limit) break;
+  }
+  return hits;
+}
+
 /** Layer 0: Discover top-level categories, subcategories, resource counts, and kinds. */
 export function listTaxonomyTool(source: CatalogSource, category?: string) {
   const records = source.records;
@@ -94,7 +107,16 @@ export function getResource(
       : (sectionOrOpts ?? {});
   const { canonicalId, redirectedFrom } = source.resolveId(id);
   const rec = source.records.find((r) => r.id === canonicalId) ?? null;
-  if (!rec) return { found: false as const, id, error: `not found: ${id}` };
+  if (!rec) {
+    return {
+      found: false as const,
+      id,
+      error_code: "RESOURCE_NOT_FOUND" as const,
+      error: `not found: ${id}`,
+      did_you_mean: suggestIds(source, id),
+      next_actions: [{ tool: "search_resources", args: { query: id, limit: 5 } }],
+    };
+  }
 
   const availableSections = (rec._sections ?? []).map((s) => s.name);
   const queriedVersion = opts.installedVersion ?? opts.softwareVersion;
@@ -144,11 +166,17 @@ export function getResource(
     const wanted = opts.section ?? "";
     const found = (rec._sections ?? []).find((s) => s.name.toLowerCase() === wanted.toLowerCase());
     if (!found) {
+      const section = availableSections.find((name) =>
+        name.toLowerCase().includes(wanted.toLowerCase()),
+      );
       return {
         ...baseMeta,
         section: wanted,
+        error_code: "SECTION_NOT_FOUND" as const,
         error: `no section "${wanted}"`,
+        did_you_mean: section ? [section] : [],
         available_sections: availableSections,
+        next_actions: section ? [{ tool: "get_resource", args: { id: rec.id, section } }] : [],
       };
     }
     return {
