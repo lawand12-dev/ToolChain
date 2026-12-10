@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /** `catalog` CLI v2.0.0. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import type { ChangeEventKind, ManifestInput } from "@toolchain/catalog-core";
 import {
@@ -39,8 +41,14 @@ import { alertsFor, loadChoices, removeChoice, saveChoice } from "./choices";
 import { summarizeCollection, summarizePlaybook } from "./commands";
 import { type AgentTarget, agentInstall } from "./init";
 
+function cacheDbPath(): string {
+  const base = process.env["XDG_DATA_HOME"] ?? join(homedir(), ".local", "share");
+  return join(base, "toolchain", "catalog.sqlite");
+}
+
 function resolveDbPath(): string {
   if (process.env["CATALOG_DB"]) return process.env["CATALOG_DB"];
+  if (existsSync(cacheDbPath())) return cacheDbPath();
   if (existsSync("generated/catalog.sqlite")) return "generated/catalog.sqlite";
   if (typeof __dirname === "string") return join(__dirname, "catalog.sqlite");
   return "generated/catalog.sqlite";
@@ -569,6 +577,45 @@ program
     out(
       "Run `npm run dev --workspace=@toolchain/catalog-web` or `npm run serve --workspace=@toolchain/catalog-web`.",
     );
+  });
+
+program
+  .command("update")
+  .description("Download the latest verified SQLite catalog snapshot")
+  .option("--url <base>", "Catalog base URL", "https://toolchain.run")
+  .option("--force", "Rewrite even when the snapshot is already current")
+  .action(async (opts: { url: string; force?: boolean }) => {
+    const base = opts.url.replace(/\/$/, "");
+    const manifestRes = await fetch(`${base}/downloads/latest/manifest.json`);
+    if (!manifestRes.ok) {
+      throw new Error(`manifest fetch failed: HTTP ${manifestRes.status}`);
+    }
+    const manifest = (await manifestRes.json()) as {
+      version?: string;
+      checksums?: Record<string, string>;
+    };
+    const expected = manifest.checksums?.["catalog.sqlite"];
+    if (!expected) throw new Error("manifest has no catalog.sqlite checksum; refusing to update");
+    const target = process.env["CATALOG_DB"] ?? cacheDbPath();
+    if (!opts.force && existsSync(target)) {
+      const current = createHash("sha256").update(readFileSync(target)).digest("hex");
+      if (current === expected) {
+        out(`Catalog already current (${manifest.version ?? "latest"}): ${target}`);
+        return;
+      }
+    }
+    const res = await fetch(`${base}/downloads/latest/catalog.sqlite`);
+    if (!res.ok) throw new Error(`catalog fetch failed: HTTP ${res.status}`);
+    const buffer = Buffer.from(await res.arrayBuffer());
+    const actual = createHash("sha256").update(buffer).digest("hex");
+    if (actual !== expected) {
+      throw new Error(`checksum mismatch: expected ${expected}, got ${actual}`);
+    }
+    mkdirSync(dirname(target), { recursive: true });
+    const temp = `${target}.tmp-${process.pid}`;
+    writeFileSync(temp, buffer);
+    renameSync(temp, target);
+    out(`Updated ${target} (${buffer.length} bytes, sha256 ${actual.slice(0, 16)}...)`);
   });
 
 program

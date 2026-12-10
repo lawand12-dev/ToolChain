@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto";
 /**
  * Copies generated catalog artifacts, minified web indexes, per-resource JSON files,
  * schemas, llms.txt, latest downloads, and ToolChain brand assets into apps/catalog-web/public/.
@@ -128,9 +129,17 @@ for (const [src, dst] of [
     copied.push(dst);
   }
 }
+const checksums = Object.fromEntries(
+  copied.map((file) => [
+    file,
+    createHash("sha256")
+      .update(readFileSync(join(downloadsLatest, file)))
+      .digest("hex"),
+  ]),
+);
 writeFileSync(
   join(downloadsLatest, "manifest.json"),
-  `${JSON.stringify({ domain: "https://toolchain.run", schema_version: "2.0.0", files: copied }, null, 2)}\n`,
+  `${JSON.stringify({ domain: "https://toolchain.run", schema_version: "2.0.0", files: copied, checksums }, null, 2)}\n`,
 );
 
 if (existsSync("server.json")) {
