@@ -42,6 +42,14 @@ function mcpJson(): string {
   return `${JSON.stringify({ mcpServers: { toolchain: { url: MCP_URL } } }, null, 2)}\n`;
 }
 
+function opencodeJson(): string {
+  return `${JSON.stringify(
+    { mcp: { servers: { toolchain: { type: "remote", url: MCP_URL } } } },
+    null,
+    2,
+  )}\n`;
+}
+
 /** Build the files and notes for one agent target. Never touches disk. */
 export function agentInstall(agent: AgentTarget): { files: InitFile[]; notes: string[] } {
   switch (agent) {
@@ -56,11 +64,11 @@ export function agentInstall(agent: AgentTarget): { files: InitFile[]; notes: st
     case "opencode":
       return {
         files: [
-          { path: "opencode.json", content: mcpJson() },
+          { path: "opencode.json", content: opencodeJson() },
           { path: ".agents/toolchain/SKILL.md", content: SKILL },
         ],
         notes: [
-          "opencode.json merges the toolchain MCP server; restart the session after writing.",
+          "opencode.json adds the toolchain MCP server under mcp.servers; restart the session after writing.",
         ],
       };
     case "claude":
