@@ -35,6 +35,8 @@ Cite links and keep \`unknowns\` visible.
 - Pass \`fields\` to trim cards; pass \`installed_version\` to catch EOL.
 - Page with \`meta.next_cursor\`; do not re-send filters.
 - \`tokens_est\` is the payload price; keep single calls under ~1000 tokens.
+- Pass \`max_tokens\` (500-20000) to cap a call. Truncated payloads report
+  \`truncated: true\` and per-array \`dropped\` counts; re-ask narrower.
 - Every response is compact JSON. Do not ask for formatted output.
 
 ## Failure handling

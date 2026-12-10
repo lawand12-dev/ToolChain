@@ -13,7 +13,7 @@ import { canonicalJson } from "@toolchain/catalog-schema/security";
 import { z } from "zod";
 import { AGENT_CONTRACT } from "./contract";
 import { renderErrorPayload, renderPayload } from "./format";
-import { projectFields, resolveOffset, withTokenEstimate } from "./payload";
+import { enforceBudget, projectFields, resolveOffset, withTokenEstimate } from "./payload";
 import type { CatalogSource } from "./source";
 import {
   auditProjectManifestTool,
@@ -63,6 +63,12 @@ function prefixComplete(values: string[], value: string, max = 25): string[] {
   return values.filter((v) => v.toLowerCase().includes(q)).slice(0, max);
 }
 
+/** Apply the token budget, then the payload estimate. */
+function finish(out: Record<string, unknown>, maxTokens?: number) {
+  const { payload } = enforceBudget(out, maxTokens);
+  return renderPayload(withTokenEstimate(payload));
+}
+
 export function registerTools(server: McpServer, source: CatalogSource): void {
   const resourceIds = source.records.map((r) => r.id);
   const collectionSlugs = source.collections.map((c) => c.slug);
@@ -108,6 +114,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         offset: z.number().int().min(0).optional(),
         fields: z.array(z.string()).optional().describe("Top-level card fields to keep"),
         state: z.string().optional().describe("Opaque caller token, echoed back unchanged"),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
@@ -126,9 +133,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         offset: resolveOffset(args.offset, args.cursor),
       });
       return {
-        ...renderPayload(
-          withTokenEstimate(projectFields(withState({ ...out }, args.state), args.fields)),
-        ),
+        ...finish(projectFields(withState({ ...out }, args.state), args.fields), args.max_tokens),
       };
     },
   );
@@ -148,6 +153,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         fields: z.array(z.string()).optional().describe("Top-level fields to keep"),
         include_evidence: z.boolean().optional().describe("Attach deduped evidence refs"),
         state: z.string().optional().describe("Opaque caller token, echoed back unchanged"),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
@@ -186,6 +192,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         fields: z.array(z.string()).optional(),
         include_evidence: z.boolean().optional(),
         state: z.string().optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
@@ -198,7 +205,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         state: args.state,
       });
       return {
-        ...renderPayload(withTokenEstimate(projectFields(out, args.fields))),
+        ...finish(projectFields(out, args.fields as string[] | undefined), args.max_tokens),
       };
     },
   );
@@ -213,6 +220,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         ids: z.array(z.string()).min(2).max(5),
         dimensions: z.array(z.string()).optional(),
         state: z.string().optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
@@ -222,9 +230,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         { ...compareResourcesTool(source, args.ids, args.dimensions) },
         args.state,
       );
-      return {
-        ...renderPayload(withTokenEstimate(out)),
-      };
+      return { ...finish(out, args.max_tokens) };
     },
   );
 
@@ -288,6 +294,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         constraints: z.array(z.string()).optional(),
         existing_stack: z.array(z.string()).optional(),
         state: z.string().optional().describe("Opaque caller token, echoed back unchanged"),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
@@ -305,7 +312,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         },
         { state: args.state },
       );
-      return { ...renderPayload(withTokenEstimate(out)) };
+      return { ...finish(out, args.max_tokens) };
     },
   );
 

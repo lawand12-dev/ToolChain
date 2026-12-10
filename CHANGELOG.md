@@ -11,6 +11,7 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 - Agent contract resource (`toolchain://contract`): one-read routing table, token budgets, recovery codes, and safety rules
 - Batch `get_resources` tool for up to 10 IDs, plus `select_stack` (deterministic stack choice with rejections and unknowns) and `upgrade_plan` (ordered steps, tracked breaking changes, edges to re-check)
+- Per-call `max_tokens` budget (500-20000) with `truncated` and `dropped` counts; arrays keep at least one item
 - Cursor pagination (`meta.next_cursor`), `fields` projection, and per-payload `tokens_est` on MCP results
 - `detail: "sections"` section index with one-line hints, so agents pick a section before fetching it
 - Deduped evidence maps and opaque `state` echo for stateless continuity

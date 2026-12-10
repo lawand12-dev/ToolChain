@@ -78,3 +78,54 @@ export function withTokenEstimate<T extends Record<string, unknown>>(
   if (typeof out["tokens_est"] === "number") return out as T & { tokens_est: number };
   return { ...out, tokens_est: estimateTokens(JSON.stringify(out)) };
 }
+
+/** Default soft budget: below the 10k-token warning most clients print. */
+export const DEFAULT_MAX_TOKENS = 6000;
+
+/**
+ * Trim array tails until the payload fits the token budget.
+ *
+ * Trimming whole array items keeps the JSON valid, unlike cutting text. The
+ * result records `truncated` and per-array `dropped` counts so the caller knows
+ * it can ask for the rest with a narrower filter or cursor.
+ */
+export function enforceBudget<T extends Record<string, unknown>>(
+  out: T,
+  maxTokens: number = DEFAULT_MAX_TOKENS,
+): { payload: T; truncated: boolean } {
+  const estimate = (value: unknown) => estimateTokens(JSON.stringify(value));
+  if (estimate(out) <= maxTokens) return { payload: out, truncated: false };
+
+  const dropped: Record<string, number> = {};
+  let current: Record<string, unknown> = { ...out };
+  const arrayKeys = Object.keys(current).filter((key) => Array.isArray(current[key]));
+
+  for (const key of arrayKeys) {
+    const original = current[key] as unknown[];
+    if (original.length === 0) continue;
+    const trimmed = [...original];
+    // Keep at least one item: an empty array tells the caller nothing.
+    while (trimmed.length > 1 && estimate({ ...current, [key]: trimmed }) > maxTokens) {
+      trimmed.pop();
+    }
+    if (trimmed.length < original.length) {
+      dropped[key] = original.length - trimmed.length;
+      current = { ...current, [key]: trimmed };
+    }
+    if (estimate(current) <= maxTokens) break;
+  }
+
+  if (Object.keys(dropped).length === 0) {
+    return { payload: out, truncated: false };
+  }
+
+  return {
+    payload: {
+      ...current,
+      truncated: true,
+      dropped,
+      note: "Payload exceeded max_tokens; raise it or narrow the request for the dropped items.",
+    } as unknown as T,
+    truncated: true,
+  };
+}

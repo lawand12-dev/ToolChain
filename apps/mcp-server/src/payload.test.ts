@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_MAX_TOKENS,
   decodeCursor,
   encodeCursor,
+  enforceBudget,
   projectFields,
   resolveOffset,
   withTokenEstimate,
@@ -33,5 +35,28 @@ describe("payload contract", () => {
     const once = withTokenEstimate({ a: 1 });
     expect(once.tokens_est).toBeGreaterThan(0);
     expect(withTokenEstimate(once)).toBe(once);
+  });
+
+  it("keeps payloads under the default budget untouched", () => {
+    const out = { items: [{ id: "a" }] };
+    const result = enforceBudget(out);
+    expect(result.truncated).toBe(false);
+    expect(result.payload).toEqual(out);
+    expect(DEFAULT_MAX_TOKENS).toBeGreaterThan(0);
+  });
+
+  it("trims array tails and reports dropped counts", () => {
+    const items = Array.from({ length: 200 }, (_, i) => ({ id: `r${i}`, body: "x".repeat(200) }));
+    const result = enforceBudget({ items }, 500);
+    expect(result.truncated).toBe(true);
+    const payload = result.payload as { items: unknown[] } & { dropped: Record<string, number> };
+    expect(payload.items.length).toBeLessThan(items.length);
+    expect(payload.dropped["items"]).toBe(items.length - payload.items.length);
+  });
+
+  it("never empties an array", () => {
+    const result = enforceBudget({ items: [{ body: "x".repeat(40000) }] }, 500);
+    const payload = result.payload as { items: unknown[] };
+    expect(payload.items.length).toBe(1);
   });
 });
