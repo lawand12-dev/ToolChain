@@ -105,6 +105,232 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "frontend-bundle-budget",
+    "title": "Frontend Bundle Budgets That Hold",
+    "domain": "web-performance",
+    "summary": "Keep client JavaScript small enough to stay fast on mid-range phones: measure the real bundle, split by route, keep server-only work on the server, and fail CI when the budget is exceeded.",
+    "symptoms": [
+      "Lighthouse is green on a laptop but the app takes seconds to become interactive on a mid-range Android phone.",
+      "One shared chunk grows every sprint because every feature imports from a central barrel file.",
+      "A charting or editor library is loaded on pages that never render it.",
+      "A Tailwind or CSS-in-JS change ships kilobytes of unused styles."
+    ],
+    "pitfalls": [
+      {
+        "title": "Measuring the dev server instead of the production build",
+        "detail": "Development bundles include HMR, unminified modules, and source maps. Only the production build with the real compression settings reflects what users download."
+      },
+      {
+        "title": "Barrel imports",
+        "detail": "Importing one symbol from an index that re-exports everything can pull the whole module graph into the bundle when tree-shaking cannot prove the rest is unused."
+      },
+      {
+        "title": "No route-level split",
+        "detail": "A single entry chunk makes every visitor download code for every route, including admin screens they will never open."
+      },
+      {
+        "title": "Shipping heavy widgets eagerly",
+        "detail": "Editors, charts, maps, and syntax highlighters are often needed only after interaction. Static imports put them in the first load."
+      },
+      {
+        "title": "Client components for static content",
+        "detail": "Marking a whole subtree client-side ships its dependencies and hydration work for content that never needed interactivity."
+      }
+    ],
+    "recommended_patterns": [
+      "Set a per-route JavaScript budget in CI and fail the build when the compressed size exceeds it.",
+      "Split at route boundaries first, then lazy-load heavy widgets behind interaction or visibility.",
+      "Keep data access and large formatting logic on the server; send rendered content or small props.",
+      "Prefer direct module imports over central barrels for large libraries.",
+      "Audit every dependency for browser-side need, and check the bundle analyzer before and after adding one.",
+      "Budget CSS too: utility frameworks only stay small when content paths are configured correctly."
+    ],
+    "related_resource_ids": [
+      "tech:vite",
+      "tech:nextjs",
+      "tech:react",
+      "tech:tailwindcss"
+    ],
+    "verification_checklist": [
+      "Build for production and record entry and per-route compressed sizes.",
+      "Load the heaviest route on a throttled mid-range profile and confirm time-to-interactive.",
+      "Confirm no route downloads another route's feature chunk.",
+      "Search the client bundle for server-only modules, secrets, and large unused libraries.",
+      "Confirm the CI budget fails on a deliberate size increase and passes after reverting it."
+    ],
+    "sources": [
+      {
+        "label": "Vite documentation",
+        "url": "https://vite.dev/guide/"
+      },
+      {
+        "label": "Next.js documentation",
+        "url": "https://nextjs.org/docs"
+      },
+      {
+        "label": "React documentation",
+        "url": "https://react.dev/reference/react"
+      },
+      {
+        "label": "Tailwind CSS documentation",
+        "url": "https://tailwindcss.com/docs"
+      }
+    ],
+    "last_reviewed_at": "2026-12-10",
+    "body": "# Frontend Bundle Budgets That Hold\n\n## Measure the artifact users download\n\nA budget only works if it is measured on the production build, compressed the way the CDN compresses, on a throttled device profile. Laptop dev-server numbers are not a budget; they are a mood.\n\nRecord three numbers per route: first-load JavaScript (compressed), CSS, and time-to-interactive on a mid-range profile. The first two are enforceable in CI; the third is the reason for the first two.\n\n## Split in the order that pays\n\n1. **Route.** One chunk per route removes the largest category of waste: code for pages the user never opens.\n2. **Interaction.** Load editors, charts, maps, and modals when the user acts or scrolls them into view.\n3. **Vendor.** Let heavy dependencies stay in the chunk that actually uses them rather than a shared vendor blob everyone pays for.\n4. **Component.** Micro-splitting adds requests and complexity; do it only after measuring.\n\n## Keep server work on the server\n\nRendering, parsing, formatting, and data access do not belong in the client bundle. Server components and server routes exist to keep that code and its dependencies off the wire. A client boundary should be justified by interactivity, not by habit.\n\n## Make it a gate\n\n- Store the budget in the repo, next to the build config.\n- Emit a size report as a CI artifact.\n- Fail on regression, not on absolute size alone, so legitimate features can be reviewed as a budget change.\n- Print the largest contributors when the gate fails, so the fix is obvious.\n\n## Review questions\n\n- Is this dependency needed in the browser at all?\n- Which route chunk grew, and by how much compressed?\n- Is the heavy widget statically imported anywhere?\n- Did a barrel import sneak in?\n- Does the budget fail when it should?",
+    "path": "knowledge/problems/frontend-bundle-budget.md",
+    "resolved_resources": [
+      {
+        "id": "tech:vite",
+        "name": "Vite",
+        "kind": "runtime_toolchain",
+        "summary": "Frontend build tool and dev server offering instant native ESM Hot Module Replacement and optimized production bundling.",
+        "icon_url": "https://media.brand.dev/7ae5bf60-f5a6-4901-b61a-aca29e209636.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:nextjs",
+        "name": "Next.js",
+        "kind": "framework",
+        "summary": "React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers.",
+        "icon_url": "https://media.brand.dev/068dd4f9-083b-4490-b584-a29fa54a79d7.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:react",
+        "name": "React",
+        "kind": "library",
+        "summary": "Declarative component library for building user interfaces with hooks, concurrent rendering, Actions, and React Server Components across web and native targets.",
+        "icon_url": "https://media.brand.dev/7717169b-edae-4a88-b390-81b9617ecc91.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:tailwindcss",
+        "name": "Tailwind CSS",
+        "kind": "library",
+        "summary": "Utility-first CSS framework and Rust-accelerated Oxide compiler generating minimal static stylesheets directly from template class usage with CSS-first @theme tokens.",
+        "icon_url": "https://media.brand.dev/ee1d6eee-cf2c-435f-bfe9-05e9b0f87a5e.png",
+        "icon_mode": "opaque"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "mcp-context-budget",
+    "title": "MCP Tool Surfaces That Fit a Context Window",
+    "domain": "agent-engineering",
+    "summary": "Design and consume MCP servers without spending the session's context on tool definitions, verbose payloads, and repeated fetches before the real task starts.",
+    "symptoms": [
+      "An agent that felt capable in a bare session starts forgetting instructions after three MCP servers connect.",
+      "Every tool call returns a full JSON record when the agent needed one field, and the window fills after a handful of calls.",
+      "A list response is cut off mid-record, so the agent cannot tell which item was truncated or whether more exist.",
+      "The same catalog data is fetched again each turn because no response says whether anything changed."
+    ],
+    "pitfalls": [
+      {
+        "title": "Registering every tool a server can expose",
+        "detail": "Tool definitions are paid on every request, before any work happens. A server with dozens of tools can consume most of the window while the agent uses two of them."
+      },
+      {
+        "title": "Returning full records for discovery",
+        "detail": "Search and list calls should carry the few fields needed to decide what to fetch next. Bodies, sections, and evidence belong behind an explicit detail request."
+      },
+      {
+        "title": "Pretty-printed JSON",
+        "detail": "Indentation and newlines add tens of percent to every payload for no semantic gain. Agents read compact JSON at least as well."
+      },
+      {
+        "title": "Cutting text to enforce a budget",
+        "detail": "Mid-string truncation produces invalid JSON or half a fact. Drop whole array items and report how many were dropped."
+      },
+      {
+        "title": "No pagination or cursor",
+        "detail": "An agent cannot recover from an unbounded list. It either loses items or burns calls re-querying with guesses."
+      },
+      {
+        "title": "No snapshot identity",
+        "detail": "Without a version or ETag, an agent cannot know whether a refetch is necessary, so it refetches defensively."
+      }
+    ],
+    "recommended_patterns": [
+      "Expose a small tool set with one-clause descriptions, and put detail behind parameters rather than separate tools.",
+      "Default to summary payloads with IDs and names; add detail levels such as sections, section, and full only where callers ask.",
+      "Return compact JSON, estimate tokens in the payload, and enforce a per-call max_tokens that drops whole items with a dropped count.",
+      "Page lists with an opaque cursor and report total, returned, and has_more.",
+      "Stamp every response with a snapshot version so callers can skip refetches, and offer a diff call for incremental sync.",
+      "Keep error payloads actionable: error code, did-you-mean, and exact next tool calls."
+    ],
+    "related_resource_ids": [
+      "resource:mcp-specification",
+      "mcp:oraios-serena",
+      "mcp:upstash-context7",
+      "resource:agents-md"
+    ],
+    "verification_checklist": [
+      "Measure tools/list size in bytes with the real tool count, and set a regression budget in CI.",
+      "Measure the default search and one-record payloads; confirm bodies are absent unless detail is requested.",
+      "Send an oversized request and confirm the payload stays valid JSON with truncated and dropped fields.",
+      "Check that two identical calls report the same snapshot version, and that a changed record changes it.",
+      "Confirm a zero-result or unknown-ID call returns a recovery hint, not an exception."
+    ],
+    "sources": [
+      {
+        "label": "Model Context Protocol specification",
+        "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+      },
+      {
+        "label": "MCP specification repository",
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol"
+      },
+      {
+        "label": "Context7 MCP documentation",
+        "url": "https://context7.com/docs/overview"
+      },
+      {
+        "label": "Serena MCP server",
+        "url": "https://github.com/oraios/serena"
+      }
+    ],
+    "last_reviewed_at": "2026-12-10",
+    "body": "# MCP Tool Surfaces That Fit a Context Window\n\n## The budget is spent before the task\n\nEvery MCP session pays for three things in order: tool definitions, tool results, and the conversation that reasons over them. Definitions are the quietest cost because they arrive before the first user message and are re-sent on every turn. A server that exposes twenty tools with a paragraph each can cost more than the task itself.\n\nTwo rules follow:\n\n1. **Tool count and description length are product decisions.** Keep one-clause descriptions, drop repeated titles, and remove per-parameter prose that the schema already conveys.\n2. **Payload shape is a product decision.** A discovery call that returns a whole record is a context leak.\n\n## Progressive detail beats one big response\n\nThe useful shape is a ladder:\n\n| Need | Payload |\n| --- | --- |\n| Which category? | taxonomy slugs and counts |\n| Which candidates? | ID, name, kind, one-line summary, match reason |\n| Shortlist details | summary per ID, batched |\n| Trade-offs | dimension matrix, facts only |\n| Deep read | one section or the full record |\n\nEach rung should be reachable by a parameter on an existing tool, not by adding another tool. Detail levels keep the definition surface small while letting a caller pay only for what it reads.\n\n## Enforce budgets mechanically\n\n- Serialize compact JSON.\n- Estimate tokens in the response.\n- Accept a caller-provided cap.\n- When over the cap, remove complete array items from the tail and report `truncated` plus `dropped`. Never slice a string in the middle of a fact.\n- Keep errors short and actionable: code, suggestion, next call.\n\n## Make refetching unnecessary\n\nAn agent that cannot tell whether data changed will fetch it again. A short deterministic snapshot hash in every response solves that: equal hash means reuse, different hash means fetch. A diff call that accepts the last seen hash and known record revisions turns a full refetch into a list of changed IDs.\n\n## Anti-patterns to reject in review\n\n- A tool per detail level.\n- Pretty-printed responses.\n- Unbounded lists.\n- Silent truncation.\n- Errors as prose.\n- Repeated static text in every item.",
+    "path": "knowledge/problems/mcp-context-budget.md",
+    "resolved_resources": [
+      {
+        "id": "resource:mcp-specification",
+        "name": "Model Context Protocol (MCP) Specification",
+        "kind": "engineering_resource",
+        "summary": "Open JSON-RPC protocol specification defining how AI host applications connect to external tools, resources, resource templates, and prompts.",
+        "icon_url": "https://media.brand.dev/4d0537aa-1ed6-4404-8092-ab702295c58c.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "mcp:oraios-serena",
+        "name": "Serena MCP",
+        "kind": "mcp_server",
+        "summary": "Open-source MCP server giving coding agents IDE-grade semantic code navigation and symbol-level editing via Language Server Protocol backends.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:upstash-context7",
+        "name": "Context7 MCP",
+        "kind": "mcp_server",
+        "summary": "Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents.",
+        "icon_url": "https://media.brand.dev/360fdfdf-f906-4d9e-903d-cb0e8f1f0e8d.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "resource:agents-md",
+        "name": "AGENTS.md Open Specification",
+        "kind": "engineering_resource",
+        "summary": "Open cross-tool Markdown convention for placing machine-readable build, test, commit, and architectural guidelines at repository roots for AI coding agents.",
+        "icon_url": "https://media.brand.dev/7bec4ede-5963-4e61-9278-37f145c1a01d.png",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "multi-tenant-rls",
     "title": "Multi-Tenant Isolation with PostgreSQL Row-Level Security (RLS)",
     "domain": "data-architecture",
@@ -529,6 +755,126 @@
         "kind": "cloud_service",
         "summary": "Developer-focused transactional and broadcast email delivery API with TypeScript/React Email templates, webhooks, and domain DKIM/SPF verification.",
         "icon_url": "https://media.brand.dev/000a34d4-2bb5-4ee0-944f-66a4ecef05b1.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "typescript-monorepo-build-cache",
+    "title": "Fast, Correct TypeScript Monorepo Builds",
+    "domain": "build-engineering",
+    "summary": "Keep a multi-package TypeScript repository fast and honest: task graphs, content-addressed caching, explicit package boundaries, and CI that fails on drift instead of rebuilding everything.",
+    "symptoms": [
+      "CI takes longer every week, and most of the time is spent rebuilding packages whose inputs did not change.",
+      "A package imports a sibling's source directly, so type-checking succeeds locally but the published build is missing files.",
+      "Tests pass in one package and fail in another because both resolve different versions of the same dependency.",
+      "A cache hit serves stale output after an environment variable or generated file changes."
+    ],
+    "pitfalls": [
+      {
+        "title": "Caching tasks without declaring all inputs",
+        "detail": "A cache keyed only on source files will reuse output built with a different lockfile, environment variable, or generated artifact."
+      },
+      {
+        "title": "Importing sibling source instead of the built package boundary",
+        "detail": "Path aliases that point into another package's src hide missing exports and circular dependencies that production builds will hit."
+      },
+      {
+        "title": "Running type-checking as an uncached afterthought",
+        "detail": "Type-checking is often the slowest task and is skipped in CI to save time, exactly where it matters."
+      },
+      {
+        "title": "One giant tsconfig for the whole repo",
+        "detail": "A single project graph forces every change to invalidate every file, and makes per-package ownership and caching impossible."
+      },
+      {
+        "title": "Phantom dependencies from hoisting",
+        "detail": "A package that imports something it never declares works locally because the package manager hoisted it. A different install layout breaks it."
+      }
+    ],
+    "recommended_patterns": [
+      "Give every package its own tsconfig with explicit references, and build declaration output per package.",
+      "Declare a task pipeline (build depends on ^build, test depends on build) instead of running scripts in a fixed order.",
+      "Make cache inputs explicit: source, tsconfig, lockfile, declared environment variables, and generated files.",
+      "Import siblings through their package exports, never through a relative path into another package's source.",
+      "Run lint, typecheck, test, and build as separate cached tasks so a failure names one stage.",
+      "Verify the dependency graph with a tool that rejects undeclared imports, and run it in CI."
+    ],
+    "related_resource_ids": [
+      "tech:nx",
+      "tech:turborepo",
+      "tech:pnpm",
+      "tech:typescript",
+      "tech:vitest"
+    ],
+    "verification_checklist": [
+      "Delete local caches and confirm a cold build succeeds from a clean install.",
+      "Change only a leaf package and confirm upstream tasks are cache hits while downstream tasks rerun.",
+      "Add an undeclared import and confirm the boundary check fails.",
+      "Confirm CI restores the cache but never publishes from it without a fresh build of changed packages.",
+      "Compare the published package contents with its exports map; every exported path must exist."
+    ],
+    "sources": [
+      {
+        "label": "Nx documentation",
+        "url": "https://nx.dev"
+      },
+      {
+        "label": "Turborepo documentation",
+        "url": "https://turborepo.com"
+      },
+      {
+        "label": "pnpm documentation",
+        "url": "https://pnpm.io"
+      },
+      {
+        "label": "TypeScript documentation",
+        "url": "https://www.typescriptlang.org/docs/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-10",
+    "body": "# Fast, Correct TypeScript Monorepo Builds\n\n## Speed comes from the graph, not from skipping checks\n\nA monorepo is a dependency graph with files in it. Once the graph is explicit, a task runner can rebuild only what a change can reach, and cache everything else. When the graph is implicit, the only safe build is \"everything\", so teams buy speed by skipping type-checking or tests. That trade hides failures instead of removing work.\n\n## The three layers\n\n1. **Package boundaries.** Each package declares its own dependencies, tsconfig, exports map, and build output. Siblings are imported by package name.\n2. **Task graph.** `build` depends on the builds of dependencies; `test` depends on its own build; `lint` and `typecheck` are independent cached tasks.\n3. **Cache.** Keys include all declared inputs. Outputs are restored only when the key matches exactly.\n\nA failure in any layer shows up as either a stale artifact or a slow pipeline. Both are cheaper to fix than a production incident caused by a missing file.\n\n## CI shape\n\n```text\ninstall (frozen lockfile)\n  -> graph check (undeclared imports)\n  -> lint, typecheck, test, build (cached, filtered to affected)\n  -> package contents check (exports exist)\n```\n\nRun the full set on main, and the affected set on pull requests. Never let a cache hit be the only reason a changed package was not rebuilt.\n\n## Review questions\n\n- Does every cache key cover the lockfile and generated inputs?\n- Can a package import a sibling without declaring it?\n- Does type-checking run in CI with the same tsconfig as the build?\n- Does a cold build still pass?",
+    "path": "knowledge/problems/typescript-monorepo-build-cache.md",
+    "resolved_resources": [
+      {
+        "id": "tech:nx",
+        "name": "Nx",
+        "kind": "runtime_toolchain",
+        "summary": "Extensible monorepo build system and task orchestrator with affected-graph analysis, content-hashed caching, code generators, and polyglot plugin support.",
+        "icon_url": "https://media.brand.dev/c7f661f6-2119-408d-a152-fcc83cd2c52a.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:turborepo",
+        "name": "Turborepo",
+        "kind": "runtime_toolchain",
+        "summary": "High-performance Rust build system and task orchestrator for JavaScript and TypeScript monorepos with content-hashed local and remote caching.",
+        "icon_url": "https://media.brand.dev/30bb6b6d-b916-4936-98d9-98f7d66bed0c.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:pnpm",
+        "name": "pnpm",
+        "kind": "runtime_toolchain",
+        "summary": "Disk-efficient Node.js package manager using a global content-addressable store, hard links, strict non-flat node_modules isolation, and native monorepo workspaces.",
+        "icon_url": "https://media.brand.dev/339c6505-c2e2-4808-aa64-e7bcf4bb3a6f.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:typescript",
+        "name": "TypeScript",
+        "kind": "language",
+        "summary": "Statically typed superset of JavaScript adding structural type checking, interfaces, generics, and type-guided refactoring that compiles to standard JavaScript.",
+        "icon_url": "https://media.brand.dev/b125b0f5-347e-4ea2-9200-29aec0fd99ae.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:vitest",
+        "name": "Vitest",
+        "kind": "developer_tool",
+        "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
+        "icon_url": "https://media.brand.dev/d375461b-98bd-4bcb-8b55-91f9358e37f5.svg",
         "icon_mode": "dark"
       }
     ]
