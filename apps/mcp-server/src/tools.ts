@@ -133,8 +133,19 @@ export function suggestIds(source: CatalogSource, query: string, limit = 5): str
   return hits;
 }
 
-/** Layer 0: Discover top-level categories, subcategories, resource counts, and kinds. */
-export function listTaxonomyTool(source: CatalogSource, category?: string) {
+/**
+ * Layer 0: categories, subcategories, counts, and kinds.
+ *
+ * Default output is a routing table: slugs and counts only, with
+ * subcategories as a `slug: count` map. Labels, descriptions, and the
+ * subcategory label are behind `detail: "full"`, because an agent filters on
+ * slugs and should not pay for prose it cannot use.
+ */
+export function listTaxonomyTool(
+  source: CatalogSource,
+  category?: string,
+  detail: "compact" | "full" = "compact",
+) {
   const records = source.records;
   const filtered = category
     ? source.taxonomy.filter((t) => t.slug.toLowerCase() === category.toLowerCase())
@@ -142,6 +153,15 @@ export function listTaxonomyTool(source: CatalogSource, category?: string) {
 
   const categories = filtered.map((cat) => {
     const catRecs = records.filter((r) => r.primary_category === cat.slug);
+    const subcategories = Object.fromEntries(
+      cat.subcategories.map((sub) => [
+        sub.slug,
+        catRecs.filter((r) => r.subcategory === sub.slug).length,
+      ]),
+    );
+    if (detail === "compact") {
+      return { slug: cat.slug, count: catRecs.length, subcategories };
+    }
     return {
       slug: cat.slug,
       label: cat.label,
@@ -150,7 +170,7 @@ export function listTaxonomyTool(source: CatalogSource, category?: string) {
       subcategories: cat.subcategories.map((sub) => ({
         slug: sub.slug,
         label: sub.label,
-        count: catRecs.filter((r) => r.subcategory === sub.slug).length,
+        count: subcategories[sub.slug] ?? 0,
       })),
     };
   });

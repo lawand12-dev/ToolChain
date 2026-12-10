@@ -59,6 +59,14 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(json.result?.serverInfo?.version).toBe(pkg.version);
   });
 
+  it("keeps the tools/list payload inside its context budget", async () => {
+    const res = await POST(rpc("tools/list", {}, 2));
+    const text = await res.text();
+    expect(JSON.parse(text).result.tools).toHaveLength(13);
+    // Tool definitions are paid on every session, so they carry a hard budget.
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(8_200);
+  });
+
   it("returns total/returned/has_more metadata for truncated searches", async () => {
     const payload = (await callTool("search_resources", { query: "react", limit: 1 })) as {
       meta?: { total: number; returned: number; has_more: boolean };

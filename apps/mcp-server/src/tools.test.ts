@@ -162,6 +162,22 @@ describe("mcp tools v2", () => {
     expect(out.kinds.length).toBe(12);
   });
 
+  it("keeps taxonomy compact by default and expands on request", () => {
+    const compact = listTaxonomyTool(source, "quality-security");
+    const category = compact.categories[0] as unknown as Record<string, unknown>;
+    expect(category["label"]).toBeUndefined();
+    expect(category["description"]).toBeUndefined();
+    expect(typeof category["subcategories"]).toBe("object");
+    expect(Array.isArray(category["subcategories"])).toBe(false);
+
+    const full = listTaxonomyTool(source, "quality-security", "full");
+    expect((full.categories[0] as { label?: string }).label).toBeTruthy();
+    expect(Array.isArray((full.categories[0] as { subcategories?: unknown }).subcategories)).toBe(
+      true,
+    );
+    expect(JSON.stringify(compact).length).toBeLessThan(JSON.stringify(full).length);
+  });
+
   it("search_resources returns items + meta + match_reasons", () => {
     const out = searchResources(source, { query: "alpha", limit: 5 });
     expect(out.meta.returned).toBe(out.items.length);

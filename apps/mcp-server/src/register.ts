@@ -37,9 +37,7 @@ export { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES };
 
 const READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,
-  idempotentHint: true,
   destructiveHint: false,
-  openWorldHint: false,
 } as const;
 
 export const MCP_CACHE_HINTS = {
@@ -77,17 +75,15 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "list_taxonomy",
     {
-      title: "List taxonomy",
-      description:
-        "Layer 0 discovery: list the 9 engineering categories, 60 subcategories, resource counts, and 12 canonical resource kinds.",
+      description: "Categories, subcategories, counts, and kinds. detail='full' adds labels.",
       inputSchema: {
         category: z.string().optional(),
+        detail: z.enum(["compact", "full"]).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
-      const out = listTaxonomyTool(source, args.category);
+      const out = listTaxonomyTool(source, args.category, args.detail);
       return {
         ...renderPayload(withTokenEstimate(out)),
       };
@@ -97,9 +93,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "search_resources",
     {
-      title: "Search resources",
-      description:
-        "Layer 1 search: hard pre-filters + deterministic ranking, returning compact discovery cards (default 5, max 20). Page with `cursor` from meta.next_cursor; trim cards with `fields`. Empty results include a hint.",
+      description: "Ranked discovery cards with hard filters. Page with cursor; trim with fields.",
       inputSchema: {
         query: z.string().optional(),
         category: z.string().optional(),
@@ -110,14 +104,13 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         license_spdx: z.string().optional(),
         compatible_with: z.string().optional(),
         limit: z.number().int().min(1).max(20).optional(),
-        cursor: z.string().optional().describe("Opaque next_cursor from a prior search"),
+        cursor: z.string().optional(),
         offset: z.number().int().min(0).optional(),
-        fields: z.array(z.string()).optional().describe("Top-level card fields to keep"),
-        state: z.string().optional().describe("Opaque caller token, echoed back unchanged"),
+        fields: z.array(z.string()).optional(),
+        state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = searchResources(source, {
@@ -141,22 +134,20 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "get_resource",
     {
-      title: "Get resource",
       description:
-        "Layer 2/3/4 progressive fetch: detail='summary' (default decision card), detail='sections' (names + one-line hints, cheapest way to pick a section), detail='section' with a name, or detail='full'. Pass software_version or installed_version (e.g. '6.28.0' or '14') for tracked major-version deltas and EOL/upgrade advisories. Resolves redirects automatically.",
+        "One resource. detail='summary' (default), 'sections', 'section', or 'full'; optional installed_version.",
       inputSchema: {
         id: z.string(),
         detail: z.enum(["summary", "sections", "section", "full"]).optional(),
         section: z.string().optional(),
         software_version: z.string().optional(),
         installed_version: z.string().optional(),
-        fields: z.array(z.string()).optional().describe("Top-level fields to keep"),
-        include_evidence: z.boolean().optional().describe("Attach deduped evidence refs"),
-        state: z.string().optional().describe("Opaque caller token, echoed back unchanged"),
+        fields: z.array(z.string()).optional(),
+        include_evidence: z.boolean().optional(),
+        state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = getResource(source, args.id, {
@@ -182,9 +173,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "get_resources",
     {
-      title: "Get several resources",
-      description:
-        "Batch Layer 2 fetch: resolve and summarize up to 10 resource IDs in one call instead of N calls. Unknown IDs are listed in missing_ids; each item is the same payload as get_resource.",
+      description: "Up to 10 resource summaries in one call; unknown IDs land in missing_ids.",
       inputSchema: {
         ids: z.array(z.string()).min(1).max(10),
         detail: z.enum(["summary", "sections", "section", "full"]).optional(),
@@ -195,7 +184,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = getResources(source, args.ids, {
@@ -213,9 +201,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "compare_resources",
     {
-      title: "Compare resources",
-      description:
-        "Compare 2-5 resources side by side on factual dimensions with explicit unknowns. Never crowns a winner.",
+      description: "Dimension matrix for 2-5 resources. Never crowns a winner.",
       inputSchema: {
         ids: z.array(z.string()).min(2).max(5),
         dimensions: z.array(z.string()).optional(),
@@ -223,7 +209,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = withState(
@@ -237,9 +222,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "get_compatibility",
     {
-      title: "Get compatibility & impact",
-      description:
-        "Traverse outgoing and incoming versioned compatibility edges for a resource ID. Supports multi-hop traversal (`depth` 1-4), shortest path (`path_to`), or downstream change-impact analysis (`impact_event`).",
+      description: "Versioned edges, multi-hop, shortest path, or change impact.",
       inputSchema: {
         id: z.string(),
         target_id: z.string().optional(),
@@ -264,7 +247,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
           .optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = getCompatibilityTool(source, args.id, {
@@ -283,9 +265,8 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "select_stack",
     {
-      title: "Select a stack under constraints",
       description:
-        "Deterministic stack choice: one candidate per architecture layer for the stated description, languages, deployment, and hard constraints, plus rejected candidates with the reason they lost and explicit unknowns. Not a universal winner.",
+        "Deterministic one-per-layer stack for stated constraints, with rejections and unknowns.",
       inputSchema: {
         description: z.string(),
         languages: z.array(z.string()).optional(),
@@ -293,11 +274,10 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         requirements: z.array(z.string()).optional(),
         constraints: z.array(z.string()).optional(),
         existing_stack: z.array(z.string()).optional(),
-        state: z.string().optional().describe("Opaque caller token, echoed back unchanged"),
+        state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = selectStackTool(
@@ -319,16 +299,13 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "upgrade_plan",
     {
-      title: "Plan an upgrade",
-      description:
-        "Compact upgrade plan for one installed version: status, ordered steps, tracked breaking-change notes, version-range edges to re-check, docs links, and unknowns. Pass `from` (required) and optional `to`.",
+      description: "Ordered upgrade steps, breaking changes, and edges to re-check.",
       inputSchema: {
         id: z.string(),
-        from: z.string().describe("Currently installed version, e.g. '6.28.0'"),
-        to: z.string().optional().describe("Target version; defaults to recommended/latest"),
+        from: z.string(),
+        to: z.string().optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = upgradePlanTool(source, args.id, { from: args.from, to: args.to });
@@ -341,14 +318,11 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "get_collection",
     {
-      title: "Get curated collection",
-      description:
-        "List available curated use-case and reference-stack collections, or inspect one collection by slug.",
+      description: "Curated collections, or one collection with hydrated members.",
       inputSchema: {
         slug: z.string().optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = getCollectionTool(source, args.slug);
@@ -363,9 +337,8 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "prepare_project_blueprint",
     {
-      title: "Prepare project blueprint",
       description:
-        "Deterministic, zero-LLM engineering preparation blueprint: evaluates project description, requirements, languages, deployment target, and constraints against verified catalog records, returning candidate stacks, trade-offs, version constraints, security notes, compatible Agent Skills, MCP servers, and unresolved decisions.",
+        "Layered candidate blueprint with trade-offs, skills, MCP servers, and unknowns.",
       inputSchema: {
         description: z.string().min(5),
         requirements: z.array(z.string()).optional(),
@@ -378,7 +351,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         max_candidates_per_layer: z.number().int().min(1).max(5).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = prepareProjectBlueprintTool(source, args);
@@ -391,15 +363,12 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "get_playbook",
     {
-      title: "Get engineering problem playbook",
-      description:
-        "List canonical engineering problem playbooks (pitfalls, patterns, SQL/code templates, and verification checklists) or fetch one by slug or keyword query before selecting libraries.",
+      description: "Playbook index, or one playbook with pitfalls and checklists.",
       inputSchema: {
         slug: z.string().optional(),
         query: z.string().optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = getPlaybookTool(source, { slug: args.slug, query: args.query });
@@ -414,14 +383,11 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "resolve_entity",
     {
-      title: "Resolve canonical entity",
-      description:
-        "Resolve a tool name, alias, domain (e.g. 'tanstack.com'), PURL, GitHub repo, or legacy ID to its canonical ToolChain resource without unsafe merging on ambiguity.",
+      description: "Resolve a name, alias, domain, PURL, repo, or legacy ID to a canonical ID.",
       inputSchema: {
         query: z.string().min(1),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = resolveEntityTool(source, args.query);
@@ -434,21 +400,16 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerTool(
     "audit_project_manifest",
     {
-      title: "Audit project manifest",
       description:
-        "Deterministic audit of package.json, pyproject.toml, Cargo.toml, go.mod content, or a dependencies map: resolves packages against verified records, then flags EOL/maintenance majors, SemVer mismatches, copyleft licenses, conflicts, and matching playbooks. Use only='problems' to drop the SBOM and resolved list.",
+        "Audit manifests for EOL, licenses, and conflicts. only='problems' drops the SBOM.",
       inputSchema: {
         filename: z.string().optional(),
         content: z.string().optional(),
         dependencies: z.record(z.string(), z.string()).optional(),
         ecosystem: z.enum(["npm", "pypi", "cargo", "golang", "unknown"]).optional(),
-        only: z
-          .enum(["all", "problems"])
-          .optional()
-          .describe("problems omits the SBOM and resolved dependency list"),
+        only: z.enum(["all", "problems"]).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
-      _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
       const out = auditProjectManifestTool(
@@ -474,7 +435,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     "taxonomy",
     "toolchain://taxonomy",
     {
-      title: "Engineering Knowledge Taxonomy",
       description: "Complete 9-category / 60-subcategory engineering taxonomy with live counts.",
       mimeType: "application/json",
     },
@@ -496,7 +456,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
       complete: { id: (value) => prefixComplete(resourceIds, value) },
     }),
     {
-      title: "Canonical Resource Summary",
       description: "Layer 2 decision summary for a canonical resource ID.",
       mimeType: "application/json",
     },
@@ -541,7 +500,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
       },
     }),
     {
-      title: "Canonical Resource Section",
       description: "Layer 3 targeted H2 section of a canonical resource.",
       mimeType: "application/json",
     },
@@ -567,7 +525,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
       complete: { slug: (value) => prefixComplete(collectionSlugs, value) },
     }),
     {
-      title: "Curated Collection",
       description: "Hydrated curated use-case or reference-stack collection.",
       mimeType: "application/json",
     },
@@ -589,7 +546,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
       complete: { slug: (value) => prefixComplete(playbookSlugs, value) },
     }),
     {
-      title: "Engineering Problem Playbook",
       description:
         "Canonical engineering problem playbook with pitfalls, code patterns, and checklist.",
       mimeType: "application/json",
@@ -609,7 +565,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     "skill-catalog-research",
     "toolchain://skill/catalog-research",
     {
-      title: "ToolChain Catalog Research Agent Skill (SKILL.md)",
       description:
         "Portable Agent Skill (agentskills.io SKILL.md) delivered over MCP teaching progressive 4-layer ToolChain querying, evidence citation, and safety boundaries.",
       mimeType: "text/markdown",
@@ -629,7 +584,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     "agent-contract",
     "toolchain://contract",
     {
-      title: "ToolChain Agent Contract",
       description:
         "One-read routing table, token budgets, failure recovery codes, and safety rules for agent clients.",
       mimeType: "text/markdown",
@@ -643,7 +597,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerPrompt(
     "audit-stack",
     {
-      title: "Audit repository dependencies & stack risks",
       description:
         "Guide an agent through auditing a project manifest for EOL majors, license risks, compatibility conflicts, and relevant playbooks.",
       argsSchema: {
@@ -676,7 +629,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerPrompt(
     "prepare-project",
     {
-      title: "Prepare an evidence-backed project blueprint",
       description:
         "Generate a deterministic stack blueprint, compare finalists, and attach relevant problem playbooks before scaffolding code.",
       argsSchema: {
@@ -712,7 +664,6 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
   server.registerPrompt(
     "compare-candidates",
     {
-      title: "Compare two canonical catalog candidates",
       description:
         "Run a structured, evidence-first side-by-side comparison without crowning an arbitrary winner.",
       argsSchema: {
