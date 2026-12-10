@@ -19,6 +19,7 @@ import {
 import { sqliteSource } from "./source-sqlite";
 import {
   compareResourcesTool,
+  evidenceRefs,
   getCollectionTool,
   getCompatibilityTool,
   getPlaybookTool,
@@ -238,6 +239,14 @@ describe("mcp tools v2", () => {
     expect(out.count).toBe(3);
     expect(out.missing_ids).toEqual(["tech:missing"]);
     expect(out.items.filter((item) => item.found === true)).toHaveLength(2);
+  });
+
+  it("returns deduped evidence refs and echoes opaque state", () => {
+    const refs = evidenceRefs(source, ["tech:alpha", "tech:alpha"]);
+    expect(Object.keys(refs).length).toBeGreaterThan(0);
+    const out = getResources(source, ["tech:alpha"], { state: "s-1", includeEvidence: true });
+    expect((out as { state?: string }).state).toBe("s-1");
+    expect(out.evidence).toBeDefined();
   });
 
   it("compare_resources resolves redirects and reports missing", () => {

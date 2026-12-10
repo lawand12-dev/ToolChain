@@ -18,6 +18,7 @@ import type { CatalogSource } from "./source";
 import {
   auditProjectManifestTool,
   compareResourcesTool,
+  evidenceRefs,
   getCollectionTool,
   getCompatibilityTool,
   getPlaybookTool,
@@ -29,6 +30,7 @@ import {
   searchResources,
   selectStackTool,
   upgradePlanTool,
+  withState,
 } from "./tools";
 
 export { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES };
@@ -105,6 +107,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         cursor: z.string().optional().describe("Opaque next_cursor from a prior search"),
         offset: z.number().int().min(0).optional(),
         fields: z.array(z.string()).optional().describe("Top-level card fields to keep"),
+        state: z.string().optional().describe("Opaque caller token, echoed back unchanged"),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
@@ -123,7 +126,9 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         offset: resolveOffset(args.offset, args.cursor),
       });
       return {
-        ...renderPayload(withTokenEstimate(projectFields(out, args.fields))),
+        ...renderPayload(
+          withTokenEstimate(projectFields(withState({ ...out }, args.state), args.fields)),
+        ),
       };
     },
   );
@@ -141,6 +146,8 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         software_version: z.string().optional(),
         installed_version: z.string().optional(),
         fields: z.array(z.string()).optional().describe("Top-level fields to keep"),
+        include_evidence: z.boolean().optional().describe("Attach deduped evidence refs"),
+        state: z.string().optional().describe("Opaque caller token, echoed back unchanged"),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
@@ -153,8 +160,15 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         installedVersion: args.installed_version,
       });
       if (out.found === false) return { ...renderErrorPayload(out) };
+      const payload = withState(
+        {
+          ...out,
+          ...(args.include_evidence ? { evidence: evidenceRefs(source, [out.id]) } : {}),
+        },
+        args.state,
+      );
       return {
-        ...renderPayload(withTokenEstimate(projectFields(out, args.fields))),
+        ...renderPayload(withTokenEstimate(projectFields(payload, args.fields))),
       };
     },
   );
@@ -170,6 +184,8 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         detail: z.enum(["summary", "section", "full"]).optional(),
         section: z.string().optional(),
         fields: z.array(z.string()).optional(),
+        include_evidence: z.boolean().optional(),
+        state: z.string().optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
@@ -178,6 +194,8 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
       const out = getResources(source, args.ids, {
         detail: args.section ? "section" : (args.detail ?? "summary"),
         section: args.section,
+        includeEvidence: args.include_evidence,
+        state: args.state,
       });
       return {
         ...renderPayload(withTokenEstimate(projectFields(out, args.fields))),
@@ -194,12 +212,16 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
       inputSchema: {
         ids: z.array(z.string()).min(2).max(5),
         dimensions: z.array(z.string()).optional(),
+        state: z.string().optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
-      const out = compareResourcesTool(source, args.ids, args.dimensions);
+      const out = withState(
+        { ...compareResourcesTool(source, args.ids, args.dimensions) },
+        args.state,
+      );
       return {
         ...renderPayload(withTokenEstimate(out)),
       };
@@ -265,19 +287,24 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         requirements: z.array(z.string()).optional(),
         constraints: z.array(z.string()).optional(),
         existing_stack: z.array(z.string()).optional(),
+        state: z.string().optional().describe("Opaque caller token, echoed back unchanged"),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
-      const out = selectStackTool(source, {
-        description: args.description,
-        languages: args.languages,
-        deployment: args.deployment,
-        requirements: args.requirements,
-        constraints: args.constraints,
-        existing_stack: args.existing_stack,
-      });
+      const out = selectStackTool(
+        source,
+        {
+          description: args.description,
+          languages: args.languages,
+          deployment: args.deployment,
+          requirements: args.requirements,
+          constraints: args.constraints,
+          existing_stack: args.existing_stack,
+        },
+        { state: args.state },
+      );
       return { ...renderPayload(withTokenEstimate(out)) };
     },
   );

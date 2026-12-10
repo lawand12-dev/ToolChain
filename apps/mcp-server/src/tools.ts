@@ -37,6 +37,27 @@ export type GetResourceOpts = {
   installedVersion?: string;
 };
 
+/** Deduped evidence references for the given records, keyed by evidence ID. */
+export function evidenceRefs(source: CatalogSource, ids: string[]) {
+  const refs: Record<string, { claim: string; source_url: string; observed_at: string }> = {};
+  for (const id of ids) {
+    const record = source.records.find((candidate) => candidate.id === id);
+    for (const item of record?.evidence ?? []) {
+      refs[item.id] = {
+        claim: item.claim,
+        source_url: item.source_url,
+        observed_at: item.observed_at,
+      };
+    }
+  }
+  return refs;
+}
+
+/** Echo the caller's opaque state token unchanged (stateless continuity). */
+export function withState<T extends Record<string, unknown>>(out: T, state?: string) {
+  return state ? { ...out, state } : out;
+}
+
 /** Prefix/substring matches across IDs, names, and aliases (never a merge). */
 export function suggestIds(source: CatalogSource, query: string, limit = 5): string[] {
   const q = query.trim().toLowerCase();
@@ -208,6 +229,7 @@ export function getResource(
         tradeoffs: rec.profile?.tradeoffs ?? [],
       },
       security: rec.security ?? null,
+      evidence_ids: (rec.evidence ?? []).map((item) => item.id),
       unknowns: rec.unknowns ?? rec.profile?.unknowns ?? [],
       available_sections: availableSections,
       links: rec.links,
@@ -224,16 +246,26 @@ export function getResource(
 export function getResources(
   source: CatalogSource,
   ids: string[],
-  opts: { detail?: "summary" | "section" | "full"; section?: string } = {},
+  opts: {
+    detail?: "summary" | "section" | "full";
+    section?: string;
+    includeEvidence?: boolean;
+    state?: string;
+  } = {},
 ) {
   const requested = ids.slice(0, 10);
   const detail = opts.detail ?? "summary";
   const items = requested.map((id) => getResource(source, id, { detail, section: opts.section }));
-  return {
-    count: items.length,
-    missing_ids: items.filter((item) => item.found === false).map((item) => item.id),
-    items,
-  };
+  const resolvedIds = items.flatMap((item) => (item.found === true ? [item.id] : []));
+  return withState(
+    {
+      count: items.length,
+      missing_ids: items.filter((item) => item.found === false).map((item) => item.id),
+      items,
+      ...(opts.includeEvidence ? { evidence: evidenceRefs(source, resolvedIds) } : {}),
+    },
+    opts.state,
+  );
 }
 
 /** Side-by-side factual comparison for 2-5 resources. Never declares a winner. */
@@ -392,8 +424,13 @@ export function prepareProjectBlueprintTool(source: CatalogSource, request: Blue
 }
 
 /** Deterministically pick one candidate per architecture layer for stated constraints. */
-export function selectStackTool(source: CatalogSource, request: BlueprintRequest) {
-  return selectStack(source.records, source.collections, request);
+export function selectStackTool(
+  source: CatalogSource,
+  request: BlueprintRequest,
+  opts: { state?: string } = {},
+) {
+  const out = selectStack(source.records, source.collections, request);
+  return withState({ ...out }, opts.state);
 }
 
 /** Compact upgrade plan for an installed version, with tracked breaking changes. */
