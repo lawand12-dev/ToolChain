@@ -17,14 +17,7 @@ import type {
   PlaybookRecord,
   RedirectsRegistry,
 } from "@toolchain/catalog-schema/types";
-import {
-  computeToolCatalogFingerprint,
-  MCP_CACHE_HINTS,
-  MCP_PROMPT_NAMES,
-  MCP_TOOL_NAMES,
-  MCP_URI_TEMPLATES,
-  registerTools,
-} from "./register";
+import { registerTools } from "./register";
 import { loadSkillMarkdown } from "./skill";
 import type { JsonCatalogData } from "./source";
 import { jsonSource } from "./source";
@@ -135,33 +128,21 @@ export async function OPTIONS(): Promise<Response> {
   return new Response(null, { status: 204 });
 }
 
+/**
+ * Streamable HTTP reserves GET for a server-to-client SSE stream, which this
+ * stateless server does not offer. Refuse explicitly instead of returning
+ * JSON that a client would try to parse as a stream.
+ */
 export async function GET(): Promise<Response> {
-  const data = loadData();
-  return Response.json(
+  return new Response(
+    JSON.stringify({
+      error: "method_not_allowed",
+      message: "This stateless MCP endpoint does not open an SSE stream. Use POST for JSON-RPC.",
+      server_card: "https://toolchain.run/.well-known/mcp/server-card.json",
+    }),
     {
-      name: SERVER_NAME,
-      version: SERVER_VERSION,
-      endpoint: "https://toolchain.run/api/mcp",
-      transport: "streamable-http",
-      stateless: true,
-      spec_compatibility: ["2025-11-25", "2026-07-28"],
-      read_only: true,
-      cache_hints: MCP_CACHE_HINTS,
-      tool_catalog_sha256: computeToolCatalogFingerprint(),
-      total_resources: data.records.length,
-      total_playbooks: data.playbooks.length,
-      tools: [...MCP_TOOL_NAMES],
-      prompts: [...MCP_PROMPT_NAMES],
-      uri_templates: [...MCP_URI_TEMPLATES],
-      server_card_urls: [
-        "https://toolchain.run/.well-known/mcp/server-card.json",
-        "https://toolchain.run/.well-known/mcp.json",
-      ],
-    },
-    {
-      headers: {
-        "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600",
-      },
+      status: 405,
+      headers: { Allow: "POST, OPTIONS", "Content-Type": "application/json" },
     },
   );
 }

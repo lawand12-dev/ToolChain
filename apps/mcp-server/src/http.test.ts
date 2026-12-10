@@ -41,19 +41,12 @@ async function callRaw(name: string, args: Record<string, unknown>) {
 }
 
 describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
-  it("advertises the package version, 14 tools, prompts, and SHA-256 fingerprint in GET metadata", async () => {
-    const meta = (await (await GET()).json()) as {
-      version: string;
-      tools: string[];
-      prompts: string[];
-      tool_catalog_sha256: string;
-      stateless: boolean;
-    };
-    expect(meta.version).toBe(pkg.version);
-    expect(meta.tools).toHaveLength(14);
-    expect(meta.prompts).toHaveLength(3);
-    expect(meta.stateless).toBe(true);
-    expect(meta.tool_catalog_sha256).toMatch(/^[a-f0-9]{64}$/);
+  it("refuses GET with 405 instead of faking an SSE stream", async () => {
+    const res = await GET();
+    expect(res.status).toBe(405);
+    expect(res.headers.get("Allow")).toContain("POST");
+    const body = (await res.json()) as { error: string };
+    expect(body.error).toBe("method_not_allowed");
   });
 
   it("advertises the package version in the initialize handshake", async () => {

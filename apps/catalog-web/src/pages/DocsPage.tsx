@@ -65,7 +65,7 @@ const MCP_TOOLS = [
 const STATIC_EXPORTS = [
   {
     path: "/api/mcp",
-    desc: "Streamable HTTP MCP endpoint (GET metadata + SHA-256 fingerprint, POST JSON-RPC)",
+    desc: "Streamable HTTP MCP endpoint (POST JSON-RPC; GET is refused with 405)",
   },
   {
     path: "/.well-known/mcp/server-card.json",
@@ -112,14 +112,30 @@ export function DocsPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
     setProbeStatus(null);
     setProbeOutput(null);
     try {
-      const res = await fetch("/api/mcp", { method: "GET" });
+      const res = await fetch("/api/mcp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json, text/event-stream",
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "initialize",
+          params: {
+            protocolVersion: "2025-11-25",
+            capabilities: {},
+            clientInfo: { name: "docs-probe", version: "1.0.0" },
+          },
+        }),
+      });
       const text = await res.text();
       setProbeStatus(`HTTP ${res.status} ${res.statusText}`);
       try {
         setProbeOutput(JSON.stringify(JSON.parse(text), null, 2));
       } catch {
         setProbeOutput(
-          "Local Vite static preview does not execute Vercel Serverless Functions (/api/mcp). On Vercel (toolchain.run/api/mcp), GET returns live MCP server metadata and POST handles Streamable HTTP JSON-RPC.",
+          "Local Vite static preview does not execute Vercel Serverless Functions (/api/mcp). On Vercel (toolchain.run/api/mcp), POST handles Streamable HTTP JSON-RPC.",
         );
       }
     } catch (e) {

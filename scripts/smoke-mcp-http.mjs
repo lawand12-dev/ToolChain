@@ -1,17 +1,13 @@
 #!/usr/bin/env node
 /**
  * Smoke-tests the exact bundled Vercel HTTP MCP handler (api/mcp.mjs) in plain Node.js.
- * Verifies GET metadata, POST tools/list (all 14 tools), and POST tools/call.
+ * Verifies GET is refused, POST tools/list (all 14 tools), and POST tools/call.
  */
 const mod = await import("../api/mcp.mjs");
 
 const getRes = await mod.GET();
-if (getRes.status !== 200) {
-  throw new Error(`GET /api/mcp failed: HTTP ${getRes.status}`);
-}
-const meta = await getRes.json();
-if (!Array.isArray(meta.tools) || meta.tools.length !== 14 || meta.total_resources < 1) {
-  throw new Error(`Unexpected GET /api/mcp payload: ${JSON.stringify(meta)}`);
+if (getRes.status !== 405) {
+  throw new Error(`GET /api/mcp should be 405, got HTTP ${getRes.status}`);
 }
 
 const listReq = new Request("https://toolchain.run/api/mcp", {
