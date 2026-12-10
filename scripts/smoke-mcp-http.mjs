@@ -82,6 +82,4 @@ if (pbJson.error || pbJson.result?.isError) {
   throw new Error(`POST get_playbook returned error: ${JSON.stringify(pbJson)}`);
 }
 
-process.stdout.write(
-  `HTTP MCP smoke OK (${meta.total_resources} resources, ${meta.total_playbooks} playbooks, ${toolNames.length} tools verified)\n`,
-);
+process.stdout.write(`HTTP MCP smoke OK (${toolNames.length} tools verified)\n`);
