@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Smoke-tests the exact bundled Vercel HTTP MCP handler (api/mcp.mjs) in plain Node.js.
- * Verifies GET metadata, POST tools/list (all 13 tools), and POST tools/call.
+ * Verifies GET metadata, POST tools/list (all 14 tools), and POST tools/call.
  */
 const mod = await import("../api/mcp.mjs");
 
@@ -10,7 +10,7 @@ if (getRes.status !== 200) {
   throw new Error(`GET /api/mcp failed: HTTP ${getRes.status}`);
 }
 const meta = await getRes.json();
-if (!Array.isArray(meta.tools) || meta.tools.length !== 13 || meta.total_resources < 1) {
+if (!Array.isArray(meta.tools) || meta.tools.length !== 14 || meta.total_resources < 1) {
   throw new Error(`Unexpected GET /api/mcp payload: ${JSON.stringify(meta)}`);
 }
 
@@ -29,7 +29,7 @@ if (listRes.status !== 200) {
 const listJson = await listRes.json();
 const toolNames = (listJson.result?.tools ?? []).map((t) => t.name);
 if (
-  toolNames.length !== 13 ||
+  toolNames.length !== 14 ||
   !toolNames.includes("get_playbook") ||
   !toolNames.includes("resolve_entity") ||
   !toolNames.includes("select_stack") ||
@@ -38,7 +38,7 @@ if (
   !toolNames.includes("audit_project_manifest")
 ) {
   throw new Error(
-    `Expected 13 tools including resolve_entity & audit_project_manifest from tools/list, got ${toolNames.length}`,
+    `Expected 14 tools including resolve_entity & audit_project_manifest from tools/list, got ${toolNames.length}`,
   );
 }
 

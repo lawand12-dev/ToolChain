@@ -16,8 +16,10 @@ import {
   insertsForTaxonomy,
   SCHEMA_SQL,
 } from "@toolchain/catalog-store-sqlite";
+import { catalogMeta } from "./catalog-meta";
 import { sqliteSource } from "./source-sqlite";
 import {
+  changesSinceTool,
   compareResourcesTool,
   coverageFor,
   evidenceRefs,
@@ -348,6 +350,21 @@ describe("mcp tools v2", () => {
       expect(res.version_check?.installed_version).toBe("1.2.0");
       expect(res.version_snapshot?.applies_to_major).toBe("1");
     }
+  });
+
+  it("diffs a cached snapshot", () => {
+    const current = catalogMeta(source);
+    expect(changesSinceTool(source, { since: current.version }).changed).toBe(false);
+    const out = changesSinceTool(source, {
+      since: "sha256:old",
+      knownRevisions: { "tech:alpha": 99, "tech:gone": 1 },
+    });
+    expect(out.changed).toBe(true);
+    expect("changed_ids" in out && out.changed_ids).toContain("tech:alpha");
+    expect("removed_ids" in out && out.removed_ids).toContain("tech:gone");
+    expect("added_ids" in out && out.added_ids).toContain("tech:beta");
+    const hint = changesSinceTool(source, { since: "sha256:old" });
+    expect("hint" in hint && hint.hint).toBeTruthy();
   });
 
   it("get_playbook lists, filters by query, and fetches by slug", () => {

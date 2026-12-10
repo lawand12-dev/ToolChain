@@ -3,7 +3,7 @@ import { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES } from "./mcp-contr
 
 describe("MCP contract", () => {
   it("exposes the documented tool, prompt, and resource counts", () => {
-    expect(MCP_TOOL_NAMES).toHaveLength(13);
+    expect(MCP_TOOL_NAMES).toHaveLength(14);
     expect(MCP_PROMPT_NAMES).toHaveLength(3);
     expect(MCP_URI_TEMPLATES).toHaveLength(7);
   });

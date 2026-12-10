@@ -17,6 +17,7 @@ import {
 import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema";
 import type { CollectionManifest } from "@toolchain/catalog-schema/types";
 import { buildSearchPayload } from "./cards";
+import { catalogMeta } from "./catalog-meta";
 import type { CatalogSource } from "./source";
 
 export type SearchArgs = {
@@ -512,6 +513,53 @@ export function getCompatibilityTool(
     latest_stable: rec.versions?.latest_stable ?? null,
     edges,
     ...(conflicts.length > 0 ? { conflicts } : {}),
+  };
+}
+
+/**
+ * Diff a cached snapshot against the current catalog.
+ *
+ * The version hash answers "did anything change"; known revisions answer
+ * "what changed" without refetching the whole catalog.
+ */
+export function changesSinceTool(
+  source: CatalogSource,
+  opts: { since: string; knownRevisions?: Record<string, number> },
+) {
+  const catalog = catalogMeta(source);
+  if (opts.since === catalog.version) {
+    return { changed: false as const, catalog };
+  }
+  if (!opts.knownRevisions) {
+    return {
+      changed: true as const,
+      catalog,
+      hint: "Pass known_revisions (id to record_revision from cached payloads) to get the changed IDs.",
+    };
+  }
+  const current = new Map(source.records.map((record) => [record.id, record.record_revision ?? 1]));
+  const changed: string[] = [];
+  for (const [id, revision] of Object.entries(opts.knownRevisions)) {
+    const now = current.get(id);
+    if (now === undefined) continue;
+    if (now !== revision) changed.push(id);
+  }
+  const known = new Set(Object.keys(opts.knownRevisions));
+  const added = [...current.keys()].filter((id) => !known.has(id)).sort();
+  const removed = [...known].filter((id) => !current.has(id)).sort();
+  const recordChanges = changed.length + added.length + removed.length;
+  return {
+    changed: true as const,
+    catalog,
+    changed_ids: changed.sort(),
+    added_ids: added,
+    removed_ids: removed,
+    ...(recordChanges === 0
+      ? {
+          other_changes: true as const,
+          note: "Records are unchanged; collections or playbooks moved.",
+        }
+      : {}),
   };
 }
 

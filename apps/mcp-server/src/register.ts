@@ -18,6 +18,7 @@ import { enforceBudget, projectFields, resolveOffset, withTokenEstimate } from "
 import type { CatalogSource } from "./source";
 import {
   auditProjectManifestTool,
+  changesSinceTool,
   compareResourcesTool,
   evidenceRefs,
   getCollectionTool,
@@ -419,6 +420,25 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
       return {
         ...renderPayload(withTokenEstimate(decorate(out))),
       };
+    },
+  );
+
+  server.registerTool(
+    "changes_since",
+    {
+      description: "Diff a cached catalog snapshot: unchanged, or changed and added IDs.",
+      inputSchema: {
+        since: z.string().min(1),
+        known_revisions: z.record(z.string(), z.number().int()).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = changesSinceTool(source, {
+        since: args.since,
+        knownRevisions: args.known_revisions,
+      });
+      return finish(out, catalog);
     },
   );
 

@@ -29,7 +29,7 @@ async function callTool(name: string, args: Record<string, unknown>) {
 }
 
 describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
-  it("advertises the package version, 13 tools, prompts, and SHA-256 fingerprint in GET metadata", async () => {
+  it("advertises the package version, 14 tools, prompts, and SHA-256 fingerprint in GET metadata", async () => {
     const meta = (await (await GET()).json()) as {
       version: string;
       tools: string[];
@@ -38,7 +38,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       stateless: boolean;
     };
     expect(meta.version).toBe(pkg.version);
-    expect(meta.tools).toHaveLength(13);
+    expect(meta.tools).toHaveLength(14);
     expect(meta.prompts).toHaveLength(3);
     expect(meta.stateless).toBe(true);
     expect(meta.tool_catalog_sha256).toMatch(/^[a-f0-9]{64}$/);
@@ -62,9 +62,9 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("keeps the tools/list payload inside its context budget", async () => {
     const res = await POST(rpc("tools/list", {}, 2));
     const text = await res.text();
-    expect(JSON.parse(text).result.tools).toHaveLength(13);
+    expect(JSON.parse(text).result.tools).toHaveLength(14);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(8_200);
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(8_800);
   });
 
   it("returns total/returned/has_more metadata for truncated searches", async () => {
