@@ -34,15 +34,28 @@ export function toDiscoveryCard(s: ScoredRecord) {
   };
 }
 
-/** Build the search payload (items + pagination metadata) shared by all transports. */
-export function buildSearchPayload(result: CatalogSearchResult) {
-  const items = result.items.map(toDiscoveryCard);
+export type SearchPage = { offset?: number; limit?: number };
+
+/**
+ * Build the search payload (items + pagination metadata) shared by all transports.
+ *
+ * Pagination is offset-based with an opaque `next_cursor`, so an agent can walk
+ * results without re-sending filters or guessing page sizes.
+ */
+export function buildSearchPayload(result: CatalogSearchResult, page: SearchPage = {}) {
+  const offset = Math.max(0, page.offset ?? 0);
+  const limit = page.limit ?? result.items.length;
+  const items = result.items.slice(offset, offset + limit).map(toDiscoveryCard);
+  const nextOffset = offset + items.length;
+  const hasMore = result.total > nextOffset;
   return {
     items,
     meta: {
       total: result.total,
       returned: items.length,
-      has_more: result.has_more,
+      offset,
+      has_more: hasMore,
+      next_cursor: hasMore ? Buffer.from(String(nextOffset), "utf8").toString("base64url") : null,
       query: result.query,
       ...(result.total === 0
         ? { hint: "No records matched. Try broader terms or call list_taxonomy first." }

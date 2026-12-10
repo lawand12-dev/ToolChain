@@ -12,6 +12,7 @@ import { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES } from "@toolchain/
 import { canonicalJson } from "@toolchain/catalog-schema/security";
 import { z } from "zod";
 import { renderErrorPayload, renderPayload } from "./format";
+import { projectFields, resolveOffset, withTokenEstimate } from "./payload";
 import type { CatalogSource } from "./source";
 import {
   auditProjectManifestTool,
@@ -76,7 +77,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = listTaxonomyTool(source, args.category);
       return {
-        ...renderPayload(out),
+        ...renderPayload(withTokenEstimate(out)),
       };
     },
   );
@@ -86,7 +87,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     {
       title: "Search resources",
       description:
-        "Layer 1 search: hard pre-filters (category, subcategory, kind, tags, license, compatible_with) + deterministic ranking, returning compact discovery cards (default 5, max 20) with total/returned/has_more metadata. Empty results include a hint.",
+        "Layer 1 search: hard pre-filters + deterministic ranking, returning compact discovery cards (default 5, max 20). Page with `cursor` from meta.next_cursor; trim cards with `fields`. Empty results include a hint.",
       inputSchema: {
         query: z.string().optional(),
         category: z.string().optional(),
@@ -97,6 +98,9 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         license_spdx: z.string().optional(),
         compatible_with: z.string().optional(),
         limit: z.number().int().min(1).max(20).optional(),
+        cursor: z.string().optional().describe("Opaque next_cursor from a prior search"),
+        offset: z.number().int().min(0).optional(),
+        fields: z.array(z.string()).optional().describe("Top-level card fields to keep"),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
@@ -112,9 +116,10 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         licenseSpdx: args.license_spdx,
         compatibleWith: args.compatible_with,
         limit: args.limit,
+        offset: resolveOffset(args.offset, args.cursor),
       });
       return {
-        ...renderPayload(out),
+        ...renderPayload(withTokenEstimate(projectFields(out, args.fields))),
       };
     },
   );
@@ -131,6 +136,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         section: z.string().optional(),
         software_version: z.string().optional(),
         installed_version: z.string().optional(),
+        fields: z.array(z.string()).optional().describe("Top-level fields to keep"),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
@@ -142,8 +148,9 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         softwareVersion: args.software_version,
         installedVersion: args.installed_version,
       });
+      if (out.found === false) return { ...renderErrorPayload(out) };
       return {
-        ...(out.found === false ? renderErrorPayload(out) : renderPayload(out)),
+        ...renderPayload(withTokenEstimate(projectFields(out, args.fields))),
       };
     },
   );
@@ -164,7 +171,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = compareResourcesTool(source, args.ids, args.dimensions);
       return {
-        ...renderPayload(out),
+        ...renderPayload(withTokenEstimate(out)),
       };
     },
   );
@@ -210,7 +217,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         impactEvent: args.impact_event,
       });
       return {
-        ...(out.found === false ? renderErrorPayload(out) : renderPayload(out)),
+        ...(out.found === false ? renderErrorPayload(out) : renderPayload(withTokenEstimate(out))),
       };
     },
   );
@@ -230,7 +237,9 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = getCollectionTool(source, args.slug);
       return {
-        ...("found" in out && out.found === false ? renderErrorPayload(out) : renderPayload(out)),
+        ...("found" in out && out.found === false
+          ? renderErrorPayload(out)
+          : renderPayload(withTokenEstimate(out))),
       };
     },
   );
@@ -258,7 +267,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = prepareProjectBlueprintTool(source, args);
       return {
-        ...renderPayload(out),
+        ...renderPayload(withTokenEstimate(out)),
       };
     },
   );
@@ -279,7 +288,9 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = getPlaybookTool(source, { slug: args.slug, query: args.query });
       return {
-        ...("found" in out && out.found === false ? renderErrorPayload(out) : renderPayload(out)),
+        ...("found" in out && out.found === false
+          ? renderErrorPayload(out)
+          : renderPayload(withTokenEstimate(out))),
       };
     },
   );
@@ -299,7 +310,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = resolveEntityTool(source, args.query);
       return {
-        ...renderPayload(out),
+        ...renderPayload(withTokenEstimate(out)),
       };
     },
   );
@@ -329,7 +340,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         },
       ]);
       return {
-        ...renderPayload(out),
+        ...renderPayload(withTokenEstimate(out)),
       };
     },
   );

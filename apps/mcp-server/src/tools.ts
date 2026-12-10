@@ -25,6 +25,7 @@ export type SearchArgs = {
   licenseSpdx?: string;
   compatibleWith?: string;
   limit?: number;
+  offset?: number;
 };
 
 export type GetResourceOpts = {
@@ -66,6 +67,7 @@ export function listTaxonomyTool(source: CatalogSource, category?: string) {
 /** Layer 1: Compact search discovery cards with hard pre-filtering. */
 export function searchResources(source: CatalogSource, args: SearchArgs) {
   const limit = Math.min(args.limit ?? 5, 20);
+  const offset = Math.max(0, Math.trunc(args.offset ?? 0));
   const result = source.search({
     query: args.query,
     category: args.category,
@@ -75,9 +77,9 @@ export function searchResources(source: CatalogSource, args: SearchArgs) {
     tags: args.tags,
     licenseSpdx: args.licenseSpdx,
     compatibleWith: args.compatibleWith,
-    limit,
+    limit: offset + limit,
   });
-  return buildSearchPayload(result);
+  return buildSearchPayload(result, { offset, limit });
 }
 
 /** Layer 2 / 3 / 4: Progressive resource retrieval with redirect and major-version support. */
