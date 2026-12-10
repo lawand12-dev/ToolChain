@@ -39,6 +39,19 @@ Cite links and keep \`unknowns\` visible.
   \`truncated: true\` and per-array \`dropped\` counts; re-ask narrower.
 - Every response is compact JSON. Do not ask for formatted output.
 
+## Payload shape
+
+- \`catalog.version\` is the snapshot hash. Same version means skip the refetch;
+  cite it when reporting.
+- \`compare_resources\` returns \`identity\`, \`dimensions\`, and a \`matrix\` aligned
+  with \`ids\`. Values are facts, not prose.
+- \`get_resource\`: \`summary\` (default) -> \`sections\` -> \`section\`. \`get_playbook\`:
+  \`summary\` (default, titles) -> \`steps\` (bodies + checklist) -> \`full\`.
+- \`list_taxonomy\` defaults to slugs and counts; \`detail: "full"\` adds labels.
+- \`select_stack\` defaults to brief: one rejection per layer, five unknowns.
+- \`coverage.records_in_subcategory\` = 1 means no comparison exists. Say so
+  instead of picking the only record.
+
 ## Failure handling
 
 - \`error_code\`: \`RESOURCE_NOT_FOUND\`, \`SECTION_NOT_FOUND\`.

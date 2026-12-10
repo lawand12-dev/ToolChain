@@ -18,22 +18,27 @@ Best for immediate setup across Claude Code, Cursor, Codex, OpenCode, and VS Cod
 
 ### Exposed read-only tools
 
-1. `list_taxonomy(category?)`: inspect the 9 categories, 60 subcategories, record counts, and 12 kinds.
-2. `search_resources(query?, category?, subcategory?, kind?, tags?, license_spdx?, compatible_with?, limit?)`: hard filters first, deterministic ranking, compact Layer 1 cards with explicit match reasons.
-3. `get_resource(id, detail?, section?, software_version?)`: progressive fetch (`summary`, `section`, or `full`), automatic redirect resolution for legacy IDs, and optional major-version delta lookup.
-4. `compare_resources(ids, dimensions?)`: compare 2 to 5 resources side by side without crowning a winner.
-5. `get_compatibility(id, target_id?, relation?)`: traverse verified outgoing and incoming compatibility edges.
-6. `get_collection(slug?)`: list or inspect curated reference stacks and workflow kits.
-7. `prepare_project_blueprint(description, requirements?, languages?, deployment?, constraints?)`: deterministic, zero-LLM stack preparation with trade-offs, version constraints, security notes, and compatible Skills/MCP servers.
-8. `get_playbook(slug?, query?)`: list or fetch engineering problem playbooks with pitfalls, patterns, templates, and verification checklists.
-9. `resolve_entity(query)`: resolve a name, alias, domain, PURL, GitHub repo, or legacy ID to a canonical resource without unsafe merging.
-10. `audit_project_manifest(filename?, content?, dependencies?, ecosystem?)`: audit a dependency manifest for EOL majors, SemVer mismatches, copyleft licenses, and stack conflicts; emits CycloneDX 1.6 SBOM components.
+1. `list_taxonomy(category?, detail?)`: 9 categories, 60 subcategories, counts, and 12 kinds. Slugs only by default; `detail: "full"` adds labels and descriptions.
+2. `search_resources(query?, category?, subcategory?, kind?, tags?, license_spdx?, compatible_with?, limit?, cursor?, fields?)`: hard filters first, deterministic ranking, compact Layer 1 cards with match reasons and `meta.next_cursor`.
+3. `get_resource(id, detail?, section?, software_version?, installed_version?, include_evidence?)`: `summary` (default), `sections` (names + one-line hints), `section`, or `full`; redirects resolve automatically.
+4. `get_resources(ids, detail?, section?, include_evidence?)`: batch fetch up to 10 IDs in one call; unknown IDs return in `missing_ids`.
+5. `compare_resources(ids, dimensions?)`: 2 to 5 resources as an `identity` + `dimensions` + `matrix` payload. Facts only; never crowns a winner.
+6. `get_compatibility(id, target_id?, relation?, depth?, path_to?, impact_event?)`: verified edges, multi-hop traversal, shortest path, or change impact.
+7. `select_stack(description, languages?, deployment?, requirements?, constraints?, existing_stack?, detail?)`: one deterministic candidate per layer with rejections and unknowns; `detail: "full"` keeps every rejected candidate.
+8. `upgrade_plan(id, from, to?)`: ordered upgrade steps, tracked breaking changes, and edges to re-check.
+9. `get_collection(slug?)`: list or inspect curated reference stacks and workflow kits.
+10. `prepare_project_blueprint(description, requirements?, languages?, deployment?, constraints?)`: deterministic, zero-LLM stack preparation with trade-offs, version constraints, security notes, and compatible Skills/MCP servers.
+11. `get_playbook(slug?, query?, detail?)`: playbook index, or one playbook as a decision card (`summary`), with `steps` for pitfalls and checklists, or `full`.
+12. `resolve_entity(query)`: resolve a name, alias, domain, PURL, GitHub repo, or legacy ID to a canonical resource without unsafe merging.
+13. `audit_project_manifest(filename?, content?, dependencies?, ecosystem?, only?)`: audit a dependency manifest for EOL majors, SemVer mismatches, copyleft licenses, and stack conflicts; `only: "problems"` drops the SBOM and resolved list.
+
+Every successful payload carries `tokens_est` and `catalog.version`, accepts `max_tokens` (500-20000), and truncates whole array items with `truncated` + `dropped` counts instead of cutting text.
 
 Both transports also expose 3 prompts (`compare-candidates`, `audit-stack`, `prepare-project`) and 7 URI resource templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`, `toolchain://playbook/{slug}`, `toolchain://skill/catalog-research`, `toolchain://contract`).
 
 ## 2. Local offline stdio MCP (SQLite + FTS5)
 
-Best for air-gapped environments, zero network latency, and full URI Resource Templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`, `toolchain://playbook/{slug}`, `toolchain://skill/catalog-research`):
+Best for air-gapped environments, zero network latency, and full URI Resource Templates (`toolchain://taxonomy`, `toolchain://resource/{id}`, `toolchain://resource/{id}/section/{section}`, `toolchain://collection/{slug}`, `toolchain://playbook/{slug}`, `toolchain://skill/catalog-research`, `toolchain://contract`):
 
 ```bash
 npm run build

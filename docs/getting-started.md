@@ -105,8 +105,11 @@ Both endpoints expose the same 13 read-only tools:
 - `list_taxonomy`
 - `search_resources`
 - `get_resource`
+- `get_resources`
 - `compare_resources`
 - `get_compatibility`
+- `select_stack`
+- `upgrade_plan`
 - `get_collection`
 - `prepare_project_blueprint`
 - `get_playbook`
