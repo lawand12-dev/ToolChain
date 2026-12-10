@@ -1,6 +1,13 @@
 import type { CatalogRecord } from "@toolchain/catalog-schema";
 import { describe, expect, it } from "vitest";
-import { getResource, getSection, listSections, summarize } from "./commands";
+import {
+  getResource,
+  getSection,
+  listSections,
+  summarize,
+  summarizeCollection,
+  summarizePlaybook,
+} from "./commands";
 
 const rec: CatalogRecord = {
   schema_version: "1.0.0",
@@ -57,5 +64,35 @@ describe("summarize", () => {
     const s = summarize(rec);
     expect(JSON.stringify(s)).not.toMatch(/score/i);
     expect(s.id).toBe("devtool-supabase");
+  });
+});
+
+describe("list-level summaries", () => {
+  it("drops collection members and playbook pitfalls from list output", () => {
+    const collection = summarizeCollection({
+      slug: "stack",
+      title: "Stack",
+      collection_type: "reference_stack",
+      summary: "Curated stack",
+      members: [
+        { id: "tech:a", role: "core" },
+        { id: "tech:b", role: "optional" },
+      ],
+    } as never);
+    expect(collection.member_count).toBe(2);
+    expect("members" in collection).toBe(false);
+
+    const playbook = summarizePlaybook({
+      slug: "p",
+      title: "P",
+      domain: "d",
+      summary: "s",
+      symptoms: ["one"],
+      pitfalls: [{ title: "t", detail: "d" }],
+      related_resource_ids: ["tech:a"],
+      last_reviewed_at: "2026-12-01",
+    } as never);
+    expect(playbook.pitfall_count).toBe(1);
+    expect("pitfalls" in playbook).toBe(false);
   });
 });

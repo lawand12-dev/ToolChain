@@ -36,6 +36,7 @@ import { Command } from "commander";
 import pkg from "../package.json";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, saveChoice } from "./choices";
+import { summarizeCollection, summarizePlaybook } from "./commands";
 
 function resolveDbPath(): string {
   if (process.env["CATALOG_DB"]) return process.env["CATALOG_DB"];
@@ -54,6 +55,13 @@ function db(): CatalogDb {
   return openCatalog(DB);
 }
 
+/** Pretty JSON for humans unless the caller passes the global --compact flag. */
+const FORMAT = { compact: false };
+
+function json(value: unknown): string {
+  return JSON.stringify(value, null, FORMAT.compact ? 0 : 2);
+}
+
 function out(text: string): void {
   process.stdout.write(`${text}\n`);
 }
@@ -61,6 +69,11 @@ function out(text: string): void {
 const CLI_VERSION: string = pkg.version;
 
 const program = new Command();
+
+program.option("--compact", "emit single-line JSON instead of pretty JSON");
+program.hook("preAction", () => {
+  FORMAT.compact = Boolean(program.opts()["compact"]);
+});
 program
   .name("catalog")
   .description(
@@ -211,7 +224,7 @@ program
     }
     const report = checkVersionStatus(r, opts.installed);
     if (opts.format === "json") {
-      out(JSON.stringify(report, null, 2));
+      out(json(report));
       return;
     }
     out(`${report.name} (${report.resource_id})`);
@@ -235,7 +248,7 @@ program
   .action((ids: string[]) => {
     const c = db();
     const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
-    out(JSON.stringify(compareResources(allRecords(c), resolved.slice(0, 5)), null, 2));
+    out(json(compareResources(allRecords(c), resolved.slice(0, 5))));
     c.db.close();
   });
 
@@ -265,7 +278,7 @@ program
         maxDepth,
         relations: opts.relation as never,
       });
-      out(JSON.stringify({ id: canonicalId, resolved_from: redirectedFrom, traversal }, null, 2));
+      out(json({ id: canonicalId, resolved_from: redirectedFrom, traversal }));
       c.db.close();
       return;
     }
@@ -273,7 +286,7 @@ program
       targetId: opts.target ? resolveRedirectId(c, opts.target).canonicalId : undefined,
       relation: opts.relation,
     });
-    out(JSON.stringify({ id: canonicalId, resolved_from: redirectedFrom, edges }, null, 2));
+    out(json({ id: canonicalId, resolved_from: redirectedFrom, edges }));
     c.db.close();
   });
 
@@ -339,9 +352,9 @@ program
     const report = auditProjectManifests(allRecords(c), storeListPlaybooks(c), inputs);
     c.db.close();
     if (opts.format === "cyclonedx") {
-      out(JSON.stringify(report.cyclonedx_bom, null, 2));
+      out(json(report.cyclonedx_bom));
     } else if (opts.format === "json") {
-      out(JSON.stringify(report, null, 2));
+      out(json(report));
     } else {
       out(formatAuditMarkdown(report));
     }
@@ -374,7 +387,7 @@ program
       };
     });
     if (opts.format === "json") {
-      out(JSON.stringify({ total_resources: records.length, categories: summary }, null, 2));
+      out(json({ total_resources: records.length, categories: summary }));
       return;
     }
     out(`ToolChain Taxonomy (${records.length} verified resources)`);
@@ -394,12 +407,12 @@ program
   .action((slug?: string) => {
     const c = db();
     if (!slug) {
-      out(JSON.stringify(storeListCollections(c), null, 2));
+      out(json(storeListCollections(c).map(summarizeCollection)));
       c.db.close();
       return;
     }
     const col = storeGetCollection(c, slug);
-    out(col ? JSON.stringify(col, null, 2) : `collection not found: ${slug}`);
+    out(col ? json(col) : `collection not found: ${slug}`);
     c.db.close();
   });
 
@@ -411,7 +424,7 @@ program
   .action((slug?: string) => {
     const c = db();
     if (!slug) {
-      out(JSON.stringify(storeListPlaybooks(c), null, 2));
+      out(json(storeListPlaybooks(c).map(summarizePlaybook)));
       c.db.close();
       return;
     }
@@ -422,7 +435,7 @@ program
       process.exitCode = 1;
       return;
     }
-    out(JSON.stringify(pb, null, 2));
+    out(json(pb));
     c.db.close();
   });
 
@@ -483,7 +496,7 @@ program
         );
         return;
       }
-      out(opts.format === "json" ? JSON.stringify(bp, null, 2) : formatBlueprintMarkdown(bp));
+      out(opts.format === "json" ? json(bp) : formatBlueprintMarkdown(bp));
     },
   );
 
@@ -548,9 +561,7 @@ program
     const recs = allRecords(c);
     const currentEvidence = new Map(recs.map((r) => [r.id, (r.evidence ?? []).map((e) => e.id)]));
     const lifecycle = new Map(recs.map((r) => [r.id, r.lifecycle.status]));
-    out(
-      JSON.stringify({ choices, alerts: alertsFor(choices, currentEvidence, lifecycle) }, null, 2),
-    );
+    out(json({ choices, alerts: alertsFor(choices, currentEvidence, lifecycle) }));
     c.db.close();
   });
 
@@ -642,7 +653,7 @@ program
             icon_url: res.record._icon_url ?? null,
           }
         : res;
-    out(JSON.stringify(payload, null, 2));
+    out(json(payload));
   });
 
 program
@@ -664,10 +675,18 @@ program
     "Short description of the change",
     "Simulated engineering change event",
   )
+  .option("--brief", "Counts and top risky items only; omits the edge list")
   .action(
     (
       id: string,
-      opts: { event: string; from?: string; to?: string; advisory?: string; summary: string },
+      opts: {
+        event: string;
+        from?: string;
+        to?: string;
+        advisory?: string;
+        summary: string;
+        brief?: boolean;
+      },
     ) => {
       const c = db();
       const { canonicalId } = resolveRedirectId(c, id);
@@ -688,7 +707,40 @@ program
         advisory_id: opts.advisory ?? null,
         summary: opts.summary,
       });
-      out(JSON.stringify(report, null, 2));
+      if (!opts.brief) {
+        out(json(report));
+        return;
+      }
+      const risks = { high: 0, medium: 0, low: 0 };
+      for (const item of report.affected_resources) risks[item.invalidation_risk] += 1;
+      const order = { high: 0, medium: 1, low: 2 } as const;
+      out(
+        json({
+          event: report.event,
+          summary: {
+            affected: report.affected_resources.length,
+            ...risks,
+            collections: report.affected_collections.length,
+            playbooks: report.affected_playbooks.length,
+            choices: report.affected_choices.length,
+          },
+          top_affected: [...report.affected_resources]
+            .sort(
+              (a, b) =>
+                order[a.invalidation_risk] - order[b.invalidation_risk] ||
+                a.hop_depth - b.hop_depth,
+            )
+            .slice(0, 10)
+            .map((item) => ({
+              id: item.id,
+              hop_depth: item.hop_depth,
+              invalidation_risk: item.invalidation_risk,
+              reason: item.reason,
+            })),
+          recommended_actions: report.recommended_actions,
+          omitted: ["affected_edges"],
+        }),
+      );
     },
   );
 
@@ -703,9 +755,7 @@ program
     const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
     const conflicts = detectStackConflicts(allRecords(c), resolved);
     c.db.close();
-    out(
-      JSON.stringify({ stack_ids: resolved, conflict_count: conflicts.length, conflicts }, null, 2),
-    );
+    out(json({ stack_ids: resolved, conflict_count: conflicts.length, conflicts }));
   });
 
 program.parseAsync(process.argv).catch((e) => {

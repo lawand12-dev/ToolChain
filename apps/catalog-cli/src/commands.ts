@@ -1,6 +1,6 @@
 import type { SearchFilters } from "@toolchain/catalog-core";
 import { searchResources } from "@toolchain/catalog-core";
-import type { CatalogRecord } from "@toolchain/catalog-schema";
+import type { CatalogRecord, CollectionManifest, PlaybookRecord } from "@toolchain/catalog-schema";
 
 export type Section = { name: string; file: string; body: string };
 
@@ -33,5 +33,29 @@ export function summarize(r: CatalogRecord) {
     primary_category: r.primary_category ?? null,
     lifecycle: r.lifecycle.status,
     official_site: r.links.official_site ?? null,
+  };
+}
+
+/** List-level collection card: enough to choose a stack without member bodies. */
+export function summarizeCollection(c: CollectionManifest) {
+  return {
+    slug: c.slug,
+    title: c.title,
+    collection_type: c.collection_type,
+    summary: c.summary,
+    member_count: c.members.length,
+  };
+}
+
+/** List-level playbook card: enough to pick a playbook without pitfalls. */
+export function summarizePlaybook(p: PlaybookRecord) {
+  return {
+    slug: p.slug,
+    title: p.title,
+    domain: p.domain,
+    summary: p.summary,
+    pitfall_count: p.pitfalls.length,
+    related_resource_ids: p.related_resource_ids,
+    last_reviewed_at: p.last_reviewed_at,
   };
 }
