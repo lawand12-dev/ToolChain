@@ -6,6 +6,11 @@ Website development and updates for `toolchain.run` (`apps/catalog-web`) are
 paused for now. Focus on the MCP servers, CLI, query core, schemas, data, and
 supporting packages unless the task explicitly concerns the website.
 
+Do not publish the npm packages (`@toolchain/catalog-cli`,
+`@toolchain/mcp-server`) or register ToolChain in the official MCP Registry
+yet. These releases wait until the product is reliable and good, and require
+explicit approval before running any publish or registry command.
+
 ## Mandatory rule: propose a commit after every major change
 
 After every major change — a finished feature, bug fix, refactor, docs update, test addition, or any coherent set of edits — the AI assistant **must**:
