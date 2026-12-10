@@ -11,6 +11,7 @@ import { type McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/serv
 import { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES } from "@toolchain/catalog-core";
 import { canonicalJson } from "@toolchain/catalog-schema/security";
 import { z } from "zod";
+import { catalogMeta, withCatalog } from "./catalog-meta";
 import { AGENT_CONTRACT } from "./contract";
 import { renderErrorPayload, renderPayload } from "./format";
 import { enforceBudget, projectFields, resolveOffset, withTokenEstimate } from "./payload";
@@ -61,13 +62,19 @@ function prefixComplete(values: string[], value: string, max = 25): string[] {
   return values.filter((v) => v.toLowerCase().includes(q)).slice(0, max);
 }
 
-/** Apply the token budget, then the payload estimate. */
-function finish(out: Record<string, unknown>, maxTokens?: number) {
+/** Apply the token budget, attach snapshot identity, then estimate. */
+function finish(
+  out: Record<string, unknown>,
+  catalog: ReturnType<typeof catalogMeta>,
+  maxTokens?: number,
+) {
   const { payload } = enforceBudget(out, maxTokens);
-  return renderPayload(withTokenEstimate(payload));
+  return renderPayload(withTokenEstimate(withCatalog(payload, catalog)));
 }
 
 export function registerTools(server: McpServer, source: CatalogSource): void {
+  const catalog = catalogMeta(source);
+  const decorate = (out: Record<string, unknown>) => withCatalog(out, catalog);
   const resourceIds = source.records.map((r) => r.id);
   const collectionSlugs = source.collections.map((c) => c.slug);
   const playbookSlugs = source.playbooks.map((p) => p.slug);
@@ -85,7 +92,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = listTaxonomyTool(source, args.category, args.detail);
       return {
-        ...renderPayload(withTokenEstimate(out)),
+        ...renderPayload(withTokenEstimate(decorate(out))),
       };
     },
   );
@@ -126,7 +133,11 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         offset: resolveOffset(args.offset, args.cursor),
       });
       return {
-        ...finish(projectFields(withState({ ...out }, args.state), args.fields), args.max_tokens),
+        ...finish(
+          projectFields(withState({ ...out }, args.state), args.fields),
+          catalog,
+          args.max_tokens,
+        ),
       };
     },
   );
@@ -165,7 +176,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         args.state,
       );
       return {
-        ...renderPayload(withTokenEstimate(projectFields(payload, args.fields))),
+        ...renderPayload(withTokenEstimate(projectFields(decorate(payload), args.fields))),
       };
     },
   );
@@ -193,7 +204,11 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         state: args.state,
       });
       return {
-        ...finish(projectFields(out, args.fields as string[] | undefined), args.max_tokens),
+        ...finish(
+          projectFields(out, args.fields as string[] | undefined),
+          catalog,
+          args.max_tokens,
+        ),
       };
     },
   );
@@ -215,7 +230,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         { ...compareResourcesTool(source, args.ids, args.dimensions) },
         args.state,
       );
-      return { ...finish(out, args.max_tokens) };
+      return { ...finish(out, catalog, args.max_tokens) };
     },
   );
 
@@ -257,7 +272,9 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         impactEvent: args.impact_event,
       });
       return {
-        ...(out.found === false ? renderErrorPayload(out) : renderPayload(withTokenEstimate(out))),
+        ...(out.found === false
+          ? renderErrorPayload(out)
+          : renderPayload(withTokenEstimate(decorate(out)))),
       };
     },
   );
@@ -293,7 +310,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         },
         { state: args.state, detail: args.detail },
       );
-      return { ...finish(out, args.max_tokens) };
+      return { ...finish(out, catalog, args.max_tokens) };
     },
   );
 
@@ -311,7 +328,9 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = upgradePlanTool(source, args.id, { from: args.from, to: args.to });
       return {
-        ...(out.found === false ? renderErrorPayload(out) : renderPayload(withTokenEstimate(out))),
+        ...(out.found === false
+          ? renderErrorPayload(out)
+          : renderPayload(withTokenEstimate(decorate(out)))),
       };
     },
   );
@@ -330,7 +349,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
       return {
         ...("found" in out && out.found === false
           ? renderErrorPayload(out)
-          : renderPayload(withTokenEstimate(out))),
+          : renderPayload(withTokenEstimate(decorate(out)))),
       };
     },
   );
@@ -356,7 +375,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = prepareProjectBlueprintTool(source, args);
       return {
-        ...renderPayload(withTokenEstimate(out)),
+        ...renderPayload(withTokenEstimate(decorate(out))),
       };
     },
   );
@@ -381,7 +400,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
       return {
         ...("found" in out && out.found === false
           ? renderErrorPayload(out)
-          : renderPayload(withTokenEstimate(out))),
+          : renderPayload(withTokenEstimate(decorate(out)))),
       };
     },
   );
@@ -398,7 +417,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = resolveEntityTool(source, args.query);
       return {
-        ...renderPayload(withTokenEstimate(out)),
+        ...renderPayload(withTokenEstimate(decorate(out))),
       };
     },
   );
@@ -431,7 +450,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         { only: args.only },
       );
       return {
-        ...renderPayload(withTokenEstimate(out)),
+        ...renderPayload(withTokenEstimate(decorate(out))),
       };
     },
   );
@@ -449,7 +468,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         {
           uri: uri.href,
           mimeType: "application/json",
-          text: JSON.stringify(listTaxonomyTool(source), null, 2),
+          text: JSON.stringify(decorate(listTaxonomyTool(source)), null, 2),
         },
       ],
     }),
@@ -470,7 +489,11 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         {
           uri: uri.href,
           mimeType: "application/json",
-          text: JSON.stringify(getResource(source, String(id), { detail: "summary" }), null, 2),
+          text: JSON.stringify(
+            decorate(getResource(source, String(id), { detail: "summary" })),
+            null,
+            2,
+          ),
         },
       ],
     }),
@@ -515,7 +538,9 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
           uri: uri.href,
           mimeType: "application/json",
           text: JSON.stringify(
-            getResource(source, String(id), { detail: "section", section: String(section) }),
+            decorate(
+              getResource(source, String(id), { detail: "section", section: String(section) }),
+            ),
             null,
             2,
           ),
@@ -539,7 +564,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         {
           uri: uri.href,
           mimeType: "application/json",
-          text: JSON.stringify(getCollectionTool(source, String(slug)), null, 2),
+          text: JSON.stringify(decorate(getCollectionTool(source, String(slug))), null, 2),
         },
       ],
     }),
@@ -561,7 +586,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         {
           uri: uri.href,
           mimeType: "application/json",
-          text: JSON.stringify(getPlaybookTool(source, { slug: String(slug) }), null, 2),
+          text: JSON.stringify(decorate(getPlaybookTool(source, { slug: String(slug) })), null, 2),
         },
       ],
     }),

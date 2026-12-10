@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { openCatalog } from "@toolchain/catalog-store-sqlite";
 import { afterAll, describe, expect, it } from "vitest";
+import { catalogMeta } from "./catalog-meta";
 import { loadData } from "./http";
 import { jsonSource } from "./source";
 import { sqliteSource } from "./source-sqlite";
@@ -26,6 +27,11 @@ describe.skipIf(!hasCatalog)("stdio / HTTP payload parity", () => {
   const stdio = sqliteSource(db);
   const http = jsonSource(loadData());
   afterAll(() => db.db.close());
+
+  it("computes one catalog version for both backends", () => {
+    expect(catalogMeta(http).version).toBe(catalogMeta(stdio).version);
+    expect(catalogMeta(http).records).toBe(catalogMeta(stdio).records);
+  });
 
   it("lists identical taxonomy", () => {
     expect(JSON.stringify(listTaxonomyTool(http))).toBe(JSON.stringify(listTaxonomyTool(stdio)));

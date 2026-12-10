@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { catalogMeta, withCatalog } from "../apps/mcp-server/src/catalog-meta.js";
 import { loadData } from "../apps/mcp-server/src/http.js";
 import { jsonSource } from "../apps/mcp-server/src/source.js";
 /**
@@ -20,6 +21,7 @@ import {
 } from "../apps/mcp-server/src/tools.js";
 
 const source = jsonSource(loadData());
+const catalog = catalogMeta(source);
 const bytes = (value: unknown) => Buffer.byteLength(JSON.stringify(value), "utf8");
 const tokens = (value: unknown) => Math.ceil(bytes(value) / 4);
 
@@ -76,7 +78,7 @@ const calls: { name: string; run: () => unknown }[] = [
 ];
 
 const rows = calls.map((call) => {
-  const out = call.run();
+  const out = withCatalog(call.run() as Record<string, unknown>, catalog);
   return { call: call.name, bytes: bytes(out), tokens: tokens(out) };
 });
 
