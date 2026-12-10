@@ -24,6 +24,7 @@ Cite links and keep \`unknowns\` visible.
 | Migration/upgrade steps | \`upgrade_plan\` |
 | Stack under constraints | \`select_stack\` |
 | Existing manifest risk | \`audit_project_manifest\` |
+| What changed since last call | \`changes_since\` |
 | Known problem patterns | \`get_playbook\` |
 | New project blueprint | \`prepare_project_blueprint\` |
 | Curated stack | \`get_collection\` |

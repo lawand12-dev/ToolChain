@@ -7,7 +7,7 @@ description: Query the ToolChain v2.0.0 evidence-first engineering knowledge cat
 
 Use the read-only ToolChain MCP server (`https://toolchain.run/api/mcp` or offline `apps/mcp-server`) to retrieve structured, sourced engineering knowledge with minimal token overhead. Never duplicate catalog contents in prompts or skills. Read `toolchain://contract` once for the routing table, token budgets, and recovery codes.
 
-## Progressive retrieval workflow (13 read-only tools)
+## Progressive retrieval workflow (14 read-only tools)
 
 Always retrieve the narrowest layer needed for the current decision:
 
@@ -26,7 +26,7 @@ Always retrieve the narrowest layer needed for the current decision:
 ## Token control
 
 - Pass `max_tokens` (500-20000) to cap a call; truncated payloads report `truncated` and `dropped` counts, so re-ask narrower.
-- Compare `catalog.version` across responses; when it is unchanged, reuse what you already fetched instead of re-calling.
+- Compare `catalog.version` across responses; when it is unchanged, reuse what you already fetched. Call `changes_since` with the last seen version and known record revisions to refresh only what moved.
 - `coverage.records_in_subcategory` of 1 means no comparison exists in the catalog. Say that instead of recommending the only record as a winner.
 - Read `toolchain://contract` once for the routing table and recovery codes; do not re-read it every turn.
 

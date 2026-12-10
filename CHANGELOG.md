@@ -24,6 +24,12 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - CLI `init --agent` presets (Claude, Cursor, Codex, OpenCode, generic), global `--compact`, `impact --brief`, and summary cards for `playbooks` / `collections`
 - `npm run report:tokens` and `npm run report:coverage` measurement scripts
 - `npm run eval:retrieval` over 60 golden queries, gating Recall@5 (0.992) and reporting tokens per query
+- `changes_since` for incremental sync: unchanged on a matching version, changed/added/removed IDs when known revisions are supplied
+- Compatibility graph integrity checks (`npm run report:graph`) with conflicts surfaced by `get_compatibility`
+- Evidence freshness in record summaries plus `npm run report:freshness`
+- Task-level eval (`npm run eval:tasks`) scoring the decision facts a summary actually carries, with token cost
+- Catalog data-quality gate (`npm run check:data`) for alias collisions, broken evidence and relationship references, taxonomy drift, and stale eval IDs
+- Three new engineering playbooks (MCP context budgets, TypeScript monorepo builds, frontend bundle budgets) and PostgreSQL 18 / Redis 7 version deltas
 - RFC 0002 documenting the serving contract, data-depth rules, and the 20 single-record subcategories
 
 ### Changed

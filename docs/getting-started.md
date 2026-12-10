@@ -100,7 +100,7 @@ Runtime configuration is documented in [`.env.example`](../.env.example). The su
 }
 ```
 
-Both endpoints expose the same 13 read-only tools:
+Both endpoints expose the same 14 read-only tools:
 
 - `list_taxonomy`
 - `search_resources`
@@ -115,6 +115,7 @@ Both endpoints expose the same 13 read-only tools:
 - `get_playbook`
 - `resolve_entity`
 - `audit_project_manifest`
+- `changes_since`
 
 They also expose 3 prompts (`compare-candidates`, `audit-stack`, `prepare-project`) and 7 URI resource templates. See [`guides/mcp-and-agent-serving.md`](guides/mcp-and-agent-serving.md) for client-specific instructions and the full URI list.
 

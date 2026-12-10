@@ -31,6 +31,7 @@ Best for immediate setup across Claude Code, Cursor, Codex, OpenCode, and VS Cod
 11. `get_playbook(slug?, query?, detail?)`: playbook index, or one playbook as a decision card (`summary`), with `steps` for pitfalls and checklists, or `full`.
 12. `resolve_entity(query)`: resolve a name, alias, domain, PURL, GitHub repo, or legacy ID to a canonical resource without unsafe merging.
 13. `audit_project_manifest(filename?, content?, dependencies?, ecosystem?, only?)`: audit a dependency manifest for EOL majors, SemVer mismatches, copyleft licenses, and stack conflicts; `only: "problems"` drops the SBOM and resolved list.
+14. `changes_since(since, known_revisions?)`: diff a cached snapshot. Returns unchanged immediately when the version matches, otherwise changed, added, and removed IDs when revisions are supplied.
 
 Every successful payload carries `tokens_est` and `catalog.version`, accepts `max_tokens` (500-20000), and truncates whole array items with `truncated` + `dropped` counts instead of cutting text.
 
