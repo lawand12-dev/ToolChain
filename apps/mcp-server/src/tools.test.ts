@@ -23,6 +23,7 @@ import {
   getCompatibilityTool,
   getPlaybookTool,
   getResource,
+  getResources,
   listTaxonomyTool,
   prepareProjectBlueprintTool,
   searchResources,
@@ -214,6 +215,15 @@ describe("mcp tools v2", () => {
 
   it("get_resource not found", () => {
     expect(getResource(source, "nope").found).toBe(false);
+  });
+
+  it("get_resources batches summaries and reports missing ids", () => {
+    const out = getResources(source, ["tech:alpha", "tech:missing", "tech:alpha"], {
+      detail: "summary",
+    });
+    expect(out.count).toBe(3);
+    expect(out.missing_ids).toEqual(["tech:missing"]);
+    expect(out.items.filter((item) => item.found === true)).toHaveLength(2);
   });
 
   it("compare_resources resolves redirects and reports missing", () => {

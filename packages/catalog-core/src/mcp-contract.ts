@@ -12,6 +12,7 @@ export const MCP_TOOL_NAMES = [
   "list_taxonomy",
   "search_resources",
   "get_resource",
+  "get_resources",
   "compare_resources",
   "get_compatibility",
   "get_collection",

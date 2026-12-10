@@ -29,7 +29,7 @@ async function callTool(name: string, args: Record<string, unknown>) {
 }
 
 describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
-  it("advertises the package version, 10 tools, prompts, and SHA-256 fingerprint in GET metadata", async () => {
+  it("advertises the package version, 11 tools, prompts, and SHA-256 fingerprint in GET metadata", async () => {
     const meta = (await (await GET()).json()) as {
       version: string;
       tools: string[];
@@ -38,7 +38,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       stateless: boolean;
     };
     expect(meta.version).toBe(pkg.version);
-    expect(meta.tools).toHaveLength(10);
+    expect(meta.tools).toHaveLength(11);
     expect(meta.prompts).toHaveLength(3);
     expect(meta.stateless).toBe(true);
     expect(meta.tool_catalog_sha256).toMatch(/^[a-f0-9]{64}$/);

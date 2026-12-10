@@ -21,6 +21,7 @@ import {
   getCompatibilityTool,
   getPlaybookTool,
   getResource,
+  getResources,
   listTaxonomyTool,
   prepareProjectBlueprintTool,
   resolveEntityTool,
@@ -149,6 +150,32 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         installedVersion: args.installed_version,
       });
       if (out.found === false) return { ...renderErrorPayload(out) };
+      return {
+        ...renderPayload(withTokenEstimate(projectFields(out, args.fields))),
+      };
+    },
+  );
+
+  server.registerTool(
+    "get_resources",
+    {
+      title: "Get several resources",
+      description:
+        "Batch Layer 2 fetch: resolve and summarize up to 10 resource IDs in one call instead of N calls. Unknown IDs are listed in missing_ids; each item is the same payload as get_resource.",
+      inputSchema: {
+        ids: z.array(z.string()).min(1).max(10),
+        detail: z.enum(["summary", "section", "full"]).optional(),
+        section: z.string().optional(),
+        fields: z.array(z.string()).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+      _meta: MCP_CACHE_HINTS,
+    },
+    async (args) => {
+      const out = getResources(source, args.ids, {
+        detail: args.section ? "section" : (args.detail ?? "summary"),
+        section: args.section,
+      });
       return {
         ...renderPayload(withTokenEstimate(projectFields(out, args.fields))),
       };

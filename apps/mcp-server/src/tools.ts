@@ -187,6 +187,25 @@ export function getResource(
   return { ...baseMeta, resource: rec };
 }
 
+/**
+ * Batch fetch: resolve and summarize several resources in one call.
+ * Saves one round trip per candidate, which is the dominant agent cost.
+ */
+export function getResources(
+  source: CatalogSource,
+  ids: string[],
+  opts: { detail?: "summary" | "section" | "full"; section?: string } = {},
+) {
+  const requested = ids.slice(0, 10);
+  const detail = opts.detail ?? "summary";
+  const items = requested.map((id) => getResource(source, id, { detail, section: opts.section }));
+  return {
+    count: items.length,
+    missing_ids: items.filter((item) => item.found === false).map((item) => item.id),
+    items,
+  };
+}
+
 /** Side-by-side factual comparison for 2-5 resources. Never declares a winner. */
 export function compareResourcesTool(source: CatalogSource, ids: string[], dimensions?: string[]) {
   const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
