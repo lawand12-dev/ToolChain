@@ -1,0 +1,12 @@
+{"id":"t-001","task":"Add organization auth to a Next.js app","constraints":["kind=library"],"expected_ids":["tech:better-auth"],"required_paths":["license.spdx","latest_stable","fit.use_when","fit.avoid_when"]}
+{"id":"t-002","task":"Pick a TypeScript ORM for Postgres with migrations","constraints":["kind=library"],"expected_ids":["tech:drizzle-orm"],"required_paths":["latest_stable","fit.tradeoffs","pricing.model"]}
+{"id":"t-003","task":"Relational database with ACID guarantees","constraints":["kind=database_engine"],"expected_ids":["tech:postgresql"],"required_paths":["latest_stable","fit.use_when","coverage.records_in_subcategory"]}
+{"id":"t-004","task":"Fast unit test runner for a Vite TypeScript project","constraints":["kind=developer_tool"],"expected_ids":["tech:vitest"],"required_paths":["latest_stable","fit.use_when","fit.tradeoffs"]}
+{"id":"t-005","task":"Browser end-to-end testing for a checkout flow","constraints":["kind=framework"],"expected_ids":["tech:playwright"],"required_paths":["latest_stable","fit.use_when","fit.avoid_when"]}
+{"id":"t-006","task":"React framework with server components and SSR","constraints":["kind=framework"],"expected_ids":["tech:nextjs"],"required_paths":["latest_stable","fit.use_when","fit.tradeoffs"]}
+{"id":"t-007","task":"Utility CSS framework for a responsive design system","constraints":["kind=library"],"expected_ids":["tech:tailwindcss"],"required_paths":["latest_stable","fit.use_when","pricing.model"]}
+{"id":"t-008","task":"Vector database for embedding similarity search","constraints":["kind=database_engine"],"expected_ids":["tech:qdrant"],"required_paths":["latest_stable","fit.use_when","coverage.records_in_subcategory"]}
+{"id":"t-009","task":"Vendor neutral tracing and metrics SDK","constraints":["kind=library"],"expected_ids":["tech:opentelemetry"],"required_paths":["latest_stable","fit.use_when","fit.tradeoffs"]}
+{"id":"t-010","task":"Linter and formatter for JavaScript and TypeScript","constraints":["kind=developer_tool"],"expected_ids":["tech:biome"],"required_paths":["latest_stable","fit.use_when","fit.avoid_when"]}
+{"id":"t-011","task":"Semantic code navigation MCP server","constraints":["kind=mcp_server"],"expected_ids":["mcp:oraios-serena"],"required_paths":["latest_stable","fit.use_when","security"]}
+{"id":"t-012","task":"Agent instruction convention for a repo","constraints":[],"expected_ids":["resource:agents-md"],"required_paths":["latest_stable","fit.use_when","coverage.records_in_subcategory"]}

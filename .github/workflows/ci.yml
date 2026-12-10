@@ -28,6 +28,7 @@ jobs:
           done
           npm run verify:routes -- --base http://127.0.0.1:4173 --skip-api
       - run: npx tsx scripts/eval-retrieval.ts
+      - run: npx tsx scripts/eval-tasks.ts
       - run: npx tsx scripts/benchmark-scenarios.ts
       # Ignore only build timestamps; all generated content must match.
       - run: npm run build:catalog

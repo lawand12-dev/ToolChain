@@ -41,7 +41,8 @@
     "eval:retrieval": "npx tsx scripts/eval-retrieval.ts",
     "report:graph": "npx tsx scripts/report-graph.ts",
     "report:freshness": "npx tsx scripts/report-freshness.ts",
-    "check:data": "npx tsx scripts/check-catalog-quality.ts"
+    "check:data": "npx tsx scripts/check-catalog-quality.ts",
+    "eval:tasks": "npx tsx scripts/eval-tasks.ts"
   },
   "lint-staged": {
     "*": "biome check --write ."

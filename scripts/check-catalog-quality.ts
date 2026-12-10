@@ -105,8 +105,9 @@ for (const playbook of playbooks) {
   }
 }
 
-if (existsSync("evals/queries.jsonl")) {
-  for (const line of readFileSync("evals/queries.jsonl", "utf8").split("\n")) {
+for (const file of ["evals/queries.jsonl", "evals/tasks.jsonl"]) {
+  if (!existsSync(file)) continue;
+  for (const line of readFileSync(file, "utf8").split("\n")) {
     if (!line.trim()) continue;
     const query = JSON.parse(line) as { id: string; expected_ids?: string[] };
     for (const id of query.expected_ids ?? []) {
