@@ -84,6 +84,37 @@ export function evidenceRefs(source: CatalogSource, ids: string[]) {
   return refs;
 }
 
+/** Read a dotted dimension path (`license.spdx`) from a record. */
+export function readPath(record: unknown, path: string): unknown {
+  return path.split(".").reduce<unknown>((acc, key) => {
+    if (acc && typeof acc === "object" && Object.hasOwn(acc, key)) {
+      return (acc as Record<string, unknown>)[key];
+    }
+    return null;
+  }, record);
+}
+
+/**
+ * How much comparison this record actually supports.
+ *
+ * A subcategory with a single record cannot answer "X vs Y"; saying so beats
+ * returning one candidate and letting the caller infer a winner.
+ */
+export function coverageFor(source: CatalogSource, id: string) {
+  const record = source.records.find((candidate) => candidate.id === id);
+  const subcategory = record?.subcategory ?? null;
+  const siblings = subcategory
+    ? source.records.filter((candidate) => candidate.subcategory === subcategory).length
+    : 0;
+  return {
+    subcategory,
+    records_in_subcategory: siblings,
+    comparable: siblings > 1,
+    last_verified_at:
+      record?.verification?.last_verified_at ?? record?.lifecycle.checked_at ?? null,
+  };
+}
+
 /** Echo the caller's opaque state token unchanged (stateless continuity). */
 export function withState<T extends Record<string, unknown>>(out: T, state?: string) {
   return state ? { ...out, state } : out;
@@ -276,6 +307,7 @@ export function getResource(
       evidence_ids: (rec.evidence ?? []).map((item) => item.id),
       unknowns: rec.unknowns ?? rec.profile?.unknowns ?? [],
       available_sections: availableSections,
+      coverage: coverageFor(source, rec.id),
       links: dropNulls(rec.links as Record<string, unknown>),
     };
   }
@@ -312,13 +344,41 @@ export function getResources(
   );
 }
 
-/** Side-by-side factual comparison for 2-5 resources. Never declares a winner. */
+const IDENTITY_DIMENSIONS = new Set(["name", "kind", "primary_category"]);
+
+/**
+ * Side-by-side factual comparison for 2-5 resources. Never declares a winner.
+ *
+ * Returned as a dimension-by-resource matrix instead of full records: the
+ * dimension name appears once, and prose (`_body`, `_sections`, evidence
+ * bodies) never ships. Comparison needs facts, not documentation.
+ */
 export function compareResourcesTool(source: CatalogSource, ids: string[], dimensions?: string[]) {
   const resolved = ids.map((raw) => source.resolveId(raw).canonicalId);
   const known = resolved.filter((id) => source.records.some((r) => r.id === id));
   const missing = ids.filter((_, idx) => !source.records.some((r) => r.id === resolved[idx]));
   const result = compareResources(source.records, known.slice(0, 5), dimensions);
-  return { ...result, missing_ids: missing, note: "No winner is declared; the caller decides." };
+  const matrix: Record<string, unknown[]> = {};
+  for (const dimension of result.dimensions) {
+    if (IDENTITY_DIMENSIONS.has(dimension)) continue;
+    matrix[dimension] = result.records.map((record) => readPath(record, dimension) ?? null);
+  }
+  const thin = result.records
+    .map((record) => ({ id: record.id, ...coverageFor(source, record.id) }))
+    .filter((item) => !item.comparable);
+  return {
+    ids: result.ids,
+    identity: result.records.map((record) => ({
+      id: record.id,
+      name: record.name,
+      kind: record.kind,
+    })),
+    dimensions: result.dimensions,
+    matrix,
+    missing_ids: missing,
+    ...(thin.length > 0 ? { thin_coverage: thin } : {}),
+    note: "No winner is declared; the caller decides. Values are aligned with `ids`.",
+  };
 }
 
 /** Directed compatibility, multi-hop traversal, shortest path, and change-impact analysis. */

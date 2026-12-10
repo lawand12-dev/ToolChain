@@ -19,6 +19,7 @@ import {
 import { sqliteSource } from "./source-sqlite";
 import {
   compareResourcesTool,
+  coverageFor,
   evidenceRefs,
   getCollectionTool,
   getCompatibilityTool,
@@ -262,6 +263,24 @@ describe("mcp tools v2", () => {
     const out = compareResourcesTool(source, ["legacy-alpha", "tech:beta", "missing"]);
     expect(out.ids).toEqual(["tech:alpha", "tech:beta"]);
     expect(out.missing_ids).toEqual(["missing"]);
+  });
+
+  it("compare_resources returns a dimension matrix without prose", () => {
+    const out = compareResourcesTool(source, ["tech:alpha", "tech:beta"]);
+    expect(out.matrix["name"]).toBeUndefined();
+    expect(out.identity.map((item) => item.id)).toEqual(["tech:alpha", "tech:beta"]);
+    for (const values of Object.values(out.matrix)) {
+      expect(values.length).toBe(2);
+    }
+    expect(JSON.stringify(out)).not.toContain("_sections");
+    expect(JSON.stringify(out)).not.toContain("_body");
+  });
+
+  it("reports thin subcategory coverage instead of implying a choice", () => {
+    const thin = coverageFor(source, "tech:alpha");
+    expect(thin.records_in_subcategory).toBe(1);
+    expect(thin.comparable).toBe(false);
+    expect(thin.last_verified_at).toBeTruthy();
   });
 
   it("get_compatibility returns edges, multi-hop traversal, shortest path, and change impact", () => {
