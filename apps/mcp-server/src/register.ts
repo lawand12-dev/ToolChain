@@ -138,10 +138,10 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     {
       title: "Get resource",
       description:
-        "Layer 2/3/4 progressive fetch: use detail='summary' (default, compact decision card), detail='section' with section name (single H2 block), or detail='full'. Pass software_version or installed_version (e.g. '6.28.0' or '14') for tracked major-version deltas and EOL/upgrade advisories. Resolves redirects automatically.",
+        "Layer 2/3/4 progressive fetch: detail='summary' (default decision card), detail='sections' (names + one-line hints, cheapest way to pick a section), detail='section' with a name, or detail='full'. Pass software_version or installed_version (e.g. '6.28.0' or '14') for tracked major-version deltas and EOL/upgrade advisories. Resolves redirects automatically.",
       inputSchema: {
         id: z.string(),
-        detail: z.enum(["summary", "section", "full"]).optional(),
+        detail: z.enum(["summary", "sections", "section", "full"]).optional(),
         section: z.string().optional(),
         software_version: z.string().optional(),
         installed_version: z.string().optional(),
@@ -181,7 +181,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         "Batch Layer 2 fetch: resolve and summarize up to 10 resource IDs in one call instead of N calls. Unknown IDs are listed in missing_ids; each item is the same payload as get_resource.",
       inputSchema: {
         ids: z.array(z.string()).min(1).max(10),
-        detail: z.enum(["summary", "section", "full"]).optional(),
+        detail: z.enum(["summary", "sections", "section", "full"]).optional(),
         section: z.string().optional(),
         fields: z.array(z.string()).optional(),
         include_evidence: z.boolean().optional(),

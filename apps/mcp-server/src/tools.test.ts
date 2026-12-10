@@ -232,6 +232,15 @@ describe("mcp tools v2", () => {
     expect(getResource(source, "nope").found).toBe(false);
   });
 
+  it("lists section names with one-line hints", () => {
+    const out = getResource(source, "tech:alpha", { detail: "sections" });
+    expect("sections" in out && out.sections.length).toBe(1);
+    if ("sections" in out) {
+      expect(out.sections[0]?.name).toBe("installation-and-setup");
+      expect(out.sections[0]?.hint).toContain("npm install");
+    }
+  });
+
   it("get_resources batches summaries and reports missing ids", () => {
     const out = getResources(source, ["tech:alpha", "tech:missing", "tech:alpha"], {
       detail: "summary",

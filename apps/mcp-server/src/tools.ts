@@ -31,7 +31,7 @@ export type SearchArgs = {
 };
 
 export type GetResourceOpts = {
-  detail?: "summary" | "section" | "full";
+  detail?: "summary" | "sections" | "section" | "full";
   section?: string;
   softwareVersion?: string;
   installedVersion?: string;
@@ -242,6 +242,23 @@ export function getResource(
     };
   }
 
+  if (opts.detail === "sections") {
+    return {
+      ...baseMeta,
+      sections: (rec._sections ?? []).map((item) => {
+        const firstSentence = item.body
+          .replace(/^#+.*$/gm, "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .split(/(?<=\.)\s/)[0];
+        return {
+          name: item.name,
+          hint: (firstSentence ?? "").slice(0, 120),
+        };
+      }),
+    };
+  }
+
   if (opts.detail === "summary") {
     return {
       ...baseMeta,
@@ -274,7 +291,7 @@ export function getResources(
   source: CatalogSource,
   ids: string[],
   opts: {
-    detail?: "summary" | "section" | "full";
+    detail?: "summary" | "sections" | "section" | "full";
     section?: string;
     includeEvidence?: boolean;
     state?: string;
