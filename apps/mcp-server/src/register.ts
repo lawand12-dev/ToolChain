@@ -462,7 +462,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  // 6 URI Resource Templates (including Skills-over-MCP) with argument completions
+  // 7 URI Resource Templates (including Skills-over-MCP) with argument completions
   server.registerResource(
     "taxonomy",
     "toolchain://taxonomy",
