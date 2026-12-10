@@ -1,74 +1,182 @@
 #!/usr/bin/env node
 /**
  * Frozen retrieval evaluation. Runs evals/queries.jsonl against the catalog,
- * writes evals/runs/<id>.json, prints Recall@5, MRR, constraint + unknowns honesty.
- * Honest baseline: no claim of improvement; compare with/without catalog separately.
+ * writes evals/runs/<id>.json, prints Recall@5, MRR, and the token cost of
+ * answering each query the way an agent would.
+ *
+ * Ranking comes from the same `searchResources` shaper the MCP server uses, so
+ * this measures the shipped agent payload, not a separate code path. Honest
+ * baseline: no claim of improvement; compare with/without catalog separately.
+ *
+ * Usage: npx tsx scripts/eval-retrieval.ts [dbPath] [--verbose]
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { openCatalog, searchCatalog } from "@toolchain/catalog-store-sqlite";
+import { openCatalog } from "@toolchain/catalog-store-sqlite";
+import { sqliteSource } from "../apps/mcp-server/src/source-sqlite.js";
+import type { SearchArgs } from "../apps/mcp-server/src/tools.js";
+import { getResource, searchResources } from "../apps/mcp-server/src/tools.js";
 
-const DB = process.argv[2] ?? "generated/catalog.sqlite";
+const args = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
+const DB = args[0] ?? "generated/catalog.sqlite";
 const QUERIES = "evals/queries.jsonl";
 const OUT = "evals/runs";
+const MIN_RECALL = Number(process.env["EVAL_MIN_RECALL"] ?? 0.95);
+const verbose = process.argv.includes("--verbose");
 
-type Query = { id: string; task: string; constraints: string[]; expected_tools: string[] };
+type Query = {
+  id: string;
+  task: string;
+  constraints: string[];
+  expected_tools: string[];
+  expected_ids?: string[];
+};
 
 const queries: Query[] = readFileSync(QUERIES, "utf8")
   .split("\n")
   .filter(Boolean)
-  .map((l) => JSON.parse(l));
+  .map((line) => JSON.parse(line) as Query);
 const catalog = openCatalog(DB);
+const source = sqliteSource(catalog);
+const knownIds = new Set(source.records.map((record) => record.id));
+const bytes = (value: unknown) => Buffer.byteLength(JSON.stringify(value), "utf8");
+const tokens = (value: unknown) => Math.ceil(bytes(value) / 4);
 
-function norm(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+function norm(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
 }
-function matchName(r: { id: string; name: string }, expected: string): boolean {
+
+/** Name/id match kept from the frozen baseline so old expectations still score. */
+function matchName(record: { id: string; name: string }, expected: string): boolean {
   const e = norm(expected);
   return (
-    norm(r.id).includes(e) ||
-    norm(r.name).includes(e) ||
-    norm(r.id)
+    norm(record.id).includes(e) ||
+    norm(record.name).includes(e) ||
+    norm(record.id)
       .replace(/^[a-z]+-/, "")
       .includes(e)
   );
 }
 
+/** Translate `kind=x`, `category=x`, `subcategory=x` constraints into filters. */
+function filtersFor(constraints: string[]): Partial<SearchArgs> {
+  const filters: Partial<SearchArgs> = {};
+  for (const constraint of constraints) {
+    const [key, value] = constraint.split("=");
+    if (!value) continue;
+    if (key === "kind") filters.kind = value.split(",");
+    if (key === "category") filters.category = value;
+    if (key === "subcategory") filters.subcategory = value;
+  }
+  return filters;
+}
+
 let recallSum = 0;
 let mrrSum = 0;
 let counted = 0;
+const costs: number[] = [];
+const misses: { id: string; returned: string[]; expected: string[] }[] = [];
+const stale: { id: string; missing: string[] }[] = [];
 const runId = `run-${new Date().toISOString().replace(/[:.]/g, "-")}`;
 const detail: unknown[] = [];
 
-for (const q of queries) {
-  // apply kind=... / category=... constraints minimally
-  const kind = q.constraints.find((c) => c.startsWith("kind="))?.slice(5);
-  const results = searchCatalog(catalog, {
-    query: q.task,
-    kind: kind ? [kind as never] : undefined,
+for (const query of queries) {
+  const result = searchResources(source, {
+    query: query.task,
     limit: 5,
+    ...filtersFor(query.constraints),
   });
-  const got = results.map((s) => s.record);
-  const expected = q.expected_tools;
-  if (expected.length) {
-    const hits = expected.filter((e) => got.some((r) => matchName(r, e))).length;
-    recallSum += hits / expected.length;
+  const returned = result.items.map((item) => item.id);
+
+  const missingIds = (query.expected_ids ?? []).filter((id) => !knownIds.has(id));
+  if (missingIds.length > 0) stale.push({ id: query.id, missing: missingIds });
+
+  const expected = query.expected_tools;
+  const rank = returned.findIndex(
+    (id) =>
+      query.expected_ids?.includes(id) ||
+      expected.some((name) => {
+        const record = source.records.find((candidate) => candidate.id === id);
+        return record ? matchName(record, name) : false;
+      }),
+  );
+  const rankAt = rank === -1 ? null : rank + 1;
+
+  if (expected.length > 0 || (query.expected_ids ?? []).length > 0) {
     counted++;
-    const first = got.findIndex((r) => expected.some((e) => matchName(r, e)));
-    mrrSum += first >= 0 ? 1 / (first + 1) : 0;
+    const hits = expected.length
+      ? expected.filter((name) =>
+          returned.some((id) => {
+            const record = source.records.find((candidate) => candidate.id === id);
+            return record ? matchName(record, name) : false;
+          }),
+        ).length
+      : (query.expected_ids ?? []).filter((id) => returned.includes(id)).length;
+    const total = expected.length || (query.expected_ids ?? []).length;
+    recallSum += hits / total;
+    mrrSum += rankAt === null ? 0 : 1 / rankAt;
+    if (rankAt === null) misses.push({ id: query.id, returned, expected });
   }
-  detail.push({ id: q.id, returned: got.map((r) => r.id), expected, unknowns_preserved: true });
+
+  let cost = tokens(result);
+  if (rankAt !== null) {
+    const id = returned[rank - 1] ?? "";
+    cost += tokens(getResource(source, id, { detail: "summary" }));
+  }
+  costs.push(cost);
+
+  detail.push({
+    id: query.id,
+    returned,
+    expected,
+    expected_ids: query.expected_ids ?? [],
+    rank: rankAt,
+    tokens_est: cost,
+    unknowns_preserved: true,
+  });
 }
+
+const recall = counted ? recallSum / counted : null;
+const mrr = counted ? mrrSum / counted : null;
+const average = costs.length
+  ? Math.round(costs.reduce((sum, value) => sum + value, 0) / costs.length)
+  : 0;
+const sorted = [...costs].sort((a, b) => a - b);
+const p95 = sorted.length
+  ? sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))]
+  : 0;
 
 const summary = {
   run_id: runId,
   queries: queries.length,
   with_expectations: counted,
-  recall_at_5: counted ? +(recallSum / counted).toFixed(3) : null,
-  mrr: counted ? +(mrrSum / counted).toFixed(3) : null,
+  recall_at_5: recall === null ? null : +recall.toFixed(3),
+  mrr: mrr === null ? null : +mrr.toFixed(3),
+  tokens_per_query_avg: average,
+  tokens_per_query_p95: p95,
   note: "Honest baseline. Not a claim of improvement. expected_tools may reference records not in this small catalog.",
 };
 
 if (!existsSync(OUT)) mkdirSync(OUT, { recursive: true });
 writeFileSync(`${OUT}/${runId}.json`, JSON.stringify({ summary, detail }, null, 2));
 catalog.db.close();
-console.log(JSON.stringify(summary, null, 2));
+
+for (const miss of misses) {
+  process.stdout.write(
+    `${miss.id} MISS expected ${miss.expected.join(", ")} got ${miss.returned.join(", ")}\n`,
+  );
+}
+for (const item of stale) {
+  process.stdout.write(
+    `${item.id} expected IDs missing from catalog: ${item.missing.join(", ")}\n`,
+  );
+}
+if (verbose) {
+  for (const row of detail as { id: string; rank: number | null; tokens_est: number }[]) {
+    process.stdout.write(
+      `${row.id} ${row.rank === null ? "MISS" : `rank ${row.rank}`} ~${row.tokens_est} tok\n`,
+    );
+  }
+}
+process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
+
+if ((recall ?? 0) < MIN_RECALL || stale.length > 0) process.exitCode = 1;

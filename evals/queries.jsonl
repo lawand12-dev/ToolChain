@@ -1,10 +1,60 @@
-{"id":"q-001","task":"TypeScript test runner with Vite integration","constraints":["kind=developer_tool"],"expected_tools":["vitest"]}
-{"id":"q-002","task":"TypeScript authentication library for Next.js organizations","constraints":["kind=library"],"expected_tools":["better-auth"]}
-{"id":"q-003","task":"ACID relational database open source SQL","constraints":["kind=database_engine"],"expected_tools":["postgresql","sqlite"]}
-{"id":"q-004","task":"web scraping and context retrieval API for RAG","constraints":[],"expected_tools":["firecrawl","context-dev"]}
-{"id":"q-005","task":"React full-stack framework SSR server components","constraints":["kind=framework"],"expected_tools":["nextjs","astro"]}
-{"id":"q-006","task":"React client router nested layouts TypeScript","constraints":["kind=library"],"expected_tools":["react-router","tanstack-router"]}
-{"id":"q-007","task":"MCP server browser automation Playwright GitHub","constraints":["kind=mcp_server"],"expected_tools":["microsoft-playwright","github-mcp-server"]}
-{"id":"q-008","task":"Agent Skill token compression code review","constraints":["kind=agent_skill"],"expected_tools":["samber-caveman","samber-ponytail"]}
-{"id":"q-009","task":"in-memory key value cache BSD license Valkey Redis","constraints":["kind=database_engine"],"expected_tools":["valkey","redis"]}
-{"id":"q-010","task":"TypeScript SQL ORM migration Postgres","constraints":["kind=library"],"expected_tools":["drizzle-orm","prisma"]}
+{"id":"q-001","task":"TypeScript test runner with Vite integration","constraints":["kind=developer_tool"],"expected_tools":["vitest"],"expected_ids":["tech:vitest"]}
+{"id":"q-002","task":"TypeScript authentication library for Next.js organizations","constraints":["kind=library"],"expected_tools":["better-auth"],"expected_ids":["tech:better-auth"]}
+{"id":"q-003","task":"ACID relational database open source SQL","constraints":["kind=database_engine"],"expected_tools":["postgresql","sqlite"],"expected_ids":["tech:postgresql","tech:sqlite"]}
+{"id":"q-004","task":"web scraping and context retrieval API for RAG","constraints":[],"expected_tools":["firecrawl","context-dev"],"expected_ids":["tech:firecrawl","tech:context-dev"]}
+{"id":"q-005","task":"React full-stack framework SSR server components","constraints":["kind=framework"],"expected_tools":["nextjs","astro"],"expected_ids":["tech:nextjs","tech:astro"]}
+{"id":"q-006","task":"React client router nested layouts TypeScript","constraints":["kind=library"],"expected_tools":["react-router","tanstack-router"],"expected_ids":["tech:react-router","tech:tanstack-router"]}
+{"id":"q-007","task":"MCP server browser automation Playwright GitHub","constraints":["kind=mcp_server"],"expected_tools":["microsoft-playwright","github-mcp-server"],"expected_ids":["mcp:microsoft-playwright","mcp:github-mcp-server"]}
+{"id":"q-008","task":"Agent Skill token compression code review","constraints":["kind=agent_skill"],"expected_tools":["samber-caveman","samber-ponytail"],"expected_ids":["skill:samber-caveman","skill:samber-ponytail"]}
+{"id":"q-009","task":"in-memory key value cache BSD license Valkey Redis","constraints":["kind=database_engine"],"expected_tools":["valkey","redis"],"expected_ids":["tech:valkey","tech:redis"]}
+{"id":"q-010","task":"TypeScript SQL ORM migration Postgres","constraints":["kind=library"],"expected_tools":["drizzle-orm","prisma"],"expected_ids":["tech:drizzle-orm","tech:prisma"]}
+{"id":"q-011","task":"fast linter and formatter for JavaScript and TypeScript","constraints":["kind=developer_tool"],"expected_tools":["biome"],"expected_ids":["tech:biome"]}
+{"id":"q-012","task":"Python linter and formatter written in Rust","constraints":["kind=developer_tool"],"expected_tools":["ruff"],"expected_ids":["tech:ruff"]}
+{"id":"q-013","task":"JavaScript runtime with bundler and package manager","constraints":["kind=runtime_toolchain"],"expected_tools":["bun"],"expected_ids":["tech:bun"]}
+{"id":"q-014","task":"disk efficient Node package manager monorepo","constraints":["kind=runtime_toolchain"],"expected_tools":["pnpm"],"expected_ids":["tech:pnpm"]}
+{"id":"q-015","task":"fast Python package and project manager","constraints":["kind=runtime_toolchain"],"expected_tools":["uv"],"expected_ids":["tech:uv"]}
+{"id":"q-016","task":"frontend build tool with instant dev server HMR","constraints":["kind=runtime_toolchain"],"expected_tools":["vite"],"expected_ids":["tech:vite"]}
+{"id":"q-017","task":"JavaScript bundler written in Go extreme speed","constraints":["kind=runtime_toolchain"],"expected_tools":["esbuild"],"expected_ids":["tech:esbuild"]}
+{"id":"q-018","task":"monorepo task runner with build cache","constraints":["kind=runtime_toolchain"],"expected_tools":["nx","turborepo"],"expected_ids":["tech:nx","tech:turborepo"]}
+{"id":"q-019","task":"browser end to end testing framework","constraints":["kind=framework"],"expected_tools":["playwright"],"expected_ids":["tech:playwright"]}
+{"id":"q-020","task":"JavaScript test framework mocks and snapshots","constraints":["kind=developer_tool"],"expected_tools":["jest"],"expected_ids":["tech:jest"]}
+{"id":"q-021","task":"vendor neutral tracing metrics and logs SDK","constraints":["kind=library"],"expected_tools":["opentelemetry"],"expected_ids":["tech:opentelemetry"]}
+{"id":"q-022","task":"metrics monitoring and PromQL alerting","constraints":[],"expected_tools":["prometheus"],"expected_ids":["tech:prometheus"]}
+{"id":"q-023","task":"error tracking and performance monitoring SaaS","constraints":[],"expected_tools":["sentry"],"expected_ids":["tech:sentry"]}
+{"id":"q-024","task":"product analytics funnels and feature flags","constraints":[],"expected_tools":["posthog"],"expected_ids":["tech:posthog"]}
+{"id":"q-025","task":"LLM observability tracing and evaluation","constraints":["kind=developer_tool"],"expected_tools":["langfuse"],"expected_ids":["tech:langfuse"]}
+{"id":"q-026","task":"vector database similarity search embeddings","constraints":["kind=database_engine"],"expected_tools":["qdrant","pgvector"],"expected_ids":["tech:qdrant","tech:pgvector"]}
+{"id":"q-027","task":"typo tolerant full text search engine","constraints":["kind=database_engine"],"expected_tools":["meilisearch","typesense"],"expected_ids":["tech:meilisearch","tech:typesense"]}
+{"id":"q-028","task":"graph database with Cypher queries","constraints":["kind=database_engine"],"expected_tools":["neo4j","memgraph"],"expected_ids":["tech:neo4j","tech:memgraph"]}
+{"id":"q-029","task":"columnar analytics database for OLAP","constraints":["kind=database_engine"],"expected_tools":["clickhouse"],"expected_ids":["tech:clickhouse"]}
+{"id":"q-030","task":"embedded analytical SQL database for local files","constraints":["kind=database_engine"],"expected_tools":["duckdb"],"expected_ids":["tech:duckdb"]}
+{"id":"q-031","task":"container orchestration for clusters","constraints":["kind=developer_tool"],"expected_tools":["kubernetes"],"expected_ids":["tech:kubernetes"]}
+{"id":"q-032","task":"container runtime and image build tooling","constraints":["kind=developer_tool"],"expected_tools":["docker"],"expected_ids":["tech:docker"]}
+{"id":"q-033","task":"infrastructure as code provisioning OpenTofu","constraints":["kind=developer_tool"],"expected_tools":["opentofu"],"expected_ids":["tech:opentofu"]}
+{"id":"q-034","task":"CI CD workflow automation on GitHub","constraints":[],"expected_tools":["github-actions"],"expected_ids":["tech:github-actions"]}
+{"id":"q-035","task":"secret scanning in git history","constraints":["kind=developer_tool"],"expected_tools":["gitleaks"],"expected_ids":["tech:gitleaks"]}
+{"id":"q-036","task":"container and dependency vulnerability scanner","constraints":["kind=developer_tool"],"expected_tools":["trivy","osv-scanner"],"expected_ids":["tech:trivy","tech:osv-scanner"]}
+{"id":"q-037","task":"static analysis security patterns in source code","constraints":["kind=developer_tool"],"expected_tools":["semgrep"],"expected_ids":["tech:semgrep"]}
+{"id":"q-038","task":"desktop app framework with web UI and small binaries","constraints":["kind=framework"],"expected_tools":["tauri","electron"],"expected_ids":["tech:tauri","tech:electron"]}
+{"id":"q-039","task":"cross platform mobile app framework TypeScript","constraints":["kind=framework"],"expected_tools":["expo","flutter"],"expected_ids":["tech:expo","tech:flutter"]}
+{"id":"q-040","task":"LLM model provider API for Claude models","constraints":[],"expected_tools":["anthropic-api"],"expected_ids":["tech:anthropic-api"]}
+{"id":"q-041","task":"TypeScript SDK for LLM streaming and tool calls","constraints":["kind=library"],"expected_tools":["vercel-ai-sdk"],"expected_ids":["tech:vercel-ai-sdk"]}
+{"id":"q-042","task":"agent framework for stateful LLM workflows in Python","constraints":["kind=framework"],"expected_tools":["langgraph","pydantic-ai"],"expected_ids":["tech:langgraph","tech:pydantic-ai"]}
+{"id":"q-043","task":"self hosted LLM inference server GPU","constraints":[],"expected_tools":["vllm","ollama"],"expected_ids":["tech:vllm","tech:ollama"]}
+{"id":"q-044","task":"durable workflow orchestration for background jobs","constraints":["kind=framework"],"expected_tools":["temporal"],"expected_ids":["tech:temporal"]}
+{"id":"q-045","task":"type safe API layer without REST schemas","constraints":["kind=library"],"expected_tools":["trpc"],"expected_ids":["tech:trpc"]}
+{"id":"q-046","task":"utility first CSS framework for responsive UI","constraints":["kind=library"],"expected_tools":["tailwindcss"],"expected_ids":["tech:tailwindcss"]}
+{"id":"q-047","task":"minimal React state management store","constraints":["kind=library"],"expected_tools":["zustand"],"expected_ids":["tech:zustand"]}
+{"id":"q-048","task":"drop in authentication UI and user management","constraints":[],"expected_tools":["clerk","better-auth"],"expected_ids":["tech:clerk","tech:better-auth"]}
+{"id":"q-049","task":"MCP server for semantic code navigation and symbols","constraints":["kind=mcp_server"],"expected_tools":["oraios-serena"],"expected_ids":["mcp:oraios-serena"]}
+{"id":"q-050","task":"MCP server for versioned library documentation","constraints":["kind=mcp_server"],"expected_tools":["upstash-context7"],"expected_ids":["mcp:upstash-context7"]}
+{"id":"q-051","task":"sandbox for running agent generated code safely","constraints":["kind=cloud_service"],"expected_tools":["e2b"],"expected_ids":["tech:e2b"]}
+{"id":"q-052","task":"fine tuning training toolkit for open models","constraints":[],"expected_tools":["unsloth","axolotl"],"expected_ids":["tech:unsloth","tech:axolotl"]}
+{"id":"q-053","task":"GPU accelerated terminal emulator","constraints":["kind=developer_tool"],"expected_tools":["ghostty"],"expected_ids":["tech:ghostty"]}
+{"id":"q-054","task":"fast recursive code search command line","constraints":["kind=developer_tool"],"expected_tools":["ripgrep"],"expected_ids":["tech:ripgrep"]}
+{"id":"q-055","task":"documentation site framework with search","constraints":["kind=framework"],"expected_tools":["astro-starlight"],"expected_ids":["tech:astro-starlight"]}
+{"id":"q-056","task":"application security verification standard checklist","constraints":[],"expected_tools":["owasp-asvs"],"expected_ids":["resource:owasp-asvs"]}
+{"id":"q-057","task":"MCP specification protocol for tool servers","constraints":[],"expected_tools":["mcp-specification"],"expected_ids":["resource:mcp-specification"]}
+{"id":"q-058","task":"AGENTS.md convention for coding agent instructions","constraints":[],"expected_tools":["agents-md"],"expected_ids":["resource:agents-md"]}
+{"id":"q-059","task":"code review conventions and pull request workflow CLI","constraints":["kind=developer_tool"],"expected_tools":["gh-cli"],"expected_ids":["tech:gh-cli"]}
+{"id":"q-060","task":"open weight coding model self hosted","constraints":[],"expected_tools":["qwen","deepseek"],"expected_ids":["tech:qwen","tech:deepseek"]}
