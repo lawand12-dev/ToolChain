@@ -30,6 +30,8 @@ export type { SelectedStack, StackRejection, UpgradePlan } from "./decide.js";
 export { buildUpgradePlan, selectStack } from "./decide.js";
 export { recordEdges } from "./edges.js";
 export { filterResources } from "./filter.js";
+export type { GraphConflict, GraphEdge, GraphHealth } from "./graph-health.js";
+export { conflictsFor, graphHealth } from "./graph-health.js";
 export type {
   EntityMatchKind,
   EntityResolutionCandidate,

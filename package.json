@@ -38,7 +38,8 @@
     "prepare": "husky || true",
     "report:tokens": "npx tsx scripts/token-report.ts",
     "report:coverage": "npx tsx scripts/coverage-report.ts",
-    "eval:retrieval": "npx tsx scripts/eval-retrieval.ts"
+    "eval:retrieval": "npx tsx scripts/eval-retrieval.ts",
+    "report:graph": "npx tsx scripts/report-graph.ts"
   },
   "lint-staged": {
     "*": "biome check --write ."

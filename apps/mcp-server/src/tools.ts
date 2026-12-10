@@ -5,6 +5,7 @@ import {
   buildUpgradePlan,
   checkVersionStatus,
   compareResources,
+  conflictsFor,
   findDependencyPath,
   prepareProjectBlueprint,
   recordEdges,
@@ -497,12 +498,15 @@ export function getCompatibilityTool(
     edges = edges.filter((edge) => allowed.has(edge.relation));
   }
 
+  const conflicts = conflictsFor(source.records, canonicalId);
+
   return {
     found: true as const,
     id: canonicalId,
     resolved_from: redirectedFrom,
     latest_stable: rec.versions?.latest_stable ?? null,
     edges,
+    ...(conflicts.length > 0 ? { conflicts } : {}),
   };
 }
 
