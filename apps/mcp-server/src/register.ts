@@ -11,6 +11,7 @@ import { type McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/serv
 import { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES } from "@toolchain/catalog-core";
 import { canonicalJson } from "@toolchain/catalog-schema/security";
 import { z } from "zod";
+import { renderErrorPayload, renderPayload } from "./format";
 import type { CatalogSource } from "./source";
 import {
   auditProjectManifestTool,
@@ -75,8 +76,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = listTaxonomyTool(source, args.category);
       return {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
-        structuredContent: out,
+        ...renderPayload(out),
       };
     },
   );
@@ -114,8 +114,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         limit: args.limit,
       });
       return {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
-        structuredContent: out,
+        ...renderPayload(out),
       };
     },
   );
@@ -144,9 +143,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         installedVersion: args.installed_version,
       });
       return {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
-        structuredContent: out,
-        isError: out.found === false,
+        ...(out.found === false ? renderErrorPayload(out) : renderPayload(out)),
       };
     },
   );
@@ -167,8 +164,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = compareResourcesTool(source, args.ids, args.dimensions);
       return {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
-        structuredContent: out,
+        ...renderPayload(out),
       };
     },
   );
@@ -214,9 +210,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         impactEvent: args.impact_event,
       });
       return {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
-        structuredContent: out,
-        isError: out.found === false,
+        ...(out.found === false ? renderErrorPayload(out) : renderPayload(out)),
       };
     },
   );
@@ -236,9 +230,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = getCollectionTool(source, args.slug);
       return {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
-        structuredContent: out,
-        isError: "found" in out && out.found === false,
+        ...("found" in out && out.found === false ? renderErrorPayload(out) : renderPayload(out)),
       };
     },
   );
@@ -266,8 +258,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = prepareProjectBlueprintTool(source, args);
       return {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
-        structuredContent: out,
+        ...renderPayload(out),
       };
     },
   );
@@ -288,9 +279,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = getPlaybookTool(source, { slug: args.slug, query: args.query });
       return {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
-        structuredContent: out,
-        isError: "found" in out && out.found === false,
+        ...("found" in out && out.found === false ? renderErrorPayload(out) : renderPayload(out)),
       };
     },
   );
@@ -310,8 +299,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     async (args) => {
       const out = resolveEntityTool(source, args.query);
       return {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
-        structuredContent: out,
+        ...renderPayload(out),
       };
     },
   );
@@ -341,8 +329,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         },
       ]);
       return {
-        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
-        structuredContent: out,
+        ...renderPayload(out),
       };
     },
   );
