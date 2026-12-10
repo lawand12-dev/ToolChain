@@ -58,10 +58,16 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       }),
     );
     const json = (await res.json()) as {
-      result?: { serverInfo?: { name: string; version: string } };
+      result?: {
+        instructions?: string;
+        serverInfo?: { name: string; version: string; title?: string; websiteUrl?: string };
+      };
     };
     expect(json.result?.serverInfo?.name).toBe("toolchain-catalog");
     expect(json.result?.serverInfo?.version).toBe(pkg.version);
+    expect(json.result?.serverInfo?.title).toBe("ToolChain Engineering Catalog");
+    expect(json.result?.serverInfo?.websiteUrl).toBe("https://toolchain.run");
+    expect(json.result?.instructions).toContain("Read-only engineering catalog");
   });
 
   it("keeps the tools/list payload inside its context budget", async () => {

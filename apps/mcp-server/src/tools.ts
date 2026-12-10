@@ -29,6 +29,12 @@ export type SearchArgs = {
   tags?: string[];
   licenseSpdx?: string;
   compatibleWith?: string;
+  language?: string;
+  platform?: string;
+  pricingModel?: string;
+  openSource?: boolean;
+  selfHostable?: boolean;
+  lifecycle?: string[];
   limit?: number;
   offset?: number;
 };
@@ -202,6 +208,12 @@ export function searchResources(source: CatalogSource, args: SearchArgs) {
     tags: args.tags,
     licenseSpdx: args.licenseSpdx,
     compatibleWith: args.compatibleWith,
+    language: args.language,
+    platform: args.platform,
+    pricingModel: args.pricingModel,
+    openSource: args.openSource,
+    selfHostable: args.selfHostable,
+    lifecycle: args.lifecycle as never,
     limit: offset + limit,
   });
   return buildSearchPayload(result, { offset, limit });

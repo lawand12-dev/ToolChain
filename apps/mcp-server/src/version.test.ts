@@ -10,6 +10,7 @@ describe("server identity", () => {
   });
 
   it("uses the shared identity in the stdio server info", () => {
-    expect(SERVER_INFO).toEqual({ name: SERVER_NAME, version: SERVER_VERSION });
+    expect(SERVER_INFO.name).toBe(SERVER_NAME);
+    expect(SERVER_INFO.version).toBe(SERVER_VERSION);
   });
 });

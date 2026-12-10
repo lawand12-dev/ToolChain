@@ -93,6 +93,12 @@ program
   .option("-t, --tag <tags...>", "Filter by controlled tag(s)")
   .option("--license <spdx>", "Filter by SPDX license identifier")
   .option("--compatible-with <id>", "Filter to resources with a compatibility edge to ID")
+  .option("--language <lang>", "Filter by supported language")
+  .option("--platform <platform>", "Filter by supported platform")
+  .option("--pricing <model>", "Filter by pricing model")
+  .option("--open-source", "Only verified open-source licenses")
+  .option("--self-hostable", "Only self-hostable resources")
+  .option("--lifecycle <status...>", "Filter by lifecycle status")
   .option("-n, --limit <n>", "Max results (1-20)", "8")
   .option("--format <fmt>", "Output format: json | human", "json")
   .action(
@@ -106,6 +112,12 @@ program
         tag?: string[];
         license?: string;
         compatibleWith?: string;
+        language?: string;
+        platform?: string;
+        pricing?: string;
+        openSource?: boolean;
+        selfHostable?: boolean;
+        lifecycle?: string[];
         limit: string;
         format: string;
       },
@@ -120,6 +132,12 @@ program
         tags: opts.tag,
         licenseSpdx: opts.license,
         compatibleWith: opts.compatibleWith,
+        language: opts.language,
+        platform: opts.platform,
+        pricingModel: opts.pricing,
+        openSource: opts.openSource,
+        selfHostable: opts.selfHostable,
+        lifecycle: opts.lifecycle as never,
         limit: Math.min(20, Math.max(1, Number(opts.limit) || 8)),
       });
       if (opts.format === "human") {

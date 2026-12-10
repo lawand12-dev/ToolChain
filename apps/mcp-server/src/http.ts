@@ -18,10 +18,10 @@ import type {
   RedirectsRegistry,
 } from "@toolchain/catalog-schema/types";
 import { registerTools } from "./register";
+import { SERVER_INFO, SERVER_INSTRUCTIONS } from "./server";
 import { loadSkillMarkdown } from "./skill";
 import type { JsonCatalogData } from "./source";
 import { jsonSource } from "./source";
-import { SERVER_NAME, SERVER_VERSION } from "./version";
 
 type CategoriesIndex = {
   taxonomy_version: string;
@@ -116,10 +116,10 @@ export function loadData(): JsonCatalogData {
 }
 
 function buildHttpMcpServer(): McpServer {
-  const server = new McpServer(
-    { name: SERVER_NAME, version: SERVER_VERSION },
-    { capabilities: { tools: {}, resources: {}, prompts: {}, completions: {} } },
-  );
+  const server = new McpServer(SERVER_INFO, {
+    capabilities: { tools: {}, resources: {}, prompts: {}, completions: {} },
+    instructions: SERVER_INSTRUCTIONS,
+  });
   registerTools(server, jsonSource(loadData()));
   return server;
 }
