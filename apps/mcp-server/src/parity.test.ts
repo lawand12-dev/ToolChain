@@ -12,10 +12,12 @@ import {
   getCompatibilityTool,
   getPlaybookTool,
   getResource,
+  getResources,
   listTaxonomyTool,
   prepareProjectBlueprintTool,
   resolveEntityTool,
   searchResources,
+  selectStackTool,
 } from "./tools";
 
 // These tests compare the two real backends. CI builds the artifacts first;
@@ -127,6 +129,79 @@ describe.skipIf(!hasCatalog)("stdio / HTTP payload parity", () => {
       JSON.stringify(
         getCompatibilityTool(stdio, "tech:drizzle-orm", { pathTo: "tech:postgresql" }),
       ),
+    );
+  });
+
+  it("keeps the newer parameters byte-identical across transports", () => {
+    const ids = stdio.records.slice(0, 3).map((record) => record.id);
+    const orm: string = stdio.records.find((record) => record.id === "tech:drizzle-orm")?.id ?? "";
+
+    for (const args of [
+      { query: "sql", limit: 2 },
+      { query: "sql", limit: 2, offset: 2 },
+      { query: "sql", limit: 2, fields: ["id", "name"] },
+    ]) {
+      expect(JSON.stringify(searchResources(http, args)), JSON.stringify(args)).toBe(
+        JSON.stringify(searchResources(stdio, args)),
+      );
+    }
+
+    expect(JSON.stringify(getResources(http, ids))).toBe(JSON.stringify(getResources(stdio, ids)));
+    expect(
+      JSON.stringify(
+        getResources(http, ids, { includeEvidence: true, state: "s-9", detail: "sections" }),
+      ),
+    ).toBe(
+      JSON.stringify(
+        getResources(stdio, ids, { includeEvidence: true, state: "s-9", detail: "sections" }),
+      ),
+    );
+
+    const section = stdio.records[0]?._sections?.[0]?.name;
+    if (section) {
+      expect(
+        JSON.stringify(getResource(http, ids[0] as string, { detail: "section", section })),
+      ).toBe(JSON.stringify(getResource(stdio, ids[0] as string, { detail: "section", section })));
+    }
+
+    expect(JSON.stringify(listTaxonomyTool(http, undefined, "full"))).toBe(
+      JSON.stringify(listTaxonomyTool(stdio, undefined, "full")),
+    );
+
+    const playbook = stdio.playbooks[0]?.slug;
+    if (playbook) {
+      for (const detail of ["summary", "steps", "full"] as const) {
+        expect(JSON.stringify(getPlaybookTool(http, { slug: playbook, detail }))).toBe(
+          JSON.stringify(getPlaybookTool(stdio, { slug: playbook, detail })),
+        );
+      }
+    }
+
+    for (const dimensions of [undefined, ["name", "license.spdx", "pricing.model"]]) {
+      expect(JSON.stringify(compareResourcesTool(http, ids.slice(0, 2), dimensions))).toBe(
+        JSON.stringify(compareResourcesTool(stdio, ids.slice(0, 2), dimensions)),
+      );
+    }
+
+    const stackRequest = {
+      description: "TypeScript service with SQL storage and tests",
+      languages: ["TypeScript"],
+    };
+    for (const detail of ["brief", "full"] as const) {
+      expect(JSON.stringify(selectStackTool(http, stackRequest, { detail }))).toBe(
+        JSON.stringify(selectStackTool(stdio, stackRequest, { detail })),
+      );
+    }
+
+    expect(
+      JSON.stringify(getResource(http, orm, { detail: "summary", installedVersion: "0.40.0" })),
+    ).toBe(
+      JSON.stringify(getResource(stdio, orm, { detail: "summary", installedVersion: "0.40.0" })),
+    );
+
+    const auditInput = [{ dependencies: { "drizzle-orm": "0.40.0" }, ecosystem: "npm" as const }];
+    expect(JSON.stringify(auditProjectManifestTool(http, auditInput, { only: "problems" }))).toBe(
+      JSON.stringify(auditProjectManifestTool(stdio, auditInput, { only: "problems" })),
     );
   });
 });
