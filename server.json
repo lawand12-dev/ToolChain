@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "run.toolchain/catalog",
   "title": "ToolChain Engineering Knowledge & Project Preparation Catalog",
-  "description": "Read-only evidence-first engineering catalog, manifest auditor, and project blueprint server: 112 verified records across 60 subcategories, 6 problem playbooks, 8 version deltas, 13 read-only MCP tools, 3 prompts, and Skills-over-MCP.",
+  "description": "Read-only evidence-first engineering catalog, manifest auditor, and project blueprint server: 112 verified records across 60 subcategories, 9 problem playbooks, 10 version deltas, 14 read-only MCP tools, 3 prompts, and Skills-over-MCP.",
   "repository": {
     "url": "https://github.com/lawand12-dev/ToolChain",
     "source": "github"

@@ -15,7 +15,7 @@ By participating, you agree to follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
 
 ## Development setup
 
-Requirements: Node.js ≥ 22.12 and npm ≥ 10.
+Requirements: Node.js ≥ 22.13 and npm ≥ 10.
 
 ```bash
 git clone https://github.com/lawand12-dev/ToolChain.git

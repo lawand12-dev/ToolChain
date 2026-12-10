@@ -8,7 +8,7 @@
 
 ToolChain is used by coding agents, but payload size was designed for humans
 and browsers. Measured on the shipped catalog (112 records, 9 categories,
-60 subcategories, 1,011 H2 sections, 9 collections, 6 playbooks):
+60 subcategories, 1,011 H2 sections, 9 collections, 9 playbooks):
 
 | Call                      | Before                    | After                     |
 | ------------------------- | ------------------------- | ------------------------- |
@@ -58,7 +58,7 @@ does not help agents; it only costs when fetched.
 - `catalog.version` snapshot hash on every payload.
 - 60-query retrieval eval with a Recall@5 gate and token cost per query.
 
-Current tool surface: 13 MCP tools, 7 URI templates, 3 prompts.
+Current tool surface: 14 MCP tools, 7 URI templates, 3 prompts.
 
 ## Data depth rules
 

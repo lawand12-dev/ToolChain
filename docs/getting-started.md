@@ -4,7 +4,7 @@ Set up ToolChain locally for development, cataloging, self-hosting, or Vercel de
 
 ## Prerequisites
 
-- Node.js 22.12+ (required for built-in `node:sqlite` FTS5 indexing; CI and Vercel run Node.js 26)
+- Node.js 22.13+ (required for built-in `node:sqlite` FTS5 indexing; CI and Vercel run Node.js 26)
 - npm 10+ (npm workspaces)
 
 ## Install and build

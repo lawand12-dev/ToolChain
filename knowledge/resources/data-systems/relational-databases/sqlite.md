@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sqlite"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "SQLite"
 aliases: ["sqlite3"]
@@ -124,7 +124,7 @@ SQLite is an in-process, public-domain ACID SQL database library that reads and 
 
 ## Installation and setup
 ```bash
-# Built directly into Node.js >= 22.5 (node:sqlite) and Python (sqlite3)
+# Built into Node.js: `node:sqlite` exists from 22.5 behind `--experimental-sqlite` and is unflagged from 22.13 and Python (sqlite3)
 sqlite3 catalog.sqlite "SELECT sqlite_version();"
 ```
 

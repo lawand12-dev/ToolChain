@@ -11,7 +11,7 @@ ToolChain deploys to Vercel as a configured monorepo serving the static React ca
   4. Builds the React SPA with Vite (`apps/catalog-web/dist`), plus the stdio MCP and CLI bundles.
 - **Output directory**: `apps/catalog-web/dist`
 - **Install command**: `npm ci --include=dev` installs the exact workspace lockfile, including the compilers and build tools needed by the root build script.
-- **Node.js**: Vercel and CI build on Node.js `26.x`; the repository requires `>=22.12.0` in `package.json` engines so contributors on current LTS releases can build locally.
+- **Node.js**: Vercel and CI build on Node.js `26.x`; the repository requires `>=22.13.0` in `package.json` engines so contributors on current LTS releases can build locally.
 - **Serverless function bundling**:
   `apps/mcp-server` bundles `apps/mcp-server/src/http.ts` into a self-contained native ESM bundle (`api/_mcp-bundle.mjs`, ~28 KB) re-exported by `api/mcp.mjs`, so Vercel Functions never fail resolving monorepo TypeScript workspace packages. `functions["api/mcp.mjs"].includeFiles` packages `generated/catalog.json`, `generated/indexes/**`, and `knowledge/redirects.json` into the Lambda bundle.
 - **Security & caching headers**:

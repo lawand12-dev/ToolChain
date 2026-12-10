@@ -173,6 +173,9 @@ if (existsSync("server.json")) {
       "list_taxonomy",
       "search_resources",
       "get_resource",
+      "get_resources",
+      "select_stack",
+      "upgrade_plan",
       "compare_resources",
       "get_compatibility",
       "get_collection",
@@ -180,6 +183,7 @@ if (existsSync("server.json")) {
       "get_playbook",
       "resolve_entity",
       "audit_project_manifest",
+      "changes_since",
     ],
     prompts: ["audit-stack", "prepare-project", "compare-candidates"],
     resources: [
@@ -189,12 +193,13 @@ if (existsSync("server.json")) {
       "toolchain://collection/{slug}",
       "toolchain://playbook/{slug}",
       "toolchain://skill/catalog-research",
+      "toolchain://contract",
     ],
     skills: [
       {
-        name: "toolchain-catalog-research",
+        name: "catalog-research",
         uri: "toolchain://skill/catalog-research",
-        install: "npx skills add lawand12-dev/ToolChain --skill toolchain-catalog-research",
+        install: "npx skills add lawand12-dev/ToolChain --skill catalog-research",
       },
     ],
   };
