@@ -28,6 +28,28 @@ describe.skipIf(!hasCatalog)("selectStack", () => {
     expect(result.unknowns.length).toBeGreaterThan(0);
   });
 
+  it("flags selected records that have no comparable alternative", () => {
+    const result = selectStack(catalog, collections, {
+      description: "Build a TypeScript SaaS with Postgres, authentication, and billing",
+      languages: ["TypeScript"],
+      constraints: ["open-source-only"],
+    });
+    for (const hit of result.thin_coverage ?? []) {
+      expect(hit.records_in_subcategory).toBe(1);
+      expect(result.selected.some((item) => item.id === hit.id)).toBe(true);
+    }
+    const counts = new Map<string, number>();
+    for (const record of catalog) {
+      if (record.subcategory)
+        counts.set(record.subcategory, (counts.get(record.subcategory) ?? 0) + 1);
+    }
+    const expected = result.selected.filter((item) => {
+      const record = catalog.find((candidate) => candidate.id === item.id);
+      return record?.subcategory ? counts.get(record.subcategory) === 1 : false;
+    });
+    expect((result.thin_coverage ?? []).length).toBe(expected.length);
+  });
+
   it("defaults to a brief answer and expands on request", () => {
     const request = {
       description: "Build a TypeScript SaaS with Postgres, authentication, and billing",

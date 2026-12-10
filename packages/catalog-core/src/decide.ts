@@ -21,6 +21,7 @@ export type StackRejection = {
 };
 
 export type SelectedStack = {
+  thin_coverage?: { id: string; subcategory: string | null; records_in_subcategory: number }[];
   selected: {
     layer: string;
     label?: string;
@@ -147,6 +148,22 @@ export function selectStack(
 
   const unknownCap = detail === "brief" ? 5 : 8;
 
+  const subcategoryCounts = new Map<string, number>();
+  for (const record of records) {
+    if (record.subcategory) {
+      subcategoryCounts.set(
+        record.subcategory,
+        (subcategoryCounts.get(record.subcategory) ?? 0) + 1,
+      );
+    }
+  }
+  const thin = selected.flatMap((item) => {
+    const record = records.find((candidate) => candidate.id === item.id);
+    const subcategory = record?.subcategory ?? null;
+    const count = subcategory ? (subcategoryCounts.get(subcategory) ?? 1) : 1;
+    return count > 1 ? [] : [{ id: item.id, subcategory, records_in_subcategory: count }];
+  });
+
   return {
     selected,
     rejected,
@@ -154,6 +171,7 @@ export function selectStack(
     unresolved,
     matched_collections: blueprint.matched_collections.map((collection) => collection.slug),
     security,
+    ...(thin.length > 0 ? { thin_coverage: thin } : {}),
     unknowns: unknowns.slice(0, unknownCap),
     ...(unknowns.length > unknownCap ? { unknowns_omitted: unknowns.length - unknownCap } : {}),
     note: "Deterministic selection for the stated constraints, not a universal winner. Review trade-offs and unknowns before installing.",
