@@ -402,25 +402,33 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     {
       title: "Audit project manifest",
       description:
-        "Deterministic audit of package.json, pyproject.toml, Cargo.toml, go.mod content, or a dependencies map: resolves packages against verified catalog records, flags EOL/maintenance majors, SemVer range mismatches, copyleft licenses, stack conflicts, matching playbooks, and emits CycloneDX 1.6 SBOM components.",
+        "Deterministic audit of package.json, pyproject.toml, Cargo.toml, go.mod content, or a dependencies map: resolves packages against verified records, then flags EOL/maintenance majors, SemVer mismatches, copyleft licenses, conflicts, and matching playbooks. Use only='problems' to drop the SBOM and resolved list.",
       inputSchema: {
         filename: z.string().optional(),
         content: z.string().optional(),
         dependencies: z.record(z.string(), z.string()).optional(),
         ecosystem: z.enum(["npm", "pypi", "cargo", "golang", "unknown"]).optional(),
+        only: z
+          .enum(["all", "problems"])
+          .optional()
+          .describe("problems omits the SBOM and resolved dependency list"),
       },
       annotations: READ_ONLY_ANNOTATIONS,
       _meta: MCP_CACHE_HINTS,
     },
     async (args) => {
-      const out = auditProjectManifestTool(source, [
-        {
-          filename: args.filename,
-          content: args.content,
-          dependencies: args.dependencies,
-          ecosystem: args.ecosystem,
-        },
-      ]);
+      const out = auditProjectManifestTool(
+        source,
+        [
+          {
+            filename: args.filename,
+            content: args.content,
+            dependencies: args.dependencies,
+            ecosystem: args.ecosystem,
+          },
+        ],
+        { only: args.only },
+      );
       return {
         ...renderPayload(withTokenEstimate(out)),
       };

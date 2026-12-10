@@ -492,7 +492,32 @@ export function resolveEntityTool(source: CatalogSource, query: string) {
   return res;
 }
 
-/** Audit project manifest content or a dependency map for EOL versions, licenses, conflicts, and playbooks. */
-export function auditProjectManifestTool(source: CatalogSource, inputs: ManifestInput[]) {
-  return auditProjectManifests(source.records, source.playbooks, inputs);
+/**
+ * Audit project manifest content or a dependency map for EOL versions,
+ * licenses, conflicts, and playbooks.
+ *
+ * `only: "problems"` returns the actionable subset and drops the full resolved
+ * dependency list and SBOM, which dominate the payload and rarely matter to an
+ * agent that only needs to fix failures.
+ */
+export function auditProjectManifestTool(
+  source: CatalogSource,
+  inputs: ManifestInput[],
+  opts: { only?: "all" | "problems" } = {},
+) {
+  const report = auditProjectManifests(source.records, source.playbooks, inputs);
+  if (opts.only !== "problems") return report;
+  return {
+    schema_version: report.schema_version,
+    audited_at: report.audited_at,
+    summary: report.summary,
+    findings: {
+      eol_or_outdated: report.eol_or_outdated,
+      license_alerts: report.license_alerts,
+      stack_conflicts: report.stack_conflicts,
+      unresolved_packages: report.unresolved_packages,
+      recommended_playbooks: report.recommended_playbooks,
+    },
+    omitted: ["resolved_dependencies", "cyclonedx_bom"],
+  };
 }
