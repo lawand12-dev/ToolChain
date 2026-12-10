@@ -17,6 +17,12 @@ and browsers. Measured on the shipped catalog (112 records, 9 categories,
 | `impact` full / `--brief` | 41.8 KB (~10k tok)        | 2.9 KB (~730 tok)         |
 | MCP search cards          | pretty JSON               | compact, field projection |
 | MCP audit                 | full SBOM + resolved list | `only: "problems"`        |
+| MCP `tools/list`          | 11.7 KB (~2.9k tok)       | 7.8 KB (~1.9k tok)        |
+| MCP `compare_resources`   | 21.2 KB (~5.3k tok)       | 1.9 KB (~490 tok)         |
+| MCP `list_taxonomy`       | 6.3 KB (~1.6k tok)        | 2.1 KB (~525 tok)         |
+| MCP `get_playbook` one    | 6.8 KB (~1.7k tok)        | 1.4 KB (~350 tok)         |
+| MCP `select_stack`        | 12.2 KB (~3.1k tok)       | 7.5 KB (~1.9k tok)        |
+| Ten representative calls  | ~17.4k tok                | ~9.3k tok                 |
 
 Pretty-printing alone cost +41% on the same payload. Prose is 44% of catalog
 bytes (`_sections` 23%, `_body` 21%) while the decision card is ~5%. More prose
@@ -49,6 +55,8 @@ does not help agents; it only costs when fetched.
 - `audit_project_manifest` `only: "problems"`.
 - CLI list summaries, `--compact`, `impact --brief`, `catalog init --agent`.
 - `report:tokens` and `report:coverage` scripts.
+- `catalog.version` snapshot hash on every payload.
+- 60-query retrieval eval with a Recall@5 gate and token cost per query.
 
 Current tool surface: 13 MCP tools, 7 URI templates, 3 prompts.
 
@@ -85,5 +93,6 @@ entries in already-rich categories.
 
 - `npm run report:tokens` prints representative payload sizes.
 - `npm run report:coverage` prints subcategory buckets and edge counts.
+- `npm run eval:retrieval` gates Recall@5 over 60 queries and reports tokens.
 - Parity tests keep stdio and HTTP payloads byte-identical.
 - Contract counts are asserted in `packages/catalog-core/src/mcp-contract.test.ts`.

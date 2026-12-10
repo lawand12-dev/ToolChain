@@ -12,17 +12,25 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - Agent contract resource (`toolchain://contract`): one-read routing table, token budgets, recovery codes, and safety rules
 - Batch `get_resources` tool for up to 10 IDs, plus `select_stack` (deterministic stack choice with rejections and unknowns) and `upgrade_plan` (ordered steps, tracked breaking changes, edges to re-check)
 - Per-call `max_tokens` budget (500-20000) with `truncated` and `dropped` counts; arrays keep at least one item
+- `catalog.version` snapshot hash on every successful payload and JSON resource, so agents can skip re-fetches
+- `compare_resources` returns an `identity` + `dimensions` + `matrix` payload (21.2 KB to 1.9 KB) instead of full records
+- Progressive depth for `get_playbook` (summary, steps, full) and `select_stack` (brief, full)
+- `list_taxonomy` returns slugs and counts by default, with labels behind `detail: "full"`
+- Subcategory coverage in summaries and comparisons, so a single-record subcategory is not mistaken for a choice
 - Cursor pagination (`meta.next_cursor`), `fields` projection, and per-payload `tokens_est` on MCP results
 - `detail: "sections"` section index with one-line hints, so agents pick a section before fetching it
 - Deduped evidence maps and opaque `state` echo for stateless continuity
 - Structured recovery: `error_code`, `did_you_mean`, and exact `next_actions` on unknown resources and sections
 - CLI `init --agent` presets (Claude, Cursor, Codex, OpenCode, generic), global `--compact`, `impact --brief`, and summary cards for `playbooks` / `collections`
 - `npm run report:tokens` and `npm run report:coverage` measurement scripts
+- `npm run eval:retrieval` over 60 golden queries, gating Recall@5 (0.992) and reporting tokens per query
 - RFC 0002 documenting the serving contract, data-depth rules, and the 20 single-record subcategories
 
 ### Changed
 
 - MCP text payloads are compact JSON and summaries drop null links and repeated evidence arrays
+- Tool definitions drop from 11.7 KB to 7.8 KB: one-clause descriptions, no repeated titles or cache hints
+- `get_playbook` one playbook drops from 6.8 KB to 1.4 KB by default; `select_stack` from 12.2 KB to 7.5 KB
 - `audit_project_manifest` accepts `only: "problems"` to omit the SBOM and resolved dependency list
 - CLI list payloads: playbooks 44.3 KB to 3.4 KB, collections 22.3 KB to 3.0 KB, impact 41.8 KB to 2.9 KB with `--brief`
 
