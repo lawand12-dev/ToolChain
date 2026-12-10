@@ -9,6 +9,7 @@ import {
   findDependencyPath,
   prepareProjectBlueprint,
   recordEdges,
+  recordFreshness,
   resolveEntity,
   selectStack,
   traverseCompatibilityGraph,
@@ -101,18 +102,22 @@ export function readPath(record: unknown, path: string): unknown {
  * A subcategory with a single record cannot answer "X vs Y"; saying so beats
  * returning one candidate and letting the caller infer a winner.
  */
-export function coverageFor(source: CatalogSource, id: string) {
+export function coverageFor(source: CatalogSource, id: string, asOf?: string) {
   const record = source.records.find((candidate) => candidate.id === id);
   const subcategory = record?.subcategory ?? null;
   const siblings = subcategory
     ? source.records.filter((candidate) => candidate.subcategory === subcategory).length
     : 0;
+  const freshness = record
+    ? recordFreshness(record, asOf ?? new Date().toISOString().slice(0, 10))
+    : null;
   return {
     subcategory,
     records_in_subcategory: siblings,
     comparable: siblings > 1,
     last_verified_at:
       record?.verification?.last_verified_at ?? record?.lifecycle.checked_at ?? null,
+    ...(freshness ? { freshness } : {}),
   };
 }
 
