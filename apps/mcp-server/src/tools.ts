@@ -37,6 +37,37 @@ export type GetResourceOpts = {
   installedVersion?: string;
 };
 
+/** Drop null/undefined keys so payloads carry only signal. */
+function dropNulls(input: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(input).filter(([, value]) => value !== null && value !== undefined),
+  );
+}
+
+/** Statements plus the deduped evidence IDs behind them. */
+function leanFit(
+  source:
+    | {
+        use_when?: { statement: string; evidence_ids: string[] }[];
+        avoid_when?: { statement: string; evidence_ids: string[] }[];
+        tradeoffs?: { statement: string; evidence_ids: string[] }[];
+      }
+    | undefined,
+) {
+  const useWhen = source?.use_when ?? [];
+  const avoidWhen = source?.avoid_when ?? [];
+  const tradeoffs = source?.tradeoffs ?? [];
+  const evidenceIds = [
+    ...new Set([...useWhen, ...avoidWhen, ...tradeoffs].flatMap((item) => item.evidence_ids ?? [])),
+  ];
+  return {
+    use_when: useWhen.map((item) => item.statement),
+    avoid_when: avoidWhen.map((item) => item.statement),
+    tradeoffs: tradeoffs.map((item) => item.statement),
+    evidence_ids: evidenceIds,
+  };
+}
+
 /** Deduped evidence references for the given records, keyed by evidence ID. */
 export function evidenceRefs(source: CatalogSource, ids: string[]) {
   const refs: Record<string, { claim: string; source_url: string; observed_at: string }> = {};
@@ -223,16 +254,12 @@ export function getResource(
       pricing: rec.pricing ?? null,
       platforms: rec.profile?.platforms ?? [],
       languages: rec.profile?.languages ?? [],
-      fit: rec.fit ?? {
-        use_when: rec.profile?.use_when ?? [],
-        avoid_when: rec.profile?.avoid_when ?? [],
-        tradeoffs: rec.profile?.tradeoffs ?? [],
-      },
-      security: rec.security ?? null,
+      fit: leanFit(rec.fit ?? rec.profile),
+      security: rec.security ? dropNulls(rec.security as Record<string, unknown>) : null,
       evidence_ids: (rec.evidence ?? []).map((item) => item.id),
       unknowns: rec.unknowns ?? rec.profile?.unknowns ?? [],
       available_sections: availableSections,
-      links: rec.links,
+      links: dropNulls(rec.links as Record<string, unknown>),
     };
   }
 

@@ -2,7 +2,7 @@
 /** `catalog` CLI v2.0.0. Reads the generated SQLite snapshot; never executes cataloged code. */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import type { ChangeEventKind, ManifestInput } from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
@@ -37,6 +37,7 @@ import pkg from "../package.json";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, saveChoice } from "./choices";
 import { summarizeCollection, summarizePlaybook } from "./commands";
+import { type AgentTarget, agentInstall } from "./init";
 
 function resolveDbPath(): string {
   if (process.env["CATALOG_DB"]) return process.env["CATALOG_DB"];
@@ -550,6 +551,44 @@ program
     out(
       "Run `npm run dev --workspace=@toolchain/catalog-web` or `npm run serve --workspace=@toolchain/catalog-web`.",
     );
+  });
+
+program
+  .command("init")
+  .description("Print or write the MCP server config and skill for an agent client")
+  .option(
+    "--agent <agent>",
+    "Agent target: claude | cursor | codex | opencode | generic",
+    "generic",
+  )
+  .option("--dir <dir>", "Target project directory", ".")
+  .option("--write", "Write the files; without it the payload is printed only")
+  .action((opts: { agent: string; dir: string; write?: boolean }) => {
+    const agents: AgentTarget[] = ["claude", "cursor", "codex", "opencode", "generic"];
+    const agent = opts.agent as AgentTarget;
+    if (!agents.includes(agent)) {
+      process.stderr.write(`unknown agent: ${opts.agent}. Use one of: ${agents.join(", ")}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    const { files, notes } = agentInstall(agent);
+    if (!opts.write) {
+      out(json({ agent, wrote: false, files, notes }));
+      return;
+    }
+    const written: string[] = [];
+    const skipped: string[] = [];
+    for (const file of files) {
+      const target = join(opts.dir, file.path);
+      if (existsSync(target)) {
+        skipped.push(file.path);
+        continue;
+      }
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, file.content, "utf8");
+      written.push(file.path);
+    }
+    out(json({ agent, wrote: true, written, skipped, notes }));
   });
 
 program

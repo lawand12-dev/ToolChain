@@ -35,7 +35,8 @@
     "new-entry": "node scripts/new-entry.js",
     "catalog": "node apps/catalog-cli/dist/index.cjs",
     "commitlint": "commitlint --from HEAD~1 --to HEAD",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "report:tokens": "npx tsx scripts/token-report.ts"
   },
   "lint-staged": {
     "*": "biome check --write ."
