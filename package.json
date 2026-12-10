@@ -36,7 +36,8 @@
     "catalog": "node apps/catalog-cli/dist/index.cjs",
     "commitlint": "commitlint --from HEAD~1 --to HEAD",
     "prepare": "husky || true",
-    "report:tokens": "npx tsx scripts/token-report.ts"
+    "report:tokens": "npx tsx scripts/token-report.ts",
+    "report:coverage": "npx tsx scripts/coverage-report.ts"
   },
   "lint-staged": {
     "*": "biome check --write ."
