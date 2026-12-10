@@ -31,6 +31,7 @@ jobs:
       - run: npx tsx scripts/benchmark-scenarios.ts
       # Ignore only build timestamps; all generated content must match.
       - run: npm run build:catalog
+      - run: npm run check:data
       - run: node scripts/check-generated-drift.mjs
       - run: npm run test:coverage
       - run: node scripts/secret-scan.js

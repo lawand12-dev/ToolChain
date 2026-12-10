@@ -1,0 +1,125 @@
+#!/usr/bin/env node
+/**
+ * Catalog quality gate.
+ *
+ * Schema validation proves shape, not sense. This checks the cross-record
+ * facts a schema cannot: alias collisions, evidence references that point at
+ * nothing, relationships to missing IDs, taxonomy drift, and stale membership.
+ *
+ * Errors fail the run. Warnings are printed and counted.
+ *
+ * Usage: npm run check:data
+ */
+import { existsSync, readFileSync } from "node:fs";
+import type {
+  CatalogRecord,
+  CollectionManifest,
+  PlaybookManifest,
+} from "@toolchain/catalog-schema/types";
+
+type TaxonomyIndex = {
+  categories: { slug: string; subcategories: { slug: string; resource_ids: string[] }[] }[];
+};
+
+const read = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
+
+const records = read<CatalogRecord[]>("generated/catalog.json");
+const taxonomy = read<TaxonomyIndex>("generated/indexes/categories.json");
+const collections = read<CollectionManifest[]>("generated/indexes/collections.json");
+const playbooks = read<PlaybookManifest[]>("generated/indexes/playbooks.json");
+
+const errors: string[] = [];
+const warnings: string[] = [];
+
+const byId = new Map(records.map((record) => [record.id, record]));
+const evidenceIds = (record: CatalogRecord) =>
+  new Set((record.evidence ?? []).map((item) => item.id));
+
+// Aliases are lookup keys: two records claiming one alias makes resolution a coin flip.
+const aliasOwners = new Map<string, string[]>();
+for (const record of records) {
+  for (const alias of [record.id, ...(record.aliases ?? [])]) {
+    const key = alias.trim().toLowerCase();
+    aliasOwners.set(key, [...(aliasOwners.get(key) ?? []), record.id]);
+  }
+}
+for (const [alias, owners] of aliasOwners) {
+  if (new Set(owners).size > 1) {
+    errors.push(`alias collision "${alias}": ${[...new Set(owners)].join(", ")}`);
+  }
+}
+
+const subcategories = new Set(
+  taxonomy.categories.flatMap((category) => category.subcategories.map((sub) => sub.slug)),
+);
+const subcategoryCount = new Map<string, number>();
+for (const record of records) {
+  if (record.subcategory) {
+    subcategoryCount.set(record.subcategory, (subcategoryCount.get(record.subcategory) ?? 0) + 1);
+    if (!subcategories.has(record.subcategory)) {
+      errors.push(`${record.id}: unknown subcategory "${record.subcategory}"`);
+    }
+  }
+
+  const known = evidenceIds(record);
+  const referenced = [
+    ...(record.fit?.use_when ?? []),
+    ...(record.fit?.avoid_when ?? []),
+    ...(record.fit?.tradeoffs ?? []),
+    ...(record.profile?.capabilities ?? []),
+  ].flatMap((item) => item.evidence_ids ?? []);
+  for (const edge of record.relationships ?? []) {
+    referenced.push(...(edge.evidence_ids ?? []));
+    if (!byId.has(edge.target_id)) {
+      errors.push(`${record.id}: relationship target missing "${edge.target_id}"`);
+    }
+  }
+  for (const id of new Set(referenced)) {
+    if (!known.has(id)) errors.push(`${record.id}: referenced evidence "${id}" not in record`);
+  }
+  for (const item of record.evidence ?? []) {
+    if (!/^https?:\/\//.test(item.source_url)) {
+      errors.push(`${record.id}: evidence ${item.id} has non-HTTP source "${item.source_url}"`);
+    }
+  }
+  const interval = record.verification?.review_interval_days;
+  if (interval !== undefined && (interval < 30 || interval > 365)) {
+    errors.push(`${record.id}: review interval ${interval} outside 30-365`);
+  }
+  if ((record.relationships ?? []).length === 0) warnings.push(`${record.id}: no relationships`);
+  if (record.subcategory && subcategoryCount.get(record.subcategory) === 1) {
+    warnings.push(`${record.id}: sole record in "${record.subcategory}"`);
+  }
+}
+
+for (const collection of collections) {
+  for (const member of collection.members) {
+    if (!byId.has(member.id)) {
+      errors.push(`collection ${collection.slug}: member missing "${member.id}"`);
+    }
+  }
+}
+for (const playbook of playbooks) {
+  for (const id of playbook.related_resource_ids ?? []) {
+    if (!byId.has(id)) errors.push(`playbook ${playbook.slug}: related resource missing "${id}"`);
+  }
+}
+
+if (existsSync("evals/queries.jsonl")) {
+  for (const line of readFileSync("evals/queries.jsonl", "utf8").split("\n")) {
+    if (!line.trim()) continue;
+    const query = JSON.parse(line) as { id: string; expected_ids?: string[] };
+    for (const id of query.expected_ids ?? []) {
+      if (!byId.has(id)) errors.push(`eval ${query.id}: expected ID missing "${id}"`);
+    }
+  }
+}
+
+process.stdout.write(`records ${records.length}, aliases ${aliasOwners.size}\n`);
+process.stdout.write(`errors   ${errors.length}\n`);
+for (const error of errors) process.stdout.write(`  ERROR ${error}\n`);
+process.stdout.write(`warnings ${warnings.length}\n`);
+for (const warning of warnings.slice(0, 10)) process.stdout.write(`  warn  ${warning}\n`);
+if (warnings.length > 10) process.stdout.write(`  ... ${warnings.length - 10} more\n`);
+
+if (errors.length > 0) process.exitCode = 1;
