@@ -31,6 +31,21 @@ type Query = {
   expected_ids?: string[];
 };
 
+type Judgment = {
+  query_id: string;
+  agent: string;
+  run_id: string;
+  judgment: string;
+  unknowns_preserved: boolean;
+};
+const judgments: Judgment[] = existsSync("evals/judgments.jsonl")
+  ? readFileSync("evals/judgments.jsonl", "utf8")
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line) as Judgment)
+  : [];
+const judgmentFor = new Map(judgments.map((item) => [item.query_id, item]));
+
 const queries: Query[] = readFileSync(QUERIES, "utf8")
   .split("\n")
   .filter(Boolean)
@@ -91,47 +106,58 @@ for (const query of queries) {
   if (missingIds.length > 0) stale.push({ id: query.id, missing: missingIds });
 
   const expected = query.expected_tools;
-  const rank = returned.findIndex(
-    (id) =>
-      query.expected_ids?.includes(id) ||
-      expected.some((name) => {
-        const record = source.records.find((candidate) => candidate.id === id);
-        return record ? matchName(record, name) : false;
-      }),
-  );
+  const expectedIds = query.expected_ids ?? [];
+  // Canonical IDs are the contract; tool-name matching only serves legacy rows.
+  const matches = (id: string): boolean => {
+    if (expectedIds.length > 0) return expectedIds.includes(id);
+    const record = source.records.find((candidate) => candidate.id === id);
+    return record ? expected.some((name) => matchName(record, name)) : false;
+  };
+  const rank = returned.findIndex(matches);
   const rankAt = rank === -1 ? null : rank + 1;
 
-  if (expected.length > 0 || (query.expected_ids ?? []).length > 0) {
+  if (expected.length > 0 || expectedIds.length > 0) {
     counted++;
-    const hits = expected.length
-      ? expected.filter((name) =>
-          returned.some((id) => {
-            const record = source.records.find((candidate) => candidate.id === id);
-            return record ? matchName(record, name) : false;
-          }),
-        ).length
-      : (query.expected_ids ?? []).filter((id) => returned.includes(id)).length;
-    const total = expected.length || (query.expected_ids ?? []).length;
+    const total = expectedIds.length > 0 ? expectedIds.length : expected.length;
+    const hits =
+      expectedIds.length > 0
+        ? expectedIds.filter((id) => returned.includes(id)).length
+        : expected.filter((name) =>
+            returned.some((id) => {
+              const record = source.records.find((candidate) => candidate.id === id);
+              return record ? matchName(record, name) : false;
+            }),
+          ).length;
     recallSum += hits / total;
     mrrSum += rankAt === null ? 0 : 1 / rankAt;
-    if (rankAt === null) misses.push({ id: query.id, returned, expected });
+    if (rankAt === null)
+      misses.push({
+        id: query.id,
+        returned,
+        expected: expectedIds.length ? expectedIds : expected,
+      });
   }
 
   let cost = tokens(result);
+  let unknownsExposed = false;
   if (rankAt !== null) {
     const id = returned[rank - 1] ?? "";
-    cost += tokens(getResource(source, id, { detail: "summary" }));
+    const summary = getResource(source, id, { detail: "summary" });
+    cost += tokens(summary);
+    unknownsExposed = "unknowns" in summary && Array.isArray(summary.unknowns);
   }
   costs.push(cost);
+  const judgment = judgmentFor.get(query.id);
 
   detail.push({
     id: query.id,
     returned,
     expected,
-    expected_ids: query.expected_ids ?? [],
+    expected_ids: expectedIds,
     rank: rankAt,
     tokens_est: cost,
-    unknowns_preserved: true,
+    unknowns_exposed: unknownsExposed,
+    judgment: judgment ? { judgment: judgment.judgment, run_id: judgment.run_id } : null,
   });
 }
 
@@ -149,6 +175,7 @@ const summary = {
   run_id: runId,
   queries: queries.length,
   with_expectations: counted,
+  judged: judgments.length,
   recall_at_5: recall === null ? null : +recall.toFixed(3),
   mrr: mrr === null ? null : +mrr.toFixed(3),
   tokens_per_query_avg: average,
