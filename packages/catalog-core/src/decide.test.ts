@@ -27,6 +27,23 @@ describe.skipIf(!hasCatalog)("selectStack", () => {
     expect(result.note).toContain("not a universal winner");
     expect(result.unknowns.length).toBeGreaterThan(0);
   });
+
+  it("defaults to a brief answer and expands on request", () => {
+    const request = {
+      description: "Build a TypeScript SaaS with Postgres, authentication, and billing",
+      languages: ["TypeScript"],
+      constraints: ["open-source-only"],
+    };
+    const brief = selectStack(catalog, collections, request);
+    const full = selectStack(catalog, collections, request, { detail: "full" });
+    expect(brief.rejected.length).toBeLessThanOrEqual(full.rejected.length);
+    expect(brief.unknowns.length).toBeLessThanOrEqual(5);
+    expect(brief.security.length).toBeLessThanOrEqual(full.security.length);
+    expect(brief.selected.map((item) => item.id)).toEqual(full.selected.map((item) => item.id));
+    expect(brief.selected[0]?.label).toBeUndefined();
+    expect(full.selected[0]?.label).toBeTruthy();
+    expect(JSON.stringify(brief).length).toBeLessThan(JSON.stringify(full).length);
+  });
 });
 
 describe.skipIf(!hasCatalog)("buildUpgradePlan", () => {

@@ -23,7 +23,7 @@ export type StackRejection = {
 export type SelectedStack = {
   selected: {
     layer: string;
-    label: string;
+    label?: string;
     id: string;
     name: string;
     latest_stable: string | null;
@@ -33,6 +33,7 @@ export type SelectedStack = {
     tradeoff: string | null;
   }[];
   rejected: StackRejection[];
+  rejected_omitted?: number;
   unresolved: { layer: string; reason: string }[];
   matched_collections: string[];
   security: {
@@ -41,15 +42,24 @@ export type SelectedStack = {
     permissions_required: string[];
   }[];
   unknowns: string[];
+  unknowns_omitted?: number;
   note: string;
 };
 
-/** Deterministically pick one candidate per architecture layer. */
+/**
+ * Deterministically pick one candidate per architecture layer.
+ *
+ * `brief` (default) keeps one rejected alternative per layer, only the
+ * permission-bearing security notes for selected tools, and five unknowns.
+ * `full` returns every rejection and unknown the blueprint produced.
+ */
 export function selectStack(
   records: CatalogRecord[],
   collections: CollectionManifest[],
   request: BlueprintRequest,
+  opts: { detail?: "brief" | "full" } = {},
 ): SelectedStack {
+  const detail = opts.detail ?? "brief";
   const blueprint: ProjectBlueprint = prepareProjectBlueprint(records, collections, {
     ...request,
     max_candidates_per_layer: request.max_candidates_per_layer ?? 3,
@@ -60,6 +70,7 @@ export function selectStack(
   const selected: SelectedStack["selected"] = [];
   const rejected: StackRejection[] = [];
   const unresolved: SelectedStack["unresolved"] = [];
+  let rejectedOmitted = 0;
 
   for (const layer of blueprint.layers) {
     const [first, ...rest] = layer.candidates;
@@ -73,7 +84,7 @@ export function selectStack(
     }
     selected.push({
       layer: layer.label,
-      label: layer.purpose,
+      label: detail === "full" ? layer.purpose : undefined,
       id: first.id,
       name: first.name,
       latest_stable: first.latest_stable,
@@ -82,7 +93,9 @@ export function selectStack(
       why_matched: first.why_matched[0] ?? "Matched the stated requirements.",
       tradeoff: first.tradeoffs[0] ?? first.avoid_when[0] ?? null,
     });
-    for (const candidate of rest.slice(0, 2)) {
+    const kept = rest.slice(0, detail === "brief" ? 1 : 2);
+    rejectedOmitted += rest.length - kept.length;
+    for (const candidate of kept) {
       rejected.push({
         layer: layer.label,
         id: candidate.id,
@@ -122,17 +135,27 @@ export function selectStack(
     }
   }
 
-  return {
-    selected,
-    rejected,
-    unresolved,
-    matched_collections: blueprint.matched_collections.map((collection) => collection.slug),
-    security: blueprint.security_and_permissions.map((item) => ({
+  const selectedIds = new Set(selected.map((item) => item.id));
+  const security = blueprint.security_and_permissions
+    .filter((item) => detail === "full" || selectedIds.has(item.resource_id))
+    .map((item) => ({
       resource_id: item.resource_id,
       execution_model: item.execution_model,
       permissions_required: item.permissions_required,
-    })),
-    unknowns: unknowns.slice(0, 8),
+    }))
+    .filter((item) => detail === "full" || item.permissions_required.length > 0);
+
+  const unknownCap = detail === "brief" ? 5 : 8;
+
+  return {
+    selected,
+    rejected,
+    ...(rejectedOmitted > 0 ? { rejected_omitted: rejectedOmitted } : {}),
+    unresolved,
+    matched_collections: blueprint.matched_collections.map((collection) => collection.slug),
+    security,
+    unknowns: unknowns.slice(0, unknownCap),
+    ...(unknowns.length > unknownCap ? { unknowns_omitted: unknowns.length - unknownCap } : {}),
     note: "Deterministic selection for the stated constraints, not a universal winner. Review trade-offs and unknowns before installing.",
   };
 }

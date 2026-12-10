@@ -274,6 +274,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         requirements: z.array(z.string()).optional(),
         constraints: z.array(z.string()).optional(),
         existing_stack: z.array(z.string()).optional(),
+        detail: z.enum(["brief", "full"]).optional(),
         state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
@@ -290,7 +291,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
           constraints: args.constraints,
           existing_stack: args.existing_stack,
         },
-        { state: args.state },
+        { state: args.state, detail: args.detail },
       );
       return { ...finish(out, args.max_tokens) };
     },

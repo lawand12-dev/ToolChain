@@ -551,9 +551,9 @@ export function prepareProjectBlueprintTool(source: CatalogSource, request: Blue
 export function selectStackTool(
   source: CatalogSource,
   request: BlueprintRequest,
-  opts: { state?: string } = {},
+  opts: { state?: string; detail?: "brief" | "full" } = {},
 ) {
-  const out = selectStack(source.records, source.collections, request);
+  const out = selectStack(source.records, source.collections, request, { detail: opts.detail });
   return withState({ ...out }, opts.state);
 }
 
