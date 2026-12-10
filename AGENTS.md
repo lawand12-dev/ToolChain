@@ -1,5 +1,11 @@
 # Agent instructions — ToolChain repository
 
+## Current focus
+
+Website development and updates for `toolchain.run` (`apps/catalog-web`) are
+paused for now. Focus on the MCP servers, CLI, query core, schemas, data, and
+supporting packages unless the task explicitly concerns the website.
+
 ## Mandatory rule: propose a commit after every major change
 
 After every major change — a finished feature, bug fix, refactor, docs update, test addition, or any coherent set of edits — the AI assistant **must**:
