@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+generated
+apps/*/dist
+packages/*/dist
+apps/catalog-web/dist
+site-data
+evals/runs
+*.log
+.DS_Store
