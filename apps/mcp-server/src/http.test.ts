@@ -28,6 +28,18 @@ async function callTool(name: string, args: Record<string, unknown>) {
   return json.result?.structuredContent ?? {};
 }
 
+async function callRaw(name: string, args: Record<string, unknown>) {
+  const res = await POST(rpc("tools/call", { name, arguments: args }));
+  const json = (await res.json()) as {
+    result?: {
+      isError?: boolean;
+      content?: { type: string; text: string }[];
+      structuredContent?: Record<string, unknown>;
+    };
+  };
+  return json.result ?? {};
+}
+
 describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("advertises the package version, 14 tools, prompts, and SHA-256 fingerprint in GET metadata", async () => {
     const meta = (await (await GET()).json()) as {
@@ -65,6 +77,29 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(JSON.parse(text).result.tools).toHaveLength(14);
     // Tool definitions are paid on every session, so they carry a hard budget.
     expect(Buffer.byteLength(text, "utf8")).toBeLessThan(8_800);
+  });
+
+  it("enforces max_tokens and recovers from unknown projection fields", async () => {
+    const id = "tech:postgresql";
+    const full = await callRaw("get_resource", { id, detail: "full" });
+    const capped = await callRaw("get_resource", { id, detail: "full", max_tokens: 500 });
+    const fullText = full.content?.[0]?.text ?? "";
+    const cappedText = capped.content?.[0]?.text ?? "";
+    expect(cappedText.length).toBeLessThan(fullText.length);
+    const cappedJson = JSON.parse(cappedText) as {
+      truncated?: boolean;
+      over_budget?: boolean;
+      tokens_est: number;
+      catalog: { version: string };
+    };
+    expect(cappedJson.truncated === true || cappedJson.over_budget === true).toBe(true);
+    expect(cappedJson.catalog.version).toMatch(/^sha256:/);
+
+    const bad = await callRaw("get_resource", { id, fields: ["nope"] });
+    expect(bad.isError).toBe(true);
+    const text = bad.content?.[0]?.text ?? "";
+    expect(text).toContain("UNKNOWN_FIELDS");
+    expect(text).toContain("available_fields");
   });
 
   it("returns total/returned/has_more metadata for truncated searches", async () => {

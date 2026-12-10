@@ -6,6 +6,7 @@ import {
   enforceBudget,
   projectFields,
   resolveOffset,
+  UnknownProjectionFieldError,
   withTokenEstimate,
 } from "./payload";
 
@@ -19,9 +20,23 @@ describe("payload contract", () => {
     expect(resolveOffset(undefined, "garbage")).toBe(0);
   });
 
-  it("projects top-level fields without mutating the source", () => {
-    const out = projectFields({ id: "a", name: "A", extra: true }, ["id", "missing"]);
-    expect(out).toEqual({ id: "a" });
+  it("projects dotted paths, keeps catalog identity, and rejects unknown fields", () => {
+    const source = {
+      id: "a",
+      license: { spdx: "MIT", url: "https://example.com" },
+      catalog: { version: "sha256:abc", records: 1 },
+      extra: true,
+    };
+    const out = projectFields(source, ["id", "license.spdx"]);
+    expect(out).toEqual({
+      id: "a",
+      license: { spdx: "MIT" },
+      catalog: { version: "sha256:abc", records: 1 },
+    });
+    expect(source.license.url).toBe("https://example.com");
+    expect(() => projectFields(source, ["id", "missing.deep"])).toThrow(
+      UnknownProjectionFieldError,
+    );
   });
 
   it("projects list items and keeps metadata", () => {
@@ -54,9 +69,19 @@ describe("payload contract", () => {
     expect(payload.dropped["items"]).toBe(items.length - payload.items.length);
   });
 
-  it("never empties an array", () => {
+  it("trims ids and aligned arrays together", () => {
+    const ids = Array.from({ length: 50 }, (_, i) => `r${i}`);
+    const matrix = ids.map((id) => [id, "x".repeat(100)]);
+    const result = enforceBudget({ ids, matrix }, 400);
+    const payload = result.payload as { ids: string[]; matrix: string[][] };
+    expect(payload.ids.length).toBe(payload.matrix.length);
+    expect(payload.ids.length).toBeLessThan(ids.length);
+  });
+
+  it("never empties an array, and says so when one item cannot fit", () => {
     const result = enforceBudget({ items: [{ body: "x".repeat(40000) }] }, 500);
-    const payload = result.payload as { items: unknown[] };
+    const payload = result.payload as { items: unknown[]; over_budget?: boolean };
     expect(payload.items.length).toBe(1);
+    expect(payload.over_budget).toBe(true);
   });
 });

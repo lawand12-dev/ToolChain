@@ -14,7 +14,13 @@ import { z } from "zod";
 import { catalogMeta, withCatalog } from "./catalog-meta";
 import { AGENT_CONTRACT } from "./contract";
 import { renderErrorPayload, renderPayload } from "./format";
-import { enforceBudget, projectFields, resolveOffset, withTokenEstimate } from "./payload";
+import {
+  enforceBudget,
+  projectFields,
+  resolveOffset,
+  UnknownProjectionFieldError,
+  withTokenEstimate,
+} from "./payload";
 import type { CatalogSource } from "./source";
 import {
   auditProjectManifestTool,
@@ -61,6 +67,19 @@ export function computeToolCatalogFingerprint(): string {
 function prefixComplete(values: string[], value: string, max = 25): string[] {
   const q = value.trim().toLowerCase();
   return values.filter((v) => v.toLowerCase().includes(q)).slice(0, max);
+}
+
+/** Structured recovery for an unknown projection field, or null. */
+function projectionError(error: unknown) {
+  if (!(error instanceof UnknownProjectionFieldError)) return null;
+  return {
+    ...renderErrorPayload({
+      error_code: "UNKNOWN_FIELDS",
+      error: error.message,
+      unknown_fields: error.fields,
+      available_fields: error.available,
+    }),
+  };
 }
 
 /** Apply the token budget, attach snapshot identity, then estimate. */
@@ -133,13 +152,15 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         limit: args.limit,
         offset: resolveOffset(args.offset, args.cursor),
       });
-      return {
-        ...finish(
-          projectFields(withState({ ...out }, args.state), args.fields),
-          catalog,
-          args.max_tokens,
-        ),
-      };
+      let projected: ReturnType<typeof withState>;
+      try {
+        projected = projectFields(withState({ ...out }, args.state), args.fields);
+      } catch (error) {
+        const failure = projectionError(error);
+        if (failure) return failure;
+        throw error;
+      }
+      return { ...finish(projected, catalog, args.max_tokens) };
     },
   );
 
@@ -176,9 +197,15 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         },
         args.state,
       );
-      return {
-        ...renderPayload(withTokenEstimate(projectFields(decorate(payload), args.fields))),
-      };
+      let projected: ReturnType<typeof decorate>;
+      try {
+        projected = projectFields(decorate(payload), args.fields);
+      } catch (error) {
+        const failure = projectionError(error);
+        if (failure) return failure;
+        throw error;
+      }
+      return { ...finish(projected, catalog, args.max_tokens) };
     },
   );
 
@@ -204,13 +231,15 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
         includeEvidence: args.include_evidence,
         state: args.state,
       });
-      return {
-        ...finish(
-          projectFields(out, args.fields as string[] | undefined),
-          catalog,
-          args.max_tokens,
-        ),
-      };
+      let projected: ReturnType<typeof getResources>;
+      try {
+        projected = projectFields(out, args.fields);
+      } catch (error) {
+        const failure = projectionError(error);
+        if (failure) return failure;
+        throw error;
+      }
+      return { ...finish(projected, catalog, args.max_tokens) };
     },
   );
 
