@@ -74,7 +74,7 @@ versions:
       status: supported
       released_at: '2025-09-25'
       eol_at: '2030-11-14'
-      snapshot_path: null
+      snapshot_path: knowledge/versions/tech-postgresql/18.md
       migration_url: https://www.postgresql.org/docs/18/upgrading.html
     - major: '17'
       status: supported

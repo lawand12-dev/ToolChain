@@ -73,7 +73,7 @@ versions:
       released_at: "2022-04-27"
       eol_at: null
       docs_url: "https://redis.io/docs/latest/"
-      snapshot_path: null
+      snapshot_path: knowledge/versions/tech-redis/7.md
       migration_url: null
 fit:
   use_when:

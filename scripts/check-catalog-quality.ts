@@ -86,6 +86,11 @@ for (const record of records) {
   if (interval !== undefined && (interval < 30 || interval > 365)) {
     errors.push(`${record.id}: review interval ${interval} outside 30-365`);
   }
+  for (const major of record.versions?.tracked_majors ?? []) {
+    if (major.status !== "current" && !major.snapshot_path) {
+      warnings.push(`${record.id}: ${major.major} is ${major.status} without a version delta`);
+    }
+  }
   if ((record.relationships ?? []).length === 0) warnings.push(`${record.id}: no relationships`);
   if (record.subcategory && subcategoryCount.get(record.subcategory) === 1) {
     warnings.push(`${record.id}: sole record in "${record.subcategory}"`);
