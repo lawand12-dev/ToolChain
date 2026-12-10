@@ -357,6 +357,13 @@ describe("mcp tools v2", () => {
     expect("playbooks" in filtered && filtered.playbooks?.length === 1).toBe(true);
     const one = getPlaybookTool(source, { slug: "multi-tenant-rls" });
     expect("found" in one && one.found).toBe(true);
+    expect("pitfall_titles" in one && one.pitfall_titles.length).toBeGreaterThan(0);
+    expect("pitfalls" in one).toBe(false);
+    const steps = getPlaybookTool(source, { slug: "multi-tenant-rls", detail: "steps" });
+    expect("pitfalls" in steps && steps.pitfalls.length).toBeGreaterThan(0);
+    expect("body" in steps).toBe(false);
+    const full = getPlaybookTool(source, { slug: "multi-tenant-rls", detail: "full" });
+    expect("body" in full && full.body.length).toBeGreaterThan(0);
     const missing = getPlaybookTool(source, { slug: "nope" });
     expect("found" in missing && missing.found === false).toBe(true);
   });

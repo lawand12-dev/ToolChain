@@ -367,11 +367,16 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
       inputSchema: {
         slug: z.string().optional(),
         query: z.string().optional(),
+        detail: z.enum(["summary", "steps", "full"]).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
-      const out = getPlaybookTool(source, { slug: args.slug, query: args.query });
+      const out = getPlaybookTool(source, {
+        slug: args.slug,
+        query: args.query,
+        detail: args.detail,
+      });
       return {
         ...("found" in out && out.found === false
           ? renderErrorPayload(out)

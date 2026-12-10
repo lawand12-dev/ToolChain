@@ -578,16 +578,23 @@ export function upgradePlanTool(
   return { found: true as const, resolved_from: redirectedFrom, ...plan };
 }
 
-/** List engineering problem playbooks or retrieve a specific playbook by slug or keyword query. */
+/**
+ * List engineering problem playbooks, or fetch one at the requested depth.
+ *
+ * `summary` (default) is a decision card: symptoms, pitfall titles, checklist
+ * size, and source links. `steps` adds the full pitfalls, patterns, and
+ * checklist. `full` also returns the record body and hydrated related records.
+ */
 export function getPlaybookTool(
   source: CatalogSource,
-  opts: { slug?: string; query?: string } = {},
+  opts: { slug?: string; query?: string; detail?: "summary" | "steps" | "full" } = {},
 ) {
   if (opts.slug) {
     const pb = source.playbooks.find((candidate) => candidate.slug === opts.slug);
     if (!pb)
       return { found: false as const, slug: opts.slug, error: `playbook not found: ${opts.slug}` };
-    const related_resources = pb.related_resource_ids.map((rid) => {
+    const detail = opts.detail ?? "summary";
+    const relatedIds = pb.related_resource_ids.map((rid) => {
       const rec = source.records.find((r) => r.id === rid);
       return {
         id: rid,
@@ -596,7 +603,30 @@ export function getPlaybookTool(
         latest_stable: rec?.versions?.latest_stable ?? null,
       };
     });
-    return { found: true as const, playbook: { ...pb, related_resources } };
+    const base = {
+      found: true as const,
+      slug: pb.slug,
+      title: pb.title,
+      domain: pb.domain,
+      summary: pb.summary,
+      symptoms: pb.symptoms,
+      pitfall_count: pb.pitfalls.length,
+      pitfall_titles: pb.pitfalls.map((pitfall) => pitfall.title),
+      checklist_count: pb.verification_checklist.length,
+      related_resource_ids: pb.related_resource_ids,
+      sources: pb.sources,
+      last_reviewed_at: pb.last_reviewed_at,
+    };
+    if (detail === "summary") return base;
+    const steps = {
+      ...base,
+      pitfalls: pb.pitfalls,
+      recommended_patterns: pb.recommended_patterns,
+      verification_checklist: pb.verification_checklist,
+      related_resources: relatedIds,
+    };
+    if (detail === "steps") return steps;
+    return { ...steps, schema_version: pb.schema_version, body: pb.body };
   }
 
   let list = source.playbooks;
