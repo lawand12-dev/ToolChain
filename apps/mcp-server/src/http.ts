@@ -23,6 +23,90 @@ import { loadSkillMarkdown } from "./skill";
 import type { JsonCatalogData } from "./source";
 import { jsonSource } from "./source";
 
+// Per-instance sliding-window limiter keyed by client IP. In-memory only:
+// serverless instances reset on cold start and scale out independently, so
+// this bounds a single warm instance, not global traffic (use platform/WAF
+// limits for a global cap).
+export interface RateLimiterOptions {
+  limitPerMin?: number;
+  windowMs?: number;
+  now?: () => number;
+}
+
+export interface RateLimitDecision {
+  allowed: boolean;
+  retryAfterMs: number;
+}
+
+export interface RateLimiter {
+  tryAcquire(key: string): RateLimitDecision;
+}
+
+const DEFAULT_RATE_LIMIT_PER_MIN = 120;
+
+export function rateLimitPerMinFromEnv(
+  env: Record<string, string | undefined> = process.env,
+): number {
+  const raw = env["TOOLCHAIN_RATE_LIMIT_PER_MIN"];
+  if (raw === undefined || raw.trim() === "") return DEFAULT_RATE_LIMIT_PER_MIN;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : DEFAULT_RATE_LIMIT_PER_MIN;
+}
+
+export function createRateLimiter(options: RateLimiterOptions = {}): RateLimiter {
+  const limitPerMin =
+    options.limitPerMin === undefined
+      ? rateLimitPerMinFromEnv()
+      : Number.isFinite(options.limitPerMin) && options.limitPerMin >= 0
+        ? Math.floor(options.limitPerMin)
+        : DEFAULT_RATE_LIMIT_PER_MIN;
+  const windowMs = options.windowMs ?? 60_000;
+  const now = options.now ?? Date.now;
+  const hits = new Map<string, number[]>();
+  let lastSweep = 0;
+
+  return {
+    tryAcquire(key: string): RateLimitDecision {
+      if (limitPerMin <= 0) return { allowed: true, retryAfterMs: 0 };
+      const current = now();
+      if (current - lastSweep >= windowMs) {
+        lastSweep = current;
+        const sweepCutoff = current - windowMs;
+        for (const [k, stamps] of hits) {
+          const kept = stamps.filter((ts) => ts > sweepCutoff);
+          if (kept.length === 0) hits.delete(k);
+          else hits.set(k, kept);
+        }
+      }
+      const cutoff = current - windowMs;
+      const stamps = (hits.get(key) ?? []).filter((ts) => ts > cutoff);
+      if (stamps.length >= limitPerMin) {
+        hits.set(key, stamps);
+        return { allowed: false, retryAfterMs: Math.max(1, stamps[0] + windowMs - current) };
+      }
+      stamps.push(current);
+      hits.set(key, stamps);
+      return { allowed: true, retryAfterMs: 0 };
+    },
+  };
+}
+
+export function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded
+      .split(",")
+      .map((part) => part.trim())
+      .find(Boolean);
+    if (first) return first;
+  }
+  const cf = request.headers.get("cf-connecting-ip")?.trim();
+  if (cf) return cf;
+  return "unknown";
+}
+
+const defaultRateLimiter = createRateLimiter();
+
 type CategoriesIndex = {
   taxonomy_version: string;
   categories: {
@@ -147,7 +231,38 @@ export async function GET(): Promise<Response> {
   );
 }
 
-export async function POST(request: Request): Promise<Response> {
+async function requestId(request: Request): Promise<string | number | null> {
+  try {
+    const body = (await request.clone().json()) as { id?: unknown };
+    return typeof body?.id === "string" || typeof body?.id === "number" ? body.id : null;
+  } catch {
+    return null;
+  }
+}
+
+async function rateLimitedResponse(request: Request, retryAfterMs: number): Promise<Response> {
+  return new Response(
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: await requestId(request),
+      error: { code: -32029, message: "Too Many Requests: rate limit exceeded" },
+    }),
+    {
+      status: 429,
+      headers: {
+        "Content-Type": "application/json",
+        "Retry-After": String(Math.max(1, Math.ceil(retryAfterMs / 1000))),
+      },
+    },
+  );
+}
+
+export async function POST(
+  request: Request,
+  limiter: RateLimiter = defaultRateLimiter,
+): Promise<Response> {
+  const decision = limiter.tryAcquire(getClientIp(request));
+  if (!decision.allowed) return rateLimitedResponse(request, decision.retryAfterMs);
   const transport = new WebStandardStreamableHTTPServerTransport({
     enableJsonResponse: true,
   });

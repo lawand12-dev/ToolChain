@@ -2,8 +2,10 @@
  * Deterministic, zero-LLM repository manifest auditing engine.
  *
  * Parses package.json, pyproject.toml, requirements.txt, Pipfile,
- * Pipfile.lock, Cargo.toml, go.mod, Gemfile, pom.xml, or structured
- * dependency maps, resolves packages against canonical ToolChain records,
+ * Pipfile.lock, Cargo.toml, go.mod, Gemfile, pom.xml, lockfiles
+ * (package-lock.json, yarn.lock, Cargo.lock, go.sum, poetry.lock), or
+ * structured dependency maps, resolves packages against canonical
+ * ToolChain records,
  * runs EOL/version checks, license/copyleft checks, stack conflict analysis,
  * playbook matching, and CycloneDX 1.6 SBOM component projection.
  */
@@ -23,6 +25,11 @@ export type ManifestKind =
   | "go.mod"
   | "Gemfile"
   | "pom.xml"
+  | "package-lock.json"
+  | "yarn.lock"
+  | "Cargo.lock"
+  | "go.sum"
+  | "poetry.lock"
   | "manual";
 
 export type ParsedDependency = {
@@ -108,6 +115,16 @@ export type ProjectAuditReport = {
 };
 
 const COPYLEFT_OR_SOURCE_AVAILABLE = ["AGPL", "GPL", "SSPL", "BSL", "FSL", "EUPL", "LGPL"];
+
+/** Lockfiles carry exact resolved versions, which beat range specs with no extracted version. */
+const LOCKFILE_KINDS = new Set<ManifestKind>([
+  "package-lock.json",
+  "yarn.lock",
+  "Cargo.lock",
+  "go.sum",
+  "poetry.lock",
+  "Pipfile.lock",
+]);
 
 /** Package-to-canonical-ID aliases for common ecosystem packages whose name differs from slug. */
 const WELL_KNOWN_PACKAGE_ALIASES: Record<string, string> = {
@@ -266,6 +283,115 @@ export function parsePackageJsonManifest(content: string): ParsedDependency[] {
   return out;
 }
 
+/**
+ * Parse npm package-lock.json (lockfileVersion 2/3 "packages" map) into exact
+ * resolved versions. Root "" entry skipped; nested entries name follows the
+ * last "node_modules/". LockfileVersion 1 "dependencies" trees are a fallback.
+ */
+export function parsePackageLockManifest(content: string): ParsedDependency[] {
+  let lock: Record<string, unknown>;
+  try {
+    lock = JSON.parse(content) as Record<string, unknown>;
+  } catch {
+    return [];
+  }
+  const out: ParsedDependency[] = [];
+  const packages = lock["packages"];
+  if (packages && typeof packages === "object" && !Array.isArray(packages)) {
+    for (const [path, entry] of Object.entries(packages as Record<string, unknown>)) {
+      if (path === "") continue;
+      const marker = "node_modules/";
+      const idx = path.lastIndexOf(marker);
+      if (idx < 0) continue;
+      const name = path.slice(idx + marker.length).trim();
+      if (!name) continue;
+      const version =
+        entry && typeof entry === "object" && !Array.isArray(entry)
+          ? (entry as Record<string, unknown>)["version"]
+          : undefined;
+      if (typeof version !== "string" || !version.trim()) continue;
+      const exact = version.trim();
+      out.push({
+        package_name: name,
+        ecosystem: "npm",
+        spec: exact,
+        normalized_version: exact,
+        section: "packages",
+        source_manifest: "package-lock.json",
+      });
+    }
+  }
+  if (out.length === 0) {
+    const visit = (deps: Record<string, unknown>): void => {
+      for (const [name, entry] of Object.entries(deps)) {
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+        const rec = entry as Record<string, unknown>;
+        const version = rec["version"];
+        if (typeof version === "string" && version.trim()) {
+          const exact = version.trim();
+          out.push({
+            package_name: name,
+            ecosystem: "npm",
+            spec: exact,
+            normalized_version: exact,
+            section: "dependencies",
+            source_manifest: "package-lock.json",
+          });
+        }
+        const nested = rec["dependencies"];
+        if (nested && typeof nested === "object" && !Array.isArray(nested)) {
+          visit(nested as Record<string, unknown>);
+        }
+      }
+    };
+    const deps = lock["dependencies"];
+    if (deps && typeof deps === "object" && !Array.isArray(deps)) {
+      visit(deps as Record<string, unknown>);
+    }
+  }
+  return out;
+}
+
+/** Extract package name from a yarn.lock v1 key (`name@range`, `@scope/name@range`). */
+function yarnLockKeyName(key: string): string | null {
+  const clean = key.trim().replace(/^"|"$/g, "");
+  if (!clean) return null;
+  if (clean.startsWith("@")) {
+    const idx = clean.indexOf("@", 1);
+    return idx > 0 ? clean.slice(0, idx) : clean;
+  }
+  const idx = clean.indexOf("@");
+  return idx > 0 ? clean.slice(0, idx) : clean;
+}
+
+/** Parse yarn.lock v1 blocks (`"name@range":` + indented `version "x"`) via a line scan. */
+export function parseYarnLockManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  let currentName: string | null = null;
+  for (const rawLine of content.split("\n")) {
+    if (/^\S/.test(rawLine)) {
+      const header = rawLine.trim();
+      currentName = header.endsWith(":")
+        ? yarnLockKeyName(header.slice(0, -1).split(",")[0] ?? "")
+        : null;
+      continue;
+    }
+    if (!currentName) continue;
+    const vm = rawLine.match(/^\s+version\s+["']?([^"'\s]+)["']?\s*$/);
+    if (!vm?.[1]) continue;
+    out.push({
+      package_name: currentName,
+      ecosystem: "npm",
+      spec: vm[1],
+      normalized_version: vm[1],
+      section: "dependencies",
+      source_manifest: "yarn.lock",
+    });
+    currentName = null;
+  }
+  return out;
+}
+
 /** Parse Python pyproject.toml (PEP 621 + Poetry) dependencies without external TOML libs. */
 export function parsePyprojectTomlManifest(content: string): ParsedDependency[] {
   const out: ParsedDependency[] = [];
@@ -355,6 +481,36 @@ export function parseCargoTomlManifest(content: string): ParsedDependency[] {
   return out;
 }
 
+/** Extract name/version pairs from `[[package]]` blocks (Cargo.lock, poetry.lock). */
+function parseTomlLockPackageBlocks(
+  content: string,
+  ecosystem: ParsedDependency["ecosystem"],
+  sourceManifest: ManifestKind,
+  lowercaseName: boolean,
+): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  for (const block of content.matchAll(/\[\[package\]\]([\s\S]*?)(?=\[\[package\]\]|$)/g)) {
+    const body = block[1] ?? "";
+    const name = body.match(/^\s*name\s*=\s*["']([^"']+)["']/m)?.[1]?.trim();
+    const version = body.match(/^\s*version\s*=\s*["']([^"']+)["']/m)?.[1]?.trim();
+    if (!name || !version) continue;
+    out.push({
+      package_name: lowercaseName ? name.toLowerCase() : name,
+      ecosystem,
+      spec: version,
+      normalized_version: version,
+      section: "package",
+      source_manifest: sourceManifest,
+    });
+  }
+  return out;
+}
+
+/** Parse Cargo.lock `[[package]]` name/version blocks via TOML-lite regex. */
+export function parseCargoLockManifest(content: string): ParsedDependency[] {
+  return parseTomlLockPackageBlocks(content, "cargo", "Cargo.lock", false);
+}
+
 /** Parse Go go.mod directives. */
 export function parseGoModManifest(content: string): ParsedDependency[] {
   const out: ParsedDependency[] = [];
@@ -396,6 +552,31 @@ export function parseGoModManifest(content: string): ParsedDependency[] {
         source_manifest: "go.mod",
       });
     }
+  }
+  return out;
+}
+
+/**
+ * Parse go.sum `module vX.Y.Z h1:...` lines into exact versions.
+ * `/go.mod`-suffixed hash lines dedupe against the plain line for the
+ * same module+version; a module with only a `/go.mod` line is kept once.
+ */
+export function parseGoSumManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  const seen = new Set<string>();
+  for (const m of content.matchAll(/^(\S+)\s+(v[^\s/]+)(?:\/go\.mod)?\s+h1:\S+/gm)) {
+    if (!m[1] || !m[2]) continue;
+    const key = `${m[1]}@${m[2]}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      package_name: m[1],
+      ecosystem: "golang",
+      spec: m[2],
+      normalized_version: m[2].replace(/^v/i, ""),
+      section: "require",
+      source_manifest: "go.sum",
+    });
   }
   return out;
 }
@@ -508,6 +689,11 @@ export function parsePipfileLockManifest(content: string): ParsedDependency[] {
   return out;
 }
 
+/** Parse poetry.lock `[[package]]` name/version blocks via TOML-lite regex. */
+export function parsePoetryLockManifest(content: string): ParsedDependency[] {
+  return parseTomlLockPackageBlocks(content, "pypi", "poetry.lock", true);
+}
+
 /** Parse Ruby Gemfile `gem "name", "~> x.y"` lines. Dynamic Ruby (eval, variables, ENV) is not evaluated. */
 export function parseGemfileManifest(content: string): ParsedDependency[] {
   const out: ParsedDependency[] = [];
@@ -574,10 +760,15 @@ export function parsePomXmlManifest(content: string): ParsedDependency[] {
 export function detectManifestKind(input: ManifestInput): ManifestKind {
   if (input.kind) return input.kind;
   const fname = (input.filename ?? "").toLowerCase();
+  if (fname.endsWith("package-lock.json")) return "package-lock.json";
   if (fname.endsWith("package.json")) return "package.json";
   if (fname.endsWith("pyproject.toml")) return "pyproject.toml";
+  if (fname.endsWith("poetry.lock")) return "poetry.lock";
+  if (fname.endsWith("cargo.lock")) return "Cargo.lock";
   if (fname.endsWith("cargo.toml")) return "Cargo.toml";
+  if (fname.endsWith("go.sum")) return "go.sum";
   if (fname.endsWith("go.mod")) return "go.mod";
+  if (fname.endsWith("yarn.lock")) return "yarn.lock";
   if (/(^|\/)requirements[^/]*\.txt$/.test(fname)) return "requirements.txt";
   if (fname.endsWith("pipfile.lock")) return "Pipfile.lock";
   if (fname.endsWith("pipfile")) return "Pipfile";

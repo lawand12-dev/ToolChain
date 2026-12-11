@@ -1,0 +1,184 @@
+---
+schema_version: "2.0.0"
+id: "tech:trl"
+record_revision: 1
+kind: "library"
+name: "TRL"
+aliases: ["trl", "Transformer Reinforcement Learning"]
+summary: "TRL is Hugging Face's library for training transformer language models with SFT, DPO, GRPO, and other post-training methods on top of Transformers."
+primary_category: "ai-ml"
+subcategory: "fine-tuning-training"
+tags: ["open-source", "python", "llm-training", "fine-tuning", "rlhf", "dpo", "hugging-face"]
+maintainer:
+  name: "Hugging Face"
+  type: "company"
+  url: "https://huggingface.co"
+external_ids:
+  github_repo: "huggingface/trl"
+  purl: "pkg:pypi/trl"
+links:
+  official_site: "https://huggingface.co/docs/trl"
+  documentation: "https://huggingface.co/docs/trl"
+  repository: "https://github.com/huggingface/trl"
+  changelog: "https://github.com/huggingface/trl/releases"
+  security_advisories: "https://github.com/huggingface/trl/security/advisories"
+license:
+  spdx: "Apache-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "Apache-2.0 open-source library; you pay for your own GPU compute and any hosted training platforms separately."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "cloud"]
+languages: ["Python"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Actively maintained by Hugging Face with frequent releases; v1.20.0 verified on 2026-12-11."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 90
+versions:
+  scheme: "semver"
+  latest_stable: "1.20.0"
+  lts: null
+  tracked_majors:
+    - major: "1"
+      status: "current"
+      released_at: null
+      eol_at: null
+      snapshot_path: null
+      migration_url: null
+fit:
+  use_when:
+    - statement: "You fine-tune open-weight LLMs with SFT, DPO, GRPO, or related post-training recipes using Hugging Face Transformers datasets and models."
+      evidence_ids: ["ev-002"]
+    - statement: "You want maintained Trainer-based implementations with chat templating, completion-only loss masking, and evaluation hooks for preference and RL training."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "You only need API-based fine-tuning of a closed vendor model, where the provider's own fine-tuning endpoint removes local training entirely."
+      evidence_ids: ["ev-002"]
+    - statement: "Your team needs a no-code GUI training workflow rather than a Python library integrated with your data pipeline."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "TRL gives first-party, well-tested post-training algorithms on the HF stack, at the cost of rapid API churn across minor versions that requires pinning and regression evals."
+      evidence_ids: ["ev-002"]
+relationships:
+  - target_id: "tech:axolotl"
+    relation: "alternative_to"
+    source_version_range: ">=1.0"
+    target_version_range: null
+    conditions: "Both fine-tune LLMs; TRL is a Python library of Trainers, Axolotl is a YAML-config-driven training CLI/application."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:transformers"
+    relation: "works_with"
+    source_version_range: ">=1.0"
+    target_version_range: null
+    conditions: "TRL trainers wrap Hugging Face Transformers models, tokenizers, and datasets for SFT/DPO/GRPO training loops."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "PyPI"
+  openssf_scorecard: null
+  permissions_required: ["gpu_compute", "outbound_network", "workspace_read_write", "hf_token_env"]
+  trust_notes: "Load only trusted models/datasets (pickle/`trust_remote_code` risks), keep HF tokens scoped, and treat training data as sensitive until the tuned model is vetted for leakage."
+evidence:
+  - id: "ev-001"
+    claim: "TRL v1.20.0 is published by Hugging Face on GitHub under the Apache-2.0 license."
+    source_url: "https://github.com/huggingface/trl/releases/tag/v1.20.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-11"
+  - id: "ev-002"
+    claim: "Official TRL documentation describes training transformer language models with reinforcement learning and supervised/preference fine-tuning methods such as SFT and DPO."
+    source_url: "https://huggingface.co/docs/trl"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+unknowns:
+  - "Exact supported Transformers/PEFT version matrix per TRL minor release changes frequently; pin the compatible stack from the release notes when upgrading."
+spec:
+  package_ecosystem: "pypi"
+  package_name: "trl"
+  install_command: "pip install trl==1.20.0"
+  module_formats: ["python"]
+  runtime_requirements: "Python >=3.10 (see release notes); PyTorch and Transformers GPU stack installed separately or via extras"
+  tree_shakeable: false
+  typescript_types: "none"
+  zero_dependencies: false
+---
+
+# TRL
+
+## Overview
+TRL (Transformer Reinforcement Learning) is Hugging Face's Apache-2.0 Python library for post-training transformer language models. It provides Trainer classes built on Transformers for supervised fine-tuning (SFT), direct preference optimization (DPO), GRPO and other RL methods, including chat-template handling, completion-only loss, packing, and common evaluation utilities.
+
+## When to use
+- SFT/DPO/RL fine-tuning of open-weight models where you already use the Hugging Face ecosystem (models, tokenizers, datasets).
+- Teams that want reference implementations of preference/RL algorithms maintained alongside Transformers.
+
+## When to avoid
+- Closed-model API fine-tuning offered by model providers, where local training adds no value.
+- Non-Python or GUI-first training workflows.
+
+## Installation and setup
+```bash
+pip install trl==1.20.0
+```
+
+Install the matching PyTorch/Transformers GPU stack for your hardware and pin versions together.
+
+## Configuration and usage
+Run an SFT pass over a chat-formatted dataset:
+
+```python
+from datasets import load_dataset
+from trl import SFTConfig, SFTTrainer
+
+dataset = load_dataset("your-chat-dataset")["train"]
+
+trainer = SFTTrainer(
+    model="your-base-model-id",
+    args=SFTConfig(
+        output_dir="models/sft-run-1",
+        per_device_train_batch_size=4,
+        gradient_accumulation_steps=4,
+        learning_rate=1e-5,
+        num_train_epochs=1,
+        logging_steps=10,
+        save_strategy="epoch",
+    ),
+    train_dataset=dataset,
+)
+
+trainer.train()
+trainer.save_model("models/sft-run-1/final")
+```
+
+Model and dataset identifiers above are placeholders: point them at models/datasets you have rights to train on.
+
+## Limitations and trade-offs
+- TRL's API evolves quickly between minor releases; config fields (for example dataset column names and packing options) change, so pin and re-run evals per upgrade.
+- TRL provides training loops, not data quality: unfiltered SFT/preference data degrades models regardless of trainer correctness.
+- Full fine-tuning memory demands exceed LoRA/QLoRA setups; estimator sizing per model still applies.
+
+## Security and trust
+- Only load datasets/models from trusted sources; disable `trust_remote_code` unless you have audited the remote code.
+- Keep `HF_TOKEN` scoped and out of committed configs; trained checkpoints can memorize sensitive training text, so vet before sharing.
+
+## Version notes
+- `v1.20.0` is the latest verified stable GitHub release as of 2026-12-11 (2026-12-09).
+- Pin `trl`, `transformers`, `peft`, and `datasets` as a tested set per release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Release `v1.20.0` and `Apache-2.0` license | GitHub release | 2026-12-11 |
+| `ev-002` | SFT/DPO/RL post-training library on Transformers | huggingface.co/docs/trl | 2026-12-11 |
+
+**Unknowns:** The exact compatible Transformers/PEFT versions for each TRL minor release should be confirmed in that release's notes.

@@ -79,7 +79,187 @@ export function toolNamesForProfile(profile: ToolchainProfile): readonly string[
 const READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,
   destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
 } as const;
+
+/**
+ * Declared output shapes for the main tools (advertised as `outputSchema`).
+ *
+ * Every field is optional: `fields` projection can drop any key, error
+ * payloads share the success channel, and budget truncation adds keys.
+ * Loose objects keep unlisted payload keys valid; nested record bodies stay
+ * `unknown` so a schema surprise can never fail a real payload. Top-level
+ * scalars and arrays carry the contract agents parse.
+ */
+const OUTPUT_COMMON = {
+  catalog: z
+    .looseObject({ version: z.string().optional(), records: z.number().optional() })
+    .optional(),
+  tokens_est: z.number().optional(),
+  truncated: z.boolean().optional(),
+  over_budget: z.boolean().optional(),
+  dropped: z.record(z.string(), z.number()).optional(),
+  state: z.string().optional(),
+  note: z.string().optional(),
+};
+
+const SEARCH_CARD_OUT = z.looseObject({
+  id: z.string().optional(),
+  name: z.string().optional(),
+  kind: z.string().optional(),
+  summary: z.string().optional(),
+  primary_category: z.string().nullable().optional(),
+  subcategory: z.string().nullable().optional(),
+  latest_stable: z.string().nullable().optional(),
+});
+
+const SEARCH_META_OUT = z.looseObject({
+  total: z.number().optional(),
+  returned: z.number().optional(),
+  offset: z.number().optional(),
+  has_more: z.boolean().optional(),
+  next_cursor: z.string().nullable().optional(),
+  query: z.string().nullable().optional(),
+  hint: z.string().optional(),
+});
+
+const SEARCH_OUT = z.looseObject({
+  ...OUTPUT_COMMON,
+  items: z.array(SEARCH_CARD_OUT).optional(),
+  meta: SEARCH_META_OUT.optional(),
+  results: z
+    .array(
+      z.looseObject({
+        query: z.string().optional(),
+        items: z.array(SEARCH_CARD_OUT).optional(),
+        meta: SEARCH_META_OUT.optional(),
+      }),
+    )
+    .optional(),
+});
+
+const GET_RESOURCE_OUT = z.looseObject({
+  ...OUTPUT_COMMON,
+  found: z.boolean().optional(),
+  id: z.string().optional(),
+  resolved_from: z.string().nullable().optional(),
+  record_revision: z.number().optional(),
+  name: z.string().optional(),
+  kind: z.string().optional(),
+  summary: z.string().optional(),
+  primary_category: z.string().nullable().optional(),
+  subcategory: z.string().nullable().optional(),
+  latest_stable: z.string().nullable().optional(),
+  recommended_version: z.string().nullable().optional(),
+  minimum_supported: z.string().nullable().optional(),
+  lts: z.string().nullable().optional(),
+  software_status: z.string().optional(),
+  verification_status: z.string().optional(),
+  sections: z
+    .array(z.looseObject({ name: z.string().optional(), hint: z.string().optional() }))
+    .optional(),
+  section: z.string().optional(),
+  body: z.string().optional(),
+  available_sections: z.array(z.string()).optional(),
+  resource: z.unknown().optional(),
+  evidence: z.record(z.string(), z.unknown()).optional(),
+  links: z
+    .looseObject({
+      documentation: z.string().nullable().optional(),
+      official_site: z.string().nullable().optional(),
+      repository: z.string().nullable().optional(),
+    })
+    .optional(),
+  coverage: z.unknown().optional(),
+  fit: z.unknown().optional(),
+  security: z.unknown().optional(),
+  unknowns: z.array(z.unknown()).optional(),
+  error_code: z.string().optional(),
+  error: z.string().optional(),
+  did_you_mean: z.array(z.string()).optional(),
+  next_actions: z.array(z.unknown()).optional(),
+});
+
+const COMPARE_OUT = z.looseObject({
+  ...OUTPUT_COMMON,
+  ids: z.array(z.string()).optional(),
+  identity: z
+    .array(
+      z.looseObject({
+        id: z.string().optional(),
+        name: z.string().optional(),
+        kind: z.string().optional(),
+      }),
+    )
+    .optional(),
+  dimensions: z.array(z.string()).optional(),
+  matrix: z.record(z.string(), z.array(z.unknown())).optional(),
+  missing_ids: z.array(z.string()).optional(),
+  thin_coverage: z.array(z.unknown()).optional(),
+});
+
+const CHECK_COMPATIBILITY_OUT = z.looseObject({
+  ...OUTPUT_COMMON,
+  found: z.boolean().optional(),
+  a_id: z.string().optional(),
+  b_id: z.string().optional(),
+  compatible: z.boolean().nullable().optional(),
+  relation: z.string().nullable().optional(),
+  edges: z.array(z.unknown()).optional(),
+  conflicts: z.array(z.unknown()).optional(),
+  checked_versions: z
+    .looseObject({
+      a: z.string().nullable().optional(),
+      b: z.string().nullable().optional(),
+    })
+    .optional(),
+  missing_ids: z.array(z.string()).optional(),
+  reason: z.string().optional(),
+  error: z.string().optional(),
+});
+
+const AUDIT_OUT = z.looseObject({
+  ...OUTPUT_COMMON,
+  schema_version: z.string().optional(),
+  audited_at: z.string().optional(),
+  manifests_parsed: z.unknown().optional(),
+  summary: z
+    .looseObject({
+      resolved_count: z.number().optional(),
+      unresolved_count: z.number().optional(),
+      eol_count: z.number().optional(),
+    })
+    .optional(),
+  findings: z.unknown().optional(),
+  resolved_dependencies: z.array(z.unknown()).optional(),
+  unresolved_packages: z.array(z.unknown()).optional(),
+  eol_or_outdated: z.array(z.unknown()).optional(),
+  license_alerts: z.array(z.unknown()).optional(),
+  stack_conflicts: z.array(z.unknown()).optional(),
+  recommended_playbooks: z.array(z.unknown()).optional(),
+  cyclonedx_bom: z.unknown().optional(),
+  omitted: z.array(z.string()).optional(),
+});
+
+const RESOLVE_ENTITY_OUT = z.looseObject({
+  ...OUTPUT_COMMON,
+  status: z.enum(["resolved", "ambiguous", "not_found"]).optional(),
+  query: z.string().optional(),
+  canonical_id: z.string().optional(),
+  match_kind: z.string().optional(),
+  redirected_from: z.string().nullable().optional(),
+  confidence: z.enum(["high", "medium"]).optional(),
+  name: z.string().optional(),
+  kind: z.string().optional(),
+  latest_stable: z.string().nullable().optional(),
+  official_site: z.string().nullable().optional(),
+  documentation: z.string().nullable().optional(),
+  repository: z.string().nullable().optional(),
+  candidates: z.array(z.unknown()).optional(),
+  suggestions: z.array(z.unknown()).optional(),
+  reason: z.string().optional(),
+});
 
 export const MCP_CACHE_HINTS = {
   ttlMs: 300_000,
@@ -165,9 +345,11 @@ export function registerTools(
   registerTool(
     "search_resources",
     {
-      description: "Ranked discovery cards with hard filters. Page with cursor; trim with fields.",
+      description:
+        "Ranked discovery cards with hard filters. Page with cursor; trim with fields. queries=[...] runs one grouped batch (max 5) sharing filters and limit.",
       inputSchema: {
         query: z.string().optional(),
+        queries: z.array(z.string().min(1)).min(1).max(5).optional(),
         category: z.string().optional(),
         subcategory: z.string().optional(),
         kind: z.array(z.string()).optional(),
@@ -188,11 +370,11 @@ export function registerTools(
         state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
+      outputSchema: SEARCH_OUT,
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
-      const out = searchResources(source, {
-        query: args.query,
+      const searchArgs = {
         category: args.category,
         subcategory: args.subcategory,
         kind: args.kind,
@@ -208,10 +390,19 @@ export function registerTools(
         lifecycle: args.lifecycle,
         limit: args.limit,
         offset: resolveOffset(args.offset, args.cursor),
-      });
-      let projected: ReturnType<typeof withState>;
+      };
+      let projected: Record<string, unknown>;
       try {
-        projected = projectFields(withState({ ...out }, args.state), args.fields);
+        if (args.queries?.length) {
+          const results = args.queries.map((query) => ({
+            query,
+            ...projectFields({ ...searchResources(source, { ...searchArgs, query }) }, args.fields),
+          }));
+          projected = withState({ results }, args.state);
+        } else {
+          const out = searchResources(source, { ...searchArgs, query: args.query });
+          projected = projectFields(withState({ ...out }, args.state), args.fields);
+        }
       } catch (error) {
         const failure = projectionError(error);
         if (failure) return failure;
@@ -237,6 +428,7 @@ export function registerTools(
         state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
+      outputSchema: GET_RESOURCE_OUT,
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
@@ -310,6 +502,7 @@ export function registerTools(
         state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
+      outputSchema: COMPARE_OUT,
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
@@ -377,6 +570,7 @@ export function registerTools(
         a_version: z.string().optional(),
         b_version: z.string().optional(),
       },
+      outputSchema: CHECK_COMPATIBILITY_OUT,
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
@@ -525,6 +719,7 @@ export function registerTools(
       inputSchema: {
         query: z.string().min(1),
       },
+      outputSchema: RESOLVE_ENTITY_OUT,
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
@@ -563,9 +758,12 @@ export function registerTools(
         filename: z.string().optional(),
         content: z.string().optional(),
         dependencies: z.record(z.string(), z.string()).optional(),
-        ecosystem: z.enum(["npm", "pypi", "cargo", "golang", "unknown"]).optional(),
+        ecosystem: z
+          .enum(["npm", "pypi", "cargo", "golang", "ruby", "maven", "unknown"])
+          .optional(),
         only: z.enum(["all", "problems"]).optional(),
       },
+      outputSchema: AUDIT_OUT,
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
