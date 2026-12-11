@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cloudflare-workers"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Cloudflare Workers"
 aliases: ["workers", "cf-workers", "workerd", "wrangler"]
@@ -102,6 +102,7 @@ security:
   - id: GHSA-8c93-4hch-xgxp
     severity: medium
     cvss_vector: "CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    cvss_score: 5.7
     fixed_in: null
     url: https://osv.dev/vulnerability/GHSA-8c93-4hch-xgxp
   advisories_checked_at: "2026-12-11"

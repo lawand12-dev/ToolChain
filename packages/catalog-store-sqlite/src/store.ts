@@ -10,6 +10,7 @@ const { DatabaseSync } = nodeRequire("node:sqlite") as { DatabaseSync: typeof Da
 import type { CatalogSearchResult, ScoredRecord, SearchFilters } from "@toolchain/catalog-core";
 import {
   candidateRecords,
+  computeFacets,
   filterResources,
   rankResources,
   recordEdges,
@@ -342,6 +343,7 @@ export function searchCatalogWithMeta(
   const ranked = rankResources(hardFiltered, query);
   const result = toSearchResult(ranked, filters);
   if (result.total === 0) result.diagnostics = zeroHitDiagnostics(candidates, filters);
+  if (filters.facets) result.facets = computeFacets(candidates);
   return result;
 }
 

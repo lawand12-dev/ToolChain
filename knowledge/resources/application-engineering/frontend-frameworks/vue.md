@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vue"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Vue.js"
 aliases:
@@ -123,7 +123,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 6.2
   permissions_required:
     - "browser_dom"
   trust_notes: "Avoid binding unsanitized HTML with v-html; never use user-provided strings as Vue templates."

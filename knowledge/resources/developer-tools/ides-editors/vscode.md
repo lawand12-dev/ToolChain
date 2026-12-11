@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vscode"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Visual Studio Code"
 aliases: ["vscode", "vs-code", "code"]
@@ -91,7 +91,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 7.4
   permissions_required: ["workspace_filesystem", "extension_subprocesses", "terminal_shell"]
   trust_notes: "Extensions and workspace tasks run with user privileges; review .vscode/tasks.json and extension publishers, enable Workspace Trust, and keep extensions updated."
 evidence:

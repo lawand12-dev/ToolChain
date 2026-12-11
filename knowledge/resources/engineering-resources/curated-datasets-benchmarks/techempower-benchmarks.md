@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:techempower-benchmarks"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "TechEmpower Framework Benchmarks"
 aliases: ["TechEmpower Benchmarks", "FrameworkBenchmarks", "Round 23"]
@@ -92,7 +92,7 @@ relationships:
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 2.1
   permissions_required: ["filesystem_read", "filesystem_write"]
   trust_notes: "The harness runs framework code locally (verify mode builds containers); run untrusted framework submissions only in disposable VMs and pin the R23 tag."
 evidence:

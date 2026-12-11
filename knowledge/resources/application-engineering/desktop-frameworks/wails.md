@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wails"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Wails"
 aliases: ["wails", "Wails v3"]
@@ -86,7 +86,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
-  openssf_scorecard: null
+  openssf_scorecard: 5.1
   permissions_required: ["workspace_read_write", "os_webview", "code_signing_for_distribution"]
   trust_notes: "The frontend runs in a webview with access to bound Go methods; treat all frontend input as untrusted, validate in Go, and never expose shell/file APIs to remote content."
 evidence:

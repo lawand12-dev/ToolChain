@@ -211,6 +211,7 @@ export function normalizeV2Record(
     relationships: rec.relationships ?? [],
     security: rec.security,
     unknowns: rec.unknowns,
+    lock_in: rec.lock_in,
     spec: rec.spec,
     profile: {
       languages: rec.languages ?? [],

@@ -41,9 +41,22 @@ export type {
 export { formatBlueprintMarkdown, prepareProjectBlueprint } from "./blueprint.js";
 export { COMPARE_DIMENSION_CATALOG, compareResources } from "./compare.js";
 export type { SelectedStack, StackRejection, UpgradePlan } from "./decide.js";
-export { buildUpgradePlan, selectStack } from "./decide.js";
+export { buildUpgradePlan, revisitTriggersFor, selectStack } from "./decide.js";
 export { recordEdges } from "./edges.js";
 export { filterResources, maxAdvisorySeverity } from "./filter.js";
+export type {
+  DependencyCheck,
+  DependencyProposal,
+  FirewallVerdict,
+  LicensePolicy,
+  PreflightReceipt,
+  PreflightReceiptEntry,
+} from "./firewall.js";
+export {
+  buildPreflightReceipt,
+  evaluateDependencyProposals,
+  maintenanceRiskFor,
+} from "./firewall.js";
 export type { Freshness } from "./freshness.js";
 export { recordFreshness } from "./freshness.js";
 export type { GraphConflict, GraphEdge, GraphHealth } from "./graph-health.js";
@@ -76,17 +89,21 @@ export {
   MCP_TOOL_NAMES,
   MCP_URI_TEMPLATES,
 } from "./mcp-contract.js";
+export type { ModelFitCandidate, ModelFitResult, ModelTaskClass } from "./model-fit.js";
+export { fitModelsForTask } from "./model-fit.js";
 export type { OnboardingStarterKit } from "./onboarding.js";
 export {
   buildOnboardingStarterKit,
   formatAgentsMd,
   formatMcpJson,
   formatStackAdr,
+  formatToolchainLockJson,
 } from "./onboarding.js";
 export { applyFiltersAndRank, rankResources } from "./rank.js";
-export type { CatalogSearchResult, SearchDiagnostics } from "./search.js";
+export type { CatalogSearchResult, SearchDiagnostics, SearchFacets } from "./search.js";
 export {
   candidateRecords,
+  computeFacets,
   searchResources,
   searchResourcesWithMeta,
   toSearchResult,

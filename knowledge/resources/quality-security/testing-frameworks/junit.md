@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:junit
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: JUnit Jupiter
 aliases:
@@ -113,7 +113,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: Maven
-  openssf_scorecard: null
+  openssf_scorecard: 8.3
   permissions_required:
   - workspace_read_write
   - outbound_network

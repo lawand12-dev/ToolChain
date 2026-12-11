@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:posthog
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: PostHog
 aliases:
@@ -129,7 +129,7 @@ relationships:
 security:
   execution_model: remote_api
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 3.9
   permissions_required:
     - network_access
   trust_notes: "Mask sensitive form inputs in session replays (`maskAllInputs: true`), respect cookie/GDPR consent rules, and keep personal API keys server-side."

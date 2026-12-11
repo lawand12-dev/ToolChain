@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vite"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Vite"
 aliases: ["vitejs"]
@@ -90,7 +90,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 6.8
   permissions_required: ["local_dev_server"]
   trust_notes: "Keep Vite patched for dev-server fs.allow / CORS advisories and never expose the dev server to untrusted networks."
 evidence:

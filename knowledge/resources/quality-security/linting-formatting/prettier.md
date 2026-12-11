@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prettier"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Prettier"
 aliases: ["prettier"]
@@ -86,7 +86,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 6
   permissions_required: ["workspace_read_write", "outbound_network"]
   trust_notes: "Prettier plugins execute arbitrary code at format time; install only trusted plugins and pin versions, especially in CI with repository write access."
 evidence:

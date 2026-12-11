@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:transformers"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Hugging Face Transformers"
 aliases: ["transformers", "HF Transformers"]
@@ -93,7 +93,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
-  openssf_scorecard: null
+  openssf_scorecard: 6.2
   permissions_required: ["filesystem_read_write", "outbound_https", "gpu_optional"]
   trust_notes: "Only load model weights from trusted repos and prefer safetensors over pickle checkpoints; review each checkpoint's model license before redistribution."
 evidence:

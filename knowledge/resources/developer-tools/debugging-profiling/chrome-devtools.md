@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:chrome-devtools
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Chrome DevTools & DevTools Protocol (CDP)
 aliases:
@@ -109,7 +109,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 5.2
   permissions_required:
     - browser_debugging_port
   trust_notes: Never expose --remote-debugging-port on 0.0.0.0 or public interfaces because CDP grants full session cookie and code-execution access.

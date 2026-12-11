@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:tidb
-record_revision: 1
+record_revision: 4
 kind: database_engine
 name: TiDB
 aliases:
@@ -86,8 +86,8 @@ versions:
     status: maintenance
     released_at: '2026-09-17'
     eol_at: null
-    snapshot_path: null
-    migration_url: null
+    snapshot_path: knowledge/versions/tech-tidb/7.md
+    migration_url: https://github.com/pingcap/tidb/releases/tag/v7.5.8
 fit:
   use_when:
   - statement: You need MySQL-compatible SQL that scales writes and storage horizontally without manual sharding.
@@ -135,11 +135,13 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 8.2
   permissions_required:
   - outbound_network
   - workspace_read_write
   trust_notes: TiDB exposes the MySQL wire protocol on port 4000; restrict network access, use TLS and scoped accounts in production, and review TiCDC/table-filter configuration for data leakage.
+lock_in:
+  level: low
 evidence:
 - id: ev-001
   claim: TiDB v8.5.8 is a published stable release in the pingcap/tidb repository under the Apache-2.0 License.

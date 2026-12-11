@@ -100,7 +100,7 @@ Runtime configuration is documented in [`.env.example`](../.env.example). The su
 }
 ```
 
-Both endpoints expose the same 16 read-only tools:
+Both endpoints expose the same 18 read-only tools (full profile; stdio core profile exposes 5):
 
 - `list_taxonomy`
 - `search_resources`
@@ -116,6 +116,10 @@ Both endpoints expose the same 16 read-only tools:
 - `resolve_entity`
 - `audit_project_manifest`
 - `changes_since`
+- `check_compatibility`
+- `get_version_delta`
+- `get_docs_handoff`
+- `check_dependencies`
 
 They also expose 3 prompts (`compare-candidates`, `audit-stack`, `prepare-project`) and 7 URI resource templates. See [`guides/mcp-and-agent-serving.md`](guides/mcp-and-agent-serving.md) for client-specific instructions and the full URI list.
 

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:mikro-orm
-record_revision: 1
+record_revision: 2
 kind: library
 name: MikroORM
 aliases:
@@ -117,7 +117,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 6.5
   permissions_required:
   - outbound_network
   - workspace_read_write

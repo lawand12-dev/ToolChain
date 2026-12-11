@@ -27,10 +27,12 @@ import {
   auditProjectManifestTool,
   changesSinceTool,
   checkCompatibilityTool,
+  checkDependenciesTool,
   compareResourcesTool,
   evidenceRefs,
   getCollectionTool,
   getCompatibilityTool,
+  getDocsHandoffTool,
   getPlaybookTool,
   getResource,
   getResources,
@@ -375,6 +377,7 @@ export function registerTools(
         exclude_advisory_severity: z
           .array(z.enum(["critical", "high", "medium", "low"]))
           .optional(),
+        facets: z.boolean().optional(),
         language: z.string().optional(),
         platform: z.string().optional(),
         pricing_model: z.string().optional(),
@@ -410,6 +413,7 @@ export function registerTools(
         versionStatusIn: args.version_status_in,
         specEquals: args.spec_equals,
         excludeAdvisorySeverity: args.exclude_advisory_severity,
+        facets: args.facets,
         language: args.language,
         platform: args.platform,
         pricingModel: args.pricing_model,
@@ -619,8 +623,7 @@ export function registerTools(
   registerTool(
     "check_compatibility",
     {
-      description:
-        "Yes/no/unknown verdict for a pair: edge, relation, and checked-version ranges. null = no direct edge.",
+      description: "Pair verdict: compatible yes/no/unknown (null = no edge).",
       inputSchema: {
         a_id: z.string(),
         b_id: z.string(),
@@ -645,8 +648,7 @@ export function registerTools(
   registerTool(
     "select_stack",
     {
-      description:
-        "Deterministic one-per-layer stack for stated constraints, with rejections and unknowns.",
+      description: "One-per-layer stack under stated constraints.",
       inputSchema: {
         description: z.string(),
         languages: z.array(z.string()).optional(),
@@ -718,6 +720,54 @@ export function registerTools(
   );
 
   registerTool(
+    "get_docs_handoff",
+    {
+      description: "Context7 handoff bundle per record: context7_id, docs URL, and versions.",
+      inputSchema: {
+        ids: z.array(z.string()).min(1).max(10),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = getDocsHandoffTool(source, args.ids);
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "check_dependencies",
+    {
+      description:
+        "Firewall verdicts for proposed dependencies: pass/block/unknown, pins, vetting.",
+      inputSchema: {
+        proposals: z
+          .array(
+            z.object({
+              name: z.string(),
+              id: z.string().optional(),
+              version: z.string().optional(),
+              kind: z.string().optional(),
+            }),
+          )
+          .min(1)
+          .max(20),
+        license_policy: z.enum(["permissive-only", "no-copyleft", "any"]).optional(),
+        max_cvss_block: z.number().min(0).max(10).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = checkDependenciesTool(source, args.proposals, {
+        licensePolicy: args.license_policy,
+        maxCvssBlock: args.max_cvss_block,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
     "get_collection",
     {
       description: "Curated collections, or one collection with hydrated members.",
@@ -740,8 +790,7 @@ export function registerTools(
   registerTool(
     "prepare_project_blueprint",
     {
-      description:
-        "Layered candidate blueprint with trade-offs, skills, MCP servers, and unknowns.",
+      description: "Layered stack blueprint with trade-offs and unknowns.",
       inputSchema: {
         description: z.string().min(5),
         requirements: z.array(z.string()).optional(),
@@ -832,8 +881,7 @@ export function registerTools(
   registerTool(
     "audit_project_manifest",
     {
-      description:
-        "Audit manifests for EOL, licenses, and conflicts. only='problems' drops the SBOM.",
+      description: "Audit manifests for EOL, licenses, conflicts.",
       inputSchema: {
         filename: z.string().optional(),
         content: z.string().optional(),

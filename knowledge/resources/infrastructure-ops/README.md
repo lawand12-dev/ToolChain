@@ -13,7 +13,7 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | [Cloudflare R2](./cloud-hosting/cloudflare-r2.md) | `tech:cloudflare-r2` | `cloud_service` | `GA` | `Proprietary` | active (verified) | S3-compatible distributed object storage with zero egress bandwidth fees, integrated natively with Cloudflare Workers and global CDN caching. |
 | [Cloudflare Workers](./cloud-hosting/cloudflare-workers.md) | `tech:cloudflare-workers` | `cloud_service` | `rolling` | `Apache-2.0` | active (verified) | Globally distributed V8 isolate serverless compute platform running TypeScript, JavaScript, Python, and WebAssembly across Cloudflare's edge network. |
 | [Supabase](./cloud-hosting/supabase.md) | `tech:supabase` | `cloud_service` | `2.x` | `Apache-2.0` | active (verified) | Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object storage, realtime, and Deno edge functions. |
-| [Vercel](./cloud-hosting/vercel.md) | `tech:vercel` | `cloud_service` | `58.4.4` | `Apache-2.0` | active (verified) | Frontend cloud hosting platform with Git-connected deployments, preview URLs per commit, edge network delivery, and the Vercel CLI and build system for Next.js and static sites. |
+| [Vercel](./cloud-hosting/vercel.md) | `tech:vercel` | `cloud_service` | `69.0.0` | `Apache-2.0` | active (verified) | Frontend cloud hosting platform with Git-connected deployments, preview URLs per commit, edge network delivery, and the Vercel CLI and build system for Next.js and static sites. |
 
 ## Containers & Orchestration (`containers-orchestration/`)
 

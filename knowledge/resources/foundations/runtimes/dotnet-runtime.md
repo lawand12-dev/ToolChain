@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:dotnet-runtime
-record_revision: 1
+record_revision: 2
 kind: runtime_toolchain
 name: .NET Runtime
 aliases:
@@ -113,7 +113,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: nuget
-  openssf_scorecard: null
+  openssf_scorecard: 4.8
   permissions_required:
   - workspace_read_write
   - outbound_network

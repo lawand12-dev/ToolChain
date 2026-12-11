@@ -1,4 +1,20 @@
 {
+  "mcp:brave-search": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:chrome-devtools-mcp": {
     "outgoing": [
       {
@@ -48,6 +64,33 @@
     ],
     "incoming": []
   },
+  "mcp:clickhouse-mcp": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:clickhouse",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Runs read-only-by-default SQL against a configured ClickHouse instance, with optional embedded chDB mode.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:cloudflare": {
     "outgoing": [
       {
@@ -81,6 +124,65 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:docker-gateway": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Runs catalog MCP servers as Docker containers managed through the Docker engine.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:everything": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:fetch": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -168,6 +270,22 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:git": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -312,6 +430,49 @@
     ],
     "incoming": []
   },
+  "mcp:huggingface-mcp": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Remote Streamable HTTP MCP server at https://huggingface.co/mcp.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:kubernetes-mcp-server": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Manages Kubernetes and OpenShift resources through the cluster API using kubeconfig or in-cluster credentials.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:linear-mcp": {
     "outgoing": [
       {
@@ -351,6 +512,65 @@
         ]
       }
     ]
+  },
+  "mcp:mcp-grafana": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:mcp-redis": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Operates on a Redis instance supplied via --url or REDIS_URL.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:memory": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "mcp:microsoft-playwright": {
     "outgoing": [
@@ -402,6 +622,18 @@
         ]
       },
       {
+        "source_id": "mcp:puppeteer",
+        "target_id": "mcp:microsoft-playwright",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Maintained successor path for browser automation MCP tooling (Playwright-based).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "resource:mcp-specification",
         "target_id": "mcp:microsoft-playwright",
         "relation": "integrates_with",
@@ -426,6 +658,33 @@
         ]
       }
     ]
+  },
+  "mcp:mongodb-mcp-server": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:mongodb",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Connects agents to MongoDB databases and Atlas clusters using connection strings or Atlas API credentials.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "mcp:notion": {
     "outgoing": [
@@ -528,6 +787,44 @@
       }
     ]
   },
+  "mcp:puppeteer": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Historical reference implementation of MCP browser tools over stdio.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "mcp:microsoft-playwright",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Maintained successor path for browser automation MCP tooling (Playwright-based).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:puppeteer",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Drove a Puppeteer-controlled Chromium instance exposing navigation and interaction tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:sentry-mcp": {
     "outgoing": [
       {
@@ -561,6 +858,22 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:sequential-thinking": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -615,6 +928,22 @@
     ],
     "incoming": []
   },
+  "mcp:stripe": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Remote Streamable HTTP MCP server operated by Stripe at https://mcp.stripe.com.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:supabase-mcp": {
     "outgoing": [
       {
@@ -648,6 +977,22 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:time": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -1323,6 +1668,30 @@
         ]
       },
       {
+        "source_id": "skill:agent-skills-for-context-engineering",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:alirezarezvani-claude-skills",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "skill:anthropic-skills",
         "target_id": "resource:agentskills-spec",
         "relation": "works_with",
@@ -1332,6 +1701,102 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "skill:antigravity-awesome-skills",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:awesome-claude-code",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:claude-code-templates",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:claude-scientific-skills",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:composio-awesome-claude-skills",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:everything-claude-code",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:jeffallan-claude-skills",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:marketing-skills",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -1371,12 +1836,36 @@
         ]
       },
       {
+        "source_id": "skill:travisvn-awesome-claude-skills",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "skill:vercel-agent-skills",
         "target_id": "resource:agentskills-spec",
         "relation": "works_with",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "README states skills follow the Agent Skills (agentskills.io) format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:voltagent-awesome-agent-skills",
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -1774,6 +2263,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:brave-search",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:chrome-devtools-mcp",
         "target_id": "resource:mcp-specification",
         "relation": "requires",
@@ -1786,6 +2287,18 @@
         ]
       },
       {
+        "source_id": "mcp:clickhouse-mcp",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:cloudflare",
         "target_id": "resource:mcp-specification",
         "relation": "requires",
@@ -1795,6 +2308,42 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "mcp:docker-gateway",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "mcp:everything",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "mcp:fetch",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -1822,6 +2371,18 @@
         ]
       },
       {
+        "source_id": "mcp:git",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:github-mcp-server",
         "target_id": "resource:mcp-specification",
         "relation": "works_with",
@@ -1846,12 +2407,72 @@
         ]
       },
       {
+        "source_id": "mcp:huggingface-mcp",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Remote Streamable HTTP MCP server at https://huggingface.co/mcp.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "mcp:kubernetes-mcp-server",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:linear-mcp",
         "target_id": "resource:mcp-specification",
         "relation": "requires",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Streamable HTTP is the primary transport; SSE remains only as a deprecated fallback.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "mcp:mcp-grafana",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "mcp:mcp-redis",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "mcp:memory",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -1867,6 +2488,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "mcp:mongodb-mcp-server",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -1894,6 +2527,18 @@
         ]
       },
       {
+        "source_id": "mcp:puppeteer",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Historical reference implementation of MCP browser tools over stdio.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:sentry-mcp",
         "target_id": "resource:mcp-specification",
         "relation": "requires",
@@ -1903,6 +2548,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "mcp:sequential-thinking",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -1918,6 +2575,18 @@
         ]
       },
       {
+        "source_id": "mcp:stripe",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Remote Streamable HTTP MCP server operated by Stripe at https://mcp.stripe.com.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "mcp:supabase-mcp",
         "target_id": "resource:mcp-specification",
         "relation": "requires",
@@ -1927,6 +2596,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "mcp:time",
+        "target_id": "resource:mcp-specification",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements the Model Context Protocol; see the server README for transport setup.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -2728,6 +3409,60 @@
     ],
     "incoming": []
   },
+  "skill:agent-skills-for-context-engineering": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "skill:alirezarezvani-claude-skills": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "skill:anthropic-skills": {
     "outgoing": [
       {
@@ -2790,6 +3525,126 @@
         ]
       },
       {
+        "source_id": "skill:agent-skills-for-context-engineering",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:alirezarezvani-claude-skills",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:antigravity-awesome-skills",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:awesome-claude-code",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:claude-code-templates",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:claude-scientific-skills",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:composio-awesome-claude-skills",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:everything-claude-code",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:jeffallan-claude-skills",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "skill:marketing-skills",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "skill:mattpocock-skills",
         "target_id": "skill:anthropic-skills",
         "relation": "works_with",
@@ -2814,6 +3669,18 @@
         ]
       },
       {
+        "source_id": "skill:travisvn-awesome-claude-skills",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "skill:vercel-agent-skills",
         "target_id": "skill:anthropic-skills",
         "relation": "works_with",
@@ -2824,8 +3691,236 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "skill:voltagent-awesome-agent-skills",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
+  },
+  "skill:antigravity-awesome-skills": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "skill:awesome-claude-code": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "skill:claude-code-templates": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "skill:claude-scientific-skills": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "skill:composio-awesome-claude-skills": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "skill:everything-claude-code": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "skill:jeffallan-claude-skills": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "skill:marketing-skills": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "skill:mattpocock-skills": {
     "outgoing": [
@@ -3092,6 +4187,33 @@
       }
     ]
   },
+  "skill:travisvn-awesome-claude-skills": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "skill:vercel-agent-skills": {
     "outgoing": [
       {
@@ -3122,6 +4244,33 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both publish agentskills.io packs via skills.sh; Vercel's pack specialises in React/Next.js/Vercel guidance.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "skill:voltagent-awesome-agent-skills": {
+    "outgoing": [
+      {
+        "target_id": "resource:agentskills-spec",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Repository ships SKILL.md skills against the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same SKILL.md ecosystem as Anthropic's reference skills; complementary curated packs.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -4738,6 +5887,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:clickhouse-mcp",
+        "target_id": "tech:clickhouse",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Runs read-only-by-default SQL against a configured ClickHouse instance, with optional embedded chDB mode.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:cassandra",
         "target_id": "tech:clickhouse",
         "relation": "alternative_to",
@@ -5060,6 +6221,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:command-r-plus": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:containerd": {
@@ -5657,6 +6822,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:docker-gateway",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Runs catalog MCP servers as Docker containers managed through the Docker engine.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "resource:full-stack-fastapi-template",
         "target_id": "tech:docker",
@@ -7085,6 +8262,10 @@
         ]
       }
     ]
+  },
+  "tech:falcon3": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:fastapi": {
     "outgoing": [
@@ -9398,6 +10579,10 @@
       }
     ]
   },
+  "tech:internlm2": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ionic-framework": {
     "outgoing": [
       {
@@ -9852,6 +11037,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:kubernetes-mcp-server",
+        "target_id": "tech:kubernetes",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Manages Kubernetes and OpenShift resources through the cluster API using kubeconfig or in-cluster credentials.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "resource:kubernetes-examples",
         "target_id": "tech:kubernetes",
@@ -11171,6 +12368,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:mongodb-mcp-server",
+        "target_id": "tech:mongodb",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Connects agents to MongoDB databases and Atlas clusters using connection strings or Atlas API credentials.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:cassandra",
         "target_id": "tech:mongodb",
@@ -12672,6 +13881,10 @@
       }
     ]
   },
+  "tech:olmo-2": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:openai-agents-sdk": {
     "outgoing": [
       {
@@ -13636,6 +14849,10 @@
         ]
       }
     ]
+  },
+  "tech:phi-4": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:pi-coding-agent": {
     "outgoing": [
@@ -14839,6 +16056,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "mcp:puppeteer",
+        "target_id": "tech:puppeteer",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Drove a Puppeteer-controlled Chromium instance exposing navigation and interaction tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -16731,6 +17960,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:mcp-redis",
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Operates on a Redis instance supplied via --url or REDIS_URL.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:dragonfly",
         "target_id": "tech:redis",
         "relation": "alternative_to",
@@ -17695,6 +18936,10 @@
     ],
     "incoming": []
   },
+  "tech:smollm3": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:snyk-cli": {
     "outgoing": [
       {
@@ -17745,6 +18990,10 @@
         ]
       }
     ]
+  },
+  "tech:solar-10-7b": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:solidjs": {
     "outgoing": [
@@ -21793,6 +23042,10 @@
         ]
       }
     ]
+  },
+  "tech:yi-1-5": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:zed": {
     "outgoing": [

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:pyright
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Pyright
 aliases:
@@ -112,7 +112,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 6.7
   permissions_required:
   - filesystem_read
   - network_outbound

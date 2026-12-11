@@ -193,8 +193,17 @@ export type AdvisoryRef = {
   id: string;
   severity?: AdvisorySeverity | null;
   cvss_vector?: string | null;
+  cvss_score?: number | null;
   fixed_in?: string | null;
   url?: string | null;
+};
+
+export type LockIn = {
+  level: "low" | "medium" | "high" | "unknown";
+  database_portable?: boolean | null;
+  auth_portable?: boolean | null;
+  storage_portable?: boolean | null;
+  notes?: string | null;
 };
 
 export type SecurityInfo = {
@@ -328,6 +337,7 @@ export type ResourceV2 = {
   };
   relationships?: Compatibility[];
   security?: SecurityInfo;
+  lock_in?: LockIn;
   evidence: EvidenceV2[];
   unknowns: string[];
   spec?: Record<string, unknown>;
@@ -362,6 +372,7 @@ export type Resource = {
   };
   relationships?: Compatibility[];
   security?: SecurityInfo;
+  lock_in?: LockIn;
   unknowns?: string[];
   spec?: Record<string, unknown>;
   profile: Profile;

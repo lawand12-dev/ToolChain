@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:rust
-record_revision: 2
+record_revision: 3
 kind: language
 name: Rust
 aliases:
@@ -103,7 +103,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: crates.io
-  openssf_scorecard: null
+  openssf_scorecard: 7.1
   permissions_required:
     - native_compiler_toolchain
   trust_notes: Safe Rust eliminates spatial/temporal memory bugs; audit any unsafe blocks and track RustSec advisories.

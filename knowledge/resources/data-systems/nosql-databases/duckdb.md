@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:duckdb"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "DuckDB"
 aliases:
@@ -134,6 +134,8 @@ security:
     - "local_filesystem_read_write"
     - "optional_http_s3_network"
   trust_notes: "When querying untrusted SQL or files, set enable_external_access = false and lock_configuration = true so queries cannot read arbitrary host paths or install extensions."
+lock_in:
+  level: "low"
 evidence:
   - id: "ev-001"
     claim: "DuckDB is MIT licensed and version 2.0.0 is the verified stable release."

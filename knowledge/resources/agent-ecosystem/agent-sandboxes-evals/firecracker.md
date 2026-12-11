@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:firecracker"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Firecracker"
 aliases: ["Firecracker VMM", "firecracker-microvm"]
@@ -91,7 +91,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 7.1
   permissions_required: ["kvm_device_access", "filesystem_read_write", "network_configuration"]
   trust_notes: "The VMM API socket must be root-only; guest kernels/images are your responsibility — patch them like any host OS and never expose the API socket to tenants."
 evidence:

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { createHash } from "node:crypto";
+import { createHash, createPrivateKey, sign } from "node:crypto";
 /**
  * Copies generated catalog artifacts, minified web indexes, per-resource JSON files,
  * schemas, llms.txt, latest downloads, and ToolChain brand assets into apps/catalog-web/public/.
@@ -141,10 +141,19 @@ writeFileSync(
   join(downloadsLatest, "manifest.json"),
   `${JSON.stringify({ domain: "https://toolchain.run", schema_version: "2.0.0", files: copied, checksums }, null, 2)}\n`,
 );
-writeFileSync(
-  join(downloadsLatest, "SHA256SUMS"),
-  copied.map((file) => `${checksums[file]}  ${file}`).join("\n") + "\n",
-);
+const sumsPath = join(downloadsLatest, "SHA256SUMS");
+writeFileSync(sumsPath, copied.map((file) => `${checksums[file]}  ${file}`).join("\n") + "\n");
+
+const signingKeyPem = process.env["TOOLCHAIN_SIGNING_PRIVATE_KEY"];
+if (signingKeyPem) {
+  const pem =
+    signingKeyPem.includes("\\n") && !signingKeyPem.includes("\n")
+      ? signingKeyPem.replace(/\\n/g, "\n")
+      : signingKeyPem;
+  const sig = sign(null, readFileSync(sumsPath), createPrivateKey(pem));
+  writeFileSync(join(downloadsLatest, "SHA256SUMS.sig"), `${sig.toString("base64")}\n`);
+  process.stdout.write(`Signed ${sumsPath} -> SHA256SUMS.sig (Ed25519)\n`);
+}
 
 if (existsSync("server.json")) {
   cpSync("server.json", join(PUBLIC, "server.json"));

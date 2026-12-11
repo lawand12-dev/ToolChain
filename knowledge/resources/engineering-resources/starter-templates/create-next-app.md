@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:create-next-app"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "create-next-app"
 aliases: ["cna"]
@@ -92,7 +92,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 6.2
   permissions_required: ["filesystem_write", "outbound_network"]
   trust_notes: "Scaffolding runs npm installs of template dependencies; pin create-next-app@16.5.1 and audit the generated lockfile before first commit."
 evidence:

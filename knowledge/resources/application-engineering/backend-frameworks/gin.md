@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:gin
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Gin
 aliases:
@@ -114,7 +114,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: Go
-  openssf_scorecard: null
+  openssf_scorecard: 6.2
   permissions_required:
   - outbound_network
   - workspace_read_write

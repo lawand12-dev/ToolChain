@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:valkey"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "Valkey"
 aliases:
@@ -116,7 +116,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.1
   permissions_required:
     - "network_socket"
     - "optional_persistent_storage"

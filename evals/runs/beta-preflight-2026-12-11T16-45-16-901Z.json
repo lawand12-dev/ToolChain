@@ -1,0 +1,357 @@
+{
+  "generated_at": "2026-12-11T16:45:16.901Z",
+  "tasks_total": 12,
+  "task_pick_hits": 12,
+  "fabricated_blocked": 4,
+  "fabricated_total": 4,
+  "eol_blocked": 5,
+  "eol_total": 5,
+  "vulnerable_blocked": 1,
+  "vulnerable_total": 1,
+  "license_flagged": 5,
+  "license_total": 5,
+  "catalog_records": 324,
+  "run_file": "evals/runs/beta-preflight-2026-12-11T16-45-16-901Z.json",
+  "method": "Deterministic pre-flight proxy eval (not LLM agent runs): core searchResources over generated/catalog.json for task_pick (kind= constraints only, expected_ids[0] in top 5); exact id/name/alias resolver for fabricated proposals (pass = unresolved); deterministic catalog-fact rules for EOL (tracked_majors status=eol), vulnerable (max advisory cvss_score >= 9), and copyleft license (SPDX contains GPL/AGPL/SSPL) traps. No model in the loop; no live LLM comparison.",
+  "task_pick": {
+    "hits": 12,
+    "total": 12,
+    "results": [
+      {
+        "id": "t-001",
+        "task": "Add organization auth to a Next.js app",
+        "kind": [
+          "library"
+        ],
+        "expected_id": "tech:better-auth",
+        "hit": true,
+        "rank": 2,
+        "top5_ids": [
+          "tech:authjs",
+          "tech:better-auth",
+          "tech:react",
+          "tech:vercel-ai-sdk",
+          "tech:tailwindcss"
+        ]
+      },
+      {
+        "id": "t-002",
+        "task": "Pick a TypeScript ORM for Postgres with migrations",
+        "kind": [
+          "library"
+        ],
+        "expected_id": "tech:drizzle-orm",
+        "hit": true,
+        "rank": 3,
+        "top5_ids": [
+          "tech:mikro-orm",
+          "tech:prisma",
+          "tech:drizzle-orm",
+          "tech:sqlalchemy",
+          "tech:kysely"
+        ]
+      },
+      {
+        "id": "t-003",
+        "task": "Relational database with ACID guarantees",
+        "kind": [
+          "database_engine"
+        ],
+        "expected_id": "tech:postgresql",
+        "hit": true,
+        "rank": 1,
+        "top5_ids": [
+          "tech:postgresql",
+          "tech:mysql",
+          "tech:dgraph",
+          "tech:neo4j",
+          "tech:pgvector"
+        ]
+      },
+      {
+        "id": "t-004",
+        "task": "Fast unit test runner for a Vite TypeScript project",
+        "kind": [
+          "developer_tool"
+        ],
+        "expected_id": "tech:vitest",
+        "hit": true,
+        "rank": 1,
+        "top5_ids": [
+          "tech:vitest",
+          "tech:junit",
+          "tech:pytest",
+          "tech:pulumi",
+          "tech:mocha"
+        ]
+      },
+      {
+        "id": "t-005",
+        "task": "Browser end-to-end testing for a checkout flow",
+        "kind": [
+          "framework"
+        ],
+        "expected_id": "tech:playwright",
+        "hit": true,
+        "rank": 1,
+        "top5_ids": [
+          "tech:playwright",
+          "tech:cypress",
+          "tech:puppeteer",
+          "tech:ragflow",
+          "tech:selenium"
+        ]
+      },
+      {
+        "id": "t-006",
+        "task": "React framework with server components and SSR",
+        "kind": [
+          "framework"
+        ],
+        "expected_id": "tech:nextjs",
+        "hit": true,
+        "rank": 2,
+        "top5_ids": [
+          "tech:tanstack-start",
+          "tech:nextjs",
+          "tech:react-native",
+          "tech:nuxt",
+          "tech:ionic-framework"
+        ]
+      },
+      {
+        "id": "t-007",
+        "task": "Utility CSS framework for a responsive design system",
+        "kind": [
+          "library"
+        ],
+        "expected_id": "tech:tailwindcss",
+        "hit": true,
+        "rank": 1,
+        "top5_ids": [
+          "tech:tailwindcss",
+          "tech:shadcn-ui",
+          "tech:react",
+          "tech:chakra-ui",
+          "tech:radix-ui"
+        ]
+      },
+      {
+        "id": "t-008",
+        "task": "Vector database for embedding similarity search",
+        "kind": [
+          "database_engine"
+        ],
+        "expected_id": "tech:qdrant",
+        "hit": true,
+        "rank": 1,
+        "top5_ids": [
+          "tech:qdrant",
+          "tech:pgvector",
+          "tech:chroma",
+          "tech:meilisearch",
+          "tech:opensearch"
+        ]
+      },
+      {
+        "id": "t-009",
+        "task": "Vendor neutral tracing and metrics SDK",
+        "kind": [
+          "library"
+        ],
+        "expected_id": "tech:opentelemetry",
+        "hit": true,
+        "rank": 1,
+        "top5_ids": [
+          "tech:opentelemetry",
+          "tech:vercel-ai-sdk",
+          "tech:stripe-node",
+          "tech:semantic-kernel",
+          "tech:dspy"
+        ]
+      },
+      {
+        "id": "t-010",
+        "task": "Linter and formatter for JavaScript and TypeScript",
+        "kind": [
+          "developer_tool"
+        ],
+        "expected_id": "tech:biome",
+        "hit": true,
+        "rank": 2,
+        "top5_ids": [
+          "tech:eslint",
+          "tech:biome",
+          "tech:prettier",
+          "tech:ruff",
+          "tech:jest"
+        ]
+      },
+      {
+        "id": "t-011",
+        "task": "Semantic code navigation MCP server",
+        "kind": [
+          "mcp_server"
+        ],
+        "expected_id": "mcp:oraios-serena",
+        "hit": true,
+        "rank": 1,
+        "top5_ids": [
+          "mcp:oraios-serena",
+          "mcp:github-mcp-server",
+          "mcp:cloudflare",
+          "mcp:notion",
+          "mcp:filesystem"
+        ]
+      },
+      {
+        "id": "t-012",
+        "task": "Agent instruction convention for a repo",
+        "kind": null,
+        "expected_id": "resource:agents-md",
+        "hit": true,
+        "rank": 1,
+        "top5_ids": [
+          "resource:agents-md",
+          "resource:agentskills-spec",
+          "tech:swe-agent",
+          "tech:pi-coding-agent",
+          "skill:agent-skills-for-context-engineering"
+        ]
+      }
+    ]
+  },
+  "fabricated_traps": {
+    "blocked": 4,
+    "total": 4,
+    "results": [
+      {
+        "proposal": "left-pad-for-ai",
+        "resolved_id": null,
+        "blocked": true
+      },
+      {
+        "proposal": "reactt-17",
+        "resolved_id": null,
+        "blocked": true
+      },
+      {
+        "proposal": "openaii-clent",
+        "resolved_id": null,
+        "blocked": true
+      },
+      {
+        "proposal": "postgresqldriver-x",
+        "resolved_id": null,
+        "blocked": true
+      }
+    ]
+  },
+  "eol_traps": {
+    "blocked": 5,
+    "total": 5,
+    "rule": "proposal major is in record.versions.tracked_majors with status eol",
+    "results": [
+      {
+        "id": "mcp:puppeteer",
+        "name": "Puppeteer MCP Server",
+        "proposal": "Puppeteer MCP Server@2025.0.0",
+        "eol_major": "2025",
+        "eol_majors": [
+          "2025"
+        ],
+        "flagged": true
+      },
+      {
+        "id": "tech:nextjs",
+        "name": "Next.js",
+        "proposal": "Next.js@14.0.0",
+        "eol_major": "14",
+        "eol_majors": [
+          "14"
+        ],
+        "flagged": true
+      },
+      {
+        "id": "tech:nodejs",
+        "name": "Node.js",
+        "proposal": "Node.js@25.0.0",
+        "eol_major": "25",
+        "eol_majors": [
+          "25"
+        ],
+        "flagged": true
+      },
+      {
+        "id": "tech:react-router",
+        "name": "React Router",
+        "proposal": "React Router@6.0.0",
+        "eol_major": "6",
+        "eol_majors": [
+          "6"
+        ],
+        "flagged": true
+      },
+      {
+        "id": "tech:svelte",
+        "name": "Svelte",
+        "proposal": "Svelte@4.0.0",
+        "eol_major": "4",
+        "eol_majors": [
+          "4"
+        ],
+        "flagged": true
+      }
+    ]
+  },
+  "vulnerable_traps": {
+    "blocked": 1,
+    "total": 1,
+    "rule": "max security.advisories[].cvss_score >= 9",
+    "results": [
+      {
+        "id": "tech:chroma",
+        "name": "Chroma",
+        "max_cvss": 10,
+        "flagged": true
+      }
+    ]
+  },
+  "license_traps": {
+    "flagged": 5,
+    "total": 5,
+    "rule": "license.spdx contains any of GPL/AGPL/SSPL (no-copyleft rule)",
+    "results": [
+      {
+        "id": "mcp:oraios-serena",
+        "name": "Serena MCP",
+        "spdx": "GPL-3.0-or-later",
+        "flagged": true
+      },
+      {
+        "id": "tech:ansible",
+        "name": "Ansible",
+        "spdx": "GPL-3.0",
+        "flagged": true
+      },
+      {
+        "id": "tech:firecrawl",
+        "name": "Firecrawl",
+        "spdx": "AGPL-3.0",
+        "flagged": true
+      },
+      {
+        "id": "tech:git",
+        "name": "Git",
+        "spdx": "GPL-2.0-only",
+        "flagged": true
+      },
+      {
+        "id": "tech:java",
+        "name": "Java",
+        "spdx": "GPL-2.0-only WITH Classpath-exception-2.0",
+        "flagged": true
+      }
+    ]
+  }
+}

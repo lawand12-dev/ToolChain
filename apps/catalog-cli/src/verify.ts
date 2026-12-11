@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, createPublicKey, type KeyObject, verify } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -58,4 +58,37 @@ export function verifyDirectory(dir: string): { source: string; files: VerifiedF
 
 export function allOk(files: VerifiedFile[]): boolean {
   return files.length > 0 && files.every((f) => f.ok);
+}
+
+/** Load an Ed25519 public key from a PEM string or a path to a PEM file. */
+export function loadPublicKey(publicKeyPem: string): KeyObject {
+  const pem =
+    publicKeyPem.includes("BEGIN") || !existsSync(publicKeyPem)
+      ? publicKeyPem
+      : readFileSync(publicKeyPem, "utf8");
+  return createPublicKey(pem);
+}
+
+function decodeSignature(sigPath: string): Buffer {
+  const raw = readFileSync(sigPath);
+  const isText = raw.every((b) => b === 9 || b === 10 || b === 13 || (b >= 32 && b <= 126));
+  if (!isText) return raw;
+  const text = raw.toString("utf8").trim();
+  if (/^[0-9a-fA-F]{128}$/.test(text)) return Buffer.from(text, "hex");
+  return Buffer.from(text, "base64");
+}
+
+/**
+ * Verify an Ed25519 signature (base64 text, hex text, or raw bytes) over the
+ * exact bytes of a SHA256SUMS file. Returns false on any failure; never throws.
+ * `publicKeyPem` may be a PEM string or a path to a PEM file.
+ */
+export function verifySignature(sumsPath: string, sigPath: string, publicKeyPem: string): boolean {
+  try {
+    const sumsBytes = readFileSync(sumsPath);
+    const sigBytes = decodeSignature(sigPath);
+    return verify(null, sumsBytes, loadPublicKey(publicKeyPem), sigBytes);
+  } catch {
+    return false;
+  }
 }

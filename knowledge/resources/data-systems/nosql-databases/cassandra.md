@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:cassandra
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: Apache Cassandra
 aliases:
@@ -112,7 +112,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 4.6
   permissions_required:
   - outbound_network
   - workspace_read_write

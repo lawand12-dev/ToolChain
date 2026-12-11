@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:caddy"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Caddy"
 aliases: ["caddyserver", "caddy2"]
@@ -92,7 +92,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: "Go"
-  openssf_scorecard: null
+  openssf_scorecard: 8.3
   permissions_required: ["network_bind_80_443", "certificate_storage_write"]
   trust_notes: "Keep the admin API bound to localhost:2019 (default) and never expose it publicly; configure on_demand_tls ask endpoints to prevent certificate exhaustion abuse."
 evidence:

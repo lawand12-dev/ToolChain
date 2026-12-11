@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pydantic"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Pydantic"
 aliases:
@@ -114,7 +114,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
-  openssf_scorecard: null
+  openssf_scorecard: 6.8
   permissions_required: []
   trust_notes: "Validation is not authorization; enforce Strict types and size limits on untrusted payloads before model parsing."
 evidence:

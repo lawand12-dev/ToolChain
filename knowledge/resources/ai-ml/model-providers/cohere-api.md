@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:cohere-api
-record_revision: 1
+record_revision: 3
 kind: cloud_service
 name: Cohere API
 aliases:
@@ -112,11 +112,13 @@ relationships:
 security:
   execution_model: remote_api
   osv_ecosystem: pypi
-  openssf_scorecard: null
+  openssf_scorecard: 5.2
   permissions_required:
   - outbound_network
   - api_key
   trust_notes: 'COHERE_API_KEY unlocks billed usage and your data leaves to Cohere''s cloud: keep keys server-side only, set spend limits, and review data-processing terms for regulated content.'
+lock_in:
+  level: high
 evidence:
 - id: ev-001
   claim: The cohere Python SDK 7.3.3 is published on GitHub (cohere-ai/cohere-python) under MIT.

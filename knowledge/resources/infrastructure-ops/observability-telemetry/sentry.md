@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:sentry
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Sentry
 aliases:
@@ -133,7 +133,7 @@ relationships:
 security:
   execution_model: remote_api
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 7.6
   permissions_required:
     - network_access
   trust_notes: "Configure sendDefaultPii: false and server-side data scrubbing rules so auth tokens, cookies, and customer PII are stripped before leaving application hosts."

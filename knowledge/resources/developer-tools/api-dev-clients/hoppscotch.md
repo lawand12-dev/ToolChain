@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hoppscotch"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Hoppscotch"
 aliases: ["Hoppscotch API client"]
@@ -103,7 +103,7 @@ relationships:
 security:
   execution_model: "mixed"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 5.9
   permissions_required: ["outbound_network", "workspace_read_write"]
   trust_notes: "Environment variables may hold bearer tokens; keep secrets out of shared collections, prefer self-hosting for internal APIs, and rotate tokens emailed through shared workspaces."
 evidence:

@@ -26,6 +26,8 @@ export type SearchFilters = {
    * level. Records with no advisory data pass (unknown ≠ clean).
    */
   excludeAdvisorySeverity?: Array<"critical" | "high" | "medium" | "low">;
+  /** Attach facet counts over the query-matched candidate set to the result. */
+  facets?: boolean;
   language?: string;
   platform?: string;
   licenseSpdx?: string;

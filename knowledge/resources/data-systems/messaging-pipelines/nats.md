@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nats"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "NATS"
 aliases: ["nats-server", "nats-io"]
@@ -92,7 +92,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: "Go"
-  openssf_scorecard: null
+  openssf_scorecard: 7.6
   permissions_required: ["network_listen_4222", "tls_client_certs", "jetstream_storage"]
   trust_notes: "Default NATS is unauthenticated; require TLS plus users/permissions (or NKEYs/JWTs) and scope subjects per service before any shared deployment."
 evidence:

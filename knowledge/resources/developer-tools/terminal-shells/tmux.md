@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tmux"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "tmux"
 aliases: ["tmux multiplexer", "terminal multiplexer"]
@@ -91,7 +91,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.2
   permissions_required: ["filesystem_read", "filesystem_write", "outbound_network"]
   trust_notes: "A tmux socket is effectively shell access to that user's account; keep socket permissions default-tight, avoid shared XDG_RUNTIME_DIR setups, and kill idle root sessions."
 evidence:

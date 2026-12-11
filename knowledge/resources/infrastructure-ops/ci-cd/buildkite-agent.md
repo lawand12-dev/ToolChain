@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:buildkite-agent"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Buildkite Agent"
 aliases: ["buildkite-agent", "Buildkite runner agent"]
@@ -102,7 +102,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.3
   permissions_required: ["outbound_https_to_buildkite", "agent_token", "process_execution"]
   trust_notes: "Agents execute pipeline-defined shell on your machines; issue distinct agent tokens per fleet, run untrusted fork code only on ephemeral/isolated agents, and keep agent binaries patched."
 evidence:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prometheus"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Prometheus"
 aliases:
@@ -109,7 +109,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: "Go"
-  openssf_scorecard: null
+  openssf_scorecard: 8.8
   permissions_required:
     - "network_scrape_endpoints"
   trust_notes: "Prometheus does not include built-in multi-tenant authentication; place its web UI and admin APIs behind a reverse proxy or private network."

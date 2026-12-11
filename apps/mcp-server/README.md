@@ -1,6 +1,6 @@
 # @toolchain/mcp-server
 
-Read-only MCP server over the compiled ToolChain catalog. It exposes 16 tools in the full profile (5 in the default stdio core profile), 3 prompts, and 7 URI resource templates over two transports with identical schemas: local **stdio** (offline, reads `generated/catalog.sqlite`) and hosted **Streamable HTTP** at `https://toolchain.run/api/mcp` (zero install).
+Read-only MCP server over the compiled ToolChain catalog. It exposes 18 tools in the full profile (5 in the default stdio core profile), 3 prompts, and 7 URI resource templates over two transports with identical schemas: local **stdio** (offline, reads `generated/catalog.sqlite`) and hosted **Streamable HTTP** at `https://toolchain.run/api/mcp` (zero install).
 
 Requirements: Node.js **>= 22.13** and npm 10+.
 
@@ -42,7 +42,7 @@ Local stdio from a checkout:
 
 ## Tools
 
-All 16 tools are read-only (`readOnlyHint: true`, `destructiveHint: false`). Descriptions match `src/register.ts`.
+All 18 tools are read-only (`readOnlyHint: true`, `destructiveHint: false`). Descriptions match `src/register.ts`.
 
 | Tool                        | Description                                                                                                       |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------- |

@@ -4,16 +4,24 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join } from "node:path";
-import type { ChangeEventKind, ManifestInput } from "@toolchain/catalog-core";
+import { basename, dirname, isAbsolute, join } from "node:path";
+import type {
+  ChangeEventKind,
+  LicensePolicy,
+  ManifestInput,
+  ModelTaskClass,
+} from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
   auditProjectManifests,
   buildOnboardingStarterKit,
+  buildPreflightReceipt,
   checkVersionStatus,
   compareResources,
   detectStackConflicts,
+  evaluateDependencyProposals,
   findDependencyPath,
+  fitModelsForTask,
   formatAuditMarkdown,
   formatBlueprintMarkdown,
   prepareProjectBlueprint,
@@ -39,11 +47,16 @@ import { Command } from "commander";
 import pkg from "../package.json";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, resolveChoiceResource, saveChoice } from "./choices";
-import { summarizeCollection, summarizePlaybook } from "./commands";
+import {
+  collectRepeatable,
+  parseSpecEquals,
+  summarizeCollection,
+  summarizePlaybook,
+} from "./commands";
 import { buildCompletion, type CompletionShell } from "./completion";
 import { type AgentTarget, agentInstall } from "./init";
 import { fetchLatestVersion, PACKAGE_NAME } from "./update-check";
-import { allOk, verifyDirectory } from "./verify";
+import { allOk, verifyDirectory, verifySignature } from "./verify";
 
 function cacheDbPath(): string {
   const base = process.env["XDG_DATA_HOME"] ?? join(homedir(), ".local", "share");
@@ -111,6 +124,44 @@ program
   .option("--open-source", "Only verified open-source licenses")
   .option("--self-hostable", "Only self-hostable resources")
   .option("--lifecycle <status...>", "Filter by lifecycle status")
+  .option(
+    "--exclude-kind <kind...>",
+    "Exclude resource kind(s) (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option("--exclude-tag <tag...>", "Exclude tag(s) (repeatable)", collectRepeatable, [])
+  .option(
+    "--exclude-license <spdx...>",
+    "Exclude SPDX license identifier(s) (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option(
+    "--exclude-pricing-model <model...>",
+    "Exclude pricing model(s) (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option("--exclude-id <id...>", "Exclude resource ID(s) (repeatable)", collectRepeatable, [])
+  .option(
+    "--version-status <status...>",
+    "Filter by tracked-major status: current | supported | maintenance | eol (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option(
+    "--spec-equals <key=value...>",
+    "Dotted-path equality filter, e.g. spec.read_only=true (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option(
+    "--exclude-advisory-severity <level...>",
+    "Exclude resources whose highest advisory severity reaches level: critical | high | medium | low (repeatable)",
+    collectRepeatable,
+    [],
+  )
   .option("-n, --limit <n>", "Max results (1-20)", "8")
   .option("--format <fmt>", "Output format: json | human", "json")
   .action(
@@ -130,10 +181,26 @@ program
         openSource?: boolean;
         selfHostable?: boolean;
         lifecycle?: string[];
+        excludeKind: string[];
+        excludeTag: string[];
+        excludeLicense: string[];
+        excludePricingModel: string[];
+        excludeId: string[];
+        versionStatus: string[];
+        specEquals: string[];
+        excludeAdvisorySeverity: string[];
         limit: string;
         format: string;
       },
     ) => {
+      let specEquals: Record<string, unknown> | undefined;
+      try {
+        specEquals = opts.specEquals?.length ? parseSpecEquals(opts.specEquals) : undefined;
+      } catch (e) {
+        process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
+        process.exitCode = 1;
+        return;
+      }
       const c = db();
       const results = searchCatalog(c, {
         query: query.join(" "),
@@ -150,6 +217,14 @@ program
         openSource: opts.openSource,
         selfHostable: opts.selfHostable,
         lifecycle: opts.lifecycle as never,
+        excludeKinds: opts.excludeKind as never,
+        excludeTags: opts.excludeTag,
+        excludeLicenseSpdx: opts.excludeLicense,
+        excludePricingModels: opts.excludePricingModel,
+        excludeIds: opts.excludeId,
+        versionStatusIn: opts.versionStatus as never,
+        specEquals,
+        excludeAdvisorySeverity: opts.excludeAdvisorySeverity as never,
         limit: Math.min(20, Math.max(1, Number(opts.limit) || 8)),
       });
       if (opts.format === "human") {
@@ -392,6 +467,94 @@ program
   });
 
 program
+  .command("check")
+  .description("Firewall-check proposed dependencies (name[@version]) against the verified catalog")
+  .argument("<proposals...>", "Package names, ids, or name@version proposals")
+  .option("--policy <policy>", "License policy: permissive-only | no-copyleft | any", "no-copyleft")
+  .option("--format <fmt>", "Output format: human | json", "human")
+  .action((proposals: string[], opts: { policy: string; format: string }) => {
+    const policies: LicensePolicy[] = ["permissive-only", "no-copyleft", "any"];
+    if (!policies.includes(opts.policy as LicensePolicy)) {
+      process.stderr.write(`Invalid --policy: ${opts.policy}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    const parsed = proposals.map((raw) => {
+      const at = raw.lastIndexOf("@");
+      return at > 0
+        ? { name: raw.slice(0, at), version: raw.slice(at + 1) }
+        : { name: raw, version: undefined as string | undefined };
+    });
+    const c = db();
+    const checks = evaluateDependencyProposals(allRecords(c), parsed, {
+      licensePolicy: opts.policy as LicensePolicy,
+    });
+    const receipt = buildPreflightReceipt(checks);
+    c.db.close();
+    if (receipt.blocking.length > 0) process.exitCode = 1;
+    if (opts.format === "json") {
+      out(json({ checks, receipt }));
+      return;
+    }
+    for (const check of checks) {
+      const pin = check.pinned_version ? ` -> ${check.pinned_version}` : "";
+      const codes = check.reason_codes.length > 0 ? ` (${check.reason_codes.join(", ")})` : "";
+      out(
+        `${check.verdict.toUpperCase().padEnd(7)} ${check.input.name}${pin}${codes} — ${check.note}`,
+      );
+    }
+    out(
+      `receipt: ok=${receipt.ok} pass=${receipt.counts.pass} block=${receipt.counts.block} unknown=${receipt.counts.unknown} (unknown is not safe)`,
+    );
+  });
+
+program
+  .command("models")
+  .description("Deterministic model-to-task fit from verified catalog specs")
+  .option(
+    "--task-class <cls>",
+    "routine | deep-reasoning | long-context | multimodal | coding",
+    "coding",
+  )
+  .option("--open-only", "Only open-weights models")
+  .option("--tool-calling", "Require tool calling")
+  .option("--format <fmt>", "Output format: human | json", "human")
+  .action(
+    (opts: { taskClass: string; openOnly?: boolean; toolCalling?: boolean; format: string }) => {
+      const classes: ModelTaskClass[] = [
+        "routine",
+        "deep-reasoning",
+        "long-context",
+        "multimodal",
+        "coding",
+      ];
+      if (!classes.includes(opts.taskClass as ModelTaskClass)) {
+        process.stderr.write(`Invalid --task-class: ${opts.taskClass}\n`);
+        process.exitCode = 1;
+        return;
+      }
+      const c = db();
+      const result = fitModelsForTask(allRecords(c), {
+        taskClass: opts.taskClass as ModelTaskClass,
+        openWeightsOnly: opts.openOnly === true,
+        needsToolCalling: opts.toolCalling === true,
+      });
+      c.db.close();
+      if (opts.format === "json") {
+        out(json(result));
+        return;
+      }
+      for (const cand of result.candidates) {
+        out(
+          `${cand.name} (${cand.id}) score=${cand.score} ctx=${cand.context_window_tokens ?? "unknown"} tools=${cand.tool_calling ?? "unknown"} — ${cand.fit_reasons.join("; ") || "no spec fit signals"}`,
+        );
+      }
+      if (result.candidates.length === 0) out("No ai_model records match the stated spec gates.");
+      out(result.note);
+    },
+  );
+
+program
   .command("taxonomy")
   .description("List top-level engineering categories, subcategories, and live resource counts")
   .option("--category <slug>", "Inspect one category slug")
@@ -486,7 +649,7 @@ program
   .option("--no-skills", "Exclude Agent Skills recommendations")
   .option("--no-mcp", "Exclude MCP server recommendations")
   .option("--format <fmt>", "Output format: md | json", "md")
-  .option("--emit-starter <dir>", "Write AGENTS.md, .mcp.json, and docs/adr/001-initial-stack.md")
+  .option("--emit-starter <dir>", "Write AGENTS.md, .mcp.json, ADR, and toolchain.lock.json")
   .action(
     (
       description: string[],
@@ -522,8 +685,13 @@ program
         writeFileSync(join(opts.emitStarter, "AGENTS.md"), kit.agents_md, "utf8");
         writeFileSync(join(opts.emitStarter, ".mcp.json"), kit.mcp_json, "utf8");
         writeFileSync(join(opts.emitStarter, "docs/adr/001-initial-stack.md"), kit.adr_md, "utf8");
+        writeFileSync(
+          join(opts.emitStarter, "toolchain.lock.json"),
+          kit.toolchain_lock_json,
+          "utf8",
+        );
         out(
-          `Wrote starter kit to ${opts.emitStarter}: AGENTS.md, .mcp.json, docs/adr/001-initial-stack.md`,
+          `Wrote starter kit to ${opts.emitStarter}: AGENTS.md, .mcp.json, docs/adr/001-initial-stack.md, toolchain.lock.json`,
         );
         return;
       }
@@ -630,18 +798,51 @@ program
     "Directory holding SHA256SUMS or manifest.json (default: catalog DB directory)",
   )
   .option("--format <fmt>", "Output format: json | human", "human")
-  .action((dirArg: string | undefined, opts: { format: string }) => {
+  .option("--sig <path>", "Path to SHA256SUMS.sig (Ed25519 signature of SHA256SUMS)")
+  .option("--pubkey <pem-or-path>", "Ed25519 public key as PEM string or path to a PEM file")
+  .action((dirArg: string | undefined, opts: { format: string; sig?: string; pubkey?: string }) => {
     const dir = dirArg ?? dirname(DB);
     const { source, files } = verifyDirectory(dir);
-    const ok = allOk(files);
+    const checksumOk = allOk(files);
+    let signatureOk: boolean | undefined;
+    if (opts.sig && opts.pubkey) {
+      const sigPath = isAbsolute(opts.sig) || existsSync(opts.sig) ? opts.sig : join(dir, opts.sig);
+      const pubkey =
+        !opts.pubkey.includes("BEGIN") && !isAbsolute(opts.pubkey) && !existsSync(opts.pubkey)
+          ? join(dir, opts.pubkey)
+          : opts.pubkey;
+      signatureOk = verifySignature(join(dir, "SHA256SUMS"), sigPath, pubkey);
+    } else if (opts.sig || opts.pubkey) {
+      signatureOk = false;
+    }
+    const ok = checksumOk && signatureOk !== false;
     if (opts.format === "json") {
-      out(JSON.stringify({ ok, dir, source, files }, null, 2));
+      out(
+        JSON.stringify(
+          {
+            ok,
+            dir,
+            source,
+            files,
+            ...(signatureOk !== undefined ? { signature_ok: signatureOk } : {}),
+          },
+          null,
+          2,
+        ),
+      );
     } else {
       for (const f of files) {
         out(`${f.ok ? "ok  " : "FAIL"} ${f.file} sha256:${(f.actual ?? "missing").slice(0, 16)}`);
       }
+      if (signatureOk !== undefined) out(`signature_ok: ${signatureOk}`);
       out(
-        `${ok ? "all checksums verified" : "CHECKSUM MISMATCH"} (${files.length} files, source: ${source})`,
+        `${
+          !checksumOk
+            ? "CHECKSUM MISMATCH"
+            : signatureOk === false
+              ? "SIGNATURE MISMATCH"
+              : "all checksums verified"
+        } (${files.length} files, source: ${source})`,
       );
     }
     if (!ok) process.exitCode = 1;

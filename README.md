@@ -77,25 +77,25 @@ npm run catalog -- compare tech:drizzle-orm tech:prisma
 
 | Area                        | State                                                                                                                                                                                          |
 | :-------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Canonical records           | **288** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/) with **236** verified `context.dev` brand logos                                                           |
+| Canonical records           | **324** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/) with **236** verified `context.dev` brand logos                                                           |
 | Controlled taxonomy         | **9** top-level categories, **60** subcategories ([`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml))                                                                  |
 | Curated reference stacks    | **9** hydrated reference stacks and workflow kits ([`knowledge/collections/`](knowledge/collections/))                                                                                         |
 | Engineering playbooks       | **9** problem playbooks ([`knowledge/problems/`](knowledge/problems/)) with pitfalls, patterns, and verification checklists                                                                    |
 | Tracked version snapshots   | **11** major-version delta files ([`knowledge/versions/`](knowledge/versions/)) covering React 18, Prisma 6, TypeScript 5, React Router 6/7, Next.js 14/15, Tailwind 3, PostgreSQL 18, Redis 7 |
 | Resource schemas            | **12** schema-differentiated kinds ([`knowledge/schemas/kinds/`](knowledge/schemas/kinds/)) validated with JSON Schema Draft 2020-12 + Ajv                                                     |
-| MCP surface                 | **15** read-only tools, **3** reusable prompts, argument completions, and **7** URI templates (including Skills-over-MCP) over Streamable HTTP + stdio                                         |
+| MCP surface                 | **18** read-only tools, **3** reusable prompts, argument completions, and **7** URI templates (including Skills-over-MCP) over Streamable HTTP + stdio                                         |
 | Project preparation & audit | Deterministic zero-LLM blueprint + starter kit (`AGENTS.md`, `.mcp.json`, ADR) & repo manifest auditor across Web (`/prepare`), MCP, and CLI                                                   |
 | Compiled artifacts          | `generated/catalog.sqlite` (SQLite + FTS5 + normalized graph + brand assets), `generated/catalog.json`, 8 JSON indexes, `llms.txt`, `llms-full.txt`, SVG badges                                |
 
-See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 288 records.
+See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 324 records.
 
 ## Serving surfaces, one compiled catalog
 
 | Surface                                        | What it provides                                                                                                                                                                                                                                            |
 | :--------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Web UI (`apps/catalog-web`)**                | Monochrome Linear/Vercel-inspired dark & light interface with instant search, `/prepare` project blueprint workbench, installed-version checker, difference-highlighting compare, curated stacks, local ADR choices, quick-jump (`/`), and live MCP tester. |
-| **Remote HTTP MCP (`api/mcp.mjs`)**            | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` (pre-bundled from `apps/mcp-server/src/http.ts`) with 16 read-only tools, 3 prompts, and 7 URI templates.                                                            |
-| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 16 tools (5 in the default core profile; `TOOLCHAIN_PROFILE=full` for all) and 7 cacheable URI resource templates.                                                                    |
+| **Remote HTTP MCP (`api/mcp.mjs`)**            | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` (pre-bundled from `apps/mcp-server/src/http.ts`) with 18 read-only tools, 3 prompts, and 7 URI templates.                                                            |
+| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 18 tools (5 in the default core profile; `TOOLCHAIN_PROFILE=full` for all) and 7 cacheable URI resource templates.                                                                    |
 | **CLI (`apps/catalog-cli`)**                   | Terminal search (`--format human\|json`), version/EOL audits (`version --installed`), compatibility graph traversal, comparisons, and Markdown/JSON engineering blueprints (`prepare`).                                                                     |
 | **Static exports (`apps/catalog-web/public`)** | Direct CORS-enabled `/llms.txt`, `/catalog.json`, `/server.json`, `/indexes/*.json`, `/schemas/v2.0.0/*`, `/brand/*`, and `/downloads/latest/catalog.sqlite`.                                                                                               |
 
@@ -242,7 +242,7 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 ├── api/                       Vercel serverless Streamable HTTP MCP endpoint (/api/mcp)
 ├── apps/
 │   ├── catalog-web/           React 19 + Vite 8 + Tailwind 4 UI & local 127.0.0.1 server
-│   ├── mcp-server/            Read-only offline stdio MCP server (16 tools + 7 URI templates)
+│   ├── mcp-server/            Read-only offline stdio MCP server (18 tools + 7 URI templates)
 │   └── catalog-cli/           Terminal CLI for search, version audits, compare, blueprints, choices
 ├── assets/brand/              Monochrome logo lockups (dark/light), favicons, PWA icons, OG banner
 ├── packages/
@@ -252,7 +252,7 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 │   ├── catalog-ui/            Shared Base UI primitives, monochrome tokens, repository seam
 │   └── source-adapters/       Read-only upstream parsers and staging seam
 ├── knowledge/
-│   ├── resources/             288 canonical Markdown profiles across 9 categories
+│   ├── resources/             324 canonical Markdown profiles across 9 categories
 │   ├── collections/           10 curated reference stacks and workflow kits (YAML)
 │   ├── taxonomy/              Controlled 9-category / 60-subcategory & tag registries
 │   ├── schemas/               JSON Schema Draft 2020-12 base + 12 kind contracts
@@ -289,8 +289,8 @@ Measured, not estimated from prose — `tools/list` byte counts are live schema 
 
 | Metric                                                   | Value                                                                                                                        |
 | :------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
-| MCP tools exposed                                        | **16** read-only tools in the full profile, **5** in core (+ 3 prompts, 7 URI templates)                                     |
-| `tools/list` schema size (ToolChain, `v2.1.0`, live)     | **17,426 bytes** full profile (~4,357 tokens); stdio default `TOOLCHAIN_PROFILE=core` = 5 tools, 8,909 bytes (~2,228 tokens) |
+| MCP tools exposed                                        | **18** read-only tools in the full profile, **5** in core (+ 3 prompts, 7 URI templates)                                     |
+| `tools/list` schema size (ToolChain, `v2.1.0`, live)     | **18,639 bytes** full profile (~4,660 tokens); stdio default `TOOLCHAIN_PROFILE=core` = 5 tools, 8,859 bytes (~2,215 tokens) |
 | `tools/list` schema size (Context7, for comparison)      | 2 tools, ~985 tokens — leaner schema, but docs retrieval only; see positioning above                                         |
 | Progressive retrieval vs full-catalog dump (benchmark)   | **99.92%** payload reduction (`scripts/benchmark-scenarios.ts`, scenario 7)                                                  |
 | `search_resources`, `limit=5` (`npm run report:tokens`)  | 2,767 bytes, **~692 tokens** slim card (5,124 bytes with `detail: "full"`)                                                   |

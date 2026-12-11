@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:stripe-node"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Stripe Node SDK"
 aliases:
@@ -118,7 +118,7 @@ relationships:
 security:
   execution_model: "remote_api"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 7.2
   permissions_required:
     - "network_outbound"
     - "secret_api_key"

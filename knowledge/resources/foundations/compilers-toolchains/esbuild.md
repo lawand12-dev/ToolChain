@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:esbuild
-record_revision: 1
+record_revision: 2
 kind: runtime_toolchain
 name: esbuild
 aliases:
@@ -115,7 +115,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 3.8
   permissions_required:
     - filesystem_read
     - filesystem_write

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:expo
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Expo
 aliases:
@@ -130,7 +130,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 5.6
   permissions_required:
     - filesystem_read
     - filesystem_write

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:git"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Git"
 aliases: ["git", "Git VCS"]
@@ -91,7 +91,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 5.7
   permissions_required: ["filesystem_read", "filesystem_write", "outbound_network"]
   trust_notes: "Hooks and aliased commands execute with user privileges; never run git hooks from untrusted clones blindly, pin versions in CI images, and verify signatures on signed releases."
 evidence:

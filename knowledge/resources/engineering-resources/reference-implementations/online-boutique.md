@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:online-boutique"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Online Boutique (microservices-demo)"
 aliases: ["Online Boutique", "microservices-demo", "GoogleCloudPlatform microservices demo"]
@@ -90,7 +90,7 @@ relationships:
 security:
   execution_model: "mixed"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 4.6
   permissions_required: ["outbound_network", "workspace_read_write"]
   trust_notes: "Demo services intentionally simplify security (no real auth boundary, in-memory/session shortcuts); never expose an unmodified deployment to untrusted networks."
 evidence:

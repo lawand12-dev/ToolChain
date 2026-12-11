@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mkdocs-material"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Material for MkDocs"
 aliases: ["mkdocs-material", "Material theme for MkDocs"]
@@ -100,7 +100,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
-  openssf_scorecard: null
+  openssf_scorecard: 5.6
   permissions_required: ["workspace_read_write", "outbound_network"]
   trust_notes: "MkDocs plugins execute at build time; pin mkdocs-material and plugins in requirements, and review third-party plugin code before enabling it in CI."
 evidence:

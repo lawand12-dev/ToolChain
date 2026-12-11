@@ -10,7 +10,33 @@ export type OnboardingStarterKit = {
   agents_md: string;
   mcp_json: string;
   adr_md: string;
+  toolchain_lock_json: string;
 };
+
+/**
+ * Deterministic pin manifest for the selected stack (B10). Versions come
+ * only from verified record facts; drift is checked by comparing an
+ * installed manifest against these pins with `check_dependencies`.
+ */
+export function formatToolchainLockJson(bp: ProjectBlueprint): string {
+  const primaries = [
+    ...bp.layers.flatMap((layer) => layer.candidates.slice(0, 1)),
+    ...bp.mcp_servers,
+    ...bp.agent_skills,
+  ];
+  const seen = new Set<string>();
+  const pins = primaries
+    .filter((c) => (seen.has(c.id) ? false : (seen.add(c.id), true)))
+    .map((c) => ({
+      id: c.id,
+      name: c.name,
+      kind: c.kind,
+      pinned_version: c.recommended_version ?? c.latest_stable,
+      latest_stable: c.latest_stable,
+      license_spdx: c.license_spdx,
+    }));
+  return JSON.stringify({ schema_version: "1.0.0", generated_at: bp.generated_at, pins }, null, 2);
+}
 
 /** Generate a cross-agent AGENTS.md specification grounded in verified catalog versions. */
 export function formatAgentsMd(bp: ProjectBlueprint): string {
@@ -51,6 +77,83 @@ export function formatAgentsMd(bp: ProjectBlueprint): string {
     );
   }
   lines.push("");
+
+  const versionNotes: string[] = [];
+  for (const layer of bp.layers) {
+    const primary = layer.candidates[0];
+    if (!primary) continue;
+    if (
+      primary.recommended_version &&
+      primary.latest_stable &&
+      primary.recommended_version !== primary.latest_stable
+    ) {
+      versionNotes.push(
+        `- \`${primary.id}\`: pin is recommended \`${primary.recommended_version}\`, latest stable is \`${primary.latest_stable}\` — do not assume newest-major APIs without checking \`get_version_delta\`.`,
+      );
+    }
+    const eol = primary.tracked_majors.filter((m) => m.status === "eol");
+    for (const m of eol) {
+      versionNotes.push(
+        `- \`${primary.id}\` major ${m.major} is EOL${m.migration_url ? ` (migration: ${m.migration_url})` : ""} — never target it in new code.`,
+      );
+    }
+    if (["deprecated", "archived", "discontinued"].includes(primary.software_status)) {
+      versionNotes.push(
+        `- \`${primary.id}\` software status is \`${primary.software_status}\` — revisit this choice before committing.`,
+      );
+    }
+    if (primary.verification_status !== "verified" && primary.verification_status !== "unknown") {
+      versionNotes.push(
+        `- \`${primary.id}\` verification is \`${primary.verification_status}\` (last verified ${primary.last_verified_at}) — re-check version claims against primary sources.`,
+      );
+    }
+  }
+  if (versionNotes.length > 0) {
+    lines.push(
+      "## Version Currency Notes (Since-Cutoff Guardrails)",
+      "",
+      "Models write the APIs they were trained on. These pinned versions are newer than common training cutoffs — verify signatures with `get_version_delta` / `upgrade_plan` before using an API:",
+      "",
+      ...versionNotes,
+      "",
+    );
+  }
+
+  const setupNotes: string[] = [];
+  const setupPrimaries = [
+    ...bp.layers.flatMap((layer) => layer.candidates.slice(0, 1)),
+    ...(bp.mcp_servers[0] ? [bp.mcp_servers[0]] : []),
+    ...(bp.agent_skills[0] ? [bp.agent_skills[0]] : []),
+  ];
+  for (const primary of setupPrimaries) {
+    const facts: string[] = [];
+    if (primary.platforms.length > 0) facts.push(`platforms: ${primary.platforms.join(", ")}`);
+    if (primary.languages.length > 0) facts.push(`languages: ${primary.languages.join(", ")}`);
+    if (primary.minimum_supported) facts.push(`minimum supported: ${primary.minimum_supported}`);
+    if (primary.env_vars.length > 0) {
+      facts.push(
+        `env vars: ${primary.env_vars
+          .map(
+            (v) =>
+              `\`${v.name}\`${v.required ? " (required)" : ""}${v.secret ? " (secret — set locally, never commit)" : ""}`,
+          )
+          .join(", ")}`,
+      );
+    }
+    if (facts.length > 0) {
+      setupNotes.push(`- \`${primary.id}\`: ${facts.join("; ")}.`);
+    }
+  }
+  if (setupNotes.length > 0) {
+    lines.push(
+      "## Setup Prerequisites & Environment (Catalog Facts Only)",
+      "",
+      "Only facts declared in verified catalog records. Anything not listed here is unknown — confirm it, do not invent config keys, env vars, or install steps:",
+      "",
+      ...setupNotes,
+      "",
+    );
+  }
 
   if (bp.stack_conflicts.length > 0) {
     lines.push(
@@ -183,11 +286,12 @@ export function formatStackAdr(bp: ProjectBlueprint): string {
   return lines.join("\n");
 }
 
-/** Build the complete starter kit bundle (AGENTS.md, .mcp.json, ADR-001). */
+/** Build the complete starter kit bundle (AGENTS.md, .mcp.json, ADR-001, lock manifest). */
 export function buildOnboardingStarterKit(bp: ProjectBlueprint): OnboardingStarterKit {
   return {
     agents_md: formatAgentsMd(bp),
     mcp_json: formatMcpJson(bp),
     adr_md: formatStackAdr(bp),
+    toolchain_lock_json: formatToolchainLockJson(bp),
   };
 }

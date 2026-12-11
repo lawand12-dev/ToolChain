@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:radix-ui"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Radix UI"
 aliases: ["radix-ui/primitives", "@radix-ui/react-*"]
@@ -87,7 +87,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 4.6
   permissions_required: ["npm_install"]
   trust_notes: "Primitives run client-side with no network I/O; pin each @radix-ui/react-* package version and audit changelogs, since packages upgrade independently."
 evidence:

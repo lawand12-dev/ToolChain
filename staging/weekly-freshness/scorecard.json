@@ -1,0 +1,980 @@
+[
+  {
+    "resource_id": "mcp:oraios-serena",
+    "github_repo": "oraios/serena",
+    "score": 6.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "resource:create-next-app",
+    "github_repo": "vercel/next.js",
+    "score": 6.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "resource:kubernetes-examples",
+    "github_repo": "kubernetes/examples",
+    "score": 5.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "resource:mdn-web-docs",
+    "github_repo": "mdn/content",
+    "score": 7.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "resource:online-boutique",
+    "github_repo": "GoogleCloudPlatform/microservices-demo",
+    "score": 4.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "resource:openapi-specification",
+    "github_repo": "OAI/OpenAPI-Specification",
+    "score": 4.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "resource:opentelemetry-demo",
+    "github_repo": "open-telemetry/opentelemetry-demo",
+    "score": 8.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "resource:owasp-asvs",
+    "github_repo": "OWASP/ASVS",
+    "score": 5.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "resource:techempower-benchmarks",
+    "github_repo": "TechEmpower/FrameworkBenchmarks",
+    "score": 2.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "resource:web-dev",
+    "github_repo": "GoogleChrome/web.dev",
+    "score": 4.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "resource:webarena",
+    "github_repo": "web-arena-x/webarena",
+    "score": 4.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:angular",
+    "github_repo": "angular/angular",
+    "score": 7.7,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:ansible",
+    "github_repo": "ansible/ansible",
+    "score": 7.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:async-profiler",
+    "github_repo": "async-profiler/async-profiler",
+    "score": 5.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:authjs",
+    "github_repo": "nextauthjs/next-auth",
+    "score": 4.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:autogen",
+    "github_repo": "microsoft/autogen",
+    "score": 5.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:babel",
+    "github_repo": "babel/babel",
+    "score": 6.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:bazel",
+    "github_repo": "bazelbuild/bazel",
+    "score": 5.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:buildkite-agent",
+    "github_repo": "buildkite/agent",
+    "score": 6.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:caddy",
+    "github_repo": "caddyserver/caddy",
+    "score": 8.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:cassandra",
+    "github_repo": "apache/cassandra",
+    "score": 4.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:chakra-ui",
+    "github_repo": "chakra-ui/chakra-ui",
+    "score": 6.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:chroma",
+    "github_repo": "chroma-core/chroma",
+    "score": 5.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:chrome-devtools",
+    "github_repo": "ChromeDevTools/devtools-frontend",
+    "score": 5.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:clickhouse",
+    "github_repo": "ClickHouse/ClickHouse",
+    "score": 5.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:codex",
+    "github_repo": "openai/codex",
+    "score": 6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:cohere-api",
+    "github_repo": "cohere-ai/cohere-python",
+    "score": 5.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:containerd",
+    "github_repo": "containerd/containerd",
+    "score": 9.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:cosign",
+    "github_repo": "sigstore/cosign",
+    "score": 8.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:cypress",
+    "github_repo": "cypress-io/cypress",
+    "score": 6.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:deepseek",
+    "github_repo": "deepseek-ai/DeepSeek-V3",
+    "score": 3.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:delve",
+    "github_repo": "go-delve/delve",
+    "score": 6.7,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:deno",
+    "github_repo": "denoland/deno",
+    "score": 6.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:dgraph",
+    "github_repo": "dgraph-io/dgraph",
+    "score": 6.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:docker",
+    "github_repo": "moby/moby",
+    "score": 9.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:dotnet-runtime",
+    "github_repo": "dotnet/runtime",
+    "score": 4.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:dragonfly",
+    "github_repo": "dragonflydb/dragonfly",
+    "score": 5.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:electron",
+    "github_repo": "electron/electron",
+    "score": 6.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:envoy",
+    "github_repo": "envoyproxy/envoy",
+    "score": 8.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:esbuild",
+    "github_repo": "evanw/esbuild",
+    "score": 3.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:eslint",
+    "github_repo": "eslint/eslint",
+    "score": 6.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:expo",
+    "github_repo": "expo/expo",
+    "score": 5.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:fastify",
+    "github_repo": "fastify/fastify",
+    "score": 8.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:firecracker",
+    "github_repo": "firecracker-microvm/firecracker",
+    "score": 7.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:flow",
+    "github_repo": "facebook/flow",
+    "score": 5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:flutter",
+    "github_repo": "flutter/flutter",
+    "score": 7,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:gh-cli",
+    "github_repo": "cli/cli",
+    "score": 7.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:gin",
+    "github_repo": "gin-gonic/gin",
+    "score": 6.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:git",
+    "github_repo": "git/git",
+    "score": 5.7,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:github-actions",
+    "github_repo": "actions/runner",
+    "score": 6.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:glm",
+    "github_repo": "zai-org/GLM-4.5",
+    "score": 2.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:go",
+    "github_repo": "golang/go",
+    "score": 6.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:goose",
+    "github_repo": "aaif-goose/goose",
+    "score": 6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:gpt-oss",
+    "github_repo": "openai/gpt-oss",
+    "score": 5.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:grpc",
+    "github_repo": "grpc/grpc",
+    "score": 6.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:gvisor",
+    "github_repo": "google/gvisor",
+    "score": 7.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:hashicorp-vault",
+    "github_repo": "hashicorp/vault",
+    "score": 6.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:haystack",
+    "github_repo": "deepset-ai/haystack",
+    "score": 9.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:hoppscotch",
+    "github_repo": "hoppscotch/hoppscotch",
+    "score": 5.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:insomnia",
+    "github_repo": "kong/insomnia",
+    "score": 6.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:ionic-framework",
+    "github_repo": "ionic-team/ionic-framework",
+    "score": 6.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:java",
+    "github_repo": "openjdk/jdk",
+    "score": 5.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:jenkins",
+    "github_repo": "jenkinsci/jenkins",
+    "score": 6.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:jujutsu",
+    "github_repo": "jj-vcs/jj",
+    "score": 7.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:junit",
+    "github_repo": "junit-team/junit5",
+    "score": 8.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:kafka",
+    "github_repo": "apache/kafka",
+    "score": 6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:keycloak",
+    "github_repo": "keycloak/keycloak",
+    "score": 9.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:kubernetes",
+    "github_repo": "kubernetes/kubernetes",
+    "score": 7.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:kysely",
+    "github_repo": "kysely-org/kysely",
+    "score": 7.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:langchain",
+    "github_repo": "langchain-ai/langchain",
+    "score": 5.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:lerna",
+    "github_repo": "lerna/lerna",
+    "score": 6.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:llama",
+    "github_repo": "meta-llama/llama-models",
+    "score": 4.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mantine",
+    "github_repo": "mantinedev/mantine",
+    "score": 6.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mariadb",
+    "github_repo": "MariaDB/server",
+    "score": 4.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:memcached",
+    "github_repo": "memcached/memcached",
+    "score": 3.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mikro-orm",
+    "github_repo": "mikro-orm/mikro-orm",
+    "score": 6.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:milvus",
+    "github_repo": "milvus-io/milvus",
+    "score": 4.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mkdocs-material",
+    "github_repo": "squidfunk/mkdocs-material",
+    "score": 5.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mlflow",
+    "github_repo": "mlflow/mlflow",
+    "score": 5.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mocha",
+    "github_repo": "mochajs/mocha",
+    "score": 6.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mongodb",
+    "github_repo": "mongodb/mongo",
+    "score": 4.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mypy",
+    "github_repo": "python/mypy",
+    "score": 6.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mysql",
+    "github_repo": "mysql/mysql-server",
+    "score": 5.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:nats",
+    "github_repo": "nats-io/nats-server",
+    "score": 7.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:neo4j",
+    "github_repo": "neo4j/neo4j",
+    "score": 4.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:neovim",
+    "github_repo": "neovim/neovim",
+    "score": 4.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:nestjs",
+    "github_repo": "nestjs/nest",
+    "score": 8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:neutralinojs",
+    "github_repo": "neutralinojs/neutralinojs",
+    "score": 5.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:nextjs",
+    "github_repo": "vercel/next.js",
+    "score": 6.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:nginx",
+    "github_repo": "nginx/nginx",
+    "score": 7.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:nodejs",
+    "github_repo": "nodejs/node",
+    "score": 5.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:npm",
+    "github_repo": "npm/cli",
+    "score": 6.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:nuclei",
+    "github_repo": "projectdiscovery/nuclei",
+    "score": 6.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:nushell",
+    "github_repo": "nushell/nushell",
+    "score": 6.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:nuxt",
+    "github_repo": "nuxt/nuxt",
+    "score": 7.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:nx",
+    "github_repo": "nrwl/nx",
+    "score": 8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:openai-api",
+    "github_repo": "openai/openai-python",
+    "score": 7.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:openbao",
+    "github_repo": "openbao/openbao",
+    "score": 8.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:opentelemetry",
+    "github_repo": "open-telemetry/opentelemetry-specification",
+    "score": 8.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:osv-scanner",
+    "github_repo": "google/osv-scanner",
+    "score": 8.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:owasp-zap",
+    "github_repo": "zaproxy/zaproxy",
+    "score": 6.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:pgvector",
+    "github_repo": "pgvector/pgvector",
+    "score": 4.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:playwright",
+    "github_repo": "microsoft/playwright",
+    "score": 6.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:pnpm",
+    "github_repo": "pnpm/pnpm",
+    "score": 7.7,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:postgresql",
+    "github_repo": "postgres/postgres",
+    "score": 6.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:posthog",
+    "github_repo": "PostHog/posthog",
+    "score": 3.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:prettier",
+    "github_repo": "prettier/prettier",
+    "score": 6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:prisma",
+    "github_repo": "prisma/prisma",
+    "score": 6.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:prometheus",
+    "github_repo": "prometheus/prometheus",
+    "score": 8.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:pulumi",
+    "github_repo": "pulumi/pulumi",
+    "score": 8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:puppeteer",
+    "github_repo": "puppeteer/puppeteer",
+    "score": 7.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:py-spy",
+    "github_repo": "benfred/py-spy",
+    "score": 5.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:pydantic",
+    "github_repo": "pydantic/pydantic",
+    "score": 6.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:pyright",
+    "github_repo": "microsoft/pyright",
+    "score": 6.7,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:pytest",
+    "github_repo": "pytest-dev/pytest",
+    "score": 7.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:python",
+    "github_repo": "python/cpython",
+    "score": 7.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:qwen",
+    "github_repo": "QwenLM/Qwen3",
+    "score": 2.7,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:rabbitmq",
+    "github_repo": "rabbitmq/rabbitmq-server",
+    "score": 6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:radix-ui",
+    "github_repo": "radix-ui/primitives",
+    "score": 4.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:react",
+    "github_repo": "facebook/react",
+    "score": 7.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:react-router",
+    "github_repo": "remix-run/react-router",
+    "score": 5.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:redis",
+    "github_repo": "redis/redis",
+    "score": 6.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:ripgrep",
+    "github_repo": "BurntSushi/ripgrep",
+    "score": 5.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:rollup",
+    "github_repo": "rollup/rollup",
+    "score": 7.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:rust",
+    "github_repo": "rust-lang/rust",
+    "score": 7.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:scylladb",
+    "github_repo": "scylladb/scylla",
+    "score": 5.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:sentry",
+    "github_repo": "getsentry/sentry",
+    "score": 7.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:solidjs",
+    "github_repo": "solidjs/solid",
+    "score": 7.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:spring-boot",
+    "github_repo": "spring-projects/spring-boot",
+    "score": 6.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:sqlalchemy",
+    "github_repo": "sqlalchemy/sqlalchemy",
+    "score": 5.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:stripe-node",
+    "github_repo": "stripe/stripe-node",
+    "score": 7.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:supabase",
+    "github_repo": "supabase/supabase",
+    "score": 7.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:svelte",
+    "github_repo": "sveltejs/svelte",
+    "score": 7.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:swc",
+    "github_repo": "swc-project/swc",
+    "score": 6.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:syft",
+    "github_repo": "anchore/syft",
+    "score": 8.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:tailwindcss",
+    "github_repo": "tailwindlabs/tailwindcss",
+    "score": 7.3,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:tauri",
+    "github_repo": "tauri-apps/tauri",
+    "score": 6.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:temporal",
+    "github_repo": "temporalio/temporal",
+    "score": 6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:terraform",
+    "github_repo": "hashicorp/terraform",
+    "score": 6.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:tidb",
+    "github_repo": "pingcap/tidb",
+    "score": 8.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:tmux",
+    "github_repo": "tmux/tmux",
+    "score": 6.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:traefik",
+    "github_repo": "traefik/traefik",
+    "score": 6.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:transformers",
+    "github_repo": "huggingface/transformers",
+    "score": 6.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:trivy",
+    "github_repo": "aquasecurity/trivy",
+    "score": 6.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:trpc",
+    "github_repo": "trpc/trpc",
+    "score": 5.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:txtai",
+    "github_repo": "neuml/txtai",
+    "score": 5.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:typescript",
+    "github_repo": "microsoft/TypeScript",
+    "score": 7.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:typesense",
+    "github_repo": "typesense/typesense",
+    "score": 6.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:unsloth",
+    "github_repo": "unslothai/unsloth",
+    "score": 4.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:valkey",
+    "github_repo": "valkey-io/valkey",
+    "score": 6.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:vercel",
+    "github_repo": "vercel/vercel",
+    "score": 6.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:vite",
+    "github_repo": "vitejs/vite",
+    "score": 6.8,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:vitepress",
+    "github_repo": "vuejs/vitepress",
+    "score": 4.6,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:vscode",
+    "github_repo": "microsoft/vscode",
+    "score": 7.4,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:vue",
+    "github_repo": "vuejs/core",
+    "score": 6.2,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:wails",
+    "github_repo": "wailsapp/wails",
+    "score": 5.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:weaviate",
+    "github_repo": "weaviate/weaviate",
+    "score": 6.7,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:webpack",
+    "github_repo": "webpack/webpack",
+    "score": 6.9,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:woodpecker-ci",
+    "github_repo": "woodpecker-ci/woodpecker",
+    "score": 6.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:yarn",
+    "github_repo": "yarnpkg/berry",
+    "score": 3.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:zig",
+    "github_repo": "ziglang/zig",
+    "score": 4.1,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:zod",
+    "github_repo": "colinhacks/zod",
+    "score": 5.5,
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:zustand",
+    "github_repo": "pmndrs/zustand",
+    "score": 6.5,
+    "checked_at": "2026-12-11"
+  }
+]

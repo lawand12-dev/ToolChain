@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dgraph"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "Dgraph"
 aliases: ["dgraph", "Dgraph GraphQL Database"]
@@ -85,7 +85,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.3
   permissions_required: ["network_bind", "persistent_storage", "cluster_peering"]
   trust_notes: "GraphQL/DQL endpoints are query-and-mutation surfaces: put Dgraph behind authenticated services, enable ACL/TLS for multi-node deployments, and never expose alpha ports publicly unauthenticated."
 evidence:

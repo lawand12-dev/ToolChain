@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:langchain"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "LangChain"
 aliases:
@@ -118,7 +118,7 @@ relationships:
 security:
   execution_model: "mixed"
   osv_ecosystem: "PyPI"
-  openssf_scorecard: null
+  openssf_scorecard: 5.9
   permissions_required:
     - "llm_provider_api_keys"
     - "tool_execution"

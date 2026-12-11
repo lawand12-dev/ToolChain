@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:neovim"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Neovim"
 aliases: ["nvim", "neovim-editor"]
@@ -91,7 +91,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 4.6
   permissions_required: ["workspace_filesystem", "lsp_subprocesses", "terminal_shell"]
   trust_notes: "init.lua and plugins execute with your credentials; only load configs from trusted sources and pin plugin revisions in your lockfile."
 evidence:

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:vercel
-record_revision: 1
+record_revision: 3
 kind: cloud_service
 name: Vercel
 aliases:
@@ -71,11 +71,17 @@ verification:
   review_interval_days: 90
 versions:
   scheme: semver
-  latest_stable: 58.4.4
+  latest_stable: 69.0.0
   lts: null
   tracked_majors:
-  - major: '58'
+  - major: '69'
     status: current
+    released_at: '2026-12-11'
+    eol_at: null
+    snapshot_path: null
+    migration_url: null
+  - major: '58'
+    status: maintenance
     released_at: null
     eol_at: null
     snapshot_path: null
@@ -127,7 +133,7 @@ relationships:
 security:
   execution_model: remote_api
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 6.4
   permissions_required:
   - outbound_network
   - git_repository_access
@@ -163,6 +169,12 @@ evidence:
   source_url: https://vercel.com/pricing
   source_tier: tier1_official_primary
   version_scope: null
+  observed_at: '2026-12-11'
+- id: ev-006
+  claim: npm registry confirms vercel 69.0.0 published 2026-12-11 as dist-tags.latest.
+  source_url: https://registry.npmjs.org/vercel/latest
+  source_tier: tier2_registry_advisory
+  version_scope: 69.x
   observed_at: '2026-12-11'
 unknowns:
 - Hosted platform limits (build minutes, bandwidth, function duration) change by plan and are not pinned by the CLI version; check current plan docs before committing to budgets.
@@ -237,7 +249,7 @@ Project-level settings live in `vercel.json`:
 - Environment variables pulled with `vercel env pull` land in `.vercel/.env.*.local`; keep that directory gitignored and never commit pulled secrets.
 
 ## Version notes
-CLI `vercel@58.4.4` (2026-07-30) is the latest `vercel@`-tagged release verified on 2026-12-11; the monorepo's unfiltered latest release is a sibling builder package published seconds later.
+CLI `69.0.0` (2026-12-11, npm registry dist-tags.latest) is the latest verified CLI release as of 2026-12-11; previously verified `58.4.4` (2026-07-30). The CLI version does not pin the hosted platform itself.
 The CLI version does not pin the hosted platform itself; framework behavior (especially Next.js) tracks the framework major in your project.
 
 ## Sources and unknowns

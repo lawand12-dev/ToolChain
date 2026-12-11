@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:webpack
-record_revision: 1
+record_revision: 2
 kind: runtime_toolchain
 name: webpack
 aliases:
@@ -113,7 +113,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 6.9
   permissions_required:
   - workspace_read_write
   trust_notes: 'webpack config and loaders are build-time code execution: pin loader/plugin versions, audit postinstall scripts, and treat third-party loaders like dependencies — they run on every build.'

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:hashicorp-vault
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: HashiCorp Vault
 aliases:
@@ -111,7 +111,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: Go
-  openssf_scorecard: null
+  openssf_scorecard: 6.5
   permissions_required:
     - network_access
     - filesystem_write

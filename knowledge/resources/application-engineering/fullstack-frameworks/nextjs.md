@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:nextjs
-record_revision: 6
+record_revision: 7
 kind: framework
 name: Next.js
 aliases:
@@ -129,7 +129,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 6.2
   permissions_required:
     - node_runtime
   trust_notes: Authenticate and validate every Server Action input; monitor GitHub Security Advisories for middleware/SSR patches.

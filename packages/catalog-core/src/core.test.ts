@@ -87,6 +87,14 @@ describe("searchResources", () => {
     expect(searchResources(many, {}).length).toBe(5);
   });
 
+  it("attaches facet counts over the query-matched set when requested", () => {
+    const withFacets = searchResourcesWithMeta(records, { query: "database", facets: true });
+    expect(withFacets.facets?.kind).toBeDefined();
+    const total = Object.values(withFacets.facets?.kind ?? {}).reduce((a, b) => a + b, 0);
+    expect(total).toBeGreaterThan(0);
+    expect(searchResourcesWithMeta(records, { query: "database" }).facets).toBeUndefined();
+  });
+
   it("returns zero results when a query matches no records", () => {
     expect(searchResources(records, { query: "nonexistent-query-token" })).toEqual([]);
   });

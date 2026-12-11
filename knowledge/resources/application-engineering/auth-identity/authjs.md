@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:authjs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Auth.js"
 aliases: ["Auth.js", "NextAuth.js", "next-auth"]
@@ -86,7 +86,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 4.8
   permissions_required: ["auth_secret_env", "database_write", "outbound_network"]
   trust_notes: "Set a high-entropy NEXTAUTH_SECRET (AUTH_SECRET on v5), enable secure cookies over HTTPS, and validate callback URLs; never commit provider client secrets."
 evidence:

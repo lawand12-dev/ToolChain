@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nuxt"
-record_revision: 2
+record_revision: 4
 kind: "framework"
 name: "Nuxt"
 aliases: ["nuxt", "Nuxt 4"]
@@ -86,23 +86,26 @@ relationships:
 security:
   execution_model: "mixed"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 7.8
   permissions_required: ["outbound_network", "workspace_read_write", "env_secrets", "server_runtime"]
   trust_notes: "Server routes are public endpoints: validate inputs, keep secrets in runtimeConfig env overrides server-side only, and never expose API keys via public runtime config."
   advisories:
   - id: GHSA-f3x9-2chm-73c8
     severity: medium
     cvss_vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    cvss_score: 6.5
     fixed_in: null
     url: https://osv.dev/vulnerability/GHSA-f3x9-2chm-73c8
   - id: GHSA-hf59-9xwc-2g4p
     severity: low
     cvss_vector: "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N"
+    cvss_score: 3.1
     fixed_in: null
     url: https://osv.dev/vulnerability/GHSA-hf59-9xwc-2g4p
   - id: GHSA-vjh5-4x84-xrqp
     severity: medium
     cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+    cvss_score: null
     fixed_in: null
     url: https://osv.dev/vulnerability/GHSA-vjh5-4x84-xrqp
   advisories_checked_at: "2026-12-11"

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:supabase
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: Supabase
 aliases:
@@ -132,7 +132,7 @@ relationships:
 security:
   execution_model: mixed
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 7.1
   permissions_required:
     - api_keys
     - database_credentials

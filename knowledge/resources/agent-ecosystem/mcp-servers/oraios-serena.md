@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "mcp:oraios-serena"
-record_revision: 1
+record_revision: 2
 kind: "mcp_server"
 name: "Serena MCP"
 aliases: ["serena", "oraios-serena", "serena-mcp"]
@@ -93,7 +93,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
-  openssf_scorecard: null
+  openssf_scorecard: 6.4
   permissions_required: ["workspace_read_write", "language_server_subprocess", "optional_shell_execution"]
   trust_notes: "Default editing modes can modify project files and optionally run shell commands; restrict to read-only or disable shell tools when auditing untrusted repositories."
 evidence:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:delve"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Delve"
 aliases: ["dlv", "go-delve"]
@@ -92,7 +92,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
-  openssf_scorecard: null
+  openssf_scorecard: 6.7
   permissions_required: ["ptrace_attach", "workspace_read_write"]
   trust_notes: "Delve attaches to processes with ptrace privileges; run it only on processes you own and never expose its headless DAP listener beyond localhost."
 evidence:

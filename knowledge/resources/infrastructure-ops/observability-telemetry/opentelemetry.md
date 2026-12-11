@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:opentelemetry"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "OpenTelemetry"
 aliases: ["otel", "open-telemetry", "otlp"]
@@ -100,7 +100,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 8.1
   permissions_required: ["outbound_network"]
   trust_notes: "Auto-instrumentation can capture URL query strings, HTTP headers, or SQL literals; scrub PII and auth tokens in SDK span processors or the OpenTelemetry Collector."
 evidence:

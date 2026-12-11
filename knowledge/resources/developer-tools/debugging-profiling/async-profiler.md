@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:async-profiler"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "async-profiler"
 aliases: ["async-profiler (Java)", "asprof"]
@@ -90,7 +90,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 5.2
   permissions_required: ["process_attach", "filesystem_write"]
   trust_notes: "Attaching to production JVMs needs ptrace/process permissions; captures can contain sensitive class and method names, so treat flame graphs like logs."
 evidence:

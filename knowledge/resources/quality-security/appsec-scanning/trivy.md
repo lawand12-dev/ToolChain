@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:trivy
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Trivy
 aliases:
@@ -106,7 +106,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: Go
-  openssf_scorecard: null
+  openssf_scorecard: 6.4
   permissions_required:
     - filesystem_read
     - network_access

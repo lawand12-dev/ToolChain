@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:playwright"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Playwright"
 aliases: ["playwright-test", "@playwright/test"]
@@ -93,7 +93,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 6.5
   permissions_required: ["browser_process", "outbound_network", "workspace_read_write"]
   trust_notes: "Trace archives and storageState JSON files capture cookies, session tokens, and DOM snapshots; never commit auth state files or publish traces from sensitive staging data publicly."
 evidence:

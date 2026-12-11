@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:owasp-zap"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OWASP ZAP"
 aliases: ["zap", "ZAP", "OWASP Zed Attack Proxy"]
@@ -85,7 +85,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.8
   permissions_required: ["outbound_network", "target_authorization", "workspace_read_write"]
   trust_notes: "Only scan systems you own or are authorized to test; active scans send exploit payloads. Treat scan reports and proxied traffic as sensitive and keep them out of public artifacts."
 evidence:

@@ -42,6 +42,23 @@ tags, and the official MCP Registry submission require explicit approval.
   rights from the data license (CC BY 4.0 covers catalog data, not
   third-party trademarks).
 
+## Catalog signing (`SHA256SUMS.sig`)
+
+- Downloads can be authenticated with Ed25519. The build scripts
+  (`scripts/build-downloads.js`, `scripts/build-web-public.mjs`) sign the exact
+  `SHA256SUMS` bytes when the `TOOLCHAIN_SIGNING_PRIVATE_KEY` environment
+  variable holds a PEM private key (pkcs8), writing `SHA256SUMS.sig` (base64)
+  next to `SHA256SUMS`. No key set = no signature file, no error. Keep the
+  private key in CI/release secrets only; never commit it. Publish the
+  matching SPKI public key through a trusted channel.
+- Verify offline (checksums plus signature, exit 1 on any failure):
+
+  ```bash
+  catalog verify <dir> --sig <dir>/SHA256SUMS.sig --pubkey <public.pem-or-pem-string>
+  catalog verify <dir> --sig <dir>/SHA256SUMS.sig --pubkey <public.pem> --format json
+  # json output includes signature_ok: true|false
+  ```
+
 ## Directory listings (Smithery, Glama, mcp.so, …)
 
 - Submit after npm + MCP Registry are live, using the live

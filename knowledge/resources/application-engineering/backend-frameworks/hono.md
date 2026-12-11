@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hono"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Hono"
 aliases: ["honojs"]
@@ -45,11 +45,17 @@ verification:
   review_interval_days: 90
 versions:
   scheme: "semver"
-  latest_stable: "4.13.23"
+  latest_stable: "5.0.1"
   lts: null
   tracked_majors:
-    - major: "4"
+    - major: "5"
       status: "current"
+      released_at: "2026-12-10"
+      eol_at: null
+      snapshot_path: "knowledge/versions/tech-hono/5.md"
+      migration_url: "https://github.com/honojs/hono/releases/tag/v5.0.1"
+    - major: "4"
+      status: "maintenance"
       released_at: "2026-11-26"
       eol_at: null
       snapshot_path: null
@@ -118,6 +124,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "npm registry confirms hono 5.0.1 published 2026-12-10 as dist-tags.latest; GitHub release tag v5.0.1 exists."
+    source_url: "https://registry.npmjs.org/hono/latest"
+    source_tier: "tier2_registry_advisory"
+    version_scope: "5.0.1"
+    observed_at: "2026-12-11"
 unknowns:
   - "Throughput differences across routers (RegExpRouter vs TrieRouter) depend on exact route table size."
 spec:
@@ -161,7 +173,7 @@ export default app;
 - Track GitHub Security Advisories closely; v4.13.23 patched TrieRouter method validation and reverse-proxy path handling issues.
 
 ## Version notes
-- `v4.13.23` released 2026-11-26.
+- `v5.0.1` released 2026-12-10 (npm registry); `v4.13.23` released 2026-11-26.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

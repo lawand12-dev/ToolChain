@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:python"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Python"
 aliases:
@@ -118,7 +118,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
-  openssf_scorecard: null
+  openssf_scorecard: 7.5
   permissions_required:
     - "local_runtime_execution"
   trust_notes: "Avoid pickle.loads(), eval(), and shell=True with untrusted inputs; pin transitive PyPI packages with cryptographic hashes in lockfiles."

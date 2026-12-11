@@ -386,6 +386,12 @@ export function toCandidate(rec: CatalogRecord, whyMatched: string[]): Blueprint
     why_matched: whyMatched,
     latest_stable: rec.versions?.latest_stable ?? null,
     recommended_version: rec.versions?.recommended_version ?? null,
+    minimum_supported: rec.versions?.minimum_supported ?? null,
+    tracked_majors: (rec.versions?.tracked_majors ?? []).map((m) => ({
+      major: m.major,
+      status: m.status,
+      migration_url: m.migration_url ?? null,
+    })),
     lts: rec.versions?.lts ?? null,
     license_spdx: rec.license?.spdx ?? null,
     pricing_model: rec.pricing?.model ?? "unknown",
@@ -395,6 +401,26 @@ export function toCandidate(rec: CatalogRecord, whyMatched: string[]): Blueprint
     docs_url: rec.links.documentation ?? rec.links.official_site ?? null,
     repository_url: rec.links.repository ?? null,
     install_command: getInstallCommand(rec),
+    platforms: rec.profile?.platforms ?? [],
+    languages: rec.profile?.languages ?? [],
+    env_vars: (() => {
+      const spec = rec.spec as Record<string, unknown> | undefined;
+      const raw = spec?.["env_vars"];
+      if (!Array.isArray(raw)) return [];
+      return raw.flatMap((item) => {
+        if (!item || typeof item !== "object") return [];
+        const entry = item as Record<string, unknown>;
+        return typeof entry["name"] === "string"
+          ? [
+              {
+                name: entry["name"],
+                required: entry["required"] === true,
+                secret: entry["secret"] === true,
+              },
+            ]
+          : [];
+      });
+    })(),
     tradeoffs,
     avoid_when: avoidWhen,
     alternatives: alts,
@@ -500,6 +526,48 @@ export function scoreCandidate(
     reasons.push(
       `Verified compatibility with ${compatWithExisting.map((e) => e.target_id).join(", ")}`,
     );
+  }
+
+  // Spec-fact bonuses for agent tooling/model candidates (B2/B12): scored on
+  // verified spec fields, never on popularity.
+  const spec = (rec.spec ?? {}) as Record<string, unknown>;
+  if (rec.kind === "mcp_server") {
+    if (spec["read_only"] === true) {
+      score += 12;
+      reasons.push("Read-only MCP server (verified spec)");
+    }
+    const blast = spec["blast_radius"] as Record<string, unknown> | undefined;
+    if (blast?.["external_mutations"] === false) {
+      score += 8;
+      reasons.push("No external mutations (verified blast radius)");
+    }
+    const transports = Array.isArray(spec["transports"]) ? (spec["transports"] as string[]) : [];
+    if (transports.includes("stdio")) {
+      score += 4;
+      reasons.push("Local stdio transport");
+    }
+  } else if (rec.kind === "agent_skill") {
+    if (spec["has_executable_scripts"] === false) {
+      score += 8;
+      reasons.push("Prompt-only skill, no bundled scripts (verified spec)");
+    } else if (spec["has_executable_scripts"] === true) {
+      score -= 6;
+      reasons.push("Skill bundles executable scripts — review before install");
+    }
+  } else if (rec.kind === "ai_model") {
+    const ctx = spec["context_window_tokens"];
+    if (typeof ctx === "number" && ctx >= 128000) {
+      score += 10;
+      reasons.push(`Large context window (${ctx} tokens, verified spec)`);
+    }
+    if (spec["tool_calling"] === true) {
+      score += 8;
+      reasons.push("Supports tool calling (verified spec)");
+    }
+    if (spec["weights_availability"] === "open_weights") {
+      score += 4;
+      reasons.push("Open weights (verified spec)");
+    }
   }
 
   const summaryTokens = tokenize(`${rec.summary} ${rec.subcategory ?? ""}`);

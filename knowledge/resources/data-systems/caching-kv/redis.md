@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:redis"
-record_revision: 2
+record_revision: 3
 kind: "database_engine"
 name: "Redis"
 aliases:
@@ -132,7 +132,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.5
   permissions_required:
     - "network_port_6379"
     - "tls_and_acl_config"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:swc"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "SWC"
 aliases: ["swc", "@swc/core"]
@@ -87,7 +87,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 6.9
   permissions_required: ["workspace_read_write", "native_binary_execution"]
   trust_notes: "SWC ships native binaries via npm (@swc/core platform packages); pin exact versions and audit postinstall native code like any build-time dependency."
 evidence:
