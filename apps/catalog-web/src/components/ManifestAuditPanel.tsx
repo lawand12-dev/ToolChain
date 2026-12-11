@@ -315,7 +315,7 @@ export function ManifestAuditPanel({ records, playbooks }: ManifestAuditPanelPro
                 </thead>
                 <tbody className="divide-y divide-[var(--color-border)]">
                   {report.resolved_dependencies.map((dep) => (
-                    <tr key={dep.resource_id}>
+                    <tr key={`${dep.package_name}:${dep.resource_id}`}>
                       <td className="px-4 py-2.5 font-mono text-[var(--color-text)]">
                         {dep.package_name}
                       </td>
