@@ -927,4 +927,28 @@ describe("manifest repo auditing", () => {
     );
     expect(pomDeps.map((d) => [d.package_name, d.spec])).toEqual([["g:a", "6.0.0"]]);
   });
+
+  it("resolves same-name packages by ecosystem before bare name", () => {
+    const npmRec = makeTestRecord({
+      id: "tech:foo",
+      name: "Foo NPM",
+      external_ids: { purl: "pkg:npm/foo" },
+    });
+    const pypiRec = makeTestRecord({
+      id: "lib:foo",
+      name: "Foo PyPI",
+      external_ids: { purl: "pkg:pypi/foo" },
+    });
+    const report = auditProjectManifests(
+      [npmRec, pypiRec],
+      [],
+      [
+        { dependencies: { foo: "1.0.0" }, ecosystem: "pypi" },
+        { kind: "pyproject.toml", content: '[project]\nname = "x"\ndependencies = ["foo"]\n' },
+      ],
+    );
+    const fooDeps = report.resolved_dependencies.filter((d) => d.package_name === "foo");
+    expect(fooDeps.length).toBeGreaterThan(0);
+    expect(fooDeps.every((d) => d.resource_id === "lib:foo")).toBe(true);
+  });
 });

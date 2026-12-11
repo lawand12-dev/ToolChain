@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nuxt"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Nuxt"
 aliases: ["nuxt", "Nuxt 4"]
@@ -89,6 +89,23 @@ security:
   openssf_scorecard: null
   permissions_required: ["outbound_network", "workspace_read_write", "env_secrets", "server_runtime"]
   trust_notes: "Server routes are public endpoints: validate inputs, keep secrets in runtimeConfig env overrides server-side only, and never expose API keys via public runtime config."
+  advisories:
+  - id: GHSA-f3x9-2chm-73c8
+    severity: medium
+    cvss_vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/GHSA-f3x9-2chm-73c8
+  - id: GHSA-hf59-9xwc-2g4p
+    severity: low
+    cvss_vector: "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/GHSA-hf59-9xwc-2g4p
+  - id: GHSA-vjh5-4x84-xrqp
+    severity: medium
+    cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/GHSA-vjh5-4x84-xrqp
+  advisories_checked_at: "2026-12-11"
 evidence:
   - id: "ev-001"
     claim: "Nuxt v4.7.1 is published by the Nuxt project on GitHub under the MIT License."

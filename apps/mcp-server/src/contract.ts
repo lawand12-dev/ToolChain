@@ -11,6 +11,9 @@ Deterministic, read-only engineering catalog. No LLM in the query path.
 Answer from payloads only. Never invent versions, licenses, or prices.
 Cite links and keep \`unknowns\` visible.
 
+Profiles: stdio defaults to the 5-tool core profile (search/get/compare/select/audit);
+set TOOLCHAIN_PROFILE=full for all 16 tools. Remote HTTP serves the full profile.
+
 ## Route first
 
 | Question | Call |

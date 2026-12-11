@@ -25,7 +25,20 @@ for (const s of sources) {
   }
 }
 
-const manifest = { version, files: copied, total_note: "See catalog.json for records." };
+const { createHash } = require("node:crypto");
+const checksums = Object.fromEntries(
+  copied.map((file) => [
+    file,
+    createHash("sha256")
+      .update(fs.readFileSync(path.join(OUT, file)))
+      .digest("hex"),
+  ]),
+);
+const manifest = { version, files: copied, checksums, total_note: "See catalog.json for records." };
 fs.writeFileSync(path.join(OUT, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+fs.writeFileSync(
+  path.join(OUT, "SHA256SUMS"),
+  copied.map((file) => `${checksums[file]}  ${file}`).join("\n") + "\n",
+);
 
-console.log(`Wrote ${OUT}: ${copied.join(", ")} + manifest.json`);
+console.log(`Wrote ${OUT}: ${copied.join(", ")} + manifest.json + SHA256SUMS`);

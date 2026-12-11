@@ -28,8 +28,28 @@ const KIND_EXTRA_DIMENSIONS: Record<string, string[]> = {
   database_engine: ["spec.data_model", "spec.acid", "spec.deployment_models"],
   framework: ["versions.recommended_version", "versions.lts", "security.execution_model"],
   library: ["versions.recommended_version", "versions.lts", "security.execution_model"],
-  cloud_service: ["pricing.summary", "security.execution_model", "security.permissions_required"],
+  cloud_service: [
+    "pricing.summary",
+    "pricing.tiers",
+    "spec.free_tier_limits",
+    "security.execution_model",
+    "security.permissions_required",
+  ],
 };
+
+/** Dimension catalog for validation messages in callers. */
+export const COMPARE_DIMENSION_CATALOG = {
+  defaults: DEFAULT_DIMENSIONS,
+  kind_extras: KIND_EXTRA_DIMENSIONS,
+} as const;
+
+function autoDimensionsFor(selected: CatalogRecord[]): string[] {
+  const dims = new Set<string>(DEFAULT_DIMENSIONS);
+  for (const record of selected) {
+    for (const d of KIND_EXTRA_DIMENSIONS[record.kind] ?? []) dims.add(d);
+  }
+  return [...dims];
+}
 
 function defaultDimensionsFor(selected: CatalogRecord[]): string[] {
   const uniqueKinds = new Set(selected.map((r) => r.kind));
@@ -52,9 +72,13 @@ export function compareResources(
     .slice(0, 5)
     .map((id) => byId.get(id))
     .filter((r): r is CatalogRecord => Boolean(r));
+  const resolvedDimensions =
+    dimensions?.includes("auto") && dimensions.length === 1
+      ? autoDimensionsFor(selected)
+      : (dimensions ?? defaultDimensionsFor(selected));
   return {
     ids: selected.map((r) => r.id),
     records: selected,
-    dimensions: dimensions ?? defaultDimensionsFor(selected),
+    dimensions: resolvedDimensions,
   };
 }

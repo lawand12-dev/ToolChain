@@ -7,7 +7,7 @@ description: Query the ToolChain v2.0.0 evidence-first engineering knowledge cat
 
 Remote-first: `https://toolchain.run/api/mcp` (offline stdio: `npx @toolchain/mcp-server`). Main tools declare `outputSchema` — read `structuredContent`. Never duplicate catalog contents in prompts or skills. Read `toolchain://contract` once for routing, budgets, and recovery codes.
 
-## Progressive retrieval workflow (15 read-only tools)
+## Progressive retrieval workflow (16 read-only tools)
 
 Always retrieve the narrowest layer needed for the current decision:
 

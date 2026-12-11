@@ -148,4 +148,62 @@ describe("filterResources", () => {
       "tech:drizzle-orm",
     ]);
   });
+
+  it("supports exclusion, spec-equals, version-status, and bidirectional compat filters", () => {
+    const server = makeTestRecord({
+      id: "mcp:demo",
+      kind: "mcp_server",
+      spec: { read_only: true, transports: ["stdio"] },
+      versions: {
+        scheme: "semver",
+        latest_stable: "4.1.0",
+        tracked_majors: [
+          { major: "3", status: "maintenance" },
+          { major: "4", status: "current" },
+        ],
+      },
+      profile: {
+        compatibility: [
+          {
+            target_id: "tech:postgresql",
+            relation: "works_with",
+            status: "verified",
+            evidence_ids: [],
+          },
+        ],
+      },
+    });
+    const host = makeTestRecord({
+      id: "tech:postgresql",
+      profile: {
+        compatibility: [
+          { target_id: "mcp:demo", relation: "works_with", status: "verified", evidence_ids: [] },
+        ],
+      },
+    });
+    const all = [server, host, openRecord];
+    expect(filterResources(all, { excludeKinds: ["mcp_server"] }).map((r) => r.id)).not.toContain(
+      "mcp:demo",
+    );
+    expect(filterResources(all, { excludeLicenseSpdx: ["MIT"] }).map((r) => r.id)).not.toContain(
+      "tool-open",
+    );
+    expect(
+      filterResources(all, { specEquals: { "spec.read_only": true } }).map((r) => r.id),
+    ).toEqual(["mcp:demo"]);
+    expect(
+      filterResources(all, { specEquals: { "spec.transports": "stdio" } }).map((r) => r.id),
+    ).toEqual(["mcp:demo"]);
+    expect(filterResources(all, { versionStatusIn: ["current"] }).map((r) => r.id)).toEqual([
+      "mcp:demo",
+    ]);
+    expect(filterResources(all, { versionStatusIn: ["eol"] })).toEqual([]);
+    // Bidirectional: host declares edge to mcp:demo, so demo matches compatibleWith host and vice versa.
+    expect(filterResources(all, { compatibleWith: "tech:postgresql" }).map((r) => r.id)).toContain(
+      "mcp:demo",
+    );
+    expect(
+      filterResources(all, { notCompatibleWith: "tech:postgresql" }).map((r) => r.id),
+    ).not.toContain("mcp:demo");
+  });
 });

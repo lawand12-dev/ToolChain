@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cloudflare-workers"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Cloudflare Workers"
 aliases: ["workers", "cf-workers", "workerd", "wrangler"]
@@ -98,6 +98,13 @@ security:
   openssf_scorecard: null
   permissions_required: ["cloudflare_api_token", "account_bindings"]
   trust_notes: "Store credentials with wrangler secret put rather than wrangler.jsonc vars; scope CI deploy tokens to specific accounts and Worker scripts."
+  advisories:
+  - id: GHSA-8c93-4hch-xgxp
+    severity: medium
+    cvss_vector: "CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/GHSA-8c93-4hch-xgxp
+  advisories_checked_at: "2026-12-11"
 evidence:
   - id: "ev-001"
     claim: "Cloudflare workers-sdk (Wrangler and local dev tooling) is maintained on GitHub under Apache-2.0."

@@ -216,7 +216,9 @@ function buildHttpMcpServer(): McpServer {
     capabilities: { tools: {}, resources: {}, prompts: {}, completions: {} },
     instructions: SERVER_INSTRUCTIONS,
   });
-  registerTools(server, jsonSource(loadData()));
+  registerTools(server, jsonSource(loadData()), {
+    profile: resolveToolProfile(process.env, "full"),
+  });
   return server;
 }
 
@@ -252,7 +254,7 @@ export async function STATUS(): Promise<Response> {
         ok: true,
         catalog_version: SERVER_INFO.version,
         records: data.records.length,
-        tools: toolNamesForProfile(resolveToolProfile()).length,
+        tools: toolNamesForProfile(resolveToolProfile(process.env, "full")).length,
         generated_at: new Date().toISOString(),
       }),
       {

@@ -94,8 +94,8 @@ See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 288 rec
 | Surface                                        | What it provides                                                                                                                                                                                                                                            |
 | :--------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Web UI (`apps/catalog-web`)**                | Monochrome Linear/Vercel-inspired dark & light interface with instant search, `/prepare` project blueprint workbench, installed-version checker, difference-highlighting compare, curated stacks, local ADR choices, quick-jump (`/`), and live MCP tester. |
-| **Remote HTTP MCP (`api/mcp.mjs`)**            | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` (pre-bundled from `apps/mcp-server/src/http.ts`) with 15 read-only tools, 3 prompts, and 7 URI templates.                                                            |
-| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 15 tools and 7 cacheable URI resource templates.                                                                                                                                      |
+| **Remote HTTP MCP (`api/mcp.mjs`)**            | Zero-install read-only Streamable HTTP MCP endpoint at `https://toolchain.run/api/mcp` (pre-bundled from `apps/mcp-server/src/http.ts`) with 16 read-only tools, 3 prompts, and 7 URI templates.                                                            |
+| **Local stdio MCP (`apps/mcp-server`)**        | 100% offline stdio MCP reading `generated/catalog.sqlite` (FTS5) with 16 tools (5 in the default core profile; `TOOLCHAIN_PROFILE=full` for all) and 7 cacheable URI resource templates.                                                                    |
 | **CLI (`apps/catalog-cli`)**                   | Terminal search (`--format human\|json`), version/EOL audits (`version --installed`), compatibility graph traversal, comparisons, and Markdown/JSON engineering blueprints (`prepare`).                                                                     |
 | **Static exports (`apps/catalog-web/public`)** | Direct CORS-enabled `/llms.txt`, `/catalog.json`, `/server.json`, `/indexes/*.json`, `/schemas/v2.0.0/*`, `/brand/*`, and `/downloads/latest/catalog.sqlite`.                                                                                               |
 
@@ -242,7 +242,7 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 ├── api/                       Vercel serverless Streamable HTTP MCP endpoint (/api/mcp)
 ├── apps/
 │   ├── catalog-web/           React 19 + Vite 8 + Tailwind 4 UI & local 127.0.0.1 server
-│   ├── mcp-server/            Read-only offline stdio MCP server (15 tools + 7 URI templates)
+│   ├── mcp-server/            Read-only offline stdio MCP server (16 tools + 7 URI templates)
 │   └── catalog-cli/           Terminal CLI for search, version audits, compare, blueprints, choices
 ├── assets/brand/              Monochrome logo lockups (dark/light), favicons, PWA icons, OG banner
 ├── packages/
@@ -287,15 +287,15 @@ CI runs all of the above, plus CodeQL, a secret scan, generated-output drift det
 
 Measured, not estimated from prose — `tools/list` byte counts are live schema sizes, and per-call costs are from `npm run report:tokens` (bytes / 4):
 
-| Metric                                                   | Value                                                                                |
-| :------------------------------------------------------- | :----------------------------------------------------------------------------------- |
-| MCP tools exposed                                        | **14** read-only tools (+ 3 prompts, 7 URI templates)                                |
-| `tools/list` schema size (ToolChain, `v2.1.0`, live)     | **16,323 bytes** (~4,080 tokens; `TOOLCHAIN_PROFILE=core` = 5 tools, 8,421 bytes)    |
-| `tools/list` schema size (Context7, for comparison)      | 2 tools, ~985 tokens — leaner schema, but docs retrieval only; see positioning above |
-| Progressive retrieval vs full-catalog dump (benchmark)   | **99.92%** payload reduction (`scripts/benchmark-scenarios.ts`, scenario 7)          |
-| `search_resources`, `limit=5` (`npm run report:tokens`)  | 5,038 bytes, **~1,260 tokens**                                                       |
-| `get_resource`, summary detail (`npm run report:tokens`) | 2,689 bytes, **~673 tokens**                                                         |
-| `compare_resources` ×2 (`npm run report:tokens`)         | 1,960 bytes, **~490 tokens**                                                         |
+| Metric                                                   | Value                                                                                                                        |
+| :------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| MCP tools exposed                                        | **16** read-only tools in the full profile, **5** in core (+ 3 prompts, 7 URI templates)                                     |
+| `tools/list` schema size (ToolChain, `v2.1.0`, live)     | **17,426 bytes** full profile (~4,357 tokens); stdio default `TOOLCHAIN_PROFILE=core` = 5 tools, 8,909 bytes (~2,228 tokens) |
+| `tools/list` schema size (Context7, for comparison)      | 2 tools, ~985 tokens — leaner schema, but docs retrieval only; see positioning above                                         |
+| Progressive retrieval vs full-catalog dump (benchmark)   | **99.92%** payload reduction (`scripts/benchmark-scenarios.ts`, scenario 7)                                                  |
+| `search_resources`, `limit=5` (`npm run report:tokens`)  | 2,767 bytes, **~692 tokens** slim card (5,124 bytes with `detail: "full"`)                                                   |
+| `get_resource`, summary detail (`npm run report:tokens`) | 2,731 bytes, **~683 tokens**                                                                                                 |
+| `compare_resources` ×2 (`npm run report:tokens`)         | 1,960 bytes, **~490 tokens**                                                                                                 |
 
 Directory presence (Smithery, Glama, mcp.so, official MCP Registry) is a stated goal, not a claimed listing: submission checklist in [`docs/guides/registry-listings.md`](docs/guides/registry-listings.md).
 

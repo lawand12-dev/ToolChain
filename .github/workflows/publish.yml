@@ -32,7 +32,7 @@ jobs:
         run: npm ci
 
       - name: Validate, test, and build standalone bundles
-        run: npm run check:config && npm run validate && npm run test && npm run build
+        run: npm run check:config && npm run lint && npm run typecheck && npm run validate && npm run test && npm run build && npm run eval:retrieval
 
       - name: Smoke test stdio and HTTP MCP bundles
         run: node scripts/smoke-mcp-stdio.mjs && node scripts/smoke-mcp-http.mjs
@@ -44,7 +44,7 @@ jobs:
           node -e '
             const fs = require("node:fs");
             const tag = process.env.TAG_VERSION;
-            for (const file of ["apps/mcp-server/package.json", "apps/catalog-cli/package.json"]) {
+            for (const file of ["apps/mcp-server/package.json", "apps/catalog-cli/package.json", "server.json"]) {
               const { version } = JSON.parse(fs.readFileSync(file, "utf8"));
               if (version !== tag) {
                 console.error(`${file} version ${version} does not match tag v${tag}`);
@@ -61,6 +61,9 @@ jobs:
           npm pack --dry-run --workspace=@toolchain/mcp-server
           npm pack --dry-run --workspace=@toolchain/catalog-cli
 
+      - name: Clean-room smoke on packed tarballs (empty dir, bundled sqlite)
+        run: node scripts/smoke-cleanroom.mjs
+
       - name: Install mcp-publisher binary
         if: startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_MCP_REGISTRY_PUBLISH == 'true'
         run: |
@@ -76,6 +79,20 @@ jobs:
         run: |
           npm publish --workspace=@toolchain/mcp-server --access public --provenance
           npm publish --workspace=@toolchain/catalog-cli --access public --provenance
+
+      - name: Post-publish registry smoke (npm installs actually work)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG_VERSION: ${{ github.ref_name }}
+        run: |
+          TAG="${TAG_VERSION#v}"
+          for i in $(seq 1 12); do
+            if npm view "@toolchain/mcp-server@${TAG}" version >/dev/null 2>&1; then break; fi
+            echo "waiting for @toolchain/mcp-server@${TAG} to propagate..."; sleep 10;
+          done
+          npm view "@toolchain/mcp-server@${TAG}" version
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"toolchain-postpublish-smoke","version":"1.0.0"}}}' | npm exec --yes --package="@toolchain/mcp-server@${TAG}" -- toolchain-mcp | grep -q "toolchain-catalog"
+          npm exec --yes --package="@toolchain/catalog-cli@${TAG}" -- catalog search orm --limit 1 --format json | grep -q '"id"'
 
       - name: Create GitHub release
         if: startsWith(github.ref, 'refs/tags/v')

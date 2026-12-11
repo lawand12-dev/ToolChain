@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:httpie"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "HTTPie"
 aliases: ["HTTPie CLI", "http command"]
@@ -103,6 +103,13 @@ security:
   openssf_scorecard: null
   permissions_required: ["outbound_network", "filesystem_read"]
   trust_notes: "Sessions persist auth headers on disk; never share session files or use --verify=no against production, and pin the pip version in automation."
+  advisories:
+  - id: PYSEC-2023-242
+    severity: null
+    cvss_vector: "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/PYSEC-2023-242
+  advisories_checked_at: "2026-12-11"
 evidence:
   - id: "ev-001"
     claim: "HTTPie CLI 3.2.4 is published on GitHub and PyPI under the BSD-3-Clause license."

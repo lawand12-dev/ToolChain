@@ -141,6 +141,10 @@ writeFileSync(
   join(downloadsLatest, "manifest.json"),
   `${JSON.stringify({ domain: "https://toolchain.run", schema_version: "2.0.0", files: copied, checksums }, null, 2)}\n`,
 );
+writeFileSync(
+  join(downloadsLatest, "SHA256SUMS"),
+  copied.map((file) => `${checksums[file]}  ${file}`).join("\n") + "\n",
+);
 
 if (existsSync("server.json")) {
   cpSync("server.json", join(PUBLIC, "server.json"));

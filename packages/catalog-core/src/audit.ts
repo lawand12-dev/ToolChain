@@ -11,6 +11,7 @@
  * playbook matching, and CycloneDX 1.6 SBOM component projection.
  */
 import type { CatalogRecord, PlaybookRecord } from "@toolchain/catalog-schema/types";
+import { maxAdvisorySeverity } from "./filter.js";
 import type { StackConflict } from "./impact.js";
 import { detectStackConflicts } from "./impact.js";
 import type { VersionStatusReport } from "./version.js";
@@ -67,7 +68,17 @@ export type ResolvedDependencyAudit = {
   /** Package-native PURL built from the declared name (e.g. `pkg:npm/react-dom@19.0.0`). */
   package_purl: string | null;
   osv_ecosystem: string | null;
+  advisories: { id: string; severity: string | null }[];
+  max_advisory_severity: string | null;
   version_check: VersionStatusReport;
+};
+
+export type AdvisoryFinding = {
+  resource_id: string;
+  resource_name: string;
+  package_name: string;
+  max_severity: string | null;
+  advisories: { id: string; severity: string | null }[];
 };
 
 export type LicenseAlert = {
@@ -92,6 +103,7 @@ export type ProjectAuditReport = {
   audited_at: string;
   manifests_parsed: { kind: ManifestKind; dependency_count: number }[];
   resolved_dependencies: ResolvedDependencyAudit[];
+  advisory_findings: AdvisoryFinding[];
   unresolved_packages: { package_name: string; spec: string; ecosystem: string }[];
   eol_or_outdated: ResolvedDependencyAudit[];
   license_alerts: LicenseAlert[];
@@ -116,6 +128,7 @@ export type ProjectAuditReport = {
     maintenance_count: number;
     conflict_count: number;
     license_alert_count: number;
+    advisory_count: number;
     playbook_count: number;
   };
 };
@@ -1796,30 +1809,69 @@ function findExistingPackageKey<T>(
   return byPackage.has(unknownKey) ? unknownKey : undefined;
 }
 
+type AuditEcosystem = ParsedDependency["ecosystem"];
+
+const OSV_ECOSYSTEM_MAP: Record<string, AuditEcosystem> = {
+  npm: "npm",
+  pypi: "pypi",
+  "crates.io": "cargo",
+  cargo: "cargo",
+  go: "golang",
+  golang: "golang",
+  rubygems: "ruby",
+  ruby: "ruby",
+  maven: "maven",
+};
+
+/** Ecosystems a record's package names are meaningful in (purl/OSV/package ids). */
+function recordEcosystems(r: CatalogRecord): AuditEcosystem[] {
+  const out = new Set<AuditEcosystem>();
+  const purlType = r.external_ids?.purl?.match(/^pkg:([^/]+)\//i)?.[1]?.toLowerCase();
+  if (purlType && OSV_ECOSYSTEM_MAP[purlType]) out.add(OSV_ECOSYSTEM_MAP[purlType]);
+  const osv = r.security?.osv_ecosystem?.trim().toLowerCase();
+  if (osv && OSV_ECOSYSTEM_MAP[osv]) out.add(OSV_ECOSYSTEM_MAP[osv]);
+  if (r.external_ids?.npm_package) out.add("npm");
+  if (r.external_ids?.pypi_package) out.add("pypi");
+  return [...out];
+}
+
 function buildPackageLookup(records: CatalogRecord[]): Map<string, CatalogRecord> {
   const map = new Map<string, CatalogRecord>();
   const byId = new Map(records.map((r) => [r.id, r]));
 
+  // Keys: bare names (legacy first-wins, unknown-ecosystem deps) plus
+  // `${ecosystem}:${name}` scoped keys that win when the dep ecosystem is
+  // known — same-name packages in different ecosystems resolve correctly.
+  const put = (r: CatalogRecord, key: string, overwriteBare = false) => {
+    for (const eco of recordEcosystems(r)) {
+      const scoped = `${eco}:${key}`;
+      if (!map.has(scoped)) map.set(scoped, r);
+    }
+    if (overwriteBare || !map.has(key)) map.set(key, r);
+  };
+
   for (const r of records) {
     const slug = (r.id.split(":")[1] ?? r.id).toLowerCase();
     map.set(r.id.toLowerCase(), r);
-    map.set(slug, r);
+    put(r, slug, true);
     if (r.external_ids?.purl) {
       const body = r.external_ids.purl.replace(/^pkg:[^/]+\//i, "").split("@")[0] ?? "";
+      let decoded = body;
       try {
-        map.set(decodeURIComponent(body).toLowerCase(), r);
+        decoded = decodeURIComponent(body);
       } catch {
-        map.set(body.toLowerCase(), r);
+        decoded = body;
       }
+      put(r, decoded.toLowerCase(), true);
     }
     for (const alias of r.aliases ?? []) {
       const clean = alias.trim().toLowerCase();
-      if (clean && !map.has(clean)) map.set(clean, r);
+      if (clean) put(r, clean);
     }
   }
   for (const [pkgName, canonicalId] of Object.entries(WELL_KNOWN_PACKAGE_ALIASES)) {
     const rec = byId.get(canonicalId);
-    if (rec) map.set(pkgName.toLowerCase(), rec);
+    if (rec) put(rec, pkgName.toLowerCase(), true);
   }
   return map;
 }
@@ -1849,7 +1901,9 @@ export function auditProjectManifests(
 
   for (const dep of allDeps) {
     const nameLower = dep.package_name.trim().toLowerCase();
-    const rec = lookup.get(nameLower);
+    const rec =
+      (dep.ecosystem !== "unknown" ? lookup.get(`${dep.ecosystem}:${nameLower}`) : undefined) ??
+      lookup.get(nameLower);
     if (!rec) {
       if (
         !findExistingPackageKey(unresolvedByPackage, unresolvedKeyByName, dep.ecosystem, nameLower)
@@ -1899,6 +1953,11 @@ export function auditProjectManifests(
       purl: catalogPurl,
       package_purl: buildPackagePurl(dep, catalogPurl),
       osv_ecosystem: rec.security?.osv_ecosystem ?? null,
+      advisories: (rec.security?.advisories ?? []).map((a) => ({
+        id: a.id,
+        severity: a.severity ?? null,
+      })),
+      max_advisory_severity: maxAdvisorySeverity(rec),
       version_check: versionCheck,
     });
     if (!resolvedKeyByName.has(nameLower)) resolvedKeyByName.set(nameLower, ownKey);
@@ -1930,15 +1989,23 @@ export function auditProjectManifests(
     if (alertedResourceIds.has(dep.resource_id)) continue;
     const rec = byId.get(dep.resource_id);
     const spdx = dep.license_spdx ?? "";
-    const upper = spdx.toUpperCase();
-    if (spdx && COPYLEFT_OR_SOURCE_AVAILABLE.some((p) => upper.includes(p))) {
+    const tokens = spdx
+      .toUpperCase()
+      .split(/[^A-Z0-9]+/)
+      .filter(Boolean);
+    const copyleftToken = tokens.find((tok) =>
+      COPYLEFT_OR_SOURCE_AVAILABLE.some((p) => tok.startsWith(p)),
+    );
+    if (spdx && copyleftToken) {
       alertedResourceIds.add(dep.resource_id);
       licenseAlerts.push({
         resource_id: dep.resource_id,
         resource_name: dep.resource_name,
         license_spdx: spdx,
         severity:
-          upper.includes("AGPL") || upper.includes("GPL") || upper.includes("SSPL")
+          copyleftToken.startsWith("AGPL") ||
+          copyleftToken.startsWith("GPL") ||
+          copyleftToken.startsWith("SSPL")
             ? "warning"
             : "info",
         detail: `${dep.resource_name} is licensed under ${spdx}; review source-available or copyleft terms.`,
@@ -1946,6 +2013,16 @@ export function auditProjectManifests(
       });
     }
   }
+
+  const advisoryFindings: AdvisoryFinding[] = resolved
+    .filter((d) => d.advisories.length > 0)
+    .map((d) => ({
+      resource_id: d.resource_id,
+      resource_name: d.resource_name,
+      package_name: d.package_name,
+      max_severity: d.max_advisory_severity,
+      advisories: d.advisories,
+    }));
 
   const stackConflicts = detectStackConflicts(records, resolvedIds, installedVersions);
 
@@ -1976,6 +2053,7 @@ export function auditProjectManifests(
     audited_at: new Date().toISOString().slice(0, 10),
     manifests_parsed: manifestsParsed,
     resolved_dependencies: resolved,
+    advisory_findings: advisoryFindings,
     unresolved_packages: unresolved,
     eol_or_outdated: eolOrOutdated,
     license_alerts: licenseAlerts,
@@ -1996,6 +2074,7 @@ export function auditProjectManifests(
         .length,
       conflict_count: stackConflicts.length,
       license_alert_count: licenseAlerts.length,
+      advisory_count: advisoryFindings.length,
       playbook_count: recommendedPlaybooks.length,
     },
   };
@@ -2010,7 +2089,7 @@ export function formatAuditMarkdown(report: ProjectAuditReport): string {
     `- **Manifests parsed:** ${report.manifests_parsed.map((m) => `${m.kind} (${m.dependency_count})`).join(", ") || "none"}`,
     `- **Catalog matches:** ${s.resolved_count} resolved, ${s.unresolved_count} outside catalog`,
     `- **Version risk:** ${s.eol_count} EOL, ${s.maintenance_count} maintenance`,
-    `- **Stack conflicts:** ${s.conflict_count} | **License alerts:** ${s.license_alert_count} | **Matching playbooks:** ${s.playbook_count}`,
+    `- **Stack conflicts:** ${s.conflict_count} | **License alerts:** ${s.license_alert_count} | **Advisories:** ${s.advisory_count} | **Matching playbooks:** ${s.playbook_count}`,
     "",
   ];
 

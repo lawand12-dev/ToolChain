@@ -26,7 +26,7 @@
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node22 --outfile=dist/index.cjs && node -e \"const fs=require('node:fs');if(fs.existsSync('../../generated/catalog.sqlite'))fs.copyFileSync('../../generated/catalog.sqlite','dist/catalog.sqlite');\"",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node22 --outfile=dist/index.cjs && node -e \"const fs=require('node:fs');if(fs.existsSync('../../generated/catalog.sqlite'))fs.copyFileSync('../../generated/catalog.sqlite','dist/catalog.sqlite');\" && node -e \"const fs=require('node:fs'),c=require('node:crypto');if(fs.existsSync('dist/catalog.sqlite'))fs.writeFileSync('dist/SHA256SUMS',c.createHash('sha256').update(fs.readFileSync('dist/catalog.sqlite')).digest('hex')+'  catalog.sqlite\\n')\" ",
     "start": "node dist/index.cjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"

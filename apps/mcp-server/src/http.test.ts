@@ -3,6 +3,10 @@ import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
 import { createRateLimiter, GET, getClientIp, POST, rateLimitPerMinFromEnv, STATUS } from "./http";
 
+// These transport tests exercise the full 15-tool surface; the slim core
+// profile is the runtime default and is covered in register.test.ts.
+process.env["TOOLCHAIN_PROFILE"] = "full";
+
 // The HTTP transport reads the generated catalog artifacts. CI builds them
 // before running tests; skip locally when they have not been built yet.
 const hasCatalog =
@@ -61,7 +65,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(body.ok).toBe(true);
     expect(body.catalog_version).toBe(pkg.version);
     expect(body.records).toBeGreaterThan(0);
-    expect(body.tools).toBe(15);
+    expect(body.tools).toBe(16);
     expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
   });
 
@@ -97,12 +101,11 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("keeps the tools/list payload inside its context budget", async () => {
     const res = await POST(rpc("tools/list", {}, 2));
     const text = await res.text();
-    expect(JSON.parse(text).result.tools).toHaveLength(15);
+    expect(JSON.parse(text).result.tools).toHaveLength(16);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    // Measured 15,065 bytes after adding outputSchemas (6 tools), full
-    // read-only annotations, and batch `queries`; 16,000 leaves headroom for
-    // enum/description growth. Re-measure tools/list before raising again.
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(16_000);
+    // Measured ~16.7 KB after get_version_delta, spec/delta details, and the
+    // exclusion/spec filter params. Re-measure tools/list before raising again.
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(17_500);
   });
 
   it("annotates every tool read-only/idempotent/closed-world and declares outputSchemas on main tools", async () => {
@@ -118,7 +121,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       };
     };
     const tools = json.result?.tools ?? [];
-    expect(tools).toHaveLength(15);
+    expect(tools).toHaveLength(16);
     for (const tool of tools) {
       expect(tool.annotations).toEqual({
         readOnlyHint: true,
@@ -189,7 +192,11 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   });
 
   it("returns total/returned/has_more metadata for truncated searches", async () => {
-    const payload = (await callTool("search_resources", { query: "react", limit: 1 })) as {
+    const payload = (await callTool("search_resources", {
+      query: "react",
+      limit: 1,
+      detail: "full",
+    })) as {
       meta?: { total: number; returned: number; has_more: boolean };
       items?: { matched_fields?: string[] }[];
     };

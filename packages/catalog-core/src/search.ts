@@ -1,5 +1,5 @@
 import { filterResources } from "./filter.js";
-import { rankResources } from "./rank.js";
+import { preparedRecord, rankResources } from "./rank.js";
 import { tokenizeQuery } from "./tokenize.js";
 import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types.js";
 
@@ -11,7 +11,58 @@ export type CatalogSearchResult = {
   returned: number;
   has_more: boolean;
   query: string | null;
+  /** Present only on zero hits: which single relaxation would recover results. */
+  diagnostics?: SearchDiagnostics;
 };
+
+export type SearchDiagnostics = {
+  query_candidates: number;
+  active_filters: string[];
+  /** Survivor count when exactly that one filter is dropped. */
+  survivors_without: Record<string, number>;
+};
+
+const FILTER_KEYS: (keyof SearchFilters)[] = [
+  "kind",
+  "category",
+  "subcategory",
+  "categories",
+  "tags",
+  "compatibleWith",
+  "notCompatibleWith",
+  "excludeKinds",
+  "excludeTags",
+  "excludeLicenseSpdx",
+  "excludePricingModels",
+  "excludeIds",
+  "versionStatusIn",
+  "specEquals",
+  "excludeAdvisorySeverity",
+  "language",
+  "platform",
+  "licenseSpdx",
+  "pricingModel",
+  "openSource",
+  "selfHostable",
+  "lifecycle",
+];
+
+/** Drop-one survivor counts for a zero-hit search, shared by both transports. */
+export function zeroHitDiagnostics(
+  candidates: CatalogRecord[],
+  filters: SearchFilters,
+): SearchDiagnostics {
+  const active = FILTER_KEYS.filter((k) => filters[k] !== undefined && filters[k] !== false);
+  const survivors_without: Record<string, number> = {};
+  for (const key of active) {
+    survivors_without[key] = filterResources(candidates, { ...filters, [key]: undefined }).length;
+  }
+  return {
+    query_candidates: candidates.length,
+    active_filters: active.map(String),
+    survivors_without,
+  };
+}
 
 /**
  * Whole-token query tokens, mirroring the SQLite FTS5 index.
@@ -39,17 +90,34 @@ function candidateTokens(query: string | undefined): string[] {
  * results. When no token matches (for example a symbol query such as "C++"),
  * every record is returned and substring ranking decides the matches.
  */
+/** Inverted token → record-index postings, built once per records array identity. */
+const candidateIndexCache = new WeakMap<CatalogRecord[], Map<string, number[]>>();
+
+function candidateIndex(records: CatalogRecord[]): Map<string, number[]> {
+  const cached = candidateIndexCache.get(records);
+  if (cached) return cached;
+  const index = new Map<string, number[]>();
+  records.forEach((record, i) => {
+    for (const word of preparedRecord(record).candidateWords) {
+      const posting = index.get(word);
+      if (posting) posting.push(i);
+      else index.set(word, [i]);
+    }
+  });
+  candidateIndexCache.set(records, index);
+  return index;
+}
+
 export function candidateRecords(records: CatalogRecord[], query?: string): CatalogRecord[] {
   const tokens = candidateTokens(query);
   if (tokens.length === 0) return records;
-  const wanted = new Set(tokens);
-  const matched = records.filter((record) => {
-    const text =
-      `${record.name} ${record.summary} ${record._body ?? ""} ${record.categories.join(" ")}`.toLowerCase();
-    const words = text.match(/[a-z0-9]+/g);
-    return words ? words.some((word) => wanted.has(word)) : false;
-  });
-  return matched.length > 0 ? matched : records;
+  const index = candidateIndex(records);
+  const hitIndexes = new Set<number>();
+  for (const token of tokens) {
+    for (const i of index.get(token) ?? []) hitIndexes.add(i);
+  }
+  if (hitIndexes.size === 0) return records;
+  return [...hitIndexes].sort((a, b) => a - b).map((i) => records[i] as CatalogRecord);
 }
 
 /**
@@ -81,8 +149,11 @@ export function searchResourcesWithMeta(
   records: CatalogRecord[],
   filters: SearchFilters = {},
 ): CatalogSearchResult {
-  const filtered = filterResources(candidateRecords(records, filters.query), filters);
-  return toSearchResult(rankResources(filtered, filters.query), filters);
+  const candidates = candidateRecords(records, filters.query);
+  const filtered = filterResources(candidates, filters);
+  const result = toSearchResult(rankResources(filtered, filters.query), filters);
+  if (result.total === 0) result.diagnostics = zeroHitDiagnostics(candidates, filters);
+  return result;
 }
 
 /** Search the catalog: HARD filters first, then deterministic ranking. */

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { catalogMeta, withCatalog } from "../apps/mcp-server/src/catalog-meta.js";
-import { loadData } from "../apps/mcp-server/src/http.js";
+import { loadData, POST } from "../apps/mcp-server/src/http.js";
 import { jsonSource } from "../apps/mcp-server/src/source.js";
 /**
  * Token report: measures the compact JSON payload of representative agent
@@ -30,6 +30,10 @@ const calls: { name: string; run: () => unknown }[] = [
   {
     name: "search_resources limit=5",
     run: () => searchResources(source, { query: "orm", limit: 5 }),
+  },
+  {
+    name: "search_resources limit=5 full",
+    run: () => searchResources(source, { query: "orm", limit: 5, detail: "full" }),
   },
   {
     name: "get_resource summary",
@@ -82,14 +86,50 @@ const rows = calls.map((call) => {
   return { call: call.name, bytes: bytes(out), tokens: tokens(out) };
 });
 
-const width = Math.max(...rows.map((row) => row.call.length));
-let total = 0;
-for (const row of rows) {
-  total += row.tokens;
+/** Raw `tools/list` payload bytes per profile — the per-session schema tax. */
+async function toolsListRow(profile: string) {
+  const prev = process.env["TOOLCHAIN_PROFILE"];
+  process.env["TOOLCHAIN_PROFILE"] = profile;
+  try {
+    const res = await POST(
+      new Request("https://toolchain.run/api/mcp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json, text/event-stream",
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
+      }),
+    );
+    const text = await res.text();
+    return {
+      call: `tools/list (${profile})`,
+      bytes: Buffer.byteLength(text, "utf8"),
+      tokens: Math.ceil(Buffer.byteLength(text, "utf8") / 4),
+    };
+  } finally {
+    if (prev === undefined) delete process.env["TOOLCHAIN_PROFILE"];
+    else process.env["TOOLCHAIN_PROFILE"] = prev;
+  }
+}
+
+async function main() {
+  rows.unshift(await toolsListRow("core"), await toolsListRow("full"));
+
+  const width = Math.max(...rows.map((row) => row.call.length));
+  let total = 0;
+  for (const row of rows) {
+    total += row.tokens;
+    process.stdout.write(
+      `${row.call.padEnd(width)}  ${String(row.bytes).padStart(7)} B  ~${String(row.tokens).padStart(5)} tok\n`,
+    );
+  }
   process.stdout.write(
-    `${row.call.padEnd(width)}  ${String(row.bytes).padStart(7)} B  ~${String(row.tokens).padStart(5)} tok\n`,
+    `${"total".padEnd(width)}  ${"".padStart(7)}    ~${String(total).padStart(5)} tok\n`,
   );
 }
-process.stdout.write(
-  `${"total".padEnd(width)}  ${"".padStart(7)}    ~${String(total).padStart(5)} tok\n`,
-);
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

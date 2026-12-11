@@ -23,6 +23,82 @@ export function decodeCursor(cursor: string): number | null {
   }
 }
 
+export type CursorEnvelope = {
+  offset: number;
+  filterHash?: string;
+  catalogVersion?: string;
+};
+
+/** Version-2 cursor: binds offset to the filter set and catalog snapshot. */
+export function encodeCursorV2(offset: number, filterHash: string, catalogVersion: string): string {
+  return Buffer.from(
+    JSON.stringify({ v: 2, o: offset, f: filterHash, c: catalogVersion }),
+    "utf8",
+  ).toString("base64url");
+}
+
+/** Decode a v2 envelope; legacy plain-integer cursors decode without binding. */
+export function decodeCursorEnvelope(cursor: string): CursorEnvelope | null {
+  const legacy = decodeCursor(cursor);
+  if (legacy !== null) return { offset: legacy };
+  try {
+    const parsed = JSON.parse(Buffer.from(cursor, "base64url").toString("utf8")) as {
+      v?: number;
+      o?: number;
+      f?: string;
+      c?: string;
+    };
+    if (
+      parsed.v !== 2 ||
+      typeof parsed.o !== "number" ||
+      !Number.isInteger(parsed.o) ||
+      parsed.o < 0
+    ) {
+      return null;
+    }
+    return { offset: parsed.o, filterHash: parsed.f, catalogVersion: parsed.c };
+  } catch {
+    return null;
+  }
+}
+
+export type ResolvedCursor = { offset: number; stale: boolean; reason?: string };
+
+/** Resolve offset/cursor, flagging v2 cursors reused across filters or snapshots. */
+export function resolveCursor(
+  offset: number | undefined,
+  cursor: string | undefined,
+  expected?: { filterHash?: string; catalogVersion?: string },
+): ResolvedCursor {
+  if (!cursor) return { offset: Math.max(0, Math.trunc(offset ?? 0)), stale: false };
+  const envelope = decodeCursorEnvelope(cursor);
+  if (!envelope)
+    return {
+      offset: Math.max(0, Math.trunc(offset ?? 0)),
+      stale: true,
+      reason: "malformed cursor",
+    };
+  if (envelope.filterHash && expected?.filterHash && envelope.filterHash !== expected.filterHash) {
+    return {
+      offset: envelope.offset,
+      stale: true,
+      reason: "cursor was issued for different filters",
+    };
+  }
+  if (
+    envelope.catalogVersion &&
+    expected?.catalogVersion &&
+    envelope.catalogVersion !== expected.catalogVersion
+  ) {
+    return {
+      offset: envelope.offset,
+      stale: true,
+      reason: "cursor was issued against a different catalog snapshot",
+    };
+  }
+  return { offset: envelope.offset, stale: false };
+}
+
 /** Resolve an explicit offset or cursor into a non-negative integer offset. */
 export function resolveOffset(offset?: number, cursor?: string): number {
   if (cursor) {
@@ -163,8 +239,8 @@ export function withTokenEstimate<T extends Record<string, unknown>>(
   return { ...out, tokens_est: estimateTokens(JSON.stringify(out)) };
 }
 
-/** Default soft budget: below the 10k-token warning most clients print. */
-export const DEFAULT_MAX_TOKENS = 6000;
+/** Default soft budget: keeps a single tool result well under client warnings. */
+export const DEFAULT_MAX_TOKENS = 3000;
 
 type ArraySlot = { path: string; array: unknown[] };
 
@@ -200,33 +276,60 @@ export function enforceBudget<T extends Record<string, unknown>>(
 
   const current = structuredClone(out);
   const dropped: Record<string, number> = {};
-  let guard = 0;
+  const maxBytes = maxTokens * 4;
+  const itemBytes = (item: unknown) => JSON.stringify(item).length + 1;
 
-  while (estimate(current) > maxTokens && guard < 500) {
-    guard += 1;
+  // Trim in chunks: each pass measures item sizes once, drops enough tail
+  // items to cover the byte excess, then re-measures. The previous
+  // one-item-at-a-time loop re-stringified the whole payload per item.
+  for (let pass = 0; pass < 8; pass++) {
+    const excess = Buffer.byteLength(JSON.stringify(current), "utf8") - maxBytes;
+    if (excess <= 0) break;
     const slots: ArraySlot[] = [];
     findArrays(current, "", slots);
     const trimmable = slots.filter((slot) => slot.array.length > 1);
     if (trimmable.length === 0) break;
 
+    const dropFrom = (slot: ArraySlot, count: number) => {
+      const n = Math.min(count, slot.array.length - 1);
+      if (n <= 0) return;
+      slot.array.length -= n;
+      dropped[slot.path] = (dropped[slot.path] ?? 0) + n;
+    };
+
     const ids = Array.isArray(current["ids"]) ? (current["ids"] as unknown[]) : null;
-    if (ids && ids.length > 1) {
-      const aligned = slots.filter(
-        (slot) =>
-          !slot.path.includes(".") && !slot.path.includes("[") && slot.array.length === ids.length,
+    const aligned =
+      ids && ids.length > 1
+        ? trimmable.filter(
+            (slot) =>
+              !slot.path.includes(".") &&
+              !slot.path.includes("[") &&
+              slot.array.length === ids.length,
+          )
+        : [];
+    if (aligned.length > 0) {
+      const perStep = Math.max(
+        1,
+        aligned.reduce(
+          (sum: number, slot) =>
+            sum + slot.array.reduce((s: number, item) => s + itemBytes(item), 0),
+          0,
+        ) / (aligned[0]?.array.length ?? 1),
       );
-      for (const slot of aligned) {
-        slot.array.pop();
-        dropped[slot.path] = (dropped[slot.path] ?? 0) + 1;
-      }
+      const count = Math.max(1, Math.ceil(excess / perStep));
+      for (const slot of aligned) dropFrom(slot, count);
       continue;
     }
 
-    const largest = trimmable.sort(
-      (a, b) => JSON.stringify(b.array).length - JSON.stringify(a.array).length,
-    )[0] as ArraySlot;
-    largest.array.pop();
-    dropped[largest.path] = (dropped[largest.path] ?? 0) + 1;
+    const sized = trimmable
+      .map((slot) => ({
+        slot,
+        avg: slot.array.reduce((s: number, item) => s + itemBytes(item), 0) / slot.array.length,
+      }))
+      .sort((a, b) => b.avg - a.avg);
+    const largest = sized[0];
+    if (!largest) break;
+    dropFrom(largest.slot, Math.max(1, Math.ceil(excess / Math.max(1, largest.avg))));
   }
 
   const overBudget = estimate(current) > maxTokens;

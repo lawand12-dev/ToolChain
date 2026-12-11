@@ -1,12 +1,15 @@
+import { createHash } from "node:crypto";
 import type { BlueprintRequest, ChangeEventKind, ManifestInput } from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
   auditProjectManifests,
   buildUpgradePlan,
+  COMPARE_DIMENSION_CATALOG,
   checkVersionStatus,
   compareResources,
   conflictsFor,
   findDependencyPath,
+  getVersionDelta,
   prepareProjectBlueprint,
   recordEdges,
   recordFreshness,
@@ -15,6 +18,7 @@ import {
   traverseCompatibilityGraph,
 } from "@toolchain/catalog-core";
 import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema";
+import { canonicalJson } from "@toolchain/catalog-schema/security";
 import { satisfiesVersionRange } from "@toolchain/catalog-schema/semver";
 import type { CollectionManifest } from "@toolchain/catalog-schema/types";
 import { buildSearchPayload } from "./cards";
@@ -30,18 +34,29 @@ export type SearchArgs = {
   tags?: string[];
   licenseSpdx?: string;
   compatibleWith?: string;
+  notCompatibleWith?: string;
+  excludeKinds?: string[];
+  excludeTags?: string[];
+  excludeLicenseSpdx?: string[];
+  excludePricingModels?: string[];
+  excludeIds?: string[];
+  versionStatusIn?: Array<"current" | "supported" | "maintenance" | "eol">;
+  specEquals?: Record<string, unknown>;
+  excludeAdvisorySeverity?: Array<"critical" | "high" | "medium" | "low">;
   language?: string;
   platform?: string;
   pricingModel?: string;
   openSource?: boolean;
   selfHostable?: boolean;
   lifecycle?: string[];
+  detail?: "card" | "full";
   limit?: number;
   offset?: number;
 };
 
 export type GetResourceOpts = {
-  detail?: "summary" | "sections" | "section" | "full";
+  detail?: "summary" | "sections" | "section" | "spec" | "delta" | "full";
+  knownSectionHashes?: Record<string, string>;
   section?: string;
   softwareVersion?: string;
   installedVersion?: string;
@@ -110,15 +125,29 @@ export function readPath(record: unknown, path: string): unknown {
  * A subcategory with a single record cannot answer "X vs Y"; saying so beats
  * returning one candidate and letting the caller infer a winner.
  */
+const asOfCache = new WeakMap<CatalogSource, string>();
+
+/** Snapshot date = latest lifecycle check in the catalog (deterministic, cached per source). */
+export function catalogAsOf(source: CatalogSource): string {
+  const cached = asOfCache.get(source);
+  if (cached) return cached;
+  let latest = "";
+  for (const r of source.records) {
+    const day = (r.lifecycle?.checked_at ?? "").slice(0, 10);
+    if (day > latest) latest = day;
+  }
+  const asOf = latest || "1970-01-01";
+  asOfCache.set(source, asOf);
+  return asOf;
+}
+
 export function coverageFor(source: CatalogSource, id: string, asOf?: string) {
   const record = source.records.find((candidate) => candidate.id === id);
   const subcategory = record?.subcategory ?? null;
   const siblings = subcategory
     ? source.records.filter((candidate) => candidate.subcategory === subcategory).length
     : 0;
-  const freshness = record
-    ? recordFreshness(record, asOf ?? new Date().toISOString().slice(0, 10))
-    : null;
+  const freshness = record ? recordFreshness(record, asOf ?? catalogAsOf(source)) : null;
   return {
     subcategory,
     records_in_subcategory: siblings,
@@ -134,6 +163,24 @@ export function withState<T extends Record<string, unknown>>(out: T, state?: str
   return state ? { ...out, state } : out;
 }
 
+function editDistance(a: string, b: string): number {
+  const prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let diag = prev[0] ?? 0;
+    prev[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = prev[j] ?? 0;
+      prev[j] = Math.min(
+        (prev[j] ?? 0) + 1,
+        (prev[j - 1] ?? 0) + 1,
+        diag + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+      diag = tmp;
+    }
+  }
+  return prev[b.length] ?? 0;
+}
+
 /** Prefix/substring matches across IDs, names, and aliases (never a merge). */
 export function suggestIds(source: CatalogSource, query: string, limit = 5): string[] {
   const q = query.trim().toLowerCase();
@@ -143,6 +190,31 @@ export function suggestIds(source: CatalogSource, query: string, limit = 5): str
     const keys = [record.id, record.name, ...(record.aliases ?? [])];
     if (keys.some((key) => key.toLowerCase().includes(q))) hits.push(record.id);
     if (hits.length >= limit) break;
+  }
+  if (hits.length >= limit) return hits;
+  // Typo rescue: nearest keys by edit distance, threshold scales with length.
+  const target = q.split(/[:\s]+/).pop() ?? q;
+  const threshold = target.length >= 5 ? 2 : 1;
+  const ranked: { id: string; distance: number }[] = [];
+  for (const record of source.records) {
+    if (hits.includes(record.id)) continue;
+    const keys = [
+      record.id,
+      record.name.toLowerCase(),
+      ...(record.aliases ?? []).map((a) => a.toLowerCase()),
+    ];
+    let best = Infinity;
+    for (const key of keys) {
+      for (const part of key.split(/[^a-z0-9]+/).filter(Boolean)) {
+        best = Math.min(best, editDistance(target, part));
+      }
+    }
+    if (best <= threshold) ranked.push({ id: record.id, distance: best });
+  }
+  ranked.sort((a, b) => a.distance - b.distance || a.id.localeCompare(b.id));
+  for (const r of ranked) {
+    if (hits.length >= limit) break;
+    hits.push(r.id);
   }
   return hits;
 }
@@ -196,6 +268,36 @@ export function listTaxonomyTool(
   };
 }
 
+/** Short hash of the filter material a cursor is bound to (limit/offset/detail excluded). */
+export function searchFilterHash(args: SearchArgs): string {
+  const material = {
+    query: args.query ?? null,
+    category: args.category ?? null,
+    subcategory: args.subcategory ?? null,
+    kind: args.kind ?? null,
+    categories: args.categories ?? null,
+    tags: args.tags ?? null,
+    licenseSpdx: args.licenseSpdx ?? null,
+    compatibleWith: args.compatibleWith ?? null,
+    notCompatibleWith: args.notCompatibleWith ?? null,
+    excludeKinds: args.excludeKinds ?? null,
+    excludeTags: args.excludeTags ?? null,
+    excludeLicenseSpdx: args.excludeLicenseSpdx ?? null,
+    excludePricingModels: args.excludePricingModels ?? null,
+    excludeIds: args.excludeIds ?? null,
+    versionStatusIn: args.versionStatusIn ?? null,
+    specEquals: args.specEquals ?? null,
+    excludeAdvisorySeverity: args.excludeAdvisorySeverity ?? null,
+    language: args.language ?? null,
+    platform: args.platform ?? null,
+    pricingModel: args.pricingModel ?? null,
+    openSource: args.openSource ?? null,
+    selfHostable: args.selfHostable ?? null,
+    lifecycle: args.lifecycle ?? null,
+  };
+  return createHash("sha256").update(canonicalJson(material)).digest("hex").slice(0, 16);
+}
+
 /** Layer 1: Compact search discovery cards with hard pre-filtering. */
 export function searchResources(source: CatalogSource, args: SearchArgs) {
   const limit = Math.min(args.limit ?? 5, 20);
@@ -209,6 +311,15 @@ export function searchResources(source: CatalogSource, args: SearchArgs) {
     tags: args.tags,
     licenseSpdx: args.licenseSpdx,
     compatibleWith: args.compatibleWith,
+    notCompatibleWith: args.notCompatibleWith,
+    excludeKinds: args.excludeKinds as never,
+    excludeTags: args.excludeTags,
+    excludeLicenseSpdx: args.excludeLicenseSpdx,
+    excludePricingModels: args.excludePricingModels,
+    excludeIds: args.excludeIds,
+    versionStatusIn: args.versionStatusIn,
+    specEquals: args.specEquals,
+    excludeAdvisorySeverity: args.excludeAdvisorySeverity,
     language: args.language,
     platform: args.platform,
     pricingModel: args.pricingModel,
@@ -217,7 +328,13 @@ export function searchResources(source: CatalogSource, args: SearchArgs) {
     lifecycle: args.lifecycle as never,
     limit: offset + limit,
   });
-  return buildSearchPayload(result, { offset, limit });
+  return buildSearchPayload(result, {
+    offset,
+    limit,
+    detail: args.detail,
+    cursorFilterHash: searchFilterHash(args),
+    catalogVersion: catalogMeta(source).version,
+  });
 }
 
 /** Layer 2 / 3 / 4: Progressive resource retrieval with redirect and major-version support. */
@@ -330,7 +447,44 @@ export function getResource(
     };
   }
 
-  if (opts.detail === "summary") {
+  if (opts.detail === "spec") {
+    return {
+      ...baseMeta,
+      name: rec.name,
+      kind: rec.kind,
+      spec: rec.spec ?? null,
+      external_ids: dropNulls((rec.external_ids ?? {}) as Record<string, unknown>),
+      tracked_majors: rec.versions?.tracked_majors ?? [],
+      relationships: (rec.relationships ?? []).map((e) => ({
+        target_id: e.target_id,
+        relation: e.relation,
+        status: e.status,
+        version_constraint: e.version_constraint ?? null,
+      })),
+      links: { documentation: rec.links.documentation ?? null },
+    };
+  }
+
+  if (opts.detail === "delta") {
+    const known = opts.knownSectionHashes ?? {};
+    const sectionHashes: Record<string, string> = {};
+    const changed: { name: string; body: string; sha256: string }[] = [];
+    const unchanged: string[] = [];
+    for (const item of rec._sections ?? []) {
+      const sha256 = createHash("sha256").update(item.body, "utf8").digest("hex");
+      sectionHashes[item.name] = sha256;
+      if (known[item.name] === sha256) unchanged.push(item.name);
+      else changed.push({ name: item.name, body: item.body, sha256 });
+    }
+    return {
+      ...baseMeta,
+      changed_sections: changed,
+      unchanged_sections: unchanged,
+      section_hashes: sectionHashes,
+    };
+  }
+
+  if (opts.detail !== "full") {
     return {
       ...baseMeta,
       name: rec.name,
@@ -338,6 +492,7 @@ export function getResource(
       primary_category: rec.primary_category ?? null,
       subcategory: rec.subcategory ?? null,
       summary: rec.summary,
+      ...(rec.external_ids?.context7_id ? { context7_id: rec.external_ids.context7_id } : {}),
       license: rec.license ?? null,
       pricing: rec.pricing ?? null,
       platforms: rec.profile?.platforms ?? [],
@@ -363,15 +518,22 @@ export function getResources(
   source: CatalogSource,
   ids: string[],
   opts: {
-    detail?: "summary" | "sections" | "section" | "full";
+    detail?: "summary" | "sections" | "section" | "spec" | "delta" | "full";
     section?: string;
+    knownSectionHashes?: Record<string, string>;
     includeEvidence?: boolean;
     state?: string;
   } = {},
 ) {
   const requested = ids.slice(0, 10);
   const detail = opts.detail ?? "summary";
-  const items = requested.map((id) => getResource(source, id, { detail, section: opts.section }));
+  const items = requested.map((id) =>
+    getResource(source, id, {
+      detail,
+      section: opts.section,
+      knownSectionHashes: opts.knownSectionHashes,
+    }),
+  );
   const resolvedIds = items.flatMap((item) => (item.found === true ? [item.id] : []));
   return withState(
     {
@@ -398,6 +560,33 @@ export function compareResourcesTool(source: CatalogSource, ids: string[], dimen
   const known = resolved.filter((id) => source.records.some((r) => r.id === id));
   const missing = ids.filter((_, idx) => !source.records.some((r) => r.id === resolved[idx]));
   const result = compareResources(source.records, known.slice(0, 5), dimensions);
+  if (dimensions && !(dimensions.length === 1 && dimensions[0] === "auto")) {
+    const unknown = dimensions.filter(
+      (d) =>
+        !result.records.some((record) => {
+          const v = readPath(record, d);
+          return v !== undefined && v !== null;
+        }),
+    );
+    if (unknown.length > 0) {
+      return {
+        error_code: "UNKNOWN_DIMENSION" as const,
+        unknown_dimensions: unknown,
+        available_dimensions: [
+          ...COMPARE_DIMENSION_CATALOG.defaults,
+          ...new Set(
+            result.records.flatMap((r) => COMPARE_DIMENSION_CATALOG.kind_extras[r.kind] ?? []),
+          ),
+        ],
+        ids: result.ids,
+        identity: [],
+        dimensions: [],
+        matrix: {} as Record<string, unknown[]>,
+        missing_ids: missing,
+        note: "Unknown dimensions are not returned as empty columns; retry with available_dimensions.",
+      };
+    }
+  }
   const matrix: Record<string, unknown[]> = {};
   for (const dimension of result.dimensions) {
     if (IDENTITY_DIMENSIONS.has(dimension)) continue;
@@ -800,6 +989,31 @@ export function upgradePlanTool(
   return { found: true as const, resolved_from: redirectedFrom, ...plan };
 }
 
+/** Majors crossed between two versions, with delta snapshots where recorded. */
+export function getVersionDeltaTool(
+  source: CatalogSource,
+  id: string,
+  opts: { from: string; to?: string | null },
+) {
+  const { canonicalId, redirectedFrom } = source.resolveId(id);
+  const rec = source.records.find((r) => r.id === canonicalId) ?? null;
+  if (!rec) {
+    return {
+      found: false as const,
+      id,
+      error_code: "RESOURCE_NOT_FOUND" as const,
+      error: `not found: ${id}`,
+      did_you_mean: suggestIds(source, id),
+      next_actions: [{ tool: "search_resources", args: { query: id, limit: 5 } }],
+    };
+  }
+  return {
+    found: true as const,
+    resolved_from: redirectedFrom,
+    ...getVersionDelta(rec, opts.from, opts.to),
+  };
+}
+
 /**
  * List engineering problem playbooks, or fetch one at the requested depth.
  *
@@ -927,6 +1141,7 @@ export function auditProjectManifestTool(
     findings: {
       eol_or_outdated: report.eol_or_outdated,
       license_alerts: report.license_alerts,
+      advisory_findings: report.advisory_findings,
       stack_conflicts: report.stack_conflicts,
       unresolved_packages: report.unresolved_packages,
       recommended_playbooks: report.recommended_playbooks,

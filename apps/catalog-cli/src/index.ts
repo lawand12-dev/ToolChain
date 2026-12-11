@@ -43,6 +43,7 @@ import { summarizeCollection, summarizePlaybook } from "./commands";
 import { buildCompletion, type CompletionShell } from "./completion";
 import { type AgentTarget, agentInstall } from "./init";
 import { fetchLatestVersion, PACKAGE_NAME } from "./update-check";
+import { allOk, verifyDirectory } from "./verify";
 
 function cacheDbPath(): string {
   const base = process.env["XDG_DATA_HOME"] ?? join(homedir(), ".local", "share");
@@ -619,6 +620,31 @@ program
     writeFileSync(temp, buffer);
     renameSync(temp, target);
     out(`Updated ${target} (${buffer.length} bytes, sha256 ${actual.slice(0, 16)}...)`);
+  });
+
+program
+  .command("verify")
+  .description("Verify catalog files against SHA256SUMS or manifest.json checksums (offline)")
+  .argument(
+    "[dir]",
+    "Directory holding SHA256SUMS or manifest.json (default: catalog DB directory)",
+  )
+  .option("--format <fmt>", "Output format: json | human", "human")
+  .action((dirArg: string | undefined, opts: { format: string }) => {
+    const dir = dirArg ?? dirname(DB);
+    const { source, files } = verifyDirectory(dir);
+    const ok = allOk(files);
+    if (opts.format === "json") {
+      out(JSON.stringify({ ok, dir, source, files }, null, 2));
+    } else {
+      for (const f of files) {
+        out(`${f.ok ? "ok  " : "FAIL"} ${f.file} sha256:${(f.actual ?? "missing").slice(0, 16)}`);
+      }
+      out(
+        `${ok ? "all checksums verified" : "CHECKSUM MISMATCH"} (${files.length} files, source: ${source})`,
+      );
+    }
+    if (!ok) process.exitCode = 1;
   });
 
 program
