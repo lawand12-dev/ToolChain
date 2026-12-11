@@ -27,6 +27,7 @@ import {
   auditProjectManifestTool,
   changesSinceTool,
   checkCompatibilityTool,
+  checkDependenciesTool,
   compareResourcesTool,
   evidenceRefs,
   getCollectionTool,
@@ -730,6 +731,38 @@ export function registerTools(
     },
     async (args) => {
       const out = getDocsHandoffTool(source, args.ids);
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "check_dependencies",
+    {
+      description:
+        "Firewall verdicts for proposed dependencies: pass/block/unknown, pins, vetting.",
+      inputSchema: {
+        proposals: z
+          .array(
+            z.object({
+              name: z.string(),
+              id: z.string().optional(),
+              version: z.string().optional(),
+              kind: z.string().optional(),
+            }),
+          )
+          .min(1)
+          .max(20),
+        license_policy: z.enum(["permissive-only", "no-copyleft", "any"]).optional(),
+        max_cvss_block: z.number().min(0).max(10).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = checkDependenciesTool(source, args.proposals, {
+        licensePolicy: args.license_policy,
+        maxCvssBlock: args.max_cvss_block,
+      });
       return { ...finish(out, catalog, args.max_tokens) };
     },
   );

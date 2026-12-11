@@ -1,13 +1,21 @@
 import { createHash } from "node:crypto";
-import type { BlueprintRequest, ChangeEventKind, ManifestInput } from "@toolchain/catalog-core";
+import type {
+  BlueprintRequest,
+  ChangeEventKind,
+  DependencyProposal,
+  LicensePolicy,
+  ManifestInput,
+} from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
   auditProjectManifests,
+  buildPreflightReceipt,
   buildUpgradePlan,
   COMPARE_DIMENSION_CATALOG,
   checkVersionStatus,
   compareResources,
   conflictsFor,
+  evaluateDependencyProposals,
   findDependencyPath,
   getVersionDelta,
   prepareProjectBlueprint,
@@ -1025,7 +1033,37 @@ export function selectStackTool(
   opts: { state?: string; detail?: "brief" | "full" } = {},
 ) {
   const out = selectStack(source.records, source.collections, request, { detail: opts.detail });
-  return withState({ ...out }, opts.state);
+  const proposals: DependencyProposal[] = out.selected.map((item) => ({
+    name: item.name,
+    id: item.id,
+    version: item.recommended_version ?? item.latest_stable,
+  }));
+  const preflight = buildPreflightReceipt(
+    evaluateDependencyProposals(source.records, proposals, { licensePolicy: "any" }),
+    // Date-only: both transports must stay byte-identical for one catalog.
+    {
+      catalogVersion: catalogMeta(source).version,
+      generatedAt: new Date().toISOString().slice(0, 10),
+    },
+  );
+  return withState({ ...out, preflight }, opts.state);
+}
+
+/**
+ * Dependency firewall: verdicts for agent-proposed packages/versions against
+ * the verified catalog. Unknown means not proven — never treated as safe.
+ */
+export function checkDependenciesTool(
+  source: CatalogSource,
+  proposals: DependencyProposal[],
+  opts: { licensePolicy?: LicensePolicy; maxCvssBlock?: number } = {},
+) {
+  const checks = evaluateDependencyProposals(source.records, proposals.slice(0, 20), opts);
+  const receipt = buildPreflightReceipt(checks, {
+    catalogVersion: catalogMeta(source).version,
+    generatedAt: new Date().toISOString().slice(0, 10),
+  });
+  return { checks, receipt };
 }
 
 /** Compact upgrade plan for an installed version, with tracked breaking changes. */
