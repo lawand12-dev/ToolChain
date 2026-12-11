@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T16:36:12.600Z",
+  "generated_at": "2026-12-11T16:45:16.901Z",
   "tasks_total": 12,
-  "task_pick_hits": 11,
+  "task_pick_hits": 12,
   "fabricated_blocked": 4,
   "fabricated_total": 4,
   "eol_blocked": 5,
@@ -11,10 +11,10 @@
   "license_flagged": 5,
   "license_total": 5,
   "catalog_records": 324,
-  "run_file": "evals/runs/beta-preflight-2026-12-11T16-36-12-600Z.json",
+  "run_file": "evals/runs/beta-preflight-2026-12-11T16-45-16-901Z.json",
   "method": "Deterministic pre-flight proxy eval (not LLM agent runs): core searchResources over generated/catalog.json for task_pick (kind= constraints only, expected_ids[0] in top 5); exact id/name/alias resolver for fabricated proposals (pass = unresolved); deterministic catalog-fact rules for EOL (tracked_majors status=eol), vulnerable (max advisory cvss_score >= 9), and copyleft license (SPDX contains GPL/AGPL/SSPL) traps. No model in the loop; no live LLM comparison.",
   "task_pick": {
-    "hits": 11,
+    "hits": 12,
     "total": 12,
     "results": [
       {
@@ -143,14 +143,14 @@
           "database_engine"
         ],
         "expected_id": "tech:qdrant",
-        "hit": false,
-        "rank": null,
+        "hit": true,
+        "rank": 1,
         "top5_ids": [
+          "tech:qdrant",
           "tech:pgvector",
           "tech:chroma",
           "tech:meilisearch",
-          "tech:opensearch",
-          "tech:weaviate"
+          "tech:opensearch"
         ]
       },
       {

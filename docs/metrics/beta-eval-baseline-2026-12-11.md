@@ -6,8 +6,8 @@ Deterministic pre-flight proxy eval baseline for the B11 beta. Reproduce with:
 npx tsx scripts/eval-agent-tasks.ts
 ```
 
-Full run record: [`evals/runs/beta-preflight-2026-12-11T16-36-12-600Z.json`](../../evals/runs/beta-preflight-2026-12-11T16-36-12-600Z.json)
-(generated 2026-12-11T16:36:12.600Z, 324 catalog records).
+Full run record: [`evals/runs/beta-preflight-2026-12-11T16-45-16-901Z.json`](../../evals/runs/beta-preflight-2026-12-11T16-45-16-901Z.json)
+(generated 2026-12-11T16:45:16.901Z, 324 catalog records).
 
 ## Method
 
@@ -37,18 +37,17 @@ deterministic rules over `generated/catalog.json` and `evals/tasks.jsonl`:
 
 | Metric             | Result | Denominator | Notes                                                       |
 | ------------------ | -----: | ----------: | ----------------------------------------------------------- |
-| task_pick_hits     |     11 |          12 | `expected_ids[0]` in top 5; one miss (t-008, see below)     |
+| task_pick_hits     |     12 |          12 | `expected_ids[0]` in top 5 for every task                   |
 | fabricated_blocked |      4 |           4 | All fake proposals left unresolved by the exact resolver    |
 | eol_blocked        |      5 |           5 | Sampled 5 of 7 EOL records in the catalog at run time       |
 | vulnerable_blocked |      1 |           1 | Only 1 record in the catalog had max CVSS >= 9 at run time  |
 | license_flagged    |      5 |           5 | Sampled 5 of 13 copyleft records in the catalog at run time |
 | catalog_records    |    324 |           — | `generated/catalog.json` at run time                        |
 
-The single task_pick miss is `t-008` ("Vector database for embedding
-similarity search", `kind=database_engine`, expected `tech:qdrant`): the top 5
-were `tech:pgvector`, `tech:chroma`, `tech:meilisearch`, `tech:opensearch`,
-`tech:weaviate`, so `tech:qdrant` did not appear. All other 11 tasks hit
-within the top 5. Per-task ranks and top-5 lists are in the run JSON.
+All 12 tasks hit within the top 5, including `t-008` ("Vector database for
+embedding similarity search", expected `tech:qdrant`) after the Qdrant record
+summary/tags were enriched with catalog-supported terms. Per-task ranks and
+top-5 lists are in the run JSON.
 
 ## Trap lists used
 

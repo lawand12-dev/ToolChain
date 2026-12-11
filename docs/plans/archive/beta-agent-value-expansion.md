@@ -339,12 +339,14 @@ Implemented 2026-12-11 on `feat/100x-speed-tokens-features`:
 - B7: maintenance_risk per check from lifecycle/verification facts.
 - B8: license policy gate (`permissive-only|no-copyleft|any`, default
   no-copyleft in firewall tool/CLI); stale 15/17 counts fixed to 18.
-- B9: lock-in promoted 10/11; TiDB 7 snapshot promoted; 11 version
-  drafts left in staging with recorded skip reasons.
+- B9: lock-in promoted 10/11; TiDB 7 snapshot promoted; Hono 5, npm 12,
+  Vercel 69 majors promoted after registry verification
+  (Hono/npm snapshots added); remaining drafts left in
+  staging with recorded skip reasons.
 - B10: `toolchain.lock.json` pin manifest in starter kit + CLI emit.
 - B11: `scripts/eval-agent-tasks.ts` deterministic proxy eval;
   baseline in `docs/metrics/beta-eval-baseline-2026-12-11.md`
-  (324 records: task_pick 11/12, fabricated 4/4, EOL 5/5,
+  (324 records: task_pick 12/12, fabricated 4/4, EOL 5/5,
   vulnerable 1/1, license 5/5).
 - B12: `fitModelsForTask` + CLI `catalog models` + blueprint scoring.
 
