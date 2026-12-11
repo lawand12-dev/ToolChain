@@ -570,4 +570,94 @@ describe("manifest repo auditing", () => {
     expect(detectManifestKind({ filename: "poetry.lock" })).toBe("poetry.lock");
     expect(detectManifestKind({ content })).toBe("poetry.lock");
   });
+
+  it("preserves aliased packages as distinct dependencies with package-native PURLs (#27)", () => {
+    const report = auditProjectManifests(RECORDS, PLAYBOOKS, [
+      {
+        filename: "package.json",
+        content: JSON.stringify({
+          dependencies: {
+            react: "^19.0.0",
+            "react-dom": "^19.0.0",
+            "react-router-dom": "^7.0.0",
+            "react-router": "^7.0.0",
+          },
+        }),
+      },
+    ]);
+
+    expect(report.summary).toMatchObject({
+      total_dependencies: 4,
+      resolved_count: 4,
+      unresolved_count: 0,
+    });
+    expect(report.resolved_dependencies.map((d) => d.package_name)).toEqual([
+      "react",
+      "react-dom",
+      "react-router",
+      "react-router-dom",
+    ]);
+    expect(
+      report.resolved_dependencies
+        .filter((d) => d.resource_id === "tech:react")
+        .map((d) => d.package_name),
+    ).toEqual(["react", "react-dom"]);
+
+    expect(report.cyclonedx_bom.components.length).toBe(report.summary.resolved_count);
+    const componentPurls = new Map(report.cyclonedx_bom.components.map((c) => [c.name, c.purl]));
+    expect(componentPurls.get("react")).toBe("pkg:npm/react@19.0.0");
+    expect(componentPurls.get("react-dom")).toBe("pkg:npm/react-dom@19.0.0");
+    expect(componentPurls.get("react-router")).toBe("pkg:npm/react-router@7.0.0");
+    expect(componentPurls.get("react-router-dom")).toBe("pkg:npm/react-router-dom@7.0.0");
+
+    const routerDom = report.resolved_dependencies.find(
+      (d) => d.package_name === "react-router-dom",
+    );
+    expect(routerDom?.resource_id).toBe("tech:react-router");
+    expect(routerDom?.package_purl).toBe("pkg:npm/react-router-dom@7.0.0");
+    // Canonical catalog PURL preserved on `purl` for compat consumers.
+    expect(routerDom?.purl).toBe("pkg:npm/react-router");
+    // Canonical metadata/version/license checks preserved per package.
+    expect(routerDom?.license_spdx).toBe("MIT");
+    expect(routerDom?.version_check.latest_stable).toBe("8.5.3");
+  });
+
+  it("keys dedup by ecosystem+package name and dedupes unresolved per package (#27)", () => {
+    const report = auditProjectManifests(RECORDS, PLAYBOOKS, [
+      { dependencies: { redis: "5.4.0" }, ecosystem: "npm" },
+      { dependencies: { Redis: "8.0.0" }, ecosystem: "pypi" },
+      { dependencies: { ioredis: "5.4.0", "no-such-lib": "1.0.0" }, ecosystem: "npm" },
+      { dependencies: { "no-such-lib": "1.0.0" }, ecosystem: "npm" },
+      // Unknown-ecosystem structured map merges with the same declared name.
+      { dependencies: { redis: "5.4.0" } },
+    ]);
+
+    expect(report.summary.resolved_count).toBe(3);
+    expect(report.summary.unresolved_count).toBe(1);
+    expect(report.unresolved_packages).toEqual([
+      expect.objectContaining({ package_name: "no-such-lib" }),
+    ]);
+    expect(report.cyclonedx_bom.components.length).toBe(report.summary.resolved_count);
+    const purls = report.cyclonedx_bom.components.map((c) => c.purl);
+    expect(purls).toContain("pkg:npm/redis@5.4.0");
+    expect(purls).toContain("pkg:pypi/redis@8.0.0");
+    expect(purls).toContain("pkg:npm/ioredis@5.4.0");
+    // License preserved per package; alerts remain per canonical resource.
+    expect(report.resolved_dependencies.every((d) => d.license_spdx === "AGPL-3.0-only")).toBe(
+      true,
+    );
+    expect(report.license_alerts.filter((l) => l.resource_id === "tech:redis")).toHaveLength(1);
+  });
+
+  it("constructs native PURLs for unknown-ecosystem aliases from the catalog PURL type (#27)", () => {
+    const report = auditProjectManifests(RECORDS, PLAYBOOKS, [
+      { dependencies: { "react-dom": "19.0.0", fastapi: "0.117.0" } },
+    ]);
+
+    const componentPurls = new Map(report.cyclonedx_bom.components.map((c) => [c.name, c.purl]));
+    // Declared name differs from catalog package identity: build from catalog type.
+    expect(componentPurls.get("react-dom")).toBe("pkg:npm/react-dom@19.0.0");
+    // Declared name matches catalog identity: use the catalog PURL coordinate.
+    expect(componentPurls.get("fastapi")).toBe("pkg:pypi/fastapi@0.117.0");
+  });
 });

@@ -1037,34 +1037,53 @@ export function auditProjectManifests(
     allDeps.push(...parsed.deps);
   }
 
-  const resolvedByResource = new Map<string, ResolvedDependencyAudit>();
-  const unresolved: { package_name: string; spec: string; ecosystem: string }[] = [];
+  type UnresolvedPackage = { package_name: string; spec: string; ecosystem: string };
+  const resolvedByPackage = new Map<string, ResolvedDependencyAudit>();
+  const resolvedKeyByName = new Map<string, string>();
+  const unresolvedByPackage = new Map<string, UnresolvedPackage>();
+  const unresolvedKeyByName = new Map<string, string>();
   const installedVersions: Record<string, string> = {};
 
   for (const dep of allDeps) {
-    const key = dep.package_name.trim().toLowerCase();
-    const rec = lookup.get(key);
+    const nameLower = dep.package_name.trim().toLowerCase();
+    const rec = lookup.get(nameLower);
     if (!rec) {
-      unresolved.push({
-        package_name: dep.package_name,
-        spec: dep.spec,
-        ecosystem: dep.ecosystem,
-      });
+      if (
+        !findExistingPackageKey(unresolvedByPackage, unresolvedKeyByName, dep.ecosystem, nameLower)
+      ) {
+        const ownKey = `${dep.ecosystem}:${nameLower}`;
+        unresolvedByPackage.set(ownKey, {
+          package_name: dep.package_name,
+          spec: dep.spec,
+          ecosystem: dep.ecosystem,
+        });
+        if (!unresolvedKeyByName.has(nameLower)) unresolvedKeyByName.set(nameLower, ownKey);
+      }
       continue;
     }
-    if (resolvedByResource.has(rec.id)) {
+    const ownKey = `${dep.ecosystem}:${nameLower}`;
+    const existingKey = findExistingPackageKey(
+      resolvedByPackage,
+      resolvedKeyByName,
+      dep.ecosystem,
+      nameLower,
+    );
+    if (existingKey) {
       // A lockfile's exact version beats an earlier spec that yielded no
       // version (e.g. package.json "*"); otherwise first resolution wins.
-      const existing = resolvedByResource.get(rec.id);
+      const existing = resolvedByPackage.get(existingKey);
       const lockfileBeatsEmpty =
         existing?.normalized_version == null &&
         dep.normalized_version != null &&
         LOCKFILE_KINDS.has(dep.source_manifest);
       if (!lockfileBeatsEmpty) continue;
+      resolvedByPackage.delete(existingKey);
+      if (resolvedKeyByName.get(nameLower) === existingKey) resolvedKeyByName.delete(nameLower);
     }
     const versionCheck = checkVersionStatus(rec, dep.normalized_version ?? undefined);
     if (dep.normalized_version) installedVersions[rec.id] = dep.normalized_version;
-    resolvedByResource.set(rec.id, {
+    const catalogPurl = rec.external_ids?.purl ?? null;
+    resolvedByPackage.set(ownKey, {
       package_name: dep.package_name,
       ecosystem: dep.ecosystem,
       installed_spec: dep.spec,
@@ -1074,16 +1093,22 @@ export function auditProjectManifests(
       resource_name: rec.name,
       kind: rec.kind,
       license_spdx: rec.license?.spdx ?? null,
-      purl: rec.external_ids?.purl ?? null,
+      purl: catalogPurl,
+      package_purl: buildPackagePurl(dep, catalogPurl),
       osv_ecosystem: rec.security?.osv_ecosystem ?? null,
       version_check: versionCheck,
     });
+    if (!resolvedKeyByName.has(nameLower)) resolvedKeyByName.set(nameLower, ownKey);
   }
 
-  const resolved = [...resolvedByResource.values()].sort((a, b) =>
-    a.resource_id.localeCompare(b.resource_id),
+  const unresolved = [...unresolvedByPackage.values()];
+  const resolved = [...resolvedByPackage.values()].sort(
+    (a, b) =>
+      a.resource_id.localeCompare(b.resource_id) ||
+      a.package_name.toLowerCase().localeCompare(b.package_name.toLowerCase()) ||
+      a.ecosystem.localeCompare(b.ecosystem),
   );
-  const resolvedIds = resolved.map((r) => r.resource_id);
+  const resolvedIds = [...new Set(resolved.map((r) => r.resource_id))];
   const resolvedIdSet = new Set(resolvedIds);
   const byId = new Map(records.map((r) => [r.id, r]));
 
@@ -1093,12 +1118,18 @@ export function auditProjectManifests(
       r.version_check.installed_status === "maintenance",
   );
 
+  // License alerts stay per canonical resource (identical alerts per aliased
+  // package would only duplicate); each resolved entry still carries its own
+  // license_spdx via the linked resource.
   const licenseAlerts: LicenseAlert[] = [];
+  const alertedResourceIds = new Set<string>();
   for (const dep of resolved) {
+    if (alertedResourceIds.has(dep.resource_id)) continue;
     const rec = byId.get(dep.resource_id);
     const spdx = dep.license_spdx ?? "";
     const upper = spdx.toUpperCase();
     if (spdx && COPYLEFT_OR_SOURCE_AVAILABLE.some((p) => upper.includes(p))) {
+      alertedResourceIds.add(dep.resource_id);
       licenseAlerts.push({
         resource_id: dep.resource_id,
         resource_name: dep.resource_name,
@@ -1125,20 +1156,17 @@ export function auditProjectManifests(
     .filter((pb) => pb.matched_resource_ids.length > 0)
     .sort((a, b) => b.matched_resource_ids.length - a.matched_resource_ids.length);
 
-  const components: CycloneDxComponent[] = resolved.map((dep) => ({
-    type:
-      dep.kind === "framework" ? "framework" : dep.kind === "library" ? "library" : "application",
-    name: dep.package_name,
-    version: dep.normalized_version ?? dep.version_check.latest_stable ?? "unknown",
-    ...(dep.purl
-      ? {
-          purl: dep.normalized_version
-            ? `${dep.purl.split("@")[0]}@${dep.normalized_version}`
-            : dep.purl,
-        }
-      : {}),
-    ...(dep.license_spdx ? { licenses: [{ license: { id: dep.license_spdx } }] } : {}),
-  }));
+  const components: CycloneDxComponent[] = resolved.map((dep) => {
+    const purl = dep.package_purl ?? dep.purl;
+    return {
+      type:
+        dep.kind === "framework" ? "framework" : dep.kind === "library" ? "library" : "application",
+      name: dep.package_name,
+      version: dep.normalized_version ?? dep.version_check.latest_stable ?? "unknown",
+      ...(purl ? { purl } : {}),
+      ...(dep.license_spdx ? { licenses: [{ license: { id: dep.license_spdx } }] } : {}),
+    };
+  });
 
   return {
     schema_version: "1.0.0",
