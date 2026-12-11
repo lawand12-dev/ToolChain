@@ -168,24 +168,14 @@ describe("buildRouteChecks", () => {
     });
   });
 
-  it("includes the API check expecting JSON by default", () => {
-    const checks = buildRouteChecks({});
-    expect(checks).toContainEqual({
-      path: "/api/mcp",
-      method: "GET",
-      expect: "application/json",
-    });
-    expect(checks).toHaveLength(
-      HTML_ROUTES.length + STATIC_ROUTES.length + BINARY_ROUTES.length + API_ROUTES.length,
-    );
-  });
-
-  it("includes the API check when called with no arguments", () => {
-    expect(buildRouteChecks()).toContainEqual({
-      path: "/api/mcp",
-      method: "GET",
-      expect: "application/json",
-    });
+  it("excludes /api/mcp: POST tools/list is verified separately in main", () => {
+    // A GET /api/mcp check returns 405 by design and cannot catch POST
+    // handler failures, so the verifier POSTs tools/list outside this list.
+    for (const checks of [buildRouteChecks({}), buildRouteChecks()]) {
+      expect(checks.some((check) => check.path.startsWith("/api/"))).toBe(false);
+      expect(checks).toHaveLength(HTML_ROUTES.length + STATIC_ROUTES.length + BINARY_ROUTES.length);
+    }
+    expect(API_ROUTES).toEqual(["/api/mcp"]);
   });
 
   it("omits every API route when skipApi is true", () => {
