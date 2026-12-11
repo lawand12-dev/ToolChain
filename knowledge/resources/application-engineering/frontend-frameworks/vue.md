@@ -79,7 +79,7 @@ versions:
       released_at: "2016-09-30"
       eol_at: "2023-12-31"
       docs_url: "https://v2.vuejs.org/"
-      snapshot_path: null
+      snapshot_path: "knowledge/versions/tech-vue/2.md"
       migration_url: "https://v3-migration.vuejs.org/"
 fit:
   use_when:
