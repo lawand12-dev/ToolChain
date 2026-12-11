@@ -916,7 +916,7 @@ program
   });
 
 program
-  .command("update")
+  .command("update-check")
   .description("Check whether a newer @toolchain/catalog-cli is published on npm")
   .option("--format <fmt>", "Output format: human | json", "human")
   .action(async (opts: { format: string }) => {
