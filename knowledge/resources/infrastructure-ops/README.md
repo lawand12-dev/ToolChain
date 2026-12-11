@@ -84,6 +84,7 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | [Red Hat OpenShift](./containers-orchestration/openshift.md) | `tech:openshift` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | Enterprise Kubernetes application platform from Red Hat extending upstream Kubernetes with Operators, builds, routes/ingress, monitoring, and policy tooling, offered self-managed or as managed cloud services. |
 | [Skaffold](./containers-orchestration/skaffold.md) | `tech:skaffold` | `developer_tool` | `unknown` | `Apache-2.0` | active (verified) | Google's CLI for continuous Kubernetes development loops that builds and pushes container images, deploys manifests or Helm charts, and rebuilds on file changes. |
 | [Skopeo](./containers-orchestration/skopeo.md) | `tech:skopeo` | `developer_tool` | `unknown` | `Apache-2.0` | active (verified) | Daemonless CLI for copying, inspecting, signing, and mirroring OCI/Docker container images between registries, local archives, and directories without pulling them into a container runtime. |
+| [Talos Linux](./containers-orchestration/talos.md) | `tech:talos` | `developer_tool` | `unknown` | `MPL-2.0` | active (verified) | Immutable, API-managed Linux operating system purpose-built for Kubernetes on bare metal, virtual machines, cloud, and edge, with no SSH, shell, or package manager. |
 | [Tilt](./containers-orchestration/tilt.md) | `tech:tilt` | `developer_tool` | `unknown` | `Apache-2.0` | active (verified) | Local Kubernetes development tool that watches files, rebuilds and redeploys services, streams combined logs, and provides a web UI replacing manual build and kubectl loops. |
 
 ## IaC & GitOps Provisioning (`iac-provisioning/`)
@@ -242,4 +243,13 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | [pass (Unix password manager)](./secrets-config/pass.md) | `tech:pass` | `developer_tool` | `unknown` | `GPL-2.0-or-later` | active (partially_verified) | Standard Unix password manager storing each secret as a GPG-encrypted file in ~/.password-store, managed with pass commands and optionally versioned and synced via git. |
 | [Passbolt](./secrets-config/passbolt.md) | `tech:passbolt` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | Team password and secrets manager with OpenPGP-based end-to-end encrypted vaults, offered self-hosted or as managed cloud, sharing credentials and secrets among users/groups with audit and API access. |
 | [SOPS](./secrets-config/sops.md) | `tech:sops` | `developer_tool` | `3.13.3` | `MPL-2.0` | active (verified) | CLI for encrypting secret files (YAML/JSON/ENV/INI/XML and binary) with KMS, age, GCP/Azure KMS and other backends, preserving file structure so secrets can live in Git. |
+
+## Bare-Metal Provisioning (`bare-metal-provisioning/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Foreman](./bare-metal-provisioning/foreman.md) | `tech:foreman` | `developer_tool` | `unknown` | `unknown` | active (partially_verified) | Lifecycle management system for physical and virtual servers providing bare-metal and cloud provisioning, configuration management, reporting, RBAC, REST API, and Hammer CLI. |
+| [iPXE](./bare-metal-provisioning/ipxe.md) | `tech:ipxe` | `developer_tool` | `unknown` | `GPL-2.0-only` | active (partially_verified) | Open-source network boot firmware implementing PXE extended with additional network boot protocols, for provisioning machines entirely over the network before any local OS exists. |
+| [MAAS (Canonical)](./bare-metal-provisioning/maas.md) | `tech:maas` | `developer_tool` | `unknown` | `AGPL-3.0-only` | active (verified) | Canonical bare-metal provisioning platform that discovers, commissions, and deploys physical servers with cloud-style workflows, APIs, and infrastructure-as-code integrations. |
+| [OpenBMC](./bare-metal-provisioning/openbmc.md) | `tech:openbmc` | `developer_tool` | `unknown` | `unknown` | active (partially_verified) | Open-source BMC firmware stack for baseboard management controllers providing remote power, boot, media, and hardware management across heterogeneous server platforms. |
 

@@ -1,5 +1,5 @@
 schema_version: "1.0.0"
-taxonomy_version: "2.2.0"
+taxonomy_version: "2.3.0"
 categories:
   - slug: foundations
     label: Foundations
@@ -145,6 +145,10 @@ categories:
         label: Lakehouse & Table Formats
         description: Open table formats and query engines for lakehouse storage on object stores.
         examples: [iceberg, delta-lake, hudi, trino]
+      - slug: data-integration
+        label: Data Integration & ELT
+        description: Connector platforms and ELT tooling moving data between sources and warehouses.
+        examples: [airbyte, meltano, fivetran, singer]
 
   - slug: ai-ml
     label: AI & Machine Learning
@@ -270,6 +274,10 @@ categories:
         label: Secrets & Feature Flags
         description: Secret vaults, environment managers, and runtime feature flag engines.
         examples: [vault, infisical, openfeature]
+      - slug: bare-metal-provisioning
+        label: Bare-Metal Provisioning
+        description: PXE/IPXE boot, bare-metal lifecycle, and machine provisioning systems.
+        examples: [maas, foreman, ipxe, openbmc]
 
   - slug: quality-security
     label: Quality & Security
@@ -313,6 +321,10 @@ categories:
         label: Cloud Security Platforms
         description: CNAPP and cloud security posture platforms spanning multi-cloud estates.
         examples: [wiz, orca-security, prisma-cloud, aqua-security]
+      - slug: fuzzing
+        label: Fuzzing
+        description: Coverage-guided fuzzing engines and continuous fuzzing infrastructure.
+        examples: [libfuzzer, aflplusplus, oss-fuzz, jazzer]
 
   - slug: developer-tools
     label: Developer Tools

@@ -2576,6 +2576,20 @@
     ],
     "incoming": []
   },
+  "resource:cifar-10": {
+    "outgoing": [
+      {
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "conditions": "torchvision.datasets.CIFAR10/CIFAR100 download and parse the same official tar archives from the Toronto page.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "resource:claude-md": {
     "outgoing": [
       {
@@ -2650,6 +2664,20 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "resource:common-voice": {
+    "outgoing": [
+      {
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "conditions": "PyTorch torchaudio pipelines load the downloaded MP3/WAV clips and TSV transcripts into training/eval splits you define.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -3498,6 +3526,30 @@
     ],
     "incoming": []
   },
+  "resource:glue": {
+    "outgoing": [
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "conditions": "Hugging Face datasets load_dataset('glue', task) mirrors the official per-task TSVs for fine-tuning classification/regression heads.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "resource:mmlu",
+        "relation": "alternative_to",
+        "conditions": "Both are aggregate NLP eval suites; GLUE is fine-tuned sentence-level NLU tasks, MMLU is zero/few-shot multiple-choice knowledge and reasoning.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "resource:gpqa": {
     "outgoing": [
       {
@@ -3619,6 +3671,20 @@
         ]
       }
     ]
+  },
+  "resource:imagenet": {
+    "outgoing": [
+      {
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "conditions": "PyTorch torchvision ImageFolder-style loaders consume the downloaded JPEG trees and class-index mapping you prepare from the archive.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "resource:in-toto": {
     "outgoing": [
@@ -4483,6 +4549,17 @@
     "outgoing": [],
     "incoming": [
       {
+        "source_id": "resource:glue",
+        "target_id": "resource:mmlu",
+        "relation": "alternative_to",
+        "conditions": "Both are aggregate NLP eval suites; GLUE is fine-tuned sentence-level NLU tasks, MMLU is zero/few-shot multiple-choice knowledge and reasoning.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "resource:mmlu-pro",
         "target_id": "resource:mmlu",
         "relation": "alternative_to",
@@ -4510,6 +4587,29 @@
         "relation": "works_with",
         "conditions": "MMLU-Pro evaluation code in the official repository is Python.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "resource:mnist": {
+    "outgoing": [
+      {
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "conditions": "torchvision.datasets.MNIST downloads and parses the same official IDX files used by the reference page.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:tensorflow",
+        "relation": "works_with",
+        "conditions": "Keras tf.keras.datasets.mnist loads the same 60,000/10,000 split from the standard hosted copy of the files.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-001"
         ]
@@ -5221,6 +5321,20 @@
         "relation": "requires",
         "conditions": "The reference application is written in Java and built with Maven/Gradle on the JVM.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "resource:squad": {
+    "outgoing": [
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "conditions": "Hugging Face datasets load_dataset('squad') mirrors the official JSON; fine-tuning uses the same passage/question/answer fields.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-001"
         ]
@@ -7369,6 +7483,22 @@
     ],
     "incoming": []
   },
+  "tech:aflplusplus": {
+    "outgoing": [
+      {
+        "target_id": "tech:clang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "AFL++ instrumented builds use afl-clang-fast (LLVM mode) or afl-gcc-fast compiler wrappers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:aframe": {
     "outgoing": [
       {
@@ -7706,6 +7836,38 @@
         ]
       }
     ]
+  },
+  "tech:airbyte": {
+    "outgoing": [
+      {
+        "target_id": "tech:dbt",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Airbyte loads raw tables into a warehouse or lake; dbt models can transform those tables downstream.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PostgreSQL can act as a source or destination through Airbyte connectors.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:snowflake",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Snowflake can act as a destination warehouse for Airbyte replication connections.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:airflow": {
     "outgoing": [
@@ -9849,6 +10011,16 @@
         ]
       },
       {
+        "source_id": "tech:orleans",
+        "target_id": "tech:aspnet-core",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "ASP.NET Core builds stateless HTTP services; Orleans builds clustered stateful grain applications, often hosted together.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:signalr",
         "target_id": "tech:aspnet-core",
         "relation": "works_with",
@@ -10166,6 +10338,33 @@
         ]
       }
     ]
+  },
+  "tech:async-std": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "async-std mirrors the Rust standard library with async counterparts for networking, filesystem, and tasks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tide",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tide is a minimal web framework built on async-std for routing and middleware.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:atlaskit": {
     "outgoing": [
@@ -10903,6 +11102,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:javafx",
+        "target_id": "tech:avalonia",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Avalonia is a .NET XAML framework rendered by Skia; JavaFX is a Java retained-mode toolkit with its own controls/CSS.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:photino",
         "target_id": "tech:avalonia",
         "relation": "alternative_to",
@@ -11395,6 +11604,29 @@
     ],
     "incoming": []
   },
+  "tech:axios": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Axios uses its Node.js HTTP adapter in Node.js and browser adapters in browsers.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Axios ships TypeScript types used by TypeScript HTTP client code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:axolotl": {
     "outgoing": [
       {
@@ -11626,6 +11858,18 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Axum is actively developed on Tokio and Tower; Tide is a maintenance-mode minimal framework on async-std.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tokio",
+        "target_id": "tech:axum",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Axum is built on Tokio and Tower for async HTTP services.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -11932,6 +12176,16 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Marionette v4 applications build on Backbone Models, Collections, Views, and events.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:underscore",
+        "target_id": "tech:backbone",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Backbone.js historically delegates collection and object utilities to Underscore.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -12859,7 +13113,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:fivetran",
+        "target_id": "tech:bigquery",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Fivetran commonly replicates sources into BigQuery destination datasets.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:binary-ninja": {
     "outgoing": [
@@ -15097,6 +15362,38 @@
     ],
     "incoming": []
   },
+  "tech:cakephp": {
+    "outgoing": [
+      {
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "CakePHP applications are PHP applications installed with Composer.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:laravel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Laravel uses Eloquent and Blade; CakePHP uses its ORM, templates, and Bake generators.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:symfony",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Symfony is component-based; CakePHP is a more integrated convention-led MVC framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:camel-ai": {
     "outgoing": [
       {
@@ -16238,6 +16535,33 @@
     ],
     "incoming": []
   },
+  "tech:chapel": {
+    "outgoing": [
+      {
+        "target_id": "tech:go",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Go offers mainstream goroutine concurrency; Chapel offers language-level parallel loops and distributed domains.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:rust",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Rust targets memory-safe systems code; Chapel targets productive parallel and distributed computing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:charles": {
     "outgoing": [
       {
@@ -16731,6 +17055,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:aflplusplus",
+        "target_id": "tech:clang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "AFL++ instrumented builds use afl-clang-fast (LLVM mode) or afl-gcc-fast compiler wrappers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:arm-gnu",
         "target_id": "tech:clang",
         "relation": "alternative_to",
@@ -16791,6 +17127,30 @@
         ]
       },
       {
+        "source_id": "tech:libfuzzer",
+        "target_id": "tech:clang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "libFuzzer is built and linked with Clang using -fsanitize=fuzzer,address for instrumented fuzz targets.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mlir",
+        "target_id": "tech:clang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Clang and MLIR share the LLVM project's infrastructure, build system, and release train.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:msvc",
         "target_id": "tech:clang",
         "relation": "alternative_to",
@@ -16810,6 +17170,18 @@
         "target_version_range": null,
         "conditions": "Clang/LLVM compiles Objective-C and implements the modern Objective-C ABI.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:oss-fuzz",
+        "target_id": "tech:clang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OSS-Fuzz builds projects with Clang sanitizer instrumentation and libFuzzer-style fuzz targets.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -18652,6 +19024,38 @@
     ],
     "incoming": []
   },
+  "tech:codeigniter": {
+    "outgoing": [
+      {
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "CodeIgniter 4 applications are PHP applications installed with Composer.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:laravel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Laravel is a larger batteries-included PHP framework; CodeIgniter favours a smaller core and explicit structure.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:symfony",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Symfony is a component-based PHP framework; CodeIgniter provides a more integrated, convention-led MVC stack.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:codellama": {
     "outgoing": [
       {
@@ -20460,6 +20864,44 @@
       }
     ]
   },
+  "tech:cranelift": {
+    "outgoing": [
+      {
+        "target_id": "tech:wasmtime",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cranelift is the default compiler backend that Wasmtime uses to translate WebAssembly to native code.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:llvm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LLVM is the general-purpose optimiser and code generator; Cranelift trades peak optimisation for compile speed in JIT contexts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cranelift is written in Rust and consumed as crates such as cranelift-codegen from Rust hosts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:crawl4ai": {
     "outgoing": [
       {
@@ -21028,6 +21470,22 @@
       }
     ]
   },
+  "tech:cvc5": {
+    "outgoing": [
+      {
+        "target_id": "tech:z3",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Z3 and cvc5 are both SMT solvers driven by SMT-LIB; cvc5 emphasises string theories, finite fields, and synthesis extensions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:cyclejs": {
     "outgoing": [
       {
@@ -21547,6 +22005,20 @@
     ],
     "incoming": []
   },
+  "tech:date-fns": {
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "date-fns ships with TypeScript types used by TypeScript date-handling code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:datomic": {
     "outgoing": [
       {
@@ -21580,6 +22052,20 @@
         ]
       }
     ]
+  },
+  "tech:dayjs": {
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Day.js ships with TypeScript types used by TypeScript date-handling code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:daytona": {
     "outgoing": [
@@ -21746,6 +22232,16 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:usql",
+        "target_id": "tech:dbeaver",
+        "relation": "alternative_to",
+        "conditions": "Both query many database engines; usql is a scriptable terminal CLI, DBeaver is a cross-platform graphical client with schema browsing and editing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -21786,6 +22282,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:airbyte",
+        "target_id": "tech:dbt",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Airbyte loads raw tables into a warehouse or lake; dbt models can transform those tables downstream.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:bytewax",
         "target_id": "tech:dbt",
         "relation": "alternative_to",
@@ -21806,11 +22312,41 @@
         ]
       },
       {
+        "source_id": "tech:fivetran",
+        "target_id": "tech:dbt",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "dbt models commonly transform the raw tables Fivetran lands in a warehouse.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:meltano",
+        "target_id": "tech:dbt",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Meltano pipelines can run dbt models after extraction and loading within the same declared project.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:prefect",
         "target_id": "tech:dbt",
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Prefect flows commonly invoke dbt runs as pipeline steps.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:singer",
+        "target_id": "tech:dbt",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Singer pipelines commonly land raw tables that dbt then transforms inside the warehouse.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -21823,6 +22359,16 @@
         "target_version_range": null,
         "conditions": "SQLFluff's dbt/Jinja templaters lint templated SQL used in dbt models before compilation.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:stitch",
+        "target_id": "tech:dbt",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "dbt models commonly transform the raw tables Stitch lands in a warehouse.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -22961,6 +23507,29 @@
         "target_version_range": null,
         "conditions": "Both are coding agents; Devin is a hosted autonomous service, OpenCode is a self-run open-source coding agent harness.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:devto": {
+    "outgoing": [
+      {
+        "target_id": "tech:ghost",
+        "relation": "alternative_to",
+        "conditions": "Both publish long-form web content; DEV is a hosted community under dev.to with built-in audience, Ghost is an ownable CMS/blog you host or run via Ghost(Pro).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:wordpress",
+        "relation": "alternative_to",
+        "conditions": "Both are article publishing platforms; DEV is a closed hosted community with profiles and feeds, WordPress is a general CMS usable self-hosted or hosted.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -25215,6 +25784,16 @@
         ]
       },
       {
+        "source_id": "tech:orleans",
+        "target_id": "tech:dotnet-runtime",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Orleans silos and clients are .NET applications built with the .NET SDK.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:photino",
         "target_id": "tech:dotnet-runtime",
         "relation": "requires",
@@ -26546,6 +27125,47 @@
     ],
     "incoming": []
   },
+  "tech:ecto": {
+    "outgoing": [
+      {
+        "target_id": "tech:elixir",
+        "relation": "requires",
+        "status": "conditional",
+        "conditions": "Ecto is an Elixir library fetched with Mix dependencies and compiled on the Erlang/Elixir runtime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Ecto connects to PostgreSQL via Ecto.Adapters.Postgres in ecto_sql with the Postgrex driver.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:mysql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Ecto connects to MySQL via Ecto.Adapters.MyXQL in ecto_sql with the MyXQL driver.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:sqlite",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Ecto connects to SQLite via the Ecto.Adapters.SQLite3 adapter package.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:editorconfig": {
     "outgoing": [
       {
@@ -27172,6 +27792,16 @@
     "outgoing": [],
     "incoming": [
       {
+        "source_id": "tech:ecto",
+        "target_id": "tech:elixir",
+        "relation": "requires",
+        "status": "conditional",
+        "conditions": "Ecto is an Elixir library fetched with Mix dependencies and compiled on the Erlang/Elixir runtime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:erlang",
         "target_id": "tech:elixir",
         "relation": "alternative_to",
@@ -27203,6 +27833,16 @@
         "target_version_range": null,
         "conditions": "Hex installs as a Mix archive and supplies the dependencies Elixir projects declare in mix.exs.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:plug",
+        "target_id": "tech:elixir",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Plug is an Elixir/Hex library used in Mix projects on the Erlang VM.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -29688,6 +30328,38 @@
     ],
     "incoming": []
   },
+  "tech:fivetran": {
+    "outgoing": [
+      {
+        "target_id": "tech:snowflake",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Fivetran commonly replicates sources into Snowflake destination warehouses.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:bigquery",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Fivetran commonly replicates sources into BigQuery destination datasets.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:dbt",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "dbt models commonly transform the raw tables Fivetran lands in a warehouse.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:flagd": {
     "outgoing": [
       {
@@ -29906,6 +30578,16 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Flask is a microframework with extensions; Pyramid emphasizes configuration, routing, and traversal components.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sinatra",
+        "target_id": "tech:flask",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Flask is the analogous minimal framework in Python; Sinatra serves the same role in Ruby.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -30625,6 +31307,33 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:foreman": {
+    "outgoing": [
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Foreman-provisioned physical or virtual hosts commonly run Kubernetes nodes; Foreman handles host lifecycle and configuration underneath the cluster.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:proxmox",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Proxmox bundles hypervisor hosting for small clusters, while Foreman provisions and configures hosts across bare metal and cloud providers from one process.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -32082,7 +32791,28 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:devto",
+        "target_id": "tech:ghost",
+        "relation": "alternative_to",
+        "conditions": "Both publish long-form web content; DEV is a hosted community under dev.to with built-in audience, Ghost is an ownable CMS/blog you host or run via Ghost(Pro).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hashnode",
+        "target_id": "tech:ghost",
+        "relation": "alternative_to",
+        "conditions": "Both are publishing platforms for blogs and newsletters; Hashnode targets developer publications with built-in distribution, Ghost is a general-purpose open-source CMS with a hosted tier.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:ghostty": {
     "outgoing": [
@@ -32486,6 +33216,16 @@
         ]
       },
       {
+        "source_id": "tech:git-absorb",
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "conditions": "git-absorb operates on the Git index of a local repository and writes fixup! commits that git rebase --autosquash folds into their target commits.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:git-bug",
         "target_id": "tech:git",
         "relation": "works_with",
@@ -32672,6 +33412,20 @@
         ]
       }
     ]
+  },
+  "tech:git-absorb": {
+    "outgoing": [
+      {
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "conditions": "git-absorb operates on the Git index of a local repository and writes fixup! commits that git rebase --autosquash folds into their target commits.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:git-bug": {
     "outgoing": [
@@ -33523,6 +34277,22 @@
     ],
     "incoming": []
   },
+  "tech:glommio": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Glommio is an async runtime library for Rust programs built on io_uring.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:gluon": {
     "outgoing": [
       {
@@ -33669,6 +34439,18 @@
         ]
       },
       {
+        "source_id": "tech:chapel",
+        "target_id": "tech:go",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Go offers mainstream goroutine concurrency; Chapel offers language-level parallel loops and distributed domains.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:connect-rpc",
         "target_id": "tech:go",
         "relation": "works_with",
@@ -33764,6 +34546,18 @@
         "target_version_range": null,
         "conditions": "Gin is a Go module and must be built with the Go toolchain.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:go-fuzz",
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "go-fuzz targets are Go packages instrumented and run with the Go toolchain.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -34046,6 +34840,22 @@
         ]
       }
     ]
+  },
+  "tech:go-fuzz": {
+    "outgoing": [
+      {
+        "target_id": "tech:go",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "go-fuzz targets are Go packages instrumented and run with the Go toolchain.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:go-modules": {
     "outgoing": [
@@ -36210,6 +37020,29 @@
     ],
     "incoming": []
   },
+  "tech:hanami": {
+    "outgoing": [
+      {
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Hanami applications are Ruby applications installed with RubyGems/Bundler.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ruby-on-rails",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Rails is monolithic and convention-heavy; Hanami is a lightweight modular slice/action framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:hangfire": {
     "outgoing": [
       {
@@ -36565,6 +37398,29 @@
         ]
       }
     ]
+  },
+  "tech:hashnode": {
+    "outgoing": [
+      {
+        "target_id": "tech:ghost",
+        "relation": "alternative_to",
+        "conditions": "Both are publishing platforms for blogs and newsletters; Hashnode targets developer publications with built-in distribution, Ghost is a general-purpose open-source CMS with a hosted tier.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:wordpress",
+        "relation": "alternative_to",
+        "conditions": "Both publish web content at scale; Hashnode is a focused hosted developer-blogging service, WordPress is a general CMS usable self-hosted or hosted.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:haskell": {
     "outgoing": [
@@ -37244,6 +38100,38 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:helidon": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Helidon applications are Java (JVM) applications built with Maven.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:quarkus",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Quarkus optimises build-time processing and native images; Helidon provides SE/MP runtimes with a small footprint.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot is the dominant opinionated JVM framework; Helidon is the standards/small-footprint alternative.",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ],
@@ -38178,6 +39066,20 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:httpx": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "HTTPX is a Python library installed from PyPI and imported in Python code.",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ],
@@ -39255,6 +40157,33 @@
       }
     ]
   },
+  "tech:ipxe": {
+    "outgoing": [
+      {
+        "target_id": "tech:proxmox",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "iPXE commonly chainloads installer or hypervisor images onto physical hosts (for example Proxmox VE installs) before local installation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bare-metal Kubernetes nodes are frequently first booted/provisioned via iPXE scripts before their node OS and kubelet are installed.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:isabelle": {
     "outgoing": [
       {
@@ -39730,12 +40659,54 @@
         ]
       },
       {
+        "source_id": "tech:helidon",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Helidon applications are Java (JVM) applications built with Maven.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:infer",
         "target_id": "tech:java",
         "relation": "works_with",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Infer analyses Java/Kotlin code compiled with javac.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:javafx",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "JavaFX applications are Java applications using org.openjfx modules on a JDK 11+ runtime model.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:javalin",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Javalin applications are JVM applications (Java or Kotlin) using Javalin dependencies.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:jazzer",
+        "target_id": "tech:java",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jazzer fuzz targets are Java/Kotlin classes executed on a JVM with Jazzer's coverage instrumentation.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -39852,6 +40823,26 @@
         ]
       },
       {
+        "source_id": "tech:sparkjava",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Spark Java applications are JVM applications using Spark dependencies.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:struts",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Struts applications are Java web applications deployed to a servlet container.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:temurin",
         "target_id": "tech:java",
         "relation": "works_with",
@@ -39884,8 +40875,82 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:vertx",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Vert.x applications are JVM applications using Vert.x libraries.",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
+  },
+  "tech:javafx": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "JavaFX applications are Java applications using org.openjfx modules on a JDK 11+ runtime model.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:avalonia",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Avalonia is a .NET XAML framework rendered by Skia; JavaFX is a Java retained-mode toolkit with its own controls/CSS.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:photino",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Photino hosts a web UI in the OS WebView from .NET; JavaFX renders native Java controls without a browser engine.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:javalin": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Javalin applications are JVM applications (Java or Kotlin) using Javalin dependencies.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot is an opinionated full framework; Javalin is a minimal embeddable web framework for small services.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:micronaut",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Micronaut is a compile-time DI/cloud-native framework; Javalin favours a simple code-first HTTP API.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:javascriptcore": {
     "outgoing": [
@@ -39916,6 +40981,22 @@
   },
   "tech:jax": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:jazzer": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jazzer fuzz targets are Java/Kotlin classes executed on a JVM with Jazzer's coverage instrumentation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:jdbi": {
@@ -43202,6 +44283,18 @@
         ]
       },
       {
+        "source_id": "tech:foreman",
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Foreman-provisioned physical or virtual hosts commonly run Kubernetes nodes; Foreman handles host lifecycle and configuration underneath the cluster.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:garden",
         "target_id": "tech:kubernetes",
         "relation": "requires",
@@ -43295,6 +44388,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:ipxe",
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bare-metal Kubernetes nodes are frequently first booted/provisioned via iPXE scripts before their node OS and kubelet are installed.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -43492,6 +44597,18 @@
         ]
       },
       {
+        "source_id": "tech:maas",
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MAAS-commissioned bare-metal hosts commonly become Kubernetes control-plane or worker nodes; MAAS stops at OS deployment and Kubernetes is installed above it.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:microk8s",
         "target_id": "tech:kubernetes",
         "relation": "works_with",
@@ -43549,6 +44666,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:openbmc",
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Kubernetes bare-metal nodes are power-cycled, reimaged, and rescued through their BMCs; OpenBMC is the firmware layer provisioning tools talk to.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -43782,6 +44911,19 @@
         ]
       },
       {
+        "source_id": "tech:talos",
+        "target_id": "tech:kubernetes",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Talos Linux is an operating system for running Kubernetes: talosctl retrieves kubeconfig and nodes are Talos-managed control-plane/worker machines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:tekton",
         "target_id": "tech:kubernetes",
         "relation": "requires",
@@ -43882,6 +45024,29 @@
     ],
     "incoming": []
   },
+  "tech:ky": {
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Ky ships with TypeScript types and generics for typed fetch responses.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Ky runs in Node.js 18+ on the native fetch implementation available in modern Node.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:kysely": {
     "outgoing": [
       {
@@ -43970,6 +45135,38 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:laminas": {
+    "outgoing": [
+      {
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Laminas applications are PHP applications installed with Composer.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:symfony",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Symfony and Laminas both offer PHP components; Symfony is a full framework distribution while Laminas is component-first.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:laravel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Laravel integrates ORM, views, queues, and generators; Laminas composes MVC and PSR components explicitly.",
+        "evidence_ids": [
           "ev-002"
         ]
       }
@@ -44876,11 +46073,41 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:cakephp",
+        "target_id": "tech:laravel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Laravel uses Eloquent and Blade; CakePHP uses its ORM, templates, and Bake generators.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:codeigniter",
+        "target_id": "tech:laravel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Laravel is a larger batteries-included PHP framework; CodeIgniter favours a smaller core and explicit structure.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:inertia",
         "target_id": "tech:laravel",
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Inertia maintains an official Laravel server adapter used in most Inertia examples.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:laminas",
+        "target_id": "tech:laravel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Laravel integrates ORM, views, queues, and generators; Laminas composes MVC and PSR components explicitly.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -44901,6 +46128,16 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "October CMS is a self-hosted CMS platform based on the Laravel PHP framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:phalcon",
+        "target_id": "tech:laravel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Laravel is pure PHP with Composer delivery; Phalcon is a compiled PHP extension framework.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -44931,6 +46168,16 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Symfony and Laravel are both full-stack PHP frameworks with different conventions and ecosystems.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:yii",
+        "target_id": "tech:laravel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Laravel and Yii are both full-stack PHP frameworks with different conventions and ecosystems.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -45374,6 +46621,22 @@
         "relation": "works_with",
         "status": "verified",
         "conditions": "Lexical provides @lexical/react composer/plugins used to build React rich-text editors.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:libfuzzer": {
+    "outgoing": [
+      {
+        "target_id": "tech:clang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "libFuzzer is built and linked with Clang using -fsanitize=fuzzer,address for instrumented fuzz targets.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -46108,6 +47371,19 @@
         ]
       },
       {
+        "source_id": "tech:llama-stack",
+        "target_id": "tech:llama",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Llama Stack serves Llama (and other) models through its standard inference APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:nemotron",
         "target_id": "tech:llama",
         "relation": "alternative_to",
@@ -46400,6 +47676,45 @@
       }
     ]
   },
+  "tech:llama-stack": {
+    "outgoing": [
+      {
+        "target_id": "tech:llama",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Llama Stack serves Llama (and other) models through its standard inference APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vllm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "vLLM can back Llama Stack inference as a serving provider in compatible distributions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ollama",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ollama can back local Llama Stack inference in compatible distributions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:llamafactory": {
     "outgoing": [
       {
@@ -46588,6 +47903,30 @@
         "target_version_range": null,
         "conditions": "clang-tidy is part of the LLVM project and follows LLVM release/version trains.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:cranelift",
+        "target_id": "tech:llvm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LLVM is the general-purpose optimiser and code generator; Cranelift trades peak optimisation for compile speed in JIT contexts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mlir",
+        "target_id": "tech:llvm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MLIR is part of the LLVM project and lowers dialects ultimately to LLVM IR for LLVM backends.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -46794,6 +48133,20 @@
         "target_version_range": null,
         "conditions": "Locust user classes are written in Python and run with the locust CLI.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:lodash": {
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript projects consume Lodash types via the DefinitelyTyped lodash type definitions.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -47373,6 +48726,33 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Dear ImGui is a desktop-oriented immediate-mode developer UI; LVGL is a retained-widget C GUI library for embedded displays.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:maas": {
+    "outgoing": [
+      {
+        "target_id": "tech:terraform",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MAAS integrates with Terraform (and Ansible/Juju), so bare metal can be provisioned with the same IaC workflows used for cloud machines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MAAS-commissioned bare-metal hosts commonly become Kubernetes control-plane or worker nodes; MAAS stops at OS deployment and Kubernetes is installed above it.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -48513,6 +49893,38 @@
     ],
     "incoming": []
   },
+  "tech:meltano": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "conditional",
+        "conditions": "Meltano is a Python CLI installed from PyPI and run inside Python project environments.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:dbt",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Meltano pipelines can run dbt models after extraction and loading within the same declared project.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PostgreSQL sources and targets are commonly paired through Meltano Singer plugins.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:mem0": {
     "outgoing": [
       {
@@ -48990,7 +50402,28 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:javalin",
+        "target_id": "tech:micronaut",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Micronaut is a compile-time DI/cloud-native framework; Javalin favours a simple code-first HTTP API.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sparkjava",
+        "target_id": "tech:micronaut",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Micronaut provides compile-time DI and cloud-native features; Spark provides only route definitions and an embedded server.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:micropython": {
     "outgoing": [
@@ -49909,6 +51342,33 @@
       }
     ]
   },
+  "tech:mlir": {
+    "outgoing": [
+      {
+        "target_id": "tech:llvm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MLIR is part of the LLVM project and lowers dialects ultimately to LLVM IR for LLVM backends.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:clang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Clang and MLIR share the LLVM project's infrastructure, build system, and release train.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:mlrun": {
     "outgoing": [
       {
@@ -50135,6 +51595,33 @@
     ],
     "incoming": []
   },
+  "tech:mojo": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mojo is a Python superset for compiled accelerator code; ordinary Python remains the general scripting and ML ecosystem default.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:rust",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Rust offers ownership and zero-cost systems performance; Mojo borrows ownership ideas inside a Python-like language for AI workloads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:moleculer": {
     "outgoing": [
       {
@@ -50151,6 +51638,20 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "NestJS structures a single Node application with DI and modules; Moleculer structures a network of broker-coordinated microservice processes.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:moment": {
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Moment ships TypeScript definitions consumed by TypeScript projects maintaining legacy date code.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -51197,6 +52698,16 @@
         ]
       },
       {
+        "source_id": "tech:ecto",
+        "target_id": "tech:mysql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Ecto connects to MySQL via Ecto.Adapters.MyXQL in ecto_sql with the MyXQL driver.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:firebird",
         "target_id": "tech:mysql",
         "relation": "alternative_to",
@@ -51374,6 +52885,16 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "TypeORM supports MySQL and MariaDB through their respective drivers.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:usql",
+        "target_id": "tech:mysql",
+        "relation": "works_with",
+        "conditions": "usql connects to MySQL and MariaDB servers through the mysql scheme in the same command-line interface used for other engines.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -53723,6 +55244,16 @@
         ]
       },
       {
+        "source_id": "tech:axios",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Axios uses its Node.js HTTP adapter in Node.js and browser adapters in browsers.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:braintree",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -53898,6 +55429,16 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "Koa runs on Node.js and builds on its http server primitives.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ky",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Ky runs in Node.js 18+ on the native fetch implementation available in modern Node.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -54183,6 +55724,16 @@
         "relation": "works_with",
         "conditions": "This entry records the Node SDK (supertokens-node) running alongside your Node.js backend.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:undici",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Undici is written for Node.js and its implementation powers Node's built-in fetch.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -55686,6 +57237,18 @@
         ]
       },
       {
+        "source_id": "tech:llama-stack",
+        "target_id": "tech:ollama",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ollama can back local Llama Stack inference in compatible distributions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:llamafile",
         "target_id": "tech:ollama",
         "relation": "alternative_to",
@@ -56707,6 +58270,33 @@
         ]
       }
     ]
+  },
+  "tech:openbmc": {
+    "outgoing": [
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Kubernetes bare-metal nodes are power-cycled, reimaged, and rescued through their BMCs; OpenBMC is the firmware layer provisioning tools talk to.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:proxmox",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Proxmox hosts on physical servers rely on BMC firmware (OpenBMC-class) for out-of-band power, console, and media operations below the hypervisor.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:opencart": {
     "outgoing": [
@@ -58400,6 +59990,29 @@
     ],
     "incoming": []
   },
+  "tech:orleans": {
+    "outgoing": [
+      {
+        "target_id": "tech:dotnet-runtime",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Orleans silos and clients are .NET applications built with the .NET SDK.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:aspnet-core",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "ASP.NET Core builds stateless HTTP services; Orleans builds clustered stateful grain applications, often hosted together.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:ory": {
     "outgoing": [
       {
@@ -58457,6 +60070,22 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Oslo OAuth utilities implement provider/OAuth flows described by the OAuth 2.0 specification.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:oss-fuzz": {
+    "outgoing": [
+      {
+        "target_id": "tech:clang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OSS-Fuzz builds projects with Clang sanitizer instrumentation and libFuzzer-style fuzz targets.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -60317,6 +61946,38 @@
     ],
     "incoming": []
   },
+  "tech:phalcon": {
+    "outgoing": [
+      {
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Phalcon runs as a PHP extension loaded by the PHP runtime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:laravel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Laravel is pure PHP with Composer delivery; Phalcon is a compiled PHP extension framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:slim",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Slim is a minimal pure-PHP micro-framework; Phalcon is a full MVC framework delivered as a C extension.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:phaser": {
     "outgoing": [
       {
@@ -60418,6 +62079,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:plug",
+        "target_id": "tech:phoenix",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Phoenix applications are built on Plug; Phoenix adds routing, controllers, channels, and generators above it.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:yesod",
         "target_id": "tech:phoenix",
         "relation": "alternative_to",
@@ -60459,7 +62130,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:javafx",
+        "target_id": "tech:photino",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Photino hosts a web UI in the OS WebView from .NET; JavaFX renders native Java controls without a browser engine.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:php": {
     "outgoing": [],
@@ -60505,11 +62187,31 @@
         ]
       },
       {
+        "source_id": "tech:cakephp",
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "CakePHP applications are PHP applications installed with Composer.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:cockpit",
         "target_id": "tech:php",
         "relation": "requires",
         "status": "verified",
         "conditions": "Cockpit CMS is a PHP application requiring a PHP web runtime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:codeigniter",
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "CodeIgniter 4 applications are PHP applications installed with Composer.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -60577,6 +62279,16 @@
         ]
       },
       {
+        "source_id": "tech:laminas",
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Laminas applications are PHP applications installed with Composer.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:moodle",
         "target_id": "tech:php",
         "relation": "requires",
@@ -60602,6 +62314,16 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "OpenCart is a PHP-based online ecommerce solution installed on a PHP web server.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:phalcon",
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Phalcon runs as a PHP extension loaded by the PHP runtime.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -60740,6 +62462,16 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "WordPress core is written in PHP and runs on a PHP web server.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:yii",
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Yii 2 applications are PHP applications installed with Composer.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -60987,7 +62719,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:sora",
+        "target_id": "tech:pika",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted text-to-video API versus Pika's aggregated multi-media API platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:pinecone": {
     "outgoing": [
@@ -61810,6 +63556,29 @@
     ],
     "incoming": []
   },
+  "tech:plug": {
+    "outgoing": [
+      {
+        "target_id": "tech:elixir",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Plug is an Elixir/Hex library used in Mix projects on the Erlang VM.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:phoenix",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Phoenix applications are built on Plug; Phoenix adds routing, controllers, channels, and generators above it.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:pmd": {
     "outgoing": [
       {
@@ -62424,6 +64193,16 @@
         ]
       },
       {
+        "source_id": "tech:airbyte",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PostgreSQL can act as a source or destination through Airbyte connectors.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:airflow",
         "target_id": "tech:postgresql",
         "relation": "works_with",
@@ -62617,6 +64396,16 @@
         "conditions": "Drupal supports PostgreSQL as a production database backend.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ecto",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Ecto connects to PostgreSQL via Ecto.Adapters.Postgres in ecto_sql with the Postgrex driver.",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -62846,6 +64635,16 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "Medusa stores commerce data in PostgreSQL.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:meltano",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PostgreSQL sources and targets are commonly paired through Meltano Singer plugins.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -63165,6 +64964,16 @@
         ]
       },
       {
+        "source_id": "tech:singer",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Singer taps can read PostgreSQL sources and targets can load Singer streams into PostgreSQL.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:spanner",
         "target_id": "tech:postgresql",
         "relation": "alternative_to",
@@ -63248,6 +65057,16 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "SQLx queries PostgreSQL through its PostgreSQL driver with compile-time checked macros.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:stitch",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PostgreSQL databases can act as Stitch replication sources.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -63348,6 +65167,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:usql",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "conditions": "usql connects to PostgreSQL via its pgx/postgres schemes and offers psql-compatible meta-commands and variables for interactive sessions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -64795,7 +66624,56 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:foreman",
+        "target_id": "tech:proxmox",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Proxmox bundles hypervisor hosting for small clusters, while Foreman provisions and configures hosts across bare metal and cloud providers from one process.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:ipxe",
+        "target_id": "tech:proxmox",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "iPXE commonly chainloads installer or hypervisor images onto physical hosts (for example Proxmox VE installs) before local installation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:openbmc",
+        "target_id": "tech:proxmox",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Proxmox hosts on physical servers rely on BMC firmware (OpenBMC-class) for out-of-band power, console, and media operations below the hypervisor.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:talos",
+        "target_id": "tech:proxmox",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Talos documentation covers running on existing hypervisors, so Talos nodes commonly run as VMs on platforms such as Proxmox VE as well as on bare metal.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:psalm": {
     "outgoing": [
@@ -66435,6 +68313,16 @@
         ]
       },
       {
+        "source_id": "tech:httpx",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "HTTPX is a Python library installed from PyPI and imported in Python code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:hypothesis",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -66542,6 +68430,16 @@
         ]
       },
       {
+        "source_id": "tech:meltano",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "conditional",
+        "conditions": "Meltano is a Python CLI installed from PyPI and run inside Python project environments.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:memgraph",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -66587,6 +68485,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mojo",
+        "target_id": "tech:python",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mojo is a Python superset for compiled accelerator code; ordinary Python remains the general scripting and ML ecosystem default.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -66878,6 +68788,16 @@
         ]
       },
       {
+        "source_id": "tech:requests",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Requests is a Python library installed from PyPI and imported in Python code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:rexx",
         "target_id": "tech:python",
         "relation": "alternative_to",
@@ -66931,6 +68851,16 @@
         "target_version_range": null,
         "conditions": "The pinned record covers the Python semantic-kernel package on PyPI.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:singer",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "conditional",
+        "conditions": "Reference Singer tooling is a Python library used to implement taps and targets.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -67185,10 +69115,50 @@
     ],
     "incoming": [
       {
+        "source_id": "resource:cifar-10",
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "conditions": "torchvision.datasets.CIFAR10/CIFAR100 download and parse the same official tar archives from the Toronto page.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "resource:common-voice",
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "conditions": "PyTorch torchaudio pipelines load the downloaded MP3/WAV clips and TSV transcripts into training/eval splits you define.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "resource:imagenet",
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "conditions": "PyTorch torchvision ImageFolder-style loaders consume the downloaded JPEG trees and class-index mapping you prepare from the archive.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "resource:kernelbench",
         "target_id": "tech:pytorch",
         "relation": "works_with",
         "conditions": "KernelBench tasks give PyTorch reference programs/operators that the model must reimplement as CUDA or other DSL kernels.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "resource:mnist",
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "conditions": "torchvision.datasets.MNIST downloads and parses the same official IDX files used by the reference page.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
@@ -67981,7 +69951,38 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:helidon",
+        "target_id": "tech:quarkus",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Quarkus optimises build-time processing and native images; Helidon provides SE/MP runtimes with a small footprint.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:struts",
+        "target_id": "tech:quarkus",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Quarkus targets cloud-native Java with build-time processing; Struts targets traditional servlet-container MVC in maintenance.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:vertx",
+        "target_id": "tech:quarkus",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Quarkus is a framework built for cloud-native Java using Vert.x under the hood; Vert.x alone is the lower-level toolkit.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:quartz": {
     "outgoing": [
@@ -69022,6 +71023,20 @@
         "target_version_range": null,
         "conditions": "Python is the mainstream alternative for text and data processing with a far larger library ecosystem.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:ramda": {
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript projects consume Ramda types via the DefinitelyTyped ramda type definitions.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -71526,6 +73541,20 @@
     ],
     "incoming": []
   },
+  "tech:requests": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Requests is a Python library installed from PyPI and imported in Python code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:rescript": {
     "outgoing": [
       {
@@ -72532,6 +74561,16 @@
         ]
       },
       {
+        "source_id": "tech:hanami",
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Hanami applications are Ruby applications installed with RubyGems/Bundler.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:jruby",
         "target_id": "tech:ruby",
         "relation": "works_with",
@@ -72616,6 +74655,16 @@
         ]
       },
       {
+        "source_id": "tech:sinatra",
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Sinatra applications are Ruby applications installed with RubyGems/Bundler.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:smalltalk",
         "target_id": "tech:ruby",
         "relation": "alternative_to",
@@ -72680,7 +74729,28 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:hanami",
+        "target_id": "tech:ruby-on-rails",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Rails is monolithic and convention-heavy; Hanami is a lightweight modular slice/action framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sinatra",
+        "target_id": "tech:ruby-on-rails",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Rails is a full-stack Ruby framework; Sinatra is a minimal DSL framework for focused web services.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:rubygems": {
     "outgoing": [
@@ -73005,6 +75075,32 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:sora",
+        "target_id": "tech:runway",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted text-to-video API versus Runway's hosted generative video API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:veo",
+        "target_id": "tech:runway",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted Google Cloud video generation versus Runway's hosted generative video API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
       }
     ]
   },
@@ -73139,6 +75235,18 @@
         ]
       },
       {
+        "source_id": "tech:async-std",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "async-std mirrors the Rust standard library with async counterparts for networking, filesystem, and tasks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:bevy",
         "target_id": "tech:rust",
         "relation": "requires",
@@ -73221,6 +75329,18 @@
         ]
       },
       {
+        "source_id": "tech:chapel",
+        "target_id": "tech:rust",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Rust targets memory-safe systems code; Chapel targets productive parallel and distributed computing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:clippy",
         "target_id": "tech:rust",
         "relation": "works_with",
@@ -73239,6 +75359,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "C++ and Rust both target systems software; Rust enforces ownership and borrowing at compile time.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:cranelift",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cranelift is written in Rust and consumed as crates such as cranelift-codegen from Rust hosts.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -73266,6 +75398,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:glommio",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Glommio is an async runtime library for Rust programs built on io_uring.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -73326,6 +75470,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mojo",
+        "target_id": "tech:rust",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Rust offers ownership and zero-cost systems performance; Mojo borrows ownership ideas inside a Python-like language for AI workloads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -73424,12 +75580,36 @@
         ]
       },
       {
+        "source_id": "tech:smol",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "smol is an async runtime library for Rust programs using async-io and async-task building blocks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:tauri",
         "target_id": "tech:rust",
         "relation": "requires",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Native backend commands and plugins compile with Cargo and Rust.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tokio",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tokio is a runtime library for Rust async/await programs, selected via Cargo features.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -76056,6 +78236,38 @@
     ],
     "incoming": []
   },
+  "tech:sinatra": {
+    "outgoing": [
+      {
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Sinatra applications are Ruby applications installed with RubyGems/Bundler.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ruby-on-rails",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Rails is a full-stack Ruby framework; Sinatra is a minimal DSL framework for focused web services.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:flask",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Flask is the analogous minimal framework in Python; Sinatra serves the same role in Ruby.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:sinch": {
     "outgoing": [
       {
@@ -76063,6 +78275,38 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Twilio is a broad cloud communications platform; Sinch competes across messaging, voice, and verification APIs.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:singer": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "conditional",
+        "conditions": "Reference Singer tooling is a Python library used to implement taps and targets.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Singer taps can read PostgreSQL sources and targets can load Singer streams into PostgreSQL.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:dbt",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Singer pipelines commonly land raw tables that dbt then transforms inside the warehouse.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -76374,7 +78618,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:phalcon",
+        "target_id": "tech:slim",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Slim is a minimal pure-PHP micro-framework; Phalcon is a full MVC framework delivered as a C extension.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:slsa": {
     "outgoing": [
@@ -76411,6 +78666,22 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Ruby is a pure object-oriented language influenced by Smalltalk, with text-file source instead of an image.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:smol": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "smol is an async runtime library for Rust programs using async-io and async-task building blocks.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -76496,11 +78767,31 @@
         ]
       },
       {
+        "source_id": "tech:airbyte",
+        "target_id": "tech:snowflake",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Snowflake can act as a destination warehouse for Airbyte replication connections.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:databricks",
         "target_id": "tech:snowflake",
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both serve cloud analytical SQL; Databricks centers on Spark and Delta Lake lakehouse while Snowflake centers on its warehouse service.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:fivetran",
+        "target_id": "tech:snowflake",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Fivetran commonly replicates sources into Snowflake destination warehouses.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -76521,6 +78812,16 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both serve analytical SQL workloads; SAP HANA is an SAP in-memory transactional platform while Snowflake is a cloud separation of storage and compute.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:stitch",
+        "target_id": "tech:snowflake",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Stitch commonly replicates sources into Snowflake destination warehouses.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -77193,6 +79494,35 @@
     ],
     "incoming": []
   },
+  "tech:sora": {
+    "outgoing": [
+      {
+        "target_id": "tech:runway",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted text-to-video API versus Runway's hosted generative video API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pika",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted text-to-video API versus Pika's aggregated multi-media API platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:spacelift": {
     "outgoing": [
       {
@@ -77346,6 +79676,38 @@
         ]
       }
     ]
+  },
+  "tech:sparkjava": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Spark Java applications are JVM applications using Spark dependencies.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot is an actively developed opinionated framework; Spark is a minimal route-based framework now in maintenance.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:micronaut",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Micronaut provides compile-time DI and cloud-native features; Spark provides only route definitions and an embedded server.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:spec-kit": {
     "outgoing": [
@@ -77775,6 +80137,16 @@
         ]
       },
       {
+        "source_id": "tech:helidon",
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot is the dominant opinionated JVM framework; Helidon is the standards/small-footprint alternative.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:hibernate",
         "target_id": "tech:spring-boot",
         "relation": "works_with",
@@ -77792,6 +80164,16 @@
         "target_version_range": null,
         "conditions": "Spring Boot runs on Java SE; Java 27 is the current GA baseline for new projects.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:javalin",
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot is an opinionated full framework; Javalin is a minimal embeddable web framework for small services.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -77822,6 +80204,36 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Spring Boot optimizes developer simplicity on the JVM; Quarkus optimizes cloud-native startup/footprint.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sparkjava",
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot is an actively developed opinionated framework; Spark is a minimal route-based framework now in maintenance.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:struts",
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot is the actively developed modern Java web framework; Struts is a maintenance-mode legacy MVC framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:vertx",
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot provides an opinionated JVM application framework; Vert.x provides reactive building blocks to assemble.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -78217,6 +80629,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ecto",
+        "target_id": "tech:sqlite",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Ecto connects to SQLite via the Ecto.Adapters.SQLite3 adapter package.",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -79230,6 +81652,38 @@
     ],
     "incoming": []
   },
+  "tech:stitch": {
+    "outgoing": [
+      {
+        "target_id": "tech:snowflake",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Stitch commonly replicates sources into Snowflake destination warehouses.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PostgreSQL databases can act as Stitch replication sources.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:dbt",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "dbt models commonly transform the raw tables Stitch lands in a warehouse.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:stoplight": {
     "outgoing": [
       {
@@ -79596,6 +82050,38 @@
         "target_version_range": null,
         "conditions": "Kernel IPsec VPN alternative to OpenVPN/TLS remote-access stacks when peers/networks are IPsec-native and IKEv2 client support fits.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:struts": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Struts applications are Java web applications deployed to a servlet container.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot is the actively developed modern Java web framework; Struts is a maintenance-mode legacy MVC framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:quarkus",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Quarkus targets cloud-native Java with build-time processing; Struts targets traditional servlet-container MVC in maintenance.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -80770,7 +83256,48 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:cakephp",
+        "target_id": "tech:symfony",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Symfony is component-based; CakePHP is a more integrated convention-led MVC framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:codeigniter",
+        "target_id": "tech:symfony",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Symfony is a component-based PHP framework; CodeIgniter provides a more integrated, convention-led MVC stack.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:laminas",
+        "target_id": "tech:symfony",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Symfony and Laminas both offer PHP components; Symfony is a full framework distribution while Laminas is component-first.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:yii",
+        "target_id": "tech:symfony",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Symfony is component-based with a service container; Yii 2 is a more integrated MVC framework with ActiveRecord.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:synthesia": {
     "outgoing": [
@@ -81233,6 +83760,34 @@
         "target_version_range": null,
         "conditions": "Taipy apps commonly bind pandas-backed data and model outputs to GUI elements and scenarios.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:talos": {
+    "outgoing": [
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Talos Linux is an operating system for running Kubernetes: talosctl retrieves kubeconfig and nodes are Talos-managed control-plane/worker machines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:proxmox",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Talos documentation covers running on existing hypervisors, so Talos nodes commonly run as VMs on platforms such as Proxmox VE as well as on bare metal.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -82119,6 +84674,16 @@
     ],
     "incoming": [
       {
+        "source_id": "resource:mnist",
+        "target_id": "tech:tensorflow",
+        "relation": "works_with",
+        "conditions": "Keras tf.keras.datasets.mnist loads the same 60,000/10,000 split from the standard hosted copy of the files.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:keras",
         "target_id": "tech:tensorflow",
         "relation": "works_with",
@@ -82576,6 +85141,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "The Linode Terraform provider manages Linodes, volumes, firewalls, and Kubernetes clusters through the Linode API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:maas",
+        "target_id": "tech:terraform",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MAAS integrates with Terraform (and Ansible/Juju), so bare metal can be provisioned with the same IaC workflows used for cloud machines.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -83416,7 +85993,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:async-std",
+        "target_id": "tech:tide",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tide is a minimal web framework built on async-std for routing and middleware.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:tig": {
     "outgoing": [
@@ -83913,6 +86503,33 @@
       }
     ]
   },
+  "tech:tokio": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tokio is a runtime library for Rust async/await programs, selected via Cargo features.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:axum",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Axum is built on Tokio and Tower for async HTTP services.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:torchaudio": {
     "outgoing": [
       {
@@ -84220,6 +86837,26 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "resource:glue",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "conditions": "Hugging Face datasets load_dataset('glue', task) mirrors the official per-task TSVs for fine-tuning classification/regression heads.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "resource:squad",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "conditions": "Hugging Face datasets load_dataset('squad') mirrors the official JSON; fine-tuning uses the same passage/question/answer fields.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:accelerate",
         "target_id": "tech:transformers",
@@ -86022,6 +88659,16 @@
         ]
       },
       {
+        "source_id": "tech:axios",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Axios ships TypeScript types used by TypeScript HTTP client code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:babel",
         "target_id": "tech:typescript",
         "relation": "works_with",
@@ -86073,6 +88720,26 @@
         "relation": "works_with",
         "conditions": "Capacitor configuration and plugins use a TypeScript API surface.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:date-fns",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "date-fns ships with TypeScript types used by TypeScript date-handling code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:dayjs",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Day.js ships with TypeScript types used by TypeScript date-handling code.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -86227,6 +88894,16 @@
         ]
       },
       {
+        "source_id": "tech:ky",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Ky ships with TypeScript types and generics for typed fetch responses.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:kysely",
         "target_id": "tech:typescript",
         "relation": "works_with",
@@ -86234,6 +88911,16 @@
         "target_version_range": ">=5.0",
         "conditions": "Query types are inferred from your Database interface; requires TypeScript for the safety benefits.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:lodash",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript projects consume Lodash types via the DefinitelyTyped lodash type definitions.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -86254,6 +88941,16 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Mapbox GL JS ships TypeScript definitions used in typed frontend map code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:moment",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Moment ships TypeScript definitions consumed by TypeScript projects maintaining legacy date code.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -86414,6 +89111,16 @@
         "target_version_range": null,
         "conditions": "TypeScript is the mainstream statically typed alternative that compiles to JavaScript without a Haskell-style type system.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ramda",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript projects consume Ramda types via the DefinitelyTyped ramda type definitions.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -86582,6 +89289,16 @@
         "target_version_range": null,
         "conditions": "tsc is the compiler/CLI shipped with the TypeScript language package.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:underscore",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript projects consume Underscore types via the DefinitelyTyped underscore type definitions.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -87055,6 +89772,43 @@
     ],
     "incoming": []
   },
+  "tech:underscore": {
+    "outgoing": [
+      {
+        "target_id": "tech:backbone",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Backbone.js historically delegates collection and object utilities to Underscore.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript projects consume Underscore types via the DefinitelyTyped underscore type definitions.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:undici": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Undici is written for Node.js and its implementation powers Node's built-in fetch.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:unity": {
     "outgoing": [
       {
@@ -87389,6 +90143,38 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Self-hosted OTLP observability alternative to SigNoz for teams preferring Uptrace's ClickHouse-based backend and deployment model.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:usql": {
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "conditions": "usql connects to PostgreSQL via its pgx/postgres schemes and offers psql-compatible meta-commands and variables for interactive sessions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mysql",
+        "relation": "works_with",
+        "conditions": "usql connects to MySQL and MariaDB servers through the mysql scheme in the same command-line interface used for other engines.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:dbeaver",
+        "relation": "alternative_to",
+        "conditions": "Both query many database engines; usql is a scriptable terminal CLI, DBeaver is a cross-platform graphical client with schema browsing and editing.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -88084,6 +90870,35 @@
     ],
     "incoming": []
   },
+  "tech:veo": {
+    "outgoing": [
+      {
+        "target_id": "tech:runway",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted Google Cloud video generation versus Runway's hosted generative video API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vertex-ai",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Veo models are served through Google Cloud Vertex AI / Gemini Enterprise platform APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:vercel": {
     "outgoing": [
       {
@@ -88507,6 +91322,19 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:veo",
+        "target_id": "tech:vertex-ai",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Veo models are served through Google Cloud Vertex AI / Gemini Enterprise platform APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:watsonx",
         "target_id": "tech:vertex-ai",
         "relation": "alternative_to",
@@ -88520,6 +91348,38 @@
         ]
       }
     ]
+  },
+  "tech:vertx": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Vert.x applications are JVM applications using Vert.x libraries.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:quarkus",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Quarkus is a framework built for cloud-native Java using Vert.x under the hood; Vert.x alone is the lower-level toolkit.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot provides an opinionated JVM application framework; Vert.x provides reactive building blocks to assemble.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:vespa": {
     "outgoing": [
@@ -89648,6 +92508,18 @@
         "target_version_range": null,
         "conditions": "Both serve LLMs; llama.cpp optimizes single-user local/edge GGUF inference, vLLM optimizes multi-tenant datacenter GPU throughput.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:llama-stack",
+        "target_id": "tech:vllm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "vLLM can back Llama Stack inference as a serving provider in compatible distributions.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -90976,6 +93848,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:cranelift",
+        "target_id": "tech:wasmtime",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cranelift is the default compiler backend that Wasmtime uses to translate WebAssembly to native code.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -92408,11 +95292,31 @@
         ]
       },
       {
+        "source_id": "tech:devto",
+        "target_id": "tech:wordpress",
+        "relation": "alternative_to",
+        "conditions": "Both are article publishing platforms; DEV is a closed hosted community with profiles and feeds, WordPress is a general CMS usable self-hosted or hosted.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:grav",
         "target_id": "tech:wordpress",
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "WordPress is a database-backed CMS; Grav serves content from flat files on PHP.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hashnode",
+        "target_id": "tech:wordpress",
+        "relation": "alternative_to",
+        "conditions": "Both publish web content at scale; Hashnode is a focused hosted developer-blogging service, WordPress is a general CMS usable self-hosted or hosted.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -93037,6 +95941,38 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:yii": {
+    "outgoing": [
+      {
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Yii 2 applications are PHP applications installed with Composer.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:laravel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Laravel and Yii are both full-stack PHP frameworks with different conventions and ecosystems.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:symfony",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Symfony is component-based with a service container; Yii 2 is a more integrated MVC framework with ActiveRecord.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:yocto": {
     "outgoing": [
       {
@@ -93114,7 +96050,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:cvc5",
+        "target_id": "tech:z3",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Z3 and cvc5 are both SMT solvers driven by SMT-LIB; cvc5 emphasises string theories, finite fields, and synthesis extensions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:zed": {
     "outgoing": [

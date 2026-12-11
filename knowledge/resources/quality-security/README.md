@@ -218,3 +218,13 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 | [Prisma Cloud (Palo Alto Networks)](./cloud-security-platforms/prisma-cloud.md) | `tech:prisma-cloud` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | Prisma Cloud by Palo Alto Networks is a CNAPP that secures cloud infrastructure, workloads, and code across CSPM, CWPP, and shift-left scanning for multi-cloud estates. |
 | [Wiz](./cloud-security-platforms/wiz.md) | `tech:wiz` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | Wiz is a cloud-native application protection platform (CNAPP) that scans cloud, Kubernetes, code, and workload assets agentlessly and prioritises exploitable risk paths across multi-cloud estates. |
 
+## Fuzzing (`fuzzing/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [AFL++](./fuzzing/aflplusplus.md) | `tech:aflplusplus` | `developer_tool` | `unknown` | `AGPL-3.0-or-later` | active (partially_verified) | AFL++ is a coverage-guided, binary-only and in-process fuzzer forked from American Fuzzy Lop for fast mutation of binaries and libraries on Linux. |
+| [go-fuzz](./fuzzing/go-fuzz.md) | `tech:go-fuzz` | `developer_tool` | `unknown` | `unknown` | maintenance (partially_verified) | go-fuzz is the original coverage-guided fuzzing tool for Go programs that mutates inputs against fuzz functions before Go's native fuzzing arrived. |
+| [Jazzer](./fuzzing/jazzer.md) | `tech:jazzer` | `developer_tool` | `unknown` | `Apache-2.0` | active (partially_verified) | Jazzer is a coverage-guided, in-process fuzzer for the JVM developed by Code Intelligence that fuzzes Java and Kotlin APIs with libFuzzer-style guidance. |
+| [libFuzzer](./fuzzing/libfuzzer.md) | `tech:libfuzzer` | `developer_tool` | `unknown` | `Apache-2.0 WITH LLVM-exception` | active (partially_verified) | libFuzzer is an in-process, coverage-guided fuzzing engine for C and C++ built into the LLVM/Clang toolchain that mutates inputs against a fuzz target. |
+| [OSS-Fuzz](./fuzzing/oss-fuzz.md) | `tech:oss-fuzz` | `developer_tool` | `unknown` | `Apache-2.0` | active (partially_verified) | OSS-Fuzz is Google's continuous fuzzing service and framework that builds open-source projects with sanitizers and fuzz targets and reports crashes at scale. |
+

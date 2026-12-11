@@ -1100,6 +1100,115 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "continuous-fuzzing-stack",
+    "title": "Continuous Fuzzing Stack",
+    "collection_type": "use_case",
+    "summary": "Coverage-guided fuzzing in CI: libFuzzer and AFL++ natively, Jazzer for the JVM, go-fuzz for Go, orchestrated continuously by OSS-Fuzz with sanitizers on.",
+    "problem_statement": "Crash bugs hide in parsers and edge cases that unit tests never generate; one-off fuzz runs find them too late and without regression triage.",
+    "architecture_notes": "Compile targets with clang/libFuzzer or AFL++ instrumentation plus ASan/UBSan, seed corpora from unit-test inputs, and run OSS-Fuzz-style continuous builds that bisect, deduplicate, and file issues. Jazzer brings coverage-guided fuzzing to JVM libraries; Go fuzzing is built into go test.",
+    "setup_order": [
+      "Pick one native engine (libFuzzer/AFL++) and one managed engine (Jazzer/go-fuzz) for JVM/Go code.",
+      "Seed each harness from existing unit-test inputs and protocol captures.",
+      "Run short fuzz jobs per PR and long campaigns nightly with sanitizers enabled.",
+      "Auto-bisect regressions and keep minimized crash inputs as regression tests."
+    ],
+    "tradeoffs": [
+      "Continuous fuzzing finds real crashers but generates triage load; budget maintainer time per harness.",
+      "Managed fuzzing (OSS-Fuzz) covers open source well; proprietary code needs self-hosted equivalents."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:oss-fuzz",
+        "role": "Continuous fuzzing infrastructure for open-source projects."
+      },
+      {
+        "id": "tech:libfuzzer",
+        "role": "Clang in-process coverage-guided fuzzing engine."
+      },
+      {
+        "id": "tech:aflplusplus",
+        "role": "Fork-server based fuzzing for binaries and protocols."
+      },
+      {
+        "id": "tech:jazzer",
+        "role": "Coverage-guided JVM fuzzing powered by libFuzzer."
+      },
+      {
+        "id": "tech:go-fuzz",
+        "role": "Go fuzzing heritage and native go test fuzz integration."
+      },
+      {
+        "id": "tech:clang",
+        "role": "Compiler providing instrumentation and sanitizer runtimes."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:oss-fuzz",
+        "role": "Continuous fuzzing infrastructure for open-source projects.",
+        "name": "OSS-Fuzz",
+        "kind": "developer_tool",
+        "summary": "OSS-Fuzz is Google's continuous fuzzing service and framework that builds open-source projects with sanitizers and fuzz targets and reports crashes at scale.",
+        "path": "knowledge/resources/quality-security/fuzzing/oss-fuzz.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:libfuzzer",
+        "role": "Clang in-process coverage-guided fuzzing engine.",
+        "name": "libFuzzer",
+        "kind": "developer_tool",
+        "summary": "libFuzzer is an in-process, coverage-guided fuzzing engine for C and C++ built into the LLVM/Clang toolchain that mutates inputs against a fuzz target.",
+        "path": "knowledge/resources/quality-security/fuzzing/libfuzzer.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aflplusplus",
+        "role": "Fork-server based fuzzing for binaries and protocols.",
+        "name": "AFL++",
+        "kind": "developer_tool",
+        "summary": "AFL++ is a coverage-guided, binary-only and in-process fuzzer forked from American Fuzzy Lop for fast mutation of binaries and libraries on Linux.",
+        "path": "knowledge/resources/quality-security/fuzzing/aflplusplus.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:jazzer",
+        "role": "Coverage-guided JVM fuzzing powered by libFuzzer.",
+        "name": "Jazzer",
+        "kind": "developer_tool",
+        "summary": "Jazzer is a coverage-guided, in-process fuzzer for the JVM developed by Code Intelligence that fuzzes Java and Kotlin APIs with libFuzzer-style guidance.",
+        "path": "knowledge/resources/quality-security/fuzzing/jazzer.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:go-fuzz",
+        "role": "Go fuzzing heritage and native go test fuzz integration.",
+        "name": "go-fuzz",
+        "kind": "developer_tool",
+        "summary": "go-fuzz is the original coverage-guided fuzzing tool for Go programs that mutates inputs against fuzz functions before Go's native fuzzing arrived.",
+        "path": "knowledge/resources/quality-security/fuzzing/go-fuzz.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:clang",
+        "role": "Compiler providing instrumentation and sanitizer runtimes.",
+        "name": "Clang",
+        "kind": "runtime_toolchain",
+        "summary": "C-family language front end built on LLVM providing the fast Clang compiler and GCC-compatible driver for C, C++, Objective-C, and CUDA.",
+        "path": "knowledge/resources/foundations/compilers-toolchains/clang.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "enterprise-mcp-server-fleet",
     "title": "Enterprise MCP Server Fleet",
     "collection_type": "use_case",

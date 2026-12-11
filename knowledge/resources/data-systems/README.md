@@ -174,6 +174,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | [Diesel](./orms-query-builders/diesel.md) | `tech:diesel` | `library` | `unknown` | `Apache-2.0` | active (partially_verified) | Type-safe Rust ORM and query builder providing schema-defined tables, DSL queries, migrations, and connection pooling. |
 | [Doctrine ORM](./orms-query-builders/doctrine.md) | `tech:doctrine` | `library` | `unknown` | `MIT` | active (partially_verified) | PHP data-mapping library implementing the Data Mapper pattern with entities, a UnitOfWork, DQL queries, and lifecycle events. |
 | [Drizzle ORM](./orms-query-builders/drizzle-orm.md) | `tech:drizzle-orm` | `library` | `0.45.4` | `Apache-2.0` | active (verified) | Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility. |
+| [Ecto](./orms-query-builders/ecto.md) | `tech:ecto` | `library` | `unknown` | `Apache-2.0` | active (partially_verified) | Elixir data-mapping and language-integrated query library providing schemas, changesets, composable queries, and repositories over SQL adapters. |
 | [EF Core](./orms-query-builders/efcore.md) | `tech:efcore` | `library` | `unknown` | `MIT` | active (partially_verified) | Microsoft .NET object-relational mapper providing LINQ queries, code-first models, migrations, and multiple database providers. |
 | [Ent (entgo)](./orms-query-builders/ent.md) | `tech:ent` | `library` | `unknown` | `Apache-2.0` | active (verified) | Entity framework for Go that generates type-safe clients and GraphQL or REST layers from declarative schemas. |
 | [GORM](./orms-query-builders/gorm.md) | `tech:gorm` | `library` | `unknown` | `MIT` | active (verified) | Object-relational mapper for Go providing CRUD, associations, migrations, and hooks over SQL databases with developer-friendly APIs. |
@@ -267,4 +268,14 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | [PrestoDB](./lakehouse-formats/presto.md) | `tech:presto` | `database_engine` | `unknown` | `Apache-2.0` | active (partially_verified) | Distributed SQL query engine federating interactive analytics across data warehouses, lakes, and relational sources in place. |
 | [Trino](./lakehouse-formats/trino.md) | `tech:trino` | `database_engine` | `unknown` | `Apache-2.0` | active (partially_verified) | Distributed federated SQL query engine querying data across heterogeneous sources and lakehouse tables without moving data into the engine. |
 | [Velox](./lakehouse-formats/velox.md) | `tech:velox` | `library` | `unknown` | `Apache-2.0` | active (partially_verified) | C++ vectorized execution engine for analytical workloads providing reusable query operators, memory management, and expression evaluation. |
+
+## Data Integration & ELT (`data-integration/`)
+
+| Resource | ID | Kind | Latest | License | Status | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Airbyte](./data-integration/airbyte.md) | `tech:airbyte` | `developer_tool` | `unknown` | `unknown` | active (partially_verified) | Open-core ELT platform that replicates data from APIs, databases, and files into warehouses and lakes with managed or self-hosted connectors. |
+| [Fivetran](./data-integration/fivetran.md) | `tech:fivetran` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | Managed ELT service that replicates data from SaaS, database, and event sources into warehouses and lakes with scheduled syncs. |
+| [Meltano](./data-integration/meltano.md) | `tech:meltano` | `developer_tool` | `unknown` | `MIT` | active (partially_verified) | Python data integration CLI that orchestrates Singer taps and targets to extract, load, and schedule ELT pipelines from declarative project files. |
+| [Singer](./data-integration/singer.md) | `tech:singer` | `developer_tool` | `unknown` | `unknown` | active (partially_verified) | Open specification and Python tooling for tap and target connectors that stream records between sources and destinations using a standard message format. |
+| [Stitch (Talend)](./data-integration/stitch.md) | `tech:stitch` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | Managed cloud ELT service that replicates databases and SaaS sources into data warehouses using Singer-based taps and scheduled extraction. |
 
