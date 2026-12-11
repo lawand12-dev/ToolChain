@@ -386,6 +386,12 @@ export function toCandidate(rec: CatalogRecord, whyMatched: string[]): Blueprint
     why_matched: whyMatched,
     latest_stable: rec.versions?.latest_stable ?? null,
     recommended_version: rec.versions?.recommended_version ?? null,
+    minimum_supported: rec.versions?.minimum_supported ?? null,
+    tracked_majors: (rec.versions?.tracked_majors ?? []).map((m) => ({
+      major: m.major,
+      status: m.status,
+      migration_url: m.migration_url ?? null,
+    })),
     lts: rec.versions?.lts ?? null,
     license_spdx: rec.license?.spdx ?? null,
     pricing_model: rec.pricing?.model ?? "unknown",

@@ -320,12 +320,25 @@
               "id": { "type": "string", "minLength": 1 },
               "severity": { "enum": ["critical", "high", "medium", "low", null] },
               "cvss_vector": { "type": ["string", "null"] },
+              "cvss_score": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
               "fixed_in": { "type": ["string", "null"] },
               "url": { "type": ["string", "null"] }
             },
             "required": ["id"]
           }
         }
+      }
+    },
+    "lock_in": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level"],
+      "properties": {
+        "level": { "enum": ["low", "medium", "high", "unknown"] },
+        "database_portable": { "type": ["boolean", "null"] },
+        "auth_portable": { "type": ["boolean", "null"] },
+        "storage_portable": { "type": ["boolean", "null"] },
+        "notes": { "type": ["string", "null"], "maxLength": 300 }
       }
     },
     "evidence": {

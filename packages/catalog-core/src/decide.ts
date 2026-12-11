@@ -44,8 +44,45 @@ export type SelectedStack = {
   }[];
   unknowns: string[];
   unknowns_omitted?: number;
+  revisit_triggers: string[];
   note: string;
 };
+
+/** Deterministic revisit triggers derived from record facts (never invented). */
+export function revisitTriggersFor(records: CatalogRecord[]): string[] {
+  const triggers: string[] = [];
+  for (const r of records) {
+    if (["deprecated", "unavailable", "disputed"].includes(r.lifecycle.status)) {
+      triggers.push(`${r.name} (${r.id}) is ${r.lifecycle.status}; revisit before adopting.`);
+    }
+    const eolMajors = (r.versions?.tracked_majors ?? [])
+      .filter((m) => m.status === "eol")
+      .map((m) => m.major);
+    if (eolMajors.length > 0) {
+      triggers.push(
+        `EOL major(s) ${eolMajors.join(", ")} exist for ${r.name}; confirm nothing is pinned to them.`,
+      );
+    }
+    const vStatus = r.verification?.status;
+    if (vStatus && vStatus !== "verified") {
+      triggers.push(
+        `Verification for ${r.name} is ${vStatus} (last verified ${r.verification?.last_verified_at ?? "unknown"}); re-check before committing.`,
+      );
+    }
+    const model = r.pricing?.model;
+    if (
+      model &&
+      ["paid", "usage_based", "freemium", "enterprise"].includes(model) &&
+      !(r.pricing?.tiers && r.pricing.tiers.length > 0)
+    ) {
+      triggers.push(
+        `Pricing tiers unknown for ${r.name}; confirm current pricing before committing.`,
+      );
+    }
+    if (triggers.length >= 10) break;
+  }
+  return triggers.slice(0, 10);
+}
 
 /**
  * Deterministically pick one candidate per architecture layer.
@@ -174,6 +211,9 @@ export function selectStack(
     ...(thin.length > 0 ? { thin_coverage: thin } : {}),
     unknowns: unknowns.slice(0, unknownCap),
     ...(unknowns.length > unknownCap ? { unknowns_omitted: unknowns.length - unknownCap } : {}),
+    revisit_triggers: revisitTriggersFor(
+      records.filter((candidate) => selected.some((s) => s.id === candidate.id)),
+    ),
     note: "Deterministic selection for the stated constraints, not a universal winner. Review trade-offs and unknowns before installing.",
   };
 }

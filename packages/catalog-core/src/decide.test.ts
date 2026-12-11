@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import type { CatalogRecord, CollectionManifest } from "@toolchain/catalog-schema";
 import { describe, expect, it } from "vitest";
-import { buildUpgradePlan, selectStack } from "./decide";
+import { buildUpgradePlan, revisitTriggersFor, selectStack } from "./decide";
+import { makeTestRecord } from "./make-test-record";
 
 const hasCatalog = existsSync("generated/catalog.json");
 const catalog: CatalogRecord[] = hasCatalog
@@ -81,5 +82,30 @@ describe.skipIf(!hasCatalog)("buildUpgradePlan", () => {
 
   it("returns null for an unknown resource", () => {
     expect(buildUpgradePlan(catalog, "tech:nope", { from: "1.0.0" })).toBeNull();
+  });
+});
+
+describe("revisitTriggersFor", () => {
+  it("derives triggers from EOL majors, lifecycle, verification, and missing pricing", () => {
+    const rec = makeTestRecord({
+      id: "tech:old",
+      name: "Old Tool",
+      lifecycle: { status: "deprecated", checked_at: "2026-12-01" },
+      verification: { status: "stale", last_verified_at: "2025-01-01", review_interval_days: 90 },
+      pricing: { summary: null, model: "paid", status: "verified", tiers: [] },
+      versions: {
+        scheme: "semver",
+        latest_stable: "2.0.0",
+        tracked_majors: [
+          { major: "1", status: "eol" },
+          { major: "2", status: "current" },
+        ],
+      },
+    });
+    const triggers = revisitTriggersFor([rec]);
+    expect(triggers.join("\n")).toContain("deprecated");
+    expect(triggers.join("\n")).toContain("EOL major(s) 1");
+    expect(triggers.join("\n")).toContain("Verification");
+    expect(triggers.join("\n")).toContain("Pricing tiers unknown");
   });
 });

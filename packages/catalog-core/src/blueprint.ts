@@ -30,6 +30,8 @@ export type BlueprintCandidate = {
   why_matched: string[];
   latest_stable: string | null;
   recommended_version: string | null;
+  minimum_supported: string | null;
+  tracked_majors: { major: string; status: string; migration_url: string | null }[];
   lts: string | null;
   license_spdx: string | null;
   pricing_model: string;

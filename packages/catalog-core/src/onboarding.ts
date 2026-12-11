@@ -52,6 +52,47 @@ export function formatAgentsMd(bp: ProjectBlueprint): string {
   }
   lines.push("");
 
+  const versionNotes: string[] = [];
+  for (const layer of bp.layers) {
+    const primary = layer.candidates[0];
+    if (!primary) continue;
+    if (
+      primary.recommended_version &&
+      primary.latest_stable &&
+      primary.recommended_version !== primary.latest_stable
+    ) {
+      versionNotes.push(
+        `- \`${primary.id}\`: pin is recommended \`${primary.recommended_version}\`, latest stable is \`${primary.latest_stable}\` — do not assume newest-major APIs without checking \`get_version_delta\`.`,
+      );
+    }
+    const eol = primary.tracked_majors.filter((m) => m.status === "eol");
+    for (const m of eol) {
+      versionNotes.push(
+        `- \`${primary.id}\` major ${m.major} is EOL${m.migration_url ? ` (migration: ${m.migration_url})` : ""} — never target it in new code.`,
+      );
+    }
+    if (["deprecated", "archived", "discontinued"].includes(primary.software_status)) {
+      versionNotes.push(
+        `- \`${primary.id}\` software status is \`${primary.software_status}\` — revisit this choice before committing.`,
+      );
+    }
+    if (primary.verification_status !== "verified" && primary.verification_status !== "unknown") {
+      versionNotes.push(
+        `- \`${primary.id}\` verification is \`${primary.verification_status}\` (last verified ${primary.last_verified_at}) — re-check version claims against primary sources.`,
+      );
+    }
+  }
+  if (versionNotes.length > 0) {
+    lines.push(
+      "## Version Currency Notes (Since-Cutoff Guardrails)",
+      "",
+      "Models write the APIs they were trained on. These pinned versions are newer than common training cutoffs — verify signatures with `get_version_delta` / `upgrade_plan` before using an API:",
+      "",
+      ...versionNotes,
+      "",
+    );
+  }
+
   if (bp.stack_conflicts.length > 0) {
     lines.push(
       "## Compatibility & License Checks To Resolve",

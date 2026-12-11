@@ -13,7 +13,41 @@ export type CatalogSearchResult = {
   query: string | null;
   /** Present only on zero hits: which single relaxation would recover results. */
   diagnostics?: SearchDiagnostics;
+  /** Present when requested: value counts over the query-matched set. */
+  facets?: SearchFacets;
 };
+
+export type SearchFacets = {
+  kind: Record<string, number>;
+  primary_category: Record<string, number>;
+  license_spdx: Record<string, number>;
+  pricing_model: Record<string, number>;
+  lifecycle: Record<string, number>;
+};
+
+function bump(map: Record<string, number>, key: string | null | undefined) {
+  if (!key) return;
+  map[key] = (map[key] ?? 0) + 1;
+}
+
+/** Facet counts over query candidates (before hard filters), for guided narrowing. */
+export function computeFacets(candidates: CatalogRecord[]): SearchFacets {
+  const facets: SearchFacets = {
+    kind: {},
+    primary_category: {},
+    license_spdx: {},
+    pricing_model: {},
+    lifecycle: {},
+  };
+  for (const r of candidates) {
+    bump(facets.kind, r.kind);
+    bump(facets.primary_category, r.primary_category);
+    bump(facets.license_spdx, r.license?.spdx);
+    bump(facets.pricing_model, r.pricing?.model);
+    bump(facets.lifecycle, r.lifecycle.status);
+  }
+  return facets;
+}
 
 export type SearchDiagnostics = {
   query_candidates: number;
@@ -153,6 +187,7 @@ export function searchResourcesWithMeta(
   const filtered = filterResources(candidates, filters);
   const result = toSearchResult(rankResources(filtered, filters.query), filters);
   if (result.total === 0) result.diagnostics = zeroHitDiagnostics(candidates, filters);
+  if (filters.facets) result.facets = computeFacets(candidates);
   return result;
 }
 

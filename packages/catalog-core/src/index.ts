@@ -41,7 +41,7 @@ export type {
 export { formatBlueprintMarkdown, prepareProjectBlueprint } from "./blueprint.js";
 export { COMPARE_DIMENSION_CATALOG, compareResources } from "./compare.js";
 export type { SelectedStack, StackRejection, UpgradePlan } from "./decide.js";
-export { buildUpgradePlan, selectStack } from "./decide.js";
+export { buildUpgradePlan, revisitTriggersFor, selectStack } from "./decide.js";
 export { recordEdges } from "./edges.js";
 export { filterResources, maxAdvisorySeverity } from "./filter.js";
 export type { Freshness } from "./freshness.js";
@@ -84,9 +84,10 @@ export {
   formatStackAdr,
 } from "./onboarding.js";
 export { applyFiltersAndRank, rankResources } from "./rank.js";
-export type { CatalogSearchResult, SearchDiagnostics } from "./search.js";
+export type { CatalogSearchResult, SearchDiagnostics, SearchFacets } from "./search.js";
 export {
   candidateRecords,
+  computeFacets,
   searchResources,
   searchResourcesWithMeta,
   toSearchResult,

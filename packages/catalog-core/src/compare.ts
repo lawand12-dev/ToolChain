@@ -25,8 +25,14 @@ const KIND_EXTRA_DIMENSIONS: Record<string, string[]> = {
     "spec.has_executable_scripts",
     "spec.allowed_tools",
   ],
-  database_engine: ["spec.data_model", "spec.acid", "spec.deployment_models"],
-  framework: ["versions.recommended_version", "versions.lts", "security.execution_model"],
+  database_engine: ["spec.data_model", "spec.acid", "spec.deployment_models", "lock_in.level"],
+  framework: [
+    "versions.recommended_version",
+    "versions.lts",
+    "security.execution_model",
+    "lock_in.level",
+  ],
+  runtime_toolchain: ["lock_in.level"],
   library: ["versions.recommended_version", "versions.lts", "security.execution_model"],
   cloud_service: [
     "pricing.summary",
@@ -34,6 +40,7 @@ const KIND_EXTRA_DIMENSIONS: Record<string, string[]> = {
     "spec.free_tier_limits",
     "security.execution_model",
     "security.permissions_required",
+    "lock_in.level",
   ],
 };
 
