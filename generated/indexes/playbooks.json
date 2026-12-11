@@ -613,6 +613,142 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "cloud-cli-automation",
+    "title": "Cloud CLI Automation That Survives Audits",
+    "domain": "infrastructure",
+    "summary": "Automate AWS CLI, gcloud, and Azure CLI safely: scoped short-lived credentials, JSON output contracts, idempotent scripts, and dry-run gates before mutating calls.",
+    "symptoms": [
+      "A script with an admin key in a repo creates resources nobody can explain.",
+      "CLI JSON parsing breaks when the tool adds a field.",
+      "A loop creates duplicate resources on every rerun.",
+      "Nobody knows which CLI version produced the incident timeline."
+    ],
+    "pitfalls": [
+      {
+        "title": "Long-lived admin credentials",
+        "detail": "Static access keys in CI secrets outlive their purpose. Use OIDC federation and short-lived session credentials scoped per job."
+      },
+      {
+        "title": "Parsing human output",
+        "detail": "Default CLI tables are for eyes. Always consume --output json (or yaml) and pin field contracts in tests."
+      },
+      {
+        "title": "Non-idempotent loops",
+        "detail": "Create calls without existence checks duplicate resources on retry. Query-then-create or use declarative IaC for steady state."
+      },
+      {
+        "title": "Unpinned CLI versions",
+        "detail": "Cloud CLIs ship weekly; output schemas drift. Pin versions in CI images and smoke-test parsers on upgrade."
+      }
+    ],
+    "recommended_patterns": [
+      "Federate CI identities (OIDC) and mint short-lived, least-privilege credentials per job.",
+      "Parse only structured output; assert shapes in tests.",
+      "Make scripts idempotent: check-before-create and unique names per run.",
+      "Prefer Terraform/Pulumi for steady state; CLIs for operations and incident work."
+    ],
+    "related_resource_ids": [
+      "tech:aws-cli",
+      "tech:gcloud",
+      "tech:azure-cli",
+      "tech:terraform",
+      "tech:gh-cli",
+      "tech:aws",
+      "tech:gcp",
+      "tech:azure"
+    ],
+    "verification_checklist": [
+      "No long-lived cloud keys exist outside a break-glass vault.",
+      "Scripts rerun cleanly with zero duplicate resources.",
+      "CLI versions pinned and parsers tested against recorded outputs.",
+      "Mutating runs log actor, command class, and target resources."
+    ],
+    "sources": [
+      {
+        "label": "AWS CLI documentation",
+        "url": "https://docs.aws.amazon.com/cli/latest/userguide/"
+      },
+      {
+        "label": "Google Cloud CLI documentation",
+        "url": "https://cloud.google.com/sdk/docs"
+      },
+      {
+        "label": "Azure CLI documentation",
+        "url": "https://learn.microsoft.com/en-us/cli/azure/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Cloud CLI Automation That Survives Audits\n\n## Credentials are the incident waiting to happen\n\nStatic keys get committed, leaked, and forgotten. Federate CI through OIDC to cloud roles, mint minutes-long credentials, and scope every job to the resources it touches. Break-glass admin access lives in a vault with alarms, not in a shared .env.\n\n## Structured output or it didn't parse\n\nCLIs evolve human formats constantly and JSON contracts deliberately. Parse JSON with schema assertions, snapshot representative outputs in tests, and upgrade CLI versions like dependencies — with a changelog read.\n\n## Idempotency is the whole job\n\nLoops fail midway and rerun. Check-before-create, deterministic names, and natural-key upserts make reruns boring. For steady-state resources, declarative IaC (Terraform) beats imperative CLI loops; CLIs win for operations, incidents, and ad-hoc inspection.\n\n## Audit the actor, not just the action\n\nLog who ran what against which resources, with CLI version recorded. When the 2 a.m. mystery resource appears, the trail should answer in minutes.\n\n## Review questions\n\n- Where do long-lived cloud keys still exist?\n- Which scripts would duplicate resources on rerun?\n- Are CLI versions pinned everywhere they run?\n- Can we reconstruct who changed a resource last Tuesday?",
+    "path": "knowledge/problems/cloud-cli-automation.md",
+    "resolved_resources": [
+      {
+        "id": "tech:aws-cli",
+        "name": "AWS CLI",
+        "kind": "developer_tool",
+        "summary": "Official Amazon command-line interface for managing AWS services, credentials, and API calls from terminals, scripts, and CI pipelines.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gcloud",
+        "name": "Google Cloud CLI (gcloud)",
+        "kind": "developer_tool",
+        "summary": "Official Google Cloud command-line interface (gcloud) for managing Google Cloud resources, authentication, and workloads from terminals and CI.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:azure-cli",
+        "name": "Azure CLI",
+        "kind": "developer_tool",
+        "summary": "Official Microsoft command-line interface for managing Azure resources, subscriptions, and deployments from terminals, scripts, and CI pipelines.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:terraform",
+        "name": "Terraform",
+        "kind": "developer_tool",
+        "summary": "HashiCorp declarative Infrastructure as Code CLI for provisioning cloud and on-prem resources with HCL, providers, and remote state.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gh-cli",
+        "name": "GitHub CLI (gh)",
+        "kind": "developer_tool",
+        "summary": "Official MIT-licensed command-line client for GitHub enabling pull request reviews, Actions workflow inspection, releases, and API scripting directly from the terminal.",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:aws",
+        "name": "Amazon Web Services",
+        "kind": "cloud_service",
+        "summary": "Amazon's global IaaS/PaaS cloud spanning compute, storage, databases, and managed services, operated through the AWS CLI, SDKs, APIs, and consoles.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gcp",
+        "name": "Google Cloud Platform",
+        "kind": "cloud_service",
+        "summary": "Google Cloud Platform providing global IaaS and managed compute, storage, data, and AI services, operated through gcloud, client libraries, and REST/gRPC APIs.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:azure",
+        "name": "Microsoft Azure",
+        "kind": "cloud_service",
+        "summary": "Microsoft Azure global cloud providing IaaS and managed compute, data, identity, and AI services operated through the Azure CLI, SDKs, and REST APIs.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "cms-selection",
     "title": "Choosing a CMS Without Content Lock-In",
     "domain": "application-engineering",

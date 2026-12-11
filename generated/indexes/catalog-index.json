@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T19:13:00.000Z",
+  "generated_at": "2026-12-11T19:20:45.000Z",
   "schema_version": "2.0.0",
-  "total_resources": 1941,
+  "total_resources": 1980,
   "items": [
     {
       "id": "mcp:airtable-mcp",
@@ -1572,6 +1572,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "resource:coco",
+      "name": "COCO",
+      "kind": "engineering_resource",
+      "primary_category": "engineering-resources",
+      "subcategory": "curated-datasets-benchmarks",
+      "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/coco.md",
+      "tags": [
+        "benchmark",
+        "evaluation",
+        "python",
+        "reference"
+      ],
+      "summary": "Benchmark dataset of everyday scenes with object detection, segmentation, captioning and keypoint annotations, scored with the standard COCO evaluation metrics.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "resource:codewars",
       "name": "Codewars",
       "kind": "engineering_resource",
@@ -2741,6 +2761,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "resource:open-images",
+      "name": "Open Images",
+      "kind": "engineering_resource",
+      "primary_category": "engineering-resources",
+      "subcategory": "curated-datasets-benchmarks",
+      "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/open-images.md",
+      "tags": [
+        "benchmark",
+        "evaluation",
+        "python",
+        "reference"
+      ],
+      "summary": "Large-scale computer-vision dataset of about nine million Flickr images with image-level labels, bounding boxes, segmentation masks and visual relationships for benchmarks.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "resource:openapi-specification",
       "name": "OpenAPI Specification",
       "kind": "engineering_resource",
@@ -3579,6 +3619,25 @@
         "markdown"
       ],
       "summary": "Windsurf's project-rules convention for giving the Windsurf editor and Cascade agent persistent Markdown/-rule instructions scoped to a repository.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:wmt",
+      "name": "WMT (Workshop on Machine Translation)",
+      "kind": "engineering_resource",
+      "primary_category": "engineering-resources",
+      "subcategory": "curated-datasets-benchmarks",
+      "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/wmt.md",
+      "tags": [
+        "benchmark",
+        "evaluation",
+        "reference"
+      ],
+      "summary": "Annual machine-translation evaluation campaign and shared-task benchmark: parallel test sets across language pairs, scored with automatic metrics on held-out data.",
       "latest_stable": null,
       "license_spdx": null,
       "software_status": "active",
@@ -4529,6 +4588,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:aiohttp",
+      "name": "aiohttp",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/aiohttp.md",
+      "tags": [
+        "open-source",
+        "python",
+        "http-framework",
+        "api-first",
+        "performance"
+      ],
+      "summary": "Python library providing an asynchronous HTTP client and server framework built on asyncio for concurrent HTTP/HTTPS communication.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:airbyte",
       "name": "Airbyte",
       "kind": "developer_tool",
@@ -4567,6 +4647,27 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:ajv",
+      "name": "Ajv",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/ajv.md",
+      "tags": [
+        "open-source",
+        "javascript",
+        "typescript",
+        "typed",
+        "open-standard"
+      ],
+      "summary": "JSON Schema validator for JavaScript that compiles schemas into fast validation functions, with support for drafts 6, 7, 2019-09, and 2020-12.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -4789,6 +4890,66 @@
         "typescript"
       ],
       "summary": "AWS managed service providing access to foundation models from AWS and third parties via Converse and InvokeModel APIs with IAM-based authentication.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:amazon-ec2",
+      "name": "Amazon EC2",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/amazon-ec2.md",
+      "tags": [
+        "managed-saas",
+        "api-first",
+        "iac",
+        "distributed-systems"
+      ],
+      "summary": "Amazon Web Services virtual servers (instances) with configurable instance types, AMIs, block storage and networking for running applications under your own OS-level control.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:amazon-eks",
+      "name": "Amazon EKS",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "containers-orchestration",
+      "path": "knowledge/resources/infrastructure-ops/containers-orchestration/amazon-eks.md",
+      "tags": [
+        "managed-saas",
+        "kubernetes",
+        "containers",
+        "api-first"
+      ],
+      "summary": "Amazon Web Services managed Kubernetes control plane for running container workloads on AWS, with managed node groups, Fargate profiles and IAM integration.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:amazon-s3",
+      "name": "Amazon S3",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/amazon-s3.md",
+      "tags": [
+        "managed-saas",
+        "object-storage",
+        "api-first",
+        "distributed-systems"
+      ],
+      "summary": "Amazon Web Services object storage for storing and retrieving data at any scale, with S3 APIs, storage classes, versioning, lifecycle rules and event notifications.",
       "latest_stable": null,
       "license_spdx": null,
       "software_status": "active",
@@ -5072,6 +5233,28 @@
       "license_spdx": "MPL-2.0",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:anyhow",
+      "name": "anyhow",
+      "kind": "library",
+      "primary_category": "foundations",
+      "subcategory": "compilers-toolchains",
+      "path": "knowledge/resources/foundations/compilers-toolchains/anyhow.md",
+      "tags": [
+        "open-source",
+        "rust",
+        "error-tracking",
+        "systems-programming",
+        "cross-platform",
+        "embedded"
+      ],
+      "summary": "Flexible concrete error type for Rust applications, propagating any std::error::Error with context via anyhow::Result and the ? operator.",
+      "latest_stable": null,
+      "license_spdx": "MIT OR Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -6359,6 +6542,28 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:aws-cli",
+      "name": "AWS CLI",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/aws-cli.md",
+      "tags": [
+        "open-source",
+        "cli-first",
+        "terminal",
+        "ci-cd",
+        "cross-platform",
+        "api-first"
+      ],
+      "summary": "Official Amazon command-line interface for managing AWS services, credentials, and API calls from terminals, scripts, and CI pipelines.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:aws-kms",
       "name": "AWS KMS",
       "kind": "cloud_service",
@@ -6373,6 +6578,26 @@
         "cli-first"
       ],
       "summary": "AWS managed service creating and controlling customer-managed encryption keys in FIPS-validated HSMs, encrypting data across AWS services and applications through KMS APIs governed by IAM and key policies, with audit trails and rotation.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:aws-lambda",
+      "name": "AWS Lambda",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/aws-lambda.md",
+      "tags": [
+        "managed-saas",
+        "serverless",
+        "api-first",
+        "workflows"
+      ],
+      "summary": "AWS serverless compute service that runs event-driven functions in response to triggers without provisioning servers, scaling automatically with each invocation.",
       "latest_stable": null,
       "license_spdx": null,
       "software_status": "active",
@@ -6566,6 +6791,28 @@
       "summary": "Microsoft Azure managed Redis-compatible cache service providing low-latency in-memory data structures without operating Redis clusters.",
       "latest_stable": null,
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:azure-cli",
+      "name": "Azure CLI",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/azure-cli.md",
+      "tags": [
+        "open-source",
+        "cli-first",
+        "terminal",
+        "ci-cd",
+        "cross-platform",
+        "api-first"
+      ],
+      "summary": "Official Microsoft command-line interface for managing Azure resources, subscriptions, and deployments from terminals, scripts, and CI pipelines.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -6794,6 +7041,27 @@
       "summary": "Python security linter from PyCQA that finds common security issues in Python code — weak cryptography, shell injection, unsafe deserialization, and hardcoded passwords.",
       "latest_stable": null,
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:bandit-server",
+      "name": "Bandit (Elixir web server)",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/bandit-server.md",
+      "tags": [
+        "open-source",
+        "http-framework",
+        "embedded",
+        "performance",
+        "runtime"
+      ],
+      "summary": "Pure Elixir HTTP server for Plug and WebSock apps, serving HTTP/1.x, HTTP/2, and WebSockets over HTTP/HTTPS as the Phoenix default since 1.7.11.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -9489,6 +9757,28 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:cloudflare-pages",
+      "name": "Cloudflare Pages",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/cloudflare-pages.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "static-site",
+        "ci-cd",
+        "frontend",
+        "api-first"
+      ],
+      "summary": "Hosted platform for deploying static sites and front-end applications from Git, with automatic preview deployments, custom domains and delivery on Cloudflare's network.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:cloudflare-r2",
       "name": "Cloudflare R2",
       "kind": "cloud_service",
@@ -10801,6 +11091,27 @@
       "summary": "Document database storing JSON documents over HTTP with per-document atomicity, MapReduce views, and replication between instances.",
       "latest_stable": null,
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:cowboy",
+      "name": "Cowboy (Erlang)",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/cowboy.md",
+      "tags": [
+        "open-source",
+        "http-framework",
+        "performance",
+        "runtime",
+        "embedded"
+      ],
+      "summary": "Small, fast Erlang/OTP HTTP server providing routing and dispatch to Erlang handlers for HTTP applications on the BEAM.",
+      "latest_stable": null,
+      "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -12199,6 +12510,25 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:devise",
+      "name": "Devise",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/devise.md",
+      "tags": [
+        "open-source",
+        "auth",
+        "security"
+      ],
+      "summary": "Flexible Ruby authentication solution for Rails providing registration, login, confirmation, recovery, remember-me, and OmniAuth-based strategies.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:devto",
       "name": "DEV Community (dev.to)",
       "kind": "cloud_service",
@@ -12829,6 +13159,28 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:dropwizard",
+      "name": "Dropwizard",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/dropwizard.md",
+      "tags": [
+        "open-source",
+        "java",
+        "http-framework",
+        "api-first",
+        "performance",
+        "self-hosted"
+      ],
+      "summary": "Java framework for ops-friendly, high-performance RESTful web services, bundling Jetty, Jersey, Jackson, configuration, metrics, and health checks.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -15649,6 +16001,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:gcloud",
+      "name": "Google Cloud CLI (gcloud)",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/gcloud.md",
+      "tags": [
+        "cli-first",
+        "terminal",
+        "ci-cd",
+        "cross-platform",
+        "api-first"
+      ],
+      "summary": "Official Google Cloud command-line interface (gcloud) for managing Google Cloud resources, authentication, and workloads from terminals and CI.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:gcp",
       "name": "Google Cloud Platform",
       "kind": "cloud_service",
@@ -15682,6 +16055,26 @@
         "cli-first"
       ],
       "summary": "Google Cloud managed service storing API keys, passwords, certificates, and other sensitive data with automatic encryption, IAM-scoped access, versioning, replication, and audit logging for applications and workloads.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:gcs",
+      "name": "Google Cloud Storage",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/gcs.md",
+      "tags": [
+        "managed-saas",
+        "object-storage",
+        "api-first",
+        "distributed-systems"
+      ],
+      "summary": "Google Cloud object storage for durable buckets with storage classes, lifecycle policies and REST APIs, accessed through gcloud, client libraries and signed URLs.",
       "latest_stable": null,
       "license_spdx": null,
       "software_status": "active",
@@ -16263,6 +16656,26 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:gke",
+      "name": "Google Kubernetes Engine",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "containers-orchestration",
+      "path": "knowledge/resources/infrastructure-ops/containers-orchestration/gke.md",
+      "tags": [
+        "managed-saas",
+        "kubernetes",
+        "containers",
+        "api-first"
+      ],
+      "summary": "Google Cloud managed Kubernetes service operating container workloads on Google-managed control planes in Standard or Autopilot mode via gcloud and Kubernetes APIs.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -16854,6 +17267,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:grape",
+      "name": "Grape",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/grape.md",
+      "tags": [
+        "open-source",
+        "http-framework",
+        "api-first",
+        "routing",
+        "extensible"
+      ],
+      "summary": "Ruby library (Rack) for building REST-like APIs with a DSL for routing, parameter validation, versioning, and content negotiation.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:graphql",
       "name": "GraphQL",
       "kind": "engineering_resource",
@@ -17259,6 +17693,26 @@
       "summary": "Python library for adding structured validation and guardrails to LLM outputs, with reusable validators for format, PII, and content checks.",
       "latest_stable": null,
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:guava",
+      "name": "Guava (Google Core Libraries for Java)",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/guava.md",
+      "tags": [
+        "open-source",
+        "java",
+        "cross-platform",
+        "embedded"
+      ],
+      "summary": "Google core libraries for Java providing collections, caching, primitives utilities, concurrency helpers, strings, I/O, and functional-style utilities beyond the JDK.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -19134,6 +19588,25 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:jackson",
+      "name": "Jackson (Java JSON)",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/jackson.md",
+      "tags": [
+        "open-source",
+        "java",
+        "cross-platform"
+      ],
+      "summary": "Java JSON library providing streaming parsing, tree model, and data binding from JSON to POJOs and back through ObjectMapper and reusable modules.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:jaeger",
       "name": "Jaeger",
       "kind": "developer_tool",
@@ -19444,6 +19917,25 @@
       "summary": "AndroidX declarative UI toolkit for native Android apps, building interfaces from Kotlin composable functions with state, theming, and previews.",
       "latest_stable": null,
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:joi",
+      "name": "Joi",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/joi.md",
+      "tags": [
+        "open-source",
+        "javascript",
+        "typed"
+      ],
+      "summary": "JavaScript data validation library using a schema description language with coercion, alternatives, and detailed error reporting for objects and other values.",
+      "latest_stable": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -21988,6 +22480,25 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:logrus",
+      "name": "Logrus",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/logrus.md",
+      "tags": [
+        "open-source",
+        "go",
+        "observability"
+      ],
+      "summary": "Structured logging library for Go providing leveled loggers, formatters, and hooks; upstream v1 is maintenance-oriented, so check support before new adoption.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "maintenance",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:logseq",
       "name": "Logseq",
       "kind": "developer_tool",
@@ -22906,6 +23417,25 @@
       "summary": "Open-source Node.js SFU library for WebRTC media routing giving applications control over producers, consumers, transports, and simulcast or SVC layers.",
       "latest_stable": null,
       "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mediatr",
+      "name": "MediatR",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/mediatr.md",
+      "tags": [
+        "typed",
+        "messaging",
+        "workflows"
+      ],
+      "summary": "In-process .NET mediator library dispatching commands, queries, notifications, and events to handlers, commonly paired with CQRS-style application layers.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -25237,6 +25767,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:notion",
+      "name": "Notion",
+      "kind": "cloud_service",
+      "primary_category": "developer-tools",
+      "subcategory": "docs-authoring",
+      "path": "knowledge/resources/developer-tools/docs-authoring/notion.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "api-first",
+        "documentation"
+      ],
+      "summary": "Hosted all-in-one workspace for docs, notes, wikis and project pages, with block-based pages, databases and a developer API for programmatic access.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:novita",
       "name": "Novita AI",
       "kind": "cloud_service",
@@ -27217,6 +27767,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:padrino",
+      "name": "Padrino",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/padrino.md",
+      "tags": [
+        "open-source",
+        "http-framework",
+        "routing",
+        "api-first",
+        "extensible"
+      ],
+      "summary": "Full-stack Ruby web framework built on Sinatra and Rack, adding modular structure, named routes, helpers, mailers, and generators to Sinatra apps.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:pagefind",
       "name": "Pagefind",
       "kind": "database_engine",
@@ -28159,6 +28730,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:pino",
+      "name": "Pino",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/pino.md",
+      "tags": [
+        "open-source",
+        "javascript",
+        "nodejs",
+        "observability",
+        "performance"
+      ],
+      "summary": "Very fast JSON logger for Node.js writing structured logs as JSON lines with child loggers, redaction, pretty printing via transports, and low overhead.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:pinot",
       "name": "Apache Pinot",
       "kind": "database_engine",
@@ -28618,6 +29210,24 @@
       "summary": "Fast dataframe library in Rust with Python bindings applying lazy query plans and Arrow memory format to large in-memory datasets.",
       "latest_stable": null,
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:polly",
+      "name": "Polly",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/polly.md",
+      "tags": [
+        "open-source",
+        "distributed-systems"
+      ],
+      "summary": ".NET resilience library expressing retry, circuit breaker, timeout, bulkhead, and fallback policies around transient-fault-prone operations.",
+      "latest_stable": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -32104,6 +32714,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:sanic",
+      "name": "Sanic",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/sanic.md",
+      "tags": [
+        "open-source",
+        "python",
+        "http-framework",
+        "api-first",
+        "performance"
+      ],
+      "summary": "Python async web framework built on asyncio with async handlers, routing, and middleware for fast HTTP APIs and microservices.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:sanity",
       "name": "Sanity",
       "kind": "cloud_service",
@@ -32825,6 +33456,46 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:serde",
+      "name": "Serde",
+      "kind": "library",
+      "primary_category": "foundations",
+      "subcategory": "compilers-toolchains",
+      "path": "knowledge/resources/foundations/compilers-toolchains/serde.md",
+      "tags": [
+        "open-source",
+        "rust",
+        "typed",
+        "systems-programming",
+        "cross-platform",
+        "performance"
+      ],
+      "summary": "Rust framework for efficiently serializing and deserializing data structures generically across data formats, via Serialize and Deserialize traits and derive macros.",
+      "latest_stable": null,
+      "license_spdx": "MIT OR Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:serilog",
+      "name": "Serilog",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/serilog.md",
+      "tags": [
+        "open-source",
+        "observability"
+      ],
+      "summary": "Structured logging library for .NET providing context-rich events, enrichment, and pluggable sinks for files, consoles, and remote collectors.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -34806,6 +35477,27 @@
       "summary": "Enterprise knowledge graph platform storing RDF data with SPARQL querying, virtual graphs over relational sources, and governed access.",
       "latest_stable": null,
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:starlette",
+      "name": "Starlette",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/starlette.md",
+      "tags": [
+        "open-source",
+        "python",
+        "http-framework",
+        "api-first",
+        "routing"
+      ],
+      "summary": "Lightweight Python ASGI framework providing routing, middleware, and request/response utilities for building async web applications and APIs.",
+      "latest_stable": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -37329,6 +38021,29 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:tracing",
+      "name": "tracing",
+      "kind": "library",
+      "primary_category": "foundations",
+      "subcategory": "compilers-toolchains",
+      "path": "knowledge/resources/foundations/compilers-toolchains/tracing.md",
+      "tags": [
+        "open-source",
+        "rust",
+        "observability",
+        "debugging",
+        "systems-programming",
+        "cross-platform",
+        "performance"
+      ],
+      "summary": "Rust framework for instrumenting programs to collect structured, event-based diagnostic information through spans and events, without requiring the Tokio runtime.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:traefik",
       "name": "Traefik Proxy",
       "kind": "developer_tool",
@@ -38794,6 +39509,25 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:viper",
+      "name": "Viper (Go config)",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/viper.md",
+      "tags": [
+        "open-source",
+        "go",
+        "yaml"
+      ],
+      "summary": "Go configuration library that reads settings from files, environment variables, flags, and remote stores with overrides and typed unmarshalling into structs.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:visual-basic",
       "name": "Visual Basic",
       "kind": "language",
@@ -39833,6 +40567,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:winston",
+      "name": "Winston",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/winston.md",
+      "tags": [
+        "open-source",
+        "javascript",
+        "nodejs",
+        "observability"
+      ],
+      "summary": "Universal logging library for Node.js providing levels, formats, child loggers, and multiple transports including console, file, and HTTP streams.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:wireguard",
       "name": "WireGuard",
       "kind": "developer_tool",
@@ -40484,6 +41238,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:yup",
+      "name": "Yup",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/yup.md",
+      "tags": [
+        "open-source",
+        "javascript",
+        "typescript",
+        "typed"
+      ],
+      "summary": "JavaScript schema builder for parsing and validating values with chained string, number, boolean, date, array, and object schemas.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:z3",
       "name": "Z3",
       "kind": "developer_tool",
@@ -40496,6 +41270,26 @@
         "open-source"
       ],
       "summary": "SMT solver from Microsoft Research deciding satisfiability of logical formulas over arithmetic, arrays, bit-vectors, and datatypes for verification tools.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:zap-go",
+      "name": "Zap (Uber Go logger)",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/zap-go.md",
+      "tags": [
+        "open-source",
+        "go",
+        "observability",
+        "performance"
+      ],
+      "summary": "Blazing-fast structured logging library for Go by Uber, providing leveled, sampled, and JSON-capable loggers with low allocation overhead.",
       "latest_stable": null,
       "license_spdx": "MIT",
       "software_status": "active",

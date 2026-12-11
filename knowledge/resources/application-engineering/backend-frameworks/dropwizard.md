@@ -1,0 +1,123 @@
+---
+schema_version: "2.0.0"
+id: "tech:dropwizard"
+record_revision: 1
+kind: "framework"
+name: "Dropwizard"
+aliases: ["Dropwizard Java", "Dropwizard Framework"]
+summary: "Java framework for ops-friendly, high-performance RESTful web services, bundling Jetty, Jersey, Jackson, configuration, metrics, and health checks."
+primary_category: "application-engineering"
+subcategory: "backend-frameworks"
+tags: ["open-source", "java", "http-framework", "api-first", "performance", "self-hosted"]
+maintainer: {name: "Dropwizard Team", type: "community", url: "https://www.dropwizard.io"}
+external_ids: {github_repo: "dropwizard/dropwizard"}
+links: {official_site: "https://www.dropwizard.io", documentation: "https://www.dropwizard.io/en/latest/", repository: "https://github.com/dropwizard/dropwizard", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: "Apache-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "Apache-2.0 licensed open-source project."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["Java"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Dropwizard is a Java application framework you build and run as a service on a JDK you operate; it bundles an embedded Jetty server."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You build a Java REST/HTTP service and want configuration, logging, metrics, health checks, and an embedded server assembled for you.", evidence_ids: ["ev-002"]}
+    - {statement: "You prefer explicit Jersey resources and a YAML-driven application over annotation-heavy starter frameworks.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You need a full enterprise platform with DI container, transactions, and starters in Spring Boot style rather than a slim assembled stack.", evidence_ids: ["ev-002"]}
+    - {statement: "Your stack is not Java/JVM and a Java service would be an extra runtime to operate.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Dropwizard reduces assembly work for Java HTTP services, traded against a narrower ecosystem and conventions than larger JVM frameworks.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:java", relation: "requires", status: "verified", conditions: "Dropwizard applications are Java/JVM applications built with Maven or Gradle.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:spring-boot", relation: "alternative_to", status: "conditional", conditions: "Spring Boot is the broader JVM application framework; Dropwizard is a slimmer assembled HTTP service stack.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:vertx", relation: "alternative_to", status: "conditional", conditions: "Vert.x is a reactive JVM toolkit; Dropwizard uses a conventional servlet/Jersey model.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "Maven"
+  openssf_scorecard: null
+  permissions_required: ["network_socket"]
+  trust_notes: "Keep Dropwizard and transitive dependencies patched, validate configuration and request inputs, expose admin endpoints deliberately, and scan dependencies."
+evidence:
+  - {id: "ev-001", claim: "Dropwizard is distributed under the Apache License 2.0 in the dropwizard/dropwizard repository LICENSE file.", source_url: "https://github.com/dropwizard/dropwizard/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Dropwizard site presents Dropwizard as a Java framework for developing ops-friendly, high-performance, RESTful web services.", source_url: "https://www.dropwizard.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable Dropwizard version was not verified in this revision; check the official Dropwizard releases."
+  - "Exact JDK version floor and Jetty pairing for the adopted Dropwizard line were not pinned in this revision."
+spec:
+  domain: "http_api_rest_services"
+  primary_languages: ["Java"]
+  rendering_or_execution_model: "Jersey REST resources on embedded Jetty with YAML configuration, metrics, and health checks"
+  install_command: "Add io.dropwizard:dropwizard-core via Maven or Gradle (see body)"
+  routing_model: "annotation_resource_routing"
+  deployment_targets: ["jvm", "docker", "cloud", "kubernetes"]
+  built_in_capabilities: ["embedded_jetty", "jersey_rest", "configuration", "metrics", "health_checks", "logging"]
+  starter_cli: null
+---
+
+# Dropwizard
+## Overview
+Dropwizard is a Java framework for building RESTful web services.
+It assembles mature libraries — embedded Jetty, Jersey, Jackson, configuration handling, logging, metrics, and health checks — into a conventional application you run and operate yourself.
+## When to use
+- Java HTTP services needing an embedded server, configuration, metrics, and health endpoints out of the box.
+- Teams wanting explicit Jersey resources and YAML configuration over a large starter ecosystem.
+## When to avoid
+- Products needing Spring-style DI, transactions, data starters, and a broad plugin ecosystem by default.
+- Non-Java stacks where adding a JVM service is extra operational surface.
+## Installation and setup
+Add Dropwizard and run your application class with a configuration file:
+
+```bash
+# Maven (pom.xml): io.dropwizard:dropwizard-core [pin a current version]
+java -jar my-app.jar server config.yml
+```
+## Configuration and usage
+A minimal Jersey resource; wire it in your `Application.run` method:
+
+```java
+@Path("/health")
+@Produces(MediaType.APPLICATION_JSON)
+public class HealthResource {
+    @GET
+    public Map<String, Boolean> health() {
+        return Map.of("ok", true);
+    }
+}
+```
+Register the resource and configuration in the application before starting the server.
+## Limitations and trade-offs
+- Ecosystem, integrations, and conventions are narrower than Spring Boot.
+- Thread-per-request servlet handling differs from reactive/non-blocking stacks.
+- Bundled library upgrades arrive as Dropwizard releases; pin and test the whole stack together.
+## Security and trust
+- Patch Dropwizard and transitive dependencies, validate inputs, and restrict admin/metrics endpoints.
+- Keep configuration secrets out of committed YAML; supply them via the environment.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official documentation).
+## Version notes
+- Pin dropwizard-core and its bundled Jetty/Jersey/Jackson versions together via the Dropwizard bill of materials/releases.
+- Exact latest-stable versions are in Unknowns; check official releases and the JDK floor before adopting a line.
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Dropwizard is distributed under the Apache License 2.0 in the dropwizard/dropwizard repository LICENSE file. | https://github.com/dropwizard/dropwizard/blob/master/LICENSE | 2026-12-11 |
+| `ev-002` | Official Dropwizard site presents Dropwizard as a Java framework for developing ops-friendly, high-performance, RESTful web services. | https://www.dropwizard.io/ | 2026-12-11 |
+
+**Unknowns:** Exact latest stable Dropwizard version was not verified in this revision; check the official Dropwizard releases. Exact JDK version floor and Jetty pairing for the adopted Dropwizard line were not pinned in this revision.

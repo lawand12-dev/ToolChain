@@ -1,0 +1,128 @@
+---
+schema_version: "2.0.0"
+id: "tech:winston"
+record_revision: 1
+kind: "library"
+name: "Winston"
+aliases: ["winston"]
+summary: "Universal logging library for Node.js providing levels, formats, child loggers, and multiple transports including console, file, and HTTP streams."
+primary_category: "application-engineering"
+subcategory: "backend-frameworks"
+tags: ["open-source", "javascript", "nodejs", "observability"]
+maintainer: {name: "Winston contributors (Charlie Robbins)", type: "community", url: "https://github.com/winstonjs/winston"}
+external_ids: {npm_package: "winston", purl: "pkg:npm/winston", github_repo: "winstonjs/winston"}
+links: {official_site: null, documentation: null, repository: "https://github.com/winstonjs/winston", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "MIT-licensed open-source project."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["JavaScript"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: null
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need a configurable Node.js logger with levels, formats, and transports writing to console, files, or streams.", evidence_ids: ["ev-002"]}
+    - {statement: "You maintain services already built around Winston formats and transports and need consistent structured output.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You need the lowest-overhead JSON logging per request on a hot Node.js service (Pino territory).", evidence_ids: ["ev-002"]}
+    - {statement: "Your platform already ships structured platform logging and a bespoke logger only duplicates it.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Winston is flexible and transport-rich, traded against more moving parts (formats, transports, streams) than a minimal JSON logger.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:nodejs", relation: "works_with", status: "verified", conditions: "Winston is a Node.js logging library; applications create loggers and emit levelled messages through transports.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:typescript", relation: "works_with", status: "conditional", conditions: "TypeScript Node.js projects consume the type definitions Winston ships alongside the JavaScript runtime.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["filesystem_write"]
+  trust_notes: "Winston runs in-process and may write files or streams; never log secrets or tokens, redact sensitive fields in formats, and bound file transports against disk-fill."
+evidence:
+  - {id: "ev-001", claim: "Winston is distributed under the MIT License in the winstonjs/winston repository LICENSE file on GitHub.", source_url: "https://github.com/winstonjs/winston/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official winston README describes Winston as a simple and universal logging library with support for multiple transports.", source_url: "https://github.com/winstonjs/winston#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable patch version was not verified in this revision; check the official Winston releases."
+  - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."
+spec:
+  package_ecosystem: "npm"
+  package_name: "winston"
+  install_command: "npm install winston"
+  module_formats: ["cjs"]
+  typescript_types: "bundled"
+---
+
+# Winston
+
+## Overview
+Winston is a universal logging library for Node.js. It provides named levels, its own format pipeline (JSON, printf, splat, timestamp, errors), child loggers, and transports that write logs to the console, files, or arbitrary streams, so one logger can fan structured output to several destinations.
+
+## When to use
+- Node.js services needing configurable levels, formats, and multiple log transports.
+- Existing codebases already built around Winston formats and transports.
+
+## When to avoid
+- Hot paths needing minimal-overhead JSON logging per request (Pino).
+- Platforms where platform-native structured logging already covers the need.
+
+## Installation and setup
+```bash
+npm install winston
+```
+
+## Configuration and usage
+```javascript
+const winston = require("winston");
+
+const logger = winston.createLogger({
+  level: "info",
+  format: winston.format.combine(
+    winston.format.timestamp(),
+    winston.format.errors({ stack: true }),
+    winston.format.json(),
+  ),
+  transports: [new winston.transports.Console()],
+});
+
+logger.info("user created", { userId: 42 });
+```
+
+Add `winston.transports.File` (with rotation handled externally) or custom transports per environment.
+
+## Limitations and trade-offs
+- Winston is flexible and transport-rich, traded against more moving parts than a minimal logger.
+- File transports need rotation and retention controls outside the library.
+- Per-call overhead exceeds Pino on very hot logging paths.
+
+## Security and trust
+- Winston runs in-process and may write files or streams; never log secrets, tokens, or raw credentials.
+- Redact sensitive fields in formats before emission, and bound file transports against disk-fill.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official documentation).
+
+## Version notes
+- Winston 3.x is the current major line; check release notes for transport and format changes.
+- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Winston is distributed under the MIT License in the winstonjs/winston repository LICENSE file on GitHub. | https://github.com/winstonjs/winston/blob/master/LICENSE | 2026-12-11 |
+| `ev-002` | Official winston README describes Winston as a simple and universal logging library with support for multiple transports. | https://github.com/winstonjs/winston#readme | 2026-12-11 |
+
+**Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Winston releases. Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels.

@@ -1430,6 +1430,171 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "flagship-cloud-services-stack",
+    "title": "Flagship Cloud Services Stack",
+    "collection_type": "use_case",
+    "summary": "Anchor services across clouds: Amazon S3, EC2, Lambda, and EKS on AWS; Google Cloud Storage and GKE on Google Cloud; Cloudflare Pages at the edge, driven by the three cloud CLIs.",
+    "problem_statement": "Teams mix hyperscaler primitives ad hoc and rediscover the same storage, compute, and CLI patterns per provider; a deliberate flagship-services baseline keeps migrations mechanical.",
+    "architecture_notes": "Object storage (S3/GCS) holds artifacts and data-lake tables; EC2/GKE run stateful or long-lived workloads; Lambda handles event-driven glue; EKS/GKE run container platforms; Cloudflare Pages serves static/global frontends. AWS CLI, gcloud, and Azure CLI provide the automation surface for all of it.",
+    "setup_order": [
+      "Standardize object storage with lifecycle rules and versioning from day one.",
+      "Prefer managed Kubernetes (EKS/GKE) over self-managed control planes.",
+      "Use Lambda only for event-shaped work; keep request-path logic in services you can test locally.",
+      "Script everything through the cloud CLIs in CI with scoped credentials."
+    ],
+    "tradeoffs": [
+      "Flagship primitives are portable in concept but not in API; abstraction layers leak provider semantics.",
+      "Lambda's speed of delivery trades against cold starts, timeouts, and local testability."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:amazon-s3",
+        "role": "AWS object storage for artifacts, data lakes, and static assets."
+      },
+      {
+        "id": "tech:amazon-ec2",
+        "role": "AWS virtual servers for stateful and legacy workloads."
+      },
+      {
+        "id": "tech:aws-lambda",
+        "role": "AWS event-driven serverless functions."
+      },
+      {
+        "id": "tech:amazon-eks",
+        "role": "Managed Kubernetes control plane on AWS."
+      },
+      {
+        "id": "tech:gcs",
+        "role": "Google Cloud object storage counterpart to S3."
+      },
+      {
+        "id": "tech:gke",
+        "role": "Google managed Kubernetes offering."
+      },
+      {
+        "id": "tech:cloudflare-pages",
+        "role": "Global static hosting and frontend deployment on Cloudflare."
+      },
+      {
+        "id": "tech:aws-cli",
+        "role": "AWS command-line automation surface."
+      },
+      {
+        "id": "tech:gcloud",
+        "role": "Google Cloud command-line automation surface."
+      },
+      {
+        "id": "tech:azure-cli",
+        "role": "Azure command-line automation surface."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:amazon-s3",
+        "role": "AWS object storage for artifacts, data lakes, and static assets.",
+        "name": "Amazon S3",
+        "kind": "cloud_service",
+        "summary": "Amazon Web Services object storage for storing and retrieving data at any scale, with S3 APIs, storage classes, versioning, lifecycle rules and event notifications.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/amazon-s3.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:amazon-ec2",
+        "role": "AWS virtual servers for stateful and legacy workloads.",
+        "name": "Amazon EC2",
+        "kind": "cloud_service",
+        "summary": "Amazon Web Services virtual servers (instances) with configurable instance types, AMIs, block storage and networking for running applications under your own OS-level control.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/amazon-ec2.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aws-lambda",
+        "role": "AWS event-driven serverless functions.",
+        "name": "AWS Lambda",
+        "kind": "cloud_service",
+        "summary": "AWS serverless compute service that runs event-driven functions in response to triggers without provisioning servers, scaling automatically with each invocation.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/aws-lambda.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:amazon-eks",
+        "role": "Managed Kubernetes control plane on AWS.",
+        "name": "Amazon EKS",
+        "kind": "cloud_service",
+        "summary": "Amazon Web Services managed Kubernetes control plane for running container workloads on AWS, with managed node groups, Fargate profiles and IAM integration.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/amazon-eks.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gcs",
+        "role": "Google Cloud object storage counterpart to S3.",
+        "name": "Google Cloud Storage",
+        "kind": "cloud_service",
+        "summary": "Google Cloud object storage for durable buckets with storage classes, lifecycle policies and REST APIs, accessed through gcloud, client libraries and signed URLs.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/gcs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gke",
+        "role": "Google managed Kubernetes offering.",
+        "name": "Google Kubernetes Engine",
+        "kind": "cloud_service",
+        "summary": "Google Cloud managed Kubernetes service operating container workloads on Google-managed control planes in Standard or Autopilot mode via gcloud and Kubernetes APIs.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/gke.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cloudflare-pages",
+        "role": "Global static hosting and frontend deployment on Cloudflare.",
+        "name": "Cloudflare Pages",
+        "kind": "cloud_service",
+        "summary": "Hosted platform for deploying static sites and front-end applications from Git, with automatic preview deployments, custom domains and delivery on Cloudflare's network.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/cloudflare-pages.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aws-cli",
+        "role": "AWS command-line automation surface.",
+        "name": "AWS CLI",
+        "kind": "developer_tool",
+        "summary": "Official Amazon command-line interface for managing AWS services, credentials, and API calls from terminals, scripts, and CI pipelines.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/aws-cli.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gcloud",
+        "role": "Google Cloud command-line automation surface.",
+        "name": "Google Cloud CLI (gcloud)",
+        "kind": "developer_tool",
+        "summary": "Official Google Cloud command-line interface (gcloud) for managing Google Cloud resources, authentication, and workloads from terminals and CI.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/gcloud.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:azure-cli",
+        "role": "Azure command-line automation surface.",
+        "name": "Azure CLI",
+        "kind": "developer_tool",
+        "summary": "Official Microsoft command-line interface for managing Azure resources, subscriptions, and deployments from terminals, scripts, and CI pipelines.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/azure-cli.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "frontend-visualization-and-editors",
     "title": "Frontend Visualization and Editors Kit",
     "collection_type": "use_case",

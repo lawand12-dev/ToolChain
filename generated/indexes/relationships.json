@@ -959,6 +959,16 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:notion",
+        "target_id": "mcp:notion",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "The MCP server record (mcp:notion) exposes this workspace to agents; this record is the hosted Notion product itself.",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
   },
@@ -2632,6 +2642,29 @@
     "outgoing": [],
     "incoming": []
   },
+  "resource:coco": {
+    "outgoing": [
+      {
+        "target_id": "resource:imagenet",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "COCO covers detection, segmentation and captions; ImageNet covers large-scale classification only.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PyTorch detection training consumes the COCO JSON annotations and image trees downloaded from the official site.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "resource:codewars": {
     "outgoing": [
       {
@@ -3684,7 +3717,28 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "resource:coco",
+        "target_id": "resource:imagenet",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "COCO covers detection, segmentation and captions; ImageNet covers large-scale classification only.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "resource:open-images",
+        "target_id": "resource:imagenet",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Use Open Images when detection or segmentation annotations matter; ImageNet remains the classification-only yardstick.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "resource:in-toto": {
     "outgoing": [
@@ -4751,6 +4805,29 @@
         "target_version_range": null,
         "conditions": "Services ship with distributed tracing instrumentation used to demo observability patterns end to end.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "resource:open-images": {
+    "outgoing": [
+      {
+        "target_id": "resource:imagenet",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Use Open Images when detection or segmentation annotations matter; ImageNet remains the classification-only yardstick.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PyTorch loaders can consume the downloaded image tree together with the official CSV annotation files you convert locally.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -6155,6 +6232,20 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "resource:wmt": {
+    "outgoing": [
+      {
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PyTorch-based MT training consumes the downloaded parallel text files; scoring is done separately with a pinned metric tool.",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -7837,6 +7928,29 @@
       }
     ]
   },
+  "tech:aiohttp": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "aiohttp applications and clients are Python asyncio programs installed from PyPI.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:fastapi",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "FastAPI is a higher-level ASGI API framework; aiohttp is the asyncio client/server library instead of an ASGI framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:airbyte": {
     "outgoing": [
       {
@@ -7934,6 +8048,38 @@
         ]
       }
     ]
+  },
+  "tech:ajv": {
+    "outgoing": [
+      {
+        "target_id": "tech:zod",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both validate runtime values; Ajv consumes standard JSON Schema documents, Zod declares TypeScript-first schemas with inferred types.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript projects consume Ajv with its bundled types when compiling JSON Schema validators.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Ajv is an npm library used in Node.js services and browsers to validate payloads against JSON Schema.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:akamai": {
     "outgoing": [
@@ -8325,6 +8471,75 @@
         ]
       }
     ]
+  },
+  "tech:amazon-ec2": {
+    "outgoing": [
+      {
+        "target_id": "tech:terraform",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "conditions": "Terraform provisions EC2 instances, security groups and IAM profiles declaratively against the AWS provider.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Docker Engine commonly runs container workloads on EC2 instances provisioned with user data or AMIs.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:amazon-eks": {
+    "outgoing": [
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "EKS runs upstream Kubernetes; clusters expose the standard Kubernetes API with AWS-managed control-plane components.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Container images built for OCI runtimes run on EKS node groups regardless of where they were built.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:amazon-s3": {
+    "outgoing": [
+      {
+        "target_id": "tech:cloudflare-r2",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both expose S3-compatible object APIs; R2 pairs with Cloudflare networking, S3 pairs with the wider AWS service set.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:aws",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "S3 is an AWS service integrated with IAM, Lambda triggers, CloudFront and the AWS SDKs and CLI.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:amplitude": {
     "outgoing": [
@@ -8863,6 +9078,33 @@
         "relation": "alternative_to",
         "conditions": "Both build documentation sites; Antora is multi-repo and versioned, mdBook is a single linear Markdown book.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:anyhow": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "anyhow builds on std::error::Error and the ? operator in Rust functions returning anyhow::Result.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tokio",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Async Rust applications such as Tokio services commonly return anyhow::Result from main and fallible helpers so errors from many crates propagate with ?.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -10001,6 +10243,16 @@
         ]
       },
       {
+        "source_id": "tech:mediatr",
+        "target_id": "tech:aspnet-core",
+        "relation": "works_with",
+        "conditions": "MediatR handlers are commonly registered in ASP.NET Core dependency injection and invoked from controllers or endpoints.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:orchardcore",
         "target_id": "tech:aspnet-core",
         "relation": "works_with",
@@ -10016,6 +10268,26 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "ASP.NET Core builds stateless HTTP services; Orleans builds clustered stateful grain applications, often hosted together.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:polly",
+        "target_id": "tech:aspnet-core",
+        "relation": "works_with",
+        "conditions": "Polly pipelines commonly wrap outbound HTTP and service calls made from ASP.NET Core applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:serilog",
+        "target_id": "tech:aspnet-core",
+        "relation": "works_with",
+        "conditions": "Serilog integrates with ASP.NET Core hosting/logging so web requests log structured events with request context.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -11203,6 +11475,16 @@
         ]
       },
       {
+        "source_id": "tech:amazon-s3",
+        "target_id": "tech:aws",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "S3 is an AWS service integrated with IAM, Lambda triggers, CloudFront and the AWS SDKs and CLI.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:aqua-security",
         "target_id": "tech:aws",
         "relation": "works_with",
@@ -11227,6 +11509,17 @@
         ]
       },
       {
+        "source_id": "tech:aws-cli",
+        "target_id": "tech:aws",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "The AWS CLI is the official terminal client for Amazon Web Services APIs and resources.",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:aws-kms",
         "target_id": "tech:aws",
         "relation": "works_with",
@@ -11236,6 +11529,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:aws-lambda",
+        "target_id": "tech:aws",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Lambda integrates with IAM roles and triggers from S3, SQS, API Gateway and other AWS services.",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -11448,6 +11751,21 @@
       }
     ]
   },
+  "tech:aws-cli": {
+    "outgoing": [
+      {
+        "target_id": "tech:aws",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "The AWS CLI is the official terminal client for Amazon Web Services APIs and resources.",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:aws-kms": {
     "outgoing": [
       {
@@ -11470,6 +11788,29 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:aws-lambda": {
+    "outgoing": [
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both run short functions without servers; Lambda is regional AWS-native, Workers is globally distributed at the edge.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:aws",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Lambda integrates with IAM roles and triggers from S3, SQS, API Gateway and other AWS services.",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -11902,6 +12243,17 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:azure-cli",
+        "target_id": "tech:azure",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "The Azure CLI (az) is Microsoft's official terminal client for Azure resources.",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:azure-keyvault",
         "target_id": "tech:azure",
         "relation": "works_with",
@@ -11955,6 +12307,21 @@
         "status": "conditional",
         "conditions": "Both are managed-style caches in common comparisons; Azure Cache offers rich Redis data structures while Memcached is a simpler network cache daemon.",
         "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:azure-cli": {
+    "outgoing": [
+      {
+        "target_id": "tech:azure",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "The Azure CLI (az) is Microsoft's official terminal client for Azure resources.",
+        "evidence_ids": [
+          "ev-001",
           "ev-002"
         ]
       }
@@ -12318,6 +12685,38 @@
         "target_version_range": null,
         "conditions": "Ruff's S rule set mirrors Bandit checks; standalone Bandit offers profiles and baselines.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:bandit-server": {
+    "outgoing": [
+      {
+        "target_id": "tech:elixir",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Bandit is a pure Elixir/Hex library for Mix projects on the Erlang VM.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:plug",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Bandit serves Plug applications and offers complete Plug/WebSock API support.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:phoenix",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Bandit is the default HTTP server for Phoenix since framework release 1.7.11.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -15671,6 +16070,18 @@
         ]
       },
       {
+        "source_id": "tech:serde",
+        "target_id": "tech:cargo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Serde is added to a Cargo project as the serde crate, with the derive feature enabled in Cargo.toml.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:stack",
         "target_id": "tech:cargo",
         "relation": "alternative_to",
@@ -18166,6 +18577,29 @@
     ],
     "incoming": []
   },
+  "tech:cloudflare-pages": {
+    "outgoing": [
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Pages Functions run on the Workers runtime, so bindings and Web Standards APIs follow Workers semantics.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:vercel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both host front-end deployments from Git; Pages pairs tightly with Cloudflare Workers, R2 and D1 bindings.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:cloudflare-r2": {
     "outgoing": [
       {
@@ -18203,7 +18637,28 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:amazon-s3",
+        "target_id": "tech:cloudflare-r2",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both expose S3-compatible object APIs; R2 pairs with Cloudflare networking, S3 pairs with the wider AWS service set.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:gcs",
+        "target_id": "tech:cloudflare-r2",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are managed object stores; R2 exposes an S3-compatible API, GCS uses Google Cloud APIs and IAM.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:cloudflare-sandbox": {
     "outgoing": [
@@ -18279,6 +18734,26 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:aws-lambda",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both run short functions without servers; Lambda is regional AWS-native, Workers is globally distributed at the edge.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:cloudflare-pages",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Pages Functions run on the Workers runtime, so bindings and Web Standards APIs follow Workers semantics.",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -19858,7 +20333,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:notion",
+        "target_id": "tech:confluence",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are hosted team wiki and documentation workspaces; Notion emphasises docs plus databases in one model.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:confluent": {
     "outgoing": [
@@ -20688,6 +21174,38 @@
         ]
       }
     ]
+  },
+  "tech:cowboy": {
+    "outgoing": [
+      {
+        "target_id": "tech:erlang",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Cowboy is an Erlang/OTP HTTP server used in BEAM applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:elixir",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Elixir Plug/Phoenix applications can serve through Cowboy via the Plug.Cowboy adapter.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:phoenix",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Phoenix applications on Plug can use Cowboy as their HTTP server via its adapter.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:cpp": {
     "outgoing": [
@@ -23514,6 +24032,39 @@
     ],
     "incoming": []
   },
+  "tech:devise": {
+    "outgoing": [
+      {
+        "target_id": "tech:ruby-on-rails",
+        "relation": "requires",
+        "conditions": "Devise is a Rails authentication solution; generated installers, models, and controllers target Rails applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "conditions": "Devise is a Ruby gem distributed through RubyGems and run with a Ruby runtime.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:passportjs",
+        "relation": "alternative_to",
+        "conditions": "Both are self-hosted auth libraries; Devise is Rails/Ruby with built-in user flows, Passport.js is Node.js/Express strategy middleware.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:devto": {
     "outgoing": [
       {
@@ -24036,6 +24587,26 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:amazon-ec2",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Docker Engine commonly runs container workloads on EC2 instances provisioned with user data or AMIs.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:amazon-eks",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Container images built for OCI runtimes run on EKS node groups regardless of where they were built.",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -25760,6 +26331,16 @@
         ]
       },
       {
+        "source_id": "tech:mediatr",
+        "target_id": "tech:dotnet-runtime",
+        "relation": "requires",
+        "conditions": "MediatR is a .NET library distributed via NuGet and referenced from .NET applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:mono",
         "target_id": "tech:dotnet-runtime",
         "relation": "alternative_to",
@@ -25804,6 +26385,16 @@
         ]
       },
       {
+        "source_id": "tech:polly",
+        "target_id": "tech:dotnet-runtime",
+        "relation": "requires",
+        "conditions": "Polly is a .NET library distributed via NuGet and referenced from .NET applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:powershell",
         "target_id": "tech:dotnet-runtime",
         "relation": "works_with",
@@ -25811,6 +26402,16 @@
         "target_version_range": null,
         "conditions": "PowerShell 7 runs on .NET and automates .NET types and assemblies.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:serilog",
+        "target_id": "tech:dotnet-runtime",
+        "relation": "requires",
+        "conditions": "Serilog is a .NET library distributed via NuGet and referenced from .NET applications.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -26203,6 +26804,38 @@
         "target_version_range": null,
         "conditions": "The Kubernetes runner executes pipeline steps as pods, scaling runners with the cluster.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:dropwizard": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Dropwizard applications are Java/JVM applications built with Maven or Gradle.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot is the broader JVM application framework; Dropwizard is a slimmer assembled HTTP service stack.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vertx",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Vert.x is a reactive JVM toolkit; Dropwizard uses a conventional servlet/Jersey model.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -27792,6 +28425,26 @@
     "outgoing": [],
     "incoming": [
       {
+        "source_id": "tech:bandit-server",
+        "target_id": "tech:elixir",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Bandit is a pure Elixir/Hex library for Mix projects on the Erlang VM.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:cowboy",
+        "target_id": "tech:elixir",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Elixir Plug/Phoenix applications can serve through Cowboy via the Plug.Cowboy adapter.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:ecto",
         "target_id": "tech:elixir",
         "relation": "requires",
@@ -28284,6 +28937,16 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cowboy",
+        "target_id": "tech:erlang",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Cowboy is an Erlang/OTP HTTP server used in BEAM applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:pony",
         "target_id": "tech:erlang",
@@ -29539,6 +30202,16 @@
         ]
       },
       {
+        "source_id": "tech:aiohttp",
+        "target_id": "tech:fastapi",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "FastAPI is a higher-level ASGI API framework; aiohttp is the asyncio client/server library instead of an ASGI framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:bruno",
         "target_id": "tech:fastapi",
         "relation": "works_with",
@@ -29657,6 +30330,16 @@
         ]
       },
       {
+        "source_id": "tech:sanic",
+        "target_id": "tech:fastapi",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "FastAPI is an ASGI API framework with schema validation; Sanic is a decorator-driven asyncio framework instead.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:spring-boot",
         "target_id": "tech:fastapi",
         "relation": "alternative_to",
@@ -29686,6 +30369,16 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "SQLModel is designed by the FastAPI author to share models between FastAPI endpoints and SQLAlchemy tables.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:starlette",
+        "target_id": "tech:fastapi",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "FastAPI is a higher-level API framework in the same ASGI/Python space; Starlette is its lower-level foundation layer choice.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -29887,7 +30580,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:pino",
+        "target_id": "tech:fastify",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Fastify uses Pino as its bundled logger, so Fastify services typically configure Pino options and destinations.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:faust": {
     "outgoing": [
@@ -30583,11 +31287,31 @@
         ]
       },
       {
+        "source_id": "tech:sanic",
+        "target_id": "tech:flask",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Flask is the synchronous WSGI minimal framework in Python; Sanic is the async counterpart.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:sinatra",
         "target_id": "tech:flask",
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Flask is the analogous minimal framework in Python; Sinatra serves the same role in Ruby.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:starlette",
+        "target_id": "tech:flask",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Flask is the synchronous WSGI minimal framework in Python; Starlette is the ASGI counterpart.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -32227,6 +32951,21 @@
       }
     ]
   },
+  "tech:gcloud": {
+    "outgoing": [
+      {
+        "target_id": "tech:gcp",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "gcloud is the official command-line client for Google Cloud resources and APIs.",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:gcp": {
     "outgoing": [
       {
@@ -32243,6 +32982,17 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:gcloud",
+        "target_id": "tech:gcp",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "gcloud is the official command-line client for Google Cloud resources and APIs.",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:gcp-secret-manager",
         "target_id": "tech:gcp",
         "relation": "works_with",
@@ -32251,6 +33001,27 @@
         "conditions": "Secret Manager is a Google Cloud API accessed with Google IAM/service-account identities from GCP workloads via REST/gcloud/SDKs.",
         "status": "verified",
         "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:gcs",
+        "target_id": "tech:gcp",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "GCS is a Google Cloud service integrated with IAM, service accounts and gcloud/client libraries.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:gke",
+        "target_id": "tech:gcp",
+        "relation": "requires",
+        "status": "conditional",
+        "conditions": "GKE is a Google Cloud service operated within a GCP project/billing account through Google Cloud APIs and IAM.",
+        "evidence_ids": [
+          "ev-001",
           "ev-002"
         ]
       }
@@ -32276,6 +33047,29 @@
         "target_version_range": null,
         "conditions": "Managed GCP secrets alternative to self-hosted HashiCorp Vault for GCP-only teams preferring Google-operated storage over vault/cluster operations.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:gcs": {
+    "outgoing": [
+      {
+        "target_id": "tech:gcp",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "GCS is a Google Cloud service integrated with IAM, service accounts and gcloud/client libraries.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:cloudflare-r2",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are managed object stores; R2 exposes an S3-compatible API, GCS uses Google Cloud APIs and IAM.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -34205,6 +34999,48 @@
       }
     ]
   },
+  "tech:gke": {
+    "outgoing": [
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "GKE exposes standard Kubernetes APIs; workloads are deployed with kubectl/Helm manifests against GKE clusters.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:gcp",
+        "relation": "requires",
+        "status": "conditional",
+        "conditions": "GKE is a Google Cloud service operated within a GCP project/billing account through Google Cloud APIs and IAM.",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:terraform",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Terraform/OpenTofu provision GKE clusters and related Google Cloud resources through the Google provider.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:helm",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Helm charts deploy applications onto GKE clusters via the Kubernetes API after cluster access is configured.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:glab": {
     "outgoing": [
       {
@@ -34665,6 +35501,16 @@
         ]
       },
       {
+        "source_id": "tech:logrus",
+        "target_id": "tech:go",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Logrus is a Go module (github.com/sirupsen/logrus) and must be built with the Go toolchain.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:macaron",
         "target_id": "tech:go",
         "relation": "requires",
@@ -34828,6 +35674,16 @@
         ]
       },
       {
+        "source_id": "tech:viper",
+        "target_id": "tech:go",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Viper is a Go module (github.com/spf13/viper) and must be built with the Go toolchain.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:wails",
         "target_id": "tech:go",
         "relation": "works_with",
@@ -34835,6 +35691,16 @@
         "target_version_range": null,
         "conditions": "Wails applications are written in Go, with bound Go structs exposed to the frontend instead of IPC boilerplate.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:zap-go",
+        "target_id": "tech:go",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Zap is a Go module (go.uber.org/zap) and must be built with the Go toolchain.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -35920,6 +36786,38 @@
     ],
     "incoming": []
   },
+  "tech:grape": {
+    "outgoing": [
+      {
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Grape applications are Ruby/Rack applications installed with RubyGems/Bundler.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ruby-on-rails",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Grape APIs can be mounted alongside Rails and other Rack frameworks as Rack applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:sinatra",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Sinatra is a minimal Ruby web DSL; Grape is the API-focused DSL with declared params and versioning.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:graphql": {
     "outgoing": [
       {
@@ -36830,6 +37728,29 @@
         ]
       }
     ]
+  },
+  "tech:guava": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Guava is a Java library consumed as a Maven Central dependency in JVM applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:maven",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Guava is added to Maven (or Gradle) builds as the com.google.guava:guava dependency from Maven Central.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:guile": {
     "outgoing": [
@@ -38183,6 +39104,16 @@
         "target_version_range": null,
         "conditions": "Programmatic manifest-authoring alternative to Helm charts for teams preferring typed constructs and tests over Go-templated YAML.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:gke",
+        "target_id": "tech:helm",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Helm charts deploy applications onto GKE clusters via the Kubernetes API after cluster access is configured.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -40317,6 +41248,38 @@
     ],
     "incoming": []
   },
+  "tech:jackson": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Jackson is a Java library consumed as Maven Central dependencies (jackson-core, jackson-databind, jackson-annotations) in JVM applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Spring Boot uses Jackson as its default JSON converter; Jackson modules and ObjectMapper customisation plug into Spring MVC and WebFlux.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:maven",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Jackson artifacts are added to Maven (or Gradle) builds from Maven Central and version-managed together.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:jaeger": {
     "outgoing": [
       {
@@ -40603,6 +41566,16 @@
         ]
       },
       {
+        "source_id": "tech:dropwizard",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Dropwizard applications are Java/JVM applications built with Maven or Gradle.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:gluon",
         "target_id": "tech:java",
         "relation": "requires",
@@ -40659,6 +41632,16 @@
         ]
       },
       {
+        "source_id": "tech:guava",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Guava is a Java library consumed as a Maven Central dependency in JVM applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:helidon",
         "target_id": "tech:java",
         "relation": "requires",
@@ -40676,6 +41659,16 @@
         "target_version_range": null,
         "conditions": "Infer analyses Java/Kotlin code compiled with javac.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:jackson",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Jackson is a Java library consumed as Maven Central dependencies (jackson-core, jackson-databind, jackson-annotations) in JVM applications.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -41227,6 +42220,29 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Flutter targets mobile, desktop, and web from Dart; Jetpack Compose targets native Android from Kotlin.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:joi": {
+    "outgoing": [
+      {
+        "target_id": "tech:zod",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both validate runtime values from declared schemas; Zod centres on inferred TypeScript types, Joi on a standalone schema description language.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Joi is an npm validation library used in Node.js services and browsers; server code validates payloads before handling.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -43995,6 +45011,16 @@
         ]
       },
       {
+        "source_id": "tech:amazon-eks",
+        "target_id": "tech:kubernetes",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "EKS runs upstream Kubernetes; clusters expose the standard Kubernetes API with AWS-managed control-plane components.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:argo-cd",
         "target_id": "tech:kubernetes",
         "relation": "requires",
@@ -44302,6 +45328,16 @@
         "target_version_range": null,
         "conditions": "Garden's Kubernetes plugin deploys/tests workloads on a cluster; other plugins (Terraform/Pulumi/container) execute the remaining action types.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:gke",
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "GKE exposes standard Kubernetes APIs; workloads are deployed with kubectl/Helm manifests against GKE clusters.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -48154,6 +49190,20 @@
     ],
     "incoming": []
   },
+  "tech:logrus": {
+    "outgoing": [
+      {
+        "target_id": "tech:go",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Logrus is a Go module (github.com/sirupsen/logrus) and must be built with the Go toolchain.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:logseq": {
     "outgoing": [
       {
@@ -49377,6 +50427,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:mediatr",
+        "target_id": "tech:masstransit",
+        "relation": "alternative_to",
+        "conditions": "Both route messages in .NET; MediatR is in-process dispatch only, MassTransit adds transports, consumers, sagas, and outbox.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:wolverine",
         "target_id": "tech:masstransit",
         "relation": "alternative_to",
@@ -49512,6 +50572,26 @@
         "target_version_range": null,
         "conditions": "Maven superseded Ant for most Java projects by adding convention-based lifecycle and dependency management.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:guava",
+        "target_id": "tech:maven",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Guava is added to Maven (or Gradle) builds as the com.google.guava:guava dependency from Maven Central.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:jackson",
+        "target_id": "tech:maven",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Jackson artifacts are added to Maven (or Gradle) builds from Maven Central and version-managed together.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -49669,6 +50749,38 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "mediasoup is a Node.js library whose worker process handles WebRTC media routing.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:mediatr": {
+    "outgoing": [
+      {
+        "target_id": "tech:dotnet-runtime",
+        "relation": "requires",
+        "conditions": "MediatR is a .NET library distributed via NuGet and referenced from .NET applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:aspnet-core",
+        "relation": "works_with",
+        "conditions": "MediatR handlers are commonly registered in ASP.NET Core dependency injection and invoked from controllers or endpoints.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:masstransit",
+        "relation": "alternative_to",
+        "conditions": "Both route messages in .NET; MediatR is in-process dispatch only, MassTransit adds transports, consumers, sagas, and outbox.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -55212,6 +56324,16 @@
         ]
       },
       {
+        "source_id": "tech:ajv",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Ajv is an npm library used in Node.js services and browsers to validate payloads against JSON Schema.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:apollo-server",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -55414,6 +56536,16 @@
         ]
       },
       {
+        "source_id": "tech:joi",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Joi is an npm validation library used in Node.js services and browsers; server code validates payloads before handling.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:keystone",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -55589,6 +56721,16 @@
         ]
       },
       {
+        "source_id": "tech:pino",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Pino is a Node.js logging library emitting JSON lines to destination streams.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:pnpm",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -55761,6 +56903,16 @@
         ]
       },
       {
+        "source_id": "tech:winston",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Winston is a Node.js logging library; applications create loggers and emit levelled messages through transports.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:ws",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -55843,6 +56995,29 @@
         "relation": "alternative_to",
         "conditions": "Both are fast source editors with macros and plug-ins; Notepad++ is a Windows GUI, Neovim is a terminal editor.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:notion": {
+    "outgoing": [
+      {
+        "target_id": "mcp:notion",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "The MCP server record (mcp:notion) exposes this workspace to agents; this record is the hosted Notion product itself.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:confluence",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are hosted team wiki and documentation workspaces; Notion emphasises docs plus databases in one model.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -59495,6 +60670,16 @@
         ]
       },
       {
+        "source_id": "tech:serilog",
+        "target_id": "tech:opentelemetry",
+        "relation": "works_with",
+        "conditions": "Serilog structured logs can be shipped alongside OpenTelemetry traces/metrics to correlate events with traces by correlation id.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:siglens",
         "target_id": "tech:opentelemetry",
         "relation": "works_with",
@@ -60725,6 +61910,38 @@
     ],
     "incoming": []
   },
+  "tech:padrino": {
+    "outgoing": [
+      {
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Padrino applications are Ruby applications installed with RubyGems/Bundler.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:sinatra",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Padrino is built upon the Sinatra web library and adds framework structure on top of it.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ruby-on-rails",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Rails is the full-stack Ruby alternative; Padrino is the lighter Sinatra-based structure.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:pagefind": {
     "outgoing": [
       {
@@ -61359,7 +62576,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:devise",
+        "target_id": "tech:passportjs",
+        "relation": "alternative_to",
+        "conditions": "Both are self-hosted auth libraries; Devise is Rails/Ruby with built-in user flows, Passport.js is Node.js/Express strategy middleware.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:patronus": {
     "outgoing": [
@@ -62078,6 +63306,26 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:bandit-server",
+        "target_id": "tech:phoenix",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Bandit is the default HTTP server for Phoenix since framework release 1.7.11.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:cowboy",
+        "target_id": "tech:phoenix",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Phoenix applications on Plug can use Cowboy as their HTTP server via its adapter.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:plug",
         "target_id": "tech:phoenix",
@@ -62803,6 +64051,29 @@
         ]
       }
     ]
+  },
+  "tech:pino": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Pino is a Node.js logging library emitting JSON lines to destination streams.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:fastify",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Fastify uses Pino as its bundled logger, so Fastify services typically configure Pino options and destinations.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:pinot": {
     "outgoing": [
@@ -63577,7 +64848,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:bandit-server",
+        "target_id": "tech:plug",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Bandit serves Plug applications and offers complete Plug/WebSock API support.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:pmd": {
     "outgoing": [
@@ -64002,6 +65284,29 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both run embedded on one machine; Polars targets columnar analytics while SQLite targets transactional row storage.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:polly": {
+    "outgoing": [
+      {
+        "target_id": "tech:dotnet-runtime",
+        "relation": "requires",
+        "conditions": "Polly is a .NET library distributed via NuGet and referenced from .NET applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:aspnet-core",
+        "relation": "works_with",
+        "conditions": "Polly pipelines commonly wrap outbound HTTP and service calls made from ASP.NET Core applications.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -67978,6 +69283,16 @@
         ]
       },
       {
+        "source_id": "tech:aiohttp",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "aiohttp applications and clients are Python asyncio programs installed from PyPI.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:ansible",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -68844,6 +70159,16 @@
         ]
       },
       {
+        "source_id": "tech:sanic",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Sanic applications are Python asyncio applications installed from PyPI.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:semantic-kernel",
         "target_id": "tech:python",
         "relation": "requires",
@@ -68921,6 +70246,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:starlette",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Starlette applications are Python ASGI applications run on an ASGI server.",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -69125,6 +70460,16 @@
         ]
       },
       {
+        "source_id": "resource:coco",
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PyTorch detection training consumes the COCO JSON annotations and image trees downloaded from the official site.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "resource:common-voice",
         "target_id": "tech:pytorch",
         "relation": "works_with",
@@ -69160,6 +70505,26 @@
         "relation": "works_with",
         "conditions": "torchvision.datasets.MNIST downloads and parses the same official IDX files used by the reference page.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "resource:open-images",
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PyTorch loaders can consume the downloaded image tree together with the official CSV annotation files you convert locally.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "resource:wmt",
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PyTorch-based MT training consumes the downloaded parallel text files; scoring is done separately with a pinned metric tool.",
         "evidence_ids": [
           "ev-001"
         ]
@@ -74561,6 +75926,27 @@
         ]
       },
       {
+        "source_id": "tech:devise",
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "conditions": "Devise is a Ruby gem distributed through RubyGems and run with a Ruby runtime.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:grape",
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Grape applications are Ruby/Rack applications installed with RubyGems/Bundler.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:hanami",
         "target_id": "tech:ruby",
         "relation": "requires",
@@ -74602,6 +75988,16 @@
         "target_version_range": null,
         "conditions": "mruby implements a Ruby-language subset for embedding, distinct from the MRI interpreter.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:padrino",
+        "target_id": "tech:ruby",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Padrino applications are Ruby applications installed with RubyGems/Bundler.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -74731,11 +76127,41 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:devise",
+        "target_id": "tech:ruby-on-rails",
+        "relation": "requires",
+        "conditions": "Devise is a Rails authentication solution; generated installers, models, and controllers target Rails applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:grape",
+        "target_id": "tech:ruby-on-rails",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Grape APIs can be mounted alongside Rails and other Rack frameworks as Rack applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:hanami",
         "target_id": "tech:ruby-on-rails",
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Rails is monolithic and convention-heavy; Hanami is a lightweight modular slice/action framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:padrino",
+        "target_id": "tech:ruby-on-rails",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Rails is the full-stack Ruby alternative; Padrino is the lighter Sinatra-based structure.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -75235,6 +76661,18 @@
         ]
       },
       {
+        "source_id": "tech:anyhow",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "anyhow builds on std::error::Error and the ? operator in Rust functions returning anyhow::Result.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:async-std",
         "target_id": "tech:rust",
         "relation": "works_with",
@@ -75580,6 +77018,18 @@
         ]
       },
       {
+        "source_id": "tech:serde",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Serde is a Rust framework built on Rust's trait system; types derive Serialize and Deserialize in Rust crates.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:smol",
         "target_id": "tech:rust",
         "relation": "works_with",
@@ -75610,6 +77060,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Tokio is a runtime library for Rust async/await programs, selected via Cargo features.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tracing",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "tracing is a Rust instrumentation framework; libraries depend only on the tracing crate and emit spans and events via its macros.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -75975,6 +77437,38 @@
         "target_version_range": null,
         "conditions": "Both come from CodeSandbox code-running technology; Sandpack is an embeddable browser library, the SDK is a programmatic sandbox client.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:sanic": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Sanic applications are Python asyncio applications installed from PyPI.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:flask",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Flask is the synchronous WSGI minimal framework in Python; Sanic is the async counterpart.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:fastapi",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "FastAPI is an ASGI API framework with schema validation; Sanic is a decorator-driven asyncio framework instead.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -77627,6 +79121,65 @@
       }
     ]
   },
+  "tech:serde": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Serde is a Rust framework built on Rust's trait system; types derive Serialize and Deserialize in Rust crates.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:cargo",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Serde is added to a Cargo project as the serde crate, with the derive feature enabled in Cargo.toml.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:serilog": {
+    "outgoing": [
+      {
+        "target_id": "tech:dotnet-runtime",
+        "relation": "requires",
+        "conditions": "Serilog is a .NET library distributed via NuGet and referenced from .NET applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:aspnet-core",
+        "relation": "works_with",
+        "conditions": "Serilog integrates with ASP.NET Core hosting/logging so web requests log structured events with request context.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:opentelemetry",
+        "relation": "works_with",
+        "conditions": "Serilog structured logs can be shipped alongside OpenTelemetry traces/metrics to correlate events with traces by correlation id.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:serverless-framework": {
     "outgoing": [
       {
@@ -78266,7 +79819,28 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:grape",
+        "target_id": "tech:sinatra",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Sinatra is a minimal Ruby web DSL; Grape is the API-focused DSL with declared params and versioning.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:padrino",
+        "target_id": "tech:sinatra",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Padrino is built upon the Sinatra web library and adds framework structure on top of it.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:sinch": {
     "outgoing": [
@@ -80127,6 +81701,16 @@
         ]
       },
       {
+        "source_id": "tech:dropwizard",
+        "target_id": "tech:spring-boot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Spring Boot is the broader JVM application framework; Dropwizard is a slimmer assembled HTTP service stack.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:grails",
         "target_id": "tech:spring-boot",
         "relation": "requires",
@@ -80152,6 +81736,16 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Spring Boot applications commonly use Hibernate as the JPA provider behind Spring Data repositories.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:jackson",
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Spring Boot uses Jackson as its default JSON converter; Jackson modules and ObjectMapper customisation plug into Spring MVC and WebFlux.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -81386,6 +82980,38 @@
         ]
       }
     ]
+  },
+  "tech:starlette": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Starlette applications are Python ASGI applications run on an ASGI server.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:flask",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Flask is the synchronous WSGI minimal framework in Python; Starlette is the ASGI counterpart.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:fastapi",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "FastAPI is a higher-level API framework in the same ASGI/Python space; Starlette is its lower-level foundation layer choice.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:starrocks": {
     "outgoing": [
@@ -84919,6 +86545,16 @@
         ]
       },
       {
+        "source_id": "tech:amazon-ec2",
+        "target_id": "tech:terraform",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "conditions": "Terraform provisions EC2 instances, security groups and IAM profiles declaratively against the AWS provider.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:ansible",
         "target_id": "tech:terraform",
         "relation": "alternative_to",
@@ -85070,6 +86706,16 @@
         "target_version_range": null,
         "conditions": "Terraform/OpenTofu provision Google Cloud resources through the Google provider.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:gke",
+        "target_id": "tech:terraform",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Terraform/OpenTofu provision GKE clusters and related Google Cloud resources through the Google provider.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -86528,7 +88174,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:anyhow",
+        "target_id": "tech:tokio",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Async Rust applications such as Tokio services commonly return anyhow::Result from main and fallible helpers so errors from many crates propagate with ?.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tracing",
+        "target_id": "tech:tokio",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "tracing is maintained by the Tokio project but does not require the Tokio runtime; async functions are instrumented with #[instrument] or Future::instrument.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:torchaudio": {
     "outgoing": [
@@ -86730,6 +88401,33 @@
         "target_version_range": null,
         "conditions": "Toxiproxy server/client libraries are implemented in Go (with ports in other languages).",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:tracing": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "tracing is a Rust instrumentation framework; libraries depend only on the tracing crate and emit spans and events via its macros.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tokio",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "tracing is maintained by the Tokio project but does not require the Tokio runtime; async functions are instrumented with #[instrument] or Future::instrument.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -88627,6 +90325,16 @@
         ]
       },
       {
+        "source_id": "tech:ajv",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript projects consume Ajv with its bundled types when compiling JSON Schema validators.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:angular",
         "target_id": "tech:typescript",
         "relation": "works_with",
@@ -89347,6 +91055,26 @@
         "target_version_range": null,
         "conditions": "TypeScript apps bundle via ts-loader/swc-loader/Babel within webpack's loader pipeline.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:winston",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript Node.js projects consume the type definitions Winston ships alongside the JavaScript runtime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:yup",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript projects consume the type definitions Yup ships alongside the JavaScript runtime.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -90949,6 +92677,16 @@
         ]
       },
       {
+        "source_id": "tech:cloudflare-pages",
+        "target_id": "tech:vercel",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both host front-end deployments from Git; Pages pairs tightly with Cloudflare Workers, R2 and D1 bindings.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:deno-deploy",
         "target_id": "tech:vercel",
         "relation": "alternative_to",
@@ -91379,7 +93117,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:dropwizard",
+        "target_id": "tech:vertx",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Vert.x is a reactive JVM toolkit; Dropwizard uses a conventional servlet/Jersey model.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:vespa": {
     "outgoing": [
@@ -91463,6 +93212,20 @@
         "relation": "alternative_to",
         "conditions": "Both are keyboard-driven extensible editors; Vim is a modal terminal editor, Emacs is a Lisp-based environment with Magit-grade tooling.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:viper": {
+    "outgoing": [
+      {
+        "target_id": "tech:go",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Viper is a Go module (github.com/spf13/viper) and must be built with the Go toolchain.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -94910,6 +96673,29 @@
     ],
     "incoming": []
   },
+  "tech:winston": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Winston is a Node.js logging library; applications create loggers and emit levelled messages through transports.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript Node.js projects consume the type definitions Winston ships alongside the JavaScript runtime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:wireguard": {
     "outgoing": [
       {
@@ -96036,6 +97822,29 @@
     ],
     "incoming": []
   },
+  "tech:yup": {
+    "outgoing": [
+      {
+        "target_id": "tech:zod",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both validate runtime values from declared schemas; Zod centres on inferred TypeScript types, Yup on chainable casting and field errors.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TypeScript projects consume the type definitions Yup ships alongside the JavaScript runtime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:z3": {
     "outgoing": [
       {
@@ -96064,6 +97873,20 @@
         ]
       }
     ]
+  },
+  "tech:zap-go": {
+    "outgoing": [
+      {
+        "target_id": "tech:go",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Zap is a Go module (go.uber.org/zap) and must be built with the Go toolchain.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:zed": {
     "outgoing": [
@@ -96680,11 +98503,41 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:ajv",
+        "target_id": "tech:zod",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both validate runtime values; Ajv consumes standard JSON Schema documents, Zod declares TypeScript-first schemas with inferred types.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:arktype",
         "target_id": "tech:zod",
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Zod uses chained schema builders; ArkType uses composable type strings/scopes with built-in narrowing.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:joi",
+        "target_id": "tech:zod",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both validate runtime values from declared schemas; Zod centres on inferred TypeScript types, Joi on a standalone schema description language.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:yup",
+        "target_id": "tech:zod",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both validate runtime values from declared schemas; Zod centres on inferred TypeScript types, Yup on chainable casting and field errors.",
         "evidence_ids": [
           "ev-002"
         ]
