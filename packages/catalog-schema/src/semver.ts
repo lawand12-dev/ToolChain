@@ -51,10 +51,17 @@ function evalSingleComparator(ver: SemverTuple, rawToken: string): RangeEvaluati
     return "satisfied";
   }
 
-  const m = token.match(/^(>=|<=|>|<|=|\^|~)?\s*(.+)$/);
-  if (!m) return "unknown";
-  const op = m[1] ?? "=";
-  const rawVer = m[2]?.trim() ?? "";
+  let op = "=";
+  let rest = token;
+  for (const candidate of [">=", "<=", ">", "<", "=", "^", "~"] as const) {
+    if (token.startsWith(candidate)) {
+      op = candidate;
+      rest = token.slice(candidate.length);
+      break;
+    }
+  }
+  const rawVer = rest.trim();
+  if (!rawVer) return "unknown";
 
   // Partial version like ">=18" or "^18.2" or "~1.4"
   const partial = rawVer.match(/^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:[-+].*)?$/i);

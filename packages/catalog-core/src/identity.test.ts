@@ -126,6 +126,19 @@ describe("resolveEntity", () => {
     if (none.status === "not_found") expect(none.suggestions).toEqual([]);
   });
 
+  it("handles long slash runs in domain queries (ReDoS near-match) linearly", () => {
+    const slashes = "/".repeat(10_000);
+    const resolved = resolveEntity(records, redirects, `https://www.postgresql.org${slashes}`);
+    expect(resolved.status).toBe("resolved");
+    if (resolved.status === "resolved") expect(resolved.match_kind).toBe("official_domain");
+
+    expect(resolveEntity(records, null, `example.com${slashes}`).status).toBe("not_found");
+    expect(resolveEntity(records, null, `${slashes}.com${slashes}`).status).toBe("not_found");
+    expect(resolveEntity(records, null, `https://example.com/${"a/".repeat(5_000)}`).status).toBe(
+      "not_found",
+    );
+  });
+
   it("detects both shared organization domains and name/alias collisions while ignoring github.com", () => {
     const collisions = detectIdentityCollisions(records);
     expect(

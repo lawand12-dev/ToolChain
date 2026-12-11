@@ -37,12 +37,54 @@ export function parseGithubUrl(
   url: string | null | undefined,
 ): { owner: string; repo: string } | null {
   if (!url) return null;
-  const m = url.trim().match(/github\.com[/:]([^/\s]+)\/([^/\s#?]+?)(?:\.git)?(?:[/#?].*)?$/i);
-  if (!m) return null;
-  const owner = m[1];
-  const repo = m[2];
-  if (!owner || !repo) return null;
-  return { owner, repo: repo.replace(/\.git$/i, "") };
+  const trimmed = url.trim();
+  const marker = "github.com";
+  // The old pattern's trailing `.*$` could not cross a line terminator;
+  // precompute its first index once so each candidate check stays O(1).
+  let firstLineTerminator = -1;
+  for (let i = 0; i < trimmed.length; i += 1) {
+    const ch = trimmed[i] ?? "";
+    if (ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029") {
+      firstLineTerminator = i;
+      break;
+    }
+  }
+  for (let start = 0; start + marker.length <= trimmed.length; start += 1) {
+    if (trimmed.slice(start, start + marker.length).toLowerCase() !== marker) continue;
+    let pos = start + marker.length;
+    if (pos >= trimmed.length || (trimmed[pos] !== "/" && trimmed[pos] !== ":")) continue;
+    pos += 1;
+    const ownerStart = pos;
+    while (pos < trimmed.length && trimmed[pos] !== "/" && !/\s/.test(trimmed[pos] ?? "")) {
+      pos += 1;
+    }
+    const owner = trimmed.slice(ownerStart, pos);
+    if (!owner || trimmed[pos] !== "/") {
+      // Owner ran to end-of-input with no further slash: no later
+      // "github.com" occurrence can form owner/repo either.
+      if (pos >= trimmed.length) return null;
+      continue;
+    }
+    pos += 1;
+    const repoStart = pos;
+    while (pos < trimmed.length) {
+      const ch = trimmed[pos] ?? "";
+      if (ch === "/" || ch === "#" || ch === "?" || /\s/.test(ch)) break;
+      pos += 1;
+    }
+    const repoSegment = trimmed.slice(repoStart, pos);
+    if (!repoSegment) continue;
+    if (pos < trimmed.length) {
+      const suffixChar = trimmed[pos] ?? "";
+      if (suffixChar !== "/" && suffixChar !== "#" && suffixChar !== "?") continue;
+      if (firstLineTerminator >= pos) continue;
+    }
+    const repo = repoSegment.toLowerCase().endsWith(".git")
+      ? repoSegment.slice(0, -".git".length)
+      : repoSegment;
+    return { owner, repo };
+  }
+  return null;
 }
 
 /** Parse an npm package specifier into {name, version}, or null. */

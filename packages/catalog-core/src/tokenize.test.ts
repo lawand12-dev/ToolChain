@@ -40,6 +40,17 @@ describe("tokenizeQuery", () => {
   it("returns no tokens for a query made only of stopwords", () => {
     expect(tokenizeQuery("the and for")).toEqual([]);
   });
+
+  it("handles long trailing dot/dash runs (ReDoS near-match) linearly", () => {
+    const run = "-.".repeat(5_000);
+    expect(tokenizeQuery(`react${run}`)).toEqual(["react"]);
+    // "a" is a stopword; single-char "r" survives only as the whole query.
+    expect(tokenizeQuery(`a${"-".repeat(10_000)}`)).toEqual([]);
+    expect(tokenizeQuery(`r${"-".repeat(10_000)}`)).toEqual(["r"]);
+    expect(tokenizeQuery(`node.js${".".repeat(10_000)}`)).toEqual(["node.js"]);
+    expect(tokenizeQuery("-".repeat(10_000))).toEqual([]);
+    expect(tokenizeQuery(`${"-".repeat(10_000)}react`)).toEqual(["react"]);
+  });
 });
 
 describe("containsQueryTerm", () => {

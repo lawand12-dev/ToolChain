@@ -103,8 +103,9 @@ const server = createServer(async (req, res) => {
     res.setHeader("content-type", MIME[extname(file)] ?? "application/octet-stream");
     res.end(await readFile(file));
   } catch (e) {
+    console.error(e);
     res.statusCode = 500;
-    res.end(JSON.stringify({ error: String(e) }));
+    res.end(JSON.stringify({ error: "internal_error" }));
   }
 });
 

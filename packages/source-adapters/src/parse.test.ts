@@ -37,6 +37,23 @@ describe("parseGithubUrl", () => {
     expect(parseGithubUrl("https://gitlab.com/a/b")).toBeNull();
     expect(parseGithubUrl(null)).toBeNull();
   });
+  it("handles long near-match repetitions (ReDoS) linearly", () => {
+    // No second slash after the owner run: never a valid owner/repo pair.
+    expect(parseGithubUrl(`github.com/${"!".repeat(10_000)}`)).toBeNull();
+    expect(parseGithubUrl("github.com:!".repeat(2_000))).toBeNull();
+    expect(parseGithubUrl(`github.com/${"!".repeat(5_000)}`)).toBeNull();
+    // Repeated valid-looking prefix whose suffix contains a newline never
+    // reaches end-of-input (the old pattern's `.*$` could not cross it).
+    expect(parseGithubUrl(`${"github.com/!/!#".repeat(2_000)}\n${"x".repeat(1_000)}`)).toBeNull();
+    // Long but valid owner/repo segments parse exactly.
+    const owner = "o".repeat(5_000);
+    const repo = "r".repeat(5_000);
+    expect(parseGithubUrl(`https://github.com/${owner}/${repo}`)).toEqual({ owner, repo });
+    expect(parseGithubUrl(`https://github.com/${owner}/${repo}.git/${"p".repeat(5_000)}`)).toEqual({
+      owner,
+      repo,
+    });
+  });
 });
 
 describe("parseNpmSpec", () => {

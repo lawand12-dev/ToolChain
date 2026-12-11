@@ -133,6 +133,276 @@ const LOCKFILE_KINDS = new Set<ManifestKind>([
   "Gemfile.lock",
 ]);
 
+/** Hard cap on manifest content accepted by the parsers; oversized input is rejected (parsers return []). */
+export const MAX_MANIFEST_CONTENT_LENGTH = 1_000_000;
+
+/** Per-line scan bound: line-based parsers skip lines longer than this. */
+const MAX_LINE_LENGTH = 16_384;
+
+function isDigitChar(ch: string): boolean {
+  const c = ch.charCodeAt(0);
+  return c >= 48 && c <= 57;
+}
+
+function isAlphaNumChar(ch: string): boolean {
+  const c = ch.charCodeAt(0);
+  return (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122);
+}
+
+function isWordChar(ch: string): boolean {
+  return isAlphaNumChar(ch) || ch === "_";
+}
+
+function isInlineWs(ch: string): boolean {
+  return ch === " " || ch === "\t" || ch === "\r";
+}
+
+function isAnyWs(ch: string): boolean {
+  return isInlineWs(ch) || ch === "\n" || ch === "\f" || ch === "\v";
+}
+
+function isPyNameChar(ch: string): boolean {
+  return isAlphaNumChar(ch) || ch === "." || ch === "-" || ch === "_";
+}
+
+function isCargoNameChar(ch: string): boolean {
+  return isAlphaNumChar(ch) || ch === "-" || ch === "_";
+}
+
+function skipInlineWs(s: string, i: number): number {
+  while (i < s.length && isInlineWs(s.charAt(i))) i += 1;
+  return i;
+}
+
+function skipAnyWs(s: string, i: number): number {
+  while (i < s.length && isAnyWs(s.charAt(i))) i += 1;
+  return i;
+}
+
+/** Read a quoted token at `i`; either quote may close (mirrors the old `["']([^"']+)["']` shapes). */
+function readQuoted(s: string, i: number): { value: string; end: number } | null {
+  const q = s.charAt(i);
+  if (q !== '"' && q !== "'") return null;
+  const dq = s.indexOf('"', i + 1);
+  const sq = s.indexOf("'", i + 1);
+  let end = -1;
+  if (dq >= 0 && sq >= 0) end = Math.min(dq, sq);
+  else end = Math.max(dq, sq);
+  if (end < 0) return null;
+  return { value: s.slice(i + 1, end), end: end + 1 };
+}
+
+/** All quoted token values in `s`, scanned linearly. */
+function scanQuotedValues(s: string): string[] {
+  const out: string[] = [];
+  let i = 0;
+  while (i < s.length) {
+    const q = readQuoted(s, i);
+    if (q) {
+      out.push(q.value);
+      i = q.end;
+    } else {
+      i += 1;
+    }
+  }
+  return out;
+}
+
+/** Strip a trailing `#` comment preceded by whitespace (mirrors `/\s+#.*$/`). */
+function stripHashComment(line: string): string {
+  for (let i = 1; i < line.length; i += 1) {
+    if (line.charAt(i) === "#" && isInlineWs(line.charAt(i - 1))) return line.slice(0, i);
+  }
+  return line;
+}
+
+/** Parse a `name = value` line by indexOf + per-char name validation (no backtracking). */
+function parseEqualsLine(
+  line: string,
+  isNameChar: (ch: string) => boolean,
+  allowQuotedName: boolean,
+): { name: string; value: string } | null {
+  const eq = line.indexOf("=");
+  if (eq < 0) return null;
+  let name = line.slice(0, eq).trim();
+  if (
+    allowQuotedName &&
+    name.length >= 2 &&
+    ((name.startsWith('"') && name.endsWith('"')) || (name.startsWith("'") && name.endsWith("'")))
+  ) {
+    name = name.slice(1, -1);
+  }
+  if (!name) return null;
+  for (let i = 0; i < name.length; i += 1) {
+    if (!isNameChar(name.charAt(i))) return null;
+  }
+  const value = line.slice(eq + 1).trim();
+  if (!value) return null;
+  return { name, value };
+}
+
+/** Split on runs of inline whitespace, linearly. */
+function splitWhitespace(s: string): string[] {
+  const out: string[] = [];
+  let i = 0;
+  while (i < s.length) {
+    i = skipInlineWs(s, i);
+    if (i >= s.length) break;
+    const start = i;
+    while (i < s.length && !isInlineWs(s.charAt(i))) i += 1;
+    out.push(s.slice(start, i));
+  }
+  return out;
+}
+
+/** Invoke `onBody` for each `[header]` section whose header is in `names`; body runs to the next `\n[` or EOF. */
+function forEachSectionBody(
+  content: string,
+  names: ReadonlySet<string>,
+  onBody: (name: string, body: string) => void,
+): void {
+  let pos = 0;
+  while (pos < content.length) {
+    const open = content.indexOf("[", pos);
+    if (open < 0) return;
+    const close = content.indexOf("]", open + 1);
+    if (close < 0) return;
+    const header = content.slice(open + 1, close).trim();
+    if (!names.has(header)) {
+      pos = close + 1;
+      continue;
+    }
+    const bodyStart = close + 1;
+    const nextNl = content.indexOf("\n[", bodyStart);
+    const bodyEnd = nextNl < 0 ? content.length : nextNl;
+    onBody(header, content.slice(bodyStart, bodyEnd));
+    if (nextNl < 0) return;
+    pos = nextNl + 1;
+  }
+}
+
+/** Find `<name>` or `<prefix:name>` at or after `from` via indexOf scans. */
+function findTagOpen(
+  s: string,
+  local: string,
+  from: number,
+): { start: number; contentStart: number } | null {
+  let pos = from;
+  while (pos < s.length) {
+    const lt = s.indexOf("<", pos);
+    if (lt < 0) return null;
+    let i = lt + 1;
+    const wordStart = i;
+    while (i < s.length && isWordChar(s.charAt(i))) i += 1;
+    if (i > wordStart && s.charAt(i) === ":") i += 1;
+    if (s.startsWith(`${local}>`, i)) return { start: lt, contentStart: i + local.length + 1 };
+    pos = lt + 1;
+  }
+  return null;
+}
+
+/** Find `</name>` or `</prefix:name>` at or after `from` via indexOf scans. */
+function findTagClose(
+  s: string,
+  local: string,
+  from: number,
+): { start: number; end: number } | null {
+  let pos = from;
+  while (pos < s.length) {
+    const lt = s.indexOf("</", pos);
+    if (lt < 0) return null;
+    let i = lt + 2;
+    const wordStart = i;
+    while (i < s.length && isWordChar(s.charAt(i))) i += 1;
+    if (i > wordStart && s.charAt(i) === ":") i += 1;
+    if (s.startsWith(`${local}>`, i)) return { start: lt, end: i + local.length + 1 };
+    pos = lt + 1;
+  }
+  return null;
+}
+
+/** VCS/URL reference prefixes skipped by the requirements parser (input already lowercased+trimmed). */
+const VCS_OR_URL_PREFIXES = ["https://", "http://", "git+", "git", "hg+", "svn+", "bzr+"];
+
+function hasVcsOrUrlPrefix(lowerTrimmed: string): boolean {
+  return VCS_OR_URL_PREFIXES.some((p) => lowerTrimmed.startsWith(p));
+}
+
+/** Strip a trailing ` --option...` tail (mirrors `/\s+--[^\s]*.*$/`). */
+function stripTrailingLineOptions(s: string): string {
+  for (let i = 1; i + 1 < s.length; i += 1) {
+    if (s.charAt(i) === "-" && s.charAt(i + 1) === "-" && isInlineWs(s.charAt(i - 1))) {
+      return s.slice(0, i).trim();
+    }
+  }
+  return s.trim();
+}
+
+/** Manual equivalent of the requirements-line shape used by kind detection. Input is trimmed. */
+function isRequirementsLine(line: string): boolean {
+  let i = 0;
+  while (i < line.length && isPyNameChar(line.charAt(i))) i += 1;
+  if (i === 0) return false;
+  if (line.charAt(i) === "[") {
+    const close = line.indexOf("]", i + 1);
+    if (close < 0) return false;
+    i = close + 1;
+  }
+  i = skipInlineWs(line, i);
+  if (i >= line.length) return true;
+  const ch = line.charAt(i);
+  if (ch === ";") return true;
+  if (ch === "@") {
+    i = skipInlineWs(line, i + 1);
+    return i < line.length && !isAnyWs(line.charAt(i));
+  }
+  const ops = ["===", "==", ">=", "<=", "~=", "!=", ">", "<"];
+  for (const op of ops) {
+    if (line.startsWith(op, i)) {
+      i = skipInlineWs(line, i + op.length);
+      return i < line.length && !isAnyWs(line.charAt(i));
+    }
+  }
+  return false;
+}
+
+/** Strip one pair of flow braces (mirrors `.replace(/^\{|\}$/g, "")`). */
+function stripFlowBraces(s: string): string {
+  let out = s;
+  if (out.startsWith("{")) out = out.slice(1);
+  if (out.endsWith("}")) out = out.slice(0, -1);
+  return out;
+}
+
+/** Remove one leading and/or trailing quote char (mirrors `.replace(/^["']|["']$/g, "")`). */
+function unquoteYamlValue(value: string): string {
+  let out = value.trim();
+  if (out.startsWith('"') || out.startsWith("'")) out = out.slice(1);
+  if (out.endsWith('"') || out.endsWith("'")) out = out.slice(0, -1);
+  return out;
+}
+
+/** Parse a YAML `key: value` line (bare, double- or single-quoted key) by manual scan. */
+function parseYamlKeyValue(line: string): { name: string; spec: string } | null {
+  const s = line.trim();
+  if (!s) return null;
+  const first = s.charAt(0);
+  if (first === '"' || first === "'") {
+    const q = readQuoted(s, 0);
+    if (!q) return null;
+    const i = skipInlineWs(s, q.end);
+    if (s.charAt(i) !== ":") return null;
+    return { name: q.value, spec: s.slice(i + 1).trim() };
+  }
+  let i = 0;
+  while (i < s.length && s.charAt(i) !== ":" && !isInlineWs(s.charAt(i))) i += 1;
+  if (i === 0) return null;
+  const name = s.slice(0, i);
+  i = skipInlineWs(s, i);
+  if (s.charAt(i) !== ":") return null;
+  return { name, spec: s.slice(i + 1).trim() };
+}
+
 /** Package-to-canonical-ID aliases for common ecosystem packages whose name differs from slug. */
 const WELL_KNOWN_PACKAGE_ALIASES: Record<string, string> = {
   next: "tech:nextjs",
@@ -244,12 +514,27 @@ export function extractVersionFromSpec(spec: string | null | undefined): string 
   ) {
     return null;
   }
-  const m = trimmed.match(/(\d+(?:\.\d+){0,2})/);
-  return m?.[1] ?? null;
+  let start = -1;
+  for (let i = 0; i < trimmed.length; i += 1) {
+    if (isDigitChar(trimmed.charAt(i))) {
+      start = i;
+      break;
+    }
+  }
+  if (start < 0) return null;
+  let end = start;
+  while (end < trimmed.length && isDigitChar(trimmed.charAt(end))) end += 1;
+  for (let part = 0; part < 2; part += 1) {
+    if (trimmed.charAt(end) !== "." || !isDigitChar(trimmed.charAt(end + 1))) break;
+    end += 1;
+    while (end < trimmed.length && isDigitChar(trimmed.charAt(end))) end += 1;
+  }
+  return trimmed.slice(start, end);
 }
 
 /** Parse npm package.json into normalized dependencies. */
 export function parsePackageJsonManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   let pkg: Record<string, unknown>;
   try {
     pkg = JSON.parse(content) as Record<string, unknown>;
@@ -296,6 +581,7 @@ export function parsePackageJsonManifest(content: string): ParsedDependency[] {
  * last "node_modules/". LockfileVersion 1 "dependencies" trees are a fallback.
  */
 export function parsePackageLockManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   let lock: Record<string, unknown>;
   try {
     lock = JSON.parse(content) as Record<string, unknown>;
@@ -373,7 +659,23 @@ function yarnLockKeyName(key: string): string | null {
 
 /** Berry (YAML) yarn.lock sniff: `__metadata:` key or `header:` + indented `version: x` (v1 uses `version "x"`). */
 function isYarnBerryLockContent(content: string): boolean {
-  return /^__metadata\s*:/m.test(content) || /^\S[^\n]*:\s*\n\s+version:\s*\S/m.test(content);
+  const lines = content.split("\n");
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i] ?? "";
+    if (line.length > MAX_LINE_LENGTH) continue;
+    if (line.startsWith("__metadata")) {
+      const j = skipInlineWs(line, "__metadata".length);
+      if (line.charAt(j) === ":") return true;
+    }
+    if (line && !isAnyWs(line.charAt(0)) && line.indexOf(":") > 0) {
+      const next = (lines[i + 1] ?? "").trim();
+      if (next.startsWith("version:")) {
+        const rest = next.slice("version:".length).trim();
+        if (rest) return true;
+      }
+    }
+  }
+  return false;
 }
 
 /**
@@ -383,9 +685,11 @@ function isYarnBerryLockContent(content: string): boolean {
  * portal/patch/virtual); entries with no protocol are accepted.
  */
 export function parseYarnBerryLockManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
   let currentName: string | null = null;
   for (const rawLine of content.split("\n")) {
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
     if (/^\S/.test(rawLine)) {
       const header = rawLine.trim();
       if (!header.endsWith(":")) {
@@ -424,10 +728,12 @@ export function parseYarnBerryLockManifest(content: string): ParsedDependency[] 
 
 /** Parse yarn.lock v1 blocks (`"name@range":` + indented `version "x"`) via a line scan; Berry YAML content routes to the Berry parser. */
 export function parseYarnLockManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   if (isYarnBerryLockContent(content)) return parseYarnBerryLockManifest(content);
   const out: ParsedDependency[] = [];
   let currentName: string | null = null;
   for (const rawLine of content.split("\n")) {
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
     if (/^\S/.test(rawLine)) {
       const header = rawLine.trim();
       currentName = header.endsWith(":")
@@ -453,52 +759,87 @@ export function parseYarnLockManifest(content: string): ParsedDependency[] {
 
 /** Parse Python pyproject.toml (PEP 621 + Poetry) dependencies without external TOML libs. */
 export function parsePyprojectTomlManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
-  const reqPy = content.match(/^\s*requires-python\s*=\s*["']([^"']+)["']/m);
-  if (reqPy?.[1]) {
+  for (const rawLine of content.split("\n")) {
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
+    const line = rawLine.trim();
+    if (!line.startsWith("requires-python")) continue;
+    const i = skipInlineWs(line, "requires-python".length);
+    if (line.charAt(i) !== "=") continue;
+    const rest = line.slice(i + 1);
+    const dq = rest.indexOf('"');
+    const sq = rest.indexOf("'");
+    const qi = dq < 0 ? sq : sq < 0 ? dq : Math.min(dq, sq);
+    if (qi < 0) continue;
+    const q = readQuoted(rest, qi);
+    if (!q?.value) continue;
     out.push({
       package_name: "python",
       ecosystem: "pypi",
-      spec: reqPy[1],
-      normalized_version: extractVersionFromSpec(reqPy[1]),
+      spec: q.value,
+      normalized_version: extractVersionFromSpec(q.value),
       section: "project",
       source_manifest: "pyproject.toml",
     });
+    break;
   }
 
-  // PEP 621 dependencies = [ "fastapi>=0.115", ... ]
-  const depArrays = content.matchAll(/(?:^|\n)\s*dependencies\s*=\s*\[([\s\S]*?)\]/g);
-  for (const block of depArrays) {
-    const inner = block[1] ?? "";
-    for (const m of inner.matchAll(/["']([A-Za-z0-9_.-]+)(?:\[[^\]]+\])?\s*([^"']*)["']/g)) {
-      const name = m[1]?.trim();
-      if (!name) continue;
-      const spec = (m[2] ?? "").trim() || "*";
-      out.push({
-        package_name: name.toLowerCase(),
-        ecosystem: "pypi",
-        spec,
-        normalized_version: extractVersionFromSpec(spec),
-        section: "dependencies",
-        source_manifest: "pyproject.toml",
-      });
+  // PEP 621 dependencies = [ "fastapi>=0.115", ... ] — located by linear indexOf scans.
+  let pos = 0;
+  while (pos < content.length) {
+    const idx = content.indexOf("dependencies", pos);
+    if (idx < 0) break;
+    let b = idx - 1;
+    while (b >= 0 && isInlineWs(content.charAt(b))) b -= 1;
+    const boundaryOk = b < 0 || content.charAt(b) === "\n";
+    let i = skipAnyWs(content, idx + "dependencies".length);
+    if (boundaryOk && content.charAt(i) === "=") {
+      i = skipAnyWs(content, i + 1);
+      if (content.charAt(i) === "[") {
+        const close = content.indexOf("]", i + 1);
+        if (close < 0) break;
+        const inner = content.slice(i + 1, close);
+        for (const token of scanQuotedValues(inner)) {
+          let j = 0;
+          while (j < token.length && isPyNameChar(token.charAt(j))) j += 1;
+          if (j === 0) continue;
+          const name = token.slice(0, j);
+          let specPart = token.slice(j);
+          if (specPart.startsWith("[")) {
+            const cb = specPart.indexOf("]");
+            if (cb >= 0) specPart = specPart.slice(cb + 1);
+          }
+          const spec = specPart.trim() || "*";
+          out.push({
+            package_name: name.toLowerCase(),
+            ecosystem: "pypi",
+            spec,
+            normalized_version: extractVersionFromSpec(spec),
+            section: "dependencies",
+            source_manifest: "pyproject.toml",
+          });
+        }
+        pos = close + 1;
+        continue;
+      }
     }
+    pos = idx + "dependencies".length;
   }
 
   // Poetry [tool.poetry.dependencies]
-  const poetryMatch = content.match(/\[tool\.poetry\.dependencies\]([\s\S]*?)(?=\n\[|$)/);
-  if (poetryMatch?.[1]) {
-    for (const line of poetryMatch[1].split("\n")) {
+  forEachSectionBody(content, new Set(["tool.poetry.dependencies"]), (_name, body) => {
+    for (const line of body.split("\n")) {
+      if (line.length > MAX_LINE_LENGTH) continue;
       const clean = line.split("#")[0]?.trim() ?? "";
-      const kv = clean.match(/^([A-Za-z0-9_.-]+)\s*=\s*(.+)$/);
-      if (!kv?.[1] || !kv[2]) continue;
-      const name = kv[1].toLowerCase();
-      const rawVal = kv[2].trim();
+      const kv = parseEqualsLine(clean, isPyNameChar, false);
+      if (!kv) continue;
+      const rawVal = kv.value;
       const verMatch =
         rawVal.match(/version\s*=\s*["']([^"']+)["']/) ?? rawVal.match(/^["']([^"']+)["']$/);
       const spec = verMatch?.[1] ?? rawVal;
       out.push({
-        package_name: name,
+        package_name: kv.name.toLowerCase(),
         ecosystem: "pypi",
         spec,
         normalized_version: extractVersionFromSpec(spec),
@@ -506,24 +847,28 @@ export function parsePyprojectTomlManifest(content: string): ParsedDependency[] 
         source_manifest: "pyproject.toml",
       });
     }
-  }
+  });
   return out;
 }
 
 /** Parse Rust Cargo.toml dependencies without external TOML libs. */
 export function parseCargoTomlManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
-  const sectionRe =
-    /\[(dependencies|dev-dependencies|build-dependencies|workspace\.dependencies)\]([\s\S]*?)(?=\n\[|$)/g;
-  for (const match of content.matchAll(sectionRe)) {
-    const section = match[1] ?? "dependencies";
-    const body = match[2] ?? "";
+  const sectionNames = new Set([
+    "dependencies",
+    "dev-dependencies",
+    "build-dependencies",
+    "workspace.dependencies",
+  ]);
+  forEachSectionBody(content, sectionNames, (section, body) => {
     for (const line of body.split("\n")) {
+      if (line.length > MAX_LINE_LENGTH) continue;
       const clean = line.split("#")[0]?.trim() ?? "";
-      const kv = clean.match(/^([A-Za-z0-9_-]+)\s*=\s*(.+)$/);
-      if (!kv?.[1] || !kv[2]) continue;
-      const name = kv[1];
-      const val = kv[2].trim();
+      const kv = parseEqualsLine(clean, isCargoNameChar, false);
+      if (!kv) continue;
+      const name = kv.name;
+      const val = kv.value;
       const verMatch =
         val.match(/version\s*=\s*["']([^"']+)["']/) ?? val.match(/^["']([^"']+)["']$/);
       const spec = verMatch?.[1] ?? val;
@@ -536,8 +881,23 @@ export function parseCargoTomlManifest(content: string): ParsedDependency[] {
         source_manifest: "Cargo.toml",
       });
     }
-  }
+  });
   return out;
+}
+
+/** First quoted `key = "value"` assignment in a TOML block body, scanned per line. */
+function tomlQuotedAssignment(body: string, key: string): string | undefined {
+  for (const line of body.split("\n")) {
+    if (line.length > MAX_LINE_LENGTH) continue;
+    const trimmed = line.trim();
+    if (!trimmed.startsWith(key)) continue;
+    let i = skipInlineWs(trimmed, key.length);
+    if (trimmed.charAt(i) !== "=") continue;
+    i = skipInlineWs(trimmed, i + 1);
+    const q = readQuoted(trimmed, i);
+    if (q?.value) return q.value.trim();
+  }
+  return undefined;
 }
 
 /** Extract name/version pairs from `[[package]]` blocks (Cargo.lock, poetry.lock). */
@@ -547,20 +907,30 @@ function parseTomlLockPackageBlocks(
   sourceManifest: ManifestKind,
   lowercaseName: boolean,
 ): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
-  for (const block of content.matchAll(/\[\[package\]\]([\s\S]*?)(?=\[\[package\]\]|$)/g)) {
-    const body = block[1] ?? "";
-    const name = body.match(/^\s*name\s*=\s*["']([^"']+)["']/m)?.[1]?.trim();
-    const version = body.match(/^\s*version\s*=\s*["']([^"']+)["']/m)?.[1]?.trim();
-    if (!name || !version) continue;
-    out.push({
-      package_name: lowercaseName ? name.toLowerCase() : name,
-      ecosystem,
-      spec: version,
-      normalized_version: version,
-      section: "package",
-      source_manifest: sourceManifest,
-    });
+  const marker = "[[package]]";
+  let pos = 0;
+  while (pos < content.length) {
+    const start = content.indexOf(marker, pos);
+    if (start < 0) break;
+    const bodyStart = start + marker.length;
+    const next = content.indexOf(marker, bodyStart);
+    const body = content.slice(bodyStart, next < 0 ? content.length : next);
+    const name = tomlQuotedAssignment(body, "name");
+    const version = tomlQuotedAssignment(body, "version");
+    if (name && version) {
+      out.push({
+        package_name: lowercaseName ? name.toLowerCase() : name,
+        ecosystem,
+        spec: version,
+        normalized_version: version,
+        section: "package",
+        source_manifest: sourceManifest,
+      });
+    }
+    if (next < 0) break;
+    pos = next;
   }
   return out;
 }
@@ -572,46 +942,80 @@ export function parseCargoLockManifest(content: string): ParsedDependency[] {
 
 /** Parse Go go.mod directives. */
 export function parseGoModManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
-  const goVer = content.match(/^\s*go\s+(\d+\.\d+(?:\.\d+)?)/m);
-  if (goVer?.[1]) {
+  const lines = content.split("\n");
+  const isGoVersionToken = (token: string): boolean => {
+    const parts = token.split(".");
+    if (parts.length < 2 || parts.length > 3) return false;
+    return parts.every((p) => p.length > 0 && [...p].every(isDigitChar));
+  };
+  for (const rawLine of lines) {
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
+    const trimmed = rawLine.trim();
+    if (!trimmed.startsWith("go") || !isInlineWs(trimmed.charAt(2))) continue;
+    const token = splitWhitespace(trimmed.slice(2))[0] ?? "";
+    if (!isGoVersionToken(token)) continue;
     out.push({
       package_name: "go",
       ecosystem: "golang",
-      spec: goVer[1],
-      normalized_version: goVer[1],
+      spec: token,
+      normalized_version: token,
       section: "toolchain",
       source_manifest: "go.mod",
     });
+    break;
   }
-  const singleRe = /^\s*require\s+([^\s()]+)\s+([^\s/]+)/gm;
-  for (const m of content.matchAll(singleRe)) {
-    if (!m[1] || !m[2]) continue;
-    out.push({
-      package_name: m[1],
+  const singles: ParsedDependency[] = [];
+  const blocks: ParsedDependency[] = [];
+  const blockPush = (segment: string): void => {
+    const clean = segment.split("//")[0]?.trim() ?? "";
+    const tokens = splitWhitespace(clean);
+    if (tokens.length !== 2 || !tokens[0] || !tokens[1]) return;
+    blocks.push({
+      package_name: tokens[0],
       ecosystem: "golang",
-      spec: m[2],
-      normalized_version: extractVersionFromSpec(m[2]),
+      spec: tokens[1],
+      normalized_version: extractVersionFromSpec(tokens[1]),
+      section: "require",
+      source_manifest: "go.mod",
+    });
+  };
+  let inBlock = false;
+  for (const rawLine of lines) {
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
+    if (inBlock) {
+      const close = rawLine.indexOf(")");
+      blockPush(close >= 0 ? rawLine.slice(0, close) : rawLine);
+      if (close >= 0) inBlock = false;
+      continue;
+    }
+    const trimmed = rawLine.trim();
+    if (!trimmed.startsWith("require")) continue;
+    const afterKw = skipInlineWs(trimmed, "require".length);
+    if (afterKw === "require".length && trimmed.charAt(afterKw) !== "(") continue;
+    if (trimmed.charAt(afterKw) === "(") {
+      const segment = trimmed.slice(afterKw + 1);
+      const close = segment.indexOf(")");
+      blockPush(close >= 0 ? segment.slice(0, close) : segment);
+      if (close < 0) inBlock = true;
+      continue;
+    }
+    const tokens = splitWhitespace(trimmed.slice(afterKw));
+    if (tokens.length < 2 || !tokens[0] || !tokens[1]) continue;
+    if (tokens[0].includes("(") || tokens[0].includes(")")) continue;
+    const spec = tokens[1].split("/")[0] ?? "";
+    if (!spec) continue;
+    singles.push({
+      package_name: tokens[0],
+      ecosystem: "golang",
+      spec,
+      normalized_version: extractVersionFromSpec(spec),
       section: "require",
       source_manifest: "go.mod",
     });
   }
-  const blockRe = /require\s*\(([\s\S]*?)\)/g;
-  for (const block of content.matchAll(blockRe)) {
-    for (const line of (block[1] ?? "").split("\n")) {
-      const clean = line.split("//")[0]?.trim() ?? "";
-      const m = clean.match(/^([^\s]+)\s+([^\s]+)$/);
-      if (!m?.[1] || !m[2]) continue;
-      out.push({
-        package_name: m[1],
-        ecosystem: "golang",
-        spec: m[2],
-        normalized_version: extractVersionFromSpec(m[2]),
-        section: "require",
-        source_manifest: "go.mod",
-      });
-    }
-  }
+  out.push(...singles, ...blocks);
   return out;
 }
 
@@ -621,18 +1025,30 @@ export function parseGoModManifest(content: string): ParsedDependency[] {
  * same module+version; a module with only a `/go.mod` line is kept once.
  */
 export function parseGoSumManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
   const seen = new Set<string>();
-  for (const m of content.matchAll(/^(\S+)\s+(v[^\s/]+)(?:\/go\.mod)?\s+h1:\S+/gm)) {
-    if (!m[1] || !m[2]) continue;
-    const key = `${m[1]}@${m[2]}`;
+  for (const rawLine of content.split("\n")) {
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
+    const tokens = splitWhitespace(rawLine.trim());
+    if (tokens.length < 3 || !tokens[0] || !tokens[1] || !tokens[2]) continue;
+    if (!tokens[2].startsWith("h1:")) continue;
+    if (tokens[1].charAt(0) !== "v") continue;
+    let version = tokens[1];
+    const slash = version.indexOf("/");
+    if (slash >= 0) {
+      if (version.slice(slash) !== "/go.mod") continue;
+      version = version.slice(0, slash);
+    }
+    if (version.length < 2) continue;
+    const key = `${tokens[0]}@${version}`;
     if (seen.has(key)) continue;
     seen.add(key);
     out.push({
-      package_name: m[1],
+      package_name: tokens[0],
       ecosystem: "golang",
-      spec: m[2],
-      normalized_version: m[2].replace(/^v/i, ""),
+      spec: version,
+      normalized_version: version.slice(1),
       section: "require",
       source_manifest: "go.sum",
     });
@@ -675,25 +1091,33 @@ export function parseRequirementsTxtManifest(content: string): ParsedDependency[
 
 /** Parse Pipfile [packages]/[dev-packages] via a basic TOML line scan (no TOML lib). */
 export function parsePipfileManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
   let section: string | null = null;
   for (const rawLine of content.split("\n")) {
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
     const line = rawLine.split("#")[0]?.trim() ?? "";
     if (!line) continue;
-    const header = line.match(/^\[+\s*([^\]]+?)\s*\]+$/);
-    if (header?.[1]) {
-      section = header[1].trim();
-      continue;
+    if (line.startsWith("[") && line.endsWith("]")) {
+      let hs = 0;
+      while (line.charAt(hs) === "[") hs += 1;
+      let he = line.length;
+      while (he > hs && line.charAt(he - 1) === "]") he -= 1;
+      const inner = line.slice(hs, he).trim();
+      if (inner && !inner.includes("]")) {
+        section = inner;
+        continue;
+      }
     }
     if (section !== "packages" && section !== "dev-packages") continue;
-    const kv = line.match(/^"?([A-Za-z0-9_.-]+)"?\s*=\s*(.+)$/);
-    if (!kv?.[1] || !kv[2]) continue;
-    const val = kv[2].trim();
+    const kv = parseEqualsLine(line, isPyNameChar, true);
+    if (!kv) continue;
+    const val = kv.value;
     const quoted = val.match(/^["']([^"']+)["']$/);
     const versionInTable = val.match(/version\s*=\s*["']([^"']+)["']/);
     const spec = quoted?.[1] ?? versionInTable?.[1] ?? "*";
     out.push({
-      package_name: kv[1].toLowerCase(),
+      package_name: kv.name.toLowerCase(),
       ecosystem: "pypi",
       spec,
       normalized_version: extractVersionFromSpec(spec),
@@ -706,6 +1130,7 @@ export function parsePipfileManifest(content: string): ParsedDependency[] {
 
 /** Parse Pipfile.lock (JSON) default/develop entries, with a regex fallback for malformed JSON. */
 export function parsePipfileLockManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
   try {
     const lock = JSON.parse(content) as Record<string, unknown>;
@@ -755,17 +1180,35 @@ export function parsePoetryLockManifest(content: string): ParsedDependency[] {
 
 /** Parse Ruby Gemfile `gem "name", "~> x.y"` lines. Dynamic Ruby (eval, variables, ENV) is not evaluated. */
 export function parseGemfileManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
+  const isVersionConstraint = (q: string): boolean => {
+    const ops = ["~>", ">=", "<=", "!=", ">", "<", "="];
+    let i = 0;
+    for (const op of ops) {
+      if (q.startsWith(op, i)) {
+        i += op.length;
+        break;
+      }
+    }
+    i = skipInlineWs(q, i);
+    return isDigitChar(q.charAt(i));
+  };
   for (const rawLine of content.split("\n")) {
-    const line = rawLine.replace(/\s+#.*$/, "").trim();
-    const m = line.match(/^gem\s+["']([^"']+)["']\s*(?:,\s*(.*))?$/);
-    if (!m?.[1]) continue;
-    const constraints = [...(m[2] ?? "").matchAll(/["']([^"']+)["']/g)]
-      .map((q) => q[1]?.trim() ?? "")
-      .filter((q) => /^(~>|>=|<=|!=|>|<|=)?\s*\d/.test(q));
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
+    const line = stripHashComment(rawLine).trim();
+    if (!line.startsWith("gem") || !isInlineWs(line.charAt(3))) continue;
+    const qi = skipInlineWs(line, 3);
+    const q = readQuoted(line, qi);
+    if (!q?.value) continue;
+    const rest = line.slice(q.end).trim();
+    if (rest && !rest.startsWith(",")) continue;
+    const constraints = scanQuotedValues(rest ? rest.slice(1) : "")
+      .map((v) => v.trim())
+      .filter(isVersionConstraint);
     const spec = constraints.join(", ") || "*";
     out.push({
-      package_name: m[1],
+      package_name: q.value,
       ecosystem: "ruby",
       spec,
       normalized_version: extractVersionFromSpec(spec),
@@ -782,10 +1225,12 @@ export function parseGemfileManifest(content: string): ParsedDependency[] {
  * sub-dependency lines, PLATFORMS, and DEPENDENCIES sections are excluded.
  */
 export function parseGemfileLockManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
   let section: string | null = null;
   let inSpecs = false;
   for (const rawLine of content.split("\n")) {
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
     const trimmed = rawLine.trim();
     if (/^\S/.test(rawLine) && /^[A-Z][A-Z ]*$/.test(trimmed)) {
       section = trimmed;

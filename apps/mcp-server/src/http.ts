@@ -261,11 +261,12 @@ export async function STATUS(): Promise<Response> {
       },
     );
   } catch (error) {
+    console.error(error);
     return new Response(
       JSON.stringify({
         ok: false,
         error: "catalog_unavailable",
-        message: error instanceof Error ? error.message : String(error),
+        message: "Catalog data is unavailable.",
       }),
       {
         status: 500,

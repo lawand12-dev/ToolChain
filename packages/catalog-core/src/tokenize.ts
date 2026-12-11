@@ -45,7 +45,11 @@ export function tokenizeQuery(query: string): string[] {
 
   const matches = raw.match(/\.?[a-z0-9][a-z0-9+#.-]*/g) ?? [];
   const cleaned = matches
-    .map((token) => token.replace(/[.-]+$/, ""))
+    .map((token) => {
+      let end = token.length;
+      while (end > 0 && (token[end - 1] === "." || token[end - 1] === "-")) end -= 1;
+      return token.slice(0, end);
+    })
     .filter((token) => token.length > 0);
   const wholeQueryIsSingleCharacter = cleaned.length === 1 && cleaned[0]?.length === 1;
 

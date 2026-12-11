@@ -66,6 +66,19 @@ describe("semver range evaluator", () => {
     expect(satisfiesVersionRange("1.0.0", "")).toBe("unknown");
   });
 
+  it("handles long space runs after operators (ReDoS near-match) linearly", () => {
+    const spaces = " ".repeat(10_000);
+    // Operator with only spaces: no version follows, so unknown.
+    expect(satisfiesVersionRange("1.0.0", `>=${spaces}`)).toBe("unknown");
+    // Operator + long spaces + non-version: unknown, not a hang.
+    expect(satisfiesVersionRange("1.0.0", `>=${spaces}!`)).toBe("unknown");
+    expect(satisfiesVersionRange("1.0.0", `${spaces}>=${spaces}1.0.0`)).toBe("satisfied");
+    // Long run between two valid comparators still parses both.
+    expect(satisfiesVersionRange("1.5.0", `>=1.0.0${spaces}<2.0.0`)).toBe("satisfied");
+    expect(isValidSemverRange(`>=${spaces}`)).toBe(false);
+    expect(isValidSemverRange(`>=${spaces}1.0.0`)).toBe(true);
+  });
+
   it("validates range syntax", () => {
     expect(isValidSemverRange(">=18.0.0 <22.0.0")).toBe(true);
     expect(isValidSemverRange("^1.2.3 || ~2.0.0")).toBe(true);

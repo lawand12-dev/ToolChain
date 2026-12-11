@@ -151,13 +151,15 @@ export function resolveEntity(
     };
   }
 
-  const domainQuery =
-    q.includes(".") && !q.includes(" ")
-      ? q
-          .replace(/^https?:\/\//, "")
-          .replace(/^www\./, "")
-          .replace(/\/.*$/, "")
-      : null;
+  let domainQuery: string | null = null;
+  if (q.includes(".") && !q.includes(" ")) {
+    let candidate = q;
+    if (candidate.startsWith("https://")) candidate = candidate.slice("https://".length);
+    else if (candidate.startsWith("http://")) candidate = candidate.slice("http://".length);
+    if (candidate.startsWith("www.")) candidate = candidate.slice("www.".length);
+    const slashIndex = candidate.indexOf("/");
+    domainQuery = slashIndex >= 0 ? candidate.slice(0, slashIndex) : candidate;
+  }
   if (domainQuery) {
     const domainHits = records.filter((r) => {
       const primaryHost = extractHostDomain(r.links.official_site);
