@@ -14,6 +14,7 @@ export {
   formatAuditMarkdown,
   parseCargoLockManifest,
   parseCargoTomlManifest,
+  parseGemfileLockManifest,
   parseGemfileManifest,
   parseGoModManifest,
   parseGoSumManifest,
@@ -21,10 +22,12 @@ export {
   parsePackageLockManifest,
   parsePipfileLockManifest,
   parsePipfileManifest,
+  parsePnpmWorkspaceManifest,
   parsePoetryLockManifest,
   parsePomXmlManifest,
   parsePyprojectTomlManifest,
   parseRequirementsTxtManifest,
+  parseYarnBerryLockManifest,
   parseYarnLockManifest,
 } from "./audit.js";
 export type {

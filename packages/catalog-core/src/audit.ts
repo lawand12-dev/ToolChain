@@ -2,9 +2,10 @@
  * Deterministic, zero-LLM repository manifest auditing engine.
  *
  * Parses package.json, pyproject.toml, requirements.txt, Pipfile,
- * Pipfile.lock, Cargo.toml, go.mod, Gemfile, pom.xml, lockfiles
- * (package-lock.json, yarn.lock, Cargo.lock, go.sum, poetry.lock), or
- * structured dependency maps, resolves packages against canonical
+ * Pipfile.lock, Cargo.toml, go.mod, Gemfile, Gemfile.lock, pom.xml,
+ * pnpm-workspace.yaml, lockfiles (package-lock.json, yarn.lock v1 and
+ * Berry, Cargo.lock, go.sum, poetry.lock), or structured dependency
+ * maps, resolves packages against canonical
  * ToolChain records,
  * runs EOL/version checks, license/copyleft checks, stack conflict analysis,
  * playbook matching, and CycloneDX 1.6 SBOM component projection.
@@ -24,6 +25,8 @@ export type ManifestKind =
   | "Cargo.toml"
   | "go.mod"
   | "Gemfile"
+  | "Gemfile.lock"
+  | "pnpm-workspace.yaml"
   | "pom.xml"
   | "package-lock.json"
   | "yarn.lock"
@@ -127,6 +130,7 @@ const LOCKFILE_KINDS = new Set<ManifestKind>([
   "go.sum",
   "poetry.lock",
   "Pipfile.lock",
+  "Gemfile.lock",
 ]);
 
 /** Package-to-canonical-ID aliases for common ecosystem packages whose name differs from slug. */
@@ -367,8 +371,60 @@ function yarnLockKeyName(key: string): string | null {
   return idx > 0 ? clean.slice(0, idx) : clean;
 }
 
-/** Parse yarn.lock v1 blocks (`"name@range":` + indented `version "x"`) via a line scan. */
+/** Berry (YAML) yarn.lock sniff: `__metadata:` key or `header:` + indented `version: x` (v1 uses `version "x"`). */
+function isYarnBerryLockContent(content: string): boolean {
+  return /^__metadata\s*:/m.test(content) || /^\S[^\n]*:\s*\n\s+version:\s*\S/m.test(content);
+}
+
+/**
+ * Parse Yarn Berry yarn.lock (YAML) entries (`"name@npm:range":` or
+ * `name@npm:range:` + indented `version: x`) via a hand-rolled line scan.
+ * `__metadata` is skipped, as are non-npm protocols (workspace/link/file/
+ * portal/patch/virtual); entries with no protocol are accepted.
+ */
+export function parseYarnBerryLockManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  let currentName: string | null = null;
+  for (const rawLine of content.split("\n")) {
+    if (/^\S/.test(rawLine)) {
+      const header = rawLine.trim();
+      if (!header.endsWith(":")) {
+        currentName = null;
+        continue;
+      }
+      const key = header
+        .slice(0, -1)
+        .trim()
+        .replace(/^"(.*)"$/, "$1");
+      if (key === "__metadata") {
+        currentName = null;
+        continue;
+      }
+      const first = key.split(",")[0]?.trim().replace(/^"|"$/g, "") ?? "";
+      const protocol = first.match(/@([a-z][a-z-]*):/);
+      currentName =
+        protocol && protocol[1] !== "npm" ? null : yarnLockKeyName(first.split(",")[0] ?? "");
+      continue;
+    }
+    if (!currentName) continue;
+    const vm = rawLine.match(/^\s+version:\s*"?([^"\s]+)"?\s*$/);
+    if (!vm?.[1]) continue;
+    out.push({
+      package_name: currentName,
+      ecosystem: "npm",
+      spec: vm[1],
+      normalized_version: vm[1],
+      section: "dependencies",
+      source_manifest: "yarn.lock",
+    });
+    currentName = null;
+  }
+  return out;
+}
+
+/** Parse yarn.lock v1 blocks (`"name@range":` + indented `version "x"`) via a line scan; Berry YAML content routes to the Berry parser. */
 export function parseYarnLockManifest(content: string): ParsedDependency[] {
+  if (isYarnBerryLockContent(content)) return parseYarnBerryLockManifest(content);
   const out: ParsedDependency[] = [];
   let currentName: string | null = null;
   for (const rawLine of content.split("\n")) {
@@ -720,6 +776,133 @@ export function parseGemfileManifest(content: string): ParsedDependency[] {
   return out;
 }
 
+/**
+ * Parse Gemfile.lock (Bundler) specs: `    name (version)` lines (exactly
+ * four-space indented) under `specs:` in GEM/PATH/GIT sections. Six-space
+ * sub-dependency lines, PLATFORMS, and DEPENDENCIES sections are excluded.
+ */
+export function parseGemfileLockManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  let section: string | null = null;
+  let inSpecs = false;
+  for (const rawLine of content.split("\n")) {
+    const trimmed = rawLine.trim();
+    if (/^\S/.test(rawLine) && /^[A-Z][A-Z ]*$/.test(trimmed)) {
+      section = trimmed;
+      inSpecs = false;
+      continue;
+    }
+    if (section !== "GEM" && section !== "PATH" && section !== "GIT") continue;
+    if (trimmed === "specs:") {
+      inSpecs = true;
+      continue;
+    }
+    if (!inSpecs) continue;
+    if (!/^ {4}\S/.test(rawLine)) continue;
+    const m = rawLine.match(/^ {4}([^\s(]+)\s*\(([^)]+)\)/);
+    if (!m?.[1] || !m[2]) continue;
+    const version = m[2].trim();
+    out.push({
+      package_name: m[1],
+      ecosystem: "ruby",
+      spec: version,
+      normalized_version: extractVersionFromSpec(version),
+      section: section.toLowerCase(),
+      source_manifest: "Gemfile.lock",
+    });
+  }
+  return out;
+}
+
+/**
+ * Parse pnpm-workspace.yaml `catalog:` / `catalogs:` version maps (block or
+ * inline flow style) into npm dependencies. The `packages:` workspace globs
+ * and `onlyBuiltDependencies` (and every other top-level key) are ignored;
+ * a workspace file without catalog entries yields [] gracefully.
+ */
+export function parsePnpmWorkspaceManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  const unquote = (value: string): string => value.trim().replace(/^["']|["']$/g, "");
+  const pushEntry = (rawName: string, rawSpec: string, section: string): void => {
+    const name = unquote(rawName);
+    const spec = unquote(rawSpec.split(/\s+/)[0] ?? "");
+    if (!name || !spec) return;
+    out.push({
+      package_name: name,
+      ecosystem: "npm",
+      spec,
+      normalized_version: extractVersionFromSpec(spec),
+      section,
+      source_manifest: "pnpm-workspace.yaml",
+    });
+  };
+  const parseKeyValue = (line: string): { name: string; spec: string } | null => {
+    const m = line.trim().match(/^(?:"([^"]+)"|'([^']+)'|([^:\s]+))\s*:\s*(.*)$/);
+    if (!m) return null;
+    return { name: m[1] ?? m[2] ?? m[3] ?? "", spec: (m[4] ?? "").trim() };
+  };
+  const parseFlowMap = (inner: string, section: string): void => {
+    for (const part of inner.split(",")) {
+      const kv = parseKeyValue(part);
+      if (kv) pushEntry(kv.name, kv.spec, section);
+    }
+  };
+
+  let section: string | null = null;
+  let sectionIndent = 0;
+  let inCatalogs = false;
+  let skipDeeperThan: number | null = null;
+  for (const rawLine of content.split("\n")) {
+    const trimmed = rawLine.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    if (/^\S/.test(rawLine)) {
+      section = null;
+      inCatalogs = false;
+      skipDeeperThan = null;
+      const top = trimmed.match(/^([A-Za-z0-9_-]+)\s*:\s*(.*)$/);
+      const key = top?.[1] ?? "";
+      const rest = (top?.[2] ?? "").trim();
+      if (key === "catalog") {
+        if (rest.startsWith("{")) parseFlowMap(rest.replace(/^\{|\}$/g, ""), "catalog");
+        else {
+          section = "catalog";
+          sectionIndent = 0;
+        }
+      } else if (key === "catalogs") {
+        inCatalogs = true;
+      }
+      continue;
+    }
+    const indent = rawLine.match(/^\s*/)?.[0].length ?? 0;
+    if (skipDeeperThan !== null && indent > skipDeeperThan) continue;
+    skipDeeperThan = null;
+    if (inCatalogs && indent === 2) {
+      const kv = parseKeyValue(trimmed);
+      if (!kv?.name) continue;
+      const name = `catalogs.${unquote(kv.name)}`;
+      if (kv.spec.startsWith("{")) {
+        parseFlowMap(kv.spec.replace(/^\{|\}$/g, ""), name);
+        section = name;
+      } else if (!kv.spec) {
+        section = name;
+      } else {
+        section = null;
+      }
+      sectionIndent = 2;
+      continue;
+    }
+    if (!section || indent <= sectionIndent) continue;
+    const kv = parseKeyValue(trimmed);
+    if (!kv?.name) continue;
+    if (!kv.spec) {
+      skipDeeperThan = indent;
+      continue;
+    }
+    pushEntry(kv.name, kv.spec, section);
+  }
+  return out;
+}
+
 /** Parse Maven pom.xml <dependencies> via XML-lite regex (no XML lib); build-plugin deps excluded. */
 export function parsePomXmlManifest(content: string): ParsedDependency[] {
   const out: ParsedDependency[] = [];
@@ -763,6 +946,10 @@ export function parsePomXmlManifest(content: string): ParsedDependency[] {
 export function detectManifestKind(input: ManifestInput): ManifestKind {
   if (input.kind) return input.kind;
   const fname = (input.filename ?? "").toLowerCase();
+  if (fname.endsWith("gemfile.lock")) return "Gemfile.lock";
+  if (fname.endsWith("pnpm-workspace.yaml") || fname.endsWith("pnpm-workspace.yml")) {
+    return "pnpm-workspace.yaml";
+  }
   if (fname.endsWith("package-lock.json")) return "package-lock.json";
   if (fname.endsWith("package.json")) return "package.json";
   if (fname.endsWith("pyproject.toml")) return "pyproject.toml";
@@ -793,6 +980,19 @@ export function detectManifestKind(input: ManifestInput): ManifestKind {
     return "package-lock.json";
   }
   if (content.startsWith("{")) return "package.json";
+  if (
+    /^(?:GEM|PATH|GIT)\s*\n\s+remote\s*:/m.test(content) ||
+    /^\s+specs\s*:\s*\n {4}\S[^\n]*\(/m.test(content)
+  ) {
+    return "Gemfile.lock";
+  }
+  if (
+    /^catalogs?\s*:/m.test(content) ||
+    (/^packages\s*:/m.test(content) &&
+      (/^\s+-\s*\S/m.test(content) || /^onlyBuiltDependencies\s*:/m.test(content)))
+  ) {
+    return "pnpm-workspace.yaml";
+  }
   // poetry.lock and Cargo.lock both use [[package]]; Poetry signals win first.
   if (
     /\[\[package\]\]/.test(content) &&
@@ -803,7 +1003,11 @@ export function detectManifestKind(input: ManifestInput): ManifestKind {
     return "poetry.lock";
   }
   if (/\[\[package\]\]/.test(content)) return "Cargo.lock";
-  if (/^# yarn lockfile v/m.test(content) || /^\S[^\n]*:\s*\n\s+version\s+["']/m.test(content)) {
+  if (
+    isYarnBerryLockContent(content) ||
+    /^# yarn lockfile v/m.test(content) ||
+    /^\S[^\n]*:\s*\n\s+version\s+["']/m.test(content)
+  ) {
     return "yarn.lock";
   }
   if (/<(?:\w+:)?project[\s>]/.test(content) || /<(?:\w+:)?artifactId>/.test(content)) {
@@ -887,6 +1091,10 @@ function parseManifestInput(input: ManifestInput): {
       return { kind, deps: parseGoModManifest(content) };
     case "Gemfile":
       return { kind, deps: parseGemfileManifest(content) };
+    case "Gemfile.lock":
+      return { kind, deps: parseGemfileLockManifest(content) };
+    case "pnpm-workspace.yaml":
+      return { kind, deps: parsePnpmWorkspaceManifest(content) };
     case "pom.xml":
       return { kind, deps: parsePomXmlManifest(content) };
     case "package-lock.json":
