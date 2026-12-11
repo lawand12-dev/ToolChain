@@ -173,10 +173,17 @@ const s8Pass =
 
 // Scenario 9: Deterministic Onboarding Starter Kit (AGENTS.md + .mcp.json + ADR)
 const s9Kit = buildOnboardingStarterKit(s1);
+let s9McpUrlOk = false;
+try {
+  const parsed = JSON.parse(s9Kit.mcp_json) as {
+    mcpServers?: { toolchain?: { url?: unknown } };
+  };
+  s9McpUrlOk = parsed?.mcpServers?.toolchain?.url === "https://toolchain.run/api/mcp";
+} catch {
+  s9McpUrlOk = false;
+}
 const s9Pass =
-  s9Kit.agents_md.includes("# AGENTS.md") &&
-  s9Kit.mcp_json.includes("https://toolchain.run/api/mcp") &&
-  s9Kit.adr_md.includes("# ADR-001:");
+  s9Kit.agents_md.includes("# AGENTS.md") && s9McpUrlOk && s9Kit.adr_md.includes("# ADR-001:");
 
 // Scenario 10: Ambiguity-safe entity resolution
 const s10Ambig = resolveEntity(records, { schema_version: "1.0.0", redirects: [] }, "tanstack.com");

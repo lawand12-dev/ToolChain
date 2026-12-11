@@ -74,6 +74,10 @@ const CONSTRAINT_OPTIONS = [
   { id: "read-only-mcp", label: "Read-only MCP servers only" },
 ];
 
+function escapeShellDoubleQuoted(s: string): string {
+  return s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\$/g, "\\$").replace(/`/g, "\\`");
+}
+
 export function PreparePage() {
   const [records, setRecords] = useState<CatalogRecord[]>([]);
   const [collections, setCollections] = useState<CollectionManifest[]>([]);
@@ -702,9 +706,11 @@ export function PreparePage() {
                     </ul>
                   )}
                   <pre className="overflow-x-auto rounded-md border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-3 font-mono text-xs text-[var(--color-text)]">
-                    <code>{`npm run catalog -- prepare "${description.replace(/"/g, '\\"')}"${
-                      languages.length > 0 ? ` --lang ${languages.join(" ")}` : ""
-                    }${deployment ? ` --deploy ${deployment}` : ""}`}</code>
+                    <code>{`npm run catalog -- prepare "${escapeShellDoubleQuoted(description)}"${
+                      languages.length > 0
+                        ? ` --lang ${languages.map(escapeShellDoubleQuoted).join(" ")}`
+                        : ""
+                    }${deployment ? ` --deploy ${escapeShellDoubleQuoted(deployment)}` : ""}`}</code>
                   </pre>
                 </section>
               </>
