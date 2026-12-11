@@ -7,6 +7,9 @@
   "functions": {
     "api/mcp.mjs": {
       "includeFiles": "{generated/catalog.json,generated/indexes/**,knowledge/redirects.json,skills/catalog-research/SKILL.md}"
+    },
+    "api/status.mjs": {
+      "includeFiles": "{generated/catalog.json,generated/indexes/**,knowledge/redirects.json,skills/catalog-research/SKILL.md}"
     }
   },
   "rewrites": [

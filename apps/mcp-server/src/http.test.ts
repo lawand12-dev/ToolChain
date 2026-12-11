@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
-import { createRateLimiter, GET, getClientIp, POST, rateLimitPerMinFromEnv } from "./http";
+import { createRateLimiter, GET, getClientIp, POST, rateLimitPerMinFromEnv, STATUS } from "./http";
 
 // The HTTP transport reads the generated catalog artifacts. CI builds them
 // before running tests; skip locally when they have not been built yet.
@@ -47,6 +47,24 @@ async function callRaw(name: string, args: Record<string, unknown>) {
 }
 
 describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
+  it("STATUS reports ok with catalog version, record count, and tool count", async () => {
+    const res = await STATUS();
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toContain("application/json");
+    const body = (await res.json()) as {
+      ok: boolean;
+      catalog_version: string;
+      records: number;
+      tools: number;
+      generated_at: string;
+    };
+    expect(body.ok).toBe(true);
+    expect(body.catalog_version).toBe(pkg.version);
+    expect(body.records).toBeGreaterThan(0);
+    expect(body.tools).toBe(15);
+    expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
+  });
+
   it("refuses GET with 405 instead of faking an SSE stream", async () => {
     const res = await GET();
     expect(res.status).toBe(405);
@@ -251,6 +269,11 @@ describe("HTTP rate limiter", () => {
     expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: "5" })).toBe(5);
     expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: "bogus" })).toBe(120);
     expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: "-1" })).toBe(120);
+    // Zod coercion parity with the legacy Number()+floor parsing.
+    expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: "5.9" })).toBe(5);
+    expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: " 7 " })).toBe(7);
+    expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: "   " })).toBe(120);
+    expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: "Infinity" })).toBe(120);
   });
 
   it("keys by first x-forwarded-for hop, then cf-connecting-ip, then unknown", () => {

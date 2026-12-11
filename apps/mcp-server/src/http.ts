@@ -17,7 +17,8 @@ import type {
   PlaybookRecord,
   RedirectsRegistry,
 } from "@toolchain/catalog-schema/types";
-import { registerTools } from "./register";
+import { z } from "zod";
+import { registerTools, resolveToolProfile, toolNamesForProfile } from "./register";
 import { SERVER_INFO, SERVER_INSTRUCTIONS } from "./server";
 import { loadSkillMarkdown } from "./skill";
 import type { JsonCatalogData } from "./source";
@@ -44,13 +45,21 @@ export interface RateLimiter {
 
 const DEFAULT_RATE_LIMIT_PER_MIN = 120;
 
+// Coerce, floor floats (legacy behaviour: "5.9" -> 5), then require int >= 0.
+// Any invalid/negative/non-finite input falls back to the default below.
+const rateLimitPerMinSchema = z.coerce
+  .number()
+  .finite()
+  .transform((value) => Math.floor(value))
+  .pipe(z.number().int().nonnegative());
+
 export function rateLimitPerMinFromEnv(
   env: Record<string, string | undefined> = process.env,
 ): number {
   const raw = env["TOOLCHAIN_RATE_LIMIT_PER_MIN"];
   if (raw === undefined || raw.trim() === "") return DEFAULT_RATE_LIMIT_PER_MIN;
-  const parsed = Number(raw);
-  return Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : DEFAULT_RATE_LIMIT_PER_MIN;
+  const parsed = rateLimitPerMinSchema.safeParse(raw);
+  return parsed.success ? parsed.data : DEFAULT_RATE_LIMIT_PER_MIN;
 }
 
 export function createRateLimiter(options: RateLimiterOptions = {}): RateLimiter {
@@ -232,6 +241,38 @@ export async function GET(): Promise<Response> {
       headers: { Allow: "POST, OPTIONS", "Content-Type": "application/json" },
     },
   );
+}
+
+/** Liveness/readiness probe for `/api/status`: catalog size + tool surface, no per-record data. */
+export async function STATUS(): Promise<Response> {
+  try {
+    const data = loadData();
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        catalog_version: SERVER_INFO.version,
+        records: data.records.length,
+        tools: toolNamesForProfile(resolveToolProfile()).length,
+        generated_at: new Date().toISOString(),
+      }),
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+      },
+    );
+  } catch (error) {
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        error: "catalog_unavailable",
+        message: error instanceof Error ? error.message : String(error),
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+      },
+    );
+  }
 }
 
 async function requestId(request: Request): Promise<string | number | null> {

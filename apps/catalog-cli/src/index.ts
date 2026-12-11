@@ -40,6 +40,7 @@ import pkg from "../package.json";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, resolveChoiceResource, saveChoice } from "./choices";
 import { summarizeCollection, summarizePlaybook } from "./commands";
+import { buildCompletion, type CompletionShell } from "./completion";
 import { type AgentTarget, agentInstall } from "./init";
 
 function cacheDbPath(): string {
@@ -897,6 +898,20 @@ program
     const conflicts = detectStackConflicts(allRecords(c), resolved);
     c.db.close();
     out(json({ stack_ids: resolved, conflict_count: conflicts.length, conflicts }));
+  });
+
+program
+  .command("completion")
+  .description("Print a shell completion script (bash | zsh | fish) generated from the live CLI")
+  .argument("<shell>", "Shell: bash | zsh | fish")
+  .action((shell: string) => {
+    const shells: CompletionShell[] = ["bash", "zsh", "fish"];
+    if (!(shells as string[]).includes(shell)) {
+      process.stderr.write(`unknown shell: ${shell}. Use one of: ${shells.join(", ")}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    out(buildCompletion(program, shell as CompletionShell));
   });
 
 program.parseAsync(process.argv).catch((e) => {
