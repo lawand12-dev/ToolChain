@@ -39,6 +39,20 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  - ev-004
+  tiers:
+    - name: TiDB Cloud Starter
+      price_usd_month: 0
+      summary: $0/month with free monthly allowance (25 GiB row storage, 250M request units); usage beyond is billed.
+    - name: TiDB Cloud Essential
+      price_usd_month: 400
+      summary: Compute from $400/month; minimum capacity charges apply, storage extra.
+    - name: TiDB Cloud Premium
+      price_usd_month: 1800
+      summary: Compute from $1,800/month; minimum capacity charges apply, storage extra.
+    - name: TiDB Cloud Dedicated
+      price_usd_month: 1376
+      summary: Cluster from $1,376/month; rates vary by provider, region and configuration.
 platforms:
 - linux
 - macos
@@ -144,6 +158,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 8.5.8
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: Official TiDB pricing page lists Cloud Starter starting at $0/month with free allowance, Essential compute from $400/month, Premium compute from $1,800/month, and Dedicated cluster from $1,376/month.
+  source_url: https://www.pingcap.com/pricing/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - Date-based v26.x tags exist without matching GitHub Releases at verification time, and releases/latest resolves to the later-published v7.5.8 LTS patch; confirm the intended line before pinning.
 spec:
@@ -238,5 +258,6 @@ SELECT id, user_id FROM events;
 | `ev-001` | TiDB v8.5.8 is a published stable release in the pingcap/tidb repository under the Apache-2.0 License. | https://github.com/pingcap/tidb/releases/tag/v8.5.8 | 2026-12-11 |
 | `ev-002` | TiDB documentation describes a MySQL-compatible distributed SQL database built on TiKV storage with PD scheduling and optional TiFlash HTAP analytics. | https://docs.pingcap.com/tidb/stable | 2026-12-11 |
 | `ev-003` | The LICENSE file in the pingcap/tidb repository is the Apache License 2.0 text. | https://github.com/pingcap/tidb/blob/master/LICENSE | 2026-12-11 |
+| `ev-004` | TiDB Cloud Starter, Essential, Premium and Dedicated pricing | TiDB Cloud pricing | 2026-12-11 |
 
 **Unknowns:** Date-based v26.x tags exist without matching GitHub Releases at verification time, and releases/latest resolves to the later-published v7.5.8 LTS patch; confirm the intended line before pinning.

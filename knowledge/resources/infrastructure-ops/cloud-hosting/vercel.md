@@ -40,6 +40,17 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  - ev-005
+  tiers:
+    - name: Hobby
+      price_usd_month: 0
+      summary: $0/mo starting place with automatic CI/CD and global CDN.
+    - name: Pro
+      price_usd_month: 20
+      summary: $20/mo with $20 included usage credit and advanced spend management.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing for organizations; contact sales.
 platforms:
 - linux
 - macos
@@ -146,6 +157,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 58.x
   observed_at: '2026-12-11'
+- id: ev-005
+  claim: Official Vercel pricing page lists Hobby at $0/mo, Pro at $20/mo, and Enterprise at custom pricing.
+  source_url: https://vercel.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - Hosted platform limits (build minutes, bandwidth, function duration) change by plan and are not pinned by the CLI version; check current plan docs before committing to budgets.
 spec:
@@ -229,5 +246,6 @@ The CLI version does not pin the hosted platform itself; framework behavior (esp
 | `ev-002` | Official Vercel CLI documentation covers deploying, linking projects, and managing environments from the terminal. | vercel.com | 2026-12-11 |
 | `ev-003` | Official Vercel documentation describes Git-connected deployments and preview deployments for every push. | vercel.com | 2026-12-11 |
 | `ev-004` | Official Vercel project configuration documentation covers vercel.json settings such as builds, rewrites, and headers. | vercel.com | 2026-12-11 |
+| `ev-005` | Vercel Hobby, Pro and Enterprise plan prices | Vercel pricing | 2026-12-11 |
 
 **Unknowns:** Hosted platform limits (build minutes, bandwidth, function duration) change by plan and are not pinned by the CLI version; check current plan docs before committing to budgets.

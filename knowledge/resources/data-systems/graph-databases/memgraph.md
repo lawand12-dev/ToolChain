@@ -40,6 +40,14 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Community Edition
+      price_usd_month: 0
+      summary: Free forever and source-available with full in-memory graph database.
+    - name: Enterprise Edition
+      price_usd_month: null
+      summary: Priced by memory capacity with security, HA and SLA; contact for assessment.
 platforms:
   - linux
   - cloud
@@ -138,6 +146,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 3.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Memgraph pricing page lists Community Edition free forever for the graph database and Enterprise Edition priced by memory capacity with contact for assessment.
+    source_url: https://memgraph.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: 2026-12-11
 unknowns:
   - Exact memory-per-node ratios vary significantly depending on property cardinality and enabled indexes.
 spec:
@@ -196,5 +210,6 @@ RETURN path;
 | `ev-002` | Community, Enterprise, and Cloud tiers | Memgraph pricing | 2026-12-01 |
 | `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
 | `ev-004` | Official documentation | Official docs | 2026-12-11 |
+| `ev-005` | Memgraph Community and Enterprise database edition pricing | Memgraph pricing | 2026-12-11 |
 
 **Unknowns:** Exact memory-per-node ratios vary significantly depending on property cardinality and enabled indexes.

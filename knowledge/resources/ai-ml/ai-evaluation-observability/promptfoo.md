@@ -30,7 +30,17 @@ pricing:
   model: "freemium"
   summary: "MIT-licensed CLI/library is free and local-first; model provider API usage for eval runs is billed separately, and optional hosted features are paid."
   status: "verified"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001", "ev-005"]
+  tiers:
+    - name: Community
+      price_usd_month: 0
+      summary: Free forever open-source tool with all LLM evaluation features.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing with continuous monitoring, team sharing and SSO.
+    - name: Enterprise On-Premise
+      price_usd_month: null
+      summary: Custom pricing with deployment on own infrastructure and complete data isolation.
 platforms: ["linux", "macos", "windows"]
 languages: ["TypeScript", "YAML", "JavaScript", "Python"]
 software_status:
@@ -119,6 +129,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.127.x"
     observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Promptfoo pricing page lists Community free forever, Enterprise at custom pricing, and Enterprise On-Premise at custom pricing."
+    source_url: https://www.promptfoo.dev/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: 2026-12-11
 unknowns:
   - "Assertion types, red-team plugins, and provider config fields evolve quickly in 0.x; verify exact keys against the pinned 0.127.0 docs before wiring CI gates."
 spec:
@@ -202,5 +218,6 @@ For red-teaming, `promptfoo redteam run` generates adversarial probes against yo
 | `ev-002` | YAML evals, assertions, graders, red-teaming, CI | promptfoo.dev/docs | 2026-12-11 |
 | `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
 | `ev-004` | Official site | Official site | 2026-12-11 |
+| `ev-005` | Promptfoo Community, Enterprise and On-Premise pricing | Promptfoo pricing | 2026-12-11 |
 
 **Unknowns:** Exact assertion/plugin keys for 0.127.0 should be checked against that version's docs before wiring gates.

@@ -42,6 +42,20 @@ pricing:
   evidence_ids:
   - ev-001
   - ev-002
+  - ev-005
+  tiers:
+    - name: Developer
+      price_usd_month: 0
+      summary: Free for solo devs with one user, error monitoring and CLI and MCP access.
+    - name: Team
+      price_usd_month: 29
+      summary: $29/mo with unlimited users and 20 custom dashboards.
+    - name: Business
+      price_usd_month: 89
+      summary: $89/mo with 90-day insights lookback and unlimited custom dashboards.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing for organizations with advanced needs.
 platforms:
 - linux
 - macos
@@ -147,6 +161,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 4.8.0
   observed_at: '2026-12-11'
+- id: ev-005
+  claim: Official Sentry pricing page lists Developer free, Team $29/mo, Business $89/mo, and Enterprise custom pricing, with usage beyond included volume billed per unit.
+  source_url: https://sentry.io/pricing/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - The monorepo version streams (cli@, wizard@, spotlight@) advance independently; the hosted remote version is not separately published.
 spec:
@@ -218,5 +238,6 @@ Latest verified MCP package stable is `4.8.0` (npm `@sentry/mcp-server` latest; 
 | `ev-002` | Hosted remote service at mcp.sentry.dev | mcp.sentry.dev | 2026-12-11 |
 | `ev-003` | Stdio vs remote operation, Sentry CLI | GitHub README | 2026-12-11 |
 | `ev-004` | Release streams incl. cli@4.8.0 | GitHub releases | 2026-12-11 |
+| `ev-005` | Sentry Developer, Team, Business and Enterprise plan prices | Sentry pricing | 2026-12-11 |
 
 **Unknowns:** Hosted remote version not separately published; monorepo streams independent.

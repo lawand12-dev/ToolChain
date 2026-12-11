@@ -29,7 +29,17 @@ pricing:
   model: "freemium"
   summary: "Open-source editor free to use locally; optional paid hosted AI model/collaboration plans."
   status: "verified"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001", "ev-005"]
+  tiers:
+    - name: Personal
+      price_usd_month: 0
+      summary: $0 forever for the code editor with API keys or external agents.
+    - name: Pro
+      price_usd_month: 10
+      summary: $10 per month with unlimited edit predictions and $5 of tokens included.
+    - name: Business
+      price_usd_month: 30
+      summary: $30 per seat per month with org-level controls and AI model policies.
 platforms: ["linux", "macos", "windows"]
 languages: ["Rust"]
 software_status:
@@ -116,6 +126,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Zed pricing page lists Personal at $0 forever, Pro at $10 per month, and Business at $30 per seat per month."
+    source_url: https://zed.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: 2026-12-11
 unknowns:
   - "Exact Windows feature parity across all debug adapter protocols should be verified per release."
 spec:
@@ -163,5 +179,6 @@ Configure language servers, themes, and MCP servers in `~/.config/zed/settings.j
 | `ev-002` | GPL-3.0 editor license | LICENSE-GPL | 2026-12-01 |
 | `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
 | `ev-004` | Official documentation | Official docs | 2026-12-11 |
+| `ev-005` | Zed Personal, Pro and Business plan prices | Zed pricing | 2026-12-11 |
 
 **Unknowns:** Specific debugger extension parity across OS targets varies by language.

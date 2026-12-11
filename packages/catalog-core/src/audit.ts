@@ -1058,27 +1058,42 @@ export function parseGoSumManifest(content: string): ParsedDependency[] {
 
 /** Parse pip requirements.txt lines; `-r` includes and VCS/URL references are skipped, not followed. */
 export function parseRequirementsTxtManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
   // Join backslash-continued lines (e.g. pinned --hash entries) before parsing.
   const joined = content.replace(/\\\r?\n/g, " ");
   for (const rawLine of joined.split("\n")) {
-    const withoutComment = rawLine.replace(/\s+#.*$/, "").trim();
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
+    const withoutComment = stripHashComment(rawLine).trim();
     if (!withoutComment || withoutComment.startsWith("#")) continue;
     // Option lines (-r/-c/--index-url/-e/--hash/...): includes are ignored, never followed.
     if (withoutComment.startsWith("-")) continue;
-    if (/^(https?|git\+|git|hg\+|svn\+|bzr\+)/i.test(withoutComment)) continue;
-    if (/^[A-Za-z0-9_.-]+(\[[^\]]*\])?\s*@/.test(withoutComment)) continue; // direct reference `name @ url`
+    if (hasVcsOrUrlPrefix(withoutComment.toLowerCase())) continue;
+    // Direct reference `name @ url`: name chars + optional extras + optional ws + `@`.
+    {
+      let di = 0;
+      while (di < withoutComment.length && isPyNameChar(withoutComment.charAt(di))) di += 1;
+      let dj = di;
+      if (withoutComment.charAt(dj) === "[") {
+        const close = withoutComment.indexOf("]", dj + 1);
+        if (close >= 0) dj = close + 1;
+      }
+      if (di > 0 && withoutComment.charAt(skipInlineWs(withoutComment, dj)) === "@") continue;
+    }
     // Strip environment marker (`; python_version < "3.12"`) and trailing `--hash=...` options.
-    const line =
-      withoutComment
-        .split(";")[0]
-        ?.replace(/\s+--[^\s]*.*$/, "")
-        .trim() ?? "";
-    const m = line.match(/^([A-Za-z0-9_.-]+)(?:\[[^\]]*\])?\s*(.*)$/);
-    if (!m?.[1]) continue;
-    const spec = (m[2] ?? "").trim() || "*";
+    const line = stripTrailingLineOptions(withoutComment.split(";")[0] ?? "");
+    let ni = 0;
+    while (ni < line.length && isPyNameChar(line.charAt(ni))) ni += 1;
+    if (ni === 0) continue;
+    const pkgName = line.slice(0, ni);
+    let rest = line.slice(ni);
+    if (rest.startsWith("[")) {
+      const close = rest.indexOf("]");
+      if (close >= 0) rest = rest.slice(close + 1);
+    }
+    const spec = rest.trim() || "*";
     out.push({
-      package_name: m[1].toLowerCase(),
+      package_name: pkgName.toLowerCase(),
       ecosystem: "pypi",
       spec,
       normalized_version: extractVersionFromSpec(spec),
@@ -1266,8 +1281,9 @@ export function parseGemfileLockManifest(content: string): ParsedDependency[] {
  * a workspace file without catalog entries yields [] gracefully.
  */
 export function parsePnpmWorkspaceManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
-  const unquote = (value: string): string => value.trim().replace(/^["']|["']$/g, "");
+  const unquote = (value: string): string => unquoteYamlValue(value);
   const pushEntry = (rawName: string, rawSpec: string, section: string): void => {
     const name = unquote(rawName);
     const spec = unquote(rawSpec.split(/\s+/)[0] ?? "");
@@ -1281,11 +1297,8 @@ export function parsePnpmWorkspaceManifest(content: string): ParsedDependency[] 
       source_manifest: "pnpm-workspace.yaml",
     });
   };
-  const parseKeyValue = (line: string): { name: string; spec: string } | null => {
-    const m = line.trim().match(/^(?:"([^"]+)"|'([^']+)'|([^:\s]+))\s*:\s*(.*)$/);
-    if (!m) return null;
-    return { name: m[1] ?? m[2] ?? m[3] ?? "", spec: (m[4] ?? "").trim() };
-  };
+  const parseKeyValue = (line: string): { name: string; spec: string } | null =>
+    parseYamlKeyValue(line);
   const parseFlowMap = (inner: string, section: string): void => {
     for (const part of inner.split(",")) {
       const kv = parseKeyValue(part);
@@ -1298,17 +1311,22 @@ export function parsePnpmWorkspaceManifest(content: string): ParsedDependency[] 
   let inCatalogs = false;
   let skipDeeperThan: number | null = null;
   for (const rawLine of content.split("\n")) {
+    if (rawLine.length > MAX_LINE_LENGTH) continue;
     const trimmed = rawLine.trim();
     if (!trimmed || trimmed.startsWith("#")) continue;
     if (/^\S/.test(rawLine)) {
       section = null;
       inCatalogs = false;
       skipDeeperThan = null;
-      const top = trimmed.match(/^([A-Za-z0-9_-]+)\s*:\s*(.*)$/);
-      const key = top?.[1] ?? "";
-      const rest = (top?.[2] ?? "").trim();
+      const top = parseYamlKeyValue(trimmed);
+      const topNameValid =
+        top !== null &&
+        top.name.length > 0 &&
+        [...top.name].every((ch) => isAlphaNumChar(ch) || ch === "-" || ch === "_");
+      const key = topNameValid ? top.name : "";
+      const rest = topNameValid ? top.spec : "";
       if (key === "catalog") {
-        if (rest.startsWith("{")) parseFlowMap(rest.replace(/^\{|\}$/g, ""), "catalog");
+        if (rest.startsWith("{")) parseFlowMap(stripFlowBraces(rest), "catalog");
         else {
           section = "catalog";
           sectionIndent = 0;
@@ -1318,7 +1336,8 @@ export function parsePnpmWorkspaceManifest(content: string): ParsedDependency[] 
       }
       continue;
     }
-    const indent = rawLine.match(/^\s*/)?.[0].length ?? 0;
+    let indent = 0;
+    while (indent < rawLine.length && isAnyWs(rawLine.charAt(indent))) indent += 1;
     if (skipDeeperThan !== null && indent > skipDeeperThan) continue;
     skipDeeperThan = null;
     if (inCatalogs && indent === 2) {
@@ -1326,7 +1345,7 @@ export function parsePnpmWorkspaceManifest(content: string): ParsedDependency[] 
       if (!kv?.name) continue;
       const name = `catalogs.${unquote(kv.name)}`;
       if (kv.spec.startsWith("{")) {
-        parseFlowMap(kv.spec.replace(/^\{|\}$/g, ""), name);
+        parseFlowMap(stripFlowBraces(kv.spec), name);
         section = name;
       } else if (!kv.spec) {
         section = name;
@@ -1348,32 +1367,95 @@ export function parsePnpmWorkspaceManifest(content: string): ParsedDependency[] 
   return out;
 }
 
-/** Parse Maven pom.xml <dependencies> via XML-lite regex (no XML lib); build-plugin deps excluded. */
+/** Parse Maven pom.xml <dependencies> via linear tag scans (no XML lib); build-plugin deps excluded. */
 export function parsePomXmlManifest(content: string): ParsedDependency[] {
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return [];
   const out: ParsedDependency[] = [];
   const properties = new Map<string, string>();
-  const propsBlock = content.match(/<(?:\w+:)?properties>([\s\S]*?)<\/(?:\w+:)?properties>/);
-  if (propsBlock?.[1]) {
-    for (const m of propsBlock[1].matchAll(/<([A-Za-z0-9_.-]+)>([^<]+)<\/\1>/g)) {
-      if (m[1] && m[2]) properties.set(m[1], m[2].trim());
+  const propsOpen = findTagOpen(content, "properties", 0);
+  if (propsOpen) {
+    const propsClose = findTagClose(content, "properties", propsOpen.contentStart);
+    if (propsClose) {
+      const inner = content.slice(propsOpen.contentStart, propsClose.start);
+      let ppos = 0;
+      while (ppos < inner.length) {
+        const lt = inner.indexOf("<", ppos);
+        if (lt < 0) break;
+        if (inner.charAt(lt + 1) === "/") {
+          ppos = lt + 2;
+          continue;
+        }
+        const gt = inner.indexOf(">", lt + 1);
+        if (gt < 0) break;
+        const tagName = inner.slice(lt + 1, gt);
+        const nameOk =
+          tagName.length > 0 &&
+          [...tagName].every((ch) => isAlphaNumChar(ch) || ch === "." || ch === "-");
+        if (!nameOk) {
+          ppos = lt + 1;
+          continue;
+        }
+        const valStart = gt + 1;
+        const nextLt = inner.indexOf("<", valStart);
+        if (nextLt < 0) break;
+        const closeTag = `</${tagName}>`;
+        if (!inner.startsWith(closeTag, nextLt)) {
+          ppos = nextLt;
+          continue;
+        }
+        const value = inner.slice(valStart, nextLt);
+        if (value) properties.set(tagName, value.trim());
+        ppos = nextLt + closeTag.length;
+      }
     }
   }
   // Strip <build> so plugin <dependencies> are not reported as project dependencies.
-  const withoutBuild = content.replace(/<(?:\w+:)?build>[\s\S]*?<\/(?:\w+:)?build>/g, "");
-  for (const block of withoutBuild.matchAll(
-    /<(?:\w+:)?dependency>([\s\S]*?)<\/(?:\w+:)?dependency>/g,
-  )) {
-    const body = block[1] ?? "";
-    const tag = (name: string): string | undefined =>
-      body.match(new RegExp(`<(?:\\w+:)?${name}>([^<]+)<\\/(?:\\w+:)?${name}>`))?.[1]?.trim();
-    const groupId = tag("groupId");
-    const artifactId = tag("artifactId");
+  let withoutBuild = "";
+  {
+    let pos = 0;
+    while (pos < content.length) {
+      const open = findTagOpen(content, "build", pos);
+      if (!open) {
+        withoutBuild += content.slice(pos);
+        break;
+      }
+      const close = findTagClose(content, "build", open.contentStart);
+      if (!close) {
+        withoutBuild += content.slice(pos);
+        break;
+      }
+      withoutBuild += content.slice(pos, open.start);
+      pos = close.end;
+    }
+  }
+  const tag = (body: string, name: string): string | undefined => {
+    const open = findTagOpen(body, name, 0);
+    if (!open) return undefined;
+    const lt = body.indexOf("<", open.contentStart);
+    if (lt < 0) return undefined;
+    const close = findTagClose(body, name, open.contentStart);
+    if (!close || close.start !== lt) return undefined;
+    return body.slice(open.contentStart, lt).trim();
+  };
+  let dpos = 0;
+  while (dpos < withoutBuild.length) {
+    const open = findTagOpen(withoutBuild, "dependency", dpos);
+    if (!open) break;
+    const close = findTagClose(withoutBuild, "dependency", open.contentStart);
+    if (!close) break;
+    const body = withoutBuild.slice(open.contentStart, close.start);
+    dpos = close.end;
+    const groupId = tag(body, "groupId");
+    const artifactId = tag(body, "artifactId");
     if (!groupId || !artifactId) continue;
-    const rawSpec = tag("version") ?? "*";
-    const propMatch = rawSpec.match(/^\$\{([^}]+)\}$/);
+    const rawSpec = tag(body, "version") ?? "*";
+    const propName =
+      rawSpec.startsWith("${") && rawSpec.endsWith("}") && rawSpec.length > 3
+        ? rawSpec.slice(2, -1)
+        : null;
     const spec =
-      propMatch?.[1] && properties.has(propMatch[1])
-        ? (properties.get(propMatch[1]) as string)
+      propName && !propName.includes("}") && properties.has(propName)
+        ? (properties.get(propName) as string)
         : rawSpec;
     out.push({
       package_name: `${groupId}:${artifactId}`,

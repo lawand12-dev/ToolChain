@@ -36,6 +36,17 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  - ev-004
+  tiers:
+    - name: Standard
+      price_usd_month: null
+      summary: Production workloads with core managed services and 99.9% uptime; priced by provisioned resources.
+    - name: Professional
+      price_usd_month: null
+      summary: Mission-critical workloads with enhanced observability and customizable maintenance windows; priced by resources.
+    - name: Premium
+      price_usd_month: null
+      summary: Large-scale enterprise environments with 99.99% uptime SLA and dedicated TAM; priced by resources.
 platforms:
 - linux
 - cloud
@@ -132,6 +143,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 2026.4.1
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: Official ScyllaDB pricing page lists Cloud service plans Standard, Professional and Premium priced by provisioned instance type, storage and service plan, with no flat monthly price stated.
+  source_url: https://www.scylladb.com/pricing/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - Exact Docker image tag spelling for scylla-2026.4.1 community images should be confirmed in ScyllaDB release tooling before automating pulls.
 spec:
@@ -225,5 +242,6 @@ cqlsh -e "SELECT now() FROM system.local;"
 | `ev-001` | ScyllaDB tags include scylla-2026.4.1 and the repository license file is the ScyllaDB Software License Agreement version 1.1 (source-available). | https://github.com/scylladb/scylla/tags | 2026-12-11 |
 | `ev-002` | ScyllaDB documentation describes a Cassandra-compatible wide-column database built for high throughput on multicore infrastructure. | https://docs.scylladb.com/stable/ | 2026-12-11 |
 | `ev-003` | The LICENSE-ScyllaDB-Source-Available.md file restricts the grant to eligible non-commercial-customer uses under the ScyllaDB Software License Agreement 1.1. | https://github.com/scylladb/scylla/blob/master/LICENSE-ScyllaDB-Source-Available.md | 2026-12-11 |
+| `ev-004` | ScyllaDB Cloud Standard, Professional and Premium plans | ScyllaDB pricing | 2026-12-11 |
 
 **Unknowns:** Exact Docker image tag spelling for scylla-2026.4.1 community images should be confirmed in ScyllaDB release tooling before automating pulls.

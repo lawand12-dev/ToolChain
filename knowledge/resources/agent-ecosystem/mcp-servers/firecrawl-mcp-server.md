@@ -42,6 +42,26 @@ pricing:
   evidence_ids:
   - ev-002
   - ev-003
+  - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: 1,000 credits per month with 2 concurrent requests.
+    - name: Hobby
+      price_usd_month: 16
+      summary: $16 per month billed annually with 5,000 credits per month.
+    - name: Standard
+      price_usd_month: 83
+      summary: $83 per month billed annually with 100,000 credits per month.
+    - name: Growth
+      price_usd_month: 333
+      summary: $333 per month billed annually with 500,000 credits per month.
+    - name: Scale
+      price_usd_month: 599
+      summary: $599 per month billed annually with 1,000,000 credits per month.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom credits and concurrency; contact sales.
 platforms:
 - linux
 - macos
@@ -155,6 +175,12 @@ evidence:
   source_tier: tier2_registry_advisory
   version_scope: 3.43.1
   observed_at: '2026-12-11'
+- id: ev-005
+  claim: Official Firecrawl pricing page lists Free, Hobby $16, Standard $83, Growth $333, and Scale $599 per month billed annually with credit allowances, plus custom Enterprise.
+  source_url: https://www.firecrawl.dev/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - GitHub release tags lag npm publishes (v3.36.1 on GitHub vs 3.43.1 on npm), so pin the npm version used.
 spec:
@@ -233,5 +259,6 @@ Latest verified stable is `3.43.1` on npm (2026-12-10, MIT); the latest GitHub r
 | `ev-002` | Local stdio/Streamable HTTP operation | docs.firecrawl.dev/mcp-server/local | 2026-12-11 |
 | `ev-003` | Hosted remote endpoints and OAuth/API key | GitHub README | 2026-12-11 |
 | `ev-004` | npm latest 3.43.1 (2026-12-10) | npm registry | 2026-12-11 |
+| `ev-005` | Firecrawl pricing tiers for the underlying cloud API | Firecrawl pricing | 2026-12-11 |
 
 **Unknowns:** GitHub tags lag npm; tool surface varies by endpoint profile (full vs search-only).

@@ -37,6 +37,20 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  - ev-004
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 for evaluation with 1 seat, 100MB storage and 500 parsing pages/month.
+    - name: Small team
+      price_usd_month: 59
+      summary: $59/month with 5 seats, 5GB storage and 5,000 parsing pages/month.
+    - name: Medium team
+      price_usd_month: 259
+      summary: $259/month with 20 seats, 50GB storage and 20,000 parsing pages/month.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom seats, storage and parsing quotas; contact sales.
 platforms:
 - linux
 - macos
@@ -135,6 +149,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 1.1.0
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: Official RAGFlow pricing page lists Free at $0, Small team at $59/month, Medium team at $259/month, and Enterprise at custom pricing, billed monthly in USD.
+  source_url: https://ragflow.io/pricing/details
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - Exact default service composition and docker/.env keys in the v1.1.0 Docker stack should be confirmed in docker/.env at that tag before automating deployment.
 spec:
@@ -218,5 +238,6 @@ curl -fsS http://127.0.0.1:${SVR_HTTP_PORT:-80}/ >/dev/null && echo "RAGFlow UI 
 | `ev-001` | RAGFlow v1.1.0 is published on GitHub by infiniflow under the Apache-2.0 License. | https://github.com/infiniflow/ragflow/releases/tag/v1.1.0 | 2026-12-11 |
 | `ev-002` | RAGFlow describes an open-source RAG engine that deep-parses documents and serves retrieval-augmented generation applications. | https://ragflow.io | 2026-12-11 |
 | `ev-003` | The LICENSE file in the infiniflow/ragflow repository is the Apache License 2.0 text. | https://github.com/infiniflow/ragflow/blob/main/LICENSE | 2026-12-11 |
+| `ev-004` | RAGFlow Free, Small team, Medium team and Enterprise prices | RAGFlow pricing | 2026-12-11 |
 
 **Unknowns:** Exact default service composition and docker/.env keys in the v1.1.0 Docker stack should be confirmed in docker/.env at that tag before automating deployment.

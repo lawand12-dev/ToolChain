@@ -43,6 +43,20 @@ pricing:
   evidence_ids:
   - ev-001
   - ev-002
+  - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0/month for passion projects; free projects pause after 1 week of inactivity.
+    - name: Pro
+      price_usd_month: 25
+      summary: From $25/month with 100,000 monthly active users included.
+    - name: Team
+      price_usd_month: 599
+      summary: From $599/month with SOC2, ISO 27001 and project-scoped access.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing for large-scale applications; contact sales.
 platforms:
 - linux
 - macos
@@ -147,6 +161,12 @@ evidence:
   source_tier: tier2_registry_advisory
   version_scope: 0.21.0
   observed_at: '2026-12-11'
+- id: ev-005
+  claim: Official Supabase pricing page lists Free at $0/month, Pro from $25/month, Team from $599/month, and Enterprise custom pricing.
+  source_url: https://supabase.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - 'Pre-1.0 versioning: tool names and feature groups may change between 0.x releases; pin the package version.'
 spec:
@@ -219,5 +239,6 @@ Latest verified stable is `0.21.0` (GitHub release `mcp-server-supabase-v0.21.0`
 | `ev-002` | Hosted remote, OAuth, scoping parameters | supabase.com/docs/guides/ai-tools/mcp | 2026-12-11 |
 | `ev-003` | Remote URL, readOnly option, local CLI endpoint | GitHub README | 2026-12-11 |
 | `ev-004` | npm latest 0.21.0 | npm registry | 2026-12-11 |
+| `ev-005` | Supabase Free, Pro, Team and Enterprise plan prices | Supabase pricing | 2026-12-11 |
 
 **Unknowns:** Pre-1.0 breaking changes possible; pin versions.

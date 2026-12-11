@@ -35,6 +35,20 @@ pricing:
   status: unknown
   evidence_ids:
   - ev-001
+  - ev-003
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free for everyone with unlimited members, 2 teams and 250 issues.
+    - name: Basic
+      price_usd_month: 10
+      summary: $10 per user/month billed yearly with unlimited issues.
+    - name: Business
+      price_usd_month: 16
+      summary: $16 per user/month billed yearly with unlimited teams and Linear Insights.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom annual billing with SAML, SCIM and granular admin controls; contact sales.
 platforms:
 - cloud
 languages: []
@@ -108,6 +122,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: remote
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: Official Linear pricing page lists Free at $0, Basic at $10 per user/month billed yearly, Business at $16 per user/month billed yearly, and Enterprise custom pricing.
+  source_url: https://linear.app/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - No OSS repository, licence grant, or versioned release stream publishes the MCP server itself (linear/linear covers SDKs, not this server).
 - Workspace plan requirements and rate limits are dynamic and set by Linear.
@@ -174,5 +194,6 @@ Recorded honestly as `unversioned` with no `latest_stable`: Linear publishes no 
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Hosted server, transports, OAuth, readonly endpoint | linear.app/docs/mcp | 2026-12-11 |
 | `ev-002` | Bearer/API-key authentication accepted | linear.app/docs/mcp FAQ | 2026-12-11 |
+| `ev-003` | Linear Free, Basic, Business and Enterprise plan prices | Linear pricing | 2026-12-11 |
 
 **Unknowns:** No OSS server release or licence; plan/rate terms dynamic.

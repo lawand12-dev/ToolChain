@@ -39,6 +39,17 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  - ev-004
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0/mo forever managed AI database with 1 collection and up to 3 tenants.
+    - name: Flex
+      price_usd_month: 45
+      summary: Starts at $45/mo pay-as-you-go zero-commitment entry point.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales.
 platforms:
 - linux
 - macos
@@ -137,6 +148,12 @@ evidence:
   source_url: https://github.com/weaviate/weaviate/blob/main/LICENSE
   source_tier: tier1_official_primary
   version_scope: 1.41.3
+  observed_at: '2026-12-11'
+- id: ev-004
+  claim: Official Weaviate pricing page lists Free at $0/mo forever, Flex starting at $45/mo, and Enterprise at custom pricing via contact sales.
+  source_url: https://weaviate.io/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
   observed_at: '2026-12-11'
 unknowns:
 - Exact Docker image repository coordinates for the 1.41.3 community server should be confirmed in Weaviate release tooling before automating pulls.
@@ -240,5 +257,6 @@ finally:
 | `ev-001` | Weaviate v1.41.3 is published on GitHub by weaviate under a LICENSE that places code outside wl/ under BSD-3-Clause. | https://github.com/weaviate/weaviate/releases/tag/v1.41.3 | 2026-12-11 |
 | `ev-002` | Weaviate documentation describes an open-source vector database with hybrid search, filtering, and pluggable vectorizers/embeddings modules. | https://weaviate.io/developers/weaviate | 2026-12-11 |
 | `ev-003` | The weaviate/weaviate LICENSE states source outside the wl directory is BSD-3-Clause while wl/ enterprise code needs a separate license. | https://github.com/weaviate/weaviate/blob/main/LICENSE | 2026-12-11 |
+| `ev-004` | Weaviate Cloud Free, Flex and Enterprise pricing | Weaviate pricing | 2026-12-11 |
 
 **Unknowns:** Exact Docker image repository coordinates for the 1.41.3 community server should be confirmed in Weaviate release tooling before automating pulls.

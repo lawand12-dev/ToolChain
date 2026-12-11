@@ -30,7 +30,20 @@ pricing:
   model: "freemium"
   summary: "Apache-2.0 open-source CLI and engine; Pulumi Cloud hosted backend/teams are paid plans, self-managed backends are free."
   status: "verified"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001", "ev-005"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 with 1 user, IaC state management and 1 delivery pipeline.
+    - name: Essentials
+      price_usd_month: 40
+      summary: $40/month with 40 credits and up to 500 managed resources.
+    - name: Pro
+      price_usd_month: 400
+      summary: $400/month with 400 credits, SAML/SSO and advanced RBAC.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales.
 platforms: ["linux", "macos", "windows"]
 languages: ["TypeScript", "Python", "Go", "C#", "YAML"]
 software_status:
@@ -119,6 +132,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Pulumi pricing page lists Free at $0, Essentials at $40/month, Pro at $400/month, and Enterprise at custom pricing."
+    source_url: https://www.pulumi.com/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: 2026-12-11
 unknowns:
   - "Exact Pulumi Cloud pricing tiers per-seat/per-resource should be checked on pulumi.com/pricing before adopting the hosted backend."
 spec:
@@ -194,5 +213,6 @@ Stack configuration and secrets live in `Pulumi.<stack>.yaml`; set them with `pu
 | `ev-002` | Program-model IaC, stacks, secrets, preview/up | pulumi.com/docs | 2026-12-11 |
 | `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
 | `ev-004` | Official site | Official site | 2026-12-11 |
+| `ev-005` | Pulumi Free, Essentials, Pro and Enterprise plan prices | Pulumi pricing | 2026-12-11 |
 
 **Unknowns:** Pulumi Cloud tier pricing should be checked before adopting the hosted backend.

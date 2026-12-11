@@ -30,7 +30,17 @@ pricing:
   model: "freemium"
   summary: "Source-available under the custom Dragonfly Source-Available License (DSAL) with a 100 vCPU production usage limit; larger deployments require a commercial license. Dragonfly Cloud is separately priced."
   status: "verified"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002", "ev-004"]
+  tiers:
+    - name: Dragonfly Cloud Flex
+      price_usd_month: 36
+      summary: Fully managed Dragonfly Cloud starting at $36/month on AWS, GCP or Azure.
+    - name: Dragonfly Cloud Business
+      price_usd_month: 2000
+      summary: Fully managed Dragonfly Cloud starting at $2,000/month with SSO/MFA and custom SLA.
+    - name: Dragonfly Enterprise
+      price_usd_month: null
+      summary: Self-managed on your infrastructure; free up to 100 vCPUs, custom pricing beyond.
 platforms: ["linux", "cloud"]
 languages: ["C++"]
 software_status:
@@ -106,6 +116,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Dragonfly pricing page lists Cloud Flex starting at $36/month, Cloud Business starting at $2,000/month, and self-managed Enterprise free up to 100 vCPUs with custom pricing beyond."
+    source_url: https://www.dragonflydb.io/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: 2026-12-11
 unknowns:
   - "Exact commercial license pricing for deployments above the 100 vCPU DSAL limit is vendor-quoted, not published."
 spec:
@@ -185,5 +201,6 @@ Existing Redis clients connect unchanged over RESP on port 6379.
 | `ev-001` | Release `v2.2.0` | GitHub release | 2026-12-11 |
 | `ev-002` | Custom DSAL source-available license, 100 vCPU limit | GitHub LICENSE.md | 2026-12-11 |
 | `ev-003` | Redis/Memcached-compatible multi-core in-memory store | dragonflydb.io/docs | 2026-12-11 |
+| `ev-004` | Dragonfly Cloud Flex, Business and Enterprise pricing | Dragonfly pricing | 2026-12-11 |
 
 **Unknowns:** Commercial license pricing above the DSAL usage limit is vendor-quoted and not published.

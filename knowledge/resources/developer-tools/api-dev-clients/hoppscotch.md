@@ -30,7 +30,17 @@ pricing:
   model: "freemium"
   summary: "MIT-licensed core is free to use and self-host; Hoppscotch Cloud adds free and paid tiers for hosted sync, teams, and enterprise features."
   status: "verified"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001", "ev-005"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 forever for individuals and small teams, billed annually plan period.
+    - name: Business
+      price_usd_month: 6
+      summary: $6 per user/month billed annually for teams and organizations.
+    - name: Enterprise
+      price_usd_month: 11
+      summary: $11 per user/month billed annually with advanced security and support.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 languages: ["TypeScript", "GraphQL", "HTTP/JSON"]
 software_status:
@@ -119,6 +129,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2026.11.1"
     observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Hoppscotch pricing page lists Free at $0 forever, Business at $6 per user/month billed annually, and Enterprise at $11 per user/month billed annually."
+    source_url: https://hoppscotch.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: 2026-12-11
 unknowns:
   - "Exact Hoppscotch Cloud free/paid tier limits and enterprise SSO terms change over time; verify on hoppscotch.io/pricing before procurement."
 spec:
@@ -191,5 +207,6 @@ Send a request such as `GET <<baseURL>>/health` with header `Authorization: Bear
 | `ev-002` | Browser/self-hosted client, protocols, collections, environments | docs.hoppscotch.io | 2026-12-11 |
 | `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
 | `ev-004` | Official site | Official site | 2026-12-11 |
+| `ev-005` | Hoppscotch Free, Business and Enterprise plan prices | Hoppscotch pricing | 2026-12-11 |
 
 **Unknowns:** Cloud tier limits/SSO terms should be verified on hoppscotch.io/pricing.

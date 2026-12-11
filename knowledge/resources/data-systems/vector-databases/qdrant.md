@@ -30,7 +30,14 @@ pricing:
   model: "freemium"
   summary: "Apache-2.0 self-hosted engine free; optional Qdrant Cloud managed clusters with free tier."
   status: "verified"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002", "ev-005"]
+  tiers:
+    - name: Free Tier
+      price_usd_month: 0
+      summary: Free forever single-node cluster with 0.5 vCPU, 1GB RAM and 4GB disk.
+    - name: Qdrant Cloud
+      price_usd_month: null
+      summary: Dedicated clusters priced by resources used, billed hourly by compute, memory and storage.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Rust", "Python", "TypeScript", "Go"]
 software_status:
@@ -117,6 +124,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Qdrant Cloud pricing page lists a Free Tier free forever and paid dedicated clusters priced by resource usage billed hourly by compute, memory and storage."
+    source_url: https://qdrant.tech/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: 2026-12-11
 unknowns:
   - "Exact RAM/disk footprint depends heavily on embedding dimensionality and scalar/binary quantization settings."
 spec:
@@ -166,5 +179,6 @@ Connect via REST (`:6333`) or gRPC (`:6334`) using `@qdrant/js-client-rest` or `
 | `ev-002` | Vector search & cloud/self-host overview | qdrant.tech/documentation | 2026-12-01 |
 | `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
 | `ev-004` | Official site | Official site | 2026-12-11 |
+| `ev-005` | Qdrant Free Tier and usage-based cloud cluster pricing | Qdrant Cloud pricing | 2026-12-11 |
 
 **Unknowns:** Hardware sizing depends on embedding count, dimensions, and quantization mode.

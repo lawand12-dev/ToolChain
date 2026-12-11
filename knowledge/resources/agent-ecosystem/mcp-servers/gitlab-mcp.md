@@ -36,6 +36,17 @@ pricing:
   status: verified
   evidence_ids:
   - ev-001
+  - ev-003
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 per user/month for personal projects and open source contributions.
+    - name: Premium
+      price_usd_month: 29
+      summary: $29 per user/month billed annually for scaling organizations.
+    - name: Ultimate
+      price_usd_month: null
+      summary: Custom pricing for enterprises requiring advanced security and compliance.
 platforms:
 - cloud
 - linux
@@ -110,6 +121,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: instance-versioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: Official GitLab pricing page lists Free at $0 per user/month, Premium at $29 per user/month billed annually, and Ultimate at custom pricing.
+  source_url: https://about.gitlab.com/pricing/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - 'No standalone MCP licence or version stream: terms follow the GitLab edition (Community/Enterprise) of the connected instance.'
 - Feature availability and rate limits depend on instance version, tier, and offering.
@@ -175,5 +192,6 @@ Recorded honestly as `unversioned` with no `latest_stable`: the MCP server ships
 | :--- | :--- | :--- | :--- |
 | `ev-001` | GA tiers, /api/v4/mcp endpoint, OAuth and PAT auth, mcp-remote stdio | docs.gitlab.com/user/model_context_protocol/mcp_server | 2026-12-11 |
 | `ev-002` | Prompt-injection and tool-rule guidance | GitLab MCP docs | 2026-12-11 |
+| `ev-003` | GitLab Free, Premium and Ultimate plan prices | GitLab pricing | 2026-12-11 |
 
 **Unknowns:** Licence/terms follow instance edition; availability varies by tier/version.

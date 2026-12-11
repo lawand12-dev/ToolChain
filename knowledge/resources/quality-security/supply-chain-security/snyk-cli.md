@@ -31,7 +31,17 @@ pricing:
   model: "freemium"
   summary: "Apache-2.0 open-source CLI client; scans run against Snyk's SaaS vulnerability intelligence under a Snyk account/plan (free tier available)."
   status: "verified"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001", "ev-005"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0/month billed monthly for individual developers and small teams.
+    - name: Team
+      price_usd_month: 25
+      summary: Starting at $25/month billed monthly for teams of up to 10 developers.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Credit-based platform for enterprise; buy credits and access any capability.
 platforms: ["linux", "macos", "windows"]
 languages: ["TypeScript"]
 software_status:
@@ -120,6 +130,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Snyk plans page lists Free at $0/month billed monthly, Team starting at $25/month billed monthly, and an enterprise credit-based platform priced by quote."
+    source_url: https://snyk.io/plans/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: 2026-12-11
 unknowns:
   - "Current plan limits (tests/month, repos) and per-product entitlements should be checked against your Snyk plan before gating CI."
 spec:
@@ -193,5 +209,6 @@ Policy/ignore rules live in `.snyk`; monitor mode (`snyk monitor`) registers pro
 | `ev-002` | SCA/SAST/container/IaC scanning | docs.snyk.io | 2026-12-11 |
 | `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
 | `ev-004` | Official site | Official site | 2026-12-11 |
+| `ev-005` | Snyk Free, Team and Enterprise plan prices | Snyk plans and pricing | 2026-12-11 |
 
 **Unknowns:** Per-plan scan entitlements should be checked against the current plan.

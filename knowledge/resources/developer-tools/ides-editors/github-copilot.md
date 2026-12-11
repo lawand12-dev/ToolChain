@@ -39,6 +39,20 @@ pricing:
   evidence_ids:
   - ev-001
   - ev-002
+  - ev-004
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 per user/month with 2,000 completions per month.
+    - name: Pro
+      price_usd_month: 10
+      summary: $10 per user/month with unlimited code completion and $15 monthly credits.
+    - name: Pro+
+      price_usd_month: 39
+      summary: $39 per user/month with premium models and $70 monthly credits.
+    - name: Max
+      price_usd_month: 100
+      summary: $100 per user/month with priority access and $200 monthly credits.
 platforms:
 - linux
 - macos
@@ -133,6 +147,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: rolling
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: Official GitHub Copilot plans page lists Free at $0, Pro at $10 per user/month, Pro+ at $39 per user/month, and Max at $100 per user/month for individuals.
+  source_url: https://github.com/features/copilot/plans
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - 'Rolling hosted service: IDE extension and CLI builds version separately and are not recorded as one product version here.'
 - Plan prices and credit allowances change; verify current terms in GitHub Docs before budgeting.
@@ -193,5 +213,6 @@ Recorded as `rolling` with no pinned `latest_stable`: Copilot is a hosted multi-
 | `ev-001` | Copilot plans incl. Free to Enterprise | docs.github.com/en/copilot/get-started/plans | 2026-12-11 |
 | `ev-002` | AI Credits metered billing model | docs.github.com copilot billing | 2026-12-11 |
 | `ev-003` | Copilot surfaces and plans | github.com/features/copilot/plans | 2026-12-11 |
+| `ev-004` | Copilot Free, Pro, Pro+ and Max individual plan prices | GitHub Copilot plans | 2026-12-11 |
 
 **Unknowns:** Component versions and prices change; verify current plan terms.

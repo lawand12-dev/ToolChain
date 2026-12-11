@@ -41,6 +41,29 @@ pricing:
   evidence_ids:
   - ev-001
   - ev-004
+  - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 for everyone with limited usage every 5 hours and every week.
+    - name: Pro
+      price_usd_month: 17
+      summary: $17 per month with annual subscription ($20 billed monthly) with Claude Code included.
+    - name: Max
+      price_usd_month: 100
+      summary: $100 per month with 5x Pro usage and $100 monthly API credits.
+    - name: Ultra
+      price_usd_month: 200
+      summary: $200 per month with 10x Pro weekly usage and $200 monthly API credits.
+    - name: Team Standard seat
+      price_usd_month: 20
+      summary: $20 per seat/month billed annually ($25 monthly) with more usage than Pro.
+    - name: Team Premium seat
+      price_usd_month: 100
+      summary: $100 per seat/month billed annually ($125 monthly) with 5x Standard seat usage.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom seat price plus usage at API rates; contact sales.
 platforms:
 - linux
 - macos
@@ -146,6 +169,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 2.x
   observed_at: '2026-12-11'
+- id: ev-005
+  claim: Official Claude pricing page lists Free, Pro at $17 per month billed annually, Max at $100, Ultra at $200, Team seats at $20 and $100 per seat/month billed annually, and Enterprise custom pricing, with Claude Code included in paid plans.
+  source_url: https://claude.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
 unknowns:
 - 'Rapid release cadence: pin or auto-update deliberately in managed deployments; exact plan quotas change frequently.'
 spec:
@@ -208,5 +237,6 @@ Latest verified stable is `2.1.345` (GitHub release `v2.1.345`, 2026-12-10; offi
 | `ev-002` | Terminal agentic coding product overview | code.claude.com/docs/en/overview | 2026-12-11 |
 | `ev-003` | Versioned official changelog | code.claude.com/docs/en/changelog | 2026-12-11 |
 | `ev-004` | Subscription/API pricing including Claude Code | claude.com/pricing | 2026-12-11 |
+| `ev-005` | Claude Free through Enterprise plan prices incl. Claude Code access | Claude pricing | 2026-12-11 |
 
 **Unknowns:** Plan quotas and pricing change frequently; verify before budgeting.
