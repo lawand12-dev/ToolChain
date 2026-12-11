@@ -8,7 +8,7 @@
  * the reason they lost, plus explicit unknowns.
  */
 import type { CatalogRecord, CollectionManifest } from "@toolchain/catalog-schema/types";
-import type { BlueprintRequest, ProjectBlueprint } from "./blueprint.js";
+import type { BlueprintCandidate, BlueprintRequest, ProjectBlueprint } from "./blueprint.js";
 import { prepareProjectBlueprint } from "./blueprint.js";
 import { recordEdges } from "./edges.js";
 import { checkVersionStatus } from "./version.js";
@@ -32,6 +32,7 @@ export type SelectedStack = {
     license_spdx: string | null;
     why_matched: string;
     tradeoff: string | null;
+    guidance: string[];
   }[];
   rejected: StackRejection[];
   rejected_omitted?: number;
@@ -105,6 +106,16 @@ export function selectStack(
     include_mcp: request.include_mcp ?? true,
   });
 
+  const guidanceFor = (candidate: BlueprintCandidate): string[] => {
+    const guidance: string[] = [];
+    const avoid = candidate.avoid_when[0];
+    if (avoid) guidance.push(`Avoid when: ${avoid}`);
+    if (detail === "full" && candidate.security_notes) {
+      guidance.push(`Security: ${candidate.security_notes}`);
+    }
+    return guidance;
+  };
+
   const selected: SelectedStack["selected"] = [];
   const rejected: StackRejection[] = [];
   const unresolved: SelectedStack["unresolved"] = [];
@@ -130,6 +141,7 @@ export function selectStack(
       license_spdx: first.license_spdx,
       why_matched: first.why_matched[0] ?? "Matched the stated requirements.",
       tradeoff: first.tradeoffs[0] ?? first.avoid_when[0] ?? null,
+      guidance: guidanceFor(first),
     });
     const kept = rest.slice(0, detail === "brief" ? 1 : 2);
     rejectedOmitted += rest.length - kept.length;
@@ -162,6 +174,7 @@ export function selectStack(
       license_spdx: first.license_spdx,
       why_matched: first.why_matched[0] ?? "Matched the stated requirements.",
       tradeoff: first.tradeoffs[0] ?? first.avoid_when[0] ?? null,
+      guidance: guidanceFor(first),
     });
   }
 

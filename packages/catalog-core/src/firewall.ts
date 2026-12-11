@@ -1,0 +1,449 @@
+/**
+ * Dependency firewall: deterministic verdicts for proposed dependencies
+ * against catalog facts (license, advisories, lifecycle, tracked majors).
+ *
+ * "unknown" means the catalog cannot vouch for the proposal; it is NOT safe.
+ * A "pass" only means no catalog fact blocked it — review before installing.
+ */
+import type { CatalogRecord } from "./types.js";
+
+export type LicensePolicy = "permissive-only" | "no-copyleft" | "any";
+
+export type DependencyProposal = {
+  name: string;
+  id?: string | null;
+  version?: string | null;
+  kind?: string | null;
+};
+
+export type FirewallVerdict = "pass" | "block" | "unknown";
+
+export type DependencyCheck = {
+  input: DependencyProposal;
+  verdict: FirewallVerdict;
+  reason_codes: string[];
+  record_id: string | null;
+  resolved_name: string | null;
+  pinned_version: string | null;
+  license_spdx: string | null;
+  max_cvss: number | null;
+  advisories: { id: string; severity: string; cvss_score: number | null }[] | null;
+  eol_majors: string[];
+  lifecycle_status: string | null;
+  maintenance_risk: "low" | "medium" | "high" | "unknown";
+  vetting: Record<string, unknown> | null;
+  note: string;
+};
+
+export type PreflightReceiptEntry = {
+  name: string;
+  record_id: string | null;
+  reason_codes: string[];
+};
+
+export type PreflightReceipt = {
+  catalog_version: string | null;
+  generated_at: string;
+  ok: boolean;
+  counts: { pass: number; block: number; unknown: number };
+  blocking: PreflightReceiptEntry[];
+  warnings: PreflightReceiptEntry[];
+  note: string;
+};
+
+const PERMISSIVE_SPDX = new Set([
+  "MIT",
+  "MIT-0",
+  "BSD-1-CLAUSE",
+  "BSD-2-CLAUSE",
+  "BSD-3-CLAUSE",
+  "APACHE-2.0",
+  "ISC",
+  "0BSD",
+  "UNLICENSE",
+  "CC0-1.0",
+]);
+
+const BLOCK_LIFECYCLE = new Set(["deprecated", "unavailable", "disputed", "deleted"]);
+const BLOCK_SOFTWARE_STATUS = new Set(["deprecated", "archived", "discontinued"]);
+const HIGH_RISK_STATUS = new Set([
+  "archived",
+  "discontinued",
+  "deprecated",
+  "unavailable",
+  "deleted",
+]);
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function firstIntGroup(raw: string): string | null {
+  const match = raw.match(/\d+/);
+  return match ? match[0] : null;
+}
+
+function parseTime(value: string | Date | null | undefined): number | null {
+  if (!value) return null;
+  if (value instanceof Date) {
+    const time = value.getTime();
+    return Number.isNaN(time) ? null : time;
+  }
+  const time = Date.parse(`${value.slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(time) ? null : time;
+}
+
+function deprecatedStatusLabel(record: CatalogRecord): string | null {
+  const lifecycle = record.lifecycle?.status;
+  if (lifecycle && BLOCK_LIFECYCLE.has(lifecycle)) return lifecycle;
+  const software = record.software_status?.state;
+  if (software && BLOCK_SOFTWARE_STATUS.has(software)) return software;
+  return null;
+}
+
+/**
+ * Maintenance risk from lifecycle + verification facts only.
+ * High: record is deprecated/archived/discontinued/unavailable/deleted.
+ * Medium: verification is stale (older than its review interval, default
+ * 90 days) or not "verified". Unknown: no verification object at all.
+ */
+export function maintenanceRiskFor(
+  record: CatalogRecord,
+  nowDate?: string | Date,
+): "low" | "medium" | "high" | "unknown" {
+  const lifecycle = record.lifecycle?.status ?? "";
+  const software = record.software_status?.state ?? "";
+  if (HIGH_RISK_STATUS.has(lifecycle) || HIGH_RISK_STATUS.has(software)) return "high";
+
+  const verification = record.verification;
+  if (!verification) return "unknown";
+
+  const interval = verification.review_interval_days ?? 90;
+  const lastTime = parseTime(verification.last_verified_at);
+  const nowTime = parseTime(nowDate ?? new Date());
+  if (lastTime !== null && nowTime !== null) {
+    const ageDays = (nowTime - lastTime) / DAY_MS;
+    if (ageDays > interval) return "medium";
+  }
+  if (verification.status !== "verified") return "medium";
+  return "low";
+}
+
+function normKey(value: string | undefined | null): string {
+  return (value ?? "").trim().toLowerCase();
+}
+
+function idSuffix(id: string): string {
+  const idx = id.indexOf(":");
+  return idx >= 0 ? id.slice(idx + 1) : id;
+}
+
+/** Case-insensitive match keys for a record (name, aliases, id suffix, external ids). */
+function matchKeys(record: CatalogRecord): Set<string> {
+  const keys = new Set<string>();
+  const add = (value: string | undefined | null) => {
+    const key = normKey(value);
+    if (key) keys.add(key);
+  };
+  add(record.name);
+  for (const alias of record.aliases ?? []) add(alias);
+  add(record.id);
+  add(idSuffix(record.id));
+  add(record.external_ids?.github_repo);
+  const context7 = record.external_ids?.context7_id;
+  if (context7) {
+    add(context7);
+    add(context7.trim().replace(/^\//, ""));
+  }
+  add(record.external_ids?.npm_package);
+  add(record.external_ids?.pypi_package);
+  return keys;
+}
+
+type Resolution =
+  | { kind: "resolved"; record: CatalogRecord }
+  | { kind: "ambiguous" }
+  | { kind: "not-found" };
+
+function resolveProposal(records: CatalogRecord[], proposal: DependencyProposal): Resolution {
+  if (proposal.id) {
+    const byId = records.find((r) => r.id === proposal.id);
+    if (byId) return { kind: "resolved", record: byId };
+  }
+  const key = normKey(proposal.name);
+  if (!key) return { kind: "not-found" };
+  const stripped = key.replace(/^\//, "");
+  const distinct = new Map<string, CatalogRecord>();
+  for (const record of records) {
+    const keys = matchKeys(record);
+    if (keys.has(key) || keys.has(stripped)) {
+      if (!distinct.has(record.id)) distinct.set(record.id, record);
+    }
+  }
+  if (distinct.size === 0) return { kind: "not-found" };
+  if (distinct.size > 1) return { kind: "ambiguous" };
+  const only = [...distinct.values()][0];
+  return only ? { kind: "resolved", record: only } : { kind: "not-found" };
+}
+
+function spdxTokens(spdx: string): string[] {
+  return spdx
+    .toUpperCase()
+    .split(/[^A-Z0-9.-]+/)
+    .filter((t) => t !== "" && t !== "OR" && t !== "AND" && t !== "WITH");
+}
+
+function isPermissiveSpdx(spdx: string): boolean {
+  const tokens = spdxTokens(spdx);
+  return tokens.length > 0 && tokens.every((t) => PERMISSIVE_SPDX.has(t));
+}
+
+function isCopyleftSpdx(spdx: string): boolean {
+  const up = spdx.toUpperCase();
+  return up.includes("AGPL") || up.includes("GPL") || up.includes("SSPL");
+}
+
+function summarizeAdvisories(
+  record: CatalogRecord,
+): Pick<DependencyCheck, "advisories" | "max_cvss"> {
+  const advisories = record.security?.advisories ?? [];
+  if (advisories.length === 0) return { advisories: null, max_cvss: null };
+  const scores = advisories
+    .map((a) => a.cvss_score)
+    .filter((s): s is number => typeof s === "number");
+  const sorted = [...advisories]
+    .sort((a, b) => {
+      const av = a.cvss_score ?? -Infinity;
+      const bv = b.cvss_score ?? -Infinity;
+      if (bv !== av) return bv - av;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    })
+    .slice(0, 5)
+    .map((a) => ({
+      id: a.id,
+      severity: a.severity ?? "unknown",
+      cvss_score: a.cvss_score ?? null,
+    }));
+  return {
+    advisories: sorted,
+    max_cvss: scores.length > 0 ? Math.max(...scores) : null,
+  };
+}
+
+function buildVetting(record: CatalogRecord): Record<string, unknown> | null {
+  if (record.kind !== "mcp_server" && record.kind !== "agent_skill" && record.kind !== "ai_model") {
+    return null;
+  }
+  const vetting: Record<string, unknown> = {};
+  const put = (key: string, value: unknown) => {
+    if (value !== undefined) vetting[key] = value;
+  };
+  put("execution_model", record.security?.execution_model);
+  put("permissions_required", record.security?.permissions_required);
+  put("read_only", record.spec?.["read_only"]);
+  put("transports", record.spec?.["transports"]);
+  put("auth_methods", record.spec?.["auth_methods"]);
+  put("blast_radius", record.spec?.["blast_radius"]);
+  put("has_executable_scripts", record.spec?.["has_executable_scripts"]);
+  put("context_window_tokens", record.spec?.["context_window_tokens"]);
+  put("tool_calling", record.spec?.["tool_calling"]);
+  put("weights_availability", record.spec?.["weights_availability"]);
+  put("verification_status", record.verification?.status);
+  put("last_verified_at", record.verification?.last_verified_at);
+  return vetting;
+}
+
+function unresolvedCheck(
+  proposal: DependencyProposal,
+  reason: "not-in-catalog" | "ambiguous-name",
+): DependencyCheck {
+  const note =
+    reason === "ambiguous-name"
+      ? `${proposal.name} matches multiple catalog records; specify an exact id to resolve.`
+      : `${proposal.name} is not in catalog; unknown does not mean safe.`;
+  return {
+    input: proposal,
+    verdict: "unknown",
+    reason_codes: [reason],
+    record_id: null,
+    resolved_name: null,
+    pinned_version: null,
+    license_spdx: null,
+    max_cvss: null,
+    advisories: null,
+    eol_majors: [],
+    lifecycle_status: null,
+    maintenance_risk: "unknown",
+    vetting: null,
+    note,
+  };
+}
+
+function checkResolved(
+  record: CatalogRecord,
+  proposal: DependencyProposal,
+  licensePolicy: LicensePolicy,
+  maxCvssBlock: number,
+): DependencyCheck {
+  const versionRaw = proposal.version?.trim() ? proposal.version.trim() : null;
+  const versionMajor = versionRaw ? firstIntGroup(versionRaw) : null;
+  const tracked = record.versions?.tracked_majors ?? [];
+  const eolMajors = tracked.filter((m) => m.status === "eol").map((m) => m.major);
+  const { advisories, max_cvss: maxCvss } = summarizeAdvisories(record);
+  const spdxRaw = record.license?.spdx ?? null;
+  const spdx = spdxRaw && spdxRaw.trim() ? spdxRaw.trim() : null;
+  const deprecatedLabel = deprecatedStatusLabel(record);
+
+  const blockCodes: string[] = [];
+  if (
+    versionRaw &&
+    versionMajor &&
+    tracked.some((m) => m.major === versionMajor && m.status === "eol")
+  ) {
+    blockCodes.push("eol-version");
+  }
+  if (maxCvss !== null && maxCvss >= maxCvssBlock) {
+    blockCodes.push("known-vulnerable");
+  }
+  if (deprecatedLabel) {
+    blockCodes.push("deprecated-record");
+  }
+  if (spdx && licensePolicy === "no-copyleft" && isCopyleftSpdx(spdx)) {
+    blockCodes.push("license-policy");
+  } else if (spdx && licensePolicy === "permissive-only" && !isPermissiveSpdx(spdx)) {
+    blockCodes.push("license-policy");
+  }
+
+  const unknownCodes: string[] = [];
+  if (licensePolicy !== "any" && !spdx) {
+    unknownCodes.push("license-unknown");
+  }
+  if (
+    versionRaw &&
+    versionMajor &&
+    tracked.length > 0 &&
+    !tracked.some((m) => m.major === versionMajor)
+  ) {
+    unknownCodes.push("version-untracked-major");
+  }
+  const latestStable = record.versions?.latest_stable ?? null;
+  if (versionRaw && tracked.length === 0 && latestStable) {
+    const latestMajor = firstIntGroup(latestStable);
+    if (versionRaw !== latestStable.trim() && versionMajor !== latestMajor) {
+      unknownCodes.push("version-unverified");
+    }
+  }
+  const proposalKind = proposal.kind?.trim() ? proposal.kind.trim() : null;
+  if (proposalKind && proposalKind !== record.kind) {
+    unknownCodes.push("kind-mismatch");
+  }
+
+  const verdict: FirewallVerdict =
+    blockCodes.length > 0 ? "block" : unknownCodes.length > 0 ? "unknown" : "pass";
+  const reason_codes = verdict === "block" ? blockCodes : unknownCodes;
+
+  const pinnedVersion =
+    record.versions?.recommended_version || record.versions?.latest_stable || null;
+  const lifecycleStatus = record.lifecycle?.status ?? record.software_status?.state ?? null;
+
+  let note: string;
+  if (verdict === "pass") {
+    note = pinnedVersion
+      ? `${record.name} is in verified catalog with pinned version ${pinnedVersion}; still review before installing.`
+      : `${record.name} is in verified catalog; pinned version unknown; still review before installing.`;
+  } else if (verdict === "block") {
+    const top = blockCodes[0];
+    let detail: string;
+    if (top === "eol-version") {
+      detail = `version ${versionRaw} is on end-of-life major ${versionMajor}`;
+    } else if (top === "known-vulnerable") {
+      detail = `max CVSS ${maxCvss} reaches block threshold ${maxCvssBlock}`;
+    } else if (top === "deprecated-record") {
+      detail = `record status is ${deprecatedLabel}`;
+    } else {
+      detail = `license ${spdx} violates ${licensePolicy} policy`;
+    }
+    note = `${record.name} blocked: ${detail}.`;
+  } else {
+    const top = unknownCodes[0];
+    let detail: string;
+    if (top === "license-unknown") {
+      detail = `license is unknown under ${licensePolicy} policy; verify before installing`;
+    } else if (top === "version-untracked-major") {
+      detail = `version ${versionRaw} major ${versionMajor} is not tracked for ${record.name}`;
+    } else if (top === "version-unverified") {
+      detail = `version ${versionRaw} differs from catalog latest stable ${latestStable}`;
+    } else {
+      detail = `proposed kind ${proposalKind} differs from catalog kind ${record.kind}`;
+    }
+    note = `${record.name} unresolved: ${detail}.`;
+  }
+
+  return {
+    input: proposal,
+    verdict,
+    reason_codes,
+    record_id: record.id,
+    resolved_name: record.name,
+    pinned_version: pinnedVersion,
+    license_spdx: spdx,
+    max_cvss: maxCvss,
+    advisories,
+    eol_majors: eolMajors,
+    lifecycle_status: lifecycleStatus,
+    maintenance_risk: maintenanceRiskFor(record),
+    vetting: buildVetting(record),
+    note,
+  };
+}
+
+/**
+ * Evaluate dependency proposals against catalog records.
+ * Resolution: exact id first, then case-insensitive name/alias/id-suffix/
+ * github_repo/context7/npm/PyPI matching. Defaults: licensePolicy
+ * "no-copyleft", maxCvssBlock 9.0.
+ */
+export function evaluateDependencyProposals(
+  records: CatalogRecord[],
+  proposals: DependencyProposal[],
+  opts?: { licensePolicy?: LicensePolicy; maxCvssBlock?: number },
+): DependencyCheck[] {
+  const licensePolicy: LicensePolicy = opts?.licensePolicy ?? "no-copyleft";
+  const maxCvssBlock = opts?.maxCvssBlock ?? 9.0;
+  return proposals.map((proposal) => {
+    const resolution = resolveProposal(records, proposal);
+    if (resolution.kind === "not-found") return unresolvedCheck(proposal, "not-in-catalog");
+    if (resolution.kind === "ambiguous") return unresolvedCheck(proposal, "ambiguous-name");
+    return checkResolved(resolution.record, proposal, licensePolicy, maxCvssBlock);
+  });
+}
+
+/**
+ * Compact preflight receipt for a set of checks. `ok` is true when nothing
+ * blocked; unknowns stay warnings — unknown never means safe.
+ */
+export function buildPreflightReceipt(
+  checks: DependencyCheck[],
+  opts?: { catalogVersion?: string | null; generatedAt?: string },
+): PreflightReceipt {
+  const counts: PreflightReceipt["counts"] = { pass: 0, block: 0, unknown: 0 };
+  const blocking: PreflightReceiptEntry[] = [];
+  const warnings: PreflightReceiptEntry[] = [];
+  for (const check of checks) {
+    counts[check.verdict] += 1;
+    const entry: PreflightReceiptEntry = {
+      name: check.input.name,
+      record_id: check.record_id,
+      reason_codes: [...check.reason_codes],
+    };
+    if (check.verdict === "block") blocking.push(entry);
+    else if (check.verdict === "unknown") warnings.push(entry);
+  }
+  return {
+    catalog_version: opts?.catalogVersion ?? null,
+    generated_at: opts?.generatedAt ?? new Date().toISOString(),
+    ok: blocking.length === 0,
+    counts,
+    blocking,
+    warnings,
+    note: "Unknown means unverified in the catalog, not safe; this receipt is evidence from catalog facts, not a security audit.",
+  };
+}

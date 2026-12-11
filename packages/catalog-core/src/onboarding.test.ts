@@ -87,6 +87,9 @@ describe("onboarding starter kit generator", () => {
     expect(kit.agents_md).toContain("tech:nextjs");
     expect(kit.agents_md).toContain("https://toolchain.run/api/mcp");
     expect(kit.agents_md).toContain("Version Currency Notes (Since-Cutoff Guardrails)");
+    expect(kit.agents_md).toContain("Setup Prerequisites & Environment (Catalog Facts Only)");
+    const lock = JSON.parse(kit.toolchain_lock_json) as { pins: { id: string }[] };
+    expect(lock.pins.map((p) => p.id)).toContain("tech:nextjs");
 
     const parsedMcp = JSON.parse(formatMcpJson(bp)) as {
       mcpServers: Record<string, { url?: string; _catalog_id?: string }>;

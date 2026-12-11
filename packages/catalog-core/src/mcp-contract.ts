@@ -26,6 +26,7 @@ export const MCP_TOOL_NAMES = [
   "check_compatibility",
   "get_version_delta",
   "get_docs_handoff",
+  "check_dependencies",
 ] as const;
 
 export const MCP_PROMPT_NAMES = ["audit-stack", "prepare-project", "compare-candidates"] as const;

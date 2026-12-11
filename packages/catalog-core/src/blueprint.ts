@@ -41,6 +41,9 @@ export type BlueprintCandidate = {
   docs_url: string | null;
   repository_url: string | null;
   install_command: string | null;
+  platforms: string[];
+  languages: string[];
+  env_vars: { name: string; required: boolean; secret: boolean }[];
   tradeoffs: string[];
   avoid_when: string[];
   alternatives: string[];
