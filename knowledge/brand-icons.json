@@ -1291,6 +1291,526 @@
       "license_notes": "Third-party trademark; display for nominative identification only.",
       "context_dev_request_id": "3f03f026-c068-406a-985b-20af451cabf5",
       "observed_brand_title": "Typesense"
+    },
+    "mcp:chrome-devtools-mcp": {
+      "url": "https://media.brand.dev/4e2471e1-3396-4ccc-901d-9e9a9a105216.png",
+      "mode": "dark"
+    },
+    "mcp:firecrawl-mcp-server": {
+      "url": "https://media.brand.dev/4d9d94f8-6e5c-4e4c-85cd-349f8e68df4b.png",
+      "mode": "opaque"
+    },
+    "mcp:gitlab-mcp": {
+      "url": "https://media.brand.dev/73cb7dba-cf94-4f5c-bb68-941519cb592f.svg",
+      "mode": "dark"
+    },
+    "mcp:linear-mcp": {
+      "url": "https://media.brand.dev/f1ad5f22-affa-4d9d-9ac1-3aa374e4d631.svg",
+      "mode": "dark"
+    },
+    "mcp:sentry-mcp": {
+      "url": "https://media.brand.dev/57167f42-3c2c-4859-b932-697fe66010c5.png",
+      "mode": "light"
+    },
+    "mcp:supabase-mcp": {
+      "url": "https://media.brand.dev/bb15d3f7-a402-476e-ac4e-bbf0b51f5729.png",
+      "mode": "opaque"
+    },
+    "plugin:cline": {
+      "url": "https://media.brand.dev/b2d02e1c-6dee-4a7d-80e9-52809fd558bf.svg",
+      "mode": "light"
+    },
+    "plugin:continue": {
+      "url": "https://media.brand.dev/55690144-932a-44d1-9271-68df1a81e7c1.svg",
+      "mode": "light"
+    },
+    "plugin:kilo-code": {
+      "url": "https://media.brand.dev/c0104298-851e-4062-a7e1-7cbaf5b076be.svg",
+      "mode": "light"
+    },
+    "resource:create-next-app": {
+      "url": "https://media.brand.dev/e5530e10-2414-48d3-a843-afe0be9e0b67.svg",
+      "mode": "light"
+    },
+    "resource:create-turbo": {
+      "url": "https://media.brand.dev/30bb6b6d-b916-4936-98d9-98f7d66bed0c.png",
+      "mode": "dark"
+    },
+    "resource:gemini-md": {
+      "url": "https://media.brand.dev/a67c0b35-ff91-4eca-ac5f-aaab61047412.png",
+      "mode": "light"
+    },
+    "resource:kubernetes-examples": {
+      "url": "https://media.brand.dev/a6452c31-62d6-448f-95c5-b717c59d2f7f.png",
+      "mode": "dark"
+    },
+    "resource:mdn-web-docs": {
+      "url": "https://media.brand.dev/f7b4e53f-dec4-4433-9a8a-8c69be4aa531.png",
+      "mode": "light"
+    },
+    "resource:openapi-specification": {
+      "url": "https://media.brand.dev/cf310d37-70ee-41f0-b2e5-a75550c9ebd5.png",
+      "mode": "light"
+    },
+    "resource:spdx-specification": {
+      "url": "https://media.brand.dev/9eb6dcc2-ae82-4d02-9e4d-be5d59ff680f.svg",
+      "mode": "light"
+    },
+    "resource:techempower-benchmarks": {
+      "url": "https://media.brand.dev/5798f982-5675-4bc3-a4e4-aa646c26cb5f.webp",
+      "mode": "light"
+    },
+    "resource:web-dev": {
+      "url": "https://media.brand.dev/ac8351b1-e4d3-47ee-bb01-6f19c1c14cdb.svg",
+      "mode": "light"
+    },
+    "skill:anthropic-skills": {
+      "url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+      "mode": "opaque"
+    },
+    "skill:vercel-agent-skills": {
+      "url": "https://media.brand.dev/76413ceb-ed4b-4d93-a8a4-02e19bb634f0.svg",
+      "mode": "opaque"
+    },
+    "tech:aider": {
+      "url": "https://media.brand.dev/f8e7b770-a81d-4960-b869-afe505097f21.svg",
+      "mode": "light"
+    },
+    "tech:angular": {
+      "url": "https://media.brand.dev/4de6d17a-1ac9-431e-89d9-cad227d84973.svg",
+      "mode": "light"
+    },
+    "tech:ansible": {
+      "url": "https://media.brand.dev/ce1ba4e2-7b09-4c9c-8bb9-50c255db8297.svg",
+      "mode": "dark"
+    },
+    "tech:arize-phoenix": {
+      "url": "https://media.brand.dev/bd101267-449a-4743-81a5-255abc9116cb.svg",
+      "mode": "light"
+    },
+    "tech:authjs": {
+      "url": "https://media.brand.dev/853cf1bc-39f4-4d76-b34d-ca6848114a26.webp",
+      "mode": "light"
+    },
+    "tech:babel": {
+      "url": "https://media.brand.dev/a5573f13-1c42-4b91-9bbf-022256f05148.svg",
+      "mode": "light"
+    },
+    "tech:bazel": {
+      "url": "https://media.brand.dev/c644c92f-91b2-4db5-b071-879832c64fc8.svg",
+      "mode": "light"
+    },
+    "tech:buildkite-agent": {
+      "url": "https://media.brand.dev/297a37df-5d57-433e-9a53-65e43f444467.svg",
+      "mode": "light"
+    },
+    "tech:cassandra": {
+      "url": "https://media.brand.dev/7f1e7ba9-939f-43b5-af1f-3cb5634bf684.png",
+      "mode": "dark"
+    },
+    "tech:chakra-ui": {
+      "url": "https://media.brand.dev/63a1126a-7727-4ab3-84cc-3b32796984c8.svg",
+      "mode": "light"
+    },
+    "tech:chroma": {
+      "url": "https://media.brand.dev/ff9caf55-47a7-4810-9724-69f284b2a2c5.svg",
+      "mode": "light"
+    },
+    "tech:claude-code": {
+      "url": "https://media.brand.dev/ee68c878-daa8-462a-b01f-27caee35efa7.svg",
+      "mode": "opaque"
+    },
+    "tech:cohere-api": {
+      "url": "https://media.brand.dev/79edd9ff-3f99-40ed-ae1f-23c9e5cddd40.svg",
+      "mode": "light"
+    },
+    "tech:containerd": {
+      "url": "https://media.brand.dev/d3510eaa-7311-4be2-a272-02b8f58b9ef9.png",
+      "mode": "dark"
+    },
+    "tech:cosign": {
+      "url": "https://media.brand.dev/526b998e-53d9-4261-ab2e-bf1c71cdd97b.svg",
+      "mode": "light"
+    },
+    "tech:crewai": {
+      "url": "https://media.brand.dev/54486833-2775-4f4a-8347-91f4e79f1fea.svg",
+      "mode": "dark"
+    },
+    "tech:cursor": {
+      "url": "https://media.brand.dev/cdb5e141-2457-4502-861b-571da4314022.svg",
+      "mode": "light"
+    },
+    "tech:cypress": {
+      "url": "https://media.brand.dev/36436804-bbb2-4367-8c50-5921777ed173.svg",
+      "mode": "light"
+    },
+    "tech:deno": {
+      "url": "https://media.brand.dev/88e3ab47-b9df-4860-ac46-d74a8a4cb265.svg",
+      "mode": "light"
+    },
+    "tech:dgraph": {
+      "url": "https://media.brand.dev/dcb9dd6d-0735-4bbb-aa9d-949a1c767269.svg",
+      "mode": "light"
+    },
+    "tech:docusaurus": {
+      "url": "https://media.brand.dev/67444eae-8182-4c48-91fa-e845b3881ead.svg",
+      "mode": "light"
+    },
+    "tech:dotnet-runtime": {
+      "url": "https://media.brand.dev/413fcbe9-825f-4377-bdb9-3e49f9e06565.png",
+      "mode": "opaque"
+    },
+    "tech:dragonfly": {
+      "url": "https://media.brand.dev/5339a390-bd1d-4e0e-8b20-d480740bff98.svg",
+      "mode": "dark"
+    },
+    "tech:envoy": {
+      "url": "https://media.brand.dev/0697f824-caea-43c1-84d3-f140c0cefd14.svg",
+      "mode": "dark"
+    },
+    "tech:eslint": {
+      "url": "https://media.brand.dev/19bb9937-2c65-44e1-a10a-15bbc7da3065.svg",
+      "mode": "light"
+    },
+    "tech:firecracker": {
+      "url": "https://media.brand.dev/6c5d5a80-58e5-499b-9444-0e729fe6bc7a.png",
+      "mode": "dark"
+    },
+    "tech:flow": {
+      "url": "https://media.brand.dev/a154f5cc-2646-49fb-bb97-1a39e9b6d1ae.svg",
+      "mode": "light"
+    },
+    "tech:gin": {
+      "url": "https://media.brand.dev/10a549a9-9891-47cb-b7aa-74a76e453554.png",
+      "mode": "light"
+    },
+    "tech:git": {
+      "url": "https://media.brand.dev/680ad4b9-1135-4b29-b799-afbdc267b0d3.png",
+      "mode": "light"
+    },
+    "tech:github-copilot": {
+      "url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+      "mode": "dark"
+    },
+    "tech:glm": {
+      "url": "https://media.brand.dev/9e5ec305-0e08-4b71-931f-18e46f298b49.svg",
+      "mode": "light"
+    },
+    "tech:grpc": {
+      "url": "https://media.brand.dev/7392ec8c-3ddf-4f8c-878a-355057b5a018.svg",
+      "mode": "light"
+    },
+    "tech:gvisor": {
+      "url": "https://media.brand.dev/f26d2a00-8f06-4781-a93d-59d657eef07f.svg",
+      "mode": "dark"
+    },
+    "tech:haystack": {
+      "url": "https://media.brand.dev/f0f676d5-2e4a-482b-9516-94f1f686acda.png",
+      "mode": "light"
+    },
+    "tech:hoppscotch": {
+      "url": "https://media.brand.dev/b9565165-ebe6-4855-b3cd-47e5a3c0987a.png",
+      "mode": "light"
+    },
+    "tech:httpie": {
+      "url": "https://media.brand.dev/4bf995b3-2c3d-454e-b7c7-852f037caf3e.svg",
+      "mode": "light"
+    },
+    "tech:insomnia": {
+      "url": "https://media.brand.dev/07c0a2be-c03c-48ac-a070-1317d1ae9380.svg",
+      "mode": "light"
+    },
+    "tech:ionic-framework": {
+      "url": "https://media.brand.dev/901f435d-3c9e-4edc-98cd-d74820fb0542.svg",
+      "mode": "light"
+    },
+    "tech:janusgraph": {
+      "url": "https://media.brand.dev/931ce509-07a8-4574-b443-884eca5505df.svg",
+      "mode": "light"
+    },
+    "tech:jenkins": {
+      "url": "https://media.brand.dev/8f31ca64-adbd-41ab-98a1-be12351bdd57.svg",
+      "mode": "light"
+    },
+    "tech:junit": {
+      "url": "https://media.brand.dev/e93f2299-bd2a-4e17-83bf-bf2544fd28f0.svg",
+      "mode": "light"
+    },
+    "tech:kafka": {
+      "url": "https://media.brand.dev/297d6f58-b672-4e92-bf06-fbc7a2c11e13.png",
+      "mode": "light"
+    },
+    "tech:keycloak": {
+      "url": "https://media.brand.dev/1fac8725-550c-445b-b864-656425398fb1.svg",
+      "mode": "light"
+    },
+    "tech:kysely": {
+      "url": "https://media.brand.dev/b9e49015-d3b2-4d47-ae6e-b3648e7ca8e2.svg",
+      "mode": "light"
+    },
+    "tech:lerna": {
+      "url": "https://media.brand.dev/fd78f55e-b885-48a0-9cd5-a5116c560dbd.png",
+      "mode": "opaque"
+    },
+    "tech:llama-index": {
+      "url": "https://media.brand.dev/fcb790f8-7d0d-4851-b804-b43f9755dcc4.svg",
+      "mode": "light"
+    },
+    "tech:mantine": {
+      "url": "https://media.brand.dev/7f6047c3-2350-4905-a307-14e281317a78.svg",
+      "mode": "light"
+    },
+    "tech:mariadb": {
+      "url": "https://media.brand.dev/af85ee39-c6d2-4aed-87f1-e73a5cc56cf0.svg",
+      "mode": "light"
+    },
+    "tech:memcached": {
+      "url": "https://media.brand.dev/09d4d9b0-b856-40c8-8b34-cd90d0015ded.jpg",
+      "mode": "opaque"
+    },
+    "tech:mikro-orm": {
+      "url": "https://media.brand.dev/de7ec7a7-2bc5-47e1-aea6-e79347b9806c.svg",
+      "mode": "light"
+    },
+    "tech:milvus": {
+      "url": "https://media.brand.dev/a6076b01-9dd8-46bc-a27c-9f35e50cfc48.svg",
+      "mode": "light"
+    },
+    "tech:mistral": {
+      "url": "https://media.brand.dev/938fffed-871d-48a9-8edd-4a08fa5045fb.svg",
+      "mode": "light"
+    },
+    "tech:mlflow": {
+      "url": "https://media.brand.dev/d7ad06b8-d698-49ef-a779-e43ee4c32809.svg",
+      "mode": "light"
+    },
+    "tech:mocha": {
+      "url": "https://media.brand.dev/aae8d7ec-9d9e-4ac7-b754-a02b4a3427a9.svg",
+      "mode": "light"
+    },
+    "tech:mongodb": {
+      "url": "https://media.brand.dev/e22b9bc2-7f60-4577-99d1-cb131fac9681.svg",
+      "mode": "light"
+    },
+    "tech:moon": {
+      "url": "https://media.brand.dev/648a3658-7b19-4976-93d1-ab92b44879d4.svg",
+      "mode": "dark"
+    },
+    "tech:mysql": {
+      "url": "https://media.brand.dev/19a6e3f1-6b64-4bcb-a292-3f0a999da3af.png",
+      "mode": "light"
+    },
+    "tech:nats": {
+      "url": "https://media.brand.dev/a0bbdaa6-10bd-4102-9c7b-c3fd1f044fe6.png",
+      "mode": "dark"
+    },
+    "tech:neovim": {
+      "url": "https://media.brand.dev/8b66d631-0901-47e0-a351-f1b77c72c5e2.svg",
+      "mode": "light"
+    },
+    "tech:nestjs": {
+      "url": "https://media.brand.dev/a32c43da-c207-4aa4-86c7-3182c407b819.svg",
+      "mode": "light"
+    },
+    "tech:neutralinojs": {
+      "url": "https://media.brand.dev/46206a5c-e1a0-4dad-b585-f7bc66644395.png",
+      "mode": "light"
+    },
+    "tech:nginx": {
+      "url": "https://media.brand.dev/e92af0cd-40f6-49cc-b93d-80ee32638ab7.svg",
+      "mode": "light"
+    },
+    "tech:npm": {
+      "url": "https://media.brand.dev/a4cbc9cf-c75f-4ff5-9ebe-48ea30d58343.svg",
+      "mode": "dark"
+    },
+    "tech:nuclei": {
+      "url": "https://media.brand.dev/eea1f089-9e42-412e-9ed6-25adf175a7fd.svg",
+      "mode": "dark"
+    },
+    "tech:nushell": {
+      "url": "https://media.brand.dev/a9213900-f351-4566-ace6-ae84fc76f517.png",
+      "mode": "light"
+    },
+    "tech:nuxt": {
+      "url": "https://media.brand.dev/0760d23f-f960-426e-9be9-844fd4012818.svg",
+      "mode": "light"
+    },
+    "tech:openbao": {
+      "url": "https://media.brand.dev/06d103a1-a3a6-44a6-af6e-591e520ab94b.svg",
+      "mode": "light"
+    },
+    "tech:opensearch": {
+      "url": "https://media.brand.dev/edc596c8-f13d-4637-af09-733768078d06.svg",
+      "mode": "light"
+    },
+    "tech:owasp-zap": {
+      "url": "https://media.brand.dev/cd28cefb-cacb-4d36-9107-4b449ec874c2.svg",
+      "mode": "light"
+    },
+    "tech:peft": {
+      "url": "https://media.brand.dev/130c0296-23a4-4935-8d98-052318bf1914.svg",
+      "mode": "light"
+    },
+    "tech:podman": {
+      "url": "https://media.brand.dev/8b9685fb-c1e0-4b8e-b361-9fb360bd2c13.webp",
+      "mode": "light"
+    },
+    "tech:prettier": {
+      "url": "https://media.brand.dev/304c8bac-b376-4632-9bf6-eede618af67c.svg",
+      "mode": "light"
+    },
+    "tech:promptfoo": {
+      "url": "https://media.brand.dev/030b522d-af03-49ee-b048-a3ba49979a7d.svg",
+      "mode": "light"
+    },
+    "tech:pulumi": {
+      "url": "https://media.brand.dev/fd8c557a-eb90-42ef-8a7b-2482b6461d86.svg",
+      "mode": "light"
+    },
+    "tech:puppeteer": {
+      "url": "https://media.brand.dev/13ceb61c-6153-4126-bb2f-302d02d14ad0.png",
+      "mode": "light"
+    },
+    "tech:pytest": {
+      "url": "https://media.brand.dev/8039ad60-839c-4b28-95c0-3bc9a0e3ba0c.png",
+      "mode": "light"
+    },
+    "tech:rabbitmq": {
+      "url": "https://media.brand.dev/8f0cc7ee-57c2-4b04-b905-7e6ed2e4f423.svg",
+      "mode": "light"
+    },
+    "tech:radix-ui": {
+      "url": "https://media.brand.dev/fcab2509-211e-4492-85d8-edffe56b25c2.svg",
+      "mode": "light"
+    },
+    "tech:ragflow": {
+      "url": "https://media.brand.dev/d0c06938-15d4-42ad-aef6-6f05ddf1c068.svg",
+      "mode": "opaque"
+    },
+    "tech:react-native": {
+      "url": "https://media.brand.dev/12970b49-004e-4739-8b0f-75698ca6e059.svg",
+      "mode": "light"
+    },
+    "tech:rollup": {
+      "url": "https://media.brand.dev/8dd17811-a851-4fa0-8693-f098f3f55fef.svg",
+      "mode": "light"
+    },
+    "tech:scylladb": {
+      "url": "https://media.brand.dev/7ec96bbd-3b30-459b-8dc3-ebe9352b2163.svg",
+      "mode": "light"
+    },
+    "tech:selenium": {
+      "url": "https://media.brand.dev/a8b85c5c-ab44-43ff-8cda-a283228e6fd0.svg",
+      "mode": "light"
+    },
+    "tech:sglang": {
+      "url": "https://media.brand.dev/9385b182-46d0-4ed0-9411-e2b848dd2f8d.png",
+      "mode": "light"
+    },
+    "tech:shadcn-ui": {
+      "url": "https://media.brand.dev/b314dcca-81dd-47bc-bc08-d445bf3278fa.png",
+      "mode": "opaque"
+    },
+    "tech:skills-cli": {
+      "url": "https://media.brand.dev/76413ceb-ed4b-4d93-a8a4-02e19bb634f0.svg",
+      "mode": "opaque"
+    },
+    "tech:smolagents": {
+      "url": "https://media.brand.dev/130c0296-23a4-4935-8d98-052318bf1914.svg",
+      "mode": "light"
+    },
+    "tech:snyk-cli": {
+      "url": "https://media.brand.dev/389b3ade-4d48-4957-a2ff-ae0894eaf2ab.jpg",
+      "mode": "opaque"
+    },
+    "tech:solidjs": {
+      "url": "https://media.brand.dev/cc10e8cc-b242-4593-ab20-0fce191abb9f.svg",
+      "mode": "light"
+    },
+    "tech:solr": {
+      "url": "https://media.brand.dev/553845c5-38f5-4700-8824-b01694c88c0d.svg",
+      "mode": "dark"
+    },
+    "tech:sops": {
+      "url": "https://media.brand.dev/47def2dc-4557-4ff9-ae81-82cb7c4ecf66.svg",
+      "mode": "opaque"
+    },
+    "tech:spec-kit": {
+      "url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+      "mode": "dark"
+    },
+    "tech:spring-boot": {
+      "url": "https://media.brand.dev/b7c32c74-f908-4f4f-a642-a33fe3bed28e.svg",
+      "mode": "light"
+    },
+    "tech:sqlalchemy": {
+      "url": "https://media.brand.dev/05cf9dd6-f6b2-46d3-b038-08308a77703a.png",
+      "mode": "light"
+    },
+    "tech:svelte": {
+      "url": "https://media.brand.dev/76c567c8-59d8-4c51-9519-9289d8f1bc4d.png",
+      "mode": "light"
+    },
+    "tech:sveltekit": {
+      "url": "https://media.brand.dev/76c567c8-59d8-4c51-9519-9289d8f1bc4d.png",
+      "mode": "light"
+    },
+    "tech:swc": {
+      "url": "https://media.brand.dev/6b91dc54-db66-47f6-8700-a71cd36de13a.png",
+      "mode": "light"
+    },
+    "tech:swe-agent": {
+      "url": "https://media.brand.dev/9e8d1c2e-4c21-48f2-a948-beaf2927558f.svg",
+      "mode": "light"
+    },
+    "tech:tanstack-start": {
+      "url": "https://media.brand.dev/d76dcd5b-0ef2-45e1-9bdc-bf82abd18208.png",
+      "mode": "dark"
+    },
+    "tech:tidb": {
+      "url": "https://media.brand.dev/3d65da1d-4220-4551-bda6-f0787a4bbb00.png",
+      "mode": "light"
+    },
+    "tech:transformers": {
+      "url": "https://media.brand.dev/130c0296-23a4-4935-8d98-052318bf1914.svg",
+      "mode": "light"
+    },
+    "tech:trl": {
+      "url": "https://media.brand.dev/130c0296-23a4-4935-8d98-052318bf1914.svg",
+      "mode": "light"
+    },
+    "tech:vercel": {
+      "url": "https://media.brand.dev/4e15a2b2-85be-4269-8b3b-355d354c5066.png",
+      "mode": "light"
+    },
+    "tech:vitepress": {
+      "url": "https://media.brand.dev/2a99182f-a80f-4980-a783-c951d9610a85.svg",
+      "mode": "dark"
+    },
+    "tech:vscode": {
+      "url": "https://media.brand.dev/1f1294bf-3a58-4754-95e9-3dec536b97f3.png",
+      "mode": "light"
+    },
+    "tech:wails": {
+      "url": "https://media.brand.dev/34bcee55-cde7-4445-87cd-bc7d5a98c538.svg",
+      "mode": "light"
+    },
+    "tech:weaviate": {
+      "url": "https://media.brand.dev/d997d969-da3e-47ce-93fd-affec5d86ad6.svg",
+      "mode": "dark"
+    },
+    "tech:webpack": {
+      "url": "https://media.brand.dev/784c0817-2791-4e8a-9d3b-0cd04342ee85.svg",
+      "mode": "dark"
+    },
+    "tech:woodpecker-ci": {
+      "url": "https://media.brand.dev/633d8cfc-d28c-4afe-b095-ae9b67cc408d.png",
+      "mode": "light"
+    },
+    "tech:yarn": {
+      "url": "https://media.brand.dev/5611fc36-705f-42b8-bbf8-feb0fc906300.svg",
+      "mode": "dark"
     }
   }
 }
