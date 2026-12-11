@@ -259,10 +259,10 @@ describe("manifest repo auditing", () => {
         "<groupId>com.example</groupId><artifactId>app</artifactId><version>1.0.0</version>",
         "<properties><spring.version>6.1.0</spring.version></properties>",
         "<dependencies>",
-        "<dependency><groupId>org.springframework</groupId><artifactId>spring-core</artifactId><version>${spring.version}</version></dependency>",
+        `<dependency><groupId>org.springframework</groupId><artifactId>spring-core</artifactId><version>\${spring.version}</version></dependency>`,
         "<dependency><groupId>junit</groupId><artifactId>junit</artifactId><version>4.13.2</version><scope>test</scope></dependency>",
         "<dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId></dependency>",
-        "<dependency><groupId>com.example</groupId><artifactId>unresolved-prop</artifactId><version>${unknown.version}</version></dependency>",
+        `<dependency><groupId>com.example</groupId><artifactId>unresolved-prop</artifactId><version>\${unknown.version}</version></dependency>`,
         "</dependencies>",
         "<build><plugins><plugin><dependencies><dependency><groupId>should-not</groupId><artifactId>plugin-dep</artifactId><version>9.9.9</version></dependency></dependencies></plugin></plugins></build>",
         "</project>",
@@ -274,7 +274,7 @@ describe("manifest repo auditing", () => {
       "com.google.guava:guava",
       "com.example:unresolved-prop",
     ]);
-    expect(pomDeps.map((d) => d.spec)).toEqual(["6.1.0", "4.13.2", "*", "${unknown.version}"]);
+    expect(pomDeps.map((d) => d.spec)).toEqual(["6.1.0", "4.13.2", "*", `\${unknown.version}`]);
     expect(pomDeps.map((d) => d.normalized_version)).toEqual(["6.1.0", "4.13.2", null, null]);
     expect(pomDeps.every((d) => d.ecosystem === "maven" && d.source_manifest === "pom.xml")).toBe(
       true,
@@ -361,5 +361,47 @@ describe("manifest repo auditing", () => {
 
     const emptyReport = auditProjectManifests(RECORDS, PLAYBOOKS, [{ content: "" }]);
     expect(formatAuditMarkdown(emptyReport)).toContain("ToolChain Repository Manifest Audit");
+  });
+
+  it("audits requirements.txt and structured ruby/maven deps end-to-end", () => {
+    const report = auditProjectManifests(RECORDS, PLAYBOOKS, [
+      { filename: "requirements.txt", content: "fastapi==0.117.0\n" },
+      { dependencies: { rails: "~> 7.1.0" }, ecosystem: "ruby" },
+      {
+        dependencies: { "org.springframework:spring-core": "6.1.0" },
+        ecosystem: "maven",
+      },
+      { filename: "Gemfile", content: 'gem "rails", "~> 7.1.0"\n' },
+      {
+        filename: "pom.xml",
+        content:
+          "<project><dependencies><dependency><groupId>org.springframework</groupId><artifactId>spring-core</artifactId><version>6.1.0</version></dependency></dependencies></project>",
+      },
+      { content: "fastapi>=0.115.0\n" },
+    ]);
+    expect(report.manifests_parsed).toEqual([
+      { kind: "requirements.txt", dependency_count: 1 },
+      { kind: "manual", dependency_count: 1 },
+      { kind: "manual", dependency_count: 1 },
+      { kind: "Gemfile", dependency_count: 1 },
+      { kind: "pom.xml", dependency_count: 1 },
+      { kind: "requirements.txt", dependency_count: 1 },
+    ]);
+    expect(report.summary.resolved_count).toBe(1);
+    expect(report.resolved_dependencies[0]?.resource_id).toBe("tech:fastapi");
+    expect(report.resolved_dependencies[0]?.source_manifest).toBe("requirements.txt");
+    expect(
+      report.unresolved_packages.some(
+        (u) => u.package_name === "rails" && u.spec === "~> 7.1.0" && u.ecosystem === "ruby",
+      ),
+    ).toBe(true);
+    expect(
+      report.unresolved_packages.some(
+        (u) =>
+          u.package_name === "org.springframework:spring-core" &&
+          u.spec === "6.1.0" &&
+          u.ecosystem === "maven",
+      ),
+    ).toBe(true);
   });
 });
