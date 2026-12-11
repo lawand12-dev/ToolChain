@@ -579,6 +579,143 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "game-and-realtime-stack",
+    "title": "Game and Realtime Interaction Stack",
+    "collection_type": "use_case",
+    "summary": "Engines and runtimes for interactive products: Godot, Unity, Phaser, Three.js, and Babylon.js for rendering, with LiveKit, WebRTC, and mediasoup for realtime media.",
+    "problem_statement": "Teams building games, simulations, or live interactive experiences often over-buy a full engine when a web renderer suffices, or hand-roll media transport that WebRTC infrastructure already solves.",
+    "architecture_notes": "Choose the renderer by platform reach: Godot or Unity for native/stores distribution, Phaser for 2D web games, Three.js/Babylon.js for 3D in the browser. Layer LiveKit (managed SFU) or mediasoup (self-hosted SFU) over WebRTC for voice, video, and data channels.",
+    "setup_order": [
+      "Pick the engine by target platforms and team language, not by demo graphics.",
+      "Prototype the core loop in the browser renderer before committing to a native engine.",
+      "Add realtime media with LiveKit tokens server-side; never expose signing secrets to clients.",
+      "Load-test SFU capacity with simulated publishers before launch events."
+    ],
+    "tradeoffs": [
+      "Unity/Unreal carry editor and licensing overhead that web engines avoid; web engines cap native platform features.",
+      "Managed SFUs cost per minute but remove media-server operations from the team."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:godot",
+        "role": "Open-source 2D/3D engine exporting to desktop, mobile, web, and servers."
+      },
+      {
+        "id": "tech:unity",
+        "role": "Commercial cross-platform engine with large asset ecosystem."
+      },
+      {
+        "id": "tech:phaser",
+        "role": "2D HTML5 game framework for browser titles."
+      },
+      {
+        "id": "tech:threejs",
+        "role": "WebGL/WebGPU 3D rendering library for the browser."
+      },
+      {
+        "id": "tech:babylonjs",
+        "role": "Full-featured 3D engine running in the browser."
+      },
+      {
+        "id": "tech:webrtc",
+        "role": "Browser-native realtime media and data-channel standard."
+      },
+      {
+        "id": "tech:livekit",
+        "role": "Managed SFU and realtime infrastructure on WebRTC."
+      },
+      {
+        "id": "tech:mediasoup",
+        "role": "Self-hosted WebRTC SFU library for custom media servers."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:godot",
+        "role": "Open-source 2D/3D engine exporting to desktop, mobile, web, and servers.",
+        "name": "Godot Engine",
+        "kind": "framework",
+        "summary": "Free open-source game engine with a built-in editor and GDScript/C#/C++ support for creating 2D and 3D games exported to desktop, mobile, and web.",
+        "path": "knowledge/resources/application-engineering/desktop-frameworks/godot.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:unity",
+        "role": "Commercial cross-platform engine with large asset ecosystem.",
+        "name": "Unity",
+        "kind": "developer_tool",
+        "summary": "Proprietary cross-platform game engine and editor for building 2D and 3D games with C# scripting, the Unity Editor, and PC, mobile, console, and web builds.",
+        "path": "knowledge/resources/application-engineering/game-development/unity.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:phaser",
+        "role": "2D HTML5 game framework for browser titles.",
+        "name": "Phaser",
+        "kind": "library",
+        "summary": "Open-source HTML5 game framework for building 2D browser games with scenes, sprites, physics, input, audio, and WebGL or Canvas rendering.",
+        "path": "knowledge/resources/application-engineering/game-development/phaser.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:threejs",
+        "role": "WebGL/WebGPU 3D rendering library for the browser.",
+        "name": "Three.js",
+        "kind": "library",
+        "summary": "Open-source JavaScript 3D library for WebGL rendering with a scene graph, cameras, lights, materials, geometry, and loaders for browser graphics and games.",
+        "path": "knowledge/resources/application-engineering/game-development/threejs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:babylonjs",
+        "role": "Full-featured 3D engine running in the browser.",
+        "name": "Babylon.js",
+        "kind": "library",
+        "summary": "Open-source 3D engine and rendering framework for the web with a scene graph, physics, GUI, Inspector, and WebGL and WebGPU support.",
+        "path": "knowledge/resources/application-engineering/game-development/babylonjs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:webrtc",
+        "role": "Browser-native realtime media and data-channel standard.",
+        "name": "WebRTC",
+        "kind": "engineering_resource",
+        "summary": "Open web standard and browser APIs for real-time voice, video, and data communication between peers without plugins, using RTCPeerConnection and media streams.",
+        "path": "knowledge/resources/application-engineering/realtime-communication/webrtc.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:livekit",
+        "role": "Managed SFU and realtime infrastructure on WebRTC.",
+        "name": "LiveKit",
+        "kind": "cloud_service",
+        "summary": "Open-source WebRTC SFU server and cloud platform for building scalable live audio and video applications with rooms, participants, and client SDKs.",
+        "path": "knowledge/resources/application-engineering/realtime-communication/livekit.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:mediasoup",
+        "role": "Self-hosted WebRTC SFU library for custom media servers.",
+        "name": "mediasoup",
+        "kind": "library",
+        "summary": "Open-source Node.js SFU library for WebRTC media routing giving applications control over producers, consumers, transports, and simulcast or SVC layers.",
+        "path": "knowledge/resources/application-engineering/realtime-communication/mediasoup.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "golang-backend-stack",
     "title": "Go Backend Stack",
     "collection_type": "reference_stack",
@@ -710,6 +847,143 @@
         "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
         "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
         "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "lakehouse-streaming-stack",
+    "title": "Lakehouse and Streaming SQL Stack",
+    "collection_type": "reference_stack",
+    "summary": "Open lakehouse tables (Iceberg, Delta Lake) on object storage, queried with Trino, fed by Kafka and Flink streaming, with Polars and DuckDB for local analytics.",
+    "problem_statement": "Batch-only warehouses react too slowly, proprietary tables lock data in, and streaming SQL products multiply; teams need one storage format serving batch and incremental workloads.",
+    "architecture_notes": "Kafka lands events; Flink processes streams; Iceberg or Delta Lake tables on S3/GCS provide ACID table semantics readable by Trino for federation, Polars for DataFrame work, and DuckDB locally. Materialize/RisingWave serve incremental materialized views where sub-second freshness matters.",
+    "setup_order": [
+      "Pick one table format (Iceberg or Delta Lake) and standardize writers on it.",
+      "Land raw events through Kafka with schema registry enforcement.",
+      "Process with Flink for arbitrary streaming logic; use Materialize/RisingWave only for incremental views.",
+      "Serve BI through Trino; keep Polars/DuckDB for notebook and local analysis."
+    ],
+    "tradeoffs": [
+      "Two table formats in one lake double compaction and governance work; choose one primary.",
+      "Incremental-view engines simplify freshness but add a stateful system to operate."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:iceberg",
+        "role": "Open table format with hidden partitioning and schema evolution."
+      },
+      {
+        "id": "tech:delta-lake",
+        "role": "ACID table storage layer for Lakehouse architectures."
+      },
+      {
+        "id": "tech:trino",
+        "role": "Federated distributed SQL query engine over lakehouse tables."
+      },
+      {
+        "id": "tech:flink",
+        "role": "Stateful stream processing framework for continuous pipelines."
+      },
+      {
+        "id": "tech:kafka",
+        "role": "Event streaming backbone feeding tables and stream jobs."
+      },
+      {
+        "id": "tech:materialize",
+        "role": "Streaming SQL database maintaining incremental materialized views."
+      },
+      {
+        "id": "tech:polars",
+        "role": "Fast Rust DataFrame library for local and cluster analytics."
+      },
+      {
+        "id": "tech:duckdb",
+        "role": "Embedded analytical SQL engine for local lakehouse queries."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:iceberg",
+        "role": "Open table format with hidden partitioning and schema evolution.",
+        "name": "Apache Iceberg",
+        "kind": "engineering_resource",
+        "summary": "Open table format for large analytical datasets on object storage providing ACID transactions, schema evolution, and partition evolution.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/iceberg.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:delta-lake",
+        "role": "ACID table storage layer for Lakehouse architectures.",
+        "name": "Delta Lake",
+        "kind": "engineering_resource",
+        "summary": "Open storage layer over Parquet on object storage adding ACID transactions, schema enforcement, and time travel for lakehouse tables.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/delta-lake.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:trino",
+        "role": "Federated distributed SQL query engine over lakehouse tables.",
+        "name": "Trino",
+        "kind": "database_engine",
+        "summary": "Distributed federated SQL query engine querying data across heterogeneous sources and lakehouse tables without moving data into the engine.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/trino.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:flink",
+        "role": "Stateful stream processing framework for continuous pipelines.",
+        "name": "Apache Flink",
+        "kind": "developer_tool",
+        "summary": "Distributed stream processing framework running dataflow and streaming SQL jobs with event-time windows, checkpoints, and exactly-once state.",
+        "path": "knowledge/resources/data-systems/stream-processing/flink.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kafka",
+        "role": "Event streaming backbone feeding tables and stream jobs.",
+        "name": "Apache Kafka",
+        "kind": "framework",
+        "summary": "Distributed event-streaming platform organizing durable, partitioned, replicated log records into topics consumed by stream processors and services at scale.",
+        "path": "knowledge/resources/data-systems/messaging-pipelines/kafka.md",
+        "icon_url": "https://media.brand.dev/297d6f58-b672-4e92-bf06-fbc7a2c11e13.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:materialize",
+        "role": "Streaming SQL database maintaining incremental materialized views.",
+        "name": "Materialize",
+        "kind": "database_engine",
+        "summary": "Streaming SQL database maintaining materialized views incrementally from operational sources so queries return consistently fresh results.",
+        "path": "knowledge/resources/data-systems/stream-processing/materialize.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:polars",
+        "role": "Fast Rust DataFrame library for local and cluster analytics.",
+        "name": "Polars",
+        "kind": "library",
+        "summary": "Fast dataframe library in Rust with Python bindings applying lazy query plans and Arrow memory format to large in-memory datasets.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/polars.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:duckdb",
+        "role": "Embedded analytical SQL engine for local lakehouse queries.",
+        "name": "DuckDB",
+        "kind": "database_engine",
+        "summary": "In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage.",
+        "path": "knowledge/resources/data-systems/nosql-databases/duckdb.md",
+        "icon_url": "https://media.brand.dev/f9cbb59e-f4e9-47aa-9ac0-187b3800b6b1.png",
         "icon_mode": "dark"
       }
     ]

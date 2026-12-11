@@ -1,0 +1,129 @@
+---
+schema_version: "2.0.0"
+id: "resource:json-schema-specification"
+record_revision: 1
+kind: "engineering_resource"
+name: "JSON Schema Specification"
+aliases: ["json schema", "json-schema-spec"]
+summary: "Open standard defining JSON Schema, a vocabulary for describing and validating the structure and types of JSON documents."
+primary_category: "engineering-resources"
+subcategory: "open-standards-specs"
+tags: ["open-standard", "reference"]
+maintainer:
+  name: "JSON Schema community"
+  type: "community"
+  url: "https://github.com/json-schema-org"
+external_ids:
+  github_repo: "json-schema-org/json-schema-spec"
+links:
+  official_site: "https://json-schema.org/"
+  documentation: "https://json-schema.org/specification"
+  repository: "https://github.com/json-schema-org/json-schema-spec"
+  changelog: "https://github.com/json-schema-org/json-schema-spec/releases"
+license:
+  spdx: null
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "unknown"
+  summary: "Open specification published in a public repository; exact licence expression was not verified for this record."
+  status: "unknown"
+platforms: ["cross-platform"]
+languages: ["JSON"]
+software_status:
+  state: "active"
+  note: "Widely implemented JSON validation standard; core/output vocabularies evolve across numbered drafts/releases."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You validate JSON instance structure (types, required fields, ranges, formats) against a declared schema at runtime.", evidence_ids: ["ev-002"]}
+    - {statement: "You publish a data contract so producers/consumers across languages share one machine-checkable shape.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You need relational constraints across documents; JSON Schema validates single JSON instances, not foreign keys.", evidence_ids: ["ev-002"]}
+    - {statement: "Your data is not JSON; use the native validation of your format instead of translating through JSON Schema.", evidence_ids: ["ev-001"]}
+  tradeoffs:
+    - {statement: "Language-neutral validation vocabulary implemented everywhere, traded against draft/version skew between validators.", evidence_ids: ["ev-001", "ev-002"]}
+relationships: []
+security:
+  execution_model: "static_reference"
+  permissions_required: []
+  trust_notes: "Validate untrusted JSON against a trusted schema before use; a schema alone does not authenticate the data it describes."
+evidence:
+  - {id: "ev-001", claim: "The official json-schema-org/json-schema-spec repository publishes the JSON Schema specification documents.", source_url: "https://github.com/json-schema-org/json-schema-spec", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "The official JSON Schema specification page describes JSON Schema as a vocabulary for validating JSON document structure.", source_url: "https://json-schema.org/specification", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact licence expression of the specification repository was not verified for this record on 2026-12-11; confirm in the repository before redistributing spec text."
+  - "Latest stable spec version/draft number was not pinned for this record; declare the $schema draft your validators implement."
+spec:
+  resource_subtype: "open_standard"
+  format: "Specification documents (Markdown/HTML) defining core and validation vocabularies, with schemas identified by $schema"
+  intended_audience: "API/data engineers, tool and validator authors, platform engineers"
+  standard_body: "JSON Schema community"
+  spec_version: null
+  last_major_update: null
+---
+
+# JSON Schema Specification
+## Overview
+JSON Schema is an open standard that defines a vocabulary for describing the structure of JSON data: types, required properties, numeric/string constraints, array shapes, composition (`allOf`/`anyOf`/`oneOf`), and references between subschemas. A schema is itself expressed as JSON and declares its dialect via `$schema`; validators in every major language check instances against it. It underpins config validation, API payload contracts, and tooling metadata across ecosystems.
+
+## When to use
+- You validate JSON instance structure (types, required fields, ranges, formats) against a declared schema at runtime.
+- You publish a data contract so producers/consumers across languages share one machine-checkable shape.
+
+## When to avoid
+- You need relational constraints across documents; JSON Schema validates single JSON instances, not foreign keys.
+- Your data is not JSON; use the native validation of your format instead of translating through JSON Schema.
+
+## Installation and setup
+Nothing to install for the specification itself; validate with a library in your language, for example Python:
+
+```bash
+pip install jsonschema
+python -c "from jsonschema import validate; validate({'name':'x'}, {'type':'object','required':['name']})"
+```
+
+## Configuration and usage
+Declare the dialect explicitly and validate instances before other processing:
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "count": { "type": "integer", "minimum": 0 }
+  }
+}
+```
+
+Pin the draft your validators implement; keywords and behaviour differ between drafts, so record the `$schema` value with every contract.
+
+## Limitations and trade-offs
+- Single-document scope: no joins, uniqueness across stores, or stateful workflow rules.
+- Draft skew is real: a schema valid under one draft may behave differently under another validator.
+- `format` assertions are annotation-only in some drafts/validators; do not assume email/uri checks are enforced.
+
+## Security and trust
+- Treat schemas as contracts, not sanitizers: validate first, then apply your own output encoding.
+- Bound instance size/depth before validation of untrusted JSON to avoid pathological schema evaluation costs.
+
+## Version notes
+- No numbered latest_stable spec version is recorded; pin the `$schema` draft your tooling implements.
+- Licence expression was not pinned in this record; verify against the repository LICENSE.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Official JSON Schema specification repository | github.com | 2026-12-11 |
+| `ev-002` | Official JSON Schema specification page | json-schema.org | 2026-12-11 |
+
+**Unknowns:** Exact licence expression of the specification repository was not verified for this record on 2026-12-11; confirm in the repository before redistributing spec text. Latest stable spec version/draft number was not pinned for this record; declare the $schema draft your validators implement.

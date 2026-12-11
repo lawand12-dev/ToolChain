@@ -1,0 +1,123 @@
+---
+schema_version: "2.0.0"
+id: "tech:livekit"
+record_revision: 1
+kind: "cloud_service"
+name: "LiveKit"
+aliases: []
+summary: "Open-source WebRTC SFU server and cloud platform for building scalable live audio and video applications with rooms, participants, and client SDKs."
+primary_category: "application-engineering"
+subcategory: "realtime-communication"
+tags: ["open-source", "self-hosted", "api-first", "typescript", "javascript"]
+maintainer: {name: "LiveKit", type: "company", url: "https://livekit.io"}
+external_ids: {github_repo: "livekit/livekit"}
+links: {official_site: "https://livekit.io", documentation: "https://docs.livekit.io", repository: "https://github.com/livekit/livekit", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: "Apache-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Open-source server under Apache-2.0; LiveKit Cloud is usage-priced, with current tiers not verified in this record."
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows", "cloud", "browser", "ios", "android"]
+languages: ["Go", "TypeScript", "JavaScript"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: null
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need scalable multi-party WebRTC audio/video with rooms, tracks, data, and participant management.", evidence_ids: ["ev-002"]}
+    - {statement: "You want an open-source SFU you can self-host, or equivalent hosted cloud with the same APIs.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You only need one-to-one peer calls that vanilla WebRTC handles (no SFU required).", evidence_ids: ["ev-002"]}
+    - {statement: "Your use case is text pub/sub messaging without media (Pusher/Ably territory).", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "LiveKit's SFU scales group media efficiently, but you still operate signalling tokens, TURN, and bandwidth costs.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:redis", relation: "works_with", status: "conditional", conditions: "LiveKit server clusters can coordinate through Redis in distributed deployments when configured.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "network_service"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket"]
+  trust_notes: "LiveKit access tokens authorize rooms: mint short-lived participant tokens server-side and never embed server API secrets in clients."
+evidence:
+  - {id: "ev-001", claim: "LiveKit server is distributed under the Apache License 2.0 in the livekit/livekit repository on GitHub.", source_url: "https://github.com/livekit/livekit/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official LiveKit documentation describes the WebRTC SFU server, rooms and participants, client SDKs, tokens, and cloud deployment.", source_url: "https://docs.livekit.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable server version was not verified in this revision; check the official LiveKit releases."
+  - "LiveKit Cloud pricing, region coverage, and participant limits were not verified in this revision."
+spec:
+  service_model: "saas_api"
+  self_hostable: true
+  api_styles: ["WebRTC SFU", "REST", "WebSocket signalling", "Client SDKs"]
+  auth_methods: ["JWT access tokens", "API key/secret pairs"]
+---
+
+# LiveKit
+
+## Overview
+LiveKit is an open-source WebRTC Selective Forwarding Unit (SFU) and platform. Participants publish audio/video/data tracks into rooms, the server forwards media efficiently to subscribers, and client SDKs plus server APIs manage tokens, participants, recording, and egress.
+
+## When to use
+- Group video/audio, live streaming, telehealth, and realtime collaboration media.
+- Products wanting self-hosted SFU or hosted LiveKit Cloud with SDK parity.
+
+## When to avoid
+- Simple 1:1 calls that do not need an SFU.
+- Text-only realtime messaging with no media tracks.
+
+## Installation and setup
+Run the LiveKit server locally in dev mode with Docker, and install a client SDK in your app:
+
+```bash
+docker run --rm -p 7880:7880 -p 7881:7881 -p 7882:7882/udp livekit/livekit-server --dev --bind 0.0.0.0
+npm install livekit-client
+```
+
+## Configuration and usage
+Connect a browser client and enable the camera (token minted by your server):
+
+```typescript
+import { Room } from "livekit-client";
+
+const room = new Room();
+await room.connect("ws://localhost:7880", tokenFromServer);
+await room.localParticipant.setCameraEnabled(true);
+await room.localParticipant.setMicrophoneEnabled(true);
+```
+
+## Limitations and trade-offs
+- SFU forwarding consumes server bandwidth per subscriber; capacity planning matters.
+- You must secure token minting and TURN/network exposure yourself when self-hosting.
+- Client SDK features and server versions move independently and need pinning.
+
+## Security and trust
+- LiveKit access tokens authorize rooms: mint short-lived participant tokens server-side and never embed server API secrets in clients.
+- Mint participant tokens server-side with short expiries and room-scoped grants.
+- Restrict UDP/TCP media ports deliberately and monitor bandwidth abuse.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official documentation).
+
+## Version notes
+- LiveKit server and client SDKs version independently; pin compatible server/SDK versions and follow release notes for protocol changes.
+- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | LiveKit server is distributed under the Apache License 2.0 in the livekit/livekit repository on GitHub. | https://github.com/livekit/livekit/blob/HEAD/LICENSE | 2026-12-11 |
+| `ev-002` | Official LiveKit documentation describes the WebRTC SFU server, rooms and participants, client SDKs, tokens, and cloud deployment. | https://docs.livekit.io | 2026-12-11 |
+
+**Unknowns:** Exact latest stable server version was not verified in this revision; check the official LiveKit releases. LiveKit Cloud pricing, region coverage, and participant limits were not verified in this revision.

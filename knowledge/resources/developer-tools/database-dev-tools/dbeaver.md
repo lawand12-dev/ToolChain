@@ -1,0 +1,121 @@
+---
+schema_version: "2.0.0"
+id: "tech:dbeaver"
+record_revision: 1
+kind: "developer_tool"
+name: "DBeaver"
+aliases: ["dbeaver community"]
+summary: "Universal free database tool for SQL and NoSQL systems via JDBC/ODBC drivers, with a schema browser, SQL editor, data editor, ER diagrams, and transfer tools."
+primary_category: "developer-tools"
+subcategory: "database-dev-tools"
+tags: ["open-source", "sql", "desktop", "cross-platform", "editor", "local-first"]
+maintainer:
+  name: "DBeaver Corporation"
+  type: "company"
+  url: "https://dbeaver.com"
+external_ids:
+  github_repo: "dbeaver/dbeaver"
+links:
+  official_site: "https://dbeaver.io/"
+  documentation: "https://github.com/dbeaver/dbeaver/wiki"
+  repository: "https://github.com/dbeaver/dbeaver"
+  changelog: "https://github.com/dbeaver/dbeaver/releases"
+license:
+  spdx: "Apache-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Community Edition is Apache-2.0 free and open source; PRO/Enterprise editions add commercial features."
+  status: "verified"
+platforms: ["linux", "macos", "windows"]
+languages: ["Java"]
+software_status:
+  state: "active"
+  note: "Community Edition is the universal JDBC/ODBC client; commercial editions add drivers and enterprise features."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need one free GUI that connects to many relational and NoSQL databases through JDBC or ODBC drivers.", evidence_ids: ["ev-002"]}
+    - {statement: "You browse schemas, edit data, draw ER diagrams, and run SQL editors across heterogeneous systems.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You only administer PostgreSQL and want pgAdmin's native server dashboards and maintenance tools.", evidence_ids: ["ev-002"]}
+    - {statement: "You need JetBrains-integrated DataGrip workflows inside IntelliJ-based IDEs.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Broadest free multi-database GUI coverage, traded against Java/Eclipse-platform weight and PRO-edition features behind payment.", evidence_ids: ["ev-001", "ev-002"]}
+relationships:
+  - {target_id: "tech:postgresql", relation: "works_with", conditions: "DBeaver connects to PostgreSQL through its JDBC driver for schema browsing, SQL editing, and data transfer.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:sqlite", relation: "works_with", conditions: "DBeaver connects to SQLite files through bundled JDBC driver support for local embedded database inspection.", status: "verified", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  permissions_required: ["workspace_filesystem", "outbound_network", "database_credentials"]
+  trust_notes: "DBeaver stores connection credentials locally and executes SQL with your database privileges; use SSH tunnels, vaulted passwords, and read-only roles for production browsing."
+evidence:
+  - {id: "ev-001", claim: "The official dbeaver/dbeaver repository publishes the Community Edition under the Apache License 2.0 terms.", source_url: "https://github.com/dbeaver/dbeaver", source_tier: "tier1_official_primary", version_scope: "Community Edition", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official DBeaver documentation/wiki covers connections, editors, drivers, ER diagrams, and data transfer features.", source_url: "https://github.com/dbeaver/dbeaver/wiki", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
+  - "Community versus PRO driver and feature boundaries change over time; verify current terms before standardising on PRO features."
+spec:
+  interface: "gui"
+  install_methods: ["installer", "homebrew", "apt", "winget"]
+  primary_workflows: ["database_browsing", "sql_editing_and_execution", "schema_and_er_diagrams", "data_transfer"]
+  config_files: ["~/.local/share/DBeaverData/workspace6/"]
+  ci_integration: false
+  offline_capable: true
+  lsp_or_ide_support: false
+---
+
+# DBeaver
+
+## Overview
+DBeaver is a universal database tool: a Java/Eclipse-platform GUI that connects to SQL and NoSQL systems through JDBC (and ODBC) drivers. The free Community Edition provides a schema browser, SQL editor, data editor, ER diagrams, and import/export and transfer tools across 100+ driver-backed databases.
+
+## When to use
+- You need one free GUI that connects to many relational and NoSQL databases through JDBC or ODBC drivers.
+- You browse schemas, edit data, draw ER diagrams, and run SQL editors across heterogeneous systems.
+
+## When to avoid
+- You only administer PostgreSQL and want pgAdmin's native server dashboards and maintenance tools.
+- You need JetBrains-integrated DataGrip workflows inside IntelliJ-based IDEs.
+
+## Installation and setup
+Install DBeaver Community from dbeaver.io (Homebrew shown on macOS):
+```bash
+brew install --cask dbeaver-community
+```
+
+## Configuration and usage
+Create a connection per database/environment, defaulting production connections to read-only, then verify the same target from the CLI:
+```bash
+psql "$DATABASE_URL" -c '\dt'
+# in DBeaver: open the connection, use SQL Editor, and confirm results match psql
+```
+
+## Limitations and trade-offs
+- Heavy Java footprint compared with native clients like TablePlus for quick lookups.
+- Some drivers/features live in paid PRO/Enterprise editions; mixing editions across a team needs documentation.
+- Driver downloads and connection profiles are per-machine state; standardise them for shared environments.
+
+## Security and trust
+- Connection passwords are stored in the local workspace; protect the OS account and prefer SSH tunnels/VPN for production.
+- SQL execution uses your database login's privileges; browse production with read-only roles and confirm before writes.
+
+## Version notes
+- Exact latest stable release was not pinned for this record; releases are published on GitHub (Apache-2.0 Community Edition).
+- Driver and plug-in updates can change connection behaviour; pin DBeaver/driver versions for shared team setups.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | DBeaver Community repository and Apache-2.0 licence | github.com | 2026-12-11 |
+| `ev-002` | Official DBeaver wiki documentation | github.com | 2026-12-11 |
+
+**Unknowns:** Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one. Community versus PRO driver and feature boundaries change over time; verify current terms before standardising on PRO features.

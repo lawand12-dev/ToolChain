@@ -1,0 +1,127 @@
+---
+schema_version: "2.0.0"
+id: "tech:directus"
+record_revision: 1
+kind: "cloud_service"
+name: "Directus"
+aliases: []
+summary: "Source-available headless CMS and data platform that wraps SQL databases with an instant REST and GraphQL API, admin app, and access control."
+primary_category: "application-engineering"
+subcategory: "cms-content-platforms"
+tags: ["source-available", "self-hosted", "api-first", "sql", "typescript"]
+maintainer: {name: "Directus", type: "company", url: "https://directus.io"}
+external_ids: {github_repo: "directus/directus"}
+links: {official_site: "https://directus.io", documentation: "https://directus.io/docs", repository: "https://github.com/directus/directus", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: null
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Self-hostable core can be run with your hosting costs; Directus Cloud and commercial terms are paid, with current tiers not verified in this record."
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows", "cloud", "browser"]
+languages: ["TypeScript", "JavaScript", "SQL"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: null
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You have SQL data (Postgres, MySQL, or SQLite) and want an instant admin app plus REST and GraphQL APIs over it.", evidence_ids: ["ev-002"]}
+    - {statement: "Your team wants self-hosted content/data tooling with roles, permissions, and flows.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You need a proprietary SaaS-only CMS with vendor-operated infrastructure.", evidence_ids: ["ev-002"]}
+    - {statement: "Your data is non-SQL and does not fit Directus's database-wrapping model.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Directus exposes your existing SQL database through generated APIs, so schema design and access policies become your responsibility.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:postgresql", relation: "works_with", status: "verified", conditions: "Directus wraps PostgreSQL databases and exposes their tables through its API and admin app.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:sqlite", relation: "works_with", status: "verified", conditions: "Directus can run on SQLite for small deployments and local development.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "network_service"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Directus sits in front of your SQL database: use least-privilege database credentials, strict role permissions, and HTTPS, and patch Directus promptly."
+evidence:
+  - {id: "ev-001", claim: "Directus describes its source-available headless CMS and data platform on the official Directus site; the exact licence expression for this record was not verified.", source_url: "https://directus.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Directus documentation covers installation, the data studio, REST and GraphQL APIs, realtime subscriptions, authentication, and access control.", source_url: "https://directus.io/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable patch version was not verified in this revision; check the official Directus releases."
+  - "Exact licence expression per Directus version and Directus Cloud pricing were not verified in this revision."
+spec:
+  service_model: "saas_api"
+  self_hostable: true
+  api_styles: ["REST", "GraphQL", "WebSocket realtime"]
+  auth_methods: ["JWT", "Static access tokens", "SSO/OIDC"]
+---
+
+# Directus
+
+## Overview
+Directus is a headless CMS/data platform that wraps an existing SQL database. It auto-generates REST and GraphQL APIs and an admin data studio over your tables, with users, roles and permissions, assets, translations, and realtime subscriptions.
+
+## When to use
+- Turning Postgres/MySQL/SQLite data into a CMS or internal-tool backend instantly.
+- Self-hosted structured content with custom SQL schemas and access rules.
+
+## When to avoid
+- Fully managed SaaS content operations with no database to run.
+- Non-relational data models that Directus's SQL wrapper does not fit.
+
+## Installation and setup
+Run Directus with Docker (Postgres example environment variables):
+
+```bash
+docker run -d --name directus \
+  -p 8055:8055 \
+  -e KEY=change-me-key -e SECRET=change-me-secret \
+  -e DB_CLIENT=pg -e DB_HOST=host.docker.internal -e DB_PORT=5432 \
+  -e DB_DATABASE=directus -e DB_USER=directus -e DB_PASSWORD=change-me \
+  directus/directus
+```
+
+## Configuration and usage
+Query items over the REST API with a static token:
+
+```javascript
+const res = await fetch("http://localhost:8055/items/articles?fields=title,slug", {
+  headers: { Authorization: `Bearer ${process.env.DIRECTUS_TOKEN}` },
+});
+const { data } = await res.json();
+console.log(data.map((a) => a.title));
+```
+
+## Limitations and trade-offs
+- Generated APIs inherit risks from your SQL schema: design tables and permissions carefully.
+- You operate database, backups, and upgrades when self-hosting.
+- Licence and Cloud terms vary by version/offering and need checking for commercial use.
+
+## Security and trust
+- Directus sits in front of your SQL database: use least-privilege database credentials, strict role permissions, and HTTPS, and patch Directus promptly.
+- Never connect Directus with a superuser database account; grant only needed schema rights.
+- Disable public signup, enforce strong admin policies, and rotate static tokens regularly.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official documentation).
+
+## Version notes
+- Directus releases frequent minors; pin Docker image tags or npm versions and follow migration notes for database changes.
+- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Directus describes its source-available headless CMS and data platform on the official Directus site; the exact licence expression for this record was not verified. | https://directus.io | 2026-12-11 |
+| `ev-002` | Official Directus documentation covers installation, the data studio, REST and GraphQL APIs, realtime subscriptions, authentication, and access control. | https://directus.io/docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Directus releases. Exact licence expression per Directus version and Directus Cloud pricing were not verified in this revision.

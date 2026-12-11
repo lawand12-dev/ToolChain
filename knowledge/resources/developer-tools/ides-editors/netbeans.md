@@ -1,0 +1,121 @@
+---
+schema_version: "2.0.0"
+id: "tech:netbeans"
+record_revision: 1
+kind: "developer_tool"
+name: "Apache NetBeans"
+aliases: ["NetBeans"]
+summary: "Apache Software Foundation IDE for Java and Maven/Gradle projects with integrated debugging, profiling, and database tools, distributed as a free desktop application."
+primary_category: "developer-tools"
+subcategory: "ides-editors"
+tags: ["open-source", "editor", "java", "desktop", "cross-platform", "lsp"]
+maintainer:
+  name: "Apache Software Foundation"
+  type: "foundation"
+  url: "https://netbeans.apache.org"
+external_ids:
+  github_repo: "apache/netbeans"
+links:
+  official_site: "https://netbeans.apache.org/"
+  documentation: "https://netbeans.apache.org/front/main/help/"
+  repository: "https://github.com/apache/netbeans"
+license:
+  spdx: "Apache-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "Apache-2.0-licensed open-source IDE from the Apache Software Foundation."
+  status: "verified"
+platforms: ["linux", "macos", "windows"]
+languages: ["Java", "JavaScript", "PHP"]
+software_status:
+  state: "active"
+  note: "Free Apache-2.0 IDE with no proprietary edition split; output of the Apache NetBeans project."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You want a free Apache-2.0 GUI IDE for Java or Maven/Gradle work without proprietary edition limits.", evidence_ids: ["ev-002"]}
+    - {statement: "Your course or team standardises on NetBeans projects, its debugger, or its bundled database and profiler tools.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You need the plug-in ecosystem or UI conventions of IntelliJ IDEA or VS Code that your team already uses.", evidence_ids: ["ev-002"]}
+    - {statement: "You only need to edit scripts in a terminal; a lightweight editor such as Neovim is a better fit.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Free Apache-2.0 IDE with integrated debug and database tooling, traded against a smaller third-party plug-in ecosystem than VS Code or IntelliJ.", evidence_ids: ["ev-001", "ev-002"]}
+relationships:
+  - {target_id: "tech:intellij-idea", relation: "alternative_to", conditions: "Both are GUI IDEs strong on Java; NetBeans is Apache-2.0 open source, IntelliJ IDEA uses JetBrains proprietary editions.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are GUI editors for Java work; NetBeans is a full JDK-centric IDE, VS Code is an extension-host editor.", status: "verified", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  permissions_required: ["workspace_filesystem", "terminal_shell", "extension_subprocesses"]
+  trust_notes: "NetBeans plug-ins and project build files run with user privileges; review imported Maven/Gradle builds and plug-ins from trusted sources."
+evidence:
+  - {id: "ev-001", claim: "The official apache/netbeans repository publishes Apache NetBeans under the Apache License 2.0 terms.", source_url: "https://github.com/apache/netbeans", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Apache NetBeans documentation covers getting started, projects, debugging, and IDE configuration.", source_url: "https://netbeans.apache.org/front/main/help/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable release number was not pinned for this record on 2026-12-11; check netbeans.apache.org downloads before citing one."
+  - "Bundled third-party components keep their own licences; confirm component terms before redistributing a custom bundle."
+spec:
+  interface: "gui"
+  install_methods: ["installer", "homebrew", "winget", "apt"]
+  primary_workflows: ["code_editing", "java_development", "debugging", "profiling", "build_and_test"]
+  config_files: ["nbproject/", "~/.config/NetBeans/"]
+  ci_integration: false
+  offline_capable: true
+  lsp_or_ide_support: true
+---
+
+# Apache NetBeans
+
+## Overview
+Apache NetBeans is a free, Apache-2.0 IDE from the Apache Software Foundation for Java and related JVM and web stacks. It provides project templates, a debugger and profiler, database tooling, and Maven/Gradle integration in one desktop application, with no proprietary edition split.
+
+## When to use
+- You want a free Apache-2.0 GUI IDE for Java or Maven/Gradle work without proprietary edition limits.
+- Your course or team standardises on NetBeans projects, its debugger, or its bundled database and profiler tools.
+
+## When to avoid
+- You need the plug-in ecosystem or UI conventions of IntelliJ IDEA or VS Code that your team already uses.
+- You only need to edit scripts in a terminal; a lightweight editor such as Neovim is a better fit.
+
+## Installation and setup
+Install NetBeans from the official download page (Homebrew shown), then check it launches:
+```bash
+brew install --cask netbeans
+netbeans --version
+```
+
+## Configuration and usage
+Builds should go through the committed Maven or Gradle wrapper so IDE runs match CI; use a separate user directory when testing a second installation:
+```bash
+./mvnw -q test
+netbeans --userdir "$HOME/.netbeans-dev"
+```
+
+## Limitations and trade-offs
+- The plug-in ecosystem and community templates are smaller than IntelliJ/VS Code marketplaces.
+- Some frameworks assume IntelliJ or VS Code tooling; check your stack's NetBeans support before standardising.
+- Large projects still need JDK and Maven/Gradle memory tuning in netbeans.conf.
+
+## Security and trust
+- Treat NetBeans plug-ins as code execution inside the IDE; install only from trusted publishers.
+- Review build files in cloned projects before first run; Maven/Gradle builds execute arbitrary code.
+
+## Version notes
+- Exact latest stable release was not pinned for this record; check netbeans.apache.org downloads for the current release.
+- Apache NetBeans is Apache-2.0 licensed; bundled third-party components keep their own licences.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Apache NetBeans repository and Apache-2.0 licence | github.com | 2026-12-11 |
+| `ev-002` | Official NetBeans help documentation | netbeans.apache.org | 2026-12-11 |
+
+**Unknowns:** Exact latest stable release number was not pinned for this record on 2026-12-11; check netbeans.apache.org downloads before citing one. Bundled third-party components keep their own licences; confirm component terms before redistributing a custom bundle.

@@ -1,0 +1,135 @@
+---
+schema_version: "2.0.0"
+id: "tech:speechbrain"
+record_revision: 1
+kind: "library"
+name: "SpeechBrain"
+aliases: ["speechbrain"]
+summary: "Apache-2.0 Python toolkit and pretrained models for speech recognition, speaker/emotion recognition, enhancement, and TTS research and deployment."
+primary_category: "ai-ml"
+subcategory: "speech-audio-ai"
+tags: ["open-source", "python", "self-hosted"]
+maintainer:
+  name: "SpeechBrain"
+  type: "community"
+  url: "https://github.com/speechbrain"
+external_ids:
+  github_repo: "speechbrain/speechbrain"
+  pypi_package: "speechbrain"
+  purl: "pkg:pypi/speechbrain"
+links:
+  official_site: null
+  documentation: "https://speechbrain.readthedocs.io/"
+  repository: "https://github.com/speechbrain/speechbrain"
+  changelog: "https://github.com/speechbrain/speechbrain/releases"
+  pricing: null
+  security_advisories: null
+license:
+  spdx: "Apache-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002"]
+pricing:
+  model: "open_source_free"
+  summary: "Apache-2.0 open-source toolkit; pretrained model licences are per-checkpoint."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["Python"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Research toolkit with a pretrained-model zoo (ASR, speaker ID, emotion, enhancement) built on PyTorch."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {"statement": "You need pretrained speech models (ASR, diarisation ingredients, emotion/speaker recognition) in pure Python.", "evidence_ids": ["ev-001", "ev-002"]}
+    - {"statement": "You are doing speech research or fine-tuning recipes on recognised corpora.", "evidence_ids": ["ev-001", "ev-002"]}
+  avoid_when:
+    - {"statement": "You need a polished diarised transcript product; WhisperX or a hosted STT API fits better.", "evidence_ids": ["ev-001"]}
+    - {"statement": "Your audio workload is generic STT only; faster-whisper is narrower and simpler.", "evidence_ids": ["ev-001"]}
+  tradeoffs:
+    - {"statement": "Broad speech research coverage and pretrained recipes trade against research-code complexity and per-model licence checks.", "evidence_ids": ["ev-001"]}
+relationships:
+  - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "SpeechBrain recipes and pretrained models are implemented in PyTorch.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:faster-whisper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Broad speech toolkit alternative when you need more than Whisper transcription.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "PyPI"
+  openssf_scorecard: null
+  permissions_required: ["gpu_compute", "filesystem_read", "network_outbound"]
+  trust_notes: "Pin pretrained checkpoint sources and licences per model; load weights only from the official SpeechBrain zoo paths."
+evidence:
+  - {"id": "ev-001", "claim": "The speechbrain/speechbrain repository is Apache-2.0 licensed and describes a PyTorch speech toolkit with pretrained models.", "source_url": "https://github.com/speechbrain/speechbrain", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-002", "claim": "SpeechBrain documentation covers ASR, speaker recognition, and enhancement recipes and pretrained interfaces.", "source_url": "https://speechbrain.readthedocs.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+unknowns:
+  - "Pretrained interface names and checkpoint licences differ per model in the zoo; verify the exact model card before use."
+  - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "speechbrain"
+  install_command: "pip install speechbrain"
+  module_formats: ["python", "wheel"]
+  runtime_requirements: "Python with PyTorch (CPU or CUDA); pretrained models download on first load"
+  tree_shakeable: false
+  typescript_types: "none"
+  zero_dependencies: false
+---
+
+# SpeechBrain
+
+## Overview
+SpeechBrain is an open-source PyTorch speech toolkit pairing trainable recipes (ASR, speaker recognition, enhancement, TTS) with a zoo of pretrained models behind simple classifier/transcriber interfaces. It is aimed at speech researchers and engineers who need more modalities than a single STT engine.
+
+## When to use
+- You need pretrained speech models (ASR, diarisation ingredients, emotion/speaker recognition) in pure Python.
+- You are doing speech research or fine-tuning recipes on recognised corpora.
+
+## When to avoid
+- You need a polished diarised transcript product; WhisperX or a hosted STT API fits better.
+- Your audio workload is generic STT only; faster-whisper is narrower and simpler.
+
+## Installation and setup
+Install SpeechBrain with a matching PyTorch build; pretrained models download on first use:
+```bash
+pip install speechbrain
+```
+
+## Configuration and usage
+Run a pretrained emotion-recognition classifier on a wav file:
+```python
+from speechbrain.pretrained import EncoderClassifier
+
+classifier = EncoderClassifier.from_hparams(
+    source="speechbrain/emotion-recognition-wav2vec2-IEMOCAP",
+    savedir="pretrained_models/emotion-recognition",
+)
+probabilities, score, index, label = classifier.classify_file("utterance.wav")
+print(label, float(score))
+```
+
+## Limitations and trade-offs
+- Zoo breadth means interface and licence variance per pretrained model.
+- Research recipes assume GPU training discipline; downloads and checkpoints must be vendored for offline use.
+
+## Security and trust
+- Pin checkpoint revisions and review each model's licence before commercial redistribution.
+- Keep raw audio local; emotion/speaker outputs are sensitive inferences about people.
+
+## Version notes
+- Releases are versioned on GitHub/PyPI; pin speechbrain with torch and each pretrained checkpoint revision.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | The speechbrain/speechbrain repository is Apache-2.0 licensed and | https://github.com/speechbrain/speechbrain | 2026-12-11 |
+| `ev-002` | SpeechBrain documentation | https://speechbrain.readthedocs.io/ | 2026-12-11 |
+
+**Unknowns:** Pretrained interface names and checkpoint licences differ per model in the zoo; verify the exact model card before use. Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time.

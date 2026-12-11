@@ -1,0 +1,129 @@
+---
+schema_version: "2.0.0"
+id: "tech:sanity"
+record_revision: 1
+kind: "cloud_service"
+name: "Sanity"
+aliases: []
+summary: "Hosted headless content platform with a structured content lake, GROQ queries, real-time collaboration, and a customizable Studio editor."
+primary_category: "application-engineering"
+subcategory: "cms-content-platforms"
+tags: ["managed-saas", "api-first", "javascript", "typescript", "free-tier"]
+maintainer: {name: "Sanity", type: "company", url: "https://www.sanity.io"}
+external_ids: {github_repo: "sanity-io/sanity"}
+links: {official_site: "https://www.sanity.io", documentation: "https://www.sanity.io/docs", repository: "https://github.com/sanity-io/sanity", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: null
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Hosted platform with a free tier and paid usage-based plans; current tiers and limits were not verified in this record."
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+platforms: ["cloud", "browser"]
+languages: ["TypeScript", "JavaScript"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: null
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "unversioned"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You want hosted structured content with GROQ queries, live preview, and a React-based Studio you can customize.", evidence_ids: ["ev-002"]}
+    - {statement: "Your frontend teams want content APIs plus real-time collaboration without operating a CMS server.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You must self-host the content backend on your own infrastructure.", evidence_ids: ["ev-002"]}
+    - {statement: "Your editors need a fixed, non-configurable admin rather than a code-built Studio.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Sanity removes CMS operations, but content lives in a hosted content lake with vendor-specific GROQ querying.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:nextjs", relation: "works_with", status: "conditional", conditions: "Sanity client and Studio packages are commonly embedded in Next.js applications for content retrieval and preview.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "network_service"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Sanity API tokens with write access must stay server-side: use scoped tokens, viewer tokens for client reads, and least-privilege Studio roles."
+evidence:
+  - {id: "ev-001", claim: "Sanity describes its hosted content platform on the official Sanity site; the hosted service is proprietary, so no single SPDX licence expression applies to it.", source_url: "https://www.sanity.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Sanity documentation covers the content lake, GROQ, datasets, the Studio, client libraries, and real-time listeners.", source_url: "https://www.sanity.io/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact current free-tier and paid plan limits were not verified in this revision; check the official Sanity pricing page."
+  - "The MIT-licensed sanity Studio repository terms do not describe the hosted content platform licence."
+spec:
+  service_model: "saas_api"
+  self_hostable: false
+  api_styles: ["REST", "GROQ over HTTP", "Realtime listeners"]
+  auth_methods: ["OAuth", "SAML SSO", "Scoped API tokens"]
+---
+
+# Sanity
+
+## Overview
+Sanity is a hosted headless content platform. Content is stored as structured documents in a content lake, queried with GROQ, edited in the customizable React-based Sanity Studio (deployed or embedded), and delivered to frontends through client libraries and APIs.
+
+## When to use
+- Headless sites and apps needing structured content, preview, and collaboration.
+- Frontends that benefit from GROQ's document shaping over fixed REST endpoints.
+
+## When to avoid
+- Self-host-only requirements or data-residency constraints the hosted plan cannot meet.
+- Simple fixed-schema content where a lighter CMS suffices.
+
+## Installation and setup
+Scaffold a Studio and install the client library:
+
+```bash
+npm create sanity@latest -- --template clean
+npm install @sanity/client
+```
+
+## Configuration and usage
+Query documents with the Sanity client using GROQ:
+
+```typescript
+import { createClient } from "@sanity/client";
+
+const client = createClient({
+  projectId: process.env.SANITY_PROJECT_ID ?? "",
+  dataset: "production",
+  apiVersion: "2024-01-01",
+  useCdn: true,
+});
+
+const posts = await client.fetch(`*[_type == "post" && defined(slug.current)]{
+  title, slug
+}`);
+```
+
+## Limitations and trade-offs
+- Content and queries are tied to Sanity's hosted platform and GROQ language.
+- Studio customization is code your team maintains and deploys.
+- Usage-based pricing grows with API requests, bandwidth, and seats.
+
+## Security and trust
+- Sanity API tokens with write access must stay server-side: use scoped tokens, viewer tokens for client reads, and least-privilege Studio roles.
+- Use a read-only/viewer token for browser clients and keep write tokens only on trusted servers.
+- Review CORS origins for the Studio and client apps; rotate tokens after staff changes.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official documentation).
+
+## Version notes
+- Sanity is a continuously updated hosted service; client and Studio package versions are pinned in your app and upgraded with npm.
+- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Sanity describes its hosted content platform on the official Sanity site; the hosted service is proprietary, so no single SPDX licence expression applies to it. | https://www.sanity.io | 2026-12-11 |
+| `ev-002` | Official Sanity documentation covers the content lake, GROQ, datasets, the Studio, client libraries, and real-time listeners. | https://www.sanity.io/docs | 2026-12-11 |
+
+**Unknowns:** Exact current free-tier and paid plan limits were not verified in this revision; check the official Sanity pricing page. The MIT-licensed sanity Studio repository terms do not describe the hosted content platform licence.

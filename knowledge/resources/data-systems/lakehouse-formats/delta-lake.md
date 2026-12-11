@@ -1,0 +1,124 @@
+---
+schema_version: "2.0.0"
+id: tech:delta-lake
+record_revision: 1
+kind: engineering_resource
+name: "Delta Lake"
+aliases: ["Delta"]
+summary: "Open storage layer over Parquet on object storage adding ACID transactions, schema enforcement, and time travel for lakehouse tables."
+primary_category: data-systems
+subcategory: lakehouse-formats
+tags: ["open-standard", "open-source", "analytics", "sql", "self-hosted"]
+maintainer:
+  name: "Delta Lake Project"
+  type: foundation
+  url: "https://delta.io"
+external_ids:
+  github_repo: delta-io/delta
+links:
+  official_site: "https://delta.io/"
+  documentation: "https://docs.delta.io/latest/index.html"
+  repository: "https://github.com/delta-io/delta"
+license:
+  spdx: "Apache-2.0"
+  status: verified
+  evidence_ids: ["ev-001"]
+pricing:
+  model: open_source_free
+  summary: "Delta Lake is Apache-2.0 open source; storage and compute are billed by the platforms hosting the tables."
+  status: verified
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["Scala", "Java", "Python", "Rust"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: partially_verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "Lakehouse tables on Parquet need ACID merges, schema enforcement, and time-travel queries for audits.", evidence_ids: ["ev-002"]}
+    - {statement: "Streaming and batch jobs must write the same tables with upserts and deletes tracked in a transaction log.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your engines require Iceberg-specific metadata semantics, or you want a managed warehouse instead of a storage format.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Delta Lake gains depend on the transaction log and generated statistics, so unsupported readers see raw Parquet at best.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:duckdb, relation: works_with, status: conditional, conditions: "DuckDB can query Delta Lake tables on object storage through its Delta extension.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both serve analytical queries; Delta Lake is an open format over Parquet while ClickHouse is a columnar database itself.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: mixed
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage", "cloud_account_credentials"]
+  trust_notes: "Object-store credentials grant access to data and the _delta_log; scope them per table prefix and audit writes."
+lock_in:
+  level: low
+  notes: "Open protocol with Apache-2.0 implementations; advanced features such as liquid clustering depend on supporting engines."
+evidence:
+  - {id: ev-001, claim: "Delta Lake GitHub repository publishes Delta Lake under the Apache License 2.0.", source_url: "https://github.com/delta-io/delta", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Delta Lake documentation covers transactions, schema enforcement, time travel, and table management.", source_url: "https://docs.delta.io/latest/index.html", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Delta protocol feature support per engine and cloud-service differences were not verified in this record."
+spec:
+  resource_subtype: "open_standard"
+  format: "open storage protocol with transaction log over Parquet"
+  intended_audience: "Data engineers building lakehouse storage on object stores"
+  standard_body: "Delta Lake Project (Linux Foundation)"
+---
+
+# Delta Lake
+
+## Overview
+Delta Lake is an open storage layer that adds a transaction log over Parquet files on object storage. Tables gain ACID merge, update, and delete operations, schema enforcement, and time-travel queries, with the protocol implemented by several engines.
+
+## When to use
+- Lakehouse tables on Parquet need ACID merges, schema enforcement, and time-travel queries for audits.
+- Streaming and batch jobs must write the same tables with upserts and deletes tracked in a transaction log.
+
+## When to avoid
+- Your engines require Iceberg-specific metadata semantics, or you want a managed warehouse instead of a storage format.
+
+## Installation and setup
+```bash
+pip install delta-spark
+```
+
+## Configuration and usage
+```python
+from delta.tables import DeltaTable
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.appName("orders").getOrCreate()
+delta = DeltaTable.forPath(spark, "/warehouse/orders")
+delta.update(condition="status = 'pending'", set={"updated_at": "current_timestamp()"})
+print(delta.history().show())
+```
+
+## Limitations and trade-offs
+- Delta Lake gains depend on the transaction log and generated statistics, so unsupported readers see raw Parquet at best.
+- DELETE and UPDATE performance depends on partitioning and clustering; small files need OPTIMIZE jobs.
+
+## Security and trust
+- Object-store credentials grant access to data and the transaction log; scope them per table prefix and audit writes.
+- Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository | Official source | 2026-12-11 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Delta protocol feature support per engine and cloud-service differences were not verified in this record.

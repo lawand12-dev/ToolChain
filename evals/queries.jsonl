@@ -88,3 +88,15 @@
 {"id":"q-088","task":"network scanner Nmap port discovery authorized testing","constraints":["kind=developer_tool"],"expected_tools":["nmap"],"expected_ids":["tech:nmap"]}
 {"id":"q-089","task":"mobile end to end testing Detox React Native Maestro flows","constraints":[],"expected_tools":["detox","maestro"],"expected_ids":["tech:detox","tech:maestro"]}
 {"id":"q-090","task":"static site generator Hugo fast builds documentation","constraints":["kind=developer_tool"],"expected_tools":["hugo"],"expected_ids":["tech:hugo"]}
+{"id":"q-091","task":"Unity game engine cross platform game development","constraints":["kind=developer_tool"],"expected_tools":["unity"],"expected_ids":["tech:unity"]}
+{"id":"q-092","task":"headless CMS Strapi Payload content platform","constraints":[],"expected_tools":["strapi","payload"],"expected_ids":["tech:strapi","tech:payload"]}
+{"id":"q-093","task":"WebRTC LiveKit realtime voice video infrastructure","constraints":[],"expected_tools":["livekit","webrtc"],"expected_ids":["tech:livekit","tech:webrtc"]}
+{"id":"q-094","task":"streaming SQL Materialize RisingWave incremental views","constraints":["kind=database_engine"],"expected_tools":["materialize","risingwave"],"expected_ids":["tech:materialize","tech:risingwave"]}
+{"id":"q-095","task":"lakehouse table format Iceberg Delta Lake Trino query","constraints":[],"expected_tools":["iceberg","delta-lake"],"expected_ids":["tech:iceberg","tech:delta-lake"]}
+{"id":"q-096","task":"computer vision OpenCV object detection YOLO Ultralytics","constraints":[],"expected_tools":["opencv","ultralytics"],"expected_ids":["tech:opencv","tech:ultralytics"]}
+{"id":"q-097","task":"speech to text faster-whisper text to speech ElevenLabs","constraints":[],"expected_tools":["faster-whisper","elevenlabs"],"expected_ids":["tech:faster-whisper","tech:elevenlabs"]}
+{"id":"q-098","task":"browser automation for AI agents Stagehand Browserbase cloud browser","constraints":[],"expected_tools":["stagehand","browserbase"],"expected_ids":["tech:stagehand","tech:browserbase"]}
+{"id":"q-099","task":"embedded RTOS Zephyr FreeRTOS ESP-IDF firmware","constraints":[],"expected_tools":["zephyr","freertos","esp-idf"],"expected_ids":["tech:zephyr","tech:freertos","tech:esp-idf"]}
+{"id":"q-100","task":"accessibility testing axe-core WCAG audit","constraints":["kind=library"],"expected_tools":["axe-core"],"expected_ids":["tech:axe-core"]}
+{"id":"q-101","task":"chaos engineering Chaos Mesh Toxiproxy fault injection","constraints":["kind=developer_tool"],"expected_tools":["chaos-mesh","toxiproxy"],"expected_ids":["tech:chaos-mesh","tech:toxiproxy"]}
+{"id":"q-102","task":"GUI database client DBeaver DataGrip TablePlus SQL editor","constraints":["kind=developer_tool"],"expected_tools":["dbeaver","datagrip"],"expected_ids":["tech:dbeaver","tech:datagrip"]}
