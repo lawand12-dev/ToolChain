@@ -41,7 +41,7 @@ description: Query the read-only ToolChain engineering catalog over MCP with min
 
 Remote-first: \`https://toolchain.run/api/mcp\` (stdio: \`npx @toolchain/mcp-server\`).
 
-1. Read \`toolchain://contract\` once. 15 tools; with \`TOOLCHAIN_PROFILE=core\` only 5 exist — do not call the rest.
+1. Read \`toolchain://contract\` once. 15 tools; \`TOOLCHAIN_PROFILE=core\` leaves only 5 — call no others.
 2. \`resolve_entity\` when a name, repo, or domain is ambiguous.
 3. \`search_resources\` with hard filters and \`limit: 5\`; batch up to 5 questions via \`queries: [...]\` (shared filters/limit).
 4. \`get_resources\` for up to 10 shortlisted IDs in one call.

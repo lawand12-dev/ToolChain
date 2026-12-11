@@ -623,13 +623,24 @@ program
   .description("Print or write the MCP server config and skill for an agent client")
   .option(
     "--agent <agent>",
-    "Agent target: claude | cursor | codex | opencode | generic",
+    "Agent target: claude | cursor | codex | opencode | vscode | windsurf | gemini | copilot | zed | generic",
     "generic",
   )
   .option("--dir <dir>", "Target project directory", ".")
   .option("--write", "Write the files; without it the payload is printed only")
   .action((opts: { agent: string; dir: string; write?: boolean }) => {
-    const agents: AgentTarget[] = ["claude", "cursor", "codex", "opencode", "generic"];
+    const agents: AgentTarget[] = [
+      "claude",
+      "cursor",
+      "codex",
+      "opencode",
+      "vscode",
+      "windsurf",
+      "gemini",
+      "copilot",
+      "zed",
+      "generic",
+    ];
     const agent = opts.agent as AgentTarget;
     if (!agents.includes(agent)) {
       process.stderr.write(`unknown agent: ${opts.agent}. Use one of: ${agents.join(", ")}\n`);

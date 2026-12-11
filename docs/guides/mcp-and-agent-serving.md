@@ -90,3 +90,46 @@ Every artifact is rebuilt automatically and served with permissive CORS on `tool
 - `https://toolchain.run/indexes/relationships.json`
 - `https://toolchain.run/downloads/latest/catalog.sqlite`
 - `https://toolchain.run/schemas/v2.0.0/resource.base.schema.json`
+
+## 6. Agent environment presets
+
+`catalog init --agent <target> --write` (preview without `--write`) emits the
+right file per host. Remote-first is the default everywhere:
+`https://toolchain.run/api/mcp` needs no install and serves all 15 tools
+(including `check_compatibility`). Use stdio only when offline/air-gapped:
+`npx @toolchain/mcp-server` (command `npx`, args `["-y", "@toolchain/mcp-server"]`).
+
+| Host                         | File init writes / snippet target                                                                                                              | Format                                                                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code                  | `.mcp.json` (project root)                                                                                                                     | `mcpServers.toolchain.url`                                                                                                  |
+| Cursor                       | `.cursor/mcp.json`                                                                                                                             | `mcpServers.toolchain.url`                                                                                                  |
+| Codex                        | SKILL file; snippet for `~/.codex/config.toml`                                                                                                 | `[mcp_servers.toolchain] url = …`                                                                                           |
+| OpenCode                     | `opencode.json`                                                                                                                                | `mcp.toolchain { type: "remote", url }`                                                                                     |
+| VS Code / Copilot in VS Code | `.vscode/mcp.json`                                                                                                                             | `servers.toolchain { type: "http", url }`                                                                                   |
+| Windsurf (Cascade)           | SKILL in `.windsurf/skills/…`; snippet pasted into `~/.codeium/windsurf/mcp_config.json` (stable)                                              | `mcpServers.toolchain.serverUrl`                                                                                            |
+| Gemini CLI                   | `.gemini/settings.json` (project; user: `~/.gemini/settings.json`)                                                                             | `mcpServers.toolchain.httpUrl` — `url` means SSE there, do not substitute                                                   |
+| Muse                         | `.github/copilot-instructions.md` (rules) + snippet for `~/.copilot/mcp-config.json`, or repo Settings > Copilot > MCP servers for cloud agent | `mcpServers.toolchain { type: "http", url }`                                                                                |
+| Zed                          | `.zed/settings.json` (merge `context_servers`; global: `~/.config/zed/settings.json` on Linux)                                                 | `context_servers.toolchain.url`                                                                                             |
+| Aider                        | no preset — Aider has no native MCP client config in its official docs                                                                         | load rules via `CONVENTIONS.md` (`aider --read CONVENTIONS.md`, or `read:` in `.aider.conf.yml`); use MCP from another host |
+| Any other client             | `.mcp.json`                                                                                                                                    | `mcpServers.toolchain.url`                                                                                                  |
+
+One-command setup per target:
+
+```bash
+npx -p @toolchain/catalog-cli catalog init --agent vscode --write    # or windsurf | gemini | copilot | zed | claude | cursor | codex | opencode | generic
+```
+
+Token-sensitive hosts: the remote endpoint always serves the full 15-tool
+profile, so prefer it and lean on `max_tokens`, `limit: 5`, `fields`, and
+batch `search_resources` (`queries: [...]`, 1-5). Set
+`TOOLCHAIN_PROFILE=core` only on local stdio deployments (`npx
+@toolchain/mcp-server`) where you want the slim 5-tool surface
+(`search_resources`, `get_resource`, `compare_resources`,
+`audit_project_manifest`, `select_stack`) — clients configured for core must
+not call the other 10 tools.
+
+`audit_project_manifest` accepts `package.json`, `pyproject.toml`,
+`Cargo.toml`, `go.mod`, `requirements.txt`, `Pipfile`, `Pipfile.lock`,
+`Gemfile`, `pom.xml`, and lockfiles (`package-lock.json`, `yarn.lock`,
+`Cargo.lock`, `go.sum`, `poetry.lock`), so existing-repo audits work in every
+host above.
