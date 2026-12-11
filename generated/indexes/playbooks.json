@@ -137,6 +137,124 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "agent-memory-design",
+    "title": "Agent Memory That Earns Its Tokens",
+    "domain": "ai-engineering",
+    "summary": "Separate episodic, semantic, and procedural memory; store with Mem0/Zep/Letta-style layers, retrieve just-in-time, and govern retention so agents remember usefully without leaking.",
+    "symptoms": [
+      "The agent forgets user preferences every session and re-asks everything.",
+      "Memory stuffing blows the context budget and degrades answers.",
+      "Stale facts from months ago override current instructions.",
+      "One user's memories surface in another user's session."
+    ],
+    "pitfalls": [
+      {
+        "title": "One vector store for everything",
+        "detail": "Preferences, episodic transcripts, and procedures have different lifetimes and trust levels. A single bucket makes retention, deletion, and ranking all wrong."
+      },
+      {
+        "title": "Write everything, retrieve blindly",
+        "detail": "Logging every turn into memory retrieval returns noise. Extract durable facts at write time and rank by relevance, recency, and source trust at read time."
+      },
+      {
+        "title": "No forgetting policy",
+        "detail": "Memories without expiry or correction paths become liabilities — legally (privacy) and functionally (stale facts win arguments)."
+      },
+      {
+        "title": "Cross-tenant leakage",
+        "detail": "Memory namespaces are security boundaries. Scope every read/write by user/agent identity and test isolation explicitly."
+      }
+    ],
+    "recommended_patterns": [
+      "Split memory into episodic (events), semantic (facts/preferences), and procedural (skills/workflows) stores with separate retention.",
+      "Retrieve just-in-time with ranked, budgeted context — never dump the store into the prompt.",
+      "Let users inspect, edit, and delete memories; log every memory-driven action.",
+      "Evaluate memory quality: does recalled context improve task success versus no-memory baselines?"
+    ],
+    "related_resource_ids": [
+      "tech:mem0",
+      "tech:zep",
+      "tech:letta",
+      "tech:cognee",
+      "tech:langgraph",
+      "resource:mcp-specification"
+    ],
+    "verification_checklist": [
+      "Two tenants' memories are provably isolated in automated tests.",
+      "Users can list, correct, and delete stored memories.",
+      "Retrieval respects a token budget and logs what entered the prompt.",
+      "Stale-memory drill: outdated fact loses to fresh instruction."
+    ],
+    "sources": [
+      {
+        "label": "Mem0 documentation",
+        "url": "https://docs.mem0.ai/"
+      },
+      {
+        "label": "Letta documentation",
+        "url": "https://docs.letta.com/"
+      },
+      {
+        "label": "LangGraph persistence docs",
+        "url": "https://langchain-ai.github.io/langgraph/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Agent Memory That Earns Its Tokens\n\n## Three kinds, three lifecycles\n\nEpisodic memory records what happened (sessions, tool calls) and ages fast. Semantic memory holds durable facts and preferences and needs curation. Procedural memory encodes how to do things (skills, workflows) and changes on deployment, not conversation. Mem0, Zep, Letta, and Cognee each emphasize different layers — pick by which kinds your agent actually needs.\n\n## Extract at write, rank at read\n\nRaw transcript hoarding fails at read time: retrieval returns plausible noise that still costs tokens. Extract candidate facts when writing, dedupe and source-tag them, then rank at read time by relevance, recency, and trust within a hard token budget. Just-in-time retrieval beats prompt stuffing on both quality and cost.\n\n## Forgetting is a feature\n\nRetention windows, user-visible memory UIs, and correction flows are not compliance garnish — stale memories actively degrade decisions. Schedule forgetting like campaigns: expire episodic detail aggressively, keep semantic facts only while they test as useful.\n\n## Memory is a security boundary\n\nNamespaces keyed by user and agent, with isolation tests in CI, are mandatory. A memory leak is worse than a log leak because it is retrieved into future prompts and acted on.\n\n## Review questions\n\n- Which of the three memory kinds does this agent actually need?\n- What token budget bounds recalled memory per request?\n- Can a user see and delete everything stored about them?\n- Does memory measurably improve task success over the no-memory baseline?",
+    "path": "knowledge/problems/agent-memory-design.md",
+    "resolved_resources": [
+      {
+        "id": "tech:mem0",
+        "name": "Mem0",
+        "kind": "library",
+        "summary": "Open-source Python memory library for LLM applications that extracts, stores, and retrieves user and agent memories so agents personalize across sessions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:zep",
+        "name": "Zep",
+        "kind": "cloud_service",
+        "summary": "Managed memory layer for AI agents that builds a temporal knowledge graph from conversations so agents recall users, facts, and context across sessions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:letta",
+        "name": "Letta",
+        "kind": "framework",
+        "summary": "Python framework and platform for building stateful LLM agents with persistent memory managed as tiers of context the agent can read and edit.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cognee",
+        "name": "Cognee",
+        "kind": "library",
+        "summary": "Open-source Python AI memory layer that builds a knowledge graph plus vector store from documents so agents can search and reason over context.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:langgraph",
+        "name": "LangGraph",
+        "kind": "framework",
+        "summary": "MIT-licensed low-level orchestration framework for building stateful, cyclic, multi-actor AI agents with durable checkpointing and human-in-the-loop interrupts.",
+        "icon_url": "https://media.brand.dev/df754d54-17b9-4bdc-8942-c9788f76fcba.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "resource:mcp-specification",
+        "name": "Model Context Protocol (MCP) Specification",
+        "kind": "engineering_resource",
+        "summary": "Open JSON-RPC protocol specification defining how AI host applications connect to external tools, resources, resource templates, and prompts.",
+        "icon_url": "https://media.brand.dev/4d0537aa-1ed6-4404-8092-ab702295c58c.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "auth-session-security",
     "title": "Web & API Authentication, Session Cookies & Token Hardening",
     "domain": "application-security",
@@ -1034,6 +1152,142 @@
         "name": "LÖVE",
         "kind": "framework",
         "summary": "Free 2D game framework for Lua providing graphics, physics, audio, input, and window management for desktop games and experiments.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "generative-media-pipeline",
+    "title": "Generative Media Pipelines That Ship",
+    "domain": "ai-engineering",
+    "summary": "Compose image/video/avatar generation (Runway, Luma, HeyGen, Synthesia, Stable Diffusion, FLUX) behind durable job queues with cost caps, content moderation, and human approval.",
+    "symptoms": [
+      "A marketing demo generates media interactively; production jobs time out and duplicate charges.",
+      "One prompt style costs 50x another and nobody notices until the bill.",
+      "Generated assets with faces or brands ship without review and breach policy.",
+      "Regenerating last month's hero image is impossible: prompts were never stored."
+    ],
+    "pitfalls": [
+      {
+        "title": "Synchronous generation in request handlers",
+        "detail": "Video and image jobs take seconds to minutes. Accept, enqueue, notify — never hold HTTP requests (or user sessions) open."
+      },
+      {
+        "title": "No prompt/seed/version ledger",
+        "detail": "Without recorded model, prompt, seed, and parameters, assets are irreproducible and support cannot answer 'how was this made?'"
+      },
+      {
+        "title": "Unmoderated output",
+        "detail": "Faces, logos, and text in generated media carry legal and brand risk. Moderate inputs and outputs, and route public-facing assets through human approval."
+      },
+      {
+        "title": "Retry storms",
+        "detail": "Provider retries without idempotency keys duplicate generation spend. Deduplicate jobs and cap attempts per asset."
+      }
+    ],
+    "recommended_patterns": [
+      "Run generation as durable async jobs with cost ceilings per asset and per tenant.",
+      "Store prompt, model version, seed, and parameters with every asset for reproducibility.",
+      "Moderate prompts and outputs; require human approval before publishing avatar/face content.",
+      "Cache approved assets and reuse; treat generation as a metered resource like compute."
+    ],
+    "related_resource_ids": [
+      "tech:runway",
+      "tech:luma",
+      "tech:heygen",
+      "tech:synthesia",
+      "tech:stable-diffusion",
+      "tech:flux",
+      "tech:diffusers",
+      "tech:elevenlabs"
+    ],
+    "verification_checklist": [
+      "Job ledger reproduces any asset from prompt, seed, model, and parameters.",
+      "Cost cap stops a runaway tenant in staging drill.",
+      "Moderation blocks a seeded policy-violating prompt and output.",
+      "Retry of a completed job does not double-charge."
+    ],
+    "sources": [
+      {
+        "label": "Runway API documentation",
+        "url": "https://docs.dev.runwayml.com/"
+      },
+      {
+        "label": "HeyGen API documentation",
+        "url": "https://docs.heygen.com/"
+      },
+      {
+        "label": "Hugging Face Diffusers",
+        "url": "https://huggingface.co/docs/diffusers/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Generative Media Pipelines That Ship\n\n## Async jobs, metered like compute\n\nGeneration providers bill per asset or per second, and jobs run long. Accept work into a durable queue, process with provider-specific workers, and notify on completion. Put per-asset and per-tenant cost ceilings in the queue layer where retries cannot bypass them.\n\n## Ledger everything\n\nPrompt, negative prompt, model and version, seed, dimensions, and parameters travel with the asset forever. That ledger is what makes reproducibility, brand audits, and cost attribution possible months later.\n\n## Moderate in both directions\n\nScreen prompts for policy and outputs for faces, trademarks, and unsafe content before anything becomes publishable. Avatar and voice-clone pipelines (HeyGen, Synthesia, ElevenLabs) additionally need consent records for the people depicted or cloned.\n\n## Approve before publish\n\nInteractive demos tolerate raw generation; production marketing does not. Human approval gates with side-by-side prompt/asset review, plus asset expiry and takedown paths, keep legal exposure proportionate.\n\n## Review questions\n\n- Can support reproduce any shipped asset from the ledger?\n- What stops one tenant from spending the month's budget today?\n- Where does moderation reject, and what does it log?\n- Do retries create duplicate charges anywhere?",
+    "path": "knowledge/problems/generative-media-pipeline.md",
+    "resolved_resources": [
+      {
+        "id": "tech:runway",
+        "name": "Runway",
+        "kind": "cloud_service",
+        "summary": "Hosted Runway platform and API for text-to-video and image-to-video generation and editing with credit-based pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:luma",
+        "name": "Luma AI",
+        "kind": "cloud_service",
+        "summary": "Hosted Luma AI Dream Machine platform and API for text-to-video and image-to-video generation billed by credits.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:heygen",
+        "name": "HeyGen",
+        "kind": "cloud_service",
+        "summary": "Hosted HeyGen API for avatar talking-head and text-to-video generation with credit-based per-minute pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:synthesia",
+        "name": "Synthesia",
+        "kind": "cloud_service",
+        "summary": "Hosted Synthesia API for AI avatar presenter videos from scripts with workspace templates and usage-based pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stable-diffusion",
+        "name": "Stable Diffusion",
+        "kind": "ai_model",
+        "summary": "Stability AI text-to-image latent diffusion family conditioned by a CLIP text encoder truncated at 77 tokens per prompt chunk.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:flux",
+        "name": "FLUX (Black Forest Labs)",
+        "kind": "ai_model",
+        "summary": "Black Forest Labs text-to-image diffusion-transformer family conditioned on T5/CLIP encoders; one prompt yields one image.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:diffusers",
+        "name": "Diffusers (Hugging Face)",
+        "kind": "library",
+        "summary": "Apache-2.0 Hugging Face Python library for diffusion models (image/audio/video) with pipelines, schedulers, and training code.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:elevenlabs",
+        "name": "ElevenLabs",
+        "kind": "cloud_service",
+        "summary": "Hosted ElevenLabs API for expressive text-to-speech, voice cloning, and speech-to-text with streaming synthesis and usage-based pricing.",
         "icon_url": null,
         "icon_mode": null
       }

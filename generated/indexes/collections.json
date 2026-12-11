@@ -868,6 +868,238 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "cloud-security-posture-stack",
+    "title": "Cloud Security Posture Stack",
+    "collection_type": "use_case",
+    "summary": "CNAPP platforms (Wiz, Orca Security, Aqua Security, Prisma Cloud) for agentless cloud visibility, complemented by Prowler posture checks and Trivy/Checkov scanning.",
+    "problem_statement": "Multi-cloud estates hide critical exposure paths across identities, workloads, and data; per-tool findings without graph context bury the reachable-risk signal.",
+    "architecture_notes": "CNAPPs ingest cloud control planes agentlessly (Wiz, Orca) or via workload protection (Aqua, Prisma Cloud) and correlate exposure with identity and data context. Prowler provides open-source benchmark checks; Trivy and Checkov gate images and IaC in CI.",
+    "setup_order": [
+      "Connect cloud accounts read-only to the primary CNAPP; scope by subscription/project.",
+      "Enable identity-graph and data-context correlation; tune external-exposure suppressions.",
+      "Run Prowler checks in CI for benchmark drift even with a CNAPP present.",
+      "Gate image and IaC changes with Trivy/Checkov before merge."
+    ],
+    "tradeoffs": [
+      "CNAPP agentless scans miss runtime behavior sensors catch; runtime-heavy stacks may need both.",
+      "Platform consolidation simplifies reporting but concentrates vendor risk and cost."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:wiz",
+        "role": "Agentless CNAPP correlating cloud, identity, workload, and data risk."
+      },
+      {
+        "id": "tech:orca-security",
+        "role": "Agentless CNAPP with deep cloud asset inventory."
+      },
+      {
+        "id": "tech:aqua-security",
+        "role": "Cloud-native application protection across build and runtime."
+      },
+      {
+        "id": "tech:prisma-cloud",
+        "role": "Palo Alto Networks cloud security platform (CWPP/CSPM lineage)."
+      },
+      {
+        "id": "tech:prowler",
+        "role": "Open-source multi-cloud security benchmark checks."
+      },
+      {
+        "id": "tech:trivy",
+        "role": "Image, filesystem, and IaC vulnerability scanning in CI."
+      },
+      {
+        "id": "tech:checkov",
+        "role": "IaC static analysis for cloud misconfigurations."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:wiz",
+        "role": "Agentless CNAPP correlating cloud, identity, workload, and data risk.",
+        "name": "Wiz",
+        "kind": "cloud_service",
+        "summary": "Wiz is a cloud-native application protection platform (CNAPP) that scans cloud, Kubernetes, code, and workload assets agentlessly and prioritises exploitable risk paths across multi-cloud estates.",
+        "path": "knowledge/resources/quality-security/cloud-security-platforms/wiz.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:orca-security",
+        "role": "Agentless CNAPP with deep cloud asset inventory.",
+        "name": "Orca Security",
+        "kind": "cloud_service",
+        "summary": "Orca Security is a CNAPP platform that scans cloud workloads agentlessly across AWS, Azure, and Google Cloud, correlating vulnerabilities, identity, and posture findings into prioritised risk.",
+        "path": "knowledge/resources/quality-security/cloud-security-platforms/orca-security.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aqua-security",
+        "role": "Cloud-native application protection across build and runtime.",
+        "name": "Aqua Security",
+        "kind": "cloud_service",
+        "summary": "Aqua Security is a CNAPP platform securing containers, Kubernetes, and cloud workloads, combining image and infrastructure scanning, posture management, and runtime protection across multi-cloud estates.",
+        "path": "knowledge/resources/quality-security/cloud-security-platforms/aqua-security.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:prisma-cloud",
+        "role": "Palo Alto Networks cloud security platform (CWPP/CSPM lineage).",
+        "name": "Prisma Cloud (Palo Alto Networks)",
+        "kind": "cloud_service",
+        "summary": "Prisma Cloud by Palo Alto Networks is a CNAPP that secures cloud infrastructure, workloads, and code across CSPM, CWPP, and shift-left scanning for multi-cloud estates.",
+        "path": "knowledge/resources/quality-security/cloud-security-platforms/prisma-cloud.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:prowler",
+        "role": "Open-source multi-cloud security benchmark checks.",
+        "name": "Prowler",
+        "kind": "developer_tool",
+        "summary": "Prowler is an open-source cloud security tool that audits AWS, Azure, GCP, and Kubernetes environments against CIS benchmarks and compliance frameworks.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/prowler.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:trivy",
+        "role": "Image, filesystem, and IaC vulnerability scanning in CI.",
+        "name": "Trivy",
+        "kind": "developer_tool",
+        "summary": "All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/trivy.md",
+        "icon_url": "https://media.brand.dev/e78c0a33-171c-4c2a-a246-f9624ce2e82e.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:checkov",
+        "role": "IaC static analysis for cloud misconfigurations.",
+        "name": "Checkov",
+        "kind": "developer_tool",
+        "summary": "IaC security scanner by Bridgecrew (Palo Alto Networks) that checks Terraform, CloudFormation, Kubernetes, Helm, and Dockerfiles for misconfigurations against policy-as-code rules.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/checkov.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "commerce-platform-stack",
+    "title": "Commerce Platform Stack",
+    "collection_type": "reference_stack",
+    "summary": "Headless and coupled commerce choices: Medusa, Saleor, WooCommerce, and Adobe Commerce as engines, Shopify as hosted platform, with Stripe for payments.",
+    "problem_statement": "Commerce builds fail on catalog modeling, checkout extensibility, and payment integration long before storefront design; picking the engine by demo storefronts hides the expensive parts.",
+    "architecture_notes": "Headless engines (Medusa, Saleor) expose commerce APIs consumed by custom storefronts; WooCommerce/Adobe Commerce bundle WordPress/PHP ecosystems; Shopify trades extensibility for hosted reliability. Payments stay with Stripe behind webhooks regardless of engine.",
+    "setup_order": [
+      "Model catalog, pricing, inventory, and order lifecycles against each candidate's core entities.",
+      "Prototype checkout and the two hardest promotions in the top two engines.",
+      "Integrate Stripe with idempotent webhook handling from the first vertical slice.",
+      "Prove data export (products, orders, customers) before committing content."
+    ],
+    "tradeoffs": [
+      "Hosted Shopify minimizes ops but caps checkout/backend customization; headless engines invert the tradeoff.",
+      "Plugin ecosystems (WooCommerce) accelerate launch and accumulate maintenance debt."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:medusa",
+        "role": "Open-source headless commerce engine with modules and workflows."
+      },
+      {
+        "id": "tech:saleor",
+        "role": "GraphQL-first headless commerce platform."
+      },
+      {
+        "id": "tech:woocommerce",
+        "role": "WordPress-based coupled commerce plugin ecosystem."
+      },
+      {
+        "id": "tech:adobe-commerce",
+        "role": "Enterprise commerce platform (Magento lineage) for complex catalogs."
+      },
+      {
+        "id": "tech:shopify",
+        "role": "Hosted commerce platform with storefront and admin tooling."
+      },
+      {
+        "id": "tech:stripe-node",
+        "role": "Payments, subscriptions, and Checkout integration layer."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:medusa",
+        "role": "Open-source headless commerce engine with modules and workflows.",
+        "name": "Medusa",
+        "kind": "framework",
+        "summary": "Open-source headless commerce platform and TypeScript framework on Node.js and PostgreSQL, exposing REST Store and Admin APIs with modules and workflows for custom logic.",
+        "path": "knowledge/resources/application-engineering/commerce-platforms/medusa.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:saleor",
+        "role": "GraphQL-first headless commerce platform.",
+        "name": "Saleor",
+        "kind": "framework",
+        "summary": "Open-source headless commerce platform in Python and Django on PostgreSQL, exposing a GraphQL-first API for storefronts, channels, and composable extensions.",
+        "path": "knowledge/resources/application-engineering/commerce-platforms/saleor.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:woocommerce",
+        "role": "WordPress-based coupled commerce plugin ecosystem.",
+        "name": "WooCommerce",
+        "kind": "framework",
+        "summary": "Open-source GPL e-commerce plugin for WordPress in PHP that adds products, cart, checkout, orders, and payments to WordPress sites with themes and extensions.",
+        "path": "knowledge/resources/application-engineering/commerce-platforms/woocommerce.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:adobe-commerce",
+        "role": "Enterprise commerce platform (Magento lineage) for complex catalogs.",
+        "name": "Adobe Commerce (Magento)",
+        "kind": "framework",
+        "summary": "Enterprise e-commerce platform from Adobe, evolved from Magento, providing catalog, cart, checkout, and orders in PHP with themes, extensions, and B2B features.",
+        "path": "knowledge/resources/application-engineering/commerce-platforms/adobe-commerce.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:shopify",
+        "role": "Hosted commerce platform with storefront and admin tooling.",
+        "name": "Shopify",
+        "kind": "cloud_service",
+        "summary": "Managed SaaS commerce platform for online stores with hosted storefronts, checkout, payments, apps, and Admin, Storefront, and Liquid APIs for customisation.",
+        "path": "knowledge/resources/application-engineering/commerce-platforms/shopify.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stripe-node",
+        "role": "Payments, subscriptions, and Checkout integration layer.",
+        "name": "Stripe Node SDK",
+        "kind": "library",
+        "summary": "Official TypeScript and Node.js SDK for the Stripe payments, subscriptions, Checkout, Billing, Connect, and webhook verification APIs.",
+        "path": "knowledge/resources/application-engineering/api-protocols/stripe-node.md",
+        "icon_url": "https://media.brand.dev/e771957c-f997-45f8-9bbb-7705933d17eb.svg",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "enterprise-mcp-server-fleet",
     "title": "Enterprise MCP Server Fleet",
     "collection_type": "use_case",

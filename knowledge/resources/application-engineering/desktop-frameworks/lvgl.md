@@ -1,0 +1,123 @@
+---
+schema_version: "2.0.0"
+id: "tech:lvgl"
+record_revision: 1
+kind: "library"
+name: "LVGL"
+aliases: []
+summary: "Embedded C graphics library providing widgets, themes, and input handling for GUIs on microcontrollers, displays, and desktop-class embedded systems as well as desktop-style interfaces."
+primary_category: "application-engineering"
+subcategory: "desktop-frameworks"
+tags: ["open-source", "embedded", "desktop", "cross-platform", "frontend"]
+maintainer: {name: "LVGL contributors", type: "community", url: "https://lvgl.io"}
+external_ids: {github_repo: "lvgl/lvgl"}
+links: {official_site: "https://lvgl.io", documentation: "https://docs.lvgl.io/", repository: "https://github.com/lvgl/lvgl", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "MIT-licensed open-source project."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows", "edge"]
+languages: ["C"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: null
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You build a graphical interface for a microcontroller, display, or embedded Linux/Wasm target with limited resources.", evidence_ids: ["ev-002"]}
+    - {statement: "You need C widgets, layouts, themes, and touch or pointer input without a desktop toolkit footprint.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your target is a conventional desktop application where a native toolkit such as Qt or GTK gives OS integration for free.", evidence_ids: ["ev-002"]}
+    - {statement: "You need a hosted or browser UI rather than an embedded framebuffer/display-driver GUI.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "LVGL runs GUIs on constrained embedded hardware, traded against writing display and input drivers for your target.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:imgui", relation: "alternative_to", status: "conditional", conditions: "Dear ImGui is a desktop-oriented immediate-mode developer UI; LVGL is a retained-widget C GUI library for embedded displays.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["filesystem_access"]
+  trust_notes: "LVGL runs in-process on target hardware: review display drivers and fonts as trusted native code, keep lv_conf and the library patched, and never render untrusted input without validation."
+evidence:
+  - {id: "ev-001", claim: "LVGL is distributed under the MIT License in the lvgl/lvgl repository.", source_url: "https://github.com/lvgl/lvgl", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official LVGL documentation covers getting started, widgets, layouts, styles and themes, input devices, displays, and supported platforms and boards.", source_url: "https://docs.lvgl.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable patch version was not verified in this revision; check official LVGL releases."
+  - "Recommended memory and framebuffer sizes per board were not pinned in this revision."
+spec:
+  package_ecosystem: "source"
+  package_name: "lvgl"
+  install_command: "git clone https://github.com/lvgl/lvgl.git"
+  module_formats: ["c-library", "source"]
+  runtime_requirements: "C compiler and a display plus input driver for the target hardware"
+  typescript_types: null
+---
+
+# LVGL
+
+## Overview
+LVGL is an embedded graphics library written in C for creating graphical user interfaces on microcontrollers, displays, and resource-constrained systems. Widgets, layouts, animations, styles, and themes compose screens rendered to a framebuffer through a display driver.
+
+The same widget model also serves desktop-class embedded targets and desktop-style kiosk or appliance interfaces, so one codebase can span embedded and larger screens with different drivers and input devices.
+
+## When to use
+- You build a graphical interface for a microcontroller, display, or embedded Linux/Wasm target with limited resources.
+- You need C widgets, layouts, themes, and touch or pointer input without a desktop toolkit footprint.
+
+## When to avoid
+- Your target is a conventional desktop application where a native toolkit such as Qt or GTK gives OS integration for free.
+- You need a hosted or browser UI rather than an embedded framebuffer/display-driver GUI.
+
+## Installation and setup
+```bash
+git clone https://github.com/lvgl/lvgl.git
+```
+
+## Configuration and usage
+Initialise LVGL and place a label on the active screen:
+
+```c
+lv_init();
+
+lv_obj_t *label = lv_label_create(lv_screen_active());
+lv_label_set_text(label, "Hello LVGL");
+lv_obj_align(label, LV_ALIGN_CENTER, 0, 0);
+/* the platform display driver flushes the framebuffer in your main loop */
+```
+
+## Limitations and trade-offs
+- You supply the display driver, tick source, and input-device integration for each board.
+- Desktop OS integration (native windows, accessibility, IME) is far thinner than Qt or GTK.
+- Widget and theme expertise is LVGL-specific and shapes embedded UI architecture.
+
+## Security and trust
+- LVGL runs in-process on target hardware: review display drivers and fonts as trusted native code, keep lv_conf and the library patched, and never render untrusted input without validation.
+- Treat fonts, images, and themes loaded from storage as untrusted assets on exposed devices.
+- License claims are evidenced by ev-001 and product claims are evidenced by ev-002.
+
+## Version notes
+- LVGL versions semantically on the 9.x line; pin a minor because widget and driver APIs change between majors.
+- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | LVGL is distributed under the MIT License in the lvgl/lvgl repository. | https://github.com/lvgl/lvgl | 2026-12-11 |
+| `ev-002` | Official LVGL documentation covers getting started, widgets, layouts, styles and themes, input devices, displays, and supported platforms and boards. | https://docs.lvgl.io/ | 2026-12-11 |
+
+**Unknowns:** Exact latest stable patch version was not verified in this revision; check official LVGL releases. Recommended memory and framebuffer sizes per board were not pinned in this revision.

@@ -1,5 +1,5 @@
 schema_version: "1.0.0"
-taxonomy_version: "2.1.0"
+taxonomy_version: "2.2.0"
 categories:
   - slug: foundations
     label: Foundations
@@ -35,6 +35,10 @@ categories:
         label: Embedded & IoT Systems
         description: Real-time operating systems, microcontroller SDKs, and firmware toolchains for constrained devices.
         examples: [zephyr, freertos, esp-idf, platformio]
+      - slug: formal-verification
+        label: Formal Verification & Proof Languages
+        description: Proof assistants and verification-aware languages for technically guaranteed software.
+        examples: [coq, lean, dafny, agda]
 
   - slug: application-engineering
     label: Application Engineering
@@ -90,6 +94,10 @@ categories:
         label: CMS & Content Platforms
         description: Content management systems and headless content platforms for publishing workflows.
         examples: [wordpress, strapi, payload, sanity]
+      - slug: commerce-platforms
+        label: Commerce Platforms
+        description: E-commerce engines, storefront platforms, and headless commerce systems.
+        examples: [medusa, shopify, woocommerce, saleor]
 
   - slug: data-systems
     label: Data Systems
@@ -184,6 +192,10 @@ categories:
         label: MLOps & Model Deployment
         description: Model serving platforms, training orchestration, and production ML operations tooling.
         examples: [kubeflow, ray, bentoml, kserve]
+      - slug: multimodal-generation
+        label: Multimodal & Generative Media
+        description: Image, video, and avatar generation models, APIs, and creative tooling.
+        examples: [stable-diffusion, flux, runway, heygen]
 
   - slug: agent-ecosystem
     label: AI Agent Ecosystem
@@ -219,6 +231,10 @@ categories:
         label: Agent Browsers & Browser Infrastructure
         description: Browser automation layers and cloud browser infrastructure built for AI agents.
         examples: [stagehand, browserbase, skyvern, browser-use]
+      - slug: agent-memory-context
+        label: Agent Memory & Context
+        description: Long-term memory, context-graph, and personalization layers for agents.
+        examples: [mem0, zep, letta, cognee]
 
   - slug: infrastructure-ops
     label: Infrastructure & Operations
@@ -293,6 +309,10 @@ categories:
         label: Chaos Engineering
         description: Fault-injection and resilience-testing tools for distributed systems.
         examples: [chaos-monkey, chaos-mesh, litmuschaos, toxiproxy]
+      - slug: cloud-security-platforms
+        label: Cloud Security Platforms
+        description: CNAPP and cloud security posture platforms spanning multi-cloud estates.
+        examples: [wiz, orca-security, prisma-cloud, aqua-security]
 
   - slug: developer-tools
     label: Developer Tools
