@@ -45,7 +45,7 @@
 {"id":"q-045","task":"type safe API layer without REST schemas","constraints":["kind=library"],"expected_tools":["trpc"],"expected_ids":["tech:trpc"]}
 {"id":"q-046","task":"utility first CSS framework for responsive UI","constraints":["kind=library"],"expected_tools":["tailwindcss"],"expected_ids":["tech:tailwindcss"]}
 {"id":"q-047","task":"minimal React state management store","constraints":["kind=library"],"expected_tools":["zustand"],"expected_ids":["tech:zustand"]}
-{"id":"q-048","task":"drop in authentication and user management for SaaS apps","constraints":[],"expected_tools":["clerk","better-auth"],"expected_ids":["tech:clerk","tech:better-auth"]}
+{"id":"q-048","task":"drop in authentication and user management for SaaS apps","constraints":[],"expected_tools":["clerk","better-auth","auth0","workos"],"expected_ids":["tech:clerk","tech:better-auth","tech:auth0","tech:workos"]}
 {"id":"q-049","task":"MCP server for semantic code navigation and symbols","constraints":["kind=mcp_server"],"expected_tools":["oraios-serena"],"expected_ids":["mcp:oraios-serena"]}
 {"id":"q-050","task":"MCP server for versioned library documentation","constraints":["kind=mcp_server"],"expected_tools":["upstash-context7"],"expected_ids":["mcp:upstash-context7"]}
 {"id":"q-051","task":"sandbox for running agent generated code safely","constraints":["kind=cloud_service"],"expected_tools":["e2b"],"expected_ids":["tech:e2b"]}
@@ -100,3 +100,15 @@
 {"id":"q-100","task":"accessibility testing axe-core WCAG audit","constraints":["kind=library"],"expected_tools":["axe-core"],"expected_ids":["tech:axe-core"]}
 {"id":"q-101","task":"chaos engineering Chaos Mesh Toxiproxy fault injection","constraints":["kind=developer_tool"],"expected_tools":["chaos-mesh","toxiproxy"],"expected_ids":["tech:chaos-mesh","tech:toxiproxy"]}
 {"id":"q-102","task":"GUI database client DBeaver DataGrip TablePlus SQL editor","constraints":["kind=developer_tool"],"expected_tools":["dbeaver","datagrip"],"expected_ids":["tech:dbeaver","tech:datagrip"]}
+{"id":"q-103","task":"Ada programming language safety critical systems","constraints":["kind=language"],"expected_tools":["ada"],"expected_ids":["tech:ada"]}
+{"id":"q-104","task":"JavaScript engine V8 SpiderMonkey QuickJS embedded runtime","constraints":[],"expected_tools":["v8","spidermonkey"],"expected_ids":["tech:v8","tech:spidermonkey"]}
+{"id":"q-105","task":"headless CMS Grav Keystone Strapi content platform","constraints":[],"expected_tools":["grav","keystone"],"expected_ids":["tech:grav","tech:keystone"]}
+{"id":"q-106","task":"realtime messaging PubNub Ably Centrifugo websocket pubsub","constraints":[],"expected_tools":["pubnub","centrifugo"],"expected_ids":["tech:pubnub","tech:centrifugo"]}
+{"id":"q-107","task":"data warehouse Snowflake BigQuery Redshift analytics","constraints":[],"expected_tools":["snowflake","bigquery","redshift"],"expected_ids":["tech:snowflake","tech:bigquery","tech:redshift"]}
+{"id":"q-108","task":"ORM Hibernate EF Core Doctrine Java .NET PHP database mapping","constraints":["kind=library"],"expected_tools":["hibernate","efcore","doctrine"],"expected_ids":["tech:hibernate","tech:efcore","tech:doctrine"]}
+{"id":"q-109","task":"stream processing Apache Spark Beam Flink data pipelines","constraints":[],"expected_tools":["spark","beam","flink"],"expected_ids":["tech:spark","tech:beam","tech:flink"]}
+{"id":"q-110","task":"image generation model Stable Diffusion FLUX text to image","constraints":[],"expected_tools":["stable-diffusion","flux"],"expected_ids":["tech:stable-diffusion","tech:flux"]}
+{"id":"q-111","task":"local LLM runner KoboldCpp LocalAI Jan offline models","constraints":[],"expected_tools":["koboldcpp","localai"],"expected_ids":["tech:koboldcpp","tech:localai"]}
+{"id":"q-112","task":"cloud browser for AI agents Anchor Browser Hyperbrowser Browserbase","constraints":[],"expected_tools":["anchor-browser","hyperbrowser","browserbase"],"expected_ids":["tech:anchor-browser","tech:hyperbrowser","tech:browserbase"]}
+{"id":"q-113","task":"chaos engineering platform Gremlin Chaos Mesh fault injection","constraints":[],"expected_tools":["gremlin","chaos-mesh"],"expected_ids":["tech:gremlin","tech:chaos-mesh"]}
+{"id":"q-114","task":"database GUI tools RedisInsight MongoDB Compass SQLite browser","constraints":["kind=developer_tool"],"expected_tools":["redis-insight","mongodb-compass","sqlite-browser"],"expected_ids":["tech:redis-insight","tech:mongodb-compass","tech:sqlite-browser"]}

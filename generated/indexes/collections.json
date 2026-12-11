@@ -1,6 +1,143 @@
 [
   {
     "schema_version": "1.0.0",
+    "slug": "agent-browser-fleet-stack",
+    "title": "Agent Browser Fleet Stack",
+    "collection_type": "use_case",
+    "summary": "Cloud browser infrastructure for agents: Browserbase, Anchor, Hyperbrowser, and Steel for fleets, Stagehand and browser-use for actuation, Skyvern for workflow automation.",
+    "problem_statement": "Agents that drive local headless browsers break on bot defenses, leak session state between tasks, and cannot scale; production web automation needs managed browser fleets and structured actuation.",
+    "architecture_notes": "Run browsers in cloud fleets (Browserbase, Anchor Browser, Hyperbrowser, or self-hosted Steel) with per-task isolated sessions and proxy controls; actuate with Stagehand or browser-use structured primitives; deploy repeatable workflow automations with Skyvern where the flow is stable.",
+    "setup_order": [
+      "Choose managed fleet vs self-hosted Steel by compliance and concurrency needs.",
+      "Actuate through Stagehand or browser-use; reserve raw Playwright for deterministic scripts.",
+      "Isolate sessions per task and tenant; destroy browser state after each run.",
+      "Add human approval gates before irreversible actions and budget browser minutes per task."
+    ],
+    "tradeoffs": [
+      "Managed fleets cost per session-minute but remove fingerprinting, proxy, and scaling work.",
+      "Vision-capable fallbacks (Skyvern) handle structureless pages at higher cost and lower determinism."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:browserbase",
+        "role": "Managed cloud browser infrastructure for agent fleets."
+      },
+      {
+        "id": "tech:anchor-browser",
+        "role": "Cloud browser platform designed for AI agent sessions."
+      },
+      {
+        "id": "tech:hyperbrowser",
+        "role": "Cloud browser API with stealth and captcha handling features."
+      },
+      {
+        "id": "tech:steel-browser",
+        "role": "Open-source browser API to self-host agent browser fleets."
+      },
+      {
+        "id": "tech:stagehand",
+        "role": "Structured act/extract/observe primitives over Playwright."
+      },
+      {
+        "id": "tech:browser-use",
+        "role": "Python browser-agent framework for LLM-driven web tasks."
+      },
+      {
+        "id": "tech:skyvern",
+        "role": "Workflow automation that combines LLM planning with browser execution."
+      },
+      {
+        "id": "tech:playwright",
+        "role": "Deterministic browser automation layer under agent frameworks."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:browserbase",
+        "role": "Managed cloud browser infrastructure for agent fleets.",
+        "name": "Browserbase",
+        "kind": "cloud_service",
+        "summary": "Managed cloud browser platform for AI agents and automation, providing hosted Chromium sessions with debugging and session tooling over an API.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/browserbase.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:anchor-browser",
+        "role": "Cloud browser platform designed for AI agent sessions.",
+        "name": "Anchor Browser",
+        "kind": "cloud_service",
+        "summary": "Cloud browser infrastructure for AI agents that provides hosted browser sessions with automation-ready controls for web tasks.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/anchor-browser.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:hyperbrowser",
+        "role": "Cloud browser API with stealth and captcha handling features.",
+        "name": "Hyperbrowser",
+        "kind": "cloud_service",
+        "summary": "Cloud browser API for AI agents providing managed browser sessions, scraping and automation endpoints without self-hosted browser fleets.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/hyperbrowser.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:steel-browser",
+        "role": "Open-source browser API to self-host agent browser fleets.",
+        "name": "Steel",
+        "kind": "developer_tool",
+        "summary": "Open-source browser API that provides session-based Chromium browsers for AI agents, compatible with Playwright and Puppeteer clients over CDP.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/steel-browser.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stagehand",
+        "role": "Structured act/extract/observe primitives over Playwright.",
+        "name": "Stagehand",
+        "kind": "library",
+        "summary": "TypeScript browser-automation library from Browserbase that lets LLM agents act on and extract structured data from web pages using natural-language actions.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/stagehand.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:browser-use",
+        "role": "Python browser-agent framework for LLM-driven web tasks.",
+        "name": "browser-use",
+        "kind": "library",
+        "summary": "Python library that gives LLM agents a browser to navigate websites, click elements, and fill forms from a natural-language goal.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/browser-use.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:skyvern",
+        "role": "Workflow automation that combines LLM planning with browser execution.",
+        "name": "Skyvern",
+        "kind": "developer_tool",
+        "summary": "Open-source AI browser-automation platform that runs LLM and vision workflows for web tasks such as form filling, extraction, and site navigation.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/skyvern.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:playwright",
+        "role": "Deterministic browser automation layer under agent frameworks.",
+        "name": "Playwright",
+        "kind": "framework",
+        "summary": "Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer.",
+        "path": "knowledge/resources/quality-security/browser-e2e-testing/playwright.md",
+        "icon_url": "https://media.brand.dev/928b4f64-c8a2-4f9b-90d6-61852bdd9998.png",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "agent-context-and-skills-kit",
     "title": "Coding Agent Context, Documentation & Skills Kit",
     "collection_type": "use_case",
@@ -1533,6 +1670,143 @@
         "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
         "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
         "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "managed-warehouse-and-graph-stack",
+    "title": "Managed Warehouse and Graph Analytics Stack",
+    "collection_type": "use_case",
+    "summary": "Cloud data warehouses (Snowflake, BigQuery, Redshift, Doris) for analytical workloads, federated with Trino/Presto and graph engines TerminusDB and Stardog for connected data.",
+    "problem_statement": "Analytical teams outgrow single-node warehouses while graph-shaped questions (fraud rings, lineage, identity) fit SQL poorly; managed services help but pricing and federation semantics differ sharply.",
+    "architecture_notes": "Land analytical data in one warehouse (Snowflake, BigQuery, or Redshift) or Doris for real-time serving; federate across sources with Trino/Presto instead of ETL-ing everything; project entity relationships into TerminusDB or Stardog when traversal queries dominate.",
+    "setup_order": [
+      "Pick the warehouse by concurrency model and pricing shape with real query benchmarks.",
+      "Keep raw data in open lakehouse tables so Trino federation remains an exit option.",
+      "Model graph projections as derived datasets, regenerated from warehouse tables.",
+      "Set per-workload warehouse size caps and query timeouts before onboarding teams."
+    ],
+    "tradeoffs": [
+      "Serverless warehouses (BigQuery) remove sizing work but per-byte pricing punishes repeated full scans.",
+      "Dual warehouse plus graph store doubles governance; only add the graph tier when traversal is a hot path."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:snowflake",
+        "role": "Managed analytical warehouse with separated storage and compute."
+      },
+      {
+        "id": "tech:bigquery",
+        "role": "Serverless warehouse with per-byte query pricing on Google Cloud."
+      },
+      {
+        "id": "tech:redshift",
+        "role": "AWS analytical warehouse with RA3 compute/storage choices."
+      },
+      {
+        "id": "tech:doris",
+        "role": "Real-time analytical database for serving-grade OLAP queries."
+      },
+      {
+        "id": "tech:presto",
+        "role": "Federated SQL engine competing with Trino for cross-source queries."
+      },
+      {
+        "id": "tech:trino",
+        "role": "Federated query layer over warehouses, lakes, and catalogs."
+      },
+      {
+        "id": "tech:terminusdb",
+        "role": "Git-like document/graph database with versioned data products."
+      },
+      {
+        "id": "tech:stardog",
+        "role": "Knowledge graph platform with RDF, reasoning, and virtual graphs."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:snowflake",
+        "role": "Managed analytical warehouse with separated storage and compute.",
+        "name": "Snowflake",
+        "kind": "cloud_service",
+        "summary": "Cloud data platform providing separated storage and compute SQL warehousing with multi-cluster scaling and governed data sharing.",
+        "path": "knowledge/resources/data-systems/nosql-databases/snowflake.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:bigquery",
+        "role": "Serverless warehouse with per-byte query pricing on Google Cloud.",
+        "name": "Google BigQuery",
+        "kind": "cloud_service",
+        "summary": "Google Cloud serverless data warehouse providing SQL analytics over petabyte-scale columnar storage with separation of storage and compute.",
+        "path": "knowledge/resources/data-systems/nosql-databases/bigquery.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:redshift",
+        "role": "AWS analytical warehouse with RA3 compute/storage choices.",
+        "name": "Amazon Redshift",
+        "kind": "cloud_service",
+        "summary": "AWS-managed petabyte-scale data warehouse providing columnar SQL analytics, massively parallel query execution, and integrations with AWS storage.",
+        "path": "knowledge/resources/data-systems/relational-databases/redshift.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:doris",
+        "role": "Real-time analytical database for serving-grade OLAP queries.",
+        "name": "Apache Doris",
+        "kind": "database_engine",
+        "summary": "MPP columnar analytical database providing real-time SQL querying over large partitioned tables for dashboards and reporting workloads.",
+        "path": "knowledge/resources/data-systems/nosql-databases/doris.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:presto",
+        "role": "Federated SQL engine competing with Trino for cross-source queries.",
+        "name": "PrestoDB",
+        "kind": "database_engine",
+        "summary": "Distributed SQL query engine federating interactive analytics across data warehouses, lakes, and relational sources in place.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/presto.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:trino",
+        "role": "Federated query layer over warehouses, lakes, and catalogs.",
+        "name": "Trino",
+        "kind": "database_engine",
+        "summary": "Distributed federated SQL query engine querying data across heterogeneous sources and lakehouse tables without moving data into the engine.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/trino.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:terminusdb",
+        "role": "Git-like document/graph database with versioned data products.",
+        "name": "TerminusDB",
+        "kind": "database_engine",
+        "summary": "Versioned document-graph database storing RDF-backed data with Git-like branching, schema constraints, and GraphQL and WOQL querying.",
+        "path": "knowledge/resources/data-systems/graph-databases/terminusdb.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stardog",
+        "role": "Knowledge graph platform with RDF, reasoning, and virtual graphs.",
+        "name": "Stardog",
+        "kind": "database_engine",
+        "summary": "Enterprise knowledge graph platform storing RDF data with SPARQL querying, virtual graphs over relational sources, and governed access.",
+        "path": "knowledge/resources/data-systems/graph-databases/stardog.md",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },

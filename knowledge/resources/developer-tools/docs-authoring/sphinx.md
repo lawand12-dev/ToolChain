@@ -1,0 +1,122 @@
+---
+schema_version: "2.0.0"
+id: "tech:sphinx"
+record_revision: 1
+kind: "developer_tool"
+name: "Sphinx"
+aliases: ["Sphinx docs"]
+summary: "Python documentation generator that builds reStructuredText/MyST projects into HTML, PDF, and other formats with cross-references, extensions, and API doc support."
+primary_category: "developer-tools"
+subcategory: "docs-authoring"
+tags: ["open-source", "documentation", "python", "static-site", "cli-first", "local-first"]
+maintainer:
+  name: "Sphinx contributors"
+  type: "community"
+  url: "https://www.sphinx-doc.org"
+external_ids:
+  github_repo: "sphinx-doc/sphinx"
+  pypi_package: "Sphinx"
+links:
+  official_site: "https://www.sphinx-doc.org/en/master/"
+  documentation: "https://www.sphinx-doc.org/en/master/usage/"
+  repository: "https://github.com/sphinx-doc/sphinx"
+license:
+  spdx: "BSD-3-Clause"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "BSD-3-Clause-licensed open-source software."
+  status: "verified"
+platforms: ["linux", "macos", "windows"]
+languages: ["Python"]
+software_status:
+  state: "active"
+  note: "Reference Python documentation builder, actively maintained and standard for Python project docs and autodoc API references."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You document a Python library and want autodoc API pages, cross-references, and intersphinx links to other projects.", evidence_ids: ["ev-002"]}
+    - {statement: "You need rigorous structured documentation (reStructuredText/MyST) built to HTML or PDF in CI.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your docs are Markdown-only prose with no API reference needs; MkDocs Material or mdBook are lighter fits.", evidence_ids: ["ev-002"]}
+    - {statement: "You want a JavaScript docs framework with interactive components; Sphinx outputs traditional generated documents.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "The most capable Python-native documentation builder with a deep extension ecosystem, traded against reStructuredText complexity and a heavier legacy-config surface.", evidence_ids: ["ev-001", "ev-002"]}
+relationships:
+  - {target_id: "tech:mkdocs-material", relation: "alternative_to", conditions: "Both generate documentation sites; Sphinx (Python, RST/MyST, autodoc) targets API-heavy project docs, MkDocs Material targets Markdown-first prose sites.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:python", relation: "works_with", conditions: "Sphinx runs on Python and its autodoc extension imports Python packages directly to generate API reference pages.", status: "verified", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
+  trust_notes: "Sphinx extensions and autodoc import your package code during builds; only build trusted source trees in CI, and pin extension versions like any build dependency."
+evidence:
+  - {id: "ev-001", claim: "The official sphinx-doc/sphinx repository publishes Sphinx under the BSD 3-Clause licence terms.", source_url: "https://github.com/sphinx-doc/sphinx", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Sphinx's official documentation covers building projects, extensions, autodoc, and HTML/PDF output from reStructuredText sources.", source_url: "https://www.sphinx-doc.org/en/master/usage/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable release number was not pinned for this record on 2026-12-11; check sphinx-doc.org before citing one."
+  - "Third-party extension quality and maintenance vary widely; pin extensions in your docs requirements file."
+spec:
+  interface: "cli"
+  install_methods: ["pip", "pipx"]
+  primary_workflows: ["python_api_documentation", "rst_and_myst_building", "html_and_pdf_publishing", "cross_reference_docs"]
+  config_files: ["docs/conf.py", "docs/index.rst"]
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
+---
+
+# Sphinx
+
+## Overview
+Sphinx is the Python documentation generator: it turns reStructuredText (and MyST Markdown) sources into HTML, PDF via LaTeX, ePub, and other formats, with a rich cross-referencing system, an extension ecosystem, and autodoc that generates API pages from docstrings. It is the reference backend for Python project documentation (CPython itself is built with it) and the natural choice when documentation must track a Python codebase precisely.
+
+## When to use
+- You document a Python library and want autodoc API pages, cross-references, and intersphinx links to other projects.
+- You need rigorous structured documentation (reStructuredText/MyST) built to HTML or PDF in CI.
+
+## When to avoid
+- Your docs are Markdown-only prose with no API reference needs; MkDocs Material or mdBook are lighter fits.
+- You want a JavaScript docs framework with interactive components; Sphinx outputs traditional generated documents.
+
+## Installation and setup
+Install Sphinx with the package manager for your platform:
+```bash
+pip install sphinx
+sphinx-build --version
+```
+
+## Configuration and usage
+A Sphinx project is anchored by `conf.py` beside the master document (`index.rst`); build with warnings as errors in CI:
+```bash
+sphinx-quickstart docs --no-input -p MyProject -a 'Docs Team'
+sphinx-build -b html -W docs docs/_build/html
+```
+
+## Limitations and trade-offs
+- reStructuredText is powerful but steeper than Markdown; MyST narrows but does not remove the gap.
+- Extension ecosystem is large and uneven: deprecated extensions and old themes are common compatibility traps.
+- PDF output drags in a LaTeX toolchain; HTML-only projects should not pay that installation cost.
+
+## Security and trust
+- autodoc imports and executes your package's module code during builds; never build untrusted forks in privileged CI.
+- Extensions are Python code with build privileges; pin them in requirements and review new docs dependencies.
+
+## Version notes
+- Exact latest stable release was not pinned for this record; check sphinx-doc.org release notes for the current release.
+- Sphinx is BSD-3-Clause licensed; extension and theme releases are independent, so pin the full docs dependency set.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Sphinx repository and licence | github.com | 2026-12-11 |
+| `ev-002` | Official Sphinx documentation | sphinx-doc.org | 2026-12-11 |
+
+**Unknowns:** Exact latest stable release number was not pinned for this record on 2026-12-11; check sphinx-doc.org before citing one. Third-party extension quality and maintenance vary widely; pin extensions in your docs requirements file.

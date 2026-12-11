@@ -751,6 +751,151 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "game-engine-selection",
+    "title": "Choosing a Game Engine by Constraint",
+    "domain": "application-engineering",
+    "summary": "Pick Unity, Unreal, Godot, Phaser, Three.js, Bevy, Defold, or LÖVE from platform targets, team language, and runtime fees — then prototype the core loop before committing.",
+    "symptoms": [
+      "The team burns a quarter evaluating editors instead of prototyping gameplay.",
+      "A browser game ships with a native-only engine and mobile performance collapses.",
+      "Runtime fees or store policies surprise finance mid-production.",
+      "The chosen engine's language fights the team's existing skills."
+    ],
+    "pitfalls": [
+      {
+        "title": "Choosing by graphics demo",
+        "detail": "Sizzle reels measure the engine vendor's team, not yours. Prototype your core loop, your art pipeline, and your worst device."
+      },
+      {
+        "title": "Ignoring deployment targets",
+        "detail": "Web, mobile, console, and VR exports differ sharply across engines. A missing export path discovered in month six ends the project."
+      },
+      {
+        "title": "Over-buying the engine",
+        "detail": "A 2D web game does not need a photorealistic native engine; a VR title will not fit in a browser framework. Right-size the tool."
+      },
+      {
+        "title": "License and fee surprises",
+        "detail": "Per-seat, per-install, and revenue-based terms change the economics as the game succeeds. Read the current terms before the hit, not after."
+      }
+    ],
+    "recommended_patterns": [
+      "Shortlist by required platforms and team language first (C#, C++, GDScript, TypeScript, Rust, Lua).",
+      "Time-box a core-loop prototype in the top two candidates on the weakest target device.",
+      "Price the license at your success-case revenue, not today's zero.",
+      "Prefer MIT/open engines (Godot, Bevy, Phaser, LÖVE) when budgets or longevity matter most."
+    ],
+    "related_resource_ids": [
+      "tech:unity",
+      "tech:unreal",
+      "tech:godot",
+      "tech:phaser",
+      "tech:threejs",
+      "tech:babylonjs",
+      "tech:bevy",
+      "tech:defold",
+      "tech:love2d"
+    ],
+    "verification_checklist": [
+      "Core-loop prototype runs on the weakest target device at acceptable frame rates.",
+      "Export path to every required platform is proven, including store/console requirements.",
+      "License cost modeled at projected revenue tiers, with terms checked this quarter.",
+      "Team can hire or ramp in the engine's language and toolchain."
+    ],
+    "sources": [
+      {
+        "label": "Godot Engine documentation",
+        "url": "https://docs.godotengine.org/"
+      },
+      {
+        "label": "Unity Manual",
+        "url": "https://docs.unity.com/ual/en-us"
+      },
+      {
+        "label": "Phaser documentation",
+        "url": "https://docs.phaser.io/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Choosing a Game Engine by Constraint\n\n## Platforms and language first\n\nThe shortlist is decided by where the game must run and what the team can write fluently: Unity (C#) spans mobile/desktop/console with a huge asset ecosystem; Unreal (C++) targets photorealistic native titles; Godot (GDScript/C#) is MIT-licensed and light; web-first titles fit Phaser (2D), Three.js/Babylon.js (3D), or Bevy (Rust); tiny embedded and jam projects fit Defold or LÖVE.\n\n## Prototype the loop, on the worst device\n\nTwo candidates, one week each: implement the core loop, the art import path, and saving/loading, then run it on the weakest device you intend to support. Engine evaluation by feature list is how teams pick the tool whose editor they fight for a year.\n\n## Price success, not launch\n\nRuntime-fee and per-seat models are cheapest at zero revenue and most expensive exactly when the game works. Model license cost at your plausible revenue tiers and re-check terms quarterly — vendors change them.\n\n## Mind the exit\n\nOpen engines (Godot, Bevy, Phaser, LÖVE) reduce lock-in across decades-long projects and make archival possible. Commercial engines repay their fees with tooling, asset stores, and console pipelines. Choose consciously which risk you prefer.\n\n## Review questions\n\n- Which platform export could kill this project, and have we proven it?\n- What did the core-loop prototype cost in each candidate?\n- What does the license cost at 10x expected revenue?\n- Can the team hire for this engine's language here?",
+    "path": "knowledge/problems/game-engine-selection.md",
+    "resolved_resources": [
+      {
+        "id": "tech:unity",
+        "name": "Unity",
+        "kind": "developer_tool",
+        "summary": "Proprietary cross-platform game engine and editor for building 2D and 3D games with C# scripting, the Unity Editor, and PC, mobile, console, and web builds.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:unreal",
+        "name": "Unreal Engine",
+        "kind": "developer_tool",
+        "summary": "Proprietary high-fidelity 3D game engine with a visual editor, Blueprint visual scripting, and a C++ gameplay framework for PC, console, mobile, and VR.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:godot",
+        "name": "Godot Engine",
+        "kind": "framework",
+        "summary": "Free open-source game engine with a built-in editor and GDScript/C#/C++ support for creating 2D and 3D games exported to desktop, mobile, and web.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:phaser",
+        "name": "Phaser",
+        "kind": "library",
+        "summary": "Open-source HTML5 game framework for building 2D browser games with scenes, sprites, physics, input, audio, and WebGL or Canvas rendering.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:threejs",
+        "name": "Three.js",
+        "kind": "library",
+        "summary": "Open-source JavaScript 3D library for WebGL rendering with a scene graph, cameras, lights, materials, geometry, and loaders for browser graphics and games.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:babylonjs",
+        "name": "Babylon.js",
+        "kind": "library",
+        "summary": "Open-source 3D engine and rendering framework for the web with a scene graph, physics, GUI, Inspector, and WebGL and WebGPU support.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:bevy",
+        "name": "Bevy",
+        "kind": "framework",
+        "summary": "Open-source Rust game engine built on an Entity Component System architecture with schedules, plugins, and 2D and 3D rendering for desktop and web.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:defold",
+        "name": "Defold",
+        "kind": "developer_tool",
+        "summary": "Free lightweight game engine with a compact editor and Lua scripting for 2D games and interactive content on mobile, desktop, HTML5, and consoles.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:love2d",
+        "name": "LÖVE",
+        "kind": "framework",
+        "summary": "Free 2D game framework for Lua providing graphics, physics, audio, input, and window management for desktop games and experiments.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "llm-provider-routing",
     "title": "LLM Provider Routing Without Outage Roulette",
     "domain": "ai-engineering",
@@ -1970,6 +2115,142 @@
         "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
         "icon_url": "https://media.brand.dev/d375461b-98bd-4bcb-8b55-91f9358e37f5.svg",
         "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "warehouse-selection",
+    "title": "Choosing a Warehouse Without Regret",
+    "domain": "data-architecture",
+    "summary": "Benchmark Snowflake, BigQuery, Redshift, and Doris on your concurrency, scan, and freshness profile; keep raw data in open formats so the second warehouse is an option, not a migration.",
+    "symptoms": [
+      "Month-end dashboards queue behind interactive queries and time out.",
+      "The first BigQuery bill with a runaway JOIN ends the serverless experiment.",
+      "Every team exports warehouse extracts to spreadsheets because queries are too slow.",
+      "A 'temporary' extract pipeline becomes the real data platform."
+    ],
+    "pitfalls": [
+      {
+        "title": "Benchmarking on toy data",
+        "detail": "Vendors win demos. Benchmark with production-sized tables, your real concurrency, and your worst joins — including the accidental cross join."
+      },
+      {
+        "title": "Ignoring pricing shape",
+        "detail": "Per-byte, per-second, and capacity pricing reward different behaviors. Model the bill under your query mix, including retries and backfills."
+      },
+      {
+        "title": "No raw-data exit",
+        "detail": "If the only copy of landing data lives in proprietary warehouse storage, switching means re-ingestion projects. Keep raw tables in open lakehouse formats."
+      },
+      {
+        "title": "One giant cluster for everything",
+        "detail": "Batch ELT, interactive BI, and serving have different profiles. Size isolation (multi-cluster warehouses, separate serving stores like Doris) prevents noisy-neighbor outages."
+      }
+    ],
+    "recommended_patterns": [
+      "Benchmark top candidates on production-shaped data with concurrency and cost caps enforced.",
+      "Land raw data in Iceberg/Delta tables; treat the warehouse as a compute choice over portable storage.",
+      "Separate ELT, BI concurrency, and serving workloads with independent sizing and budgets.",
+      "Federate with Trino/Presto for cross-source queries instead of copying everything into one warehouse."
+    ],
+    "related_resource_ids": [
+      "tech:snowflake",
+      "tech:bigquery",
+      "tech:redshift",
+      "tech:doris",
+      "tech:clickhouse",
+      "tech:duckdb",
+      "tech:presto",
+      "tech:trino"
+    ],
+    "verification_checklist": [
+      "Benchmark report includes p95 latency under peak concurrency and modeled monthly cost.",
+      "Raw landing data exists in open table formats outside the warehouse.",
+      "Workload isolation tested: a heavy backfill does not starve BI queries.",
+      "Cost caps and alerts fire on a deliberately expensive query pattern."
+    ],
+    "sources": [
+      {
+        "label": "Snowflake documentation",
+        "url": "https://docs.snowflake.com/en/sql-reference"
+      },
+      {
+        "label": "BigQuery documentation",
+        "url": "https://cloud.google.com/bigquery/docs"
+      },
+      {
+        "label": "Trino documentation",
+        "url": "https://trino.io/docs/current/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Choosing a Warehouse Without Regret\n\n## Benchmark the hurt, not the demo\n\nEvery warehouse is fast on a star schema with three users. Run your ten most expensive production queries at peak concurrency against production-sized data, measure p95 latency, and price the run under each candidate's model. Include failure modes: retries, backfills, and the intern's unfiltered scan.\n\n## Match pricing shape to behavior\n\nPer-byte serverless (BigQuery) rewards column pruning and partitioning discipline. Credit-based elastic warehouses (Snowflake) reward right-sizing and auto-suspend. Provisioned warehouses (Redshift) reward steady-state utilization. The cheapest list price is irrelevant if your query mix is shaped wrong for it.\n\n## Keep the exit open\n\nLand raw data in Iceberg or Delta Lake tables on object storage. Warehouses then compete as compute over portable storage, and Trino/Presto federation gives you a query path that survives a warehouse swap. Proprietary-only storage converts a pricing decision into a migration project.\n\n## Isolate workloads\n\nELT backfills, interactive BI, and serving queries have different latency and cost profiles. Separate them with multi-cluster scaling, resource monitors, or a serving store (Doris, ClickHouse) so one team's backfill cannot starve the executive dashboard.\n\n## Review questions\n\n- What did the benchmark cost run actually spend per candidate?\n- Which query pattern would quadruple the bill, and what caps it?\n- Can we re-point BI at a second warehouse from open tables in a week?\n- Which workload shares capacity with BI today, and should it?",
+    "path": "knowledge/problems/warehouse-selection.md",
+    "resolved_resources": [
+      {
+        "id": "tech:snowflake",
+        "name": "Snowflake",
+        "kind": "cloud_service",
+        "summary": "Cloud data platform providing separated storage and compute SQL warehousing with multi-cluster scaling and governed data sharing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:bigquery",
+        "name": "Google BigQuery",
+        "kind": "cloud_service",
+        "summary": "Google Cloud serverless data warehouse providing SQL analytics over petabyte-scale columnar storage with separation of storage and compute.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:redshift",
+        "name": "Amazon Redshift",
+        "kind": "cloud_service",
+        "summary": "AWS-managed petabyte-scale data warehouse providing columnar SQL analytics, massively parallel query execution, and integrations with AWS storage.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:doris",
+        "name": "Apache Doris",
+        "kind": "database_engine",
+        "summary": "MPP columnar analytical database providing real-time SQL querying over large partitioned tables for dashboards and reporting workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:clickhouse",
+        "name": "ClickHouse",
+        "kind": "database_engine",
+        "summary": "Open-source distributed columnar OLAP database engineered for real-time analytical queries, observability telemetry, and high-throughput append-only ingestion.",
+        "icon_url": "https://media.brand.dev/bacc4765-00f5-4098-9488-d5f065277e73.svg",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:duckdb",
+        "name": "DuckDB",
+        "kind": "database_engine",
+        "summary": "In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage.",
+        "icon_url": "https://media.brand.dev/f9cbb59e-f4e9-47aa-9ac0-187b3800b6b1.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:presto",
+        "name": "PrestoDB",
+        "kind": "database_engine",
+        "summary": "Distributed SQL query engine federating interactive analytics across data warehouses, lakes, and relational sources in place.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:trino",
+        "name": "Trino",
+        "kind": "database_engine",
+        "summary": "Distributed federated SQL query engine querying data across heterogeneous sources and lakehouse tables without moving data into the engine.",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },
