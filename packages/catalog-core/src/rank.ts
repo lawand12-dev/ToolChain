@@ -107,7 +107,7 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
     // Phrase bonus: adjacent query bigrams appearing verbatim in summary/fit.
     let phraseHits = 0;
     for (const phrase of bigrams) {
-      if (summary.includes(phrase) || (fitText && fitText.includes(phrase))) phraseHits++;
+      if (summary.includes(phrase) || fitText?.includes(phrase)) phraseHits++;
     }
     if (phraseHits > 0) {
       relevance += 4 * phraseHits;
