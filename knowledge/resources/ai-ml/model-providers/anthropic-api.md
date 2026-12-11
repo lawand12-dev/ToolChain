@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:anthropic-api
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Anthropic Claude API
 aliases:
@@ -122,6 +122,8 @@ security:
     - network_access
     - api_secret_key
   trust_notes: Keep ANTHROPIC_API_KEY server-side, pin model IDs, and enforce strict schema validation and authorization checks on every tool call.
+lock_in:
+  level: high
 evidence:
   - id: ev-001
     claim: Anthropic Messages API provides Claude tool use, prompt caching, extended thinking, and MIT-licensed SDKs (anthropic 2.16.0).

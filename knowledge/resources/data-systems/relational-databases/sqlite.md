@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sqlite"
-record_revision: 2
+record_revision: 3
 kind: "database_engine"
 name: "SQLite"
 aliases: ["sqlite3"]
@@ -92,6 +92,8 @@ security:
   openssf_scorecard: null
   permissions_required: ["filesystem_read_write"]
   trust_notes: "Never pass untrusted SQL strings or arbitrary corrupted database files from untrusted sources without defense-in-depth limits."
+lock_in:
+  level: "low"
 evidence:
   - id: "ev-001"
     claim: "SQLite 3.54.1 released 2026-10-16; official docs confirm embedded ACID SQL and FTS5."

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:openai-api
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: OpenAI API
 aliases:
@@ -122,6 +122,8 @@ security:
     - network_access
     - api_secret_key
   trust_notes: Never call the OpenAI API directly from browser code with long-lived keys; treat model tool-call arguments as untrusted input.
+lock_in:
+  level: high
 evidence:
   - id: ev-001
     claim: OpenAI Platform exposes the Responses API, Structured Outputs, and Apache-2.0 SDKs (openai Python SDK 3.61.0).

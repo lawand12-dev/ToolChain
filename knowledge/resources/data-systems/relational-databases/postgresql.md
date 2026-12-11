@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:postgresql
-record_revision: 6
+record_revision: 7
 kind: database_engine
 name: PostgreSQL
 aliases:
@@ -134,6 +134,8 @@ security:
     - network_socket
     - persistent_storage
   trust_notes: Configure scram-sha-256 auth, TLS, least-privilege roles, and row-level security where multi-tenant.
+lock_in:
+  level: low
 evidence:
   - id: ev-001
     claim: PostgreSQL is released under the permissive PostgreSQL License.

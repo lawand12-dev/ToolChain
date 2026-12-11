@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T15:45:56.000Z",
+  "generated_at": "2026-12-11T16:03:43.000Z",
   "taxonomy_version": "2.0.0",
-  "total_verified_edges": 886,
+  "total_verified_edges": 933,
   "categories": [
     {
       "slug": "foundations",
@@ -298,7 +298,7 @@
       "slug": "ai-ml",
       "label": "AI & Machine Learning",
       "description": "Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval, fine-tuning, and evals.",
-      "count": 35,
+      "count": 43,
       "subcategories": [
         {
           "slug": "model-providers",
@@ -314,16 +314,24 @@
         {
           "slug": "open-weight-models",
           "label": "Open-Weight Models",
-          "count": 8,
+          "count": 16,
           "resource_ids": [
+            "tech:command-r-plus",
             "tech:deepseek",
+            "tech:falcon3",
             "tech:gemma",
             "tech:glm",
             "tech:gpt-oss",
+            "tech:internlm2",
             "tech:kimi",
             "tech:llama",
             "tech:mistral",
-            "tech:qwen"
+            "tech:olmo-2",
+            "tech:phi-4",
+            "tech:qwen",
+            "tech:smollm3",
+            "tech:solar-10-7b",
+            "tech:yi-1-5"
           ]
         },
         {
@@ -390,42 +398,70 @@
       "slug": "agent-ecosystem",
       "label": "AI Agent Ecosystem",
       "description": "MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and execution sandboxes.",
-      "count": 49,
+      "count": 77,
       "subcategories": [
         {
           "slug": "mcp-servers",
           "label": "MCP Servers",
-          "count": 14,
+          "count": 30,
           "resource_ids": [
+            "mcp:brave-search",
             "mcp:chrome-devtools-mcp",
+            "mcp:clickhouse-mcp",
             "mcp:cloudflare",
+            "mcp:docker-gateway",
+            "mcp:everything",
+            "mcp:fetch",
             "mcp:filesystem",
             "mcp:firecrawl-mcp-server",
+            "mcp:git",
             "mcp:github-mcp-server",
             "mcp:gitlab-mcp",
+            "mcp:huggingface-mcp",
+            "mcp:kubernetes-mcp-server",
             "mcp:linear-mcp",
+            "mcp:mcp-grafana",
+            "mcp:mcp-redis",
+            "mcp:memory",
             "mcp:microsoft-playwright",
+            "mcp:mongodb-mcp-server",
             "mcp:notion",
             "mcp:oraios-serena",
+            "mcp:puppeteer",
             "mcp:sentry-mcp",
+            "mcp:sequential-thinking",
             "mcp:storytold-craft-anything",
+            "mcp:stripe",
             "mcp:supabase-mcp",
+            "mcp:time",
             "mcp:upstash-context7"
           ]
         },
         {
           "slug": "agent-skills",
           "label": "Agent Skills",
-          "count": 8,
+          "count": 20,
           "resource_ids": [
             "skill:addyosmani-agent-skills",
+            "skill:agent-skills-for-context-engineering",
+            "skill:alirezarezvani-claude-skills",
             "skill:anthropic-skills",
+            "skill:antigravity-awesome-skills",
+            "skill:awesome-claude-code",
+            "skill:claude-code-templates",
+            "skill:claude-scientific-skills",
+            "skill:composio-awesome-claude-skills",
+            "skill:everything-claude-code",
+            "skill:jeffallan-claude-skills",
+            "skill:marketing-skills",
             "skill:mattpocock-skills",
             "skill:obra-superpowers",
             "skill:samber-caveman",
             "skill:samber-ponytail",
             "skill:toolchain-catalog-research",
-            "skill:vercel-agent-skills"
+            "skill:travisvn-awesome-claude-skills",
+            "skill:vercel-agent-skills",
+            "skill:voltagent-awesome-agent-skills"
           ]
         },
         {

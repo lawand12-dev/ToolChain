@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:mysql
-record_revision: 2
+record_revision: 3
 kind: database_engine
 name: MySQL
 aliases:
@@ -122,6 +122,8 @@ security:
   - outbound_network
   - workspace_read_write
   trust_notes: MySQL Community licensing is GPL-2.0 with additional permissions for linking certain libraries; review distribution terms and keep root credentials out of images and compose files.
+lock_in:
+  level: low
 evidence:
 - id: ev-001
   claim: MySQL Server tags include mysql-26.10.0 and the trunk LICENSE identifies MySQL 26.10.0 Community under GPLv2 with additional permissions.

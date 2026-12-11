@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:mariadb
-record_revision: 2
+record_revision: 3
 kind: database_engine
 name: MariaDB
 aliases:
@@ -124,6 +124,8 @@ security:
   - network_listener
   - filesystem_read_write
   trust_notes: GPL-2.0-only applies to the server binary; client libraries are LGPL. Enable TLS, least-privilege accounts, and audit plugins (validate_password, auditing) per deployment; test binary-log PITR restores.
+lock_in:
+  level: low
 evidence:
 - id: ev-001
   claim: MariaDB 13.1.2 is the latest GitHub release of MariaDB/server (tag mariadb-13.1.2, 2026-11-21) and the server is GPLv2-licensed (COPYING).

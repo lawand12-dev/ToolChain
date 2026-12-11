@@ -1,8 +1,28 @@
 {
-  "generated_at": "2026-12-11T15:45:56.000Z",
+  "generated_at": "2026-12-11T16:03:43.000Z",
   "schema_version": "2.0.0",
-  "total_resources": 288,
+  "total_resources": 324,
   "items": [
+    {
+      "id": "mcp:brave-search",
+      "name": "Brave Search MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/brave-search.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "full-text-search",
+        "api-first"
+      ],
+      "summary": "Brave's official MCP server giving agents web, local, image, video, and news search plus Brave Answers over stdio or HTTP.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
     {
       "id": "mcp:chrome-devtools-mcp",
       "name": "Chrome DevTools MCP",
@@ -25,6 +45,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "mcp:clickhouse-mcp",
+      "name": "ClickHouse MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/clickhouse-mcp.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "sql",
+        "analytics"
+      ],
+      "summary": "ClickHouse's MCP server for read-only-by-default SQL analytics (list databases/tables, run queries) with opt-in write access.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "mcp:cloudflare",
       "name": "Cloudflare MCP Servers",
       "kind": "mcp_server",
@@ -40,6 +80,66 @@
       ],
       "summary": "Cloudflare's managed remote MCP servers (API, docs, Browser Run, containers, observability) over streamable HTTP with OAuth.",
       "latest_stable": "0.2.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:docker-gateway",
+      "name": "Docker MCP Gateway",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/docker-gateway.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "cli-first",
+        "containers"
+      ],
+      "summary": "Docker's MCP gateway that runs catalog MCP servers in isolated containers behind one endpoint with profile and secret management.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:everything",
+      "name": "Everything MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/everything.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "reference",
+        "local-first"
+      ],
+      "summary": "Reference demo MCP server exercising tools, resources, prompts, and sampling to show MCP feature surface to client developers.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:fetch",
+      "name": "Fetch MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/fetch.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "web-scraping",
+        "local-first"
+      ],
+      "summary": "Reference MCP server that fetches URLs and converts web content to markdown for agents, with robots.txt and size safeguards.",
+      "latest_stable": null,
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
@@ -86,6 +186,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "mcp:git",
+      "name": "Git MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/git.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "git",
+        "local-first"
+      ],
+      "summary": "Reference MCP server exposing git repository inspection and operations (status, diff, log, branch, commit) as tools and prompts.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "mcp:github-mcp-server",
       "name": "GitHub MCP Server",
       "kind": "mcp_server",
@@ -126,6 +246,46 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "mcp:huggingface-mcp",
+      "name": "Hugging Face MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/huggingface-mcp.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "managed-saas",
+        "api-first"
+      ],
+      "summary": "Hugging Face's remote MCP server giving agents Hub search, model/dataset/space discovery, and token-scoped write and Jobs tools.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:kubernetes-mcp-server",
+      "name": "Kubernetes MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/kubernetes-mcp-server.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "kubernetes",
+        "containers"
+      ],
+      "summary": "MCP server for Kubernetes and OpenShift: agents view and manage cluster resources, pods, and Tekton pipelines via the Kubernetes API.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "mcp:linear-mcp",
       "name": "Linear MCP Server",
       "kind": "mcp_server",
@@ -139,6 +299,66 @@
       "summary": "Linear's hosted remote MCP server letting agents read and update issues, projects, cycles, and documents over Streamable HTTP with OAuth 2.1 or bearer tokens.",
       "latest_stable": null,
       "license_spdx": "Proprietary",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:mcp-grafana",
+      "name": "Grafana MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/mcp-grafana.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "observability",
+        "api-first"
+      ],
+      "summary": "Grafana's MCP server exposing dashboards, panels, datasources, alerting, and search/logs/traces tools against a Grafana instance.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:mcp-redis",
+      "name": "Redis MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/mcp-redis.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "nosql",
+        "sql"
+      ],
+      "summary": "Official Redis MCP server letting agents inspect and operate Redis data structures through natural-language-driven tools.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:memory",
+      "name": "Memory MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/memory.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "llm",
+        "local-first"
+      ],
+      "summary": "Reference MCP server persisting a knowledge graph (entities, relations, observations) as agent long-term memory over stdio.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -159,6 +379,26 @@
       ],
       "summary": "Official Microsoft MCP server enabling coding agents to automate Chromium, Firefox, and WebKit via structured accessibility snapshots.",
       "latest_stable": "0.0.86",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:mongodb-mcp-server",
+      "name": "MongoDB MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/mongodb-mcp-server.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "sql",
+        "nosql"
+      ],
+      "summary": "Official MongoDB MCP server connecting agents to MongoDB databases and Atlas clusters for schema inspection and data operations.",
+      "latest_stable": null,
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
@@ -208,6 +448,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "mcp:puppeteer",
+      "name": "Puppeteer MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/puppeteer.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "browser-automation",
+        "reference"
+      ],
+      "summary": "Former reference MCP server giving agents a Puppeteer-driven browser (navigate, click, screenshot, console logs); since removed from the reference monorepo.",
+      "latest_stable": "2025.5.12",
+      "license_spdx": "MIT",
+      "software_status": "archived",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "mcp:sentry-mcp",
       "name": "Sentry MCP Server",
       "kind": "mcp_server",
@@ -223,6 +483,26 @@
       "summary": "Official Sentry MCP server giving agents OAuth-authenticated access to issues, errors, traces, and Seer root-cause analysis, hosted remotely or self-hosted over stdio.",
       "latest_stable": "4.8.0",
       "license_spdx": "FSL-1.1-ALv2",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:sequential-thinking",
+      "name": "Sequential Thinking MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/sequential-thinking.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "llm",
+        "local-first"
+      ],
+      "summary": "Reference MCP server providing a structured sequential-thinking tool that helps models step through complex problems.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -251,6 +531,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "mcp:stripe",
+      "name": "Stripe MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/stripe.md",
+      "tags": [
+        "mcp",
+        "managed-saas",
+        "payments",
+        "api-first"
+      ],
+      "summary": "Stripe's hosted remote MCP server exposing Stripe API search/read/write tools to agents over HTTP with OAuth or agent API keys.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "mcp:supabase-mcp",
       "name": "Supabase MCP Server",
       "kind": "mcp_server",
@@ -266,6 +566,26 @@
       ],
       "summary": "Official Supabase MCP server connecting agents to Supabase projects for SQL queries, schema and migration inspection, docs lookup, and project management tools.",
       "latest_stable": "0.21.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:time",
+      "name": "Time MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/time.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "reference",
+        "local-first"
+      ],
+      "summary": "Reference MCP server giving agents current time and timezone conversion without relying on model-internal clocks.",
+      "latest_stable": null,
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
@@ -924,6 +1244,48 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "skill:agent-skills-for-context-engineering",
+      "name": "Agent Skills for Context Engineering",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/agent-skills-for-context-engineering.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "context-compression",
+        "open-source",
+        "markdown"
+      ],
+      "summary": "Community Agent Skills collection focused on context engineering, multi-agent architecture, and production agent systems.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:alirezarezvani-claude-skills",
+      "name": "Claude Skills (alirezarezvani)",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/alirezarezvani-claude-skills.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "llm",
+        "open-source",
+        "markdown"
+      ],
+      "summary": "Large multi-domain Claude Code skill/plugin collection: 435 skills and agents spanning engineering, product, marketing, compliance, and finance.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "skill:anthropic-skills",
       "name": "Anthropic Agent Skills",
       "kind": "agent_skill",
@@ -940,6 +1302,172 @@
       "summary": "Anthropic's public Agent Skills repository: reference SKILL.md packs (including document skills) demonstrating the agentskills.io format for Claude and compatible agents.",
       "latest_stable": null,
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:antigravity-awesome-skills",
+      "name": "Agentic Awesome Skills (formerly Antigravity Awesome Skills)",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/antigravity-awesome-skills.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "open-source",
+        "markdown"
+      ],
+      "summary": "Large library of 3,400+ installable SKILL.md playbooks plus the AAS Core local catalog tooling for major coding agents.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:awesome-claude-code",
+      "name": "Awesome Claude Code",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/awesome-claude-code.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "reference",
+        "llm",
+        "markdown"
+      ],
+      "summary": "Hand-picked awesome-list of Claude Code resources - skills, plugins, tooling, and guides - for power users.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:claude-code-templates",
+      "name": "Claude Code Templates",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/claude-code-templates.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "llm",
+        "open-source",
+        "extensible"
+      ],
+      "summary": "Registry and CLI catalog of Claude Code components - skills, subagents, commands, hooks, MCPs, and settings - installable in one command.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:claude-scientific-skills",
+      "name": "Scientific Agent Skills (K-Dense AI)",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/claude-scientific-skills.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "documentation",
+        "open-source",
+        "markdown"
+      ],
+      "summary": "K-Dense AI's scientific agent skills library: 177 validated skills turning coding agents into research assistants across databases and analysis tools.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:composio-awesome-claude-skills",
+      "name": "Awesome Claude Skills (Composio)",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/composio-awesome-claude-skills.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "reference",
+        "markdown"
+      ],
+      "summary": "Composio's curated awesome-list of Claude Skills, resources, and tools for customizing Claude workflows.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:everything-claude-code",
+      "name": "Everything Claude Code (ECC)",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/everything-claude-code.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "extensible",
+        "open-source",
+        "markdown"
+      ],
+      "summary": "Agent harness performance system (formerly Everything Claude Code): skills, memory, security, and research-first workflows for multiple coding agents.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:jeffallan-claude-skills",
+      "name": "Claude Skills (Jeffallan)",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/jeffallan-claude-skills.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "llm",
+        "open-source",
+        "markdown"
+      ],
+      "summary": "72 specialized full-stack development skills for Claude Code, turning it into an expert pair programmer across the stack.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:marketing-skills",
+      "name": "Marketing Skills",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/marketing-skills.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "llm",
+        "open-source",
+        "markdown"
+      ],
+      "summary": "Marketing agent skills for CRO, copywriting, SEO, analytics, and growth engineering, installable via npx skills.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -1050,6 +1578,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "skill:travisvn-awesome-claude-skills",
+      "name": "Awesome Claude Skills (travisvn)",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/travisvn-awesome-claude-skills.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "reference",
+        "markdown"
+      ],
+      "summary": "Community curated awesome-list of Claude Skills, resources, and tools, particularly for Claude Code customization.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "skill:vercel-agent-skills",
       "name": "Vercel Agent Skills",
       "kind": "agent_skill",
@@ -1065,6 +1613,27 @@
       "summary": "Vercel's official collection of agentskills.io-format skills for coding agents, covering React/Next.js best practices, deployment optimisation, and web design reviews.",
       "latest_stable": null,
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:voltagent-awesome-agent-skills",
+      "name": "Awesome Agent Skills (VoltAgent)",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/voltagent-awesome-agent-skills.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "reference",
+        "open-source",
+        "markdown"
+      ],
+      "summary": "VoltAgent's curated collection of 1,000+ agent skills from official developer teams and the community for major coding agents.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -1714,6 +2283,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:command-r-plus",
+      "name": "Cohere Command R+",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/command-r-plus.md",
+      "tags": [
+        "open-weights",
+        "rag",
+        "llm",
+        "self-hosted"
+      ],
+      "summary": "Cohere's Command R+ open-weight checkpoint (CC-BY-NC-4.0): 128K-context RAG/tool-use model, now superseded on Cohere's API by newer Command generations.",
+      "latest_stable": null,
+      "license_spdx": "CC-BY-NC-4.0",
+      "software_status": "maintenance",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:containerd",
       "name": "containerd",
       "kind": "developer_tool",
@@ -2210,6 +2799,25 @@
       "summary": "Open-source React Native framework and toolchain providing file-based routing, native module APIs, and optional EAS cloud builds and OTA updates.",
       "latest_stable": "58.1.0",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:falcon3",
+      "name": "TII Falcon 3",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/falcon3.md",
+      "tags": [
+        "open-weights",
+        "self-hosted",
+        "llm"
+      ],
+      "summary": "TII's Falcon 3 open-weight family (7B-class, 32K context) released under the custom TII Falcon-LLM License 2.0.",
+      "latest_stable": null,
+      "license_spdx": "LicenseRef-Falcon-LLM-License-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -2848,6 +3456,25 @@
       "summary": "Apache-2.0 open-source API development client by Kong for designing, debugging, and testing REST, GraphQL, gRPC, and WebSocket APIs with Git-syncable projects.",
       "latest_stable": "13.5.0",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:internlm2",
+      "name": "InternLM2",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/internlm2.md",
+      "tags": [
+        "open-weights",
+        "self-hosted",
+        "llm"
+      ],
+      "summary": "Shanghai AI Laboratory's InternLM2 family: Apache-2.0 code with weights open for research and free-commercial-use application, 32K config context on the 7B chat checkpoint.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -3873,6 +4500,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:olmo-2",
+      "name": "OLMo 2 (Allen Institute)",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/olmo-2.md",
+      "tags": [
+        "open-weights",
+        "open-source",
+        "self-hosted",
+        "llm"
+      ],
+      "summary": "Allen Institute's fully-open OLMo 2 model family (Apache-2.0 weights, code, data, and training details) trained on the Dolma corpus.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:openai-agents-sdk",
       "name": "OpenAI Agents SDK",
       "kind": "framework",
@@ -4130,6 +4777,26 @@
       "summary": "Open-source PostgreSQL extension adding vector data types and HNSW/IVFFlat approximate nearest-neighbor indexes inside ACID SQL transactions.",
       "latest_stable": "0.8.7",
       "license_spdx": "PostgreSQL",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:phi-4",
+      "name": "Microsoft Phi-4",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/phi-4.md",
+      "tags": [
+        "open-weights",
+        "open-source",
+        "self-hosted",
+        "llm"
+      ],
+      "summary": "Microsoft's 14B-class Phi-4 open-weight language model under MIT, aimed at strong reasoning and math in a small self-hostable package.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -5045,6 +5712,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:smollm3",
+      "name": "SmolLM3",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/smollm3.md",
+      "tags": [
+        "open-weights",
+        "open-source",
+        "self-hosted",
+        "local-inference"
+      ],
+      "summary": "Hugging Face's 3B open model SmolLM3: Apache-2.0, multilingual, dual-mode reasoning, and 64K native context (128K with YaRN) for small self-hosted serving.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:snyk-cli",
       "name": "Snyk CLI",
       "kind": "developer_tool",
@@ -5062,6 +5749,25 @@
       "summary": "Commercial developer security CLI (open-source client) scanning code, dependencies, containers, and IaC across Snyk's vulnerability intelligence.",
       "latest_stable": "1.1309.1",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:solar-10-7b",
+      "name": "Upstage Solar 10.7B Instruct",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/solar-10-7b.md",
+      "tags": [
+        "open-weights",
+        "self-hosted",
+        "llm"
+      ],
+      "summary": "Upstage's 10.7B Solar instruct model (CC-BY-NC-4.0 weights): depth-up-scaled Llama-architecture chat model for non-commercial self-hosting.",
+      "latest_stable": null,
+      "license_spdx": "CC-BY-NC-4.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -6123,6 +6829,25 @@
       "summary": "Yarn 2+ (Berry) JavaScript package manager with Plug'n'Play linking, zero-installs via committed cache, constraints enforcement, and a plugin-based resolver/linker architecture.",
       "latest_stable": "4.19.0",
       "license_spdx": "BSD-2-Clause",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:yi-1-5",
+      "name": "01.AI Yi-1.5",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/yi-1-5.md",
+      "tags": [
+        "open-weights",
+        "open-source",
+        "self-hosted"
+      ],
+      "summary": "01.AI's Yi-1.5 open-weight family (6B/9B/34B-class, Apache-2.0) anchored on the 9B-Chat checkpoint with a 4K config window.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"

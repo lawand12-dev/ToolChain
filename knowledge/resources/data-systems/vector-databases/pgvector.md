@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:pgvector
-record_revision: 2
+record_revision: 3
 kind: database_engine
 name: pgvector
 aliases:
@@ -108,6 +108,8 @@ security:
   permissions_required:
     - postgres_extension_install
   trust_notes: Inherits PostgreSQL roles and Row-Level Security (RLS); keep upgraded to >=0.8.2 to include the February 2026 buffer-overflow fix.
+lock_in:
+  level: low
 evidence:
   - id: ev-001
     claim: Official pgvector repository confirms v0.8.7 release, HNSW/IVFFlat indexes, iterative index scans, halfvec/sparsevec types, and PostgreSQL 19 support.
