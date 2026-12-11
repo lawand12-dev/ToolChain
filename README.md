@@ -77,7 +77,7 @@ npm run catalog -- compare tech:drizzle-orm tech:prisma
 
 | Area                        | State                                                                                                                                                                                          |
 | :-------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Canonical records           | **263** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/) with **106** verified `context.dev` brand logos                                                           |
+| Canonical records           | **288** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/) with **236** verified `context.dev` brand logos                                                           |
 | Controlled taxonomy         | **9** top-level categories, **60** subcategories ([`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml))                                                                  |
 | Curated reference stacks    | **9** hydrated reference stacks and workflow kits ([`knowledge/collections/`](knowledge/collections/))                                                                                         |
 | Engineering playbooks       | **9** problem playbooks ([`knowledge/problems/`](knowledge/problems/)) with pitfalls, patterns, and verification checklists                                                                    |
@@ -87,7 +87,7 @@ npm run catalog -- compare tech:drizzle-orm tech:prisma
 | Project preparation & audit | Deterministic zero-LLM blueprint + starter kit (`AGENTS.md`, `.mcp.json`, ADR) & repo manifest auditor across Web (`/prepare`), MCP, and CLI                                                   |
 | Compiled artifacts          | `generated/catalog.sqlite` (SQLite + FTS5 + normalized graph + brand assets), `generated/catalog.json`, 8 JSON indexes, `llms.txt`, `llms-full.txt`, SVG badges                                |
 
-See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 263 records.
+See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 288 records.
 
 ## Serving surfaces, one compiled catalog
 
@@ -252,8 +252,8 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 │   ├── catalog-ui/            Shared Base UI primitives, monochrome tokens, repository seam
 │   └── source-adapters/       Read-only upstream parsers and staging seam
 ├── knowledge/
-│   ├── resources/             263 canonical Markdown profiles across 9 categories
-│   ├── collections/           9 curated reference stacks and workflow kits (YAML)
+│   ├── resources/             288 canonical Markdown profiles across 9 categories
+│   ├── collections/           10 curated reference stacks and workflow kits (YAML)
 │   ├── taxonomy/              Controlled 9-category / 60-subcategory & tag registries
 │   ├── schemas/               JSON Schema Draft 2020-12 base + 12 kind contracts
 │   ├── versions/              11 tracked major-version delta snapshots
