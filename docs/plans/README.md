@@ -17,6 +17,8 @@ Execution plans and roadmap tracking for ToolChain.
 
 ## Active plans
 
-| Plan                     | Status | Notes                  |
-| ------------------------ | ------ | ---------------------- |
-| [ROADMAP.md](ROADMAP.md) | Active | Current v2.1.0 roadmap |
+| Plan                                                           | Status    | Notes                                                              |
+| -------------------------------------------------------------- | --------- | ------------------------------------------------------------------ |
+| [ROADMAP.md](ROADMAP.md)                                       | Active    | Current v2.1.0 roadmap                                             |
+| [beta-agent-value-expansion.md](beta-agent-value-expansion.md) | Active    | Beta: agent failure research + pre-flight/self-stacking plan       |
+| [100x-speed-tokens-features.md](100x-speed-tokens-features.md) | Completed | Speed/token/feature rounds shipped 2026-12-11; publish still gated |

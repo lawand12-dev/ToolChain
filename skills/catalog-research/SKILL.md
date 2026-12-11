@@ -29,7 +29,7 @@ Always retrieve the narrowest layer needed for the current decision:
 - Compare `catalog.version` across responses; when it is unchanged, reuse what you already fetched. Call `changes_since` with the last seen version and known record revisions to refresh only what moved.
 - `coverage.records_in_subcategory` of 1 means no comparison exists in the catalog. Say that instead of recommending the only record as a winner.
 - Read `toolchain://contract` once for the routing table and recovery codes; do not re-read it every turn.
-- `TOOLCHAIN_PROFILE=core` (stdio) exposes only 5 tools (`search_resources`, `get_resource`, `compare_resources`, `audit_project_manifest`, `select_stack`); remote serves all 15. Under core, use those 5.
+- `TOOLCHAIN_PROFILE=core` (stdio) exposes only 5 tools (`search_resources`, `get_resource`, `compare_resources`, `audit_project_manifest`, `select_stack`); remote serves all 17. Under core, use those 5.
 
 ## Evidence, unknowns, and security rules
 
