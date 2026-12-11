@@ -82,7 +82,10 @@ export function createRateLimiter(options: RateLimiterOptions = {}): RateLimiter
       const stamps = (hits.get(key) ?? []).filter((ts) => ts > cutoff);
       if (stamps.length >= limitPerMin) {
         hits.set(key, stamps);
-        return { allowed: false, retryAfterMs: Math.max(1, stamps[0] + windowMs - current) };
+        return {
+          allowed: false,
+          retryAfterMs: Math.max(1, (stamps[0] ?? current) + windowMs - current),
+        };
       }
       stamps.push(current);
       hits.set(key, stamps);

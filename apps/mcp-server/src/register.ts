@@ -93,13 +93,9 @@ const READ_ONLY_ANNOTATIONS = {
  * scalars and arrays carry the contract agents parse.
  */
 const OUTPUT_COMMON = {
-  catalog: z
-    .looseObject({ version: z.string().optional(), records: z.number().optional() })
-    .optional(),
+  catalog: z.unknown().optional(),
   tokens_est: z.number().optional(),
   truncated: z.boolean().optional(),
-  over_budget: z.boolean().optional(),
-  dropped: z.record(z.string(), z.number()).optional(),
   state: z.string().optional(),
   note: z.string().optional(),
 };
@@ -109,18 +105,14 @@ const SEARCH_CARD_OUT = z.looseObject({
   name: z.string().optional(),
   kind: z.string().optional(),
   summary: z.string().optional(),
-  primary_category: z.string().nullable().optional(),
-  subcategory: z.string().nullable().optional(),
   latest_stable: z.string().nullable().optional(),
 });
 
 const SEARCH_META_OUT = z.looseObject({
   total: z.number().optional(),
   returned: z.number().optional(),
-  offset: z.number().optional(),
   has_more: z.boolean().optional(),
   next_cursor: z.string().nullable().optional(),
-  query: z.string().nullable().optional(),
   hint: z.string().optional(),
 });
 
@@ -132,8 +124,8 @@ const SEARCH_OUT = z.looseObject({
     .array(
       z.looseObject({
         query: z.string().optional(),
-        items: z.array(SEARCH_CARD_OUT).optional(),
-        meta: SEARCH_META_OUT.optional(),
+        items: z.array(z.unknown()).optional(),
+        meta: z.unknown().optional(),
       }),
     )
     .optional(),
@@ -143,19 +135,11 @@ const GET_RESOURCE_OUT = z.looseObject({
   ...OUTPUT_COMMON,
   found: z.boolean().optional(),
   id: z.string().optional(),
-  resolved_from: z.string().nullable().optional(),
   record_revision: z.number().optional(),
   name: z.string().optional(),
   kind: z.string().optional(),
   summary: z.string().optional(),
-  primary_category: z.string().nullable().optional(),
-  subcategory: z.string().nullable().optional(),
   latest_stable: z.string().nullable().optional(),
-  recommended_version: z.string().nullable().optional(),
-  minimum_supported: z.string().nullable().optional(),
-  lts: z.string().nullable().optional(),
-  software_status: z.string().optional(),
-  verification_status: z.string().optional(),
   sections: z
     .array(z.looseObject({ name: z.string().optional(), hint: z.string().optional() }))
     .optional(),
@@ -164,17 +148,7 @@ const GET_RESOURCE_OUT = z.looseObject({
   available_sections: z.array(z.string()).optional(),
   resource: z.unknown().optional(),
   evidence: z.record(z.string(), z.unknown()).optional(),
-  links: z
-    .looseObject({
-      documentation: z.string().nullable().optional(),
-      official_site: z.string().nullable().optional(),
-      repository: z.string().nullable().optional(),
-    })
-    .optional(),
-  coverage: z.unknown().optional(),
-  fit: z.unknown().optional(),
-  security: z.unknown().optional(),
-  unknowns: z.array(z.unknown()).optional(),
+  links: z.unknown().optional(),
   error_code: z.string().optional(),
   error: z.string().optional(),
   did_you_mean: z.array(z.string()).optional(),

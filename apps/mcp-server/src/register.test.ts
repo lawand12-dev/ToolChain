@@ -10,11 +10,13 @@ import { jsonSource } from "./source";
 
 function capturingServer() {
   const tools: string[] = [];
+  const configs = new Map<string, Record<string, unknown>>();
   const resources: string[] = [];
   const prompts: string[] = [];
   const server = {
-    registerTool: (name: string) => {
+    registerTool: (name: string, config?: Record<string, unknown>) => {
       tools.push(name);
+      if (config) configs.set(name, config);
     },
     registerResource: (name: string) => {
       resources.push(name);
@@ -23,7 +25,7 @@ function capturingServer() {
       prompts.push(name);
     },
   };
-  return { server: server as unknown as McpServer, tools, resources, prompts };
+  return { server: server as unknown as McpServer, tools, configs, resources, prompts };
 }
 
 const emptySource = jsonSource({
@@ -52,6 +54,49 @@ describe("tool profile registration", () => {
     expect(tools).toContain("check_compatibility");
     expect(resources).toHaveLength(7);
     expect(prompts).toHaveLength(3);
+  });
+
+  it("annotates every tool read-only/idempotent/closed-world", () => {
+    const { server, tools, configs } = capturingServer();
+    registerTools(server, emptySource);
+    expect(tools).toHaveLength(15);
+    for (const name of tools) {
+      expect(configs.get(name)?.["annotations"]).toEqual({
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      });
+    }
+  });
+
+  it("declares outputSchema only on the six main tools", () => {
+    const { server, configs } = capturingServer();
+    registerTools(server, emptySource);
+    for (const name of [
+      "search_resources",
+      "get_resource",
+      "compare_resources",
+      "check_compatibility",
+      "resolve_entity",
+      "audit_project_manifest",
+    ]) {
+      expect(configs.get(name)?.["outputSchema"], name).toBeDefined();
+    }
+    for (const name of ["list_taxonomy", "get_resources", "get_compatibility", "changes_since"]) {
+      expect(configs.get(name)?.["outputSchema"], name).toBeUndefined();
+    }
+  });
+
+  it("accepts ruby and maven ecosystems on audit_project_manifest", () => {
+    const { server, configs } = capturingServer();
+    registerTools(server, emptySource);
+    const inputSchema = configs.get("audit_project_manifest")?.["inputSchema"] as
+      | Record<string, { parse: (value: unknown) => unknown }>
+      | undefined;
+    expect(inputSchema?.["ecosystem"]?.parse("ruby")).toBe("ruby");
+    expect(inputSchema?.["ecosystem"]?.parse("maven")).toBe("maven");
+    expect(() => inputSchema?.["ecosystem"]?.parse("gradle")).toThrow();
   });
 
   it("registers only the 5 core tools under TOOLCHAIN_PROFILE=core, resources/prompts untouched", () => {

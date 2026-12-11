@@ -5,7 +5,7 @@
  * which tool answers which question, what each payload costs, and the safety
  * rules the caller must keep. Keep under roughly 700 tokens.
  */
-export const AGENT_CONTRACT = `# ToolChain agent contract (v2.2)
+export const AGENT_CONTRACT = `# ToolChain agent contract (v2.3)
 
 Deterministic, read-only engineering catalog. No LLM in the query path.
 Answer from payloads only. Never invent versions, licenses, or prices.
@@ -18,6 +18,7 @@ Cite links and keep \`unknowns\` visible.
 | Which categories exist? | \`list_taxonomy\` |
 | Name/domain/repo -> ID | \`resolve_entity\` |
 | Find candidates | \`search_resources\` |
+| Several stack questions at once | \`search_resources\` with \`queries: [...]\` (grouped batch, max 5, shared filters/limit) |
 | Shortlist details | \`get_resources\` (<=10 in one call) |
 | Deep trade-offs | \`compare_resources\` (2-5) |
 | What works with what | \`get_compatibility\` |
@@ -40,6 +41,9 @@ Cite links and keep \`unknowns\` visible.
 - Pass \`max_tokens\` (500-20000) to cap a call. Truncated payloads report
   \`truncated: true\` and per-array \`dropped\` counts; re-ask narrower.
 - Every response is compact JSON. Do not ask for formatted output.
+- Main tools declare \`outputSchema\`: read \`structuredContent\` (the text
+  content is the same JSON). All tools carry read-only, non-destructive,
+  idempotent, closed-world hints, so no approval prompt is needed.
 
 ## Payload shape
 

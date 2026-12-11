@@ -1,19 +1,25 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
-import { GET, POST } from "./http";
+import { createRateLimiter, GET, getClientIp, POST, rateLimitPerMinFromEnv } from "./http";
 
 // The HTTP transport reads the generated catalog artifacts. CI builds them
 // before running tests; skip locally when they have not been built yet.
 const hasCatalog =
   existsSync("generated/catalog.json") || existsSync("apps/catalog-web/public/catalog.json");
 
-function rpc(method: string, params: unknown, id = 1): Request {
+function rpc(
+  method: string,
+  params: unknown,
+  id = 1,
+  headers: Record<string, string> = {},
+): Request {
   return new Request("https://toolchain.run/api/mcp", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json, text/event-stream",
+      ...headers,
     },
     body: JSON.stringify({ jsonrpc: "2.0", id, method, params }),
   });
@@ -75,7 +81,70 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     const text = await res.text();
     expect(JSON.parse(text).result.tools).toHaveLength(15);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(9_200);
+    // Measured 15,065 bytes after adding outputSchemas (6 tools), full
+    // read-only annotations, and batch `queries`; 16,000 leaves headroom for
+    // enum/description growth. Re-measure tools/list before raising again.
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(16_000);
+  });
+
+  it("annotates every tool read-only/idempotent/closed-world and declares outputSchemas on main tools", async () => {
+    const res = await POST(rpc("tools/list", {}, 3));
+    const json = (await res.json()) as {
+      result?: {
+        tools?: {
+          name: string;
+          annotations?: Record<string, unknown>;
+          outputSchema?: { type?: string };
+          inputSchema?: { properties?: Record<string, { enum?: string[] }> };
+        }[];
+      };
+    };
+    const tools = json.result?.tools ?? [];
+    expect(tools).toHaveLength(15);
+    for (const tool of tools) {
+      expect(tool.annotations).toEqual({
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      });
+    }
+    const withSchema = tools.filter((t) => t.outputSchema).map((t) => t.name);
+    expect(withSchema).toEqual([
+      "search_resources",
+      "get_resource",
+      "compare_resources",
+      "check_compatibility",
+      "resolve_entity",
+      "audit_project_manifest",
+    ]);
+    for (const tool of tools) {
+      if (tool.outputSchema) expect(tool.outputSchema.type).toBe("object");
+    }
+    const audit = tools.find((t) => t.name === "audit_project_manifest");
+    expect(audit?.inputSchema?.properties?.["ecosystem"]?.enum).toEqual([
+      "npm",
+      "pypi",
+      "cargo",
+      "golang",
+      "ruby",
+      "maven",
+      "unknown",
+    ]);
+  });
+
+  it("runs grouped multi-query search in one call", async () => {
+    const payload = (await callTool("search_resources", {
+      queries: ["react", "postgresql"],
+      limit: 2,
+    })) as {
+      results?: { query?: string; items?: { id: string }[]; meta?: { total: number } }[];
+    };
+    expect(payload.results).toHaveLength(2);
+    expect(payload.results?.[0]?.query).toBe("react");
+    expect(payload.results?.[0]?.items).toHaveLength(2);
+    expect(payload.results?.[1]?.query).toBe("postgresql");
+    expect((payload.results?.[1]?.items ?? []).length).toBeGreaterThan(0);
   });
 
   it("enforces max_tokens and recovers from unknown projection fields", async () => {
@@ -148,5 +217,109 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     };
     expect(skillJson.result?.contents?.[0]?.mimeType).toBe("text/markdown");
     expect(skillJson.result?.contents?.[0]?.text).toContain("ToolChain");
+  });
+});
+
+describe("HTTP rate limiter", () => {
+  function requestWith(headers: Record<string, string>): Request {
+    return new Request("https://toolchain.run/api/mcp", { method: "POST", headers });
+  }
+
+  it("allows requests under the limit and blocks over it per key", () => {
+    let current = 0;
+    const limiter = createRateLimiter({ limitPerMin: 2, now: () => current });
+    expect(limiter.tryAcquire("1.2.3.4")).toEqual({ allowed: true, retryAfterMs: 0 });
+    expect(limiter.tryAcquire("1.2.3.4").allowed).toBe(true);
+    const blocked = limiter.tryAcquire("1.2.3.4");
+    expect(blocked.allowed).toBe(false);
+    expect(blocked.retryAfterMs).toBe(60_000);
+    // A different key has its own bucket.
+    expect(limiter.tryAcquire("5.6.7.8").allowed).toBe(true);
+    // The window slides: hits older than windowMs no longer count.
+    current = 60_001;
+    expect(limiter.tryAcquire("1.2.3.4").allowed).toBe(true);
+  });
+
+  it("0 disables the limiter", () => {
+    const limiter = createRateLimiter({ limitPerMin: 0 });
+    for (let i = 0; i < 5; i += 1) expect(limiter.tryAcquire("1.2.3.4").allowed).toBe(true);
+  });
+
+  it("parses TOOLCHAIN_RATE_LIMIT_PER_MIN with a 120 default", () => {
+    expect(rateLimitPerMinFromEnv({})).toBe(120);
+    expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: "0" })).toBe(0);
+    expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: "5" })).toBe(5);
+    expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: "bogus" })).toBe(120);
+    expect(rateLimitPerMinFromEnv({ TOOLCHAIN_RATE_LIMIT_PER_MIN: "-1" })).toBe(120);
+  });
+
+  it("keys by first x-forwarded-for hop, then cf-connecting-ip, then unknown", () => {
+    expect(
+      getClientIp(
+        requestWith({ "x-forwarded-for": "1.2.3.4, 10.0.0.1", "cf-connecting-ip": "9.9.9.9" }),
+      ),
+    ).toBe("1.2.3.4");
+    expect(getClientIp(requestWith({ "cf-connecting-ip": "9.9.9.9" }))).toBe("9.9.9.9");
+    expect(getClientIp(requestWith({}))).toBe("unknown");
+    expect(getClientIp(requestWith({ "x-forwarded-for": "  ,  " }))).toBe("unknown");
+  });
+
+  it("ignores spoofed later x-forwarded-for hops when bucketing", () => {
+    const limiter = createRateLimiter({ limitPerMin: 1 });
+    const first = getClientIp(requestWith({ "x-forwarded-for": "1.1.1.1, 2.2.2.2" }));
+    const spoofedSuffix = getClientIp(requestWith({ "x-forwarded-for": "1.1.1.1, 3.3.3.3" }));
+    const otherClient = getClientIp(requestWith({ "x-forwarded-for": "4.4.4.4, 2.2.2.2" }));
+    expect(limiter.tryAcquire(first).allowed).toBe(true);
+    expect(limiter.tryAcquire(spoofedSuffix).allowed).toBe(false);
+    expect(limiter.tryAcquire(otherClient).allowed).toBe(true);
+  });
+
+  it.skipIf(!hasCatalog)("passes POST through when under the limit", async () => {
+    const limiter = createRateLimiter({ limitPerMin: 5 });
+    const res = await POST(rpc("tools/list", {}, 21), limiter);
+    expect(res.status).toBe(200);
+  });
+
+  it("returns 429 with a JSON-RPC error body over the limit", async () => {
+    const limiter = createRateLimiter({ limitPerMin: 1 });
+    expect(limiter.tryAcquire("203.0.113.7").allowed).toBe(true);
+    const res = await POST(
+      rpc("tools/list", {}, 99, { "x-forwarded-for": "203.0.113.7, 10.0.0.1" }),
+      limiter,
+    );
+    expect(res.status).toBe(429);
+    expect(Number(res.headers.get("Retry-After"))).toBeGreaterThanOrEqual(1);
+    const body = (await res.json()) as {
+      jsonrpc: string;
+      id: unknown;
+      error: { code: number; message: string };
+    };
+    expect(body.jsonrpc).toBe("2.0");
+    expect(body.id).toBe(99);
+    expect(body.error.code).toBe(-32029);
+    expect(body.error.message).toContain("rate limit");
+  });
+
+  it("falls back to the shared unknown bucket when no IP headers are present", async () => {
+    const limiter = createRateLimiter({ limitPerMin: 1 });
+    expect(limiter.tryAcquire("unknown").allowed).toBe(true);
+    const res = await POST(rpc("tools/list", {}, 7), limiter);
+    expect(res.status).toBe(429);
+    const body = (await res.json()) as { id: unknown };
+    expect(body.id).toBe(7);
+  });
+
+  it("uses a null JSON-RPC id when the blocked body has no usable id", async () => {
+    const limiter = createRateLimiter({ limitPerMin: 1 });
+    limiter.tryAcquire("unknown");
+    const request = new Request("https://toolchain.run/api/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "not json",
+    });
+    const res = await POST(request, limiter);
+    expect(res.status).toBe(429);
+    const body = (await res.json()) as { id: unknown };
+    expect(body.id).toBeNull();
   });
 });
