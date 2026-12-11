@@ -308,16 +308,31 @@ export async function POST(
   request: Request,
   limiter: RateLimiter = defaultRateLimiter,
 ): Promise<Response> {
-  const decision = limiter.tryAcquire(getClientIp(request));
-  if (!decision.allowed) return rateLimitedResponse(request, decision.retryAfterMs);
-  const transport = new WebStandardStreamableHTTPServerTransport({
-    enableJsonResponse: true,
-  });
-  const server = buildHttpMcpServer();
-  await server.connect(transport);
   try {
-    return await transport.handleRequest(request);
-  } finally {
-    await server.close();
+    const decision = limiter.tryAcquire(getClientIp(request));
+    if (!decision.allowed) return rateLimitedResponse(request, decision.retryAfterMs);
+    const transport = new WebStandardStreamableHTTPServerTransport({
+      enableJsonResponse: true,
+    });
+    const server = buildHttpMcpServer();
+    await server.connect(transport);
+    try {
+      return await transport.handleRequest(request);
+    } finally {
+      await server.close();
+    }
+  } catch (error) {
+    // Vercel surfaces unhandled handler throws as a plain-text 500 that MCP
+    // clients cannot parse; log the cause and answer with JSON-RPC instead.
+    console.error("[mcp] POST handler failed:", error);
+    const detail = error instanceof Error ? error.message : "unknown_error";
+    return new Response(
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32603, message: `Internal error: ${detail}` },
+      }),
+      { status: 500, headers: { "Content-Type": "application/json" } },
+    );
   }
 }
