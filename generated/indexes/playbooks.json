@@ -1739,6 +1739,142 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "mainframe-legacy-data-migration",
+    "title": "Migrating Mainframe and Legacy Data Estates",
+    "domain": "data-architecture",
+    "summary": "Move workloads off COBOL/Db2/Oracle estates incrementally: CDC replication first, API wraps around stored procedures, strangler migrations per application, licensing gates throughout.",
+    "symptoms": [
+      "Business rules live in COBOL copybooks and Db2 stored procedures nobody dares edit.",
+      "A license audit finds unbudgeted cores on Oracle or Db2.",
+      "New features require mainframe change windows measured in months.",
+      "Data copies for reporting are nightly file drops that silently skew."
+    ],
+    "pitfalls": [
+      {
+        "title": "Boil the ocean migration",
+        "detail": "Rewriting decades of COBOL business rules in one program fails on undocumented edge cases. Migrate per application bounded by API contracts."
+      },
+      {
+        "title": "Ignoring license metrics",
+        "detail": "Oracle/Db2/SAP licensing counts cores, users, and named environments in punitive ways. Virtualization and cloud moves can trigger true-ups; get terms in writing first."
+      },
+      {
+        "title": "Nightly extracts as integration",
+        "detail": "Batch file drops create day-old truth and silent schema drift. CDC (change data capture) gives incremental, observable replication."
+      },
+      {
+        "title": "Stored procedures as the API",
+        "detail": "Lifting-and-shifting PL/SQL or COBOL logic into the new database preserves the coupling. Wrap first, reimplement behind the wrap, then retire."
+      }
+    ],
+    "recommended_patterns": [
+      "Inventory applications, data flows, licenses, and batch schedules before choosing targets.",
+      "Replicate with CDC into PostgreSQL/warehouse read models; new consumers read the replicas.",
+      "Wrap legacy transactions behind versioned APIs; reimplement inside the wrap per bounded context.",
+      "Decommission engines only after parallel-run reconciliation passes."
+    ],
+    "related_resource_ids": [
+      "tech:cobol",
+      "tech:db2",
+      "tech:oracle",
+      "tech:mssql",
+      "tech:sap-hana",
+      "tech:teradata",
+      "tech:postgresql",
+      "tech:kafka"
+    ],
+    "verification_checklist": [
+      "Application and license inventory signed off by finance and engineering.",
+      "CDC lag and reconciliation checks alert on divergence.",
+      "Parallel-run period shows identical outputs for migrated transactions.",
+      "Rollback path tested before each engine decommission step."
+    ],
+    "sources": [
+      {
+        "label": "IBM Db2 documentation",
+        "url": "https://www.ibm.com/docs/en/db2"
+      },
+      {
+        "label": "Oracle Database documentation",
+        "url": "https://docs.oracle.com/en/database/"
+      },
+      {
+        "label": "Debezium connector documentation (CDC)",
+        "url": "https://debezium.io/documentation/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Migrating Mainframe and Legacy Data Estates\n\n## Inventory licenses like architecture\n\nEstate maps usually miss licensing topology: core factors, named users, virtualization rules, and cloud restrictions differ per vendor. Discover them with finance before any technical plan — an Oracle migration that technically succeeds can still fail the audit.\n\n## Replicate before you rewrite\n\nChange data capture from Db2/Oracle/SQL Server into PostgreSQL or lakehouse targets gives new workloads fresh data while the estate still runs the business. Reconciliation jobs compare row counts and checksums continuously; divergence pages a human, not a quarterly surprise.\n\n## Wrap transactions, then reimplement\n\nLegacy stored procedures and COBOL paragraphs encode decades of edge cases. Put versioned APIs in front, characterize behavior with golden tests, reimplement inside the wrap per bounded context, and only then retire code. Strangler pace is set by reconciliation confidence, not enthusiasm.\n\n## Parallel-run everything that matters\n\nMigrated flows run on both stacks for a business cycle (month-end close is the real test). Decommission steps keep rollback paths until outputs match financially, not just structurally.\n\n## Review questions\n\n- Do we know our license exposure per engine, today, in writing?\n- Which transactions reconcile automatically, and which rely on hope?\n- What is the rollback for the next decommission step?\n- Which copybooks/procedures have no tests and no owner?",
+    "path": "knowledge/problems/mainframe-legacy-data-migration.md",
+    "resolved_resources": [
+      {
+        "id": "tech:cobol",
+        "name": "COBOL",
+        "kind": "language",
+        "summary": "Business-oriented procedural language for high-volume data processing, transaction systems, and long-lived enterprise applications.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:db2",
+        "name": "IBM Db2",
+        "kind": "database_engine",
+        "summary": "IBM enterprise relational database providing SQL, ACID transactions, and mixed transactional and analytical workloads on Db2 editions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:oracle",
+        "name": "Oracle Database",
+        "kind": "database_engine",
+        "summary": "Oracle enterprise relational database providing SQL and PL/SQL, RAC clustering, and ACID transactions for large transactional systems.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:mssql",
+        "name": "Microsoft SQL Server",
+        "kind": "database_engine",
+        "summary": "Microsoft relational database engine providing T-SQL, ACID transactions, and enterprise OLTP features on Windows, Linux, and containers.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sap-hana",
+        "name": "SAP HANA",
+        "kind": "database_engine",
+        "summary": "SAP in-memory relational database combining row and column storage, SQL execution, and ACID transactions for SAP and analytic workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:teradata",
+        "name": "Teradata",
+        "kind": "database_engine",
+        "summary": "Teradata enterprise analytical database providing massively parallel SQL, columnar storage, and ACID transactions for warehouse workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:postgresql",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:kafka",
+        "name": "Apache Kafka",
+        "kind": "framework",
+        "summary": "Distributed event-streaming platform organizing durable, partitioned, replicated log records into topics consumed by stream processors and services at scale.",
+        "icon_url": "https://media.brand.dev/297d6f58-b672-4e92-bf06-fbc7a2c11e13.png",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "mcp-context-budget",
     "title": "MCP Tool Surfaces That Fit a Context Window",
     "domain": "agent-engineering",
@@ -2197,6 +2333,160 @@
         "kind": "cloud_service",
         "summary": "Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration.",
         "icon_url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+        "icon_mode": "opaque"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "rust-web-services",
+    "title": "Rust Web Services in Production",
+    "domain": "backend-engineering",
+    "summary": "Choose Axum, Actix Web, Warp, Tide, Salvo, Rocket, Poem, or Loco by ecosystem fit; pair with SQLx/Diesel data access and cargo-nextest/clippy gates for memory-safe services.",
+    "symptoms": [
+      "The team picks a framework by benchmark post and fights its middleware model for a year.",
+      "Async runtime choices (Tokio variants, blocking pools) create mystery latency.",
+      "ORM macros hide SQL until production query plans disappoint.",
+      "Clippy warnings are ignored until a soundness lint matters."
+    ],
+    "pitfalls": [
+      {
+        "title": "Benchmark-driven selection",
+        "detail": "Hello-world throughput ignores middleware, observability, and error-model fit. Prototype your auth, validation, and tracing paths in the top two candidates."
+      },
+      {
+        "title": "Blocking I/O on async threads",
+        "detail": "Synchronous drivers and CPU-heavy parsing starve the Tokio runtime. Use spawn_blocking deliberately and measure thread saturation."
+      },
+      {
+        "title": "Macro-magic data layers",
+        "detail": "Compile-checked SQL (SQLx) or explicit Diesel queries keep query plans reviewable; ORM convenience hides N+1s until scale finds them."
+      },
+      {
+        "title": "Warnings as noise",
+        "detail": "Rust's value is compile-time guarantees. Clippy at -D warnings in CI keeps them; locally relaxed lints become production surprises."
+      }
+    ],
+    "recommended_patterns": [
+      "Default to Axum on Tokio for new services; choose Actix/Warp/Salvo when their ecosystems fit better.",
+      "Use SQLx for compile-checked SQL on hot paths; Diesel where its ORM model pays off.",
+      "Gate merges on clippy -D warnings, cargo-nextest, and formatting.",
+      "Instrument with OpenTelemetry from day one; async stacks hide latency in task queues."
+    ],
+    "related_resource_ids": [
+      "tech:axum",
+      "tech:actix-web",
+      "tech:warp-rs",
+      "tech:tide",
+      "tech:salvo",
+      "tech:loco",
+      "tech:sqlx",
+      "tech:diesel",
+      "tech:clippy",
+      "tech:rust"
+    ],
+    "verification_checklist": [
+      "Prototype covers auth, validation, tracing, and error mapping in the chosen framework.",
+      "CI runs clippy -D warnings, nextest, and fmt checks.",
+      "Load test shows no thread starvation under mixed blocking workloads.",
+      "Query plans reviewed for hot-path SQL."
+    ],
+    "sources": [
+      {
+        "label": "Axum documentation",
+        "url": "https://docs.rs/axum"
+      },
+      {
+        "label": "SQLx documentation",
+        "url": "https://docs.rs/sqlx"
+      },
+      {
+        "label": "Tokio documentation",
+        "url": "https://tokio.rs/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Rust Web Services in Production\n\n## Framework follows ecosystem\n\nAxum (Tokio-native, extractors, Tower middleware) is the default for new work. Actix Web brings its actor model and maturity; Warp/Tide/Salvo offer composable filter/service styles; Rocket prioritizes batteries-included ergonomics; Loco plays the Rails role for Rust. Prototype the cross-cutting concerns — auth, validation, error shapes, tracing — in the finalists; that is where frameworks actually differ.\n\n## Respect the runtime\n\nTokio executors starve quietly when blocking calls squat threads. File I/O, synchronous DB drivers, and CPU-heavy parsing belong on blocking pools with measured saturation. The symptom is p99 latency that load tests reproduce and profile counters explain.\n\n## Keep SQL visible\n\nSQLx checks queries against a real database at compile time; Diesel models tables explicitly. Either beats macro-ORM magic for hot paths, because the query plan you reviewed is the query plan you ship.\n\n## Let the compiler keep its promises\n\nMemory safety only pays if CI enforces the lints that preserve it. Clippy denied warnings, nextest in CI, and formatted code are the maintenance budget that keeps Rust's guarantees compounding instead of rotting.\n\n## Review questions\n\n- Did the prototype cover auth and tracing, or only a hello-world route?\n- Where do blocking calls run, and what saturates first?\n- Can we EXPLAIN the ten hottest queries from the codebase alone?\n- Are clippy warnings errors in CI today?",
+    "path": "knowledge/problems/rust-web-services.md",
+    "resolved_resources": [
+      {
+        "id": "tech:axum",
+        "name": "Axum",
+        "kind": "framework",
+        "summary": "Rust web application framework built on Tokio and Tower that brings ergonomic routing, extractors, and composable middleware to HTTP services.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:actix-web",
+        "name": "Actix Web",
+        "kind": "framework",
+        "summary": "Actix Web is a fast Rust web framework built on Actix actors and Tokio that provides extractors, middleware, and high-throughput HTTP and WebSocket services.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:warp-rs",
+        "name": "Warp (Rust)",
+        "kind": "framework",
+        "summary": "Composable Rust HTTP framework built on Hyper and Tokio filters for routing, extracting, replying, and combining web-service concerns with type-level composition.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:tide",
+        "name": "Tide (Rust)",
+        "kind": "framework",
+        "summary": "Minimal Rust web framework on async-std providing Express-like routing, middleware, sessions, and request handling for small HTTP services and APIs.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:salvo",
+        "name": "Salvo (Rust)",
+        "kind": "framework",
+        "summary": "Rust web framework built on Hyper providing routing, unified handler middleware, OpenAPI support, HTTP/2 and HTTP/3, and built-in TLS helpers for HTTP services.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:loco",
+        "name": "Loco (Rust)",
+        "kind": "framework",
+        "summary": "Rust full-stack web framework inspired by Rails, built on Axum and SeaORM, providing controllers, models, jobs, mailers, generators, and CLI scaffolding.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sqlx",
+        "name": "SQLx",
+        "kind": "library",
+        "summary": "Rust SQL toolkit providing compile-time checked queries, async connections, and typed rows for PostgreSQL, MySQL, and SQLite.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:diesel",
+        "name": "Diesel",
+        "kind": "library",
+        "summary": "Type-safe Rust ORM and query builder providing schema-defined tables, DSL queries, migrations, and connection pooling.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:clippy",
+        "name": "Clippy",
+        "kind": "developer_tool",
+        "summary": "Rust's official linter (Clippy) that catches idiomatic mistakes, perf issues, and style problems beyond rustc warnings, with machine-applicable fix suggestions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:rust",
+        "name": "Rust",
+        "kind": "language",
+        "summary": "Compiled systems programming language enforcing compile-time memory safety and thread safety via ownership and borrowing without a garbage collector.",
+        "icon_url": "https://media.brand.dev/86035ec8-33d0-4d4a-bdb4-a767f9f63072.png",
         "icon_mode": "opaque"
       }
     ]

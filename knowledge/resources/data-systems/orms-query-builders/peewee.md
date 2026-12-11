@@ -1,0 +1,125 @@
+---
+schema_version: "2.0.0"
+id: tech:peewee
+record_revision: 1
+kind: library
+name: "Peewee"
+aliases: []
+summary: "Small Python ORM providing models, query builder, and migrations support over SQLite, PostgreSQL, and MySQL with minimal dependencies."
+primary_category: data-systems
+subcategory: orms-query-builders
+tags: ["python", "orm", "sql", "open-source", "embedded"]
+maintainer:
+  name: "Charles Leifer"
+  type: individual
+  url: "https://github.com/coleifer"
+external_ids:
+  github_repo: coleifer/peewee
+links:
+  official_site: "https://peewee.readthedocs.io/"
+  documentation: "https://peewee.readthedocs.io/en/latest/"
+  repository: "https://github.com/coleifer/peewee"
+license:
+  spdx: "MIT"
+  status: verified
+  evidence_ids: ["ev-001"]
+pricing:
+  model: open_source_free
+  summary: "Peewee is MIT-licensed open source; databases and hosting for applications using it are operated separately."
+  status: verified
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows"]
+languages: ["Python"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: partially_verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "Python services and scripts needing a small ORM with explicit models and a fluent query API on SQLite, PostgreSQL, or MySQL.", evidence_ids: ["ev-002"]}
+    - {statement: "Small applications and prototypes where SQLAlchemy ceremony is unnecessary but raw SQL strings are error-prone.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You need a full enterprise ORM ecosystem, declarative migrations at scale, or non-Python language support.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Peewee is a single-file-friendly ORM, at the cost of a smaller ecosystem and manual schema evolution discipline.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:sqlalchemy, relation: alternative_to, status: conditional, conditions: "Both map Python objects to SQL databases; Peewee is a compact model-centric ORM while SQLAlchemy provides Core and ORM layers at larger scale.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:sqlite, relation: works_with, status: conditional, conditions: "Peewee commonly runs on embedded SQLite for scripts and small services while also supporting PostgreSQL and MySQL.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: local_code
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Peewee runs in-process; keep database credentials in environment configuration and bind parameters through the query API."
+lock_in:
+  level: low
+  notes: "MIT-licensed small library with explicit model classes; queries are portable between supported SQL backends."
+evidence:
+  - {id: ev-001, claim: "Peewee GitHub repository publishes Peewee under the MIT License.", source_url: https://github.com/coleifer/peewee, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Peewee documentation covers models, queries, transactions, and schema migrations (playhouse).", source_url: https://peewee.readthedocs.io/en/latest/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Exact Peewee playhouse extension availability and version upgrade guidance were not verified in this record."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "peewee"
+  install_command: "pip install peewee"
+  module_formats: ["python package"]
+---
+
+# Peewee
+
+## Overview
+Peewee is a small Python ORM with model classes, relations, and a chainable query builder over SQLite, PostgreSQL, and MySQL. It aims to stay out of the way for small services while keeping SQL generation and parameter binding explicit.
+
+## When to use
+- Python services and scripts needing a small ORM with explicit models and a fluent query API on SQLite, PostgreSQL, or MySQL.
+- Small applications and prototypes where SQLAlchemy ceremony is unnecessary but raw SQL strings are error-prone.
+
+## When to avoid
+- You need a full enterprise ORM ecosystem, declarative migrations at scale, or non-Python language support.
+
+## Installation and setup
+```bash
+pip install peewee
+```
+
+## Configuration and usage
+```python
+from peewee import Model, CharField, DecimalField, SqliteDatabase
+
+db = SqliteDatabase('app.db')
+class Order(Model):
+    status = CharField()
+    amount = DecimalField()
+    class Meta:
+        database = db
+```
+
+## Limitations and trade-offs
+- Peewee is a single-file-friendly ORM, at the cost of a smaller ecosystem and manual schema evolution discipline.
+- Peewee migrations live in playhouse helpers rather than a central migration framework; plan schema evolution explicitly for growing systems.
+
+## Security and trust
+- Peewee runs in-process; keep database credentials in environment configuration and bind parameters through the query API.
+- Run indexed content and local data files as trusted local data; apply the same input validation as any in-process library code.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Official product page | Official source | 2026-12-11 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Exact Peewee playhouse extension availability and version upgrade guidance were not verified in this record.

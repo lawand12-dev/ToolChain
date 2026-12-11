@@ -868,6 +868,227 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "enterprise-mcp-server-fleet",
+    "title": "Enterprise MCP Server Fleet",
+    "collection_type": "use_case",
+    "summary": "Official enterprise MCP servers for agents: Oracle, Snowflake, Databricks, Datadog, Figma, Vercel, Google Workspace, HubSpot, Shopify, Slack, Salesforce, Airtable, Intercom, and Asana.",
+    "problem_statement": "Agents need governed access to enterprise systems; each vendor exposes different auth, permission, and mutation semantics through MCP, and unmanaged servers become shadow integrations.",
+    "architecture_notes": "Prefer vendor-hosted remote MCP servers (streamable HTTP + OAuth) so permissions stay in the source system; scope tokens per user/team, disable mutation tools by default, and audit every tool call server-side. Self-host only where data-residency requires it.",
+    "setup_order": [
+      "Inventory systems agents may touch and classify read vs mutate tools per server.",
+      "Connect hosted servers with per-user OAuth; never share service credentials with agents.",
+      "Disable or gate mutating tools behind human approval for production data.",
+      "Centralize MCP config and audit logs; review permission scopes quarterly."
+    ],
+    "tradeoffs": [
+      "Hosted MCPs inherit vendor availability and pricing; self-hosting trades ops work for control.",
+      "Permission-forwarding servers are safer but noisier to debug than omnipotent service tokens."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "mcp:oracle-mcp",
+        "role": "Official Oracle database/agent MCP access (verified)."
+      },
+      {
+        "id": "mcp:snowflake-mcp",
+        "role": "Official Snowflake managed MCP for Cortex tools and SQL."
+      },
+      {
+        "id": "mcp:databricks-mcp",
+        "role": "Official Databricks managed MCP servers for data estate access."
+      },
+      {
+        "id": "mcp:datadog-mcp",
+        "role": "Official Datadog hosted MCP forwarding caller permissions."
+      },
+      {
+        "id": "mcp:figma-mcp",
+        "role": "Official Figma MCP server for design-to-code context."
+      },
+      {
+        "id": "mcp:vercel-mcp",
+        "role": "Official Vercel MCP server for deployment platform access."
+      },
+      {
+        "id": "mcp:google-workspace-mcp",
+        "role": "Official Google Workspace MCP servers for productivity data."
+      },
+      {
+        "id": "mcp:hubspot-mcp",
+        "role": "Official HubSpot CRM/developer MCP servers."
+      },
+      {
+        "id": "mcp:shopify-mcp",
+        "role": "Official Shopify.dev MCP server for commerce context."
+      },
+      {
+        "id": "mcp:slack-mcp",
+        "role": "Official hosted Slack MCP server for workspace messaging."
+      },
+      {
+        "id": "mcp:salesforce-mcp",
+        "role": "Official Salesforce hosted MCP servers for CRM data."
+      },
+      {
+        "id": "mcp:airtable-mcp",
+        "role": "Official Airtable MCP server mirroring user permissions."
+      },
+      {
+        "id": "mcp:intercom-mcp",
+        "role": "Official Intercom MCP server for support conversations."
+      },
+      {
+        "id": "mcp:asana-mcp",
+        "role": "Official Asana MCP server for Work Graph access."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "mcp:oracle-mcp",
+        "role": "Official Oracle database/agent MCP access (verified).",
+        "name": "Oracle MCP Server",
+        "kind": "mcp_server",
+        "summary": "Oracle's official managed MCP server that gives MCP-compatible AI agents secure, standardised access to Oracle AI Database tools and features.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/oracle-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:snowflake-mcp",
+        "role": "Official Snowflake managed MCP for Cortex tools and SQL.",
+        "name": "Snowflake MCP Server",
+        "kind": "mcp_server",
+        "summary": "Snowflake's official managed MCP server that lets AI agents securely query Snowflake accounts and invoke configured Cortex tools through MCP.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/snowflake-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:databricks-mcp",
+        "role": "Official Databricks managed MCP servers for data estate access.",
+        "name": "Databricks MCP Server",
+        "kind": "mcp_server",
+        "summary": "Databricks' official managed MCP servers that let AI agents securely connect to Unity Catalog data, Databricks tools, and external APIs over MCP.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/databricks-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:datadog-mcp",
+        "role": "Official Datadog hosted MCP forwarding caller permissions.",
+        "name": "Datadog MCP Server",
+        "kind": "mcp_server",
+        "summary": "Datadog's official remote MCP server that gives MCP-compatible AI agents structured access to observability data across Datadog products.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/datadog-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:figma-mcp",
+        "role": "Official Figma MCP server for design-to-code context.",
+        "name": "Figma MCP Server",
+        "kind": "mcp_server",
+        "summary": "Figma's official MCP server with a hosted remote endpoint and a desktop variant, giving coding agents design context and optional canvas write tools.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/figma-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:vercel-mcp",
+        "role": "Official Vercel MCP server for deployment platform access.",
+        "name": "Vercel MCP Server",
+        "kind": "mcp_server",
+        "summary": "Vercel's official hosted MCP server connecting AI assistants to Vercel projects for deployment, log, project, and analytics queries via MCP clients.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/vercel-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:google-workspace-mcp",
+        "role": "Official Google Workspace MCP servers for productivity data.",
+        "name": "Google Workspace MCP Servers",
+        "kind": "mcp_server",
+        "summary": "Google's official hosted MCP servers for Workspace services such as Gmail, Drive, Calendar, and Docs, exposed as remote endpoints with per-service tool references.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/google-workspace-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:hubspot-mcp",
+        "role": "Official HubSpot CRM/developer MCP servers.",
+        "name": "HubSpot MCP Server",
+        "kind": "mcp_server",
+        "summary": "HubSpot's official remote MCP server that lets MCP-compatible agents read and write authorized HubSpot CRM records such as contacts, companies, and deals.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/hubspot-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:shopify-mcp",
+        "role": "Official Shopify.dev MCP server for commerce context.",
+        "name": "Shopify Dev MCP Server",
+        "kind": "mcp_server",
+        "summary": "Shopify's official local Dev MCP server giving coding agents Shopify documentation, API schemas, and GraphQL validation tools with no store authentication required.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/shopify-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:slack-mcp",
+        "role": "Official hosted Slack MCP server for workspace messaging.",
+        "name": "Slack MCP Server",
+        "kind": "mcp_server",
+        "summary": "Slack's hosted MCP server over Streamable HTTP letting agents search Slack content and send messages after admin approval and OAuth consent.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/slack-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:salesforce-mcp",
+        "role": "Official Salesforce hosted MCP servers for CRM data.",
+        "name": "Salesforce MCP Server",
+        "kind": "mcp_server",
+        "summary": "Salesforce's official hosted MCP servers that let MCP-compatible clients access authorized Salesforce org data and automation through governed per-user OAuth.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/salesforce-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:airtable-mcp",
+        "role": "Official Airtable MCP server mirroring user permissions.",
+        "name": "Airtable MCP Server",
+        "kind": "mcp_server",
+        "summary": "Airtable's official MCP server that lets MCP-compatible AI tools read and write Airtable bases and records with the user's permissions.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/airtable-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:intercom-mcp",
+        "role": "Official Intercom MCP server for support conversations.",
+        "name": "Intercom MCP Server",
+        "kind": "mcp_server",
+        "summary": "Intercom's official remote MCP server that lets AI tools securely access conversations, contacts, companies, and Help Center articles.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/intercom-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:asana-mcp",
+        "role": "Official Asana MCP server for Work Graph access.",
+        "name": "Asana MCP Server",
+        "kind": "mcp_server",
+        "summary": "Asana's official MCP V2 server that lets MCP-compatible clients access the Asana Work Graph, including tasks and projects, over Streamable HTTP.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/asana-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "game-and-realtime-stack",
     "title": "Game and Realtime Interaction Stack",
     "collection_type": "use_case",
@@ -1410,6 +1631,143 @@
         "summary": "In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage.",
         "path": "knowledge/resources/data-systems/nosql-databases/duckdb.md",
         "icon_url": "https://media.brand.dev/f9cbb59e-f4e9-47aa-9ac0-187b3800b6b1.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "legacy-database-estate-stack",
+    "title": "Legacy Database Estate Stack",
+    "collection_type": "use_case",
+    "summary": "Operating and migrating legacy database estates: Oracle, Db2, SQL Server, SAP HANA, and Teradata alongside Percona MySQL and Firebird, with migration paths to PostgreSQL.",
+    "problem_statement": "Enterprises run revenue-critical workloads on Oracle, Db2, SQL Server, SAP HANA, and Teradata with licensing, skills, and mainframe-adjacent constraints that make rip-and-replace fantasy.",
+    "architecture_notes": "Keep licensing and support boundaries explicit per engine; replicate change data capture into PostgreSQL/warehouse targets incrementally; wrap legacy stored procedures behind APIs before rewriting; modernize drivers and connection pooling before schema work.",
+    "setup_order": [
+      "Inventory engines, versions, licensing metrics, and dependent applications.",
+      "Stabilize drivers, pooling, and observability on the legacy engines first.",
+      "Replicate read models to PostgreSQL or a warehouse via CDC for new workloads.",
+      "Migrate schemas app-by-app behind API contracts; decommission only with rollback paths."
+    ],
+    "tradeoffs": [
+      "Legacy engines carry unmatched maturity and vendor support at premium license and skills cost.",
+      "CDC-first migration keeps the old estate livable while new systems grow beside it."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:oracle",
+        "role": "Flagship enterprise relational database in long-lived estates."
+      },
+      {
+        "id": "tech:db2",
+        "role": "IBM relational database tied to mainframe and enterprise estates."
+      },
+      {
+        "id": "tech:mssql",
+        "role": "Microsoft SQL Server in Windows/.NET enterprise applications."
+      },
+      {
+        "id": "tech:sap-hana",
+        "role": "In-memory SAP platform database for ERP workloads."
+      },
+      {
+        "id": "tech:teradata",
+        "role": "Analytical MPP warehouse in large enterprise data estates."
+      },
+      {
+        "id": "tech:percona",
+        "role": "Community MySQL-compatible server with enterprise tooling."
+      },
+      {
+        "id": "tech:firebird",
+        "role": "Open-source relational database in long-tail business applications."
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Migration target and modern default for replicated workloads."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:oracle",
+        "role": "Flagship enterprise relational database in long-lived estates.",
+        "name": "Oracle Database",
+        "kind": "database_engine",
+        "summary": "Oracle enterprise relational database providing SQL and PL/SQL, RAC clustering, and ACID transactions for large transactional systems.",
+        "path": "knowledge/resources/data-systems/relational-databases/oracle.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:db2",
+        "role": "IBM relational database tied to mainframe and enterprise estates.",
+        "name": "IBM Db2",
+        "kind": "database_engine",
+        "summary": "IBM enterprise relational database providing SQL, ACID transactions, and mixed transactional and analytical workloads on Db2 editions.",
+        "path": "knowledge/resources/data-systems/relational-databases/db2.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:mssql",
+        "role": "Microsoft SQL Server in Windows/.NET enterprise applications.",
+        "name": "Microsoft SQL Server",
+        "kind": "database_engine",
+        "summary": "Microsoft relational database engine providing T-SQL, ACID transactions, and enterprise OLTP features on Windows, Linux, and containers.",
+        "path": "knowledge/resources/data-systems/relational-databases/mssql.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sap-hana",
+        "role": "In-memory SAP platform database for ERP workloads.",
+        "name": "SAP HANA",
+        "kind": "database_engine",
+        "summary": "SAP in-memory relational database combining row and column storage, SQL execution, and ACID transactions for SAP and analytic workloads.",
+        "path": "knowledge/resources/data-systems/relational-databases/sap-hana.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:teradata",
+        "role": "Analytical MPP warehouse in large enterprise data estates.",
+        "name": "Teradata",
+        "kind": "database_engine",
+        "summary": "Teradata enterprise analytical database providing massively parallel SQL, columnar storage, and ACID transactions for warehouse workloads.",
+        "path": "knowledge/resources/data-systems/relational-databases/teradata.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:percona",
+        "role": "Community MySQL-compatible server with enterprise tooling.",
+        "name": "Percona Server",
+        "kind": "database_engine",
+        "summary": "MySQL-compatible relational database server adding enhanced InnoDB performance, diagnostics, pluggable storage engines, and backup tooling.",
+        "path": "knowledge/resources/data-systems/relational-databases/percona.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:firebird",
+        "role": "Open-source relational database in long-tail business applications.",
+        "name": "Firebird",
+        "kind": "database_engine",
+        "summary": "Embeddable and server relational database providing SQL, stored procedures, and triggers with a small footprint for desktop and service applications.",
+        "path": "knowledge/resources/data-systems/relational-databases/firebird.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Migration target and modern default for replicated workloads.",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
         "icon_mode": "dark"
       }
     ]

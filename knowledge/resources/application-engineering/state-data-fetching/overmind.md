@@ -1,0 +1,178 @@
+---
+schema_version: "2.0.0"
+id: "tech:overmind"
+record_revision: 1
+kind: "library"
+name: "Overmind"
+aliases: []
+summary: "TypeScript state management library for complex application state, modelling derived values and actions across React, Vue, Angular, and other frameworks."
+primary_category: "application-engineering"
+subcategory: "state-data-fetching"
+tags: ["typescript", "javascript", "state-management", "frontend", "open-source", "typed"]
+maintainer: {name: "Overmind contributors", type: "community", url: "https://overmindjs.org"}
+external_ids: {npm_package: "overmind", purl: "pkg:npm/overmind", github_repo: "overmindjs/overmind"}
+links: {official_site: "https://overmindjs.org", documentation: null, repository: "https://github.com/overmindjs/overmind", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "MIT-licensed open-source state library."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["browser"]
+languages: ["TypeScript", "JavaScript"]
+software_status:
+  state: "maintenance"
+  replaced_by: null
+  note: "Overmind is a mature, low-churn state library; check current release activity before standardizing new work on it."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You model complex TypeScript application state centrally with derived values, actions, and effects.", evidence_ids: ["ev-002"]}
+    - {statement: "Your app spans React, Vue, or Angular and wants one framework-agnostic state model.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your state is mainly server-state fetching and caching, which a data-fetching library handles directly.", evidence_ids: ["ev-002"]}
+    - {statement: "You want the largest current ecosystem and hiring pool; newer stores may be safer defaults.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Overmind gives explicit derived state and actions, traded against a smaller, maintenance-mode ecosystem.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:zustand", relation: "alternative_to", status: "conditional", conditions: "Zustand is a minimal React hook store; Overmind models broader framework-agnostic application state.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:redux", relation: "alternative_to", status: "conditional", conditions: "Redux uses a single store with reducers; Overmind uses classes of state, computed values, and actions.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: "Overmind runs in-process with no network I/O by itself: keep secrets out of persisted state, pin versions, and patch via npm audit."
+evidence:
+  - {id: "ev-001", claim: "The overmindjs/overmind repository distributes Overmind under the MIT License.", source_url: "https://github.com/overmindjs/overmind", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "The official Overmind site presents Overmind as a state management library for complex TypeScript applications.", source_url: "https://overmindjs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable overmind version was not pinned in this revision; check official Overmind releases."
+  - "Exact framework binding package versions were not pinned; check the binding you install."
+spec:
+  package_ecosystem: "npm"
+  package_name: "overmind"
+  install_command: "npm install overmind"
+  module_formats: ["esm"]
+  runtime_requirements: "TypeScript app; install framework bindings separately"
+  typescript_types: "bundled"
+---
+# Overmind
+
+## Overview
+Overmind is a TypeScript state management library.
+State is modelled in one place with actions mutating it.
+Derived values recompute from the state they read.
+Effects isolate side effects from pure state changes.
+Bindings connect the same store to React, Vue, or Angular.
+It targets complex apps more than tiny widget state.
+
+For evaluation, compare Overmind against the fit, licence, and platform conditions recorded in the frontmatter.
+Recorded platforms are ["browser"], with languages ["TypeScript", "JavaScript"].
+The decision usually turns on fit and operating cost rather than feature lists alone.
+
+## When to use
+- Complex app state needing derived values and explicit actions.
+- TypeScript teams wanting one central model across frameworks.
+- Apps where effects must be separated from state transitions.
+- Stores with nested entities, filters, and computed selectors.
+- See the fit evidence IDs in the frontmatter for the documented basis.
+
+- Recorded licence position: spdx: "MIT" (see the licence evidence in the frontmatter).
+- Platform fit: ["browser"] environments matching the languages listed above.
+
+## When to avoid
+- Server-state fetching and caching as the primary problem.
+- Single-component state that React hooks already cover.
+- Stacks standardizing on Redux Toolkit or Zustand conventions.
+- Products needing a large current middleware ecosystem.
+
+- Environments outside the recorded platforms need a different record or companion tooling.
+- Teams that cannot accept the unknowns listed at the end of this record should verify them first.
+
+## Installation and setup
+Install Overmind from npm:
+
+```bash
+npm install overmind
+```
+
+Pin the exact version you deploy and record it with your lockfile or deployment manifest.
+Verify downloads or packages come from the official source linked in the frontmatter.
+Test the pinned build in staging before promoting it to production.
+- Record the installation source and version in your project documentation.
+- Keep a clean-environment reinstall in your release checklist.
+
+## Configuration and usage
+Model state, a derived value, and an action:
+
+```typescript
+import { createOvermind } from "overmind";
+
+const overmind = createOvermind({
+  state: { count: 0 },
+  actions: {
+    increment({ state }: any) {
+      state.count++;
+    },
+  },
+});
+
+overmind.actions.increment();
+```
+Connect the store to your framework with its binding package.
+Keep side effects in effects instead of inside derived values.
+
+- Keep secrets and credentials out of examples copied into production configuration.
+- Re-test the pinned version after framework or runtime upgrades.
+- Document the local setup so a second operator can reproduce the build.
+Keep this example aligned with the pinned major documented in Version notes.
+
+## Limitations and trade-offs
+- Framework bindings are separate packages to pin and upgrade.
+- The ecosystem is smaller than Redux or Zustand ecosystems.
+- Central-model discipline takes team convention to sustain.
+- Upstream activity is low; verify support before new adoption.
+
+- Exact latest stable overmind version was not pinned in this revision; check official Overmind releases.
+- Exact framework binding package versions were not pinned; check the binding you install.
+
+## Security and trust
+- Overmind itself performs no network I/O in-process.
+- Never persist tokens or secrets into client state.
+- Validate external payloads before writing them into state.
+- Patch overmind and bindings via npm audit.
+
+- Review the evidence links in the frontmatter before trusting licence or pricing claims.
+- Re-check upstream advisories for the pinned version before each release.
+- Treat the unknowns below as open checks, not as confirmed negatives.
+
+## Version notes
+- Pin `overmind` together with the framework binding you install.
+- TypeScript majors can change inference around state and actions.
+- Exact latest-stable versions are not pinned where unverified; see Unknowns.
+- Check changelogs before moving TypeScript majors.
+
+- Review this record before the 180-day verification interval elapses.
+- Major migrations should be rehearsed on a copy of real configuration first.
+- Exact latest-stable versions are intentionally not invented where unverified.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Overmind is MIT-licensed in overmindjs/overmind. | https://github.com/overmindjs/overmind | 2026-12-11 |
+| `ev-002` | Overmind models complex TypeScript state with derived values and actions. | https://overmindjs.org/ | 2026-12-11 |
+
+**Unknowns:** Exact latest stable overmind version was not pinned in this revision; check official Overmind releases.
+Exact framework binding package versions were not pinned; check the binding you install.
