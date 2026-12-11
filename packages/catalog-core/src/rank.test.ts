@@ -64,6 +64,42 @@ describe("rankResources", () => {
     expect(scored?.relevance).toBeLessThan(8);
   });
 
+  it("weights rare tokens above ubiquitous ones", () => {
+    const generic = makeTestRecord({
+      id: "a-generic",
+      name: "Generic MCP Server",
+      summary: "An MCP server for many things.",
+      _body: "mcp server documentation versioned navigation",
+    });
+    const specific = makeTestRecord({
+      id: "b-specific",
+      name: "Specific MCP Server",
+      summary: "An MCP server for semantic code navigation and symbols.",
+      _body: "mcp server",
+    });
+    const ranked = rankResources(
+      [generic, specific],
+      "mcp server semantic code navigation symbols",
+    );
+    expect(ranked[0]?.record.id).toBe("b-specific");
+  });
+
+  it("scores fit statements and tags", () => {
+    const record = makeTestRecord({
+      id: "a",
+      name: "Alpha",
+      tags: ["embeddings"],
+      fit: {
+        use_when: [{ statement: "You need vector similarity search", evidence_ids: ["ev-001"] }],
+        avoid_when: [],
+        tradeoffs: [],
+      },
+    });
+    const [scored] = rankResources([record], "embeddings similarity");
+    expect(scored?.fit.matchedFields).toEqual(expect.arrayContaining(["tags", "fit"]));
+    expect(scored?.relevance).toBeGreaterThan(0);
+  });
+
   it("breaks ties by record id", () => {
     const a = makeTestRecord({ id: "aa", name: "Same" });
     const b = makeTestRecord({ id: "bb", name: "Same" });

@@ -27,7 +27,7 @@ external_ids:
 links:
   official_site: null
   documentation: https://docs.anthropic.com/en/docs/claude-code/plugins
-  repository: https://github.com/anthropics/claude-code
+  repository: https://github.com/anthropics/claude-code/tree/main/plugins
   changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
   pricing: null
   security_advisories: https://trust.anthropic.com

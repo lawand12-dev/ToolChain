@@ -16,7 +16,7 @@ maintainer:
 external_ids:
   github_repo: "GoogleCloudPlatform/microservices-demo"
 links:
-  official_site: "https://github.com/GoogleCloudPlatform/microservices-demo"
+  official_site: null
   documentation: "https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/README.md"
   repository: "https://github.com/GoogleCloudPlatform/microservices-demo"
   changelog: "https://github.com/GoogleCloudPlatform/microservices-demo/releases"

@@ -12,6 +12,7 @@ Starter templates, reference applications, open standards, benchmarks, and autho
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Create T3 App](./starter-templates/create-t3-app.md) | `resource:create-t3-app` | `engineering_resource` | `7.40.0` | `MIT` | active (verified) | Modular MIT-licensed full-stack TypeScript starter scaffolding Next.js, tRPC, Tailwind CSS, Drizzle/Prisma, and authentication with strict end-to-end type safety. |
 | [create-next-app](./starter-templates/create-next-app.md) | `resource:create-next-app` | `engineering_resource` | `16.5.1` | `MIT` | active (verified) | Official Next.js scaffolding CLI (in vercel/next.js) that generates a pinned TypeScript App Router application template. |
+| [create-turbo](./starter-templates/create-turbo.md) | `resource:create-turbo` | `engineering_resource` | `2.11.14` | `MIT` | active (verified) | MIT-licensed official scaffolding CLI for Turborepo monorepos: generates an apps/packages workspace with turbo.json pipeline, package-manager choice, and optional example apps in one command. |
 | [Full Stack FastAPI Template](./starter-templates/full-stack-fastapi-template.md) | `resource:full-stack-fastapi-template` | `engineering_resource` | `0.12.0` | `MIT` | active (verified) | Tiangolo's maintained full-stack starter wiring a FastAPI/PostgreSQL backend with a React/TypeScript frontend via Docker Compose. |
 
 ## Reference Implementations (`reference-implementations/`)
@@ -19,6 +20,7 @@ Starter templates, reference applications, open standards, benchmarks, and autho
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Kubernetes Examples](./reference-implementations/kubernetes-examples.md) | `resource:kubernetes-examples` | `engineering_resource` | `unknown` | `Apache-2.0` | maintenance (verified) | Official Kubernetes community repository of example manifests for pods, deployments, services, guestbook, and controllers. |
+| [Online Boutique (microservices-demo)](./reference-implementations/online-boutique.md) | `resource:online-boutique` | `engineering_resource` | `0.10.7` | `Apache-2.0` | active (verified) | Apache-2.0 cloud-first microservices reference application by Google: an 11-service e-commerce store talking gRPC, deployable to any Kubernetes cluster to demo cloud-native patterns. |
 | [OpenTelemetry Astronomy Shop Demo](./reference-implementations/opentelemetry-demo.md) | `resource:opentelemetry-demo` | `engineering_resource` | `3.1.0` | `Apache-2.0` | active (verified) | Official CNCF polyglot microservices reference implementation demonstrating end-to-end OpenTelemetry traces, metrics, logs, baggage, and collector pipelines across 15+ languages. |
 | [RealWorld](./reference-implementations/realworld.md) | `resource:realworld` | `engineering_resource` | `unknown` | `MIT` | maintenance (verified) | Medium.com clone specification with 20+ framework implementations serving as a canonical full-stack CRUD/auth reference application. |
 
@@ -29,6 +31,7 @@ Starter templates, reference applications, open standards, benchmarks, and autho
 | [Agent Skills Specification](./open-standards-specs/agentskills-spec.md) | `resource:agentskills-spec` | `engineering_resource` | `1.0` | `CC-BY-4.0` | active (verified) | Open specification defining the portable SKILL.md directory format for packaging procedural instructions, reference docs, and helper scripts for AI coding agents. |
 | [Model Context Protocol (MCP) Specification](./open-standards-specs/mcp-specification.md) | `resource:mcp-specification` | `engineering_resource` | `2026-07-28` | `MIT` | active (verified) | Open JSON-RPC protocol specification defining how AI host applications connect to external tools, resources, resource templates, and prompts. |
 | [OpenAPI Specification](./open-standards-specs/openapi-specification.md) | `resource:openapi-specification` | `engineering_resource` | `3.2.1` | `Apache-2.0` | active (verified) | Open Initiative specification defining a language-agnostic, machine-readable interface to HTTP APIs (OpenAPI 3.x), enabling documentation, client generation, and contract testing. |
+| [SPDX Specification](./open-standards-specs/spdx-specification.md) | `resource:spdx-specification` | `engineering_resource` | `3.0.1` | `Community-Spec-1.0` | active (verified) | ISO/IEC 5962 open standard (version 3.0.1) for expressing software bills of materials: packages, files, relationships, checksums, license conclusions, and provenance in JSON, YAML, XML, and tag-value formats. |
 
 ## Benchmarks & Datasets (`curated-datasets-benchmarks/`)
 
@@ -36,6 +39,7 @@ Starter templates, reference applications, open standards, benchmarks, and autho
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Stanford HELM](./curated-datasets-benchmarks/helm.md) | `resource:helm` | `engineering_resource` | `0.5.16` | `Apache-2.0` | active (verified) | Apache-2.0 open-source framework from Stanford CRFM for transparent, multi-metric evaluation of foundation models across accuracy, robustness, fairness, bias, and toxicity. |
 | [SWE-bench & SWE-bench Verified](./curated-datasets-benchmarks/swe-bench.md) | `resource:swe-bench` | `engineering_resource` | `Verified` | `MIT` | active (verified) | Open-source software engineering benchmark evaluating AI coding agents on real GitHub repository issues using deterministic Docker test-suite harnesses. |
+| [TechEmpower Framework Benchmarks](./curated-datasets-benchmarks/techempower-benchmarks.md) | `resource:techempower-benchmarks` | `engineering_resource` | `R23` | `BSD-3-Clause` | archived (verified) | Community-run benchmark suite measuring HTTP request throughput and latency across dozens of web frameworks in plaintext, JSON, DB, ORM, and template tests. |
 | [WebArena](./curated-datasets-benchmarks/webarena.md) | `resource:webarena` | `engineering_resource` | `0.2.0` | `Apache-2.0` | active (verified) | Apache-2.0 open benchmark of long-horizon web tasks on self-hosted replica sites (shopping, forums, CMS, maps, email) for evaluating autonomous web agents end-to-end. |
 
 ## Authoritative References (`learning-references/`)
@@ -44,5 +48,6 @@ Starter templates, reference applications, open standards, benchmarks, and autho
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [MDN Web Docs](./learning-references/mdn-web-docs.md) | `resource:mdn-web-docs` | `engineering_resource` | `evergreen` | `CC-BY-SA-2.5` | active (verified) | Authoritative Mozilla-maintained web platform reference for HTML, CSS, JavaScript, Web APIs, and browser compatibility data. |
 | [OWASP ASVS (Application Security Verification Standard)](./learning-references/owasp-asvs.md) | `resource:owasp-asvs` | `engineering_resource` | `5.0.0` | `CC-BY-SA-4.0` | active (verified) | Authoritative open security verification standard providing testable, tiered (Level 1-3) requirements for web apps, APIs, authentication, session management, and cryptography. |
+| [The Twelve-Factor App](./learning-references/twelve-factor.md) | `resource:twelve-factor` | `engineering_resource` | `unknown` | `MIT` | maintenance (verified) | Canonical methodology for building SaaS web apps: twelve declarative factors (config, processes, port binding, concurrency, disposability, logs, and more) for portable cloud deployment. |
 | [web.dev](./learning-references/web-dev.md) | `resource:web-dev` | `engineering_resource` | `evergreen` | `CC-BY-3.0` | active (verified) | Google Chrome team's learning site for web performance, Core Web Vitals, accessibility, PWA, and modern platform best practices. |
 

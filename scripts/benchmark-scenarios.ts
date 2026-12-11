@@ -85,10 +85,22 @@ const s4Pass =
   s4Hits.every((h) => (h.record.unknowns?.length ?? 0) >= 0 && h.record.evidence.length > 0);
 
 // Scenario 5: MCP discovery (browser automation & GitHub)
-const s5Hits = searchCatalog(catalog, { kind: ["mcp_server"], limit: 5 });
+// With 10 MCP servers cataloged, a bare kind listing is alphabetical;
+// discovery means intent queries surface the right server.
+const s5BrowserHits = searchCatalog(catalog, {
+  query: "browser automation",
+  kind: ["mcp_server"],
+  limit: 5,
+});
+const s5GithubHits = searchCatalog(catalog, {
+  query: "github repositories issues pull requests",
+  kind: ["mcp_server"],
+  limit: 5,
+});
+const s5Hits = [...s5BrowserHits, ...s5GithubHits];
 const s5Pass =
-  s5Hits.some((h) => h.record.id === "mcp:microsoft-playwright") &&
-  s5Hits.some((h) => h.record.id === "mcp:github-mcp-server") &&
+  s5BrowserHits.some((h) => h.record.id === "mcp:microsoft-playwright") &&
+  s5GithubHits.some((h) => h.record.id === "mcp:github-mcp-server") &&
   s5Hits.every((h) => Boolean(h.record.security?.trust_notes));
 
 // Scenario 6: Project preparation Markdown blueprint export

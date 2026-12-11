@@ -23,12 +23,14 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 | [Cypress](./browser-e2e-testing/cypress.md) | `tech:cypress` | `framework` | `16.5.1` | `MIT` | active (verified) | MIT-licensed JavaScript end-to-end testing framework that runs tests in a real browser with automatic waiting, time-travel debugging, and component testing. |
 | [Playwright](./browser-e2e-testing/playwright.md) | `tech:playwright` | `framework` | `1.65.1` | `Apache-2.0` | active (verified) | Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer. |
 | [Puppeteer](./browser-e2e-testing/puppeteer.md) | `tech:puppeteer` | `framework` | `26.1.0` | `Apache-2.0` | active (verified) | Apache-2.0 Node.js library by Google controlling headless Chrome/Chromium over the DevTools Protocol for browser automation, testing, screenshots, and scraping. |
+| [Selenium](./browser-e2e-testing/selenium.md) | `tech:selenium` | `framework` | `4.55.0` | `Apache-2.0` | active (verified) | Apache-2.0 browser automation framework driving Chrome, Firefox, Edge, and Safari through the W3C WebDriver standard from Java, Python, C#, Ruby, JavaScript, and Kotlin. |
 
 ## Linting & Formatting (`linting-formatting/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Biome](./linting-formatting/biome.md) | `tech:biome` | `developer_tool` | `2.6.9` | `MIT OR Apache-2.0` | active (verified) | Fast Rust-based formatter and linter for JavaScript, TypeScript, JSX, JSON, and CSS replacing Prettier and ESLint in one binary. |
+| [ESLint](./linting-formatting/eslint.md) | `tech:eslint` | `developer_tool` | `10.16.0` | `MIT` | active (verified) | MIT-licensed pluggable static analyzer and linter for JavaScript and TypeScript that finds problems with configurable rulesets and autofix, integrated into editors and CI pipelines. |
 | [Prettier](./linting-formatting/prettier.md) | `tech:prettier` | `developer_tool` | `3.10.2` | `MIT` | active (verified) | Prettier is an opinionated code formatter for JavaScript, TypeScript, JSON, CSS, HTML, Markdown, and YAML that enforces a consistent style automatically. |
 | [Ruff](./linting-formatting/ruff.md) | `tech:ruff` | `developer_tool` | `0.17.3` | `MIT` | active (verified) | Extremely fast Rust-implemented Python linter and code formatter replacing Flake8, Black, isort, pyupgrade, and dozens of plugins in a single binary. |
 
@@ -36,6 +38,7 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Flow](./static-analysis-typing/flow.md) | `tech:flow` | `developer_tool` | `0.346.0` | `MIT` | active (verified) | MIT-licensed static type checker by Meta that adds a typed dialect to JavaScript: flow annotations, inference, library definitions, and incremental checking via the flow server. |
 | [mypy](./static-analysis-typing/mypy.md) | `tech:mypy` | `developer_tool` | `2.4.1` | `MIT` | active (verified) | Reference static type checker for Python implementing PEP 484+ gradual typing, strict mode checks, and plugin hooks for Pydantic and SQLAlchemy. |
 | [Pyright](./static-analysis-typing/pyright.md) | `tech:pyright` | `developer_tool` | `1.1.414` | `MIT` | active (verified) | Microsoft's fast static type checker for Python (written in TypeScript) with full language-server support, used by VS Code Pylance's open core and runnable as a CLI in CI. |
 | [Semgrep](./static-analysis-typing/semgrep.md) | `tech:semgrep` | `developer_tool` | `1.187.0` | `LGPL-2.1-only` | active (verified) | Fast polyglot static analysis (SAST) engine supporting lightweight YAML code-pattern rules across 30+ languages for security bug hunting and CI guardrails. |
@@ -45,6 +48,7 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Gitleaks](./appsec-scanning/gitleaks.md) | `tech:gitleaks` | `developer_tool` | `8.30.1` | `MIT` | active (verified) | Fast MIT-licensed secret scanner written in Go for detecting API keys, tokens, and private keys in staged commits, directories, and full Git history. |
+| [Nuclei](./appsec-scanning/nuclei.md) | `tech:nuclei` | `developer_tool` | `3.11.1` | `MIT` | active (verified) | MIT-licensed fast vulnerability scanner by ProjectDiscovery that probes applications, infrastructure, and cloud targets with a vast community template library over HTTP, DNS, and network protocols. |
 | [OWASP ZAP](./appsec-scanning/owasp-zap.md) | `tech:owasp-zap` | `developer_tool` | `2.17.1` | `Apache-2.0` | active (verified) | OWASP ZAP is a free, open-source web application security scanner (DAST) for finding vulnerabilities in running web apps via proxy, spidering, and active scans. |
 | [Trivy](./appsec-scanning/trivy.md) | `tech:trivy` | `developer_tool` | `0.77.0` | `Apache-2.0` | active (verified) | All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation. |
 
@@ -55,4 +59,5 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 | [cosign](./supply-chain-security/cosign.md) | `tech:cosign` | `developer_tool` | `3.1.6` | `Apache-2.0` | active (verified) | Sigstore CLI for signing and verifying container images and artifacts with keyless OIDC identity, transparency logs, and SBOM attestations. |
 | [OSV-Scanner](./supply-chain-security/osv-scanner.md) | `tech:osv-scanner` | `developer_tool` | `2.6.0` | `Apache-2.0` | active (verified) | Google's open-source vulnerability scanner matching lockfiles, SBOMs, Git commits, and container images against the distributed OSV.dev advisory database. |
 | [Snyk CLI](./supply-chain-security/snyk-cli.md) | `tech:snyk-cli` | `developer_tool` | `1.1309.1` | `Apache-2.0` | active (verified) | Commercial developer security CLI (open-source client) scanning code, dependencies, containers, and IaC across Snyk's vulnerability intelligence. |
+| [Syft](./supply-chain-security/syft.md) | `tech:syft` | `developer_tool` | `1.57.2` | `Apache-2.0` | active (verified) | Apache-2.0 CLI tool and Go library by Anchore that generates a Software Bill of Materials (SBOM) from container images, filesystems, and archives across dozens of packaging ecosystems. |
 

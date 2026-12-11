@@ -38,6 +38,7 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 | [Claude Code Plugin Architecture](./agent-plugins/claude-code-plugins.md) | `plugin:claude-code-plugins` | `plugin_extension` | `1.0` | `Proprietary` | active (verified) | Structured extension packaging format for Claude Code bundling slash commands, agent skills, lifecycle hooks, subagents, and MCP server manifests into one shareable repository. |
 | [Cline](./agent-plugins/cline.md) | `plugin:cline` | `plugin_extension` | `4.1.28` | `Apache-2.0` | active (verified) | Apache-2.0 autonomous coding agent extension for VS Code that plans and executes multi-step file edits, terminal commands, and browser actions with human approval checkpoints. |
 | [Continue](./agent-plugins/continue.md) | `plugin:continue` | `plugin_extension` | `2.0.0` | `Apache-2.0` | active (verified) | Apache-2.0 open-source AI code assistant extension for VS Code and JetBrains IDEs providing chat, autocomplete, and edit workflows configurable via YAML config files. |
+| [Kilo Code](./agent-plugins/kilo-code.md) | `plugin:kilo-code` | `plugin_extension` | `7.8.40` | `MIT` | active (verified) | MIT-licensed agentic coding extension for VS Code (forked from Roo Code, itself a Cline fork) that edits files, runs commands, and loads skills, workflows, and MCP servers inside the editor. |
 
 ## Agent Frameworks (`agent-frameworks/`)
 
@@ -57,6 +58,7 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [AGENTS.md Open Specification](./agent-rules-configs/agents-md.md) | `resource:agents-md` | `engineering_resource` | `1.0` | `MIT` | active (verified) | Open cross-tool Markdown convention for placing machine-readable build, test, commit, and architectural guidelines at repository roots for AI coding agents. |
+| [GEMINI.md Context Files](./agent-rules-configs/gemini-md.md) | `resource:gemini-md` | `engineering_resource` | `0.73.0` | `Apache-2.0` | active (verified) | Hierarchical Markdown context-file convention for Gemini CLI: global, workspace, and per-directory GEMINI.md files are concatenated and sent with every prompt to steer the agent. |
 | [GitHub Spec Kit](./agent-rules-configs/spec-kit.md) | `tech:spec-kit` | `developer_tool` | `1.5.0` | `MIT` | active (verified) | MIT-licensed GitHub toolkit that scaffolds spec-driven development workflows — constitution, specs, plans, and tasks — plus per-agent instruction files for AI coding assistants. |
 | [Skills CLI](./agent-rules-configs/skills-cli.md) | `tech:skills-cli` | `developer_tool` | `1.10.1` | `MIT` | active (verified) | MIT-licensed CLI from Vercel Labs for discovering, installing, and managing portable SKILL.md agent-skill packages across coding-agent harnesses. |
 
@@ -66,5 +68,6 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [E2B](./agent-sandboxes-evals/e2b.md) | `tech:e2b` | `cloud_service` | `1.0.0` | `Apache-2.0` | active (verified) | Open-source Firecracker microVM cloud sandbox platform and SDK for safely executing untrusted AI-generated code, shell commands, and filesystem workflows. |
 | [Firecracker](./agent-sandboxes-evals/firecracker.md) | `tech:firecracker` | `developer_tool` | `1.18.0` | `Apache-2.0` | active (verified) | Apache-2.0 lightweight virtual machine monitor from AWS that boots hardware-isolated microVMs in ~125ms for running untrusted code and multi-tenant workloads. |
+| [gVisor](./agent-sandboxes-evals/gvisor.md) | `tech:gvisor` | `developer_tool` | `20261207.3` | `Apache-2.0` | active (verified) | Apache-2.0 application kernel by Google that implements the OCI runtime spec (runsc) and sandboxes containers by intercepting syscalls, giving VM-like isolation without a hypervisor. |
 | [SWE-agent](./agent-sandboxes-evals/swe-agent.md) | `tech:swe-agent` | `developer_tool` | `1.1.0` | `MIT` | active (verified) | MIT-licensed open-source framework for running autonomous software-engineering agents on benchmark tasks, with configurable agent-computer interfaces and containerized evaluation. |
 

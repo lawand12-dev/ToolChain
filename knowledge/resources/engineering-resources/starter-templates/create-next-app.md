@@ -20,7 +20,7 @@ external_ids:
 links:
   official_site: "https://nextjs.org/"
   documentation: "https://nextjs.org/docs/app/api-reference/cli/create-next-app"
-  repository: "https://github.com/vercel/next.js"
+  repository: https://github.com/vercel/next.js/tree/canary/packages/create-next-app
   changelog: "https://github.com/vercel/next.js/releases"
   security_advisories: "https://github.com/vercel/next.js/security/advisories"
 license:

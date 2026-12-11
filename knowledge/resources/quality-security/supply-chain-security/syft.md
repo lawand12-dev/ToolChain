@@ -16,7 +16,7 @@ maintainer:
 external_ids:
   github_repo: "anchore/syft"
 links:
-  official_site: "https://github.com/anchore/syft"
+  official_site: null
   documentation: "https://github.com/anchore/syft/wiki"
   repository: "https://github.com/anchore/syft"
   changelog: "https://github.com/anchore/syft/releases"

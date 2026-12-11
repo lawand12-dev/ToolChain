@@ -4,7 +4,7 @@ This is the active product roadmap for ToolChain (`toolchain.run`). Historical v
 
 ## Current state (shipped)
 
-- **112 verified canonical records** spanning all 9 top-level categories (`foundations`, `application-engineering`, `data-systems`, `ai-ml`, `agent-ecosystem`, `infrastructure-ops`, `quality-security`, `developer-tools`, `engineering-resources`), **106** verified `context.dev` brand logos, and **10** tracked version delta snapshots (`knowledge/versions/` covering React 18, Prisma 6, TypeScript 5, React Router 6/7, Next.js 14/15, Tailwind 3, PostgreSQL 18, Redis 7).
+- **263 verified canonical records** spanning all 9 top-level categories (`foundations`, `application-engineering`, `data-systems`, `ai-ml`, `agent-ecosystem`, `infrastructure-ops`, `quality-security`, `developer-tools`, `engineering-resources`), **106** verified `context.dev` brand logos, and **11** tracked version delta snapshots (`knowledge/versions/` covering React 18, Prisma 6, TypeScript 5, React Router 6/7, Next.js 14/15, Tailwind 3, PostgreSQL 18, Redis 7).
 - **9 curated reference stacks and workflow kits** in `knowledge/collections/*.yaml` hydrated automatically from canonical records, plus **9 engineering problem playbooks** in `knowledge/problems/`.
 - **Deterministic Project Preparation, Starter Kit & Manifest Auditor** (`@toolchain/catalog-core`) shipped across Web (`/prepare`), MCP (`prepare_project_blueprint`, `audit_project_manifest`), and CLI (`catalog prepare --emit-starter`, `catalog audit`), emitting `AGENTS.md`, `.mcp.json`, ADR-001, SemVer stack conflict checks, and CycloneDX 1.6 SBOMs.
 - **Monochrome Linear + Vercel Web UI (`apps/catalog-web`)** with dark-first `#08090a` and crisp `#fafafa` light themes, `lucide-react` UI icons, `context.dev` company logos with provenance tooltips, interactive multi-hop compatibility graph & shortest-path explorer, Repo Manifest Auditor tab, onboarding starter kit export, and live MCP tester.
@@ -31,7 +31,7 @@ Live research across developer directories and MCP registries (Context7, Smither
 | ------------------------------------------- | ------ | --------------------------------------------------------------------- |
 | `main` matches production                   | ✅     | Production is built from `main`; PRs merge through CI                 |
 | SPA deep links (`/compare`, `/choices`)     | ✅     | Catch-all rewrite plus `npm run check:config` and route smoke tests   |
-| Tests, coverage, typecheck, validation      | ✅     | 164 tests, 83.85% branch coverage, 112 records validated              |
+| Tests, coverage, typecheck, validation      | ✅     | 279 tests, 263 records validated                                      |
 | Security automation                         | ✅     | Secret scan, `npm audit`, Dependabot, CodeQL                          |
 | Docs match shipped counts and routes        | ✅     | README, docs hub, getting started, roadmap, security policy           |
 | Git tag + GitHub release                    | ⏳     | Tag `v2.1.0` after the launch PR merges                               |
@@ -48,7 +48,7 @@ Live research across developer directories and MCP registries (Context7, Smither
 
 ### Milestone 2: Coverage depth & automated freshness
 
-- Expand from 112 to 150+ reviewed records so every active subcategory in `knowledge/taxonomy/categories.yaml` has at least 2 comparable entries.
+- Expand depth in popular subcategories toward 6+ comparable entries; every subcategory already has at least 4.
 - ✅ Scheduled weekly freshness checks (GitHub Releases, npm, PyPI, crates.io, OSV advisories) open draft review PRs into `staging/`.
 - Add more version-delta snapshots in `knowledge/versions/` for major breaking migrations (React 18→19, Tailwind 3→4, Prisma 6→7, TypeScript 5→7).
 

@@ -18,7 +18,7 @@ external_ids:
   npm_package: "create-turbo"
   purl: "pkg:npm/create-turbo"
 links:
-  official_site: "https://turborepo.dev/docs/reference/create-turbo"
+  official_site: "https://turborepo.dev"
   documentation: "https://turborepo.dev/docs/reference/create-turbo"
   repository: "https://github.com/vercel/turbo"
   changelog: "https://github.com/vercel/turbo/releases"

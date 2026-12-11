@@ -1,73 +1,1049 @@
 {
-  "generated_at": "2026-12-10T18:28:21.000Z",
+  "generated_at": "2026-12-11T08:10:16.000Z",
   "recently_verified": [
     {
-      "id": "tech:jest",
-      "last_verified_at": "2026-12-02"
+      "id": "mcp:chrome-devtools-mcp",
+      "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:nx",
-      "last_verified_at": "2026-12-02"
-    },
-    {
-      "id": "tech:pgvector",
-      "last_verified_at": "2026-12-02"
-    },
-    {
-      "id": "tech:traefik",
-      "last_verified_at": "2026-12-02"
-    },
-    {
-      "id": "tech:typesense",
-      "last_verified_at": "2026-12-02"
+      "id": "mcp:firecrawl-mcp-server",
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "mcp:github-mcp-server",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:gitlab-mcp",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:linear-mcp",
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "mcp:microsoft-playwright",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "mcp:oraios-serena",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:sentry-mcp",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:supabase-mcp",
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "mcp:upstash-context7",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "plugin:claude-code-plugins",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "plugin:cline",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "plugin:continue",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "plugin:kilo-code",
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "resource:agents-md",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "resource:agentskills-spec",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:create-next-app",
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "resource:create-t3-app",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:create-turbo",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:full-stack-fastapi-template",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:gemini-md",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:helm",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:kubernetes-examples",
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "resource:mcp-specification",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:mdn-web-docs",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:online-boutique",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:openapi-specification",
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "resource:opentelemetry-demo",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "resource:owasp-asvs",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:realworld",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:spdx-specification",
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "resource:swe-bench",
-      "last_verified_at": "2026-12-01"
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:techempower-benchmarks",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:twelve-factor",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:web-dev",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "resource:webarena",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:anthropic-skills",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:toolchain-catalog-research",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:vercel-agent-skills",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:aider",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:angular",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:ansible",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:anthropic-api",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:arize-phoenix",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:astro",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:astro-starlight",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:async-profiler",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:authjs",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:autogen",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:axolotl",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:babel",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:bazel",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:better-auth",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:biome",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:bruno",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:buildkite-agent",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:bun",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:caddy",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:cassandra",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:chakra-ui",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:chroma",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:chrome-devtools",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:claude-code",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:clerk",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:clickhouse",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:cloudflare-r2",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:cloudflare-workers",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:codex",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:cohere-api",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:containerd",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:context-dev",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:cosign",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:crewai",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:cursor",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:cypress",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:deepseek",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:delve",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:deno",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:dgraph",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:docker",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:docusaurus",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:dotnet-runtime",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:dragonfly",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:drizzle-orm",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:duckdb",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:e2b",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:electron",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:envoy",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:esbuild",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:eslint",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:expo",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:fastapi",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:firecracker",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:firecrawl",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:flow",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:flutter",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:gemini-api",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:gh-cli",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:ghostty",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:gin",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:git",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:github-actions",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:github-copilot",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:gitleaks",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:glm",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:go",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:grpc",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:gvisor",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:hashicorp-vault",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:haystack",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:hono",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:hoppscotch",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:httpie",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:infisical",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:insomnia",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:ionic-framework",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:janusgraph",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:jenkins",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:jest",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:jujutsu",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:junit",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:kafka",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:keycloak",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:kubernetes",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:kysely",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:langfuse",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:langgraph",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:lerna",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:llama-cpp",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:llama-index",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mantine",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mariadb",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:meilisearch",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:memcached",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:memgraph",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mikro-orm",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:milvus",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mistral",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mkdocs-material",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mlflow",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mocha",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mongodb",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:moon",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mypy",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mysql",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:nats",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:neo4j",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:neovim",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:nestjs",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:neutralinojs",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:nextjs",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:nginx",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:nodejs",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:npm",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:nuclei",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:nushell",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:nuxt",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:nx",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:ollama",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:openai-agents-sdk",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:openai-api",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:openbao",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:opensearch",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:opentelemetry",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:opentofu",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:osv-scanner",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:owasp-zap",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:oxc",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:peft",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pgvector",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:playwright",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pnpm",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:podman",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:postgresql",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:posthog",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pr-agent",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:prettier",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:prisma",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:prometheus",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:promptfoo",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pulumi",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:puppeteer",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:py-spy",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pydantic-ai",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pyright",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pytest",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:python",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:qdrant",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:qwen",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:rabbitmq",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:radix-ui",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:ragflow",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:react",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:react-native",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:react-router",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:redis",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:resend",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:ripgrep",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:rollup",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:ruff",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:rust",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:scylladb",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:selenium",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:semantic-kernel",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:semgrep",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:sentry",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:sglang",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:shadcn-ui",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:skills-cli",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:smolagents",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:snyk-cli",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:solidjs",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:solr",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:sops",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:spec-kit",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:spring-boot",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:sqlalchemy",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:sqlite",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:stripe-node",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:supabase",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:svelte",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:sveltekit",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:swc",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:swe-agent",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:syft",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:tailwindcss",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:tanstack-query",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:tanstack-router",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:tanstack-start",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:tauri",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:temporal",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:terraform",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:tidb",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:tmux",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:traefik",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:transformers",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:trivy",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:trl",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:trpc",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:turborepo",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:txtai",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:typescript",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:typesense",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:unsloth",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:uv",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:valkey",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:vercel",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:vercel-ai-sdk",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:vite",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:vitepress",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:vitest",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:vllm",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:vscode",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:vue",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:wails",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:weaviate",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:webpack",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:woodpecker-ci",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:yarn",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:zed",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:zustand",
+      "last_verified_at": "2026-12-11"
     },
     {
       "id": "skill:samber-caveman",
@@ -76,380 +1052,17 @@
     {
       "id": "skill:samber-ponytail",
       "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "skill:toolchain-catalog-research",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:anthropic-api",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:astro",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:astro-starlight",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:axolotl",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:better-auth",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:biome",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:bruno",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:bun",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:caddy",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:chrome-devtools",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:clerk",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:clickhouse",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:cloudflare-r2",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:cloudflare-workers",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:context-dev",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:deepseek",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:docker",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:drizzle-orm",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:duckdb",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:e2b",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:electron",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:esbuild",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:expo",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:fastapi",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:firecrawl",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:flutter",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:gemini-api",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:gh-cli",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:ghostty",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:github-actions",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:gitleaks",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:go",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:hashicorp-vault",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:hono",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:infisical",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:jujutsu",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:kubernetes",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:langfuse",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:langgraph",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:meilisearch",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:memgraph",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:mypy",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:neo4j",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:nextjs",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:nodejs",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:ollama",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:openai-api",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:opentelemetry",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:opentofu",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:osv-scanner",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:oxc",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:playwright",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:pnpm",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:postgresql",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:posthog",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:prisma",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:prometheus",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:pydantic-ai",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:python",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:qdrant",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:qwen",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:react",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:react-router",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:redis",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:resend",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:ripgrep",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:ruff",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:rust",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:semgrep",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:sentry",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:sqlite",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:stripe-node",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:supabase",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:tailwindcss",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:tanstack-query",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:tanstack-router",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:tauri",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:temporal",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:trivy",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:trpc",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:turborepo",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:typescript",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:unsloth",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:uv",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:valkey",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:vercel-ai-sdk",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:vite",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:vitest",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:vllm",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:vue",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:zed",
-      "last_verified_at": "2026-12-01"
-    },
-    {
-      "id": "tech:zustand",
-      "last_verified_at": "2026-12-01"
     }
   ],
   "stale_or_disputed": [],
-  "deprecated_or_archived": []
+  "deprecated_or_archived": [
+    {
+      "id": "resource:techempower-benchmarks",
+      "software_status": "archived"
+    },
+    {
+      "id": "tech:autogen",
+      "software_status": "archived"
+    }
+  ]
 }

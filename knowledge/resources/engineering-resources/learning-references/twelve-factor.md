@@ -17,7 +17,7 @@ external_ids:
   github_repo: "12factor/12factor"
 links:
   official_site: "https://12factor.net"
-  documentation: "https://12factor.net"
+  documentation: null
   repository: "https://github.com/12factor/12factor"
   changelog: null
   security_advisories: null

@@ -16,7 +16,7 @@ maintainer:
 external_ids:
   github_repo: "async-profiler/async-profiler"
 links:
-  official_site: "https://github.com/async-profiler/async-profiler"
+  official_site: null
   documentation: "https://github.com/async-profiler/async-profiler/blob/master/README.md"
   repository: "https://github.com/async-profiler/async-profiler"
   changelog: "https://github.com/async-profiler/async-profiler/releases"

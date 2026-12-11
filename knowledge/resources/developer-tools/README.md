@@ -23,11 +23,13 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 | [Ghostty](./terminal-shells/ghostty.md) | `tech:ghostty` | `developer_tool` | `1.4.0` | `MIT` | active (verified) | GPU-accelerated, native-UI cross-platform terminal emulator written in Zig with standards-compliant VT handling, Kitty graphics protocol, and zero-config defaults. |
 | [Nushell](./terminal-shells/nushell.md) | `tech:nushell` | `developer_tool` | `0.117.0` | `MIT` | active (verified) | Structured-data shell by the Nushell community: pipelines carry typed tables/records instead of text, with a built-in query language, plugins, and cross-platform binaries. |
 | [ripgrep](./terminal-shells/ripgrep.md) | `tech:ripgrep` | `developer_tool` | `16.0.0` | `MIT` | active (verified) | Line-oriented Rust regex search CLI (rg) that recursively searches repositories while respecting .gitignore rules and skipping binary or hidden files by default. |
+| [tmux](./terminal-shells/tmux.md) | `tech:tmux` | `developer_tool` | `3.8a` | `ISC` | active (verified) | ISC-licensed terminal multiplexer that keeps sessions identifiable across SSH disconnects and splits one terminal into persistent windows and panes controlled from the keyboard. |
 
 ## Git & Code Review (`git-code-review/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Git](./git-code-review/git.md) | `tech:git` | `developer_tool` | `2.56.1` | `GPL-2.0-only` | active (verified) | GPL-2.0-only distributed version control system by Linus Torvalds and contributors; the content-addressed object model and plumbing/porcelain CLI underpin modern code review workflows. |
 | [GitHub CLI (gh)](./git-code-review/gh-cli.md) | `tech:gh-cli` | `developer_tool` | `2.106.0` | `MIT` | active (verified) | Official MIT-licensed command-line client for GitHub enabling pull request reviews, Actions workflow inspection, releases, and API scripting directly from the terminal. |
 | [Jujutsu (jj)](./git-code-review/jujutsu.md) | `tech:jujutsu` | `developer_tool` | `0.47.1` | `Apache-2.0` | active (verified) | Git-compatible next-generation version control system written in Rust featuring automatic working-copy snapshots, first-class conflicts, stacked diffs, and full operation undo. |
 | [PR-Agent](./git-code-review/pr-agent.md) | `tech:pr-agent` | `developer_tool` | `0.51.0` | `MIT` | active (verified) | PR-Agent is an open-source AI code-review agent that reviews pull requests, describes changelists, suggests improvements, and answers questions in GitHub and GitLab. |
@@ -36,6 +38,7 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [async-profiler](./debugging-profiling/async-profiler.md) | `tech:async-profiler` | `developer_tool` | `4.6` | `Apache-2.0` | active (verified) | Apache-2.0 low-overhead sampling CPU and heap profiler for HotSpot JVMs using AsyncGetCallTrace and perf_events, free of safepoint bias, emitting flame graphs. |
 | [Chrome DevTools & DevTools Protocol (CDP)](./debugging-profiling/chrome-devtools.md) | `tech:chrome-devtools` | `developer_tool` | `evergreen` | `BSD-3-Clause` | active (verified) | Built-in Chromium browser inspection, network waterfall, memory heap profiling, Core Web Vitals performance tracing, and programmatic DevTools Protocol suite. |
 | [Delve](./debugging-profiling/delve.md) | `tech:delve` | `developer_tool` | `1.27.2` | `MIT` | active (verified) | Debugger for Go programs with a terminal CLI, headless DAP server, and full goroutine, variable, and stack inspection. |
 | [py-spy](./debugging-profiling/py-spy.md) | `tech:py-spy` | `developer_tool` | `0.4.4` | `MIT` | active (verified) | Sampling profiler for Python programs that shows live stacks, top functions, and flame graphs without restarting or modifying the target. |
@@ -46,6 +49,7 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Astro Starlight](./docs-authoring/astro-starlight.md) | `tech:astro-starlight` | `framework` | `0.43.2` | `MIT` | active (verified) | Documentation site framework built on Astro shipping zero client JavaScript by default with built-in Pagefind static search. |
 | [Docusaurus](./docs-authoring/docusaurus.md) | `tech:docusaurus` | `framework` | `3.10.2` | `MIT` | active (verified) | React-based static documentation site generator by Meta with MDX content, docs versioning, i18n, and a plugin/theme ecosystem. |
+| [Material for MkDocs](./docs-authoring/mkdocs-material.md) | `tech:mkdocs-material` | `framework` | `9.8.2` | `MIT` | active (verified) | MIT-licensed documentation framework built on MkDocs: a Material Design theme and plugin set turning Markdown sources into a fast, searchable static documentation site. |
 | [VitePress](./docs-authoring/vitepress.md) | `tech:vitepress` | `framework` | `1.6.3` | `MIT` | maintenance (verified) | Vite-powered static documentation generator by the Vue team combining Markdown with Vue components and instant HMR. |
 
 ## API Dev & Mocking Clients (`api-dev-clients/`)
@@ -54,5 +58,6 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Bruno](./api-dev-clients/bruno.md) | `tech:bruno` | `developer_tool` | `4.4.0` | `MIT` | active (verified) | Open-source, offline-first API client storing HTTP, GraphQL, and gRPC collections as plain-text .bru files directly inside Git repositories. |
 | [Hoppscotch](./api-dev-clients/hoppscotch.md) | `tech:hoppscotch` | `developer_tool` | `2026.11.1` | `MIT` | active (verified) | MIT-licensed open-source API development client for REST, GraphQL, and realtime protocols in the browser or self-hosted, with environments, collections, and team sync. |
+| [HTTPie](./api-dev-clients/httpie.md) | `tech:httpie` | `developer_tool` | `3.2.4` | `BSD-3-Clause` | maintenance (verified) | BSD-3-Clause command-line HTTP and API testing client with expressive syntax, built-in JSON handling, colorized output, persistent sessions, and wget-like downloads. |
 | [Insomnia](./api-dev-clients/insomnia.md) | `tech:insomnia` | `developer_tool` | `13.5.0` | `Apache-2.0` | active (verified) | Apache-2.0 open-source API development client by Kong for designing, debugging, and testing REST, GraphQL, gRPC, and WebSocket APIs with Git-syncable projects. |
 

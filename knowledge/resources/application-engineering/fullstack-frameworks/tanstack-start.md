@@ -28,7 +28,7 @@ external_ids:
 links:
   official_site: https://tanstack.com/start/latest
   documentation: https://tanstack.com/start/latest/docs/framework/react/overview
-  repository: https://github.com/TanStack/router
+  repository: https://github.com/TanStack/router/tree/main/packages/react-start
   changelog: https://github.com/TanStack/router/releases
   security_advisories: https://github.com/TanStack/router/security/advisories
 license:

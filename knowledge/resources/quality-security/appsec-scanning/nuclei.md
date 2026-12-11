@@ -16,7 +16,7 @@ maintainer:
 external_ids:
   github_repo: "projectdiscovery/nuclei"
 links:
-  official_site: "https://docs.projectdiscovery.io/opensource/nuclei/overview"
+  official_site: "https://projectdiscovery.io"
   documentation: "https://docs.projectdiscovery.io/opensource/nuclei/overview"
   repository: "https://github.com/projectdiscovery/nuclei"
   changelog: "https://github.com/projectdiscovery/nuclei/releases"
