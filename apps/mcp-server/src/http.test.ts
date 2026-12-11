@@ -265,6 +265,18 @@ describe("HTTP rate limiter", () => {
     expect(limiter.tryAcquire("1.2.3.4").allowed).toBe(true);
   });
 
+  it("ignores a non-limiter second argument (Vercel passes (req, res))", async () => {
+    // Regression: production invoked POST(request, response), so the
+    // limiter parameter received the platform response and every POST 500'd.
+    const req = new Request("https://toolchain.run/api/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
+    });
+    const res = await POST(req, {} as never);
+    expect(res.status).toBe(200);
+  });
+
   it("0 disables the limiter", () => {
     const limiter = createRateLimiter({ limitPerMin: 0 });
     for (let i = 0; i < 5; i += 1) expect(limiter.tryAcquire("1.2.3.4").allowed).toBe(true);

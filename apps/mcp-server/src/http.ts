@@ -309,7 +309,14 @@ export async function POST(
   limiter: RateLimiter = defaultRateLimiter,
 ): Promise<Response> {
   try {
-    const decision = limiter.tryAcquire(getClientIp(request));
+    // Vercel invokes named handlers as (request, response[, context]): the
+    // second argument is the platform response, not our limiter. Only honor
+    // the injected limiter when it really is one (local tests pass one).
+    const activeLimiter: RateLimiter =
+      limiter && typeof (limiter as { tryAcquire?: unknown }).tryAcquire === "function"
+        ? limiter
+        : defaultRateLimiter;
+    const decision = activeLimiter.tryAcquire(getClientIp(request));
     if (!decision.allowed) return rateLimitedResponse(request, decision.retryAfterMs);
     const transport = new WebStandardStreamableHTTPServerTransport({
       enableJsonResponse: true,
