@@ -1,0 +1,122 @@
+---
+schema_version: "2.0.0"
+id: "tech:asterisk"
+record_revision: 1
+kind: "developer_tool"
+name: "Asterisk"
+aliases: ["Asterisk PBX", "Asterisk Project"]
+summary: "Open-source communications framework and PBX for building voice, video, and messaging applications over SIP, WebRTC, and PSTN channels."
+primary_category: "application-engineering"
+subcategory: "realtime-communication"
+tags: ["open-source", "self-hosted", "messaging", "api-first", "gpl"]
+maintainer: {name: "Sangoma / Asterisk Project", type: "company", url: "https://www.asterisk.org"}
+external_ids: {github_repo: "asterisk/asterisk"}
+links: {official_site: "https://www.asterisk.org", documentation: "https://docs.asterisk.org", repository: "https://github.com/asterisk/asterisk", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: "GPL-2.0-only"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "GPL-2.0 open-source project; Sangoma commercial licensing/support is separate."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux"]
+languages: ["C"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: null
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You build PBX or communications applications with dialplans, channels, queues, and SIP/WebRTC/PSTN bridges.", evidence_ids: ["ev-002"]}
+    - {statement: "You want a mature open-source telephony framework you self-host and program.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You only need browser WebRTC SFU rooms without PBX telephony features.", evidence_ids: ["ev-002"]}
+    - {statement: "You cannot accept GPL-2.0 terms or operate telephony/SIP infrastructure.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Asterisk brings decades of telephony maturity, but GPL terms, dialplan complexity, and SIP operations are real constraints.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:webrtc", relation: "works_with", status: "conditional", conditions: "Asterisk bridges WebRTC endpoints to SIP/PSTN channels through its channel drivers when configured.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:livekit", relation: "alternative_to", status: "conditional", conditions: "LiveKit serves browser WebRTC SFU media; Asterisk serves PBX/telephony channels and applications.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "network_service"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Asterisk exposes SIP/AMI/ARI surfaces: use strong secrets, TLS/SRTP where required, firewall management interfaces, and apply Sangoma security advisories."
+evidence:
+  - {id: "ev-001", claim: "Asterisk is distributed under GPL version 2 per the LICENSE file in asterisk/asterisk, with alternative licenses available from Sangoma.", source_url: "https://github.com/asterisk/asterisk/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Asterisk site and documentation describe Asterisk as a free and open-source framework for building communications applications, sponsored by Sangoma.", source_url: "https://docs.asterisk.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable patch version was not verified in this revision; check the official Asterisk releases."
+  - "Certified Asterisk versus community Asterisk support boundaries were not pinned in this revision."
+spec:
+  interface: "daemon"
+  install_methods: ["Build from source from asterisk/asterisk", "Install distribution packages where available"]
+  primary_workflows: ["Route calls with extensions.conf dialplan contexts", "Bridge SIP/WebRTC/PSTN channels, queues, voicemail, and conferences", "Automate via AMI and ARI interfaces"]
+  config_files: ["extensions.conf", "sip.conf / pjsip.conf", "modules.conf", "asterisk.conf"]
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: null
+---
+
+# Asterisk
+
+## Overview
+Asterisk is a free and open-source framework for building communications applications, sponsored by Sangoma. It acts as a PBX/programmable switch connecting SIP, WebRTC, and PSTN channels with dialplans, queues, voicemail, conferencing, and AMI/ARI automation.
+
+## When to use
+- PBX and communications products needing channels, dialplans, queues, and media bridging.
+- Self-hosted telephony tied to SIP trunks and WebRTC clients.
+
+## When to avoid
+- Pure browser WebRTC media rooms with no PBX/telephony needs.
+- Products that cannot accept GPL-2.0 licensing for distributed Asterisk derivatives.
+
+## Installation and setup
+Build or install Asterisk from the asterisk/asterisk source, then start the daemon:
+```bash
+# Build/install Asterisk per official docs (asterisk/asterisk)
+asterisk -vvvvs
+```
+
+## Configuration and usage
+A minimal dialplan extension in extensions.conf:
+```ini
+[from-internal]
+exten => 100,1,Answer()
+ same => n,Echo()
+ same => n,Hangup()
+```
+
+## Limitations and trade-offs
+- GPL-2.0 terms constrain proprietary distribution of modified Asterisk code.
+- Dialplan/module configuration is powerful but intricate at scale.
+- Certified/commercial Asterisk support is separate from the GPL community build.
+
+## Security and trust
+- Asterisk exposes SIP/AMI/ARI surfaces: use strong secrets, TLS/SRTP where required, firewall management interfaces, and apply Sangoma security advisories.
+- Harden SIP authentication, restrict AMI/ARI to trusted networks, and follow Asterisk security advisories.
+- License claims are evidenced by ev-001 (GPL-2.0); product claims are evidenced by ev-002 (official documentation).
+
+## Version notes
+- Asterisk publishes LTS/certified and standard release lines; pin a supported branch and apply security releases promptly.
+- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Asterisk is distributed under GPL version 2 per the LICENSE file in asterisk/asterisk, with alternative licenses available from Sangoma. | https://github.com/asterisk/asterisk/blob/HEAD/LICENSE | 2026-12-11 |
+| `ev-002` | Official Asterisk site and documentation describe Asterisk as a free and open-source framework for building communications applications, sponsored by Sangoma. | https://docs.asterisk.org | 2026-12-11 |
+
+**Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Asterisk releases. Certified Asterisk versus community Asterisk support boundaries were not pinned in this revision.

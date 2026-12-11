@@ -1,0 +1,121 @@
+---
+schema_version: "2.0.0"
+id: "tech:react-hook-form"
+record_revision: 1
+kind: "library"
+name: "React Hook Form"
+aliases:
+  - "RHF"
+  - "react-hook-form"
+summary: "MIT-licensed performant React form library using uncontrolled inputs and refs to minimise re-renders, with validation resolvers, field arrays, and Controller for controlled components."
+primary_category: "application-engineering"
+subcategory: "frontend-frameworks"
+tags: ["open-source", "frontend", "react", "typescript", "javascript"]
+maintainer: {name: "React Hook Form contributors", type: "community", url: "https://react-hook-form.com"}
+external_ids: {github_repo: "react-hook-form/react-hook-form", npm_package: "react-hook-form", purl: "pkg:npm/react-hook-form"}
+links: {official_site: "https://react-hook-form.com", documentation: "https://react-hook-form.com/docs", repository: "https://github.com/react-hook-form/react-hook-form", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "MIT-licensed open-source library; no paid tier."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["browser", "cross-platform"]
+languages: ["TypeScript", "JavaScript"]
+software_status: {state: "active", replaced_by: null, note: "React-only library built around uncontrolled components subscribed via refs, with resolvers for external schema validators."}
+verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+fit:
+  use_when:
+    - {statement: "React forms (settings, checkout, CRUD) where uncontrolled inputs minimise re-renders on large forms.", evidence_ids: ["ev-002"]}
+    - {statement: "Forms validated by resolvers (Zod/Yup/schema) or mixing native inputs with controlled UI components via Controller.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Non-React forms (use TanStack Form adapters or framework-native approaches elsewhere).", evidence_ids: ["ev-002"]}
+    - {statement: "Fully controlled state architectures where every keystroke must flow through React state by design.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Uncontrolled-by-default model needs Controller bridging for controlled design-system components.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:react", relation: "requires", status: "verified", conditions: "React Hook Form is a React library: inputs are registered with React components through useForm hooks.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "Ships bundled TypeScript types for form values, resolvers, and field paths.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: local_code
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["browser_dom_access"]
+  trust_notes: "Re-validate all submitted data server-side; RHF validation is client UX only."
+evidence:
+  - {id: "ev-001", claim: "The react-hook-form/react-hook-form repository is the MIT-licensed React form library using uncontrolled inputs to minimise re-renders.", source_url: "https://github.com/react-hook-form/react-hook-form", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "React Hook Form official docs cover useForm/register/Controller, validation resolvers, field arrays, and devtools.", source_url: "https://react-hook-form.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable patch version was not pinned in this revision; check react-hook-form releases."
+  - "Resolver package versions for specific schema libraries (Zod/Yup/etc.) were not pinned in this revision."
+spec:
+  package_ecosystem: npm
+  package_name: react-hook-form
+  install_command: npm install react-hook-form
+  module_formats: ["esm", "cjs"]
+  typescript_types: bundled
+---
+
+# React Hook Form
+
+## Overview
+React Hook Form builds forms from uncontrolled inputs registered with useForm. Because values live in refs/subscriptions rather than component state, typing does not re-render the form tree, while Controller and resolvers integrate controlled components and schema validation.
+
+## When to use
+- React forms (settings, checkout, CRUD) where uncontrolled inputs minimise re-renders on large forms.
+- Forms validated by resolvers (Zod/Yup/schema) or mixing native inputs with controlled UI components via Controller.
+
+## When to avoid
+- Non-React forms (use TanStack Form adapters or framework-native approaches elsewhere).
+- Fully controlled state architectures where every keystroke must flow through React state by design.
+
+## Installation and setup
+```bash
+npm install react-hook-form
+```
+
+## Configuration and usage
+Minimal usage:
+
+```typescript
+import { useForm } from "react-hook-form";
+
+type Values = { email: string };
+export function SignupForm() {
+  const { register, handleSubmit, formState: { errors } } = useForm<Values>();
+  const onSubmit = (values: Values) => fetch("/api/signup", { method: "POST", body: JSON.stringify(values) });
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <input {...register("email", { required: true })} placeholder="Email" />
+      {errors.email ? <p role="alert">Email is required</p> : null}
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+```
+
+## Limitations and trade-offs
+- Uncontrolled-by-default model needs Controller bridging for controlled design-system components.
+- Async validation/debounce and field-array operations need deliberate resolver/UX wiring per form.
+- Licence, pricing, and feature claims in this record are limited to ev-001/ev-002 (official sources, observed 2026-12-11); exact current versions/prices are listed under Unknowns.
+
+## Security and trust
+- Re-validate all submitted data server-side; RHF validation is client UX only.
+- Avoid logging full form values (including tokens/PII) to analytics or error tools.
+- Official documentation: https://react-hook-form.com/docs
+
+## Version notes
+- React Hook Form v7 is the long-running major line; pin the major and review resolver compatibility when upgrading.
+- `latest_stable` is intentionally null in this revision (partially_verified, 2026-12-11); confirm the current release on the official repository/docs before pinning.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | The react-hook-form/react-hook-form repository is the MIT-licensed React form library using uncontrolled inputs to minimise re-renders. | https://github.com/react-hook-form/react-hook-form | 2026-12-11 |
+| `ev-002` | React Hook Form official docs cover useForm/register/Controller, validation resolvers, field arrays, and devtools. | https://react-hook-form.com/docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable patch version was not pinned in this revision; check react-hook-form releases. Resolver package versions for specific schema libraries (Zod/Yup/etc.) were not pinned in this revision.

@@ -1,0 +1,119 @@
+---
+schema_version: "2.0.0"
+id: tech:influxdb
+record_revision: 1
+kind: database_engine
+name: "InfluxDB"
+aliases: ["Influx"]
+summary: "Time-series database for metrics, events, and IoT telemetry, storing timestamped data with query support for analytical access patterns."
+primary_category: data-systems
+subcategory: nosql-databases
+tags: ["analytics", "metrics", "self-hosted", "nosql"]
+maintainer:
+  name: "InfluxData"
+  type: company
+  url: "https://www.influxdata.com"
+external_ids:
+  github_repo: influxdata/influxdb
+links:
+  official_site: "https://www.influxdata.com/"
+  documentation: "https://docs.influxdata.com/"
+  repository: "https://github.com/influxdata/influxdb"
+license:
+  spdx: null
+  status: unknown
+  evidence_ids: ["ev-001"]
+pricing:
+  model: freemium
+  summary: "InfluxDB releases vary by edition and version; exact license terms and cloud pricing were not verified in this record."
+  status: unknown
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["Go", "Rust"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: partially_verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You ingest large volumes of timestamped metrics or telemetry and query time-windowed aggregates.", evidence_ids: ["ev-002"]}
+    - {statement: "You need a dedicated store for monitoring data separate from transactional application data.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your workload is primarily relational transactions, joins, or document-style application state.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "High-cardinality tag design can overload storage and query performance if modeled like relational tables.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both store time-series and analytical data; InfluxDB is purpose-built for metrics ingestion while ClickHouse is general columnar OLAP.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Issue scoped tokens per writer and reader, and back up bucket data before upgrades."
+lock_in:
+  level: medium
+  notes: "Edition and version differences affect features and portability; verify the exact build."
+evidence:
+  - {id: ev-001, claim: "InfluxDB GitHub repository is the primary source for the InfluxData time-series database implementation.", source_url: "https://github.com/influxdata/influxdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official InfluxData documentation covers writing time-series data, buckets, tasks, and querying.", source_url: "https://docs.influxdata.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Exact licensing for the edition and version being deployed was not verified in this record."
+spec:
+  data_model: "time_series"
+  query_languages: ["InfluxQL", "SQL"]
+  acid_support: false
+  deployment_modes: ["self_hosted", "managed"]
+---
+
+# InfluxDB
+
+## Overview
+InfluxDB is a purpose-built time-series database optimized for high-volume timestamped writes and time-windowed queries. It serves metrics, observability, and IoT workloads where ingestion volume dwarfs relational complexity.
+
+## When to use
+- You ingest large volumes of timestamped metrics or telemetry and query time-windowed aggregates.
+- You need a dedicated store for monitoring data separate from transactional application data.
+
+## When to avoid
+- Your workload is primarily relational transactions, joins, or document-style application state.
+
+## Installation and setup
+```bash
+docker run -d -p 8086:8086 -v influxdb-data:/var/lib/influxdb2 influxdb:2
+```
+
+## Configuration and usage
+```bash
+curl -X POST "http://localhost:8086/api/v2/write?org=dev&bucket=metrics&precision=s" \
+  -H "Authorization: Token $INFLUX_TOKEN" \
+  --data-raw "temperature,room=lab value=21.5 1735689600"
+```
+
+## Limitations and trade-offs
+- High-cardinality tag design can overload storage and query performance if modeled like relational tables.
+- Edition and version differences (open-source versus enterprise/cloud) change features and licensing; verify the exact build.
+
+## Security and trust
+- Issue scoped tokens per writer and reader, and back up bucket data before upgrades.
+- Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository | Official source | 2026-12-11 |
+| `ev-002` | Official docs | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Exact licensing for the edition and version being deployed was not verified in this record.

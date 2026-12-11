@@ -1,0 +1,140 @@
+---
+schema_version: "2.0.0"
+id: "tech:keras"
+record_revision: 1
+kind: "library"
+name: "Keras"
+aliases: ["keras-io"]
+summary: "High-level deep-learning API (now multi-backend) for building, training, and deploying neural networks in Python on TensorFlow, JAX, or PyTorch."
+primary_category: "ai-ml"
+subcategory: "ai-sdks-frameworks"
+tags: ["open-source", "python", "gpu-inference", "llm", "runtime"]
+maintainer:
+  name: "Keras team"
+  type: "community"
+  url: "https://keras.io"
+external_ids:
+  github_repo: "keras-team/keras"
+  pypi_package: "keras"
+  purl: "pkg:pypi/keras"
+links:
+  official_site: "https://keras.io"
+  documentation: "https://keras.io/api/"
+  repository: "https://github.com/keras-team/keras"
+  changelog: "https://github.com/keras-team/keras/releases"
+  pricing: null
+  security_advisories: null
+license:
+  spdx: "Apache-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "Apache-2.0 open-source library; backend frameworks and GPU compute are separate."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["Python"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Keras 3 multi-backend release line runs the same API on TensorFlow, JAX, or PyTorch backends."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {"statement": "You want a high-level, beginner-friendly neural-network API with a choice of backend (TensorFlow/JAX/PyTorch).", "evidence_ids": ["ev-001", "ev-002"]}
+    - {"statement": "You are prototyping or teaching models and shipping via Keras export paths (ONNX/TFLite/saved models).", "evidence_ids": ["ev-001", "ev-002"]}
+  avoid_when:
+    - {"statement": "You need low-level PyTorch custom training loops, kernels, or the deepest LLM-training ecosystem features.", "evidence_ids": ["ev-001"]}
+    - {"statement": "Your runtime is not Python, or you need a pure inference engine rather than a training framework.", "evidence_ids": ["ev-001"]}
+  tradeoffs:
+    - {"statement": "Readable model code and backend portability trade against abstraction overhead versus writing backend-native code.", "evidence_ids": ["ev-001"]}
+relationships:
+  - {"target_id": "tech:tensorflow", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Keras was originated with TensorFlow and remains a first-class backend choice.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - {"target_id": "tech:pytorch", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Keras offers a higher-level multi-backend API; PyTorch offers lower-level eager control and ecosystem depth.", "status": "conditional", "evidence_ids": ["ev-001"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["gpu_compute", "filesystem_read"]
+  trust_notes: "Install Keras plus a pinned backend from official indexes; saved-model loading paths can execute code, so prefer vetted safetensors/ONNX artifacts for untrusted models."
+evidence:
+  - {"id": "ev-001", "claim": "Keras repository is Apache-2.0 licensed (keras-team/keras) as the multi-backend deep-learning API.", "source_url": "https://github.com/keras-team/keras", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-002", "claim": "Keras documentation describes building and training models across TensorFlow, JAX, and PyTorch backends.", "source_url": "https://keras.io/api/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+unknowns:
+  - "Backend/version compatibility matrices change per Keras release; pin keras with your chosen backend together."
+  - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "keras"
+  install_command: "pip install keras"
+  module_formats: ["python", "wheel"]
+  runtime_requirements: "Python with one backend installed (tensorflow, jax, or torch); pin versions together"
+  tree_shakeable: false
+  typescript_types: "none"
+  zero_dependencies: false
+---
+
+# Keras
+
+## Overview
+Keras is a high-level Python deep-learning API for defining, training, and deploying neural networks. In its current multi-backend form the same Keras code runs on TensorFlow, JAX, or PyTorch, making it a portable layer for prototypes, teaching, and production models that do not need backend-specific low-level control.
+
+## When to use
+- Rapid prototyping and education with readable model definitions.
+- Portable models that should run across TensorFlow/JAX/PyTorch backends.
+
+## When to avoid
+- Custom training loops or kernels where backend-native APIs (especially PyTorch) give more control.
+- Production LLM training/serving stacks built directly on PyTorch-native libraries.
+
+## Installation and setup
+Install Keras and exactly one pinned backend for your hardware:
+```bash
+pip install keras  # plus one pinned backend: tensorflow, jax, or torch
+```
+
+## Configuration and usage
+Define and train a tiny classifier with the Functional/Sequential API:
+```python
+import os
+os.environ.setdefault("KERAS_BACKEND", "tensorflow")  # or "jax" / "torch"
+
+import keras
+from keras import layers
+
+model = keras.Sequential([
+    layers.Input(shape=(10,)),
+    layers.Dense(32, activation="relu"),
+    layers.Dense(1, activation="sigmoid"),
+])
+model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
+print(model.summary())
+```
+
+## Limitations and trade-offs
+- Backend version pinning is the main operational friction; Keras, backend, and CUDA versions must move together.
+- Abstractions hide backend specifics, which helps portability but can complicate debugging performance bottlenecks.
+
+## Security and trust
+- Install from official package indexes and record exact keras/backend versions in your lockfile.
+- Treat .keras/.h5 saved models from untrusted sources as code-bearing artifacts; prefer safetensors/ONNX where possible.
+
+## Version notes
+- Releases are semantic-versioned on GitHub/PyPI; pin the keras release matching your chosen backend's supported version range.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Keras GitHub repository | https://github.com/keras-team/keras | 2026-12-11 |
+| `ev-002` | Keras API documentation | https://keras.io/api/ | 2026-12-11 |
+
+**Unknowns:** Backend/version compatibility matrices change per Keras release; pin keras with your chosen backend together. Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time.

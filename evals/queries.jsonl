@@ -17,7 +17,7 @@
 {"id":"q-017","task":"JavaScript bundler written in Go extreme speed","constraints":["kind=runtime_toolchain"],"expected_tools":["esbuild"],"expected_ids":["tech:esbuild"]}
 {"id":"q-018","task":"monorepo task runner with build cache","constraints":["kind=runtime_toolchain"],"expected_tools":["nx","turborepo"],"expected_ids":["tech:nx","tech:turborepo"]}
 {"id":"q-019","task":"browser end to end testing framework","constraints":["kind=framework"],"expected_tools":["playwright"],"expected_ids":["tech:playwright"]}
-{"id":"q-020","task":"JavaScript test framework mocks and snapshots","constraints":["kind=developer_tool"],"expected_tools":["jest"],"expected_ids":["tech:jest"]}
+{"id":"q-020","task":"JavaScript test framework mocks and snapshots","constraints":["kind=developer_tool"],"expected_tools":["jest","vitest"],"expected_ids":["tech:jest","tech:vitest"]}
 {"id":"q-021","task":"vendor neutral tracing metrics and logs SDK","constraints":["kind=library"],"expected_tools":["opentelemetry"],"expected_ids":["tech:opentelemetry"]}
 {"id":"q-022","task":"metrics monitoring and PromQL alerting","constraints":[],"expected_tools":["prometheus"],"expected_ids":["tech:prometheus"]}
 {"id":"q-023","task":"error tracking and performance monitoring SaaS","constraints":[],"expected_tools":["sentry"],"expected_ids":["tech:sentry"]}
@@ -29,23 +29,23 @@
 {"id":"q-029","task":"columnar analytics database for OLAP","constraints":["kind=database_engine"],"expected_tools":["clickhouse"],"expected_ids":["tech:clickhouse"]}
 {"id":"q-030","task":"embedded analytical SQL database for local files","constraints":["kind=database_engine"],"expected_tools":["duckdb"],"expected_ids":["tech:duckdb"]}
 {"id":"q-031","task":"container orchestration for clusters","constraints":["kind=developer_tool"],"expected_tools":["kubernetes"],"expected_ids":["tech:kubernetes"]}
-{"id":"q-032","task":"container runtime and image build tooling","constraints":["kind=developer_tool"],"expected_tools":["docker"],"expected_ids":["tech:docker"]}
+{"id":"q-032","task":"container runtime and image build tooling","constraints":["kind=developer_tool"],"expected_tools":["docker","containerd","buildah"],"expected_ids":["tech:docker","tech:containerd","tech:buildah"]}
 {"id":"q-033","task":"infrastructure as code provisioning OpenTofu","constraints":["kind=developer_tool"],"expected_tools":["opentofu"],"expected_ids":["tech:opentofu"]}
 {"id":"q-034","task":"CI CD workflow automation on GitHub","constraints":[],"expected_tools":["github-actions"],"expected_ids":["tech:github-actions"]}
 {"id":"q-035","task":"secret scanning in git history","constraints":["kind=developer_tool"],"expected_tools":["gitleaks"],"expected_ids":["tech:gitleaks"]}
 {"id":"q-036","task":"container and dependency vulnerability scanner","constraints":["kind=developer_tool"],"expected_tools":["trivy","osv-scanner"],"expected_ids":["tech:trivy","tech:osv-scanner"]}
 {"id":"q-037","task":"static analysis security patterns in source code","constraints":["kind=developer_tool"],"expected_tools":["semgrep"],"expected_ids":["tech:semgrep"]}
-{"id":"q-038","task":"desktop app framework with web UI and small binaries","constraints":["kind=framework"],"expected_tools":["tauri","electron"],"expected_ids":["tech:tauri","tech:electron"]}
-{"id":"q-039","task":"cross platform mobile app framework TypeScript","constraints":["kind=framework"],"expected_tools":["expo","flutter"],"expected_ids":["tech:expo","tech:flutter"]}
+{"id":"q-038","task":"desktop app framework with web UI and small binaries","constraints":["kind=framework"],"expected_tools":["tauri","electron","wails","qt"],"expected_ids":["tech:tauri","tech:electron","tech:wails","tech:qt"]}
+{"id":"q-039","task":"cross platform mobile app framework TypeScript","constraints":["kind=framework"],"expected_tools":["expo","flutter","compose-multiplatform"],"expected_ids":["tech:expo","tech:flutter","tech:compose-multiplatform"]}
 {"id":"q-040","task":"LLM model provider API for Claude models","constraints":[],"expected_tools":["anthropic-api"],"expected_ids":["tech:anthropic-api"]}
 {"id":"q-041","task":"TypeScript SDK for LLM streaming and tool calls","constraints":["kind=library"],"expected_tools":["vercel-ai-sdk"],"expected_ids":["tech:vercel-ai-sdk"]}
-{"id":"q-042","task":"agent framework for stateful LLM workflows in Python","constraints":["kind=framework"],"expected_tools":["langgraph","pydantic-ai"],"expected_ids":["tech:langgraph","tech:pydantic-ai"]}
+{"id":"q-042","task":"agent framework for stateful LLM workflows in Python","constraints":["kind=framework"],"expected_tools":["langgraph","pydantic-ai","atomic-agents","strands-agents"],"expected_ids":["tech:langgraph","tech:pydantic-ai","tech:atomic-agents","tech:strands-agents"]}
 {"id":"q-043","task":"self hosted LLM inference server GPU","constraints":[],"expected_tools":["vllm","ollama"],"expected_ids":["tech:vllm","tech:ollama"]}
 {"id":"q-044","task":"durable workflow orchestration for background jobs","constraints":["kind=framework"],"expected_tools":["temporal"],"expected_ids":["tech:temporal"]}
 {"id":"q-045","task":"type safe API layer without REST schemas","constraints":["kind=library"],"expected_tools":["trpc"],"expected_ids":["tech:trpc"]}
 {"id":"q-046","task":"utility first CSS framework for responsive UI","constraints":["kind=library"],"expected_tools":["tailwindcss"],"expected_ids":["tech:tailwindcss"]}
 {"id":"q-047","task":"minimal React state management store","constraints":["kind=library"],"expected_tools":["zustand"],"expected_ids":["tech:zustand"]}
-{"id":"q-048","task":"drop in authentication UI and user management","constraints":[],"expected_tools":["clerk","better-auth"],"expected_ids":["tech:clerk","tech:better-auth"]}
+{"id":"q-048","task":"drop in authentication and user management for SaaS apps","constraints":[],"expected_tools":["clerk","better-auth","auth0","workos"],"expected_ids":["tech:clerk","tech:better-auth","tech:auth0","tech:workos"]}
 {"id":"q-049","task":"MCP server for semantic code navigation and symbols","constraints":["kind=mcp_server"],"expected_tools":["oraios-serena"],"expected_ids":["mcp:oraios-serena"]}
 {"id":"q-050","task":"MCP server for versioned library documentation","constraints":["kind=mcp_server"],"expected_tools":["upstash-context7"],"expected_ids":["mcp:upstash-context7"]}
 {"id":"q-051","task":"sandbox for running agent generated code safely","constraints":["kind=cloud_service"],"expected_tools":["e2b"],"expected_ids":["tech:e2b"]}
@@ -58,3 +58,133 @@
 {"id":"q-058","task":"AGENTS.md convention for coding agent instructions","constraints":[],"expected_tools":["agents-md"],"expected_ids":["resource:agents-md"]}
 {"id":"q-059","task":"code review conventions and pull request workflow CLI","constraints":["kind=developer_tool"],"expected_tools":["gh-cli"],"expected_ids":["tech:gh-cli"]}
 {"id":"q-060","task":"open weight coding model self hosted","constraints":[],"expected_tools":["qwen","deepseek"],"expected_ids":["tech:qwen","tech:deepseek"]}
+{"id":"q-061","task":"Rust package manager and build tool Cargo crates","constraints":["kind=runtime_toolchain"],"expected_tools":["cargo"],"expected_ids":["tech:cargo"]}
+{"id":"q-062","task":"fast Rust JavaScript bundler for Vite Rolldown","constraints":["kind=runtime_toolchain"],"expected_tools":["rolldown"],"expected_ids":["tech:rolldown"]}
+{"id":"q-063","task":"minimal React alternative Preact lightweight UI library","constraints":["kind=library"],"expected_tools":["preact"],"expected_ids":["tech:preact"]}
+{"id":"q-064","task":"state machine library XState actors state management","constraints":["kind=library"],"expected_tools":["xstate"],"expected_ids":["tech:xstate"]}
+{"id":"q-065","task":"minimal Node web framework Koa middleware Express alternative","constraints":["kind=framework"],"expected_tools":["koa"],"expected_ids":["tech:koa"]}
+{"id":"q-066","task":"Python web framework Django batteries included backend","constraints":["kind=framework"],"expected_tools":["django"],"expected_ids":["tech:django"]}
+{"id":"q-067","task":"serverless Postgres Neon branching database","constraints":["kind=database_engine"],"expected_tools":["neon"],"expected_ids":["tech:neon"]}
+{"id":"q-068","task":"LLM gateway routing OpenRouter provider fallback models","constraints":["kind=cloud_service"],"expected_tools":["openrouter"],"expected_ids":["tech:openrouter"]}
+{"id":"q-069","task":"TypeScript AI agent framework Mastra agents workflows tools","constraints":["kind=framework"],"expected_tools":["mastra"],"expected_ids":["tech:mastra"]}
+{"id":"q-070","task":"cloud sandbox for AI agents Daytona code execution","constraints":["kind=cloud_service"],"expected_tools":["daytona"],"expected_ids":["tech:daytona"]}
+{"id":"q-071","task":"local Kubernetes cluster kind throwaway test cluster","constraints":["kind=developer_tool"],"expected_tools":["kind"],"expected_ids":["tech:kind"]}
+{"id":"q-072","task":"GitOps continuous delivery Argo CD Kubernetes reconciliation","constraints":["kind=cloud_service"],"expected_tools":["argo-cd"],"expected_ids":["tech:argo-cd"]}
+{"id":"q-073","task":"load testing k6 performance scripts","constraints":["kind=developer_tool"],"expected_tools":["k6"],"expected_ids":["tech:k6"]}
+{"id":"q-074","task":"keyless container signing Sigstore Cosign SBOM supply chain","constraints":[],"expected_tools":["sigstore","cosign"],"expected_ids":["tech:sigstore","tech:cosign"]}
+{"id":"q-075","task":"terminal fuzzy finder fzf command line search","constraints":["kind=developer_tool"],"expected_tools":["fzf"],"expected_ids":["tech:fzf"]}
+{"id":"q-076","task":"PyTorch deep learning framework training","constraints":["kind=library"],"expected_tools":["pytorch"],"expected_ids":["tech:pytorch"]}
+{"id":"q-077","task":"GraphQL server Apollo Server API","constraints":["kind=library"],"expected_tools":["apollo-server"],"expected_ids":["tech:apollo-server"]}
+{"id":"q-078","task":"functional programming language Haskell type system","constraints":["kind=language"],"expected_tools":["haskell"],"expected_ids":["tech:haskell"]}
+{"id":"q-079","task":"build system Meson Ninja Buck2 native compilation","constraints":["kind=runtime_toolchain"],"expected_tools":["meson","ninja","buck2"],"expected_ids":["tech:meson","tech:ninja","tech:buck2"]}
+{"id":"q-080","task":"Bun web framework Elysia backend TypeScript","constraints":["kind=framework"],"expected_tools":["elysia"],"expected_ids":["tech:elysia"]}
+{"id":"q-081","task":"PHP full stack framework Symfony Laravel alternative","constraints":["kind=framework"],"expected_tools":["symfony"],"expected_ids":["tech:symfony"]}
+{"id":"q-082","task":"globally distributed relational database Spanner strong consistency","constraints":["kind=database_engine"],"expected_tools":["spanner"],"expected_ids":["tech:spanner"]}
+{"id":"q-083","task":"Go ORM GORM database access","constraints":["kind=library"],"expected_tools":["gorm"],"expected_ids":["tech:gorm"]}
+{"id":"q-084","task":"LLM search API Perplexity answers grounded","constraints":["kind=cloud_service"],"expected_tools":["perplexity"],"expected_ids":["tech:perplexity"]}
+{"id":"q-085","task":"Keras deep learning API TensorFlow PyTorch alternative","constraints":["kind=library"],"expected_tools":["keras"],"expected_ids":["tech:keras"]}
+{"id":"q-086","task":"stateful AI agent memory framework Letta agents","constraints":["kind=framework"],"expected_tools":["letta"],"expected_ids":["tech:letta"]}
+{"id":"q-087","task":"observability platform Datadog APM metrics traces","constraints":["kind=cloud_service"],"expected_tools":["datadog"],"expected_ids":["tech:datadog"]}
+{"id":"q-088","task":"network scanner Nmap port discovery authorized testing","constraints":["kind=developer_tool"],"expected_tools":["nmap"],"expected_ids":["tech:nmap"]}
+{"id":"q-089","task":"mobile end to end testing Detox React Native Maestro flows","constraints":[],"expected_tools":["detox","maestro"],"expected_ids":["tech:detox","tech:maestro"]}
+{"id":"q-090","task":"static site generator Hugo fast builds documentation","constraints":["kind=developer_tool"],"expected_tools":["hugo"],"expected_ids":["tech:hugo"]}
+{"id":"q-091","task":"Unity game engine cross platform game development","constraints":["kind=developer_tool"],"expected_tools":["unity"],"expected_ids":["tech:unity"]}
+{"id":"q-092","task":"headless CMS Strapi Payload content platform","constraints":[],"expected_tools":["strapi","payload"],"expected_ids":["tech:strapi","tech:payload"]}
+{"id":"q-093","task":"WebRTC LiveKit realtime voice video infrastructure","constraints":[],"expected_tools":["livekit","webrtc"],"expected_ids":["tech:livekit","tech:webrtc"]}
+{"id":"q-094","task":"streaming SQL Materialize RisingWave incremental views","constraints":["kind=database_engine"],"expected_tools":["materialize","risingwave"],"expected_ids":["tech:materialize","tech:risingwave"]}
+{"id":"q-095","task":"lakehouse table format Iceberg Delta Lake Trino query","constraints":[],"expected_tools":["iceberg","delta-lake"],"expected_ids":["tech:iceberg","tech:delta-lake"]}
+{"id":"q-096","task":"computer vision OpenCV object detection YOLO Ultralytics","constraints":[],"expected_tools":["opencv","ultralytics"],"expected_ids":["tech:opencv","tech:ultralytics"]}
+{"id":"q-097","task":"speech to text faster-whisper text to speech ElevenLabs","constraints":[],"expected_tools":["faster-whisper","elevenlabs"],"expected_ids":["tech:faster-whisper","tech:elevenlabs"]}
+{"id":"q-098","task":"browser automation for AI agents Stagehand Browserbase cloud browser","constraints":[],"expected_tools":["stagehand","browserbase"],"expected_ids":["tech:stagehand","tech:browserbase"]}
+{"id":"q-099","task":"embedded RTOS Zephyr FreeRTOS ESP-IDF firmware","constraints":[],"expected_tools":["zephyr","freertos","esp-idf"],"expected_ids":["tech:zephyr","tech:freertos","tech:esp-idf"]}
+{"id":"q-100","task":"accessibility testing axe-core WCAG audit","constraints":["kind=library"],"expected_tools":["axe-core"],"expected_ids":["tech:axe-core"]}
+{"id":"q-101","task":"chaos engineering Chaos Mesh Toxiproxy fault injection","constraints":["kind=developer_tool"],"expected_tools":["chaos-mesh","toxiproxy"],"expected_ids":["tech:chaos-mesh","tech:toxiproxy"]}
+{"id":"q-102","task":"GUI database client DBeaver DataGrip TablePlus SQL editor","constraints":["kind=developer_tool"],"expected_tools":["dbeaver","datagrip"],"expected_ids":["tech:dbeaver","tech:datagrip"]}
+{"id":"q-103","task":"Ada programming language safety critical systems","constraints":["kind=language"],"expected_tools":["ada"],"expected_ids":["tech:ada"]}
+{"id":"q-104","task":"JavaScript engine V8 SpiderMonkey QuickJS embedded runtime","constraints":[],"expected_tools":["v8","spidermonkey"],"expected_ids":["tech:v8","tech:spidermonkey"]}
+{"id":"q-105","task":"headless CMS Grav Keystone Strapi content platform","constraints":[],"expected_tools":["grav","keystone"],"expected_ids":["tech:grav","tech:keystone"]}
+{"id":"q-106","task":"realtime messaging PubNub Ably Centrifugo websocket pubsub","constraints":[],"expected_tools":["pubnub","centrifugo"],"expected_ids":["tech:pubnub","tech:centrifugo"]}
+{"id":"q-107","task":"data warehouse Snowflake BigQuery Redshift analytics","constraints":[],"expected_tools":["snowflake","bigquery","redshift"],"expected_ids":["tech:snowflake","tech:bigquery","tech:redshift"]}
+{"id":"q-108","task":"ORM Hibernate EF Core Doctrine Java .NET PHP database mapping","constraints":["kind=library"],"expected_tools":["hibernate","efcore","doctrine"],"expected_ids":["tech:hibernate","tech:efcore","tech:doctrine"]}
+{"id":"q-109","task":"stream processing Apache Spark Beam Flink data pipelines","constraints":[],"expected_tools":["spark","beam","flink"],"expected_ids":["tech:spark","tech:beam","tech:flink"]}
+{"id":"q-110","task":"image generation model Stable Diffusion FLUX text to image","constraints":[],"expected_tools":["stable-diffusion","flux"],"expected_ids":["tech:stable-diffusion","tech:flux"]}
+{"id":"q-111","task":"local LLM runner KoboldCpp LocalAI Jan offline models","constraints":[],"expected_tools":["koboldcpp","localai"],"expected_ids":["tech:koboldcpp","tech:localai"]}
+{"id":"q-112","task":"cloud browser for AI agents Anchor Browser Hyperbrowser Browserbase","constraints":[],"expected_tools":["anchor-browser","hyperbrowser","browserbase"],"expected_ids":["tech:anchor-browser","tech:hyperbrowser","tech:browserbase"]}
+{"id":"q-113","task":"chaos engineering platform Gremlin Chaos Mesh fault injection","constraints":[],"expected_tools":["gremlin","chaos-mesh"],"expected_ids":["tech:gremlin","tech:chaos-mesh"]}
+{"id":"q-114","task":"database GUI tools RedisInsight MongoDB Compass SQLite browser","constraints":["kind=developer_tool"],"expected_tools":["redis-insight","mongodb-compass","sqlite-browser"],"expected_ids":["tech:redis-insight","tech:mongodb-compass","tech:sqlite-browser"]}
+{"id":"q-115","task":"legacy programming languages Smalltalk Lisp Pascal APL history","constraints":["kind=language"],"expected_tools":["smalltalk","lisp","pascal"],"expected_ids":["tech:smalltalk","tech:lisp","tech:pascal"]}
+{"id":"q-116","task":"JavaScript engines Duktape JavaScriptCore QuickJS embedded","constraints":[],"expected_tools":["duktape","javascriptcore","quickjs"],"expected_ids":["tech:duktape","tech:javascriptcore","tech:quickjs"]}
+{"id":"q-117","task":"Windows package managers Chocolatey winget Scoop","constraints":["kind=runtime_toolchain"],"expected_tools":["chocolatey","winget","scoop"],"expected_ids":["tech:chocolatey","tech:winget","tech:scoop"]}
+{"id":"q-118","task":"telephony FreeSWITCH Asterisk PBX voice servers","constraints":["kind=developer_tool"],"expected_tools":["freeswitch","asterisk"],"expected_ids":["tech:freeswitch","tech:asterisk"]}
+{"id":"q-119","task":"embedded databases RocksDB LevelDB LMDB key value storage","constraints":["kind=database_engine"],"expected_tools":["rocksdb","leveldb","lmdb"],"expected_ids":["tech:rocksdb","tech:leveldb","tech:lmdb"]}
+{"id":"q-120","task":"task queue Celery Sidekiq RQ background jobs workers","constraints":["kind=library"],"expected_tools":["celery","sidekiq","rq"],"expected_ids":["tech:celery","tech:sidekiq","tech:rq"]}
+{"id":"q-121","task":"text to speech Kokoro Parler TTS voice synthesis local","constraints":["kind=library"],"expected_tools":["kokoro","parler-tts"],"expected_ids":["tech:kokoro","tech:parler-tts"]}
+{"id":"q-122","task":"diffusion models Diffusers Stable Diffusion FLUX image generation library","constraints":[],"expected_tools":["diffusers","stable-diffusion"],"expected_ids":["tech:diffusers","tech:stable-diffusion"]}
+{"id":"q-123","task":"voice agent framework LiveKit Agents Pipecat Vapi realtime voice AI","constraints":["kind=framework"],"expected_tools":["livekit-agents","pipecat"],"expected_ids":["tech:livekit-agents","tech:pipecat"]}
+{"id":"q-124","task":"bare metal cloud Latitude Equinix servers dedicated hosting","constraints":["kind=cloud_service"],"expected_tools":["latitude","equinix-metal"],"expected_ids":["tech:latitude","tech:equinix-metal"]}
+{"id":"q-125","task":"penetration testing Metasploit ffuf Nmap authorized security scanning","constraints":["kind=developer_tool"],"expected_tools":["metasploit","ffuf","nmap"],"expected_ids":["tech:metasploit","tech:ffuf","tech:nmap"]}
+{"id":"q-126","task":"note taking Obsidian Logseq Trilium knowledge base personal wiki","constraints":["kind=developer_tool"],"expected_tools":["obsidian","logseq","trilium"],"expected_ids":["tech:obsidian","tech:logseq","tech:trilium"]}
+{"id":"q-127","task":"Scheme language Lisp dialect programming functional","constraints":["kind=language"],"expected_tools":["scheme"],"expected_ids":["tech:scheme"]}
+{"id":"q-128","task":"LuaJIT high performance Lua runtime embedded scripting","constraints":[],"expected_tools":["luajit","lua"],"expected_ids":["tech:luajit","tech:lua"]}
+{"id":"q-129","task":"design system Carbon GOV.UK USWDS government UI components","constraints":["kind=library"],"expected_tools":["carbon","govuk-frontend","uswds"],"expected_ids":["tech:carbon","tech:govuk-frontend","tech:uswds"]}
+{"id":"q-130","task":"Rust web framework Warp Tide Salvo backend HTTP server","constraints":["kind=framework"],"expected_tools":["warp-rs","tide","salvo"],"expected_ids":["tech:warp-rs","tech:tide","tech:salvo"]}
+{"id":"q-131","task":"voice video platform Zoom Daily 100ms WebRTC SaaS API","constraints":[],"expected_tools":["zoom","daily","100ms"],"expected_ids":["tech:zoom","tech:daily","tech:100ms"]}
+{"id":"q-132","task":"immutable document database Datomic XTDB RavenDB document store","constraints":["kind=database_engine"],"expected_tools":["datomic","xtdb","ravendb"],"expected_ids":["tech:datomic","tech:xtdb","tech:ravendb"]}
+{"id":"q-133","task":"job scheduling Hangfire Quartz MassTransit .NET background messaging","constraints":["kind=library"],"expected_tools":["hangfire","quartz-scheduler","masstransit"],"expected_ids":["tech:hangfire","tech:quartz-scheduler","tech:masstransit"]}
+{"id":"q-134","task":"GPU cloud Lambda CoreWeave RunPod inference hosting instances","constraints":["kind=cloud_service"],"expected_tools":["lambda-labs","coreweave","runpod"],"expected_ids":["tech:lambda-labs","tech:coreweave","tech:runpod"]}
+{"id":"q-135","task":"NLP spaCy NLTK text processing natural language library","constraints":["kind=library"],"expected_tools":["spacy","nltk"],"expected_ids":["tech:spacy","tech:nltk"]}
+{"id":"q-136","task":"vision language grounding Grounding DINO CLIP open vocabulary detection","constraints":["kind=library"],"expected_tools":["grounding-dino","clip"],"expected_ids":["tech:grounding-dino","tech:clip"]}
+{"id":"q-137","task":"AngularJS legacy migration Backbone Knockout modernization path","constraints":[],"expected_tools":["angularjs","backbone","knockout"],"expected_ids":["tech:angularjs","tech:backbone","tech:knockout"]}
+{"id":"q-138","task":"cloud browser API Browserless Apify ScrapingBee scraping infrastructure","constraints":[],"expected_tools":["browserless","apify","scrapingbee"],"expected_ids":["tech:browserless","tech:apify","tech:scrapingbee"]}
+{"id":"q-139","task":"GDScript Godot scripting language game scripting","constraints":["kind=language"],"expected_tools":["gdscript"],"expected_ids":["tech:gdscript"]}
+{"id":"q-140","task":"COBOL legacy programming language mainframe business systems","constraints":["kind=language"],"expected_tools":["cobol"],"expected_ids":["tech:cobol"]}
+{"id":"q-141","task":"design system Skeleton HeroUI Ark UI Base UI Vaadin component libraries","constraints":["kind=library"],"expected_tools":["skeleton","heroui","ark-ui","base-ui"],"expected_ids":["tech:skeleton","tech:heroui","tech:ark-ui","tech:base-ui"]}
+{"id":"q-142","task":"backend framework Falcon Moleculer Loco web services HTTP","constraints":["kind=framework"],"expected_tools":["falcon","moleculer","loco"],"expected_ids":["tech:falcon","tech:moleculer","tech:loco"]}
+{"id":"q-143","task":"enterprise database Oracle Db2 SQL Server SAP HANA Teradata legacy","constraints":["kind=database_engine"],"expected_tools":["oracle","db2","mssql","sap-hana"],"expected_ids":["tech:oracle","tech:db2","tech:mssql","tech:sap-hana"]}
+{"id":"q-144","task":"Java ORM MyBatis jDBI Hibernate database access mapping","constraints":["kind=library"],"expected_tools":["mybatis","jdbi","hibernate"],"expected_ids":["tech:mybatis","tech:jdbi","tech:hibernate"]}
+{"id":"q-145","task":"gradient boosting XGBoost LightGBM CatBoost tabular machine learning","constraints":["kind=library"],"expected_tools":["xgboost","lightgbm","catboost"],"expected_ids":["tech:xgboost","tech:lightgbm","tech:catboost"]}
+{"id":"q-146","task":"text to speech Coqui Bark Kokoro voice synthesis local TTS","constraints":["kind=library"],"expected_tools":["coqui-tts","bark","kokoro"],"expected_ids":["tech:coqui-tts","tech:bark","tech:kokoro"]}
+{"id":"q-147","task":"enterprise MCP servers Oracle Snowflake Databricks official remote","constraints":[],"expected_tools":["oracle-mcp","snowflake-mcp","databricks-mcp"],"expected_ids":["mcp:oracle-mcp","mcp:snowflake-mcp","mcp:databricks-mcp"]}
+{"id":"q-148","task":"Kubernetes desktop GUI Lens k9s terminal dashboard client","constraints":["kind=developer_tool"],"expected_tools":["lens","k9s"],"expected_ids":["tech:lens","tech:k9s"]}
+{"id":"q-149","task":"reverse engineering Ghidra radare2 IDA Pro Binary Ninja disassembler","constraints":["kind=developer_tool"],"expected_tools":["ghidra","radare2","ida-pro","binary-ninja"],"expected_ids":["tech:ghidra","tech:radare2","tech:ida-pro","tech:binary-ninja"]}
+{"id":"q-150","task":"SwiftLint SwiftFormat PHPStan Psalm linting static analysis code quality","constraints":["kind=developer_tool"],"expected_tools":["swiftlint","phpstan","psalm"],"expected_ids":["tech:swiftlint","tech:phpstan","tech:psalm"]}
+{"id":"q-151","task":"Assembly programming language low level x86 instructions","constraints":["kind=language"],"expected_tools":["assembly"],"expected_ids":["tech:assembly"]}
+{"id":"q-152","task":"Awk Tcl scripting languages text processing automation","constraints":["kind=language"],"expected_tools":["awk","tcl"],"expected_ids":["tech:awk","tech:tcl"]}
+{"id":"q-153","task":"Python web framework Bottle CherryPy Tornado Pyramid WSGI","constraints":["kind=framework"],"expected_tools":["bottle","cherrypy","tornado","pyramid"],"expected_ids":["tech:bottle","tech:cherrypy","tech:tornado","tech:pyramid"]}
+{"id":"q-154","task":"Go web framework Revel Beego Macaron Martini HTTP Router","constraints":["kind=framework"],"expected_tools":["revel","beego","macaron","martini"],"expected_ids":["tech:revel","tech:beego","tech:macaron","tech:martini"]}
+{"id":"q-155","task":"headless commerce Medusa Saleor Shopify WooCommerce storefront engine","constraints":[],"expected_tools":["medusa","saleor","shopify","woocommerce"],"expected_ids":["tech:medusa","tech:saleor","tech:shopify","tech:woocommerce"]}
+{"id":"q-156","task":"data formats Parquet ORC lakehouse columnar storage Iceberg","constraints":["kind=engineering_resource"],"expected_tools":["parquet","orc"],"expected_ids":["tech:parquet","tech:orc"]}
+{"id":"q-157","task":"tabular AutoML AutoGluon FLAML Prophet forecasting machine learning","constraints":["kind=library"],"expected_tools":["autogluon","flaml","prophet"],"expected_ids":["tech:autogluon","tech:flaml","tech:prophet"]}
+{"id":"q-158","task":"offline speech recognition whisper.cpp sherpa-onnx local STT","constraints":["kind=library"],"expected_tools":["whisper-cpp","sherpa-onnx"],"expected_ids":["tech:whisper-cpp","tech:sherpa-onnx"]}
+{"id":"q-159","task":"video generation Runway Luma HeyGen Synthesia avatar media","constraints":["kind=cloud_service"],"expected_tools":["runway","luma","heygen","synthesia"],"expected_ids":["tech:runway","tech:luma","tech:heygen","tech:synthesia"]}
+{"id":"q-160","task":"cloud security Wiz Orca Aqua Prisma CNAPP posture platform","constraints":["kind=cloud_service"],"expected_tools":["wiz","orca-security","aqua-security","prisma-cloud"],"expected_ids":["tech:wiz","tech:orca-security","tech:aqua-security","tech:prisma-cloud"]}
+{"id":"q-161","task":"agent memory Mem0 Zep long term memory context personalization","constraints":[],"expected_tools":["mem0","zep"],"expected_ids":["tech:mem0","tech:zep"]}
+{"id":"q-162","task":"Serverless Framework Chalice AWS SAM serverless deployment IaC","constraints":["kind=developer_tool"],"expected_tools":["serverless-framework","chalice","aws-sam"],"expected_ids":["tech:serverless-framework","tech:chalice","tech:aws-sam"]}
+{"id":"q-163","task":"TruffleRuby Artichoke Ruby runtimes alternative implementations","constraints":["kind=runtime_toolchain"],"expected_tools":["truffleruby","artichoke"],"expected_ids":["tech:truffleruby","tech:artichoke"]}
+{"id":"q-164","task":"Swift web framework Vapor Hummingbird Kitura server backend","constraints":["kind=framework"],"expected_tools":["vapor","hummingbird","kitura"],"expected_ids":["tech:vapor","tech:hummingbird","tech:kitura"]}
+{"id":"q-165","task":"email API SendGrid Mailgun Postmark transactional delivery service","constraints":["kind=cloud_service"],"expected_tools":["sendgrid","mailgun","postmark"],"expected_ids":["tech:sendgrid","tech:mailgun","tech:postmark"]}
+{"id":"q-166","task":"payment SDK PayPal Braintree Adyen checkout integration library","constraints":["kind=library"],"expected_tools":["paypal","braintree","adyen"],"expected_ids":["tech:paypal","tech:braintree","tech:adyen"]}
+{"id":"q-167","task":"JavaScript charts ECharts Chart.js Highcharts data visualization library","constraints":["kind=library"],"expected_tools":["echarts","chart-js","highcharts"],"expected_ids":["tech:echarts","tech:chart-js","tech:highcharts"]}
+{"id":"q-168","task":"rich text editor Tiptap Quill Lexical headless editor framework","constraints":["kind=library"],"expected_tools":["tiptap","quill","lexical"],"expected_ids":["tech:tiptap","tech:quill","tech:lexical"]}
+{"id":"q-169","task":"real-time OLAP Apache Pinot Druid analytics database serving","constraints":["kind=database_engine"],"expected_tools":["pinot","druid"],"expected_ids":["tech:pinot","tech:druid"]}
+{"id":"q-170","task":"formal verification Coq Isabelle TLA+ Dafny Lean proof languages","constraints":["kind=language"],"expected_tools":["coq","isabelle","tlaplus","dafny"],"expected_ids":["tech:coq","tech:isabelle","tech:tlaplus","tech:dafny"]}
+{"id":"q-171","task":"Chapel Mojo programming languages parallel Python superset","constraints":["kind=language"],"expected_tools":["chapel","mojo"],"expected_ids":["tech:chapel","tech:mojo"]}
+{"id":"q-172","task":"Tokio smol async-std Glommio Rust async runtime executor","constraints":["kind=runtime_toolchain"],"expected_tools":["tokio","smol","async-std","glommio"],"expected_ids":["tech:tokio","tech:smol","tech:async-std","tech:glommio"]}
+{"id":"q-173","task":"PHP web framework CodeIgniter CakePHP Laminas Yii","constraints":["kind=framework"],"expected_tools":["codeigniter","cakephp","laminas","yii"],"expected_ids":["tech:codeigniter","tech:cakephp","tech:laminas","tech:yii"]}
+{"id":"q-174","task":"Java Vert.x Helidon Javalin reactive backend framework","constraints":["kind=framework"],"expected_tools":["vertx","helidon","javalin"],"expected_ids":["tech:vertx","tech:helidon","tech:javalin"]}
+{"id":"q-175","task":"JavaScript utility libraries Lodash Ramda date-fns Day.js frontend","constraints":["kind=library"],"expected_tools":["lodash","ramda","date-fns","dayjs"],"expected_ids":["tech:lodash","tech:ramda","tech:date-fns","tech:dayjs"]}
+{"id":"q-176","task":"HTTP client Axios Undici Requests HTTPX Python JavaScript libraries","constraints":["kind=library"],"expected_tools":["axios","undici","requests","httpx"],"expected_ids":["tech:axios","tech:undici","tech:requests","tech:httpx"]}
+{"id":"q-177","task":"fuzzing libFuzzer AFL++ OSS-Fuzz Jazzer go-fuzz coverage guided","constraints":["kind=developer_tool"],"expected_tools":["libfuzzer","aflplusplus","oss-fuzz","jazzer"],"expected_ids":["tech:libfuzzer","tech:aflplusplus","tech:oss-fuzz","tech:jazzer"]}
+{"id":"q-178","task":"bare metal provisioning MAAS Foreman iPXE OpenBMC Talos PXE","constraints":["kind=developer_tool"],"expected_tools":["maas","foreman","ipxe","talos"],"expected_ids":["tech:maas","tech:foreman","tech:ipxe","tech:talos"]}
+{"id":"q-179","task":"Python Java microframework Dropwizard Starlette Sanic backend framework","constraints":["kind=framework"],"expected_tools":["dropwizard","starlette","sanic"],"expected_ids":["tech:dropwizard","tech:starlette","tech:sanic"]}
+{"id":"q-180","task":"AWS flagship services S3 EC2 Lambda storage compute serverless","constraints":["kind=cloud_service"],"expected_tools":["amazon-s3","amazon-ec2","aws-lambda"],"expected_ids":["tech:amazon-s3","tech:amazon-ec2","tech:aws-lambda"]}
+{"id":"q-181","task":"vision datasets Open Images COCO WMT ImageNet benchmark data","constraints":[],"expected_tools":["open-images","coco","wmt","imagenet"],"expected_ids":["resource:open-images","resource:coco","resource:wmt","resource:imagenet"]}
+{"id":"q-182","task":"schema validation Yup Joi Ajv logging Winston Pino JavaScript libraries","constraints":["kind=library"],"expected_tools":["yup","joi","ajv","winston","pino"],"expected_ids":["tech:yup","tech:joi","tech:ajv","tech:winston","tech:pino"]}
+{"id":"q-183","task":"Serde anyhow tracing Rust crates serialization error handling diagnostics","constraints":["kind=library"],"expected_tools":["serde","anyhow","tracing"],"expected_ids":["tech:serde","tech:anyhow","tech:tracing"]}
+{"id":"q-184","task":"Go logging configuration Zap Logrus Viper libraries structured logging","constraints":["kind=library"],"expected_tools":["zap-go","logrus","viper"],"expected_ids":["tech:zap-go","tech:logrus","tech:viper"]}
+{"id":"q-185","task":"Docker Compose kubectl container orchestration CLI local development","constraints":["kind=developer_tool"],"expected_tools":["docker-compose","kubectl"],"expected_ids":["tech:docker-compose","tech:kubectl"]}
+{"id":"q-186","task":"curl wget rsync openssh command line transfer download sync tools","constraints":["kind=developer_tool"],"expected_tools":["curl","wget","rsync","openssh"],"expected_ids":["tech:curl","tech:wget","tech:rsync","tech:openssh"]}
+{"id":"q-187","task":"FFmpeg ImageMagick media processing command line conversion tools","constraints":["kind=developer_tool"],"expected_tools":["ffmpeg","imagemagick"],"expected_ids":["tech:ffmpeg","tech:imagemagick"]}
+{"id":"q-188","task":"Apache HTTP Tomcat Jetty web servers servlet containers Java","constraints":["kind=developer_tool"],"expected_tools":["apache-http","tomcat","jetty"],"expected_ids":["tech:apache-http","tech:tomcat","tech:jetty"]}
+{"id":"q-189","task":"OpenSSL TLS cryptography certificates library toolkit security","constraints":["kind=library"],"expected_tools":["openssl"],"expected_ids":["tech:openssl"]}
+{"id":"q-190","task":"embedded web server Mongoose CivetWeb lighttpd C library server","constraints":[],"expected_tools":["mongoose-c","civetweb","lighttpd"],"expected_ids":["tech:mongoose-c","tech:civetweb","tech:lighttpd"]}

@@ -1,0 +1,144 @@
+---
+schema_version: "2.0.0"
+id: "tech:tailscale"
+record_revision: 1
+kind: "cloud_service"
+name: "Tailscale"
+aliases: []
+summary: "Zero-config WireGuard-based mesh VPN building private encrypted networks between devices and cloud workloads with identity-aware ACLs and MagicDNS."
+primary_category: "infrastructure-ops"
+subcategory: "networking-edge"
+tags: ["managed-saas", "security", "cli-first"]
+maintainer:
+  name: "Tailscale"
+  type: "company"
+  url: "https://tailscale.com"
+external_ids:
+  github_repo: "tailscale/tailscale"
+links:
+  official_site: "https://tailscale.com"
+  documentation: "https://tailscale.com/docs"
+  repository: "https://github.com/tailscale/tailscale"
+  changelog: null
+  pricing: "https://tailscale.com/pricing"
+  security_advisories: null
+license:
+  spdx: null
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Proprietary hosted coordination service with free and paid plans by users/devices/features; current prices belong on official Tailscale pricing docs and are not pinned here."
+  status: "unknown"
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "ios", "android", "cloud"]
+languages: ["Go"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "The tailscale client is open source, but the hosted coordination/identity service is proprietary; self-hosted coordination (e.g. Headscale) is a separate project not recorded here."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "unversioned"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: "You need private, encrypted connectivity between laptops, servers, and cloud VPCs without running VPN servers or opening inbound ports."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "You require a fully self-operated control plane with no vendor coordination service, or fine-grained routing beyond what tailnet ACLs/tags express."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Effortless identity-aware private networking, traded against dependence on Tailscale's hosted control plane and per-user pricing."
+      evidence_ids: ["ev-001", "ev-002"]
+security:
+  execution_model: "network_service"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["outbound_network", "device_identity_keys"]
+  trust_notes: "Tailnet policies are production network security: enforce SSO/MFA, least-privilege ACLs/tags, device posture checks, and audit policy changes in version control."
+evidence:
+  - id: "ev-001"
+    claim: "Official Tailscale site describes its WireGuard-based networking platform; specific current plan pricing is not pinned in this entry."
+    source_url: "https://tailscale.com"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-11"
+  - id: "ev-002"
+    claim: "Official Tailscale documentation covers installation, tailnet policies/ACLs, subnet routers, MagicDNS, and the CLI/API."
+    source_url: "https://tailscale.com/docs"
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-11"
+unknowns:
+  - "Exact current pricing, plan limits, and compliance certifications change over time; check official Tailscale pricing/docs before budgeting."
+spec:
+  service_model: "saas_api"
+  self_hostable: false
+  api_styles: ["CLI (tailscale)", "REST API", "WireGuard (data plane)"]
+  auth_methods: ["oauth2", "sso", "api_key", "device_keys"]
+  regions_summary: null
+  compliance_certifications: []
+  sla_uptime: null
+  free_tier_limits: null
+  data_portability: "WireGuard tunnels/keys are portable concepts; tailnet ACLs, DNS, and device identities need re-provisioning elsewhere"
+---
+
+# Tailscale
+
+## Overview
+Tailscale is a proprietary managed mesh VPN built on WireGuard: a hosted coordination service exchanges encrypted peer endpoints between enrolled devices, data flows peer-to-peer encrypted, and identity-aware ACLs/tags plus MagicDNS name resolution make a private tailnet feel like a LAN. The client is open source, but coordination, policy, and identity live in Tailscale's SaaS control plane.
+
+## When to use
+- You need private, encrypted connectivity between laptops, servers, and cloud VPCs without running VPN servers or opening inbound ports.
+
+## When to avoid
+- You require a fully self-operated control plane with no vendor coordination service, or fine-grained routing beyond what tailnet ACLs/tags express.
+
+## Installation and setup
+Installer scripts exist per OS (also package managers and app stores). `tailscale up` authenticates the device into your tailnet via browser SSO.
+
+```bash
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+tailscale status
+```
+
+## Configuration and usage
+Manage reachability declaratively in the tailnet policy file (ACLs/tags above), versioned like production config:
+
+```yaml
+{
+  "groups": { "group:eng": ["alice@example.com"] },
+  "acls": [
+    { "action": "accept", "src": ["group:eng"], "dst": ["tag:prod:22,443"] }
+  ],
+  "ssh": [
+    { "action": "accept", "src": ["group:eng"], "dst": ["tag:prod"], "users": ["ubuntu"] }
+  ]
+}
+```
+
+## Limitations and trade-offs
+- Control-plane dependence: device enrolment and policy evaluation rely on Tailscale's hosted service being reachable.
+- Complex routing/NAT scenarios may need subnet routers, exit nodes, or ACL/tags modelling that takes design care.
+
+## Security and trust
+- Keep policy files in version control with review, enforce MFA/SSO and device posture, and expire unused device keys.
+- Tag-based access should be default-deny: audit grants regularly and separate human vs workload identities.
+
+## Version notes
+- Hosted control plane rolls continuously (`unversioned` here); client releases roll independently and are not pinned in this entry.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Official Tailscale site describes its WireGuard-based networking platform; specific current plan pricing is not pinned in this entry. | tailscale.com | 2026-12-11 |
+| `ev-002` | Official Tailscale documentation covers installation, tailnet policies/ACLs, subnet routers, MagicDNS, and the CLI/API. | tailscale.com | 2026-12-11 |
+
+**Unknowns:** Exact current pricing, plan limits, and compliance certifications change over time; check official Tailscale pricing/docs before budgeting.

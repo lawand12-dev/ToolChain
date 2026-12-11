@@ -1,5 +1,5 @@
 schema_version: "1.0.0"
-taxonomy_version: "2.0.0"
+taxonomy_version: "2.3.0"
 categories:
   - slug: foundations
     label: Foundations
@@ -31,6 +31,14 @@ categories:
         label: Monorepo & Task Runners
         description: Workspace task orchestrators and remote build caching tools.
         examples: [turborepo, nx, moon, just]
+      - slug: embedded-iot
+        label: Embedded & IoT Systems
+        description: Real-time operating systems, microcontroller SDKs, and firmware toolchains for constrained devices.
+        examples: [zephyr, freertos, esp-idf, platformio]
+      - slug: formal-verification
+        label: Formal Verification & Proof Languages
+        description: Proof assistants and verification-aware languages for technically guaranteed software.
+        examples: [coq, lean, dafny, agda]
 
   - slug: application-engineering
     label: Application Engineering
@@ -74,6 +82,22 @@ categories:
         label: Auth & Identity
         description: Authentication libraries, OAuth/OIDC servers, and identity providers.
         examples: [better-auth, clerk, keycloak, auth0]
+      - slug: realtime-communication
+        label: Realtime Communication
+        description: WebRTC media servers, realtime messaging channels, and presence/pub-sub transports for live apps.
+        examples: [livekit, mediasoup, signalr, pusher]
+      - slug: game-development
+        label: Game Development
+        description: Game engines, web game frameworks, and interactive rendering toolkits.
+        examples: [unity, godot, phaser, threejs]
+      - slug: cms-content-platforms
+        label: CMS & Content Platforms
+        description: Content management systems and headless content platforms for publishing workflows.
+        examples: [wordpress, strapi, payload, sanity]
+      - slug: commerce-platforms
+        label: Commerce Platforms
+        description: E-commerce engines, storefront platforms, and headless commerce systems.
+        examples: [medusa, shopify, woocommerce, saleor]
 
   - slug: data-systems
     label: Data Systems
@@ -113,6 +137,18 @@ categories:
         label: Messaging & Data Pipelines
         description: Message brokers, event streaming platforms, job queues, and workflow/ETL engines.
         examples: [kafka, nats, rabbitmq, temporal, dbt]
+      - slug: stream-processing
+        label: Stream Processing
+        description: Continuous stream processors and streaming SQL engines over unbounded event data.
+        examples: [flink, materialize, risingwave, bytewax]
+      - slug: lakehouse-formats
+        label: Lakehouse & Table Formats
+        description: Open table formats and query engines for lakehouse storage on object stores.
+        examples: [iceberg, delta-lake, hudi, trino]
+      - slug: data-integration
+        label: Data Integration & ELT
+        description: Connector platforms and ELT tooling moving data between sources and warehouses.
+        examples: [airbyte, meltano, fivetran, singer]
 
   - slug: ai-ml
     label: AI & Machine Learning
@@ -148,6 +184,22 @@ categories:
         label: AI Evaluation & Observability
         description: LLM evaluation harnesses, prompt testing, tracing, and guardrails.
         examples: [promptfoo, langfuse, braintrust]
+      - slug: computer-vision
+        label: Computer Vision
+        description: Image/video processing, object detection, segmentation, and vision-dataset tooling.
+        examples: [opencv, ultralytics, mediapipe, fiftyone]
+      - slug: speech-audio-ai
+        label: Speech & Audio AI
+        description: Speech recognition, text-to-speech, and audio intelligence tools and APIs.
+        examples: [faster-whisper, whisperx, piper, elevenlabs]
+      - slug: mlops-deployment
+        label: MLOps & Model Deployment
+        description: Model serving platforms, training orchestration, and production ML operations tooling.
+        examples: [kubeflow, ray, bentoml, kserve]
+      - slug: multimodal-generation
+        label: Multimodal & Generative Media
+        description: Image, video, and avatar generation models, APIs, and creative tooling.
+        examples: [stable-diffusion, flux, runway, heygen]
 
   - slug: agent-ecosystem
     label: AI Agent Ecosystem
@@ -179,6 +231,14 @@ categories:
         label: Agent Sandboxes & Evals
         description: Isolated code execution sandboxes and coding-agent benchmarks.
         examples: [e2b, daytona, swe-bench]
+      - slug: agent-browsers
+        label: Agent Browsers & Browser Infrastructure
+        description: Browser automation layers and cloud browser infrastructure built for AI agents.
+        examples: [stagehand, browserbase, skyvern, browser-use]
+      - slug: agent-memory-context
+        label: Agent Memory & Context
+        description: Long-term memory, context-graph, and personalization layers for agents.
+        examples: [mem0, zep, letta, cognee]
 
   - slug: infrastructure-ops
     label: Infrastructure & Operations
@@ -214,6 +274,10 @@ categories:
         label: Secrets & Feature Flags
         description: Secret vaults, environment managers, and runtime feature flag engines.
         examples: [vault, infisical, openfeature]
+      - slug: bare-metal-provisioning
+        label: Bare-Metal Provisioning
+        description: PXE/IPXE boot, bare-metal lifecycle, and machine provisioning systems.
+        examples: [maas, foreman, ipxe, openbmc]
 
   - slug: quality-security
     label: Quality & Security
@@ -245,6 +309,22 @@ categories:
         label: Supply-Chain Security
         description: Advisory databases, SBOM tools, signing, and build provenance standards.
         examples: [osv-scanner, openssf-scorecard, sigstore, slsa]
+      - slug: accessibility-testing
+        label: Accessibility Testing
+        description: Automated WCAG/ARIA auditing tools for web accessibility conformance.
+        examples: [axe-core, pa11y, wave]
+      - slug: chaos-engineering
+        label: Chaos Engineering
+        description: Fault-injection and resilience-testing tools for distributed systems.
+        examples: [chaos-monkey, chaos-mesh, litmuschaos, toxiproxy]
+      - slug: cloud-security-platforms
+        label: Cloud Security Platforms
+        description: CNAPP and cloud security posture platforms spanning multi-cloud estates.
+        examples: [wiz, orca-security, prisma-cloud, aqua-security]
+      - slug: fuzzing
+        label: Fuzzing
+        description: Coverage-guided fuzzing engines and continuous fuzzing infrastructure.
+        examples: [libfuzzer, aflplusplus, oss-fuzz, jazzer]
 
   - slug: developer-tools
     label: Developer Tools
@@ -276,6 +356,10 @@ categories:
         label: API Dev & Mocking Clients
         description: Local HTTP/GraphQL/gRPC request clients and API mock servers.
         examples: [bruno, hoppscotch, msw]
+      - slug: database-dev-tools
+        label: Database Developer Tools
+        description: GUI database clients and administration tools for SQL and NoSQL systems.
+        examples: [dbeaver, datagrip, tableplus, pgadmin]
 
   - slug: engineering-resources
     label: Engineering Resources

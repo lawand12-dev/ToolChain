@@ -1,6 +1,260 @@
 [
   {
     "schema_version": "1.0.0",
+    "slug": "agent-browser-automation",
+    "title": "Agent Browser Automation That Stays Reliable",
+    "domain": "ai-engineering",
+    "summary": "Point agents at real browsers safely: structured actions with Stagehand or browser-use, cloud browser fleets (Browserbase), vision fallback (Skyvern), and hard guardrails on credentials and mutations.",
+    "symptoms": [
+      "The agent clicks the wrong element after a minor page redesign.",
+      "A runaway loop opens hundreds of tabs or submits a form repeatedly.",
+      "Credentials leak into prompts, screenshots, or logs.",
+      "Local headless runs pass but production sites block the fleet."
+    ],
+    "pitfalls": [
+      {
+        "title": "Pixel-clicking without structure",
+        "detail": "Screenshot-only control breaks on layout shifts. Prefer DOM/accessibility-tree actions with deterministic selectors and fall back to vision only when structure fails."
+      },
+      {
+        "title": "No action budget",
+        "detail": "Unbounded loops burn browser minutes and may repeat irreversible actions. Cap steps, tabs, and mutations per run."
+      },
+      {
+        "title": "Secrets in the page",
+        "detail": "Typing passwords where the model can see them puts credentials in transcripts. Inject secrets via tools that never echo values back."
+      },
+      {
+        "title": "Shared browser state",
+        "detail": "Reused profiles carry cookies and sessions between tasks and tenants. Isolate per run and wipe state."
+      }
+    ],
+    "recommended_patterns": [
+      "Use Stagehand/browser-use style act/extract/observe primitives instead of raw coordinate clicking.",
+      "Run fleets on cloud browsers (Browserbase or self-hosted Steel) with per-task isolated sessions.",
+      "Keep a human approval step before irreversible actions (purchase, send, delete).",
+      "Record traces (actions, screenshots, network) for every run and eval task success, not just completion."
+    ],
+    "related_resource_ids": [
+      "tech:stagehand",
+      "tech:browserbase",
+      "tech:skyvern",
+      "tech:browser-use",
+      "tech:steel-browser",
+      "tech:playwright",
+      "tech:puppeteer",
+      "tech:chrome-devtools"
+    ],
+    "verification_checklist": [
+      "Agent completes golden tasks on redesigned staging pages without coordinate fallbacks.",
+      "Step/tab/mutation budgets stop a deliberately looping task.",
+      "Secrets never appear in traces, prompts, or screenshots.",
+      "Concurrent runs are isolated (no shared cookies or storage)."
+    ],
+    "sources": [
+      {
+        "label": "Stagehand documentation",
+        "url": "https://docs.stagehand.dev/"
+      },
+      {
+        "label": "Browserbase documentation",
+        "url": "https://docs.browserbase.com/"
+      },
+      {
+        "label": "Playwright documentation",
+        "url": "https://playwright.dev/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Agent Browser Automation That Stays Reliable\n\n## Structure first, vision second\n\nReliable agents act on the accessibility tree and DOM: find by role/label/text, act, observe the resulting state change. Vision-based clicking is the fallback for canvas-heavy or structureless surfaces, paid for in latency and mis-clicks. Stagehand and browser-use exist precisely to keep this hybrid disciplined.\n\n## Isolate every run\n\nA browser profile is a credential store. Cloud fleets (Browserbase, self-hosted Steel) give each task a fresh environment with proxy, fingerprint, and session controls, and let you destroy it after. Never share profiles across tenants or tasks.\n\n## Budget actions like money\n\nCap steps, open tabs, and network calls per run; cloud browser minutes are metered. Require human confirmation before state-changing actions on real accounts. Record the full trace — action sequence, screenshots, console, network — and evaluate task success against a rubric, not by \"the agent finished\".\n\n## Respect the sites you touch\n\nRobots terms, rate limits, and bot defenses are constraints, not puzzles to defeat with fingerprint spoofing at scale. Use residential/stealth features only where the use case is authorized (your own properties, sanctioned automation), and back off on blocks instead of escalating.\n\n## Review questions\n\n- What breaks first when the target page redesigns?\n- Can a runaway agent spend unbounded browser minutes or repeat a purchase?\n- Where could a credential surface in a trace or screenshot?\n- Is task success evaluated, or only task termination?",
+    "path": "knowledge/problems/agent-browser-automation.md",
+    "resolved_resources": [
+      {
+        "id": "tech:stagehand",
+        "name": "Stagehand",
+        "kind": "library",
+        "summary": "TypeScript browser-automation library from Browserbase that lets LLM agents act on and extract structured data from web pages using natural-language actions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:browserbase",
+        "name": "Browserbase",
+        "kind": "cloud_service",
+        "summary": "Managed cloud browser platform for AI agents and automation, providing hosted Chromium sessions with debugging and session tooling over an API.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:skyvern",
+        "name": "Skyvern",
+        "kind": "developer_tool",
+        "summary": "Open-source AI browser-automation platform that runs LLM and vision workflows for web tasks such as form filling, extraction, and site navigation.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:browser-use",
+        "name": "browser-use",
+        "kind": "library",
+        "summary": "Python library that gives LLM agents a browser to navigate websites, click elements, and fill forms from a natural-language goal.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:steel-browser",
+        "name": "Steel",
+        "kind": "developer_tool",
+        "summary": "Open-source browser API that provides session-based Chromium browsers for AI agents, compatible with Playwright and Puppeteer clients over CDP.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:playwright",
+        "name": "Playwright",
+        "kind": "framework",
+        "summary": "Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer.",
+        "icon_url": "https://media.brand.dev/928b4f64-c8a2-4f9b-90d6-61852bdd9998.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:puppeteer",
+        "name": "Puppeteer",
+        "kind": "framework",
+        "summary": "Apache-2.0 Node.js library by Google controlling headless Chrome/Chromium over the DevTools Protocol for browser automation, testing, screenshots, and scraping.",
+        "icon_url": "https://media.brand.dev/13ceb61c-6153-4126-bb2f-302d02d14ad0.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:chrome-devtools",
+        "name": "Chrome DevTools & DevTools Protocol (CDP)",
+        "kind": "developer_tool",
+        "summary": "Built-in Chromium browser inspection, network waterfall, memory heap profiling, Core Web Vitals performance tracing, and programmatic DevTools Protocol suite.",
+        "icon_url": "https://media.brand.dev/4e2471e1-3396-4ccc-901d-9e9a9a105216.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "agent-memory-design",
+    "title": "Agent Memory That Earns Its Tokens",
+    "domain": "ai-engineering",
+    "summary": "Separate episodic, semantic, and procedural memory; store with Mem0/Zep/Letta-style layers, retrieve just-in-time, and govern retention so agents remember usefully without leaking.",
+    "symptoms": [
+      "The agent forgets user preferences every session and re-asks everything.",
+      "Memory stuffing blows the context budget and degrades answers.",
+      "Stale facts from months ago override current instructions.",
+      "One user's memories surface in another user's session."
+    ],
+    "pitfalls": [
+      {
+        "title": "One vector store for everything",
+        "detail": "Preferences, episodic transcripts, and procedures have different lifetimes and trust levels. A single bucket makes retention, deletion, and ranking all wrong."
+      },
+      {
+        "title": "Write everything, retrieve blindly",
+        "detail": "Logging every turn into memory retrieval returns noise. Extract durable facts at write time and rank by relevance, recency, and source trust at read time."
+      },
+      {
+        "title": "No forgetting policy",
+        "detail": "Memories without expiry or correction paths become liabilities — legally (privacy) and functionally (stale facts win arguments)."
+      },
+      {
+        "title": "Cross-tenant leakage",
+        "detail": "Memory namespaces are security boundaries. Scope every read/write by user/agent identity and test isolation explicitly."
+      }
+    ],
+    "recommended_patterns": [
+      "Split memory into episodic (events), semantic (facts/preferences), and procedural (skills/workflows) stores with separate retention.",
+      "Retrieve just-in-time with ranked, budgeted context — never dump the store into the prompt.",
+      "Let users inspect, edit, and delete memories; log every memory-driven action.",
+      "Evaluate memory quality: does recalled context improve task success versus no-memory baselines?"
+    ],
+    "related_resource_ids": [
+      "tech:mem0",
+      "tech:zep",
+      "tech:letta",
+      "tech:cognee",
+      "tech:langgraph",
+      "resource:mcp-specification"
+    ],
+    "verification_checklist": [
+      "Two tenants' memories are provably isolated in automated tests.",
+      "Users can list, correct, and delete stored memories.",
+      "Retrieval respects a token budget and logs what entered the prompt.",
+      "Stale-memory drill: outdated fact loses to fresh instruction."
+    ],
+    "sources": [
+      {
+        "label": "Mem0 documentation",
+        "url": "https://docs.mem0.ai/"
+      },
+      {
+        "label": "Letta documentation",
+        "url": "https://docs.letta.com/"
+      },
+      {
+        "label": "LangGraph persistence docs",
+        "url": "https://langchain-ai.github.io/langgraph/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Agent Memory That Earns Its Tokens\n\n## Three kinds, three lifecycles\n\nEpisodic memory records what happened (sessions, tool calls) and ages fast. Semantic memory holds durable facts and preferences and needs curation. Procedural memory encodes how to do things (skills, workflows) and changes on deployment, not conversation. Mem0, Zep, Letta, and Cognee each emphasize different layers — pick by which kinds your agent actually needs.\n\n## Extract at write, rank at read\n\nRaw transcript hoarding fails at read time: retrieval returns plausible noise that still costs tokens. Extract candidate facts when writing, dedupe and source-tag them, then rank at read time by relevance, recency, and trust within a hard token budget. Just-in-time retrieval beats prompt stuffing on both quality and cost.\n\n## Forgetting is a feature\n\nRetention windows, user-visible memory UIs, and correction flows are not compliance garnish — stale memories actively degrade decisions. Schedule forgetting like campaigns: expire episodic detail aggressively, keep semantic facts only while they test as useful.\n\n## Memory is a security boundary\n\nNamespaces keyed by user and agent, with isolation tests in CI, are mandatory. A memory leak is worse than a log leak because it is retrieved into future prompts and acted on.\n\n## Review questions\n\n- Which of the three memory kinds does this agent actually need?\n- What token budget bounds recalled memory per request?\n- Can a user see and delete everything stored about them?\n- Does memory measurably improve task success over the no-memory baseline?",
+    "path": "knowledge/problems/agent-memory-design.md",
+    "resolved_resources": [
+      {
+        "id": "tech:mem0",
+        "name": "Mem0",
+        "kind": "library",
+        "summary": "Open-source Python memory library for LLM applications that extracts, stores, and retrieves user and agent memories so agents personalize across sessions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:zep",
+        "name": "Zep",
+        "kind": "cloud_service",
+        "summary": "Managed memory layer for AI agents that builds a temporal knowledge graph from conversations so agents recall users, facts, and context across sessions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:letta",
+        "name": "Letta",
+        "kind": "framework",
+        "summary": "Python framework and platform for building stateful LLM agents with persistent memory managed as tiers of context the agent can read and edit.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cognee",
+        "name": "Cognee",
+        "kind": "library",
+        "summary": "Open-source Python AI memory layer that builds a knowledge graph plus vector store from documents so agents can search and reason over context.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:langgraph",
+        "name": "LangGraph",
+        "kind": "framework",
+        "summary": "MIT-licensed low-level orchestration framework for building stateful, cyclic, multi-actor AI agents with durable checkpointing and human-in-the-loop interrupts.",
+        "icon_url": "https://media.brand.dev/df754d54-17b9-4bdc-8942-c9788f76fcba.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "resource:mcp-specification",
+        "name": "Model Context Protocol (MCP) Specification",
+        "kind": "engineering_resource",
+        "summary": "Open JSON-RPC protocol specification defining how AI host applications connect to external tools, resources, resource templates, and prompts.",
+        "icon_url": "https://media.brand.dev/4d0537aa-1ed6-4404-8092-ab702295c58c.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "auth-session-security",
     "title": "Web & API Authentication, Session Cookies & Token Hardening",
     "domain": "application-security",
@@ -100,6 +354,813 @@
         "summary": "React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers.",
         "icon_url": "https://media.brand.dev/068dd4f9-083b-4490-b584-a29fa54a79d7.png",
         "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "authorized-security-scanning",
+    "title": "Authorized Security Scanning Without Chaos",
+    "domain": "security-engineering",
+    "summary": "Scope, authorize, and rate-limit active scanners (Nmap, Nikto, sqlmap, Nuclei, ZAP) and cloud posture checks (Prowler) so findings are reproducible and no production system is harmed.",
+    "symptoms": [
+      "A scan knocks over a fragile staging service and the team disables scanning entirely.",
+      "Scanner output floods the tracker with duplicates nobody triages.",
+      "Nobody can prove which targets were in scope when legal asks.",
+      "sqlmap runs against production because staging 'wasn't realistic'."
+    ],
+    "pitfalls": [
+      {
+        "title": "Scanning without written authorization and scope",
+        "detail": "Active testing against systems you do not own, or outside agreed scope, can be unlawful and will void trust with the asset owner. Authorization and target list come first."
+      },
+      {
+        "title": "Default-aggressive templates in production",
+        "detail": "Full template sets and intrusive checks against production cause outages. Production gets safe checks; intrusive checks stay in staging."
+      },
+      {
+        "title": "Findings without reproduction steps",
+        "detail": "A scanner alert pasted into a ticket cannot be retested. Capture command, version, target, timestamp, and raw output."
+      },
+      {
+        "title": "One giant scan, quarterly",
+        "detail": "Quarterly mega-scans produce stale, unactionable backlogs. Small frequent scans with SLOs beat annual theater."
+      }
+    ],
+    "recommended_patterns": [
+      "Record written authorization, target scope, testing window, and rate limits before any active scan.",
+      "Start with discovery (Nmap) and template-based checks (Nuclei, ZAP); reserve intrusive tools (sqlmap) for staging or explicit approval.",
+      "Run cloud posture checks (Prowler) continuously against IaC and accounts, separate from network scanning.",
+      "Deduplicate into tracked findings with reproduction commands and retest criteria."
+    ],
+    "related_resource_ids": [
+      "tech:nmap",
+      "tech:nikto",
+      "tech:sqlmap",
+      "tech:nuclei",
+      "tech:owasp-zap",
+      "tech:prowler",
+      "tech:trivy"
+    ],
+    "verification_checklist": [
+      "Authorization record and scoped target list exist and are attached to the engagement.",
+      "Scan parameters (rate, templates, window) are recorded and reproducible.",
+      "Every accepted finding has a reproduction command and retest result.",
+      "Intrusive checks ran only in staging or under explicit production approval."
+    ],
+    "sources": [
+      {
+        "label": "Nmap book: legal considerations",
+        "url": "https://nmap.org/book/legal-issues.html"
+      },
+      {
+        "label": "OWASP ZAP documentation",
+        "url": "https://www.zaproxy.org/docs/"
+      },
+      {
+        "label": "Prowler documentation",
+        "url": "https://docs.prowler.com/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Authorized Security Scanning Without Chaos\n\n## Paperwork before packets\n\nActive scanning is testing someone else's system, even when that someone is your own company structure. Written authorization stating owner, targets, window, techniques, and rate limits protects both sides and makes findings admissible in remediation planning. If scope is ambiguous, the scan does not run.\n\n## Match intrusiveness to environment\n\nDiscovery and banner/template checks (Nmap service probes, Nikto, Nuclei templates, ZAP baseline) are comparatively safe. sqlmap's exploitation attempts belong in staging or in a maintenance window with explicit approval. Rate-limit everything; a scanner that looks like an attack will be treated like one, correctly.\n\n## Evidence that retests cleanly\n\nTool name and version, exact command, target, timestamp, and raw output travel with every finding. Deduplicate across tools (the same exposed service will be found by three of them) and close findings only on retest, never on assertion.\n\n## Cloud posture is a separate lane\n\nProwler-style checks against cloud accounts and IaC find misconfigurations without touching running workloads. Run them continuously; they complement, never replace, network-layer scanning.\n\n## Review questions\n\n- Where is the signed authorization and scoped target list for the last scan?\n- Which tools ran intrusive checks, and where?\n- Can a finding be reproduced from its ticket alone?\n- How old is the oldest open finding, and who owns it?",
+    "path": "knowledge/problems/authorized-security-scanning.md",
+    "resolved_resources": [
+      {
+        "id": "tech:nmap",
+        "name": "Nmap",
+        "kind": "developer_tool",
+        "summary": "Nmap is a network discovery and security auditing tool that maps hosts and services and probes them for open ports, service banners, OS hints, and scripted checks.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:nikto",
+        "name": "Nikto",
+        "kind": "developer_tool",
+        "summary": "Nikto is an open-source web server scanner that checks for dangerous files, outdated software, server misconfigurations, and other security issues on web servers.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sqlmap",
+        "name": "sqlmap",
+        "kind": "developer_tool",
+        "summary": "sqlmap is an open-source automatic SQL injection tool that detects and exploits injection flaws in web applications and can extract database contents from vulnerable backends.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:nuclei",
+        "name": "Nuclei",
+        "kind": "developer_tool",
+        "summary": "MIT-licensed fast vulnerability scanner by ProjectDiscovery that probes applications, infrastructure, and cloud targets with a vast community template library over HTTP, DNS, and network protocols.",
+        "icon_url": "https://media.brand.dev/eea1f089-9e42-412e-9ed6-25adf175a7fd.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:owasp-zap",
+        "name": "OWASP ZAP",
+        "kind": "developer_tool",
+        "summary": "OWASP ZAP is a free, open-source web application security scanner (DAST) for finding vulnerabilities in running web apps via proxy, spidering, and active scans.",
+        "icon_url": "https://media.brand.dev/cd28cefb-cacb-4d36-9107-4b449ec874c2.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:prowler",
+        "name": "Prowler",
+        "kind": "developer_tool",
+        "summary": "Prowler is an open-source cloud security tool that audits AWS, Azure, GCP, and Kubernetes environments against CIS benchmarks and compliance frameworks.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:trivy",
+        "name": "Trivy",
+        "kind": "developer_tool",
+        "summary": "All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation.",
+        "icon_url": "https://media.brand.dev/e78c0a33-171c-4c2a-a246-f9624ce2e82e.svg",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "bare-metal-provisioning",
+    "title": "Bare-Metal Provisioning Without Snowflakes",
+    "domain": "infrastructure",
+    "summary": "Provision physical hosts reproducibly with MAAS, Foreman, iPXE netboot, and OpenBMC out-of-band control; immutable Talos nodes for Kubernetes fleets.",
+    "symptoms": [
+      "Rack builds depend on one engineer's PXE folklore and happen twice a year.",
+      "Nodes drift from the gold image after months of manual fixes.",
+      "A headless host in a remote colo needs a plane ticket to reboot.",
+      "Kubernetes nodes get SSH'd and patched by hand."
+    ],
+    "pitfalls": [
+      {
+        "title": "Hand-built snowflake hosts",
+        "detail": "Manual builds encode tribal knowledge in the machine. Provisioning must be a scripted, repeatable pipeline with tests."
+      },
+      {
+        "title": "No out-of-band control",
+        "detail": "Without BMC/IPMI control (OpenBMC), remote recovery means physical access. Power and console access are provisioning prerequisites."
+      },
+      {
+        "title": "Mutable node drift",
+        "detail": "SSH-patched nodes diverge invisibly. Immutable images (Talos model) rebuild rather than repair."
+      },
+      {
+        "title": "PXE as an undocumented side system",
+        "detail": "Netboot infrastructure kept outside IaC rots silently until the next hardware refresh forces discovery."
+      }
+    ],
+    "recommended_patterns": [
+      "Manage fleets with MAAS or Foreman: discovery, commissioning, OS install, and lifecycle in one system.",
+      "Netboot via iPXE with signed, versioned images pulled from object storage.",
+      "Require OpenBMC/IPMI out-of-band power and console for every provisioned host.",
+      "For Kubernetes, prefer immutable Talos nodes rebuilt from declarative config."
+    ],
+    "related_resource_ids": [
+      "tech:maas",
+      "tech:foreman",
+      "tech:ipxe",
+      "tech:openbmc",
+      "tech:talos",
+      "tech:proxmox",
+      "tech:terraform"
+    ],
+    "verification_checklist": [
+      "A fresh host provisions end-to-end from discovery to handoff without manual steps.",
+      "Power cycle and console access verified out-of-band for every host class.",
+      "Images are versioned and signed; rollback to previous image tested.",
+      "Drift detection reports any node differing from its declared image/config."
+    ],
+    "sources": [
+      {
+        "label": "MAAS documentation",
+        "url": "https://maas.io/docs"
+      },
+      {
+        "label": "Foreman documentation",
+        "url": "https://theforeman.org/manuals/latest/"
+      },
+      {
+        "label": "Talos Linux documentation",
+        "url": "https://www.talos.dev/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Bare-Metal Provisioning Without Snowflakes\n\n## Provisioning is a pipeline, not a ritual\n\nMAAS and Foreman turn bare metal into managed inventory: discovery, commissioning tests, image deployment, and decommissioning with an audit trail. The test of the system is provisioning a node nobody has touched, from a cold start, without undocumented steps.\n\n## Boot from the network, sign the image\n\niPXE netboot chains hosts into versioned, signed images stored in object storage. PXE configuration belongs in the same repo and review process as everything else; a bootloader menu edited by hand on one server is an incident waiting for a datacenter visit.\n\n## Out-of-band or it didn't happen\n\nOpenBMC/IPMI gives power control and serial console independent of the host OS. Every host class gets an out-of-band recovery drill: power-cycle a wedged node without physical access before you need it at 3 a.m.\n\n## Immutable nodes, rebuilt not repaired\n\nFor Kubernetes fleets, Talos-style immutable nodes replace SSH-and-patch drift with declarative rebuilds. Nodes that differ from their declared config get replaced, not fixed — drift detection is what makes that safe.\n\n## Review questions\n\n- Can a new hire provision a host from the runbook alone?\n- Which hosts lack tested out-of-band recovery?\n- Where does the boot loader config live, and who reviews it?\n- When did a node last get rebuilt instead of patched?",
+    "path": "knowledge/problems/bare-metal-provisioning.md",
+    "resolved_resources": [
+      {
+        "id": "tech:maas",
+        "name": "MAAS (Canonical)",
+        "kind": "developer_tool",
+        "summary": "Canonical bare-metal provisioning platform that discovers, commissions, and deploys physical servers with cloud-style workflows, APIs, and infrastructure-as-code integrations.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:foreman",
+        "name": "Foreman",
+        "kind": "developer_tool",
+        "summary": "Lifecycle management system for physical and virtual servers providing bare-metal and cloud provisioning, configuration management, reporting, RBAC, REST API, and Hammer CLI.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ipxe",
+        "name": "iPXE",
+        "kind": "developer_tool",
+        "summary": "Open-source network boot firmware implementing PXE extended with additional network boot protocols, for provisioning machines entirely over the network before any local OS exists.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openbmc",
+        "name": "OpenBMC",
+        "kind": "developer_tool",
+        "summary": "Open-source BMC firmware stack for baseboard management controllers providing remote power, boot, media, and hardware management across heterogeneous server platforms.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:talos",
+        "name": "Talos Linux",
+        "kind": "developer_tool",
+        "summary": "Immutable, API-managed Linux operating system purpose-built for Kubernetes on bare metal, virtual machines, cloud, and edge, with no SSH, shell, or package manager.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:proxmox",
+        "name": "Proxmox VE",
+        "kind": "developer_tool",
+        "summary": "Open-source server virtualization platform tightly integrating KVM/QEMU virtual machines and LXC containers with clustering, HA, storage, and a web GUI and CLI.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:terraform",
+        "name": "Terraform",
+        "kind": "developer_tool",
+        "summary": "HashiCorp declarative Infrastructure as Code CLI for provisioning cloud and on-prem resources with HCL, providers, and remote state.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "cloud-cli-automation",
+    "title": "Cloud CLI Automation That Survives Audits",
+    "domain": "infrastructure",
+    "summary": "Automate AWS CLI, gcloud, and Azure CLI safely: scoped short-lived credentials, JSON output contracts, idempotent scripts, and dry-run gates before mutating calls.",
+    "symptoms": [
+      "A script with an admin key in a repo creates resources nobody can explain.",
+      "CLI JSON parsing breaks when the tool adds a field.",
+      "A loop creates duplicate resources on every rerun.",
+      "Nobody knows which CLI version produced the incident timeline."
+    ],
+    "pitfalls": [
+      {
+        "title": "Long-lived admin credentials",
+        "detail": "Static access keys in CI secrets outlive their purpose. Use OIDC federation and short-lived session credentials scoped per job."
+      },
+      {
+        "title": "Parsing human output",
+        "detail": "Default CLI tables are for eyes. Always consume --output json (or yaml) and pin field contracts in tests."
+      },
+      {
+        "title": "Non-idempotent loops",
+        "detail": "Create calls without existence checks duplicate resources on retry. Query-then-create or use declarative IaC for steady state."
+      },
+      {
+        "title": "Unpinned CLI versions",
+        "detail": "Cloud CLIs ship weekly; output schemas drift. Pin versions in CI images and smoke-test parsers on upgrade."
+      }
+    ],
+    "recommended_patterns": [
+      "Federate CI identities (OIDC) and mint short-lived, least-privilege credentials per job.",
+      "Parse only structured output; assert shapes in tests.",
+      "Make scripts idempotent: check-before-create and unique names per run.",
+      "Prefer Terraform/Pulumi for steady state; CLIs for operations and incident work."
+    ],
+    "related_resource_ids": [
+      "tech:aws-cli",
+      "tech:gcloud",
+      "tech:azure-cli",
+      "tech:terraform",
+      "tech:gh-cli",
+      "tech:aws",
+      "tech:gcp",
+      "tech:azure"
+    ],
+    "verification_checklist": [
+      "No long-lived cloud keys exist outside a break-glass vault.",
+      "Scripts rerun cleanly with zero duplicate resources.",
+      "CLI versions pinned and parsers tested against recorded outputs.",
+      "Mutating runs log actor, command class, and target resources."
+    ],
+    "sources": [
+      {
+        "label": "AWS CLI documentation",
+        "url": "https://docs.aws.amazon.com/cli/latest/userguide/"
+      },
+      {
+        "label": "Google Cloud CLI documentation",
+        "url": "https://cloud.google.com/sdk/docs"
+      },
+      {
+        "label": "Azure CLI documentation",
+        "url": "https://learn.microsoft.com/en-us/cli/azure/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Cloud CLI Automation That Survives Audits\n\n## Credentials are the incident waiting to happen\n\nStatic keys get committed, leaked, and forgotten. Federate CI through OIDC to cloud roles, mint minutes-long credentials, and scope every job to the resources it touches. Break-glass admin access lives in a vault with alarms, not in a shared .env.\n\n## Structured output or it didn't parse\n\nCLIs evolve human formats constantly and JSON contracts deliberately. Parse JSON with schema assertions, snapshot representative outputs in tests, and upgrade CLI versions like dependencies — with a changelog read.\n\n## Idempotency is the whole job\n\nLoops fail midway and rerun. Check-before-create, deterministic names, and natural-key upserts make reruns boring. For steady-state resources, declarative IaC (Terraform) beats imperative CLI loops; CLIs win for operations, incidents, and ad-hoc inspection.\n\n## Audit the actor, not just the action\n\nLog who ran what against which resources, with CLI version recorded. When the 2 a.m. mystery resource appears, the trail should answer in minutes.\n\n## Review questions\n\n- Where do long-lived cloud keys still exist?\n- Which scripts would duplicate resources on rerun?\n- Are CLI versions pinned everywhere they run?\n- Can we reconstruct who changed a resource last Tuesday?",
+    "path": "knowledge/problems/cloud-cli-automation.md",
+    "resolved_resources": [
+      {
+        "id": "tech:aws-cli",
+        "name": "AWS CLI",
+        "kind": "developer_tool",
+        "summary": "Official Amazon command-line interface for managing AWS services, credentials, and API calls from terminals, scripts, and CI pipelines.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gcloud",
+        "name": "Google Cloud CLI (gcloud)",
+        "kind": "developer_tool",
+        "summary": "Official Google Cloud command-line interface (gcloud) for managing Google Cloud resources, authentication, and workloads from terminals and CI.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:azure-cli",
+        "name": "Azure CLI",
+        "kind": "developer_tool",
+        "summary": "Official Microsoft command-line interface for managing Azure resources, subscriptions, and deployments from terminals, scripts, and CI pipelines.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:terraform",
+        "name": "Terraform",
+        "kind": "developer_tool",
+        "summary": "HashiCorp declarative Infrastructure as Code CLI for provisioning cloud and on-prem resources with HCL, providers, and remote state.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gh-cli",
+        "name": "GitHub CLI (gh)",
+        "kind": "developer_tool",
+        "summary": "Official MIT-licensed command-line client for GitHub enabling pull request reviews, Actions workflow inspection, releases, and API scripting directly from the terminal.",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:aws",
+        "name": "Amazon Web Services",
+        "kind": "cloud_service",
+        "summary": "Amazon's global IaaS/PaaS cloud spanning compute, storage, databases, and managed services, operated through the AWS CLI, SDKs, APIs, and consoles.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gcp",
+        "name": "Google Cloud Platform",
+        "kind": "cloud_service",
+        "summary": "Google Cloud Platform providing global IaaS and managed compute, storage, data, and AI services, operated through gcloud, client libraries, and REST/gRPC APIs.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:azure",
+        "name": "Microsoft Azure",
+        "kind": "cloud_service",
+        "summary": "Microsoft Azure global cloud providing IaaS and managed compute, data, identity, and AI services operated through the Azure CLI, SDKs, and REST APIs.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "cms-selection",
+    "title": "Choosing a CMS Without Content Lock-In",
+    "domain": "application-engineering",
+    "summary": "Decide coupled vs headless by editorial workflow, then pick WordPress, Strapi, Payload, Ghost, Directus, Keystone, Grav, or Statamic on data ownership and exit cost.",
+    "symptoms": [
+      "Marketing cannot preview pages without a developer deploy.",
+      "Content is trapped in a proprietary format and migration costs a quarter.",
+      "The CMS monolith slows the storefront to a crawl under traffic.",
+      "Editors fight a headless API that was chosen for developers, not publishing."
+    ],
+    "pitfalls": [
+      {
+        "title": "Headless by fashion",
+        "detail": "Headless APIs shine when many frontends consume content; a single-site marketing team often needs coupled editing/preview more than API purity."
+      },
+      {
+        "title": "Plugin ecosystems as architecture",
+        "detail": "Coupled CMS value lives in plugins/themes — and so does the abandonment risk. Audit maintenance of your critical plugins."
+      },
+      {
+        "title": "No export drill",
+        "detail": "If you cannot export all content (media included) to open formats on day one, the exit cost only grows. Run the export before committing."
+      },
+      {
+        "title": "Editor roles as afterthought",
+        "detail": "Preview, drafts, scheduling, approvals, and localization are publishing features. A developer-perfect API with no editorial workflow fails the actual users."
+      }
+    ],
+    "recommended_patterns": [
+      "Map the editorial workflow first: who writes, reviews, previews, schedules, localizes.",
+      "Choose coupled (WordPress, Ghost, Statamic) for single-frontend publishing; headless (Strapi, Payload, Directus, Sanity) for multi-frontend.",
+      "Verify a full content export (including media, revisions policy, and URL map) before signing.",
+      "Keep rendering decoupled from storage where possible: open formats in, generated frontends out."
+    ],
+    "related_resource_ids": [
+      "tech:wordpress",
+      "tech:strapi",
+      "tech:payload",
+      "tech:ghost",
+      "tech:directus",
+      "tech:keystone",
+      "tech:grav",
+      "tech:statamic",
+      "tech:sanity"
+    ],
+    "verification_checklist": [
+      "A non-developer completes draft → preview → schedule → publish unaided.",
+      "Full export (content + media + structure) restores into a scratch instance.",
+      "Critical plugins/extensions have recent releases and maintainers.",
+      "Frontend performance budget met with the chosen stack on staging."
+    ],
+    "sources": [
+      {
+        "label": "Strapi documentation",
+        "url": "https://docs.strapi.io/"
+      },
+      {
+        "label": "Payload documentation",
+        "url": "https://payloadcms.com/docs"
+      },
+      {
+        "label": "WordPress.org documentation",
+        "url": "https://wordpress.org/documentation/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Choosing a CMS Without Content Lock-In\n\n## Workflow decides the shape\n\nCoupled systems (WordPress, Ghost, Statamic, Grav, Drupal) bundle storage, rendering, and editorial UI — right when one team publishes to one frontend and preview fidelity matters. Headless systems (Strapi, Payload, Directus, Keystone, Sanity, Contentful) expose content as APIs for many consumers — right when apps, sites, and partners share one content core. Pick by the editorial workflow map, not by API fashion.\n\n## Exit cost is a day-one test\n\nExport everything — entries, media binaries, taxonomies, redirects, user roles — into open formats (SQL dumps, JSON, static files) and restore into a scratch system. If the vendor export omits media or mangles structure, that is your migration quote arriving early.\n\n## Plugins are dependencies\n\nCoupled ecosystems win on plugin breadth and lose on plugin rot. Inventory the ten plugins you cannot live without, check release cadence and security history, and prefer stacks whose core covers your needs without heroic extensions.\n\n## Keep frontends disposable\n\nStore canonical content in the most-open format available (relational tables you can dump, Astro/Markdown files for statics), render with replaceable frontends, and the CMS becomes interchangeable — which is exactly the negotiating position you want at renewal.\n\n## Review questions\n\n- Who publishes, who approves, and how do they preview — today, without us?\n- Did we actually restore a full export somewhere else?\n- Which plugins are load-bearing, and when were they last released?\n- What does the content cost to leave in year three?",
+    "path": "knowledge/problems/cms-selection.md",
+    "resolved_resources": [
+      {
+        "id": "tech:wordpress",
+        "name": "WordPress",
+        "kind": "cloud_service",
+        "summary": "Open-source PHP content management system for building blogs, sites, and applications with themes, plugins, and a large publishing ecosystem.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:strapi",
+        "name": "Strapi",
+        "kind": "cloud_service",
+        "summary": "Open-source headless CMS built on Node.js for modeling content types and exposing REST and GraphQL content APIs with an admin panel.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:payload",
+        "name": "Payload CMS",
+        "kind": "framework",
+        "summary": "Open-source TypeScript CMS and application framework built on Next.js for defining collections and APIs with strict types and a database adapter.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ghost",
+        "name": "Ghost",
+        "kind": "cloud_service",
+        "summary": "Open-source publishing platform and headless CMS built on Node.js for blogs, newsletters, and membership content with built-in themes and APIs.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:directus",
+        "name": "Directus",
+        "kind": "cloud_service",
+        "summary": "Source-available headless CMS and data platform that wraps SQL databases with an instant REST and GraphQL API, admin app, and access control.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:keystone",
+        "name": "KeystoneJS",
+        "kind": "framework",
+        "summary": "Open-source Node.js headless CMS framework for building typed content APIs and admin UI with Prisma on PostgreSQL, MySQL, or SQLite.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:grav",
+        "name": "Grav CMS",
+        "kind": "framework",
+        "summary": "Open-source flat-file CMS powered by PHP, Markdown, and Twig for building fast content sites and API-first pages without a database.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:statamic",
+        "name": "Statamic",
+        "kind": "framework",
+        "summary": "Laravel-based CMS providing flat-file or database content, an editorial control panel, Antlers templating, and headless API options.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sanity",
+        "name": "Sanity",
+        "kind": "cloud_service",
+        "summary": "Hosted headless content platform with a structured content lake, GROQ queries, real-time collaboration, and a customizable Studio editor.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "embedded-firmware-ci",
+    "title": "Embedded Firmware CI and Hardware-in-the-Loop",
+    "domain": "infrastructure",
+    "summary": "Build firmware reproducibly with Zephyr/ESP-IDF/PlatformIO, unit-test on host, and gate releases with hardware-in-the-loop benches so device bugs surface before the field.",
+    "symptoms": [
+      "Firmware builds on one laptop with a hand-installed toolchain and nowhere else.",
+      "Bugs appear only on real hardware, weeks after the code change.",
+      "A release flashes the wrong board variant and bricks a batch.",
+      "Bootloaders and application images version independently with no record."
+    ],
+    "pitfalls": [
+      {
+        "title": "Building only on developer machines",
+        "detail": "Pinned SDK versions and containerized builds are the difference between reproducible and 'works on my bench'. Toolchain drift ships as field bugs."
+      },
+      {
+        "title": "No host-side tests",
+        "detail": "Most logic (protocols, state machines) runs on host with mocks. Hardware tests are for timing, power, and peripherals — not for every function."
+      },
+      {
+        "title": "Flashing by hand from /tmp",
+        "detail": "Manual flashing loses the firmware-to-commit binding. CI should produce signed artifacts named by commit and board target."
+      },
+      {
+        "title": "One board, assumed universal",
+        "detail": "Variants differ in flash, peripherals, and pinouts. Build and test every shipped board configuration from one matrix."
+      }
+    ],
+    "recommended_patterns": [
+      "Build with Zephyr, ESP-IDF, or PlatformIO in pinned containers; one matrix entry per board.",
+      "Unit-test portable logic on host (native_posix targets, Unity/CMock-style harnesses) in every PR.",
+      "Run hardware-in-the-loop benches for boot, radio, power, and peripheral smoke tests nightly and per release.",
+      "Sign release images and record commit, board, and toolchain in the artifact manifest."
+    ],
+    "related_resource_ids": [
+      "tech:zephyr",
+      "tech:freertos",
+      "tech:esp-idf",
+      "tech:platformio",
+      "tech:arduino",
+      "tech:github-actions",
+      "tech:docker"
+    ],
+    "verification_checklist": [
+      "Clean container builds every shipped board variant from a fresh checkout.",
+      "Host unit tests pass in PR CI without hardware attached.",
+      "HIL bench boots latest main and runs radio/peripheral smoke tests.",
+      "Release artifact manifest binds commit, board, and toolchain versions."
+    ],
+    "sources": [
+      {
+        "label": "Zephyr Project documentation",
+        "url": "https://docs.zephyrproject.org/"
+      },
+      {
+        "label": "ESP-IDF documentation",
+        "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/"
+      },
+      {
+        "label": "PlatformIO documentation",
+        "url": "https://docs.platformio.org/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Embedded Firmware CI and Hardware-in-the-Loop\n\n## Reproducible builds or it didn't happen\n\nFirmware toolchains are version-sensitive (SDK, compiler, board definitions). Pin them in containers or toolchain files and build in CI for every board variant you ship. A build that only works on the author's laptop becomes a field liability.\n\n## Test on host what you can, on hardware what you must\n\nZephyr's native_posix target and host builds of ESP-IDF components let protocol parsers and state machines run in ordinary CI. Hardware-in-the-loop benches then cover what hosts cannot fake: boot time, radio behavior, sleep currents, and peripheral errata. The split keeps PR feedback fast and nightly hardware runs meaningful.\n\n## Bind artifacts to commits and boards\n\nName images by board and commit, sign releases, and store a manifest tying image digest to source commit and toolchain. \"Which firmware is on device 412?\" must be answerable from the manifest, not from someone's Downloads folder.\n\n## Matrix the variants\n\nBoards that share a codebase still differ in memory maps and peripherals. The CI matrix is the shipping list: if a variant isn't built and smoke-tested, it isn't supported — say so in the release notes.\n\n## Review questions\n\n- Can CI build a release image from a fresh checkout with no manual setup?\n- Which logic is tested on host, and which genuinely needs hardware?\n- Can any field device's firmware be traced to a commit and board build?\n- Which shipped boards are missing from the test matrix?",
+    "path": "knowledge/problems/embedded-firmware-ci.md",
+    "resolved_resources": [
+      {
+        "id": "tech:zephyr",
+        "name": "Zephyr RTOS",
+        "kind": "runtime_toolchain",
+        "summary": "Scalable real-time operating system for constrained devices spanning microcontrollers to native POSIX targets.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:freertos",
+        "name": "FreeRTOS",
+        "kind": "runtime_toolchain",
+        "summary": "Lightweight real-time kernel providing preemptive tasks, queues, and timers for microcontrollers under permissive licensing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:esp-idf",
+        "name": "ESP-IDF",
+        "kind": "developer_tool",
+        "summary": "Espressif's official development framework for ESP32-family microcontrollers, combining FreeRTOS with drivers and wireless stacks.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:platformio",
+        "name": "PlatformIO",
+        "kind": "developer_tool",
+        "summary": "Cross-platform IDE and unified tooling for embedded development across many microcontroller platforms and frameworks.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:arduino",
+        "name": "Arduino",
+        "kind": "developer_tool",
+        "summary": "Beginner-friendly microcontroller platform pairing simplified boards, cores, and libraries with the Arduino IDE and arduino-cli.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:github-actions",
+        "name": "GitHub Actions",
+        "kind": "cloud_service",
+        "summary": "Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners.",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:docker",
+        "name": "Docker Engine (Moby)",
+        "kind": "developer_tool",
+        "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
+        "icon_url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
+        "icon_mode": "opaque"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "fine-tuning-pipeline",
+    "title": "Fine-Tuning Pipelines That Reproduce",
+    "domain": "ai-engineering",
+    "summary": "Pin dataset, base model, and training config; train with PEFT/LoRA via TRL or Axolotl on PyTorch; and gate promotion with held-out evals, not vibes from a few samples.",
+    "symptoms": [
+      "A fine-tune looks great on three examples and regresses silently on real traffic.",
+      "Nobody can rebuild last month's checkpoint because the dataset changed in place.",
+      "Training runs OOM or crawl because batch, context, and precision were guessed.",
+      "The adapter and tokenizer versions in production no longer match."
+    ],
+    "pitfalls": [
+      {
+        "title": "Evaluating on training data",
+        "detail": "Held-in examples measure memorization. Keep a frozen held-out set the training job never sees, and score every candidate on it."
+      },
+      {
+        "title": "Unpinned data and base model",
+        "detail": "Datasets edited in place and floating model tags make runs irreproducible. Hash the dataset file and pin the base revision."
+      },
+      {
+        "title": "Full fine-tune by default",
+        "detail": "Most style/behavior adaptations fit PEFT/LoRA adapters at a fraction of memory and storage. Reserve full fine-tuning for capability gaps adapters cannot close."
+      },
+      {
+        "title": "No tokenizer/config parity check",
+        "detail": "Serving an adapter with a different tokenizer or chat template than training produces confident garbage that unit tests miss."
+      }
+    ],
+    "recommended_patterns": [
+      "Version the dataset as an immutable file with a content hash recorded in the run config.",
+      "Start with LoRA/QLoRA via PEFT with TRL, Axolotl, or LLaMA Factory and only escalate if evals demand it.",
+      "Log base revision, adapter config, seed, and hardware; checkpoint adapters, not just final merges.",
+      "Promote only when held-out evals beat the current production model by the agreed margin."
+    ],
+    "related_resource_ids": [
+      "tech:pytorch",
+      "tech:transformers",
+      "tech:peft",
+      "tech:trl",
+      "tech:axolotl",
+      "tech:unsloth",
+      "tech:llamafactory",
+      "tech:deepspeed",
+      "tech:accelerate"
+    ],
+    "verification_checklist": [
+      "Rebuilding from the recorded config and dataset hash reproduces the eval scores within tolerance.",
+      "Held-out eval set is disjoint from training data and unchanged between candidates.",
+      "Adapter loads in the serving engine with the pinned tokenizer and chat template.",
+      "Rollback to the previous production checkpoint is one config change."
+    ],
+    "sources": [
+      {
+        "label": "Hugging Face PEFT documentation",
+        "url": "https://huggingface.co/docs/peft/"
+      },
+      {
+        "label": "Hugging Face TRL documentation",
+        "url": "https://huggingface.co/docs/trl/"
+      },
+      {
+        "label": "PyTorch documentation",
+        "url": "https://pytorch.org/docs/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Fine-Tuning Pipelines That Reproduce\n\n## Pin the inputs\n\nA training run is defined by three immutable inputs: the base model revision, the dataset file (hash it), and the training configuration. Record all three plus the seed in the run metadata. If any input can change silently, the run cannot be audited or reproduced.\n\n## Start with adapters\n\nPEFT methods such as LoRA adapt behavior while training a small fraction of parameters, cutting memory, checkpoint size, and forgetting risk. TRL, Axolotl, Unsloth, and LLaMA Factory all drive this loop on PyTorch; escalate to full fine-tuning (with DeepSpeed/Accelerate for sharding) only when held-out evals show adapters cannot close the gap.\n\n## Evaluate held-out, promote on evidence\n\nKeep a frozen eval set out of training. Score every candidate checkpoint on it and compare against the production baseline before promotion. Three cherry-picked samples are marketing, not evidence; the eval delta is the promote/rollback signal.\n\n## Match serving to training\n\nShip the adapter with its exact tokenizer, chat template, and generation defaults from training. Most \"the fine-tune broke in prod\" incidents are template or tokenizer mismatches, detectable by a load-and-smoke test in the serving engine before rollout.\n\n## Review questions\n\n- Can last month's production checkpoint be rebuilt bit-for-bit from recorded inputs?\n- What is the eval delta between the candidate and production, on data neither trained on?\n- Which parameters actually changed, and how large is the shipped artifact?\n- How fast is rollback if post-deploy evals regress?",
+    "path": "knowledge/problems/fine-tuning-pipeline.md",
+    "resolved_resources": [
+      {
+        "id": "tech:pytorch",
+        "name": "PyTorch",
+        "kind": "library",
+        "summary": "Open-source deep-learning framework with tensor computation, autograd, and GPU acceleration used to train and run neural networks in Python.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:transformers",
+        "name": "Hugging Face Transformers",
+        "kind": "library",
+        "summary": "Apache-2.0 Python library providing pretrained transformer models for text, vision, and audio tasks behind unified pipeline and Trainer APIs.",
+        "icon_url": "https://media.brand.dev/130c0296-23a4-4935-8d98-052318bf1914.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:peft",
+        "name": "PEFT",
+        "kind": "library",
+        "summary": "Hugging Face library for parameter-efficient fine-tuning (LoRA, QLoRA and adapters) of pre-trained models with minimal trainable parameters.",
+        "icon_url": "https://media.brand.dev/130c0296-23a4-4935-8d98-052318bf1914.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:trl",
+        "name": "TRL",
+        "kind": "library",
+        "summary": "TRL is Hugging Face's library for training transformer language models with SFT, DPO, GRPO, and other post-training methods on top of Transformers.",
+        "icon_url": "https://media.brand.dev/130c0296-23a4-4935-8d98-052318bf1914.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:axolotl",
+        "name": "Axolotl",
+        "kind": "developer_tool",
+        "summary": "Declarative YAML-driven open-source LLM post-training toolkit supporting multi-GPU FSDP, DeepSpeed, LoRA/QLoRA, DPO, and GRPO pipelines.",
+        "icon_url": "https://media.brand.dev/677d62d1-b154-4e93-83b2-7873e993f6b4.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:unsloth",
+        "name": "Unsloth",
+        "kind": "library",
+        "summary": "Python fine-tuning library with hand-written Triton GPU kernels that accelerates LoRA, QLoRA, and GRPO training while cutting VRAM usage on open-weight LLMs.",
+        "icon_url": "https://media.brand.dev/1bae2ce6-d529-4311-bdb1-5ae7b3c1ea0a.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:llamafactory",
+        "name": "LLaMA Factory",
+        "kind": "library",
+        "summary": "Apache-2.0 open-source framework unifying efficient fine-tuning of 100+ LLMs/VLMs (LoRA, QLoRA, full FT, DPO) with CLI and Web UI.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:deepspeed",
+        "name": "DeepSpeed",
+        "kind": "library",
+        "summary": "Microsoft MIT-licensed deep-learning optimisation library providing ZeRO memory partitioning, pipeline/model parallelism, and mixed precision for large-model training.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:accelerate",
+        "name": "Accelerate (HF)",
+        "kind": "library",
+        "summary": "Hugging Face Apache-2.0 library that launches PyTorch training/inference across devices and distributed setups with mixed precision and minimal code changes.",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },
@@ -216,6 +1277,1235 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "game-engine-selection",
+    "title": "Choosing a Game Engine by Constraint",
+    "domain": "application-engineering",
+    "summary": "Pick Unity, Unreal, Godot, Phaser, Three.js, Bevy, Defold, or LÖVE from platform targets, team language, and runtime fees — then prototype the core loop before committing.",
+    "symptoms": [
+      "The team burns a quarter evaluating editors instead of prototyping gameplay.",
+      "A browser game ships with a native-only engine and mobile performance collapses.",
+      "Runtime fees or store policies surprise finance mid-production.",
+      "The chosen engine's language fights the team's existing skills."
+    ],
+    "pitfalls": [
+      {
+        "title": "Choosing by graphics demo",
+        "detail": "Sizzle reels measure the engine vendor's team, not yours. Prototype your core loop, your art pipeline, and your worst device."
+      },
+      {
+        "title": "Ignoring deployment targets",
+        "detail": "Web, mobile, console, and VR exports differ sharply across engines. A missing export path discovered in month six ends the project."
+      },
+      {
+        "title": "Over-buying the engine",
+        "detail": "A 2D web game does not need a photorealistic native engine; a VR title will not fit in a browser framework. Right-size the tool."
+      },
+      {
+        "title": "License and fee surprises",
+        "detail": "Per-seat, per-install, and revenue-based terms change the economics as the game succeeds. Read the current terms before the hit, not after."
+      }
+    ],
+    "recommended_patterns": [
+      "Shortlist by required platforms and team language first (C#, C++, GDScript, TypeScript, Rust, Lua).",
+      "Time-box a core-loop prototype in the top two candidates on the weakest target device.",
+      "Price the license at your success-case revenue, not today's zero.",
+      "Prefer MIT/open engines (Godot, Bevy, Phaser, LÖVE) when budgets or longevity matter most."
+    ],
+    "related_resource_ids": [
+      "tech:unity",
+      "tech:unreal",
+      "tech:godot",
+      "tech:phaser",
+      "tech:threejs",
+      "tech:babylonjs",
+      "tech:bevy",
+      "tech:defold",
+      "tech:love2d"
+    ],
+    "verification_checklist": [
+      "Core-loop prototype runs on the weakest target device at acceptable frame rates.",
+      "Export path to every required platform is proven, including store/console requirements.",
+      "License cost modeled at projected revenue tiers, with terms checked this quarter.",
+      "Team can hire or ramp in the engine's language and toolchain."
+    ],
+    "sources": [
+      {
+        "label": "Godot Engine documentation",
+        "url": "https://docs.godotengine.org/"
+      },
+      {
+        "label": "Unity Manual",
+        "url": "https://docs.unity.com/ual/en-us"
+      },
+      {
+        "label": "Phaser documentation",
+        "url": "https://docs.phaser.io/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Choosing a Game Engine by Constraint\n\n## Platforms and language first\n\nThe shortlist is decided by where the game must run and what the team can write fluently: Unity (C#) spans mobile/desktop/console with a huge asset ecosystem; Unreal (C++) targets photorealistic native titles; Godot (GDScript/C#) is MIT-licensed and light; web-first titles fit Phaser (2D), Three.js/Babylon.js (3D), or Bevy (Rust); tiny embedded and jam projects fit Defold or LÖVE.\n\n## Prototype the loop, on the worst device\n\nTwo candidates, one week each: implement the core loop, the art import path, and saving/loading, then run it on the weakest device you intend to support. Engine evaluation by feature list is how teams pick the tool whose editor they fight for a year.\n\n## Price success, not launch\n\nRuntime-fee and per-seat models are cheapest at zero revenue and most expensive exactly when the game works. Model license cost at your plausible revenue tiers and re-check terms quarterly — vendors change them.\n\n## Mind the exit\n\nOpen engines (Godot, Bevy, Phaser, LÖVE) reduce lock-in across decades-long projects and make archival possible. Commercial engines repay their fees with tooling, asset stores, and console pipelines. Choose consciously which risk you prefer.\n\n## Review questions\n\n- Which platform export could kill this project, and have we proven it?\n- What did the core-loop prototype cost in each candidate?\n- What does the license cost at 10x expected revenue?\n- Can the team hire for this engine's language here?",
+    "path": "knowledge/problems/game-engine-selection.md",
+    "resolved_resources": [
+      {
+        "id": "tech:unity",
+        "name": "Unity",
+        "kind": "developer_tool",
+        "summary": "Proprietary cross-platform game engine and editor for building 2D and 3D games with C# scripting, the Unity Editor, and PC, mobile, console, and web builds.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:unreal",
+        "name": "Unreal Engine",
+        "kind": "developer_tool",
+        "summary": "Proprietary high-fidelity 3D game engine with a visual editor, Blueprint visual scripting, and a C++ gameplay framework for PC, console, mobile, and VR.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:godot",
+        "name": "Godot Engine",
+        "kind": "framework",
+        "summary": "Free open-source game engine with a built-in editor and GDScript/C#/C++ support for creating 2D and 3D games exported to desktop, mobile, and web.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:phaser",
+        "name": "Phaser",
+        "kind": "library",
+        "summary": "Open-source HTML5 game framework for building 2D browser games with scenes, sprites, physics, input, audio, and WebGL or Canvas rendering.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:threejs",
+        "name": "Three.js",
+        "kind": "library",
+        "summary": "Open-source JavaScript 3D library for WebGL rendering with a scene graph, cameras, lights, materials, geometry, and loaders for browser graphics and games.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:babylonjs",
+        "name": "Babylon.js",
+        "kind": "library",
+        "summary": "Open-source 3D engine and rendering framework for the web with a scene graph, physics, GUI, Inspector, and WebGL and WebGPU support.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:bevy",
+        "name": "Bevy",
+        "kind": "framework",
+        "summary": "Open-source Rust game engine built on an Entity Component System architecture with schedules, plugins, and 2D and 3D rendering for desktop and web.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:defold",
+        "name": "Defold",
+        "kind": "developer_tool",
+        "summary": "Free lightweight game engine with a compact editor and Lua scripting for 2D games and interactive content on mobile, desktop, HTML5, and consoles.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:love2d",
+        "name": "LÖVE",
+        "kind": "framework",
+        "summary": "Free 2D game framework for Lua providing graphics, physics, audio, input, and window management for desktop games and experiments.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "generative-media-pipeline",
+    "title": "Generative Media Pipelines That Ship",
+    "domain": "ai-engineering",
+    "summary": "Compose image/video/avatar generation (Runway, Luma, HeyGen, Synthesia, Stable Diffusion, FLUX) behind durable job queues with cost caps, content moderation, and human approval.",
+    "symptoms": [
+      "A marketing demo generates media interactively; production jobs time out and duplicate charges.",
+      "One prompt style costs 50x another and nobody notices until the bill.",
+      "Generated assets with faces or brands ship without review and breach policy.",
+      "Regenerating last month's hero image is impossible: prompts were never stored."
+    ],
+    "pitfalls": [
+      {
+        "title": "Synchronous generation in request handlers",
+        "detail": "Video and image jobs take seconds to minutes. Accept, enqueue, notify — never hold HTTP requests (or user sessions) open."
+      },
+      {
+        "title": "No prompt/seed/version ledger",
+        "detail": "Without recorded model, prompt, seed, and parameters, assets are irreproducible and support cannot answer 'how was this made?'"
+      },
+      {
+        "title": "Unmoderated output",
+        "detail": "Faces, logos, and text in generated media carry legal and brand risk. Moderate inputs and outputs, and route public-facing assets through human approval."
+      },
+      {
+        "title": "Retry storms",
+        "detail": "Provider retries without idempotency keys duplicate generation spend. Deduplicate jobs and cap attempts per asset."
+      }
+    ],
+    "recommended_patterns": [
+      "Run generation as durable async jobs with cost ceilings per asset and per tenant.",
+      "Store prompt, model version, seed, and parameters with every asset for reproducibility.",
+      "Moderate prompts and outputs; require human approval before publishing avatar/face content.",
+      "Cache approved assets and reuse; treat generation as a metered resource like compute."
+    ],
+    "related_resource_ids": [
+      "tech:runway",
+      "tech:luma",
+      "tech:heygen",
+      "tech:synthesia",
+      "tech:stable-diffusion",
+      "tech:flux",
+      "tech:diffusers",
+      "tech:elevenlabs"
+    ],
+    "verification_checklist": [
+      "Job ledger reproduces any asset from prompt, seed, model, and parameters.",
+      "Cost cap stops a runaway tenant in staging drill.",
+      "Moderation blocks a seeded policy-violating prompt and output.",
+      "Retry of a completed job does not double-charge."
+    ],
+    "sources": [
+      {
+        "label": "Runway API documentation",
+        "url": "https://docs.dev.runwayml.com/"
+      },
+      {
+        "label": "HeyGen API documentation",
+        "url": "https://docs.heygen.com/"
+      },
+      {
+        "label": "Hugging Face Diffusers",
+        "url": "https://huggingface.co/docs/diffusers/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Generative Media Pipelines That Ship\n\n## Async jobs, metered like compute\n\nGeneration providers bill per asset or per second, and jobs run long. Accept work into a durable queue, process with provider-specific workers, and notify on completion. Put per-asset and per-tenant cost ceilings in the queue layer where retries cannot bypass them.\n\n## Ledger everything\n\nPrompt, negative prompt, model and version, seed, dimensions, and parameters travel with the asset forever. That ledger is what makes reproducibility, brand audits, and cost attribution possible months later.\n\n## Moderate in both directions\n\nScreen prompts for policy and outputs for faces, trademarks, and unsafe content before anything becomes publishable. Avatar and voice-clone pipelines (HeyGen, Synthesia, ElevenLabs) additionally need consent records for the people depicted or cloned.\n\n## Approve before publish\n\nInteractive demos tolerate raw generation; production marketing does not. Human approval gates with side-by-side prompt/asset review, plus asset expiry and takedown paths, keep legal exposure proportionate.\n\n## Review questions\n\n- Can support reproduce any shipped asset from the ledger?\n- What stops one tenant from spending the month's budget today?\n- Where does moderation reject, and what does it log?\n- Do retries create duplicate charges anywhere?",
+    "path": "knowledge/problems/generative-media-pipeline.md",
+    "resolved_resources": [
+      {
+        "id": "tech:runway",
+        "name": "Runway",
+        "kind": "cloud_service",
+        "summary": "Hosted Runway platform and API for text-to-video and image-to-video generation and editing with credit-based pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:luma",
+        "name": "Luma AI",
+        "kind": "cloud_service",
+        "summary": "Hosted Luma AI Dream Machine platform and API for text-to-video and image-to-video generation billed by credits.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:heygen",
+        "name": "HeyGen",
+        "kind": "cloud_service",
+        "summary": "Hosted HeyGen API for avatar talking-head and text-to-video generation with credit-based per-minute pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:synthesia",
+        "name": "Synthesia",
+        "kind": "cloud_service",
+        "summary": "Hosted Synthesia API for AI avatar presenter videos from scripts with workspace templates and usage-based pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stable-diffusion",
+        "name": "Stable Diffusion",
+        "kind": "ai_model",
+        "summary": "Stability AI text-to-image latent diffusion family conditioned by a CLIP text encoder truncated at 77 tokens per prompt chunk.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:flux",
+        "name": "FLUX (Black Forest Labs)",
+        "kind": "ai_model",
+        "summary": "Black Forest Labs text-to-image diffusion-transformer family conditioned on T5/CLIP encoders; one prompt yields one image.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:diffusers",
+        "name": "Diffusers (Hugging Face)",
+        "kind": "library",
+        "summary": "Apache-2.0 Hugging Face Python library for diffusion models (image/audio/video) with pipelines, schedulers, and training code.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:elevenlabs",
+        "name": "ElevenLabs",
+        "kind": "cloud_service",
+        "summary": "Hosted ElevenLabs API for expressive text-to-speech, voice cloning, and speech-to-text with streaming synthesis and usage-based pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "gpu-capacity-planning",
+    "title": "GPU Capacity Planning for Inference",
+    "domain": "ai-infrastructure",
+    "summary": "Size GPU fleets from measured tokens/sec per dollar on your models: raw clouds (Lambda, CoreWeave, RunPod), managed endpoints (Baseten, Together), and serverless bursts (Modal).",
+    "symptoms": [
+      "Spot GPUs vanish mid-week and serving degrades to a queue.",
+      "A flagship GPU runs at 12% utilization burning budget around the clock.",
+      "The cheapest $/hour instance is the most expensive per token.",
+      "One long-context tenant starves every other request."
+    ],
+    "pitfalls": [
+      {
+        "title": "Pricing by GPU-hour",
+        "detail": "What matters is cost per successful request at your latency SLO. A slower cheap GPU with idle gaps costs more than a fast managed endpoint."
+      },
+      {
+        "title": "No burst story",
+        "detail": "Steady-state sizing plus a serverless/managed overflow beats owning peak capacity. Decide the overflow trigger before the launch spike."
+      },
+      {
+        "title": "Ignoring preemption",
+        "detail": "Spot and interruptible GPUs need checkpointing, fast requeue, and multi-provider fallback, or deploys become outages."
+      },
+      {
+        "title": "Unbounded context per tenant",
+        "detail": "KV cache consumption grows with context and concurrency. Cap per-request and per-tenant memory budgets."
+      }
+    ],
+    "recommended_patterns": [
+      "Benchmark tokens/sec and cost/request per model on each candidate GPU class.",
+      "Run steady state on owned/reserved capacity; burst to managed endpoints or Modal workers.",
+      "Provision across at least two providers or pools for spot interruption resilience.",
+      "Alert on utilization bands: sustained low utilization shrinks the fleet, saturation adds overflow."
+    ],
+    "related_resource_ids": [
+      "tech:lambda-labs",
+      "tech:coreweave",
+      "tech:runpod",
+      "tech:baseten",
+      "tech:together-ai",
+      "tech:modal",
+      "tech:vllm",
+      "tech:ollama"
+    ],
+    "verification_checklist": [
+      "Cost-per-request measured per provider on production-like traffic.",
+      "Spot interruption drill: kill a node, confirm requeue and failover within SLO.",
+      "Burst trigger tested end-to-end against managed/serverless overflow.",
+      "Per-tenant context/token budgets enforced in the serving layer."
+    ],
+    "sources": [
+      {
+        "label": "vLLM documentation",
+        "url": "https://docs.vllm.ai/"
+      },
+      {
+        "label": "Baseten documentation",
+        "url": "https://docs.baseten.co/"
+      },
+      {
+        "label": "Modal documentation",
+        "url": "https://modal.com/docs"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# GPU Capacity Planning for Inference\n\n## Price the request, not the hour\n\nCost per token at your concurrency and latency target is the only comparison that matters. Measure it per GPU class and provider with your models, your prompt lengths, and your idle gaps included. The cheapest hourly instance routinely loses.\n\n## Steady state plus overflow\n\nSize owned or reserved capacity for the steady-state band, and pre-wire an overflow path — managed endpoints (Baseten, Together, Fireworks) or serverless workers (Modal) — with an automatic trigger. Owning peak capacity means paying for idle GPUs 95% of the time.\n\n## Design for interruption\n\nSpot capacity disappears. Checkpoint long jobs, make requests idempotent and requeueable, and spread across at least two pools. Test the kill drill before you need it in anger.\n\n## Budget memory like money\n\nKV cache is the scarce resource. Cap context per route and tokens per tenant; a single unbounded-context tenant can evict everyone else's cache and turn a pricing win into an outage.\n\n## Review questions\n\n- What is our measured cost per successful request per provider?\n- What utilization band justifies shrinking or growing the fleet?\n- When did we last drill a spot-node kill?\n- Which tenant could consume unbounded cache today?",
+    "path": "knowledge/problems/gpu-capacity-planning.md",
+    "resolved_resources": [
+      {
+        "id": "tech:lambda-labs",
+        "name": "Lambda Labs",
+        "kind": "cloud_service",
+        "summary": "GPU cloud provider offering on-demand and reserved cloud GPUs and workstations for AI training and inference workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:coreweave",
+        "name": "CoreWeave",
+        "kind": "cloud_service",
+        "summary": "Specialized GPU cloud offering high-performance GPU instances and Kubernetes-native AI infrastructure at scale.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:runpod",
+        "name": "RunPod",
+        "kind": "cloud_service",
+        "summary": "On-demand GPU cloud renting consumer and datacenter GPUs by the hour for training, inference, and ephemeral pods.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:baseten",
+        "name": "Baseten",
+        "kind": "cloud_service",
+        "summary": "Baseten hosted model inference platform for deploying custom and open-weight models behind production APIs.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:together-ai",
+        "name": "Together AI",
+        "kind": "cloud_service",
+        "summary": "Hosted inference, fine-tuning, and dedicated-endpoint platform for open-weight models with an OpenAI-compatible API and usage-based pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:modal",
+        "name": "Modal",
+        "kind": "cloud_service",
+        "summary": "Serverless cloud platform and Python SDK for running containers, GPUs, endpoints, and isolated Modal Sandboxes for untrusted agent-generated code.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vllm",
+        "name": "vLLM",
+        "kind": "runtime_toolchain",
+        "summary": "High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API.",
+        "icon_url": "https://media.brand.dev/2fc1b86b-4336-4d11-93e4-96749fcb0575.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:ollama",
+        "name": "Ollama",
+        "kind": "developer_tool",
+        "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
+        "icon_url": "https://media.brand.dev/a317d1c6-497b-4764-887a-81adabe91f3a.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "legacy-frontend-modernization",
+    "title": "Migrating Legacy Frontends Without a Rewrite Cliff",
+    "domain": "application-engineering",
+    "summary": "Characterize behavior, convert the shell (Cordova to Capacitor), then strangle AngularJS/Backbone/Knockout/Dojo/Polymer modules into modern components behind flags.",
+    "symptoms": [
+      "The app builds only on an ancient Node and breaks on current browsers.",
+      "Nobody under five years of tenure knows the framework.",
+      "Security patches stopped but the app handles payments or PII.",
+      "A rewrite was estimated at six weeks and is in month nine."
+    ],
+    "pitfalls": [
+      {
+        "title": "Big-bang rewrite",
+        "detail": "Rewriting working business logic from scratch loses undocumented behavior and stalls features for quarters. Incremental strangler migrations keep shipping."
+      },
+      {
+        "title": "Touching everything at once",
+        "detail": "Framework, build tooling, state management, and UI kit changed simultaneously produce unreviewable diffs. Change one axis at a time."
+      },
+      {
+        "title": "No characterization tests",
+        "detail": "Without tests pinning current behavior, refactoring is indistinguishable from breaking. Capture golden flows before migration."
+      },
+      {
+        "title": "Forgetting the hybrid shell",
+        "detail": "Cordova-era apps often need the Capacitor conversion first; it is days of work and unlocks store compliance for the whole migration."
+      }
+    ],
+    "recommended_patterns": [
+      "Inventory end-of-life dates and load-bearing plugins; schedule by security and browser risk.",
+      "Characterize critical flows with automated tests before refactoring.",
+      "Strangle modules behind flags: modern React/Vue islands inside the legacy shell, one route at a time.",
+      "Convert Cordova shells to Capacitor early; migrate data contracts before component frameworks."
+    ],
+    "related_resource_ids": [
+      "tech:angularjs",
+      "tech:backbone",
+      "tech:knockout",
+      "tech:polymer",
+      "tech:dojo",
+      "tech:cordova",
+      "tech:react",
+      "tech:capacitor"
+    ],
+    "verification_checklist": [
+      "Characterization suite passes before and after each migrated module.",
+      "Legacy bundle size shrinks per migration step; no route regresses performance budgets.",
+      "Hybrid shell runs on current store policies via Capacitor.",
+      "Each retired legacy module is deleted, not left as dead code."
+    ],
+    "sources": [
+      {
+        "label": "AngularJS end-of-life",
+        "url": "https://blog.angular.io/a-message-to-angularjs-users"
+      },
+      {
+        "label": "Capacitor documentation",
+        "url": "https://capacitorjs.com/docs"
+      },
+      {
+        "label": "React documentation",
+        "url": "https://react.dev/learn"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Migrating Legacy Frontends Without a Rewrite Cliff\n\n## Inventory the liability\n\nList framework versions, plugin ages, browser targets, and who owns each module. End-of-life dates (AngularJS, Polymer, Cordova) plus security exposure decide sequencing; aesthetic dislike decides nothing. Apps handling payments or PII get scheduled first regardless of how well they still run.\n\n## Characterize before you change\n\nGolden-path tests written against the legacy UI become the migration's safety net. They will feel slow to write — they are still cheaper than rediscovering undocumented business rules in production.\n\n## Convert the shell, then strangle modules\n\nFor hybrid apps, Cordova to Capacitor is a bounded first step that restores store compliance. Then migrate leaf routes into modern components behind feature flags, keeping API contracts stable. Each retired module gets deleted; strangler patterns that never finish become permanent architecture.\n\n## One axis at a time\n\nFramework, build chain, state, and styling each migrate in separate steps with the characterization suite green throughout. Simultaneous changes are how migrations become rewrites.\n\n## Review questions\n\n- Which legacy module carries the most security risk today?\n- Would characterization tests catch a behavior change in the payment flow?\n- What percentage of routes still render in the legacy framework?\n- Is any migrated code still dual-maintained past its flag expiry?",
+    "path": "knowledge/problems/legacy-frontend-modernization.md",
+    "resolved_resources": [
+      {
+        "id": "tech:angularjs",
+        "name": "AngularJS",
+        "kind": "library",
+        "summary": "Legacy JavaScript MVW framework that extended HTML with data binding, directives, scopes, and dependency injection for single-page applications before support ended.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:backbone",
+        "name": "Backbone.js",
+        "kind": "library",
+        "summary": "Lightweight JavaScript MV* library providing Models, Views, Collections, events, and a Router synced to REST endpoints for single-page applications.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:knockout",
+        "name": "Knockout.js",
+        "kind": "library",
+        "summary": "Client-side JavaScript library for building rich interfaces with declarative bindings, observables, and computed values on a view model.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:polymer",
+        "name": "Polymer",
+        "kind": "library",
+        "summary": "Google-originated JavaScript library for building web components with custom elements, property systems, and data binding, now superseded in practice by Lit and modern web standards.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:dojo",
+        "name": "Dojo Toolkit",
+        "kind": "library",
+        "summary": "Legacy JavaScript toolkit and widget library providing AMD modules, Dijit widgets, Ajax utilities, and cross-browser DOM, event, and data tooling.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cordova",
+        "name": "Apache Cordova",
+        "kind": "framework",
+        "summary": "Apache Cordova is a mobile framework that wraps HTML/CSS/JavaScript apps in native iOS/Android shells with plugins for device APIs; its parts are deprecated/archived and Capacitor is the successor for new apps.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:react",
+        "name": "React",
+        "kind": "library",
+        "summary": "Declarative component library for building user interfaces with hooks, concurrent rendering, Actions, and React Server Components across web and native targets.",
+        "icon_url": "https://media.brand.dev/7717169b-edae-4a88-b390-81b9617ecc91.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:capacitor",
+        "name": "Capacitor",
+        "kind": "framework",
+        "summary": "Ionic cross-platform native runtime for running web apps as native iOS and Android apps with a TypeScript plugin bridge.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "llm-provider-routing",
+    "title": "LLM Provider Routing Without Outage Roulette",
+    "domain": "ai-engineering",
+    "summary": "Route LLM traffic through a gateway with ordered fallbacks, per-provider budgets, and eval-gated model swaps so one provider outage or price change cannot take the product down.",
+    "symptoms": [
+      "A single provider's 5xx errors or rate-limit window turns into user-visible failures.",
+      "A quiet model price or context change doubles the monthly inference bill.",
+      "Swapping the default model ships untested prompt behavior to production.",
+      "Nobody can say which model, provider, or prompt version produced a bad answer."
+    ],
+    "pitfalls": [
+      {
+        "title": "Hard-coding one provider SDK everywhere",
+        "detail": "Provider-specific request shapes, retries, and error codes leak through the codebase, making failover a rewrite instead of a config change."
+      },
+      {
+        "title": "Unordered or invisible fallbacks",
+        "detail": "When a fallback model silently answers, quality drops without alarms. Fallbacks need logging, metrics, and eval coverage like the primary path."
+      },
+      {
+        "title": "Client-side API keys",
+        "detail": "Gateway keys embedded in shipped clients can be extracted and abused; provider credentials belong server-side behind the gateway."
+      },
+      {
+        "title": "No per-route budget",
+        "detail": "A retry loop or runaway agent turns a provider hiccup into unbounded spend. Cap attempts, tokens, and cost per request."
+      }
+    ],
+    "recommended_patterns": [
+      "Put one gateway (OpenRouter or a self-hosted router) between the app and providers with an ordered fallback list.",
+      "Log provider, model, prompt version, tokens, and cost on every call and alert on fallback rate.",
+      "Gate model and prompt changes with a golden-set eval (Ragas for retrieval, experiment tracking for chat) before promotion.",
+      "Cap retries with backoff and a per-request cost ceiling; treat fallback responses as a degraded-mode signal."
+    ],
+    "related_resource_ids": [
+      "tech:openrouter",
+      "tech:groq",
+      "tech:together-ai",
+      "tech:amazon-bedrock",
+      "tech:vertex-ai",
+      "tech:openai-api",
+      "tech:anthropic-api",
+      "tech:helicone",
+      "tech:langfuse",
+      "tech:braintrust",
+      "tech:ragas"
+    ],
+    "verification_checklist": [
+      "Kill the primary provider in staging and confirm the fallback answers with alerts firing.",
+      "Confirm every prod response is traceable to provider, model, and prompt version.",
+      "Confirm a deliberate bad prompt change fails the eval gate before deploy.",
+      "Confirm per-request token and cost caps stop a retry storm."
+    ],
+    "sources": [
+      {
+        "label": "OpenRouter provider routing docs",
+        "url": "https://openrouter.ai/docs/guides/routing/provider-selection"
+      },
+      {
+        "label": "OpenRouter uptime optimization guide",
+        "url": "https://openrouter.ai/docs/guides/best-practices/uptime-optimization"
+      },
+      {
+        "label": "Helicone documentation",
+        "url": "https://docs.helicone.ai/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# LLM Provider Routing Without Outage Roulette\n\n## Put a gateway between the app and providers\n\nOne routing layer owns provider selection, ordered fallbacks, and credential custody. The application calls a single OpenAI-compatible interface with a primary model plus named fallbacks, chosen per route by latency, cost, and quality requirements. Direct SDK calls stay available for providers whose data-residency or IAM story requires first-party paths (Bedrock, Vertex AI), behind the same internal interface.\n\n## Route explicitly, fall back loudly\n\nFallback is a product decision, not an accident. Declare the order, cap attempts per provider, and emit a metric every time a non-primary model answers. A rising fallback rate is an incident signal even while users see successful responses, because the answering model is not the one the evals covered.\n\n## Budget every request\n\nRate limits and bills both come from request volume. Enforce per-request token ceilings, a maximum number of provider attempts, and exponential backoff with jitter. Agent loops need an additional total-cost ceiling per run; without one, a broken tool poisons spend multiplicatively.\n\n## Gate model swaps with evals\n\nSwapping the default model or routing policy is a behavior change. Run the golden set against the candidate configuration (retrieval metrics via Ragas, end-answer experiments via Braintrust or Langfuse datasets) and promote only on a measured win or a documented cost saving with no quality regression beyond an agreed margin.\n\n## Review questions\n\n- Which provider outage would users notice first, and what answers instead?\n- Can support look up the exact model and prompt version behind any reported answer?\n- What stops a retry loop from spending unbounded budget?\n- When did a fallback last fire in production, and why?",
+    "path": "knowledge/problems/llm-provider-routing.md",
+    "resolved_resources": [
+      {
+        "id": "tech:openrouter",
+        "name": "OpenRouter",
+        "kind": "cloud_service",
+        "summary": "Hosted multi-provider LLM gateway exposing models from many vendors through one OpenAI-compatible API with usage-based per-token billing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:groq",
+        "name": "Groq",
+        "kind": "cloud_service",
+        "summary": "Hosted LLM inference API on Groq LPU hardware, offering OpenAI-compatible chat completions focused on very low latency and usage-based billing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:together-ai",
+        "name": "Together AI",
+        "kind": "cloud_service",
+        "summary": "Hosted inference, fine-tuning, and dedicated-endpoint platform for open-weight models with an OpenAI-compatible API and usage-based pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:amazon-bedrock",
+        "name": "Amazon Bedrock",
+        "kind": "cloud_service",
+        "summary": "AWS managed service providing access to foundation models from AWS and third parties via Converse and InvokeModel APIs with IAM-based authentication.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vertex-ai",
+        "name": "Google Vertex AI",
+        "kind": "cloud_service",
+        "summary": "Google Cloud managed ML platform giving API access to Gemini and partner/open models via Model Garden with Google-account IAM authentication.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openai-api",
+        "name": "OpenAI API",
+        "kind": "cloud_service",
+        "summary": "Hosted multimodal LLM and reasoning model platform offering the Responses API, Structured Outputs, embeddings, audio, and official TypeScript/Python SDKs.",
+        "icon_url": "https://media.brand.dev/f8259c33-850d-47d0-8bcd-6106143f96af.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:anthropic-api",
+        "name": "Anthropic Claude API",
+        "kind": "cloud_service",
+        "summary": "Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration.",
+        "icon_url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:helicone",
+        "name": "Helicone",
+        "kind": "cloud_service",
+        "summary": "Hosted LLM observability and AI gateway that logs requests, cost, and latency through a proxy header or base-URL change, with caching and rate-limit features.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:langfuse",
+        "name": "Langfuse",
+        "kind": "developer_tool",
+        "summary": "Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost.",
+        "icon_url": "https://media.brand.dev/8808845b-dfb8-445b-9dd9-bc4a3092220f.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:braintrust",
+        "name": "Braintrust",
+        "kind": "cloud_service",
+        "summary": "Hosted AI evaluation and observability platform for scoring LLM outputs, running eval datasets in CI, and tracing production AI applications.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ragas",
+        "name": "Ragas",
+        "kind": "library",
+        "summary": "Apache-2.0 Python library for evaluating RAG pipelines with metrics such as faithfulness, answer relevancy, and context recall precision.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "local-container-development",
+    "title": "Local Container Development Without Drift",
+    "domain": "infrastructure",
+    "summary": "Define local stacks in Docker Compose, operate clusters with kubectl, and keep environments reproducible: pinned images, healthchecks, seeded data, and one-command resets.",
+    "symptoms": [
+      "Works on my machine because local images were built months ago from a dirty tree.",
+      "Every developer hand-starts services in a different order.",
+      "The Compose stack diverges from production topology until deploy day.",
+      "A stale volume resurrects last sprint's database schema."
+    ],
+    "pitfalls": [
+      {
+        "title": "Floating image tags",
+        "detail": "'latest' changes under you. Pin images by digest or version and commit the lockfile-equivalent."
+      },
+      {
+        "title": "Host-network hacks",
+        "detail": "host.docker.internal shortcuts and port collisions on shared laptops create 'works here' mysteries. Declare networks and ports in Compose."
+      },
+      {
+        "title": "Stateful volumes without reset paths",
+        "detail": "Named volumes outlive code changes. Provide one-command teardown and reseed, and test it."
+      },
+      {
+        "title": "Compose as production shadow",
+        "detail": "Compose approximates production but cannot model scaling, probes, or rolling deploys. Promote topology lessons to Kubernetes manifests early."
+      }
+    ],
+    "recommended_patterns": [
+      "One Compose file (plus documented overrides) defines the whole local stack with healthchecks and depends_on conditions.",
+      "Pin every image; commit lockfiles and seed scripts.",
+      "Gate startup on healthchecks, not sleeps.",
+      "Validate the same service definitions through kubectl/Kubernetes manifests before release."
+    ],
+    "related_resource_ids": [
+      "tech:docker-compose",
+      "tech:kubectl",
+      "tech:docker",
+      "tech:podman",
+      "tech:kubernetes",
+      "tech:kind"
+    ],
+    "verification_checklist": [
+      "Fresh clone: one command reaches a healthy stack with seeded data.",
+      "Teardown and restart reproduces identical state.",
+      "Pinned digests verified; no 'latest' in committed files.",
+      "Kubernetes manifests render the same services for staging."
+    ],
+    "sources": [
+      {
+        "label": "Docker Compose documentation",
+        "url": "https://docs.docker.com/compose/"
+      },
+      {
+        "label": "kubectl documentation",
+        "url": "https://kubernetes.io/docs/reference/kubectl/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Local Container Development Without Drift\n\n## One file defines the stack\n\nCompose with healthchecks and depends_on conditions replaces README rituals. A new hire runs one command and gets the same services, order, and seed data as everyone else. Overrides belong in documented files, not in terminal history.\n\n## Pin images, seed data, and ports\n\nFloating tags and mystery volumes are the two great local-drift sources. Pin digests, declare networks and ports, and make teardown-plus-reseed a tested, boring operation.\n\n## Compose locally, Kubernetes for truth\n\nCompose approximates production topology but cannot express probes, rolling updates, or scaling. Keep service definitions portable: generate or mirror Kubernetes manifests from the same source so staging validates what laptops run.\n\n## Operate with kubectl discipline\n\nWhen the stack graduates to clusters, kubectl habits — labels, dry-run diffs, server-side apply — carry over. Local Compose convenience must not teach operations that break declarative workflows.\n\n## Review questions\n\n- Can a fresh clone reach healthy state with one command?\n- Which images float on latest today?\n- How do you reset state, and when did someone last test it?\n- Does staging run the same definitions laptops use?",
+    "path": "knowledge/problems/local-container-development.md",
+    "resolved_resources": [
+      {
+        "id": "tech:docker-compose",
+        "name": "Docker Compose",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 Compose plugin defining multi-container Docker applications in compose.yaml and managing their lifecycle with docker compose up/down/logs.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kubectl",
+        "name": "kubectl",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 official Kubernetes command-line client for applying manifests, inspecting workloads, exec-ing into pods, and streaming logs from a terminal.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:docker",
+        "name": "Docker Engine (Moby)",
+        "kind": "developer_tool",
+        "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
+        "icon_url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:podman",
+        "name": "Podman",
+        "kind": "developer_tool",
+        "summary": "Podman is a daemonless, rootless-capable OCI container engine for managing containers, pods, images, and Kubernetes-style workloads on Linux.",
+        "icon_url": "https://media.brand.dev/8b9685fb-c1e0-4b8e-b361-9fb360bd2c13.webp",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:kubernetes",
+        "name": "Kubernetes",
+        "kind": "developer_tool",
+        "summary": "Open-source container orchestration platform for declarative workload scheduling, service discovery, rolling deployments, autoscaling, and multi-node resilience.",
+        "icon_url": "https://media.brand.dev/a6452c31-62d6-448f-95c5-b717c59d2f7f.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:kind",
+        "name": "kind",
+        "kind": "developer_tool",
+        "summary": "Tool running local Kubernetes clusters inside Docker containers for fast, reproducible developer and CI testing of cluster-native workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "local-kubernetes-gitops",
+    "title": "Local Kubernetes That Matches Production",
+    "domain": "infrastructure",
+    "summary": "Use kind or K3s locally, Helm for packaging, and Argo CD or Flux GitOps reconciliation so local clusters reproduce the probes, RBAC, and drift behavior production will show.",
+    "symptoms": [
+      "The app works on Docker Compose locally and fails in Kubernetes on probes, DNS, or RBAC.",
+      "Every laptop has a hand-built cluster that nobody can reproduce for a new hire.",
+      "Manual kubectl edits in the cluster vanish or, worse, persist unnoticed.",
+      "Helm releases drift from Git because someone hot-fixed with kubectl apply."
+    ],
+    "pitfalls": [
+      {
+        "title": "Compose-only local development",
+        "detail": "Compose cannot surface service discovery, rollout, probe, or policy failures. The first real cluster test becomes the production deploy."
+      },
+      {
+        "title": "Two GitOps controllers",
+        "detail": "Running Argo CD and Flux on one cluster creates competing reconcilers fighting over the same resources. Pick one per cluster."
+      },
+      {
+        "title": "Ephemeral cluster, precious state",
+        "detail": "kind clusters are disposable; data seeded by hand inside them cannot be recreated. Seed from Git or scripts, never by hand."
+      },
+      {
+        "title": "Chart values scattered",
+        "detail": "Environment differences buried in chart defaults make local-vs-prod diffs unreviewable. Keep per-environment values in Git."
+      }
+    ],
+    "recommended_patterns": [
+      "Use kind for fast, disposable CI-grade clusters and K3s when a persistent local cluster is worth the weight.",
+      "Package the workload once as a Helm chart; keep environment values in versioned files.",
+      "Reconcile with exactly one controller (Argo CD or Flux) from Git, locally and in production alike.",
+      "Forbid manual edits: drift is corrected by Git, and a denylist of unmanaged resources is reviewed monthly."
+    ],
+    "related_resource_ids": [
+      "tech:kind",
+      "tech:k3s",
+      "tech:kubernetes",
+      "tech:helm",
+      "tech:argo-cd",
+      "tech:fluxcd",
+      "tech:docker"
+    ],
+    "verification_checklist": [
+      "A new machine reaches a reconciled cluster from the repo alone, following the README.",
+      "Editing a value in Git rolls the change; hand-editing the cluster is reverted by the controller.",
+      "Deleting the namespace and re-syncing restores the workload with no manual steps.",
+      "CI spins a kind cluster and runs the same Helm install used locally."
+    ],
+    "sources": [
+      {
+        "label": "kind documentation",
+        "url": "https://kind.sigs.k8s.io/"
+      },
+      {
+        "label": "Argo CD local setup docs",
+        "url": "https://argo-cd.readthedocs.io/en/latest/try_argo_cd_locally/"
+      },
+      {
+        "label": "Flux documentation",
+        "url": "https://fluxcd.io/flux/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Local Kubernetes That Matches Production\n\n## Match the semantics, not the logo\n\nThe point of a local cluster is reproducing production behavior: probes gating readiness, CoreDNS-based discovery, RBAC denying default-deny mistakes, and rollouts pacing traffic. kind gives conformance-tested throwaway clusters for that; K3s gives a persistent lightweight distribution when reinstalling add-ons every session costs more than its footprint.\n\n## One chart, Git-held values\n\nHelm packages the workload once. Environments differ only in values files stored in Git, so a reviewer can diff local against production completely. Chart defaults must never be the only place a production setting lives.\n\n## One reconciler, Git as truth\n\nArgo CD or Flux reconciles the cluster from Git with the same loop used in production. Manual changes are drift and get reverted; that friction is the feature. Pick one controller per cluster — two reconcilers owning the same resources will fight.\n\n## Throwaway by design\n\nTreat the cluster as reproducible output of the repo: chart, values, and a bootstrap script. If losing the cluster loses information, that information belongs in Git or a fixtures script, not in etcd.\n\n## Review questions\n\n- Can a new hire bootstrap a working cluster from the repo alone?\n- What currently lives in the cluster that is not in Git?\n- Which controller owns each namespace, and is there exactly one?\n- Does CI test the same chart install developers run locally?",
+    "path": "knowledge/problems/local-kubernetes-gitops.md",
+    "resolved_resources": [
+      {
+        "id": "tech:kind",
+        "name": "kind",
+        "kind": "developer_tool",
+        "summary": "Tool running local Kubernetes clusters inside Docker containers for fast, reproducible developer and CI testing of cluster-native workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:k3s",
+        "name": "K3s",
+        "kind": "runtime_toolchain",
+        "summary": "Lightweight certified Kubernetes distribution packaging a production-grade cluster into a single small binary with containerd and embedded storage options.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kubernetes",
+        "name": "Kubernetes",
+        "kind": "developer_tool",
+        "summary": "Open-source container orchestration platform for declarative workload scheduling, service discovery, rolling deployments, autoscaling, and multi-node resilience.",
+        "icon_url": "https://media.brand.dev/a6452c31-62d6-448f-95c5-b717c59d2f7f.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:helm",
+        "name": "Helm",
+        "kind": "runtime_toolchain",
+        "summary": "Kubernetes package manager templating YAML manifests into versioned charts with dependency management, values overrides, and release rollback.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:argo-cd",
+        "name": "Argo CD",
+        "kind": "cloud_service",
+        "summary": "Declarative GitOps continuous-delivery controller syncing Kubernetes cluster state from Git with application health, diffs, rollbacks, and a UI.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:fluxcd",
+        "name": "Flux CD",
+        "kind": "developer_tool",
+        "summary": "CNCF GitOps toolkit reconciling Kubernetes clusters from Git using a CLI, source/image automation controllers, and declarative Flux resources.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:docker",
+        "name": "Docker Engine (Moby)",
+        "kind": "developer_tool",
+        "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
+        "icon_url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
+        "icon_mode": "opaque"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "local-model-serving",
+    "title": "Serving Open-Weight Models Locally",
+    "domain": "ai-engineering",
+    "summary": "Pick Ollama, llama.cpp, LM Studio, KoboldCpp, or vLLM by hardware and concurrency; pin model digests and quantization; benchmark on your prompts before pooling GPUs.",
+    "symptoms": [
+      "The 'same' model answers differently across laptops because quantizations differ.",
+      "CPU inference is fast enough for demos and unusable for the team.",
+      "A model update changes behavior silently mid-sprint.",
+      "GPU memory fills with one long context and every request queues."
+    ],
+    "pitfalls": [
+      {
+        "title": "Floating model tags",
+        "detail": "'latest' behind a tag can change weights under you. Pin digests (Ollama digests, HF revisions) in config and review updates deliberately."
+      },
+      {
+        "title": "Demo hardware benchmarks",
+        "detail": "Apple-silicon unified memory, NVIDIA VRAM limits, and CPU RAM bandwidth produce wildly different tokens/sec. Benchmark on the slowest machine that must run it."
+      },
+      {
+        "title": "One context size for all",
+        "detail": "Long contexts eat KV cache linearly. Set per-route context caps and measure quality at the cap you will actually serve."
+      },
+      {
+        "title": "No fallback contract",
+        "detail": "Local-first stacks need an explicit degrade path (smaller local model, then hosted API) with the same request/response schema."
+      }
+    ],
+    "recommended_patterns": [
+      "Start with Ollama/LM Studio for developer ergonomics; drop to llama.cpp when you need build-level control.",
+      "Pin model digest + quantization + chat template as one reviewed unit.",
+      "Benchmark tokens/sec and quality on golden prompts per hardware class; record both.",
+      "Scale out to vLLM when concurrency or GPU sharing demands real serving infrastructure."
+    ],
+    "related_resource_ids": [
+      "tech:ollama",
+      "tech:llama-cpp",
+      "tech:lm-studio",
+      "tech:koboldcpp",
+      "tech:jan",
+      "tech:localai",
+      "tech:vllm",
+      "tech:exllamav2"
+    ],
+    "verification_checklist": [
+      "Every machine class reproduces benchmark scores within tolerance from pinned digests.",
+      "Context caps enforced and measured at serving values.",
+      "Model update drill: bump digest, re-run golden prompts, compare, roll back if worse.",
+      "Fallback to hosted API works with identical request schema."
+    ],
+    "sources": [
+      {
+        "label": "Ollama documentation",
+        "url": "https://github.com/ollama/ollama"
+      },
+      {
+        "label": "llama.cpp",
+        "url": "https://github.com/ggml-org/llama.cpp"
+      },
+      {
+        "label": "vLLM documentation",
+        "url": "https://docs.vllm.ai/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Serving Open-Weight Models Locally\n\n## Ergonomics first, engines second\n\nOllama and LM Studio get a team running models today; llama.cpp is the engine underneath when you need exotic hardware, custom samplers, or embedding into your own binary. KoboldCpp and Jan cover single-binary and offline-desktop niches. Engine choice follows the slowest machine that must serve, not the fastest benchmark online.\n\n## Pin the unit that changes behavior\n\nBehavior is a function of weights + quantization + chat template + sampling defaults. Record all four as one reviewed artifact (digest references help). A silent tag update is a production change with no review — treat floating tags accordingly.\n\n## Context is a budget\n\nKV cache grows with context length and concurrency multiplies it. Measure quality at the context cap you will actually serve per route, and make long-context a deliberate, separately-priced tier rather than the accidental default.\n\n## Know when to graduate to vLLM\n\nLocal runners optimize single-user latency. The moment multiple services share GPUs, need continuous batching, or require SLOs, move the same pinned models to vLLM (or a hosted equivalent) behind the same OpenAI-compatible interface your code already targets.\n\n## Review questions\n\n- Which digest+quant+template is production running, exactly?\n- What are tokens/sec and quality on the slowest supported machine?\n- What breaks when context doubles?\n- When did a model tag change under us, and how did we notice?",
+    "path": "knowledge/problems/local-model-serving.md",
+    "resolved_resources": [
+      {
+        "id": "tech:ollama",
+        "name": "Ollama",
+        "kind": "developer_tool",
+        "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
+        "icon_url": "https://media.brand.dev/a317d1c6-497b-4764-887a-81adabe91f3a.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:llama-cpp",
+        "name": "llama.cpp",
+        "kind": "runtime_toolchain",
+        "summary": "llama.cpp is a lightweight C/C++ LLM inference engine running GGUF-quantized models locally on CPU, Apple Silicon, and GPUs via multiple backends.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:lm-studio",
+        "name": "LM Studio",
+        "kind": "developer_tool",
+        "summary": "Free desktop GUI application for discovering, downloading, and running local LLMs with a built-in OpenAI-compatible local server.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:koboldcpp",
+        "name": "KoboldCpp",
+        "kind": "developer_tool",
+        "summary": "Self-contained local text-generation application bundling llama.cpp-derived inference for chat, roleplay, and story generation.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:jan",
+        "name": "Jan",
+        "kind": "developer_tool",
+        "summary": "AGPL-3.0-only open-source desktop app for running local LLMs offline with model management and a local OpenAI-compatible server.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:localai",
+        "name": "LocalAI",
+        "kind": "developer_tool",
+        "summary": "MIT self-hosted OpenAI-compatible local AI server for running LLMs and other models on consumer hardware without cloud.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vllm",
+        "name": "vLLM",
+        "kind": "runtime_toolchain",
+        "summary": "High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API.",
+        "icon_url": "https://media.brand.dev/2fc1b86b-4336-4d11-93e4-96749fcb0575.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:exllamav2",
+        "name": "ExLlamaV2",
+        "kind": "library",
+        "summary": "MIT Python inference library for fast local LLM generation on a single GPU using EXL2 quantized weights and custom kernels.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "mainframe-legacy-data-migration",
+    "title": "Migrating Mainframe and Legacy Data Estates",
+    "domain": "data-architecture",
+    "summary": "Move workloads off COBOL/Db2/Oracle estates incrementally: CDC replication first, API wraps around stored procedures, strangler migrations per application, licensing gates throughout.",
+    "symptoms": [
+      "Business rules live in COBOL copybooks and Db2 stored procedures nobody dares edit.",
+      "A license audit finds unbudgeted cores on Oracle or Db2.",
+      "New features require mainframe change windows measured in months.",
+      "Data copies for reporting are nightly file drops that silently skew."
+    ],
+    "pitfalls": [
+      {
+        "title": "Boil the ocean migration",
+        "detail": "Rewriting decades of COBOL business rules in one program fails on undocumented edge cases. Migrate per application bounded by API contracts."
+      },
+      {
+        "title": "Ignoring license metrics",
+        "detail": "Oracle/Db2/SAP licensing counts cores, users, and named environments in punitive ways. Virtualization and cloud moves can trigger true-ups; get terms in writing first."
+      },
+      {
+        "title": "Nightly extracts as integration",
+        "detail": "Batch file drops create day-old truth and silent schema drift. CDC (change data capture) gives incremental, observable replication."
+      },
+      {
+        "title": "Stored procedures as the API",
+        "detail": "Lifting-and-shifting PL/SQL or COBOL logic into the new database preserves the coupling. Wrap first, reimplement behind the wrap, then retire."
+      }
+    ],
+    "recommended_patterns": [
+      "Inventory applications, data flows, licenses, and batch schedules before choosing targets.",
+      "Replicate with CDC into PostgreSQL/warehouse read models; new consumers read the replicas.",
+      "Wrap legacy transactions behind versioned APIs; reimplement inside the wrap per bounded context.",
+      "Decommission engines only after parallel-run reconciliation passes."
+    ],
+    "related_resource_ids": [
+      "tech:cobol",
+      "tech:db2",
+      "tech:oracle",
+      "tech:mssql",
+      "tech:sap-hana",
+      "tech:teradata",
+      "tech:postgresql",
+      "tech:kafka"
+    ],
+    "verification_checklist": [
+      "Application and license inventory signed off by finance and engineering.",
+      "CDC lag and reconciliation checks alert on divergence.",
+      "Parallel-run period shows identical outputs for migrated transactions.",
+      "Rollback path tested before each engine decommission step."
+    ],
+    "sources": [
+      {
+        "label": "IBM Db2 documentation",
+        "url": "https://www.ibm.com/docs/en/db2"
+      },
+      {
+        "label": "Oracle Database documentation",
+        "url": "https://docs.oracle.com/en/database/"
+      },
+      {
+        "label": "Debezium connector documentation (CDC)",
+        "url": "https://debezium.io/documentation/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Migrating Mainframe and Legacy Data Estates\n\n## Inventory licenses like architecture\n\nEstate maps usually miss licensing topology: core factors, named users, virtualization rules, and cloud restrictions differ per vendor. Discover them with finance before any technical plan — an Oracle migration that technically succeeds can still fail the audit.\n\n## Replicate before you rewrite\n\nChange data capture from Db2/Oracle/SQL Server into PostgreSQL or lakehouse targets gives new workloads fresh data while the estate still runs the business. Reconciliation jobs compare row counts and checksums continuously; divergence pages a human, not a quarterly surprise.\n\n## Wrap transactions, then reimplement\n\nLegacy stored procedures and COBOL paragraphs encode decades of edge cases. Put versioned APIs in front, characterize behavior with golden tests, reimplement inside the wrap per bounded context, and only then retire code. Strangler pace is set by reconciliation confidence, not enthusiasm.\n\n## Parallel-run everything that matters\n\nMigrated flows run on both stacks for a business cycle (month-end close is the real test). Decommission steps keep rollback paths until outputs match financially, not just structurally.\n\n## Review questions\n\n- Do we know our license exposure per engine, today, in writing?\n- Which transactions reconcile automatically, and which rely on hope?\n- What is the rollback for the next decommission step?\n- Which copybooks/procedures have no tests and no owner?",
+    "path": "knowledge/problems/mainframe-legacy-data-migration.md",
+    "resolved_resources": [
+      {
+        "id": "tech:cobol",
+        "name": "COBOL",
+        "kind": "language",
+        "summary": "Business-oriented procedural language for high-volume data processing, transaction systems, and long-lived enterprise applications.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:db2",
+        "name": "IBM Db2",
+        "kind": "database_engine",
+        "summary": "IBM enterprise relational database providing SQL, ACID transactions, and mixed transactional and analytical workloads on Db2 editions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:oracle",
+        "name": "Oracle Database",
+        "kind": "database_engine",
+        "summary": "Oracle enterprise relational database providing SQL and PL/SQL, RAC clustering, and ACID transactions for large transactional systems.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:mssql",
+        "name": "Microsoft SQL Server",
+        "kind": "database_engine",
+        "summary": "Microsoft relational database engine providing T-SQL, ACID transactions, and enterprise OLTP features on Windows, Linux, and containers.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sap-hana",
+        "name": "SAP HANA",
+        "kind": "database_engine",
+        "summary": "SAP in-memory relational database combining row and column storage, SQL execution, and ACID transactions for SAP and analytic workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:teradata",
+        "name": "Teradata",
+        "kind": "database_engine",
+        "summary": "Teradata enterprise analytical database providing massively parallel SQL, columnar storage, and ACID transactions for warehouse workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:postgresql",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:kafka",
+        "name": "Apache Kafka",
+        "kind": "framework",
+        "summary": "Distributed event-streaming platform organizing durable, partitioned, replicated log records into topics consumed by stream processors and services at scale.",
+        "icon_url": "https://media.brand.dev/297d6f58-b672-4e92-bf06-fbc7a2c11e13.png",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "mcp-context-budget",
     "title": "MCP Tool Surfaces That Fit a Context Window",
     "domain": "agent-engineering",
@@ -325,6 +2615,129 @@
         "kind": "engineering_resource",
         "summary": "Open cross-tool Markdown convention for placing machine-readable build, test, commit, and architectural guidelines at repository roots for AI coding agents.",
         "icon_url": "https://media.brand.dev/7bec4ede-5963-4e61-9278-37f145c1a01d.png",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "mobile-e2e-testing",
+    "title": "Mobile E2E Testing That Survives CI",
+    "domain": "quality-engineering",
+    "summary": "Drive real user flows on emulators and devices with Detox on React Native or Maestro YAML flows, keep the suite small and hermetic, and run it on every release candidate.",
+    "symptoms": [
+      "Mobile releases break on the login, paywall, or checkout flow QA found by hand.",
+      "The E2E suite runs for an hour and flakes reshape every sprint.",
+      "Tests assert on internal widgets instead of what users see.",
+      "CI has no simulator and the suite only runs on one developer's laptop."
+    ],
+    "pitfalls": [
+      {
+        "title": "Testing implementation details",
+        "detail": "Selectors bound to component internals break on every refactor. Assert on visible text, accessibility labels, and test IDs meant for tests."
+      },
+      {
+        "title": "Shared mutable state between tests",
+        "detail": "Flows depend on order and leftover app state. Reset app data, use isolated test accounts, and make each flow independently runnable."
+      },
+      {
+        "title": "Huge flaky suites",
+        "detail": "Hundreds of device tests with real network calls flake constantly. Keep a small golden-path suite on devices; push breadth to unit and API tests."
+      },
+      {
+        "title": "No CI device runs",
+        "detail": "A suite that only runs locally does not gate releases. Emulators in CI are slow but mandatory for release candidates."
+      }
+    ],
+    "recommended_patterns": [
+      "Use Detox for React Native gray-box tests or Maestro for declarative YAML flows across native stacks.",
+      "Cover only golden paths end-to-end (install, onboarding, auth, core transaction, settings) on devices.",
+      "Stub or fixture network backends; never depend on production services from E2E.",
+      "Run the device suite per release candidate and on-nightly; quarantine flakes with owners and expiry."
+    ],
+    "related_resource_ids": [
+      "tech:detox",
+      "tech:maestro",
+      "tech:playwright",
+      "tech:cypress",
+      "tech:flutter",
+      "tech:react-native",
+      "tech:expo"
+    ],
+    "verification_checklist": [
+      "Golden-path flows pass on a clean CI emulator from a cold install.",
+      "Each flow runs independently with reset state and a dedicated test account.",
+      "No E2E test calls production endpoints.",
+      "Flaky tests are quarantined with an owner and a fix-by date."
+    ],
+    "sources": [
+      {
+        "label": "Detox documentation",
+        "url": "https://wix.github.io/Detox/docs/introduction/getting-started"
+      },
+      {
+        "label": "Maestro documentation",
+        "url": "https://maestro.mobile.dev/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Mobile E2E Testing That Survives CI\n\n## Few flows, real devices\n\nDevice E2E is the most expensive test layer and the least stable, so spend it only where unit and API tests cannot see: install and cold start, onboarding, authentication, the core transaction, and permission prompts. Everything else belongs lower in the pyramid.\n\n## Gray-box or YAML, pick one style\n\nDetox synchronizes with the app runtime for React Native, eliminating whole classes of timing flakes. Maestro's declarative YAML flows run across React Native, Flutter, and native apps with a gentler learning curve. Mixing two device frameworks in one repo doubles maintenance; choose per app surface and revisit yearly.\n\n## Hermetic by construction\n\nEach flow starts from reset state with its own test account against a fixture backend. Tests that need production data, shared accounts, or execution order will flake in CI exactly when they matter most — on the release candidate.\n\n## Quarantine with teeth\n\nFlakes happen; untracked flakes become permanent noise. Quarantined tests get an owner and an expiry date, and the nightly run reports quarantine age. A suite developers ignore is worse than a smaller suite they trust.\n\n## Review questions\n\n- Which five flows would block a release if broken, and are they covered?\n- Can any test run alone, cold, in CI?\n- What is the oldest quarantined test and who owns it?\n- Are selectors user-visible contracts or implementation leaks?",
+    "path": "knowledge/problems/mobile-e2e-testing.md",
+    "resolved_resources": [
+      {
+        "id": "tech:detox",
+        "name": "Detox",
+        "kind": "library",
+        "summary": "Detox is a JavaScript end-to-end testing library for React Native apps that drives iOS Simulator and Android Emulator with grey-box synchronisation.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:maestro",
+        "name": "Maestro",
+        "kind": "developer_tool",
+        "summary": "Maestro is an open-source mobile testing tool that runs declarative YAML flows against iOS, Android, and web apps with built-in waiting and assertions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:playwright",
+        "name": "Playwright",
+        "kind": "framework",
+        "summary": "Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer.",
+        "icon_url": "https://media.brand.dev/928b4f64-c8a2-4f9b-90d6-61852bdd9998.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:cypress",
+        "name": "Cypress",
+        "kind": "framework",
+        "summary": "MIT-licensed JavaScript end-to-end testing framework that runs tests in a real browser with automatic waiting, time-travel debugging, and component testing.",
+        "icon_url": "https://media.brand.dev/36436804-bbb2-4367-8c50-5921777ed173.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:flutter",
+        "name": "Flutter",
+        "kind": "framework",
+        "summary": "Google-backed open-source Dart UI toolkit compiling ahead-of-time to native ARM/x64 code with its own Impeller graphics rendering engine.",
+        "icon_url": "https://media.brand.dev/744b1e1e-1860-4026-b8db-08c8ffc80af4.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:react-native",
+        "name": "React Native",
+        "kind": "framework",
+        "summary": "React Native is Meta's open-source framework for building native iOS and Android apps with React and TypeScript, using native UI components and APIs.",
+        "icon_url": "https://media.brand.dev/12970b49-004e-4739-8b0f-75698ca6e059.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:expo",
+        "name": "Expo",
+        "kind": "framework",
+        "summary": "Open-source React Native framework and toolchain providing file-based routing, native module APIs, and optional EAS cloud builds and OTA updates.",
+        "icon_url": "https://media.brand.dev/84df1c99-693c-43c7-a45d-0d54021718fb.png",
         "icon_mode": "light"
       }
     ]
@@ -557,6 +2970,160 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "rust-web-services",
+    "title": "Rust Web Services in Production",
+    "domain": "backend-engineering",
+    "summary": "Choose Axum, Actix Web, Warp, Tide, Salvo, Rocket, Poem, or Loco by ecosystem fit; pair with SQLx/Diesel data access and cargo-nextest/clippy gates for memory-safe services.",
+    "symptoms": [
+      "The team picks a framework by benchmark post and fights its middleware model for a year.",
+      "Async runtime choices (Tokio variants, blocking pools) create mystery latency.",
+      "ORM macros hide SQL until production query plans disappoint.",
+      "Clippy warnings are ignored until a soundness lint matters."
+    ],
+    "pitfalls": [
+      {
+        "title": "Benchmark-driven selection",
+        "detail": "Hello-world throughput ignores middleware, observability, and error-model fit. Prototype your auth, validation, and tracing paths in the top two candidates."
+      },
+      {
+        "title": "Blocking I/O on async threads",
+        "detail": "Synchronous drivers and CPU-heavy parsing starve the Tokio runtime. Use spawn_blocking deliberately and measure thread saturation."
+      },
+      {
+        "title": "Macro-magic data layers",
+        "detail": "Compile-checked SQL (SQLx) or explicit Diesel queries keep query plans reviewable; ORM convenience hides N+1s until scale finds them."
+      },
+      {
+        "title": "Warnings as noise",
+        "detail": "Rust's value is compile-time guarantees. Clippy at -D warnings in CI keeps them; locally relaxed lints become production surprises."
+      }
+    ],
+    "recommended_patterns": [
+      "Default to Axum on Tokio for new services; choose Actix/Warp/Salvo when their ecosystems fit better.",
+      "Use SQLx for compile-checked SQL on hot paths; Diesel where its ORM model pays off.",
+      "Gate merges on clippy -D warnings, cargo-nextest, and formatting.",
+      "Instrument with OpenTelemetry from day one; async stacks hide latency in task queues."
+    ],
+    "related_resource_ids": [
+      "tech:axum",
+      "tech:actix-web",
+      "tech:warp-rs",
+      "tech:tide",
+      "tech:salvo",
+      "tech:loco",
+      "tech:sqlx",
+      "tech:diesel",
+      "tech:clippy",
+      "tech:rust"
+    ],
+    "verification_checklist": [
+      "Prototype covers auth, validation, tracing, and error mapping in the chosen framework.",
+      "CI runs clippy -D warnings, nextest, and fmt checks.",
+      "Load test shows no thread starvation under mixed blocking workloads.",
+      "Query plans reviewed for hot-path SQL."
+    ],
+    "sources": [
+      {
+        "label": "Axum documentation",
+        "url": "https://docs.rs/axum"
+      },
+      {
+        "label": "SQLx documentation",
+        "url": "https://docs.rs/sqlx"
+      },
+      {
+        "label": "Tokio documentation",
+        "url": "https://tokio.rs/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Rust Web Services in Production\n\n## Framework follows ecosystem\n\nAxum (Tokio-native, extractors, Tower middleware) is the default for new work. Actix Web brings its actor model and maturity; Warp/Tide/Salvo offer composable filter/service styles; Rocket prioritizes batteries-included ergonomics; Loco plays the Rails role for Rust. Prototype the cross-cutting concerns — auth, validation, error shapes, tracing — in the finalists; that is where frameworks actually differ.\n\n## Respect the runtime\n\nTokio executors starve quietly when blocking calls squat threads. File I/O, synchronous DB drivers, and CPU-heavy parsing belong on blocking pools with measured saturation. The symptom is p99 latency that load tests reproduce and profile counters explain.\n\n## Keep SQL visible\n\nSQLx checks queries against a real database at compile time; Diesel models tables explicitly. Either beats macro-ORM magic for hot paths, because the query plan you reviewed is the query plan you ship.\n\n## Let the compiler keep its promises\n\nMemory safety only pays if CI enforces the lints that preserve it. Clippy denied warnings, nextest in CI, and formatted code are the maintenance budget that keeps Rust's guarantees compounding instead of rotting.\n\n## Review questions\n\n- Did the prototype cover auth and tracing, or only a hello-world route?\n- Where do blocking calls run, and what saturates first?\n- Can we EXPLAIN the ten hottest queries from the codebase alone?\n- Are clippy warnings errors in CI today?",
+    "path": "knowledge/problems/rust-web-services.md",
+    "resolved_resources": [
+      {
+        "id": "tech:axum",
+        "name": "Axum",
+        "kind": "framework",
+        "summary": "Rust web application framework built on Tokio and Tower that brings ergonomic routing, extractors, and composable middleware to HTTP services.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:actix-web",
+        "name": "Actix Web",
+        "kind": "framework",
+        "summary": "Actix Web is a fast Rust web framework built on Actix actors and Tokio that provides extractors, middleware, and high-throughput HTTP and WebSocket services.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:warp-rs",
+        "name": "Warp (Rust)",
+        "kind": "framework",
+        "summary": "Composable Rust HTTP framework built on Hyper and Tokio filters for routing, extracting, replying, and combining web-service concerns with type-level composition.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:tide",
+        "name": "Tide (Rust)",
+        "kind": "framework",
+        "summary": "Minimal Rust web framework on async-std providing Express-like routing, middleware, sessions, and request handling for small HTTP services and APIs.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:salvo",
+        "name": "Salvo (Rust)",
+        "kind": "framework",
+        "summary": "Rust web framework built on Hyper providing routing, unified handler middleware, OpenAPI support, HTTP/2 and HTTP/3, and built-in TLS helpers for HTTP services.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:loco",
+        "name": "Loco (Rust)",
+        "kind": "framework",
+        "summary": "Rust full-stack web framework inspired by Rails, built on Axum and SeaORM, providing controllers, models, jobs, mailers, generators, and CLI scaffolding.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sqlx",
+        "name": "SQLx",
+        "kind": "library",
+        "summary": "Rust SQL toolkit providing compile-time checked queries, async connections, and typed rows for PostgreSQL, MySQL, and SQLite.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:diesel",
+        "name": "Diesel",
+        "kind": "library",
+        "summary": "Type-safe Rust ORM and query builder providing schema-defined tables, DSL queries, migrations, and connection pooling.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:clippy",
+        "name": "Clippy",
+        "kind": "developer_tool",
+        "summary": "Rust's official linter (Clippy) that catches idiomatic mistakes, perf issues, and style problems beyond rustc warnings, with machine-applicable fix suggestions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:rust",
+        "name": "Rust",
+        "kind": "language",
+        "summary": "Compiled systems programming language enforcing compile-time memory safety and thread safety via ownership and borrowing without a garbage collector.",
+        "icon_url": "https://media.brand.dev/86035ec8-33d0-4d4a-bdb4-a767f9f63072.png",
+        "icon_mode": "opaque"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "serverless-postgres-pooling",
     "title": "Connection Pooling & Prepared Statements in Serverless PostgreSQL",
     "domain": "data-architecture",
@@ -761,6 +3328,270 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "supply-chain-signing-sbom",
+    "title": "Signed Artifacts and SBOMs That Verify",
+    "domain": "security-engineering",
+    "summary": "Generate a CycloneDX SBOM per artifact, sign keylessly with Sigstore/Cosign, attach SLSA provenance, and verify all three at deploy time so shipped bits trace to source.",
+    "symptoms": [
+      "An incident asks 'what is in this image?' and nobody can answer without rebuilding.",
+      "Artifacts in the registry cannot be tied to a commit or a CI run.",
+      "A vulnerable base image is discovered weeks after it shipped everywhere.",
+      "Long-lived signing keys live in CI secrets and rotate rarely, if ever."
+    ],
+    "pitfalls": [
+      {
+        "title": "Signing without provenance",
+        "detail": "A signature proves a key signed the artifact, not how it was built. Without SLSA provenance, a compromised builder can sign clean-looking malware."
+      },
+      {
+        "title": "SBOM generated once, out of band",
+        "detail": "An SBOM produced by hand on a laptop drifts from the shipped artifact. It must be generated in the same CI job, from the same inputs."
+      },
+      {
+        "title": "Verify only in CI",
+        "detail": "If deploy-time admission does not verify signatures and provenance, a manually pushed image bypasses the whole pipeline."
+      },
+      {
+        "title": "Scanning without a gate",
+        "detail": "Advisory reports nobody acts on accumulate. The gate fails the build on fixable criticals; exceptions are time-boxed and recorded."
+      }
+    ],
+    "recommended_patterns": [
+      "Emit a CycloneDX SBOM with Syft in the build job and store it beside the artifact.",
+      "Sign keylessly with Cosign via the CI OIDC identity; record the transparency-log entry.",
+      "Attach SLSA provenance binding artifact digest to workflow, commit, and builder.",
+      "Fail the pipeline on OSV-Scanner/Trivy findings that are fixable; track the rest with expiry dates.",
+      "Verify signature, provenance, and SBOM presence at admission before rollout."
+    ],
+    "related_resource_ids": [
+      "tech:sigstore",
+      "tech:cosign",
+      "tech:slsa",
+      "tech:syft",
+      "resource:cyclonedx-specification",
+      "tech:osv-scanner",
+      "tech:trivy",
+      "tech:openssf-scorecard",
+      "tech:github-actions"
+    ],
+    "verification_checklist": [
+      "Build once and confirm the SBOM lists the actual packages in the shipped artifact.",
+      "Verify a signature and its Rekor entry from a clean machine with only the public identity.",
+      "Confirm an unsigned or tampered image is rejected at deploy time.",
+      "Confirm the gate fails on a deliberately vulnerable dependency and passes after the fix."
+    ],
+    "sources": [
+      {
+        "label": "Sigstore documentation",
+        "url": "https://docs.sigstore.dev/"
+      },
+      {
+        "label": "SLSA specification",
+        "url": "https://slsa.dev/"
+      },
+      {
+        "label": "CycloneDX specification",
+        "url": "https://cyclonedx.org/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Signed Artifacts and SBOMs That Verify\n\n## Inventory first\n\nAn SBOM is the evidence list for an artifact. Generate it in CI with Syft from the built image or layer tree, in CycloneDX so scanners, registries, and customers can consume the same document. Store it by digest next to the artifact; a floating tag is not an identity.\n\n## Bind artifact to builder\n\nCosign keyless signing ties the artifact to the CI OIDC identity that ran the job, with the Rekor transparency log as public witness. SLSA provenance adds the how: workflow definition, commit SHA, and builder identity. Together they let a verifier answer \"built by this workflow from this commit\" without trusting the registry's word.\n\n## Gate on advisories with teeth\n\nScan the SBOM and the image with OSV-Scanner and Trivy. Fail on fixable critical and high findings; allow-list the rest with owner and expiry. Score key upstream repositories with OpenSSF Scorecard when choosing dependencies whose compromise would become your incident.\n\n## Verify where it matters\n\nThe check that protects production runs at admission: signature valid, provenance matches the expected builder and source repo, SBOM present for the digest being deployed. CI-only verification fails the moment someone pushes by hand.\n\n## Review questions\n\n- Can any shipped digest be traced to commit, workflow, and builder in one lookup?\n- Does the deploy path reject an unsigned image pulled from the same registry?\n- How old is the oldest waived advisory, and who owns it?\n- Could a stolen CI secret mint a signature that verifies? What limits that blast radius?",
+    "path": "knowledge/problems/supply-chain-signing-sbom.md",
+    "resolved_resources": [
+      {
+        "id": "tech:sigstore",
+        "name": "Sigstore",
+        "kind": "developer_tool",
+        "summary": "Open-source signing ecosystem (Fulcio CA, Rekor transparency log, and Cosign CLI) for keyless signing and verification of containers, blobs, and attestations.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cosign",
+        "name": "cosign",
+        "kind": "developer_tool",
+        "summary": "Sigstore CLI for signing and verifying container images and artifacts with keyless OIDC identity, transparency logs, and SBOM attestations.",
+        "icon_url": "https://media.brand.dev/526b998e-53d9-4261-ab2e-bf1c71cdd97b.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:slsa",
+        "name": "SLSA",
+        "kind": "engineering_resource",
+        "summary": "SLSA (Supply-chain Levels for Software Artifacts) is an OpenSSF security framework defining build levels and provenance requirements to prevent tampering with software artifacts.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:syft",
+        "name": "Syft",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 CLI tool and Go library by Anchore that generates a Software Bill of Materials (SBOM) from container images, filesystems, and archives across dozens of packaging ecosystems.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "resource:cyclonedx-specification",
+        "name": "CycloneDX Specification",
+        "kind": "engineering_resource",
+        "summary": "Open standard (OWASP) for Software Bills of Materials describing components, dependencies, vulnerabilities, and supplier data in JSON/XML documents.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:osv-scanner",
+        "name": "OSV-Scanner",
+        "kind": "developer_tool",
+        "summary": "Google's open-source vulnerability scanner matching lockfiles, SBOMs, Git commits, and container images against the distributed OSV.dev advisory database.",
+        "icon_url": "https://media.brand.dev/3f68d258-d64c-443e-9c3f-e447e0689318.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:trivy",
+        "name": "Trivy",
+        "kind": "developer_tool",
+        "summary": "All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation.",
+        "icon_url": "https://media.brand.dev/e78c0a33-171c-4c2a-a246-f9624ce2e82e.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:openssf-scorecard",
+        "name": "OpenSSF Scorecard",
+        "kind": "developer_tool",
+        "summary": "OpenSSF Scorecard analyses open-source repositories against security best-practice checks (branch protection, pinned deps, code review, fuzzing, and more) and emits scores for CI and public dashboards.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:github-actions",
+        "name": "GitHub Actions",
+        "kind": "cloud_service",
+        "summary": "Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners.",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "swift-server-development",
+    "title": "Swift on the Server, Sanely",
+    "domain": "backend-engineering",
+    "summary": "Run Swift services with Vapor, Hummingbird, or Kitura on Linux: pin toolchains, honor NIO backpressure, and keep deployment parity with the Apple-platform ecosystem.",
+    "symptoms": [
+      "The service builds on macOS and fails on Linux container images.",
+      "EventLoop threads block on synchronous work and latency cliffs appear.",
+      "Dependencies resolve differently per machine because versions float.",
+      "Observability is an afterthought in a NIO-based stack."
+    ],
+    "pitfalls": [
+      {
+        "title": "macOS-only assumptions",
+        "detail": "Foundation differences, filesystem case sensitivity, and native libraries diverge on Linux. Build and test the container image in CI from day one."
+      },
+      {
+        "title": "Blocking the EventLoop",
+        "detail": "Synchronous file/network calls on NIO event loops stall every connection on the thread. Offload to thread pools or use async APIs."
+      },
+      {
+        "title": "Floating dependencies",
+        "detail": "SwiftPM resolution without a committed Package.resolved drifts between deploys. Pin and review lockfile changes like code."
+      },
+      {
+        "title": "No structured logging/metrics",
+        "detail": "Server Swift stacks integrate logging/metrics via ServiceLifecycle-style components. Retrofitting observability into async code later is painful."
+      }
+    ],
+    "recommended_patterns": [
+      "Choose Vapor for batteries-included APIs, Hummingbird for lightweight NIO services, Kitura only for existing estates.",
+      "Build Linux containers in CI as the definition of done, not a release-week surprise.",
+      "Commit Package.resolved and pin Swift toolchains in CI and Dockerfiles.",
+      "Instrument with swift-log/metrics integrations from the first vertical slice."
+    ],
+    "related_resource_ids": [
+      "tech:vapor",
+      "tech:hummingbird",
+      "tech:kitura",
+      "tech:swift",
+      "tech:postgresql",
+      "resource:openapi-specification"
+    ],
+    "verification_checklist": [
+      "Linux container builds and passes tests in CI on every PR.",
+      "Load test shows no EventLoop blocking under mixed workloads.",
+      "Package.resolved committed; dependency updates reviewed.",
+      "Logs and metrics emitted from every service boundary."
+    ],
+    "sources": [
+      {
+        "label": "Vapor documentation",
+        "url": "https://docs.vapor.codes/"
+      },
+      {
+        "label": "Hummingbird documentation",
+        "url": "https://hummingbird.codes/"
+      },
+      {
+        "label": "Swift.org server guides",
+        "url": "https://www.swift.org/documentation/server/guides/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Swift on the Server, Sanely\n\n## Framework by service shape\n\nVapor is the batteries-included choice (routing, ORM-adjacent Fluent, leaf templating) for typical APIs. Hummingbird is the lightweight NIO-native option when you want control with less magic. Kitura is a community-handover legacy — fine for existing estates, rarely the greenfield pick. Prototype the cross-cutting concerns (auth, validation, tracing) in the finalist before committing.\n\n## Linux is the platform\n\nServer Swift means Linux containers. Foundation gaps, case-sensitive filesystems, and native library availability all surface there. The CI container build is the contract; macOS-local success proves little.\n\n## Respect the EventLoop\n\nNIO's cooperative model punishes blocking calls with thread-wide stalls. Synchronous file reads, legacy C libraries, and CPU-heavy parsing belong on NIOThreadPool or async boundaries, measured under load rather than assumed fine.\n\n## Pin everything\n\nToolchain version, Package.resolved, and base images are the reproducibility unit. Review lockfile diffs like code review, because they are code review.\n\n## Review questions\n\n- Does CI build the Linux image on every PR?\n- Where do blocking calls run, and what saturates first under load?\n- Is Package.resolved committed and reviewed?\n- Do logs/metrics cover every service boundary?",
+    "path": "knowledge/problems/swift-server-development.md",
+    "resolved_resources": [
+      {
+        "id": "tech:vapor",
+        "name": "Vapor (Swift)",
+        "kind": "framework",
+        "summary": "Server-side Swift web framework for building HTTP servers, APIs, and web backends with routing, middleware, Leaf templates, and Fluent ORM support.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:hummingbird",
+        "name": "Hummingbird (Swift)",
+        "kind": "framework",
+        "summary": "Lightweight Swift server framework on SwiftNIO providing routing, middleware, and HTTP/2 and TLS support with a minimal dependency footprint.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kitura",
+        "name": "Kitura (Swift)",
+        "kind": "framework",
+        "summary": "Community-run Swift web framework and HTTP server for web services and REST APIs, with routing, Codable support, middleware, and TLS.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:swift",
+        "name": "Swift",
+        "kind": "language",
+        "summary": "Apple-originated open-source language for iOS, macOS, and server-side apps with memory safety via ARC, value semantics, and strict concurrency.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:postgresql",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "resource:openapi-specification",
+        "name": "OpenAPI Specification",
+        "kind": "engineering_resource",
+        "summary": "Open Initiative specification defining a language-agnostic, machine-readable interface to HTTP APIs (OpenAPI 3.x), enabling documentation, client generation, and contract testing.",
+        "icon_url": "https://media.brand.dev/cf310d37-70ee-41f0-b2e5-a75550c9ebd5.png",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "typescript-monorepo-build-cache",
     "title": "Fast, Correct TypeScript Monorepo Builds",
     "domain": "build-engineering",
@@ -876,6 +3707,142 @@
         "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
         "icon_url": "https://media.brand.dev/d375461b-98bd-4bcb-8b55-91f9358e37f5.svg",
         "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "warehouse-selection",
+    "title": "Choosing a Warehouse Without Regret",
+    "domain": "data-architecture",
+    "summary": "Benchmark Snowflake, BigQuery, Redshift, and Doris on your concurrency, scan, and freshness profile; keep raw data in open formats so the second warehouse is an option, not a migration.",
+    "symptoms": [
+      "Month-end dashboards queue behind interactive queries and time out.",
+      "The first BigQuery bill with a runaway JOIN ends the serverless experiment.",
+      "Every team exports warehouse extracts to spreadsheets because queries are too slow.",
+      "A 'temporary' extract pipeline becomes the real data platform."
+    ],
+    "pitfalls": [
+      {
+        "title": "Benchmarking on toy data",
+        "detail": "Vendors win demos. Benchmark with production-sized tables, your real concurrency, and your worst joins — including the accidental cross join."
+      },
+      {
+        "title": "Ignoring pricing shape",
+        "detail": "Per-byte, per-second, and capacity pricing reward different behaviors. Model the bill under your query mix, including retries and backfills."
+      },
+      {
+        "title": "No raw-data exit",
+        "detail": "If the only copy of landing data lives in proprietary warehouse storage, switching means re-ingestion projects. Keep raw tables in open lakehouse formats."
+      },
+      {
+        "title": "One giant cluster for everything",
+        "detail": "Batch ELT, interactive BI, and serving have different profiles. Size isolation (multi-cluster warehouses, separate serving stores like Doris) prevents noisy-neighbor outages."
+      }
+    ],
+    "recommended_patterns": [
+      "Benchmark top candidates on production-shaped data with concurrency and cost caps enforced.",
+      "Land raw data in Iceberg/Delta tables; treat the warehouse as a compute choice over portable storage.",
+      "Separate ELT, BI concurrency, and serving workloads with independent sizing and budgets.",
+      "Federate with Trino/Presto for cross-source queries instead of copying everything into one warehouse."
+    ],
+    "related_resource_ids": [
+      "tech:snowflake",
+      "tech:bigquery",
+      "tech:redshift",
+      "tech:doris",
+      "tech:clickhouse",
+      "tech:duckdb",
+      "tech:presto",
+      "tech:trino"
+    ],
+    "verification_checklist": [
+      "Benchmark report includes p95 latency under peak concurrency and modeled monthly cost.",
+      "Raw landing data exists in open table formats outside the warehouse.",
+      "Workload isolation tested: a heavy backfill does not starve BI queries.",
+      "Cost caps and alerts fire on a deliberately expensive query pattern."
+    ],
+    "sources": [
+      {
+        "label": "Snowflake documentation",
+        "url": "https://docs.snowflake.com/en/sql-reference"
+      },
+      {
+        "label": "BigQuery documentation",
+        "url": "https://cloud.google.com/bigquery/docs"
+      },
+      {
+        "label": "Trino documentation",
+        "url": "https://trino.io/docs/current/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Choosing a Warehouse Without Regret\n\n## Benchmark the hurt, not the demo\n\nEvery warehouse is fast on a star schema with three users. Run your ten most expensive production queries at peak concurrency against production-sized data, measure p95 latency, and price the run under each candidate's model. Include failure modes: retries, backfills, and the intern's unfiltered scan.\n\n## Match pricing shape to behavior\n\nPer-byte serverless (BigQuery) rewards column pruning and partitioning discipline. Credit-based elastic warehouses (Snowflake) reward right-sizing and auto-suspend. Provisioned warehouses (Redshift) reward steady-state utilization. The cheapest list price is irrelevant if your query mix is shaped wrong for it.\n\n## Keep the exit open\n\nLand raw data in Iceberg or Delta Lake tables on object storage. Warehouses then compete as compute over portable storage, and Trino/Presto federation gives you a query path that survives a warehouse swap. Proprietary-only storage converts a pricing decision into a migration project.\n\n## Isolate workloads\n\nELT backfills, interactive BI, and serving queries have different latency and cost profiles. Separate them with multi-cluster scaling, resource monitors, or a serving store (Doris, ClickHouse) so one team's backfill cannot starve the executive dashboard.\n\n## Review questions\n\n- What did the benchmark cost run actually spend per candidate?\n- Which query pattern would quadruple the bill, and what caps it?\n- Can we re-point BI at a second warehouse from open tables in a week?\n- Which workload shares capacity with BI today, and should it?",
+    "path": "knowledge/problems/warehouse-selection.md",
+    "resolved_resources": [
+      {
+        "id": "tech:snowflake",
+        "name": "Snowflake",
+        "kind": "cloud_service",
+        "summary": "Cloud data platform providing separated storage and compute SQL warehousing with multi-cluster scaling and governed data sharing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:bigquery",
+        "name": "Google BigQuery",
+        "kind": "cloud_service",
+        "summary": "Google Cloud serverless data warehouse providing SQL analytics over petabyte-scale columnar storage with separation of storage and compute.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:redshift",
+        "name": "Amazon Redshift",
+        "kind": "cloud_service",
+        "summary": "AWS-managed petabyte-scale data warehouse providing columnar SQL analytics, massively parallel query execution, and integrations with AWS storage.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:doris",
+        "name": "Apache Doris",
+        "kind": "database_engine",
+        "summary": "MPP columnar analytical database providing real-time SQL querying over large partitioned tables for dashboards and reporting workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:clickhouse",
+        "name": "ClickHouse",
+        "kind": "database_engine",
+        "summary": "Open-source distributed columnar OLAP database engineered for real-time analytical queries, observability telemetry, and high-throughput append-only ingestion.",
+        "icon_url": "https://media.brand.dev/bacc4765-00f5-4098-9488-d5f065277e73.svg",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:duckdb",
+        "name": "DuckDB",
+        "kind": "database_engine",
+        "summary": "In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage.",
+        "icon_url": "https://media.brand.dev/f9cbb59e-f4e9-47aa-9ac0-187b3800b6b1.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:presto",
+        "name": "PrestoDB",
+        "kind": "database_engine",
+        "summary": "Distributed SQL query engine federating interactive analytics across data warehouses, lakes, and relational sources in place.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:trino",
+        "name": "Trino",
+        "kind": "database_engine",
+        "summary": "Distributed federated SQL query engine querying data across heterogeneous sources and lakehouse tables without moving data into the engine.",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },

@@ -1,0 +1,116 @@
+---
+schema_version: "2.0.0"
+id: "tech:gradle"
+record_revision: 1
+kind: "runtime_toolchain"
+name: "Gradle"
+aliases: []
+summary: "Flexible JVM build automation managing dependencies from Maven Central and plugin portals, standard for Android and modern Java/Kotlin builds."
+primary_category: "foundations"
+subcategory: "package-managers"
+tags: ["open-source", "java", "package-manager", "cli-first", "compiler", "cross-platform"]
+maintainer: {"name": "Gradle Technologies", "type": "company", "url": "https://gradle.com"}
+external_ids:
+  github_repo: "gradle/gradle"
+links:
+  official_site: "https://gradle.org"
+  documentation: "https://docs.gradle.org/current/userguide/userguide.html"
+  repository: "https://github.com/gradle/gradle"
+  changelog: null
+  pricing: null
+  security_advisories: null
+license: {"spdx": "Apache-2.0", "status": "verified", "evidence_ids": ["ev-001"]}
+pricing: {"model": "open_source_free", "summary": "Apache-2.0 licensed open-source build tool (Enterprise features are separate).", "status": "verified", "evidence_ids": ["ev-001"]}
+platforms: ["linux", "macos", "windows", "cross-platform"]
+languages: ["Java", "Kotlin", "Groovy"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "The Gradle Wrapper (gradlew) pins the build-tool version per project."
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+fit:
+  use_when:
+    - statement: "You build JVM, Android, or Kotlin-multiplatform projects and need programmable builds, incremental compilation, and fast dependency resolution."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "You maintain a legacy Maven-only estate with no appetite to migrate, or you want a fixed declarative lifecycle over a programmable API."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Speed and programmability versus a large configuration API surface (Kotlin/Groovy DSL) that can become its own codebase."
+      evidence_ids: ["ev-002"]
+relationships:
+  - {"target_id": "tech:java", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Gradle builds Java/JVM projects and resolves dependencies from Maven Central and other repositories.", "status": "verified", "evidence_ids": ["ev-002"]}
+security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Build scripts and plugins are arbitrary code: pin plugin versions and wrapper checksums, and review settings/plugin repositories."}
+evidence:
+  - {"id": "ev-001", "claim": "The gradle/gradle repository LICENSE states Gradle is distributed under the Apache License 2.0.", "source_url": "https://github.com/gradle/gradle/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
+  - {"id": "ev-002", "claim": "Official Gradle user guide describes Gradle as a build automation tool with dependency management for JVM and multi-language builds.", "source_url": "https://docs.gradle.org/current/userguide/userguide.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+unknowns:
+  - "The exact latest stable Gradle minor release was not recorded; check gradle.org/releases before pinning a wrapper version."
+spec:
+  role: "package_manager"
+  target_languages: ["Java", "Kotlin", "Groovy"]
+  install_methods: ["gradle_wrapper", "sdkman", "homebrew"]
+  lockfile_formats: ["gradle.lockfile"]
+  supported_specs: ["Maven Central", "Gradle Plugin Portal"]
+  native_targets: ["linux-x64", "darwin-arm64", "windows-x64"]
+---
+
+# Gradle
+
+## Overview
+Gradle is a programmable build automation system for the JVM world: builds are written in Kotlin or Groovy DSL, dependencies resolve from Maven Central and plugin portals, and incremental compilation plus build caching keep large builds fast. It is the required build tool for Android and the default for Kotlin multiplatform. The committed Wrapper pins the exact Gradle version per project.
+
+## When to use
+- You build JVM, Android, or Kotlin-multiplatform projects and need programmable builds, incremental compilation, and fast dependency resolution.
+- Android apps, Kotlin/JVM services, and multi-module builds needing incremental builds and caching.
+
+## When to avoid
+- You maintain a legacy Maven-only estate with no appetite to migrate, or you want a fixed declarative lifecycle over a programmable API.
+- Simple Maven estates where migration cost buys little, or polyglot native builds better served by CMake.
+
+## Installation and setup
+Install Gradle via Homebrew on macOS (projects normally commit the Wrapper instead of relying on a global install):
+```bash
+brew install gradle
+gradle --version
+```
+
+## Configuration and usage
+A minimal Kotlin DSL `build.gradle.kts`:
+```kotlin
+plugins {
+    java
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
+    }
+}
+```
+
+## Limitations and trade-offs
+- Programmable builds can accrete into unmaintainable build-script complexity without discipline.
+- Plugin/version coupling (Gradle, Kotlin, AGP) makes upgrades a coordinated exercise.
+- Speed and programmability versus a large configuration API surface (Kotlin/Groovy DSL) that can become its own codebase.
+
+## Security and trust
+- Settings and build scripts execute arbitrary code; only apply plugins from trusted portals and pin versions.
+- Generate and commit `gradle.lockfile` plus dependency verification metadata for supply-chain integrity.
+
+## Version notes
+- Gradle releases follow major.minor trains coupled to JVM/Android tooling; exact latest minor was not recorded (see unknowns).
+- Upgrade via the Wrapper (`gradle wrapper --gradle-version ...`) and read the release notes for removed APIs.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | The gradle/gradle repository LICENSE states Gradle is distributed under the Apache License 2.0. | github.com/gradle/gradle/blob/master/LICENSE | 2026-12-11 |
+| `ev-002` | Official Gradle user guide describes Gradle as a build automation tool with dependency management for JVM and multi-language builds. | docs.gradle.org/current/userguide/userguide.html | 2026-12-11 |
+
+**Unknowns:** The exact latest stable Gradle minor release was not recorded; check gradle.org/releases before pinning a wrapper version.

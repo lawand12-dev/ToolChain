@@ -1,0 +1,128 @@
+---
+schema_version: "2.0.0"
+id: tech:polars
+record_revision: 1
+kind: library
+name: "Polars"
+aliases: []
+summary: "Fast dataframe library in Rust with Python bindings applying lazy query plans and Arrow memory format to large in-memory datasets."
+primary_category: data-systems
+subcategory: lakehouse-formats
+tags: ["analytics", "open-source", "self-hosted", "python", "rust"]
+maintainer:
+  name: "Polars contributors"
+  type: community
+  url: "https://pola.rs"
+external_ids:
+  github_repo: pola-rs/polars
+links:
+  official_site: "https://pola.rs/"
+  documentation: "https://docs.pola.rs/"
+  repository: "https://github.com/pola-rs/polars"
+license:
+  spdx: "MIT"
+  status: verified
+  evidence_ids: ["ev-001"]
+pricing:
+  model: open_source_free
+  summary: "Polars is MIT-licensed open source and runs in-process."
+  status: verified
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows"]
+languages: ["Python", "Rust"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: partially_verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "Python data work needs dataframe operations faster than row-wise processing over data that fits in memory.", evidence_ids: ["ev-002"]}
+    - {statement: "ETL jobs must scan Parquet and CSV lazily with predicate and projection pushdown before collecting results.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Datasets exceed single-machine memory, or you need a SQL database server shared across services.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Polars is a single-node in-process library; scaling past RAM requires moving compute to a distributed engine.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:duckdb, relation: alternative_to, status: conditional, conditions: "Both process analytical data in-process; Polars is a dataframe library while DuckDB is an embedded SQL database.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:sqlite, relation: alternative_to, status: conditional, conditions: "Both run embedded on one machine; Polars targets columnar analytics while SQLite targets transactional row storage.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: local_code
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["filesystem_read_write"]
+  trust_notes: "Polars reads files named by your code; keep paths and queries out of untrusted input and pin versions in lockfiles."
+lock_in:
+  level: low
+  notes: "MIT-licensed library over the Arrow memory format; dataframe code is portable in spirit across Arrow-based tools."
+evidence:
+  - {id: ev-001, claim: "Polars GitHub repository publishes Polars under the MIT License.", source_url: "https://github.com/pola-rs/polars", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Polars documentation describes lazy frames, expressions, and Parquet and CSV scanning.", source_url: "https://docs.pola.rs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Polars API differences between Python and Rust bindings were not verified in this record."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "polars"
+  install_command: "pip install polars"
+  module_formats: ["library"]
+  typescript_types: "none"
+---
+
+# Polars
+
+## Overview
+Polars is a dataframe library written in Rust with bindings including Python. It executes lazy query plans over the Arrow memory format with multithreaded scans, predicate and projection pushdown, and expressions for joins, windows, and aggregations.
+
+## When to use
+- Python data work needs dataframe operations faster than row-wise processing over data that fits in memory.
+- ETL jobs must scan Parquet and CSV lazily with predicate and projection pushdown before collecting results.
+
+## When to avoid
+- Datasets exceed single-machine memory, or you need a SQL database server shared across services.
+
+## Installation and setup
+```bash
+pip install polars
+```
+
+## Configuration and usage
+```python
+import polars as pl
+
+result = (
+    pl.scan_parquet("orders.parquet")
+    .filter(pl.col("status") == "shipped")
+    .group_by("customer_id")
+    .agg(pl.col("amount").sum().alias("total"))
+    .collect()
+)
+print(result)
+```
+
+## Limitations and trade-offs
+- Polars is a single-node in-process library; scaling past RAM requires moving compute to a distributed engine.
+- Lazy plans hide errors until collect time; schema mismatches in files surface late in pipeline debugging.
+
+## Security and trust
+- Polars reads files named by your code; keep paths and queries out of untrusted input and pin versions in lockfiles.
+- Review dependencies and pin versions in lockfiles; keep credentials out of source control.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository | Official source | 2026-12-11 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Polars API differences between Python and Rust bindings were not verified in this record.

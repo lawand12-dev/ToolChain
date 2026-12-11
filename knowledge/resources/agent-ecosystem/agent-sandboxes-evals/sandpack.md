@@ -1,0 +1,169 @@
+---
+schema_version: "2.0.0"
+id: tech:sandpack
+record_revision: 1
+kind: library
+name: Sandpack
+aliases:
+- "@codesandbox/sandpack-react"
+summary: CodeSandbox library that runs editable code examples in the browser with live bundling and previews for docs, playgrounds, and tutorials.
+primary_category: agent-ecosystem
+subcategory: agent-sandboxes-evals
+tags:
+- open-source
+- typescript
+- javascript
+- editor
+- sandbox
+- frontend
+maintainer:
+  name: CodeSandbox
+  type: company
+  url: https://codesandbox.io
+external_ids:
+  github_repo: codesandbox/sandpack
+  npm_package: '@codesandbox/sandpack-react'
+links:
+  official_site: https://sandpack.codesandbox.io
+  documentation: https://sandpack.codesandbox.io/docs
+  repository: https://github.com/codesandbox/sandpack
+  changelog: https://github.com/codesandbox/sandpack/releases
+  pricing: null
+  security_advisories: null
+license:
+  spdx: MIT
+  status: verified
+  evidence_ids:
+  - ev-001
+pricing:
+  model: open_source_free
+  summary: MIT-licensed open-source library is free to embed, subject to any bundlers or services you combine it with.
+  status: verified
+platforms:
+- browser
+languages:
+- TypeScript
+- JavaScript
+software_status:
+  state: active
+  replaced_by: null
+  note: Browser code-example library from CodeSandbox; exact latest version was not pinned here.
+verification:
+  status: partially_verified
+  last_verified_at: '2026-12-11'
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+  - statement: You want editable, runnable code examples embedded in documentation, tutorials, or a playground.
+    evidence_ids:
+    - ev-002
+  - statement: You need live in-browser bundling and preview without provisioning a server sandbox per visitor.
+    evidence_ids:
+    - ev-002
+  avoid_when:
+  - statement: User code must execute on a server you isolate and audit; Sandpack runs examples in the visitor's browser.
+    evidence_ids:
+    - ev-002
+  - statement: You need a full cloud IDE or persistent agent sandbox rather than an embeddable example runner.
+    evidence_ids:
+    - ev-002
+  tradeoffs:
+  - statement: In-browser execution removes server cost and latency, at the cost of browser runtime limits and no server-side isolation guarantees.
+    evidence_ids:
+    - ev-002
+relationships:
+- target_id: tech:codesandbox-sdk
+  relation: alternative_to
+  source_version_range: null
+  target_version_range: null
+  conditions: Both come from CodeSandbox code-running technology; Sandpack is an embeddable browser library, the SDK is a programmatic sandbox client.
+  status: conditional
+  evidence_ids:
+  - ev-002
+security:
+  execution_model: local_code
+  osv_ecosystem: npm
+  openssf_scorecard: null
+  permissions_required:
+  - browser_runtime
+  trust_notes: Sandpack executes example code in the browser sandbox; never embed secrets in examples and treat user-supplied code as untrusted.
+evidence:
+- id: ev-001
+  claim: codesandbox/sandpack is licensed under MIT and provides the Sandpack browser code-example library.
+  source_url: https://github.com/codesandbox/sandpack/blob/main/LICENSE
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
+- id: ev-002
+  claim: Official Sandpack documentation describes embedding live, editable code examples that run in the browser.
+  source_url: https://sandpack.codesandbox.io/docs
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
+unknowns:
+- Exact latest stable version was not pinned during this verification; check npm or repository releases.
+- Which templates and bundler behaviours each package version supports was not pinned here.
+spec:
+  package_ecosystem: npm
+  package_name: "@codesandbox/sandpack-react"
+  install_command: npm install @codesandbox/sandpack-react
+  module_formats:
+  - esm
+  runtime_requirements: Browser environment; React package requires React
+  tree_shakeable: null
+  typescript_types: bundled
+  zero_dependencies: null
+---
+
+# Sandpack
+
+## Overview
+Sandpack is CodeSandbox's library for live code examples in the browser. A site embeds a Sandpack component with editable files, and bundling and preview run client-side, so visitors can read, edit, and run examples without a backend playground.
+
+The React package is the commonly documented entry point; Sandpack is a library for embedders, not a hosted IDE.
+
+## When to use
+- You want editable, runnable code examples embedded in documentation, tutorials, or a playground.
+- You need live in-browser bundling and preview without provisioning a server sandbox per visitor.
+
+## When to avoid
+- User code must execute on a server you isolate and audit; Sandpack runs examples in the visitor's browser.
+- You need a full cloud IDE or persistent agent sandbox rather than an embeddable example runner.
+
+## Installation and setup
+Install the Sandpack React package from npm:
+
+```bash
+npm install @codesandbox/sandpack-react
+```
+
+## Configuration and usage
+Render a Sandpack component with your template and files, keeping secrets out of the embedded example code:
+
+```tsx
+import { Sandpack } from "@codesandbox/sandpack-react";
+// <Sandpack template="react" files={{ "App.js": { code: appCode } }} />
+```
+
+## Limitations and trade-offs
+- Browser-only execution limits heavy workloads and server-side dependencies that a hosted sandbox could provide.
+- Bundler and template behaviour follows the pinned package version, so upgrades need visual regression checks.
+
+## Security and trust
+- Sandpack executes example code in the browser sandbox; never embed secrets in examples and treat user-supplied code as untrusted.
+
+## Version notes
+Recorded with `latest_stable: null`: no exact stable version was pinned during verification, so none is invented. Check the official package/repository releases before budgeting an upgrade.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | codesandbox/sandpack is licensed under MIT and provides the Sandpack bro | Official primary source | 2026-12-11 |
+| `ev-002` | Official Sandpack documentation describes embedding live, editable code  | Official docs/site | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version was not pinned during this verification; check npm or repository releases.

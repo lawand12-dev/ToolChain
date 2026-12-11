@@ -1,0 +1,119 @@
+---
+schema_version: "2.0.0"
+id: "tech:ag-grid"
+record_revision: 1
+kind: "library"
+name: "AG Grid"
+aliases:
+  - "AG Grid Community"
+  - "ag-grid-community"
+summary: "MIT-licensed (Community) high-performance JavaScript data grid for React/Angular/Vue/vanilla with sorting, filtering, editing, virtualisation, and separately licensed Enterprise features."
+primary_category: "application-engineering"
+subcategory: "frontend-frameworks"
+tags: ["open-source", "frontend", "typescript", "react", "javascript"]
+maintainer: {name: "AG Grid (Niall Crosby / AG Grid Ltd)", type: "company", url: "https://www.ag-grid.com"}
+external_ids: {github_repo: "ag-grid/ag-grid", npm_package: "ag-grid-community", purl: "pkg:npm/ag-grid-community"}
+links: {official_site: "https://www.ag-grid.com", documentation: "https://www.ag-grid.com/javascript-data-grid/", repository: "https://github.com/ag-grid/ag-grid", changelog: null, pricing: "https://www.ag-grid.com/pricing/", security_advisories: null}
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Community grid is MIT-licensed/free; Enterprise features (row grouping, aggregation, server-side models) require a paid licence. Verify tiers on ag-grid.com/pricing."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["browser", "cross-platform"]
+languages: ["TypeScript", "JavaScript"]
+software_status: {state: "active", replaced_by: null, note: "Licence split matters: ag-grid-community is MIT; ag-grid-enterprise features are commercially licensed separately."}
+verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+fit:
+  use_when:
+    - {statement: "Enterprise dashboards/grids needing fast rendering of large row sets with sorting, filtering, and inline editing in the browser.", evidence_ids: ["ev-002"]}
+    - {statement: "React/Angular/Vue apps where a full-featured grid (pinned columns, copy ranges, CSV export) is required.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Simple semantic HTML tables where a styled <table> is more accessible and sufficient.", evidence_ids: ["ev-002"]}
+    - {statement: "Features only available in AG Grid Enterprise (server-side row model, Excel export) without a paid licence.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Community vs Enterprise feature split must be checked per feature — grouping/aggregation/server-side models are paid.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "AG Grid ships ag-grid-react bindings used for React data grids with column definitions and grid APIs.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:tanstack-query", relation: "works_with", status: "conditional", conditions: "TanStack Query can fetch/paginate row data that AG Grid renders with client- or server-side row models.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: local_code
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["browser_dom_access"]
+  trust_notes: "Escape/sanitize cell values rendered as HTML via custom cell renderers; default text rendering is safer."
+evidence:
+  - {id: "ev-001", claim: "AG Grid official site describes a free open-source (Community, MIT) data grid library used with React, Angular, Vue, and JavaScript.", source_url: "https://www.ag-grid.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "ag-grid/ag-grid repository and docs describe Community vs Enterprise feature split for the JavaScript data grid.", source_url: "https://www.ag-grid.com/javascript-data-grid/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Current Enterprise pricing tiers and per-developer terms were not pinned; check the official pricing page."
+  - "Which advanced features sit in Enterprise vs Community changes per release; verify per feature before adopting."
+spec:
+  package_ecosystem: npm
+  package_name: ag-grid-community
+  install_command: npm install ag-grid-community
+  module_formats: ["esm", "cjs"]
+  typescript_types: bundled
+---
+
+# AG Grid
+
+## Overview
+AG Grid is a high-performance data grid library for web frameworks. The Community package (MIT) provides sorting, filtering, editing, and virtualisation; Enterprise adds grouping, aggregation, server-side models, and advanced export under a commercial licence.
+
+## When to use
+- Enterprise dashboards/grids needing fast rendering of large row sets with sorting, filtering, and inline editing in the browser.
+- React/Angular/Vue apps where a full-featured grid (pinned columns, copy ranges, CSV export) is required.
+
+## When to avoid
+- Simple semantic HTML tables where a styled <table> is more accessible and sufficient.
+- Features only available in AG Grid Enterprise (server-side row model, Excel export) without a paid licence.
+
+## Installation and setup
+```bash
+npm install ag-grid-community ag-grid-react
+```
+
+## Configuration and usage
+Minimal usage:
+
+```typescript
+import { useState } from "react";
+import { AgGridReact } from "ag-grid-react";
+import type { ColDef } from "ag-grid-community";
+import "ag-grid-community/styles/ag-grid.css";
+import "ag-grid-community/styles/ag-theme-alpine.css";
+
+export function OrdersGrid() {
+  const [columnDefs] = useState<ColDef[]>([{ field: "id" }, { field: "total" }]);
+  const [rowData] = useState([{ id: "o1", total: 42 }]);
+  return <div className="ag-theme-alpine" style={{ height: 300 }}><AgGridReact columnDefs={columnDefs} rowData={rowData} /></div>;
+}
+```
+
+## Limitations and trade-offs
+- Community vs Enterprise feature split must be checked per feature — grouping/aggregation/server-side models are paid.
+- Grid is heavyweight: virtualisation helps, but huge datasets still need server-side paging discipline.
+- Imperative grid APIs must be disposed on unmount to avoid leaks in routed SPAs.
+- Licence, pricing, and feature claims in this record are limited to ev-001/ev-002 (official sources, observed 2026-12-11); exact current versions/prices are listed under Unknowns.
+
+## Security and trust
+- Escape/sanitize cell values rendered as HTML via custom cell renderers; default text rendering is safer.
+- Keep ag-grid packages patched via npm; validate imported CSV/JSON row data before binding it to the grid.
+- Official documentation: https://www.ag-grid.com/javascript-data-grid/
+
+## Version notes
+- Pin ag-grid-community (and framework wrapper) versions together; AG Grid majors carry theming/API migrations.
+- `latest_stable` is intentionally null in this revision (partially_verified, 2026-12-11); confirm the current release on the official repository/docs before pinning.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | AG Grid official site describes a free open-source (Community, MIT) data grid library used with React, Angular, Vue, and JavaScript. | https://www.ag-grid.com/ | 2026-12-11 |
+| `ev-002` | ag-grid/ag-grid repository and docs describe Community vs Enterprise feature split for the JavaScript data grid. | https://www.ag-grid.com/javascript-data-grid/ | 2026-12-11 |
+
+**Unknowns:** Current Enterprise pricing tiers and per-developer terms were not pinned; check the official pricing page. Which advanced features sit in Enterprise vs Community changes per release; verify per feature before adopting.

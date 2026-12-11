@@ -1,0 +1,124 @@
+---
+schema_version: "2.0.0"
+id: tech:arrow
+record_revision: 1
+kind: library
+name: "Apache Arrow"
+aliases: ["Arrow"]
+summary: "Cross-language in-memory columnar format and compute libraries exchanging analytical data between systems without serialization cost."
+primary_category: data-systems
+subcategory: lakehouse-formats
+tags: ["open-source", "open-standard", "analytics", "self-hosted", "cross-platform"]
+maintainer:
+  name: "Apache Software Foundation"
+  type: foundation
+  url: "https://arrow.apache.org"
+external_ids:
+  github_repo: apache/arrow
+links:
+  official_site: "https://arrow.apache.org/"
+  documentation: "https://arrow.apache.org/docs/"
+  repository: "https://github.com/apache/arrow"
+license:
+  spdx: "Apache-2.0"
+  status: verified
+  evidence_ids: ["ev-001"]
+pricing:
+  model: open_source_free
+  summary: "Apache Arrow is Apache-2.0 open source with libraries for many languages."
+  status: verified
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows"]
+languages: ["C++", "Rust", "Python", "Java"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: partially_verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "Systems must exchange columnar analytical batches between languages without serializing rows through JSON or row objects.", evidence_ids: ["ev-002"]}
+    - {statement: "Engines and libraries need a shared memory layout for zero-copy reads, IPC files, and Parquet interoperability.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your data is small human-edited JSON, or you need a database server rather than an in-memory format and libraries.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Arrow optimizes columnar analytics in memory, so row-oriented transactional shapes need conversion at boundaries.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:duckdb, relation: works_with, status: conditional, conditions: "DuckDB exchanges Arrow tables with host applications for zero-copy analytical results.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:sqlite, relation: alternative_to, status: conditional, conditions: "Both store structured data locally; Arrow is an in-memory columnar format while SQLite is a transactional row database.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: local_code
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["filesystem_read_write"]
+  trust_notes: "Arrow IPC and Parquet readers parse files your code names; treat untrusted files as parser attack surface and pin library versions."
+lock_in:
+  level: low
+  notes: "Apache-2.0 open standard with implementations in many languages; schema and IPC layout are portable by design."
+evidence:
+  - {id: ev-001, claim: "Apache Arrow GitHub repository publishes Arrow under the Apache License 2.0.", source_url: "https://github.com/apache/arrow", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Arrow documentation describes the columnar format, IPC, compute kernels, and language libraries.", source_url: "https://arrow.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Feature parity across Arrow language implementations was not verified in this record."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "pyarrow"
+  install_command: "pip install pyarrow"
+  module_formats: ["library"]
+  typescript_types: "none"
+---
+
+# Apache Arrow
+
+## Overview
+Apache Arrow is an open standard for columnar in-memory data plus libraries in multiple languages. Systems exchange batches sharing one memory layout for zero-copy reads, and the same format underlies IPC files and interoperability with Parquet-based storage.
+
+## When to use
+- Systems must exchange columnar analytical batches between languages without serializing rows through JSON or row objects.
+- Engines and libraries need a shared memory layout for zero-copy reads, IPC files, and Parquet interoperability.
+
+## When to avoid
+- Your data is small human-edited JSON, or you need a database server rather than an in-memory format and libraries.
+
+## Installation and setup
+```bash
+pip install pyarrow
+```
+
+## Configuration and usage
+```python
+import pyarrow as pa
+import pyarrow.compute as pc
+
+table = pa.table({"customer": ["ada", "grace"], "total": [10.0, 20.0]})
+result = pc.call_function("sum", [table["total"]])
+print(result, sum(table["total"].to_pylist()))
+```
+
+## Limitations and trade-offs
+- Arrow optimizes columnar analytics in memory, so row-oriented transactional shapes need conversion at boundaries.
+- Language implementations differ in feature coverage; verify Feather, IPC streaming, and compute support per binding.
+
+## Security and trust
+- Arrow IPC and Parquet readers parse files your code names; treat untrusted files as parser attack surface and pin library versions.
+- Review dependencies and pin versions in lockfiles; keep credentials out of source control.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository | Official source | 2026-12-11 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Feature parity across Arrow language implementations was not verified in this record.

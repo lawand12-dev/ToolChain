@@ -1,0 +1,128 @@
+---
+schema_version: "2.0.0"
+id: "tech:primeng"
+record_revision: 1
+kind: "library"
+name: "PrimeNG"
+aliases: ["PrimeNG (PrimeFaces)"]
+summary: "PrimeNG is an Angular UI component library with 90+ components, theming, forms integration, and data-table/chart components for enterprise Angular apps."
+primary_category: "application-engineering"
+subcategory: "ui-styling"
+tags: ["typescript", "javascript", "frontend", "components", "accessibility"]
+maintainer: {name: "PrimeTek Informatics", type: "company", url: "https://primeng.dev"}
+external_ids: {npm_package: "primeng", purl: "pkg:npm/primeng", github_repo: "primefaces/primeng"}
+links: {official_site: "https://primeng.dev", documentation: null, repository: "https://github.com/primefaces/primeng", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: null
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "unknown"
+  summary: "PrimeNG LICENSE.md separates community terms from commercial LTS terms; verify the exact terms for your version before use."
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+platforms: ["browser"]
+languages: ["TypeScript", "JavaScript"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Community and LTS licensing terms differ in the repository LICENSE.md; confirm which applies to the version you install."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You are building an enterprise Angular app and want a broad component set including data tables, trees, charts, and dialogs.", evidence_ids: ["ev-002"]}
+    - {statement: "Your team wants PrimeNG theming and Angular forms integration instead of assembling individual components.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your app is React/Vue or framework-free; PrimeNG is an Angular component library.", evidence_ids: ["ev-002"]}
+    - {statement: "You require a plain MIT/Apache licence for every line; PrimeNG community versus LTS terms must be checked per version.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "PrimeNG breadth speeds enterprise Angular UI delivery, but licence terms vary by edition/version and must be verified.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:angular", relation: "requires", status: "verified", conditions: "PrimeNG components are Angular components consumed in Angular applications.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: "PrimeNG components render Angular templates in the browser; sanitize user-supplied HTML passed to flows such as dialogs/tables."
+evidence:
+  - {id: "ev-001", claim: "PrimeNG repository LICENSE.md distinguishes PrimeNG Community terms from a separate LTS licence (primefaces/primeng).", source_url: "https://github.com/primefaces/primeng/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official PrimeNG site at primeng.dev describes 90+ Angular UI components and installation via the primeng npm package.", source_url: "https://primeng.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact licence terms applicable to a given PrimeNG major/version (community versus LTS) were not pinned in this revision."
+  - "Exact latest stable patch version was not verified in this revision; check official PrimeNG releases."
+spec:
+  package_ecosystem: "npm"
+  package_name: "primeng"
+  install_command: "npm install primeng"
+  module_formats: ["esm"]
+  runtime_requirements: "Angular application"
+  typescript_types: "bundled"
+---
+
+# PrimeNG
+
+## Overview
+PrimeNG is a component library for Angular with more than 90 components covering inputs, panels, overlays, data display, media, and charts. Components integrate with Angular forms and theming, and PrimeTek publishes community and LTS editions under different terms documented in the repository licence file.
+
+## When to use
+- You are building an enterprise Angular app and want a broad component set including data tables, trees, charts, and dialogs.
+- Your team wants PrimeNG theming and Angular forms integration instead of assembling individual components.
+- See the fit evidence IDs in the frontmatter for the documented basis of these conditions.
+
+## When to avoid
+- Your app is React/Vue or framework-free; PrimeNG is an Angular component library.
+- You require a plain MIT/Apache licence for every line; PrimeNG community versus LTS terms must be checked per version.
+
+## Installation and setup
+Add PrimeNG to an Angular project:
+
+```bash
+npm install primeng
+```
+
+## Configuration and usage
+```typescript
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { SliderModule } from 'primeng/slider';
+
+@Component({
+  standalone: true,
+  imports: [FormsModule, SliderModule],
+  template: `<p-slider [(ngModel)]="value" />`
+})
+export class VolumeControl {
+  value = 50;
+}
+```
+
+## Limitations and trade-offs
+- PrimeNG breadth speeds enterprise Angular UI delivery, but licence terms vary by edition/version and must be verified.
+- PrimeNG licensing differs between community and LTS lines; obtain terms for the exact major you deploy.
+- Premium/LTS component tiers and themes are separate from the community component set.
+
+## Security and trust
+- PrimeNG components render Angular templates in the browser; sanitize user-supplied HTML passed to flows such as dialogs/tables.
+- Confirm edition licence before production use, sanitize any user HTML rendered through PrimeNG templates, and patch primeng via npm audit.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official documentation).
+
+## Version notes
+- PrimeNG majors track Angular majors and publish via GitHub releases; licensing terms in LICENSE.md were observed 2026-12-11 and may vary by line.
+- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | PrimeNG repository LICENSE.md distinguishes PrimeNG Community terms from a separate LTS licence (primefaces/primeng). | https://github.com/primefaces/primeng/blob/master/LICENSE.md | 2026-12-11 |
+| `ev-002` | Official PrimeNG site at primeng.dev describes 90+ Angular UI components and installation via the primeng npm package. | https://primeng.dev/ | 2026-12-11 |
+
+**Unknowns:** Exact licence terms applicable to a given PrimeNG major/version (community versus LTS) were not pinned in this revision. Exact latest stable patch version was not verified in this revision; check official PrimeNG releases.

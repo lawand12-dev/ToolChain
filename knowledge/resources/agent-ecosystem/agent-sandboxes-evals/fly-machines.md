@@ -1,0 +1,155 @@
+---
+schema_version: 2.0.0
+id: tech:fly-machines
+record_revision: 1
+kind: cloud_service
+name: Fly Machines
+aliases:
+- Machines API
+summary: Fly.io lightweight VMs managed through the Machines REST API and flyctl for running stateful workloads, sandboxes, and agent environments near users.
+primary_category: agent-ecosystem
+subcategory: agent-sandboxes-evals
+tags:
+- managed-saas
+- api-first
+- sandbox
+- containers
+- distributed-systems
+- cli-first
+maintainer:
+  name: Fly.io
+  type: company
+  url: https://fly.io
+external_ids: {}
+links:
+  official_site: https://docs.fly.io/machines/api
+  documentation: https://docs.fly.io/machines/
+  repository: null
+  changelog: null
+  pricing: null
+  security_advisories: null
+license:
+  spdx: Proprietary
+  status: unknown
+  evidence_ids: ["ev-001"]
+pricing:
+  model: usage_based
+  summary: Fly.io Machines are usage-billed hosted VMs; exact per-machine pricing/regions were not pinned here.
+  status: unknown
+platforms:
+- cloud
+languages:
+- Go
+software_status:
+  state: active
+  replaced_by: null
+  note: Managed Fly.io Machines API; flyctl is the companion CLI (separate Apache-2.0 client tooling).
+verification:
+  status: partially_verified
+  last_verified_at: '2026-12-11'
+  review_interval_days: 180
+versions:
+  scheme: unversioned
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+  - statement: Your agents/workloads need lightweight VMs you create, stop, snapshot, and schedule programmatically via a REST API.
+    evidence_ids: ["ev-002"]
+  - statement: You need stateful near-user execution environments rather than pure functions or long-lived servers.
+    evidence_ids: ["ev-002"]
+  avoid_when:
+  - statement: You need a turnkey code-interpreter sandbox API rather than raw VM primitives you assemble yourself.
+    evidence_ids: ["ev-002"]
+  - statement: You cannot use Fly.io cloud regions/tokens for compliance or data-residency reasons.
+    evidence_ids: ["ev-002"]
+  tradeoffs:
+  - statement: 'Machines are VM primitives: isolation, images, networking, secrets, and lifecycle cleanup are your design responsibility.'
+    evidence_ids: ["ev-002"]
+relationships:
+- target_id: tech:e2b
+  relation: alternative_to
+  source_version_range: null
+  target_version_range: null
+  conditions: Both support isolated agent execution; Fly Machines are general-purpose lightweight VMs via API, E2B is a purpose-built code-interpreter sandbox service.
+  status: verified
+  evidence_ids: ["ev-002"]
+security:
+  execution_model: remote_api
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["fly_api_token", "outbound_https_api_machines_dev"]
+  trust_notes: 'Machines API tokens can create/destroy VMs: scope tokens narrowly, keep them out of workloads running untrusted code, and audit machine lifecycles.'
+evidence:
+- id: ev-001
+  claim: 'Fly.io Machines API docs: manage apps, Machines, volumes, certificates and tokens with the Machines REST API, OpenAPI spec, and fly-go client.'
+  source_url: https://docs.fly.io/machines/api
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
+- id: ev-002
+  claim: Fly.io Machines documentation covers creating and managing Machines as lightweight VMs for applications and workloads.
+  source_url: https://docs.fly.io/machines/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
+unknowns:
+- Exact Fly Machines pricing, regions, machine sizes, and snapshot/retention limits were not pinned here.
+- Service license/terms were not verified from a LICENSE file; recorded as Proprietary/unknown.
+spec:
+  service_model: iaas
+  self_hostable: false
+  api_styles: ["rest_http", "cli"]
+  auth_methods: ["api_token"]
+---
+
+# Fly Machines
+
+## Overview
+Fly Machines are lightweight virtual machines on Fly.io, managed programmatically through the Machines REST API (with an OpenAPI spec and fly-go client) and the flyctl CLI. Instead of a fixed server shape, you create, start/stop, snapshot, and destroy individual Machines and attach volumes — a primitive that can back sandboxes, builders, agents, and stateful services close to users.
+
+## When to use
+- Agent/sandbox infrastructure built on VM primitives you control via API.
+- Stateful workloads needing per-machine lifecycle, volumes, and regional placement.
+
+## When to avoid
+- Teams wanting a ready-made code-interpreter sandbox API (no VM assembly).
+- Compliance setups that forbid Fly.io regions or API-token-based control planes.
+
+## Installation and setup
+Authenticate to the Machines API with a Fly.io API token (flyctl login creates one), then call the REST API from your control plane:
+
+```bash
+export FLY_API_TOKEN="..."
+curl https://api.machines.dev/v1/apps/my-app/machines -H "Authorization: Bearer $FLY_API_TOKEN"
+```
+
+## Configuration and usage
+Create machines with an image/config via POST to the app's machines endpoint, manage volumes/secrets/certificates through the same API, and terminate machines you no longer need. Prefer flyctl (`flyctl auth token`) or scoped tokens over root tokens in automation.
+
+```text
+POST https://api.machines.dev/v1/apps/{app_name}/machines
+Authorization: Bearer $FLY_API_TOKEN
+{ "region": "iad", "config": { "image": "<image>", "auto_destroy": true } }
+```
+
+## Limitations and trade-offs
+- VM primitives, not a sandbox product: images, networking, secrets, and cleanup are on you.
+- API tokens are powerful (create/destroy machines and tokens); leaked tokens are infrastructure-compromising.
+
+## Security and trust
+- Credentials: Fly API tokens — scope, rotate, and keep them in your control plane, never inside untrusted agent workloads.
+- Set auto_destroy/timeouts for ephemeral agent machines and audit orphan machines/volumes.
+- Treat machine contents as untrusted if agents run generated code inside them.
+
+## Version notes
+Recorded as `unversioned` with no `latest_stable`: Fly Machines is a hosted API/service and no exact stable release was pinned during verification.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Machines REST API for apps, machines, volumes, certificates, tokens | docs.fly.io/machines/api | 2026-12-11 |
+| `ev-002` | Machines documentation for lightweight VM workloads | docs.fly.io/machines/ | 2026-12-11 |
+
+**Unknowns:** Exact pricing, regions, sizes, and retention limits were not pinned here.

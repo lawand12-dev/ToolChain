@@ -1,0 +1,118 @@
+---
+schema_version: "2.0.0"
+id: "tech:descope"
+record_revision: 1
+kind: "cloud_service"
+name: "Descope"
+aliases: ["Descope Auth"]
+summary: "Descope is a managed customer-auth platform providing passwordless login, passkeys, social/enterprise SSO, MFA, and embeddable auth components via APIs and SDKs."
+primary_category: "application-engineering"
+subcategory: "auth-identity"
+tags: ["managed-saas", "auth", "api-first", "security"]
+maintainer: {name: "Descope", type: "company", url: "https://www.descope.com"}
+links: {official_site: "https://www.descope.com", documentation: "https://docs.descope.com/", repository: null, changelog: null, pricing: "https://www.descope.com/pricing", security_advisories: null}
+license:
+  spdx: null
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Hosted auth SaaS with free and paid plans; confirm current Descope pricing before budgeting."
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+platforms: ["cloud", "browser"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Descope is a managed SaaS; SDKs and plan-gated features change over time."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "unversioned"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You want passwordless/passkey auth UI and flows embedded in minutes without operating an identity server.", evidence_ids: ["ev-002"]}
+    - {statement: "Your app needs Descope flows/components across web/mobile with centralised session and MFA policy.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You require self-hosting or storing all user records in your own database under a self-hosted library.", evidence_ids: ["ev-002"]}
+    - {statement: "You expect very high MAU volume where hosted per-user SaaS billing becomes the dominant cost.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Descope removes auth-UI and flow operations, but user data and pricing remain governed by the vendor project and plan.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:clerk", relation: "alternative_to", status: "conditional", conditions: "Clerk is the alternative managed auth SaaS with drop-in components and per-MAU pricing.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "remote_api"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_access_to_descope_project", "api_secret"]
+  trust_notes: "Keep Descope project secrets server-side, verify session-token signatures on APIs, and scope management keys minimally."
+evidence:
+  - {id: "ev-001", claim: "Descope presents Descope on descope.com as its managed customer authentication platform.", source_url: "https://www.descope.com/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Descope documentation covers passwordless/passkey flows, components, session tokens, SSO, and SDK integration.", source_url: "https://docs.descope.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
+  - "Descope pricing, MAU limits, and plan-gated features were not verified in this revision; check descope.com/pricing."
+spec:
+  service_model: "saas_api"
+  self_hostable: false
+  api_styles: ["REST", "Webhooks"]
+  auth_methods: ["passwordless", "passkeys", "social_login", "enterprise_sso", "mfa"]
+  free_tier_limits: null
+  data_portability: "Users can be exported via APIs; hosted user directory and flows are vendor-managed."
+---
+
+# Descope
+
+## Overview
+Descope is a managed customer-authentication platform. It provides embeddable auth components and APIs for passwordless login, passkeys, social and enterprise SSO, MFA, and user management, so applications consume sessions/tokens instead of operating their own identity database.
+
+## When to use
+- You want passwordless/passkey auth UI and flows embedded in minutes without operating an identity server.
+- Your app needs Descope flows/components across web/mobile with centralised session and MFA policy.
+- See the fit evidence IDs in the frontmatter for the documented basis of these conditions.
+
+## When to avoid
+- You require self-hosting or storing all user records in your own database under a self-hosted library.
+- You expect very high MAU volume where hosted per-user SaaS billing becomes the dominant cost.
+
+## Installation and setup
+Create a Descope project, then install the SDK for your stack:
+
+```bash
+npm install @descope/react-sdk
+```
+
+## Configuration and usage
+```tsx
+import { Descope } from '@descope/react-sdk';
+
+export function LoginPage() {
+  return <Descope projectId="P<your-project-id>" />;
+}
+```
+
+## Limitations and trade-offs
+- Descope removes auth-UI and flow operations, but user data and pricing remain governed by the vendor project and plan.
+- User profiles live in Descope's hosted directory; joining them to application data means syncing IDs/events.
+- Plan-gated features and per-MAU pricing must be modelled before consumer-scale launch.
+
+## Security and trust
+- Keep Descope project secrets server-side, verify session-token signatures on APIs, and scope management keys minimally.
+- Never expose management secrets to browsers, verify Descope session tokens server-side, and restrict webhook/API keys by least privilege.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official documentation).
+
+## Version notes
+- Descope is a continuously updated SaaS with versioned SDKs; pin SDK versions and follow Descope changelogs.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Descope presents Descope on descope.com as its managed customer authentication platform. | https://www.descope.com/ | 2026-12-11 |
+| `ev-002` | Official Descope documentation covers passwordless/passkey flows, components, session tokens, SSO, and SDK integration. | https://docs.descope.com/ | 2026-12-11 |
+
+**Unknowns:** Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision. Descope pricing, MAU limits, and plan-gated features were not verified in this revision; check descope.com/pricing.

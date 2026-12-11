@@ -1,0 +1,123 @@
+---
+schema_version: "2.0.0"
+id: tech:questdb
+record_revision: 1
+kind: database_engine
+name: "QuestDB"
+summary: "High-performance time-series database using a columnar engine and SQL with fast ingestion, designed for high-throughput analytical workloads."
+primary_category: data-systems
+subcategory: nosql-databases
+tags: ["analytics", "sql", "open-source", "self-hosted", "metrics"]
+maintainer:
+  name: "QuestDB"
+  type: company
+  url: "https://questdb.com"
+external_ids:
+  github_repo: questdb/questdb
+links:
+  official_site: "https://questdb.com"
+  documentation: "https://questdb.com/docs/"
+  repository: "https://github.com/questdb/questdb"
+license:
+  spdx: "Apache-2.0"
+  status: verified
+  evidence_ids: ["ev-001"]
+pricing:
+  model: freemium
+  summary: "QuestDB Open Source is Apache-2.0; QuestDB Cloud and Enterprise offerings are commercially licensed."
+  status: verified
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["SQL", "Java"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need fast time-series ingestion and SQL analytics over large timestamped datasets.", evidence_ids: ["ev-002"]}
+    - {statement: "You want PostgreSQL-wire compatible SQL access for dashboards and analysis tools.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your workload needs full ACID OLTP transactions or a general-purpose operational database.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "QuestDB is optimized for append-heavy time-series data, not arbitrary OLTP update patterns.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both are high-performance columnar engines; QuestDB focuses on time-series ingestion and SQL.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:duckdb, relation: alternative_to, status: conditional, conditions: "DuckDB is embedded OLAP, while QuestDB is a server-oriented time-series engine for continuous ingestion.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Restrict PostgreSQL-wire and HTTP ports to trusted networks; use authentication where exposed beyond localhost."
+lock_in:
+  level: low
+  notes: "Apache-2.0 core with SQL access keeps exit costs low; enterprise cluster features differ."
+evidence:
+  - {id: ev-001, claim: "QuestDB LICENSE.txt on GitHub is the Apache License 2.0 text, and QuestDB terms state open source is Apache-2.0.", source_url: "https://github.com/questdb/questdb/blob/master/LICENSE.txt", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official QuestDB documentation describes its columnar time-series engine, SQL, and ingestion protocols.", source_url: "https://questdb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "QuestDB Cloud and Enterprise pricing and feature boundaries were not verified in this record."
+spec:
+  data_model: "time_series_columnar"
+  query_languages: ["SQL", "InfluxDB Line Protocol"]
+  acid_support: false
+  deployment_modes: ["self_hosted", "managed"]
+  wire_protocol: "PostgreSQL wire and HTTP"
+---
+
+# QuestDB
+
+## Overview
+QuestDB is an open-source time-series database built on a columnar storage engine with SQL as its primary interface. It focuses on fast ingestion and analytical queries over timestamped data.
+
+## When to use
+- You need fast time-series ingestion and SQL analytics over large timestamped datasets.
+- You want PostgreSQL-wire compatible SQL access for dashboards and analysis tools.
+
+## When to avoid
+- Your workload needs full ACID OLTP transactions or a general-purpose operational database.
+
+## Installation and setup
+```bash
+docker run -p 9000:9000 -p 8812:8812 questdb/questdb
+```
+
+## Configuration and usage
+```sql
+CREATE TABLE trades (
+  symbol SYMBOL,
+  price DOUBLE,
+  ts TIMESTAMP
+ ) TIMESTAMP(ts);
+INSERT INTO trades VALUES ('ACME', 42.5, '2026-01-01T00:00:00Z');
+```
+
+## Limitations and trade-offs
+- QuestDB is optimized for append-heavy time-series data, not arbitrary OLTP update patterns.
+- Cluster and enterprise features differ from the open-source edition; verify topology needs.
+
+## Security and trust
+- Restrict PostgreSQL-wire and HTTP ports to trusted networks; use authentication where exposed beyond localhost.
+- Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Apache-2.0 license text | Official source | 2026-12-11 |
+| `ev-002` | Official docs | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. QuestDB Cloud and Enterprise pricing and feature boundaries were not verified in this record.

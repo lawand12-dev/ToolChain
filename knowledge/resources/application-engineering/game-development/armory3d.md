@@ -1,0 +1,117 @@
+---
+schema_version: "2.0.0"
+id: "tech:armory3d"
+record_revision: 1
+kind: "developer_tool"
+name: "Armory3D"
+aliases: []
+summary: "Open-source 3D game engine that builds games from Blender scenes, exporting to Krom, HTML5, native desktop, and mobile targets with an immediate Blender-first workflow."
+primary_category: "application-engineering"
+subcategory: "game-development"
+tags: ["open-source", "desktop", "cross-platform"]
+maintainer: {name: "Armory3D contributors", type: "community", url: "https://armory3d.org"}
+external_ids: {github_repo: "armory3d/armory"}
+links: {official_site: "https://armory3d.org", documentation: "https://armory3d.org/manual/", repository: "https://github.com/armory3d/armory", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "MIT-licensed open-source engine in the armory3d/armory repository."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows"]
+languages: ["Haxe"]
+software_status:
+  state: "maintenance"
+  replaced_by: null
+  note: "Armory3D is in maintenance: the legacy repository was split out and releases are infrequent, so check activity before committing a project."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You author scenes in Blender and want Armory exports to Krom, HTML5, or native targets.", evidence_ids: ["ev-002"]}
+    - {statement: "You maintain an existing Armory project built around Blender scenes.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You are starting a large commercial game; Unity/Godot ecosystems are deeper.", evidence_ids: ["ev-002"]}
+    - {statement: "You need frequent engine releases; Armory upstream is in maintenance.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Armory3D keeps work inside Blender with tiny exports, traded against a maintenance-mode engine and smaller tooling.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:unity", relation: "alternative_to", status: "conditional", conditions: "Unity is a full commercial engine and editor; Armory3D builds games from Blender scenes.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot ships its own editor and node system; Armory3D reuses Blender as the editor.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["persistent_storage"]
+  trust_notes: "Armory3D builds run locally from Blender scenes: treat .blend files and imported assets as trusted content, and pin SDK and Blender versions together."
+evidence:
+  - {id: "ev-001", claim: "The armory3d/armory repository distributes Armory3D under the MIT License.", source_url: "https://github.com/armory3d/armory", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "The official Armory3D site presents an open-source 3D engine focused on portability and Blender integration.", source_url: "https://armory3d.org/engine/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable Armory3D version was not verified in this revision; check official Armory3D releases."
+  - "Exact latest stable Armory3D SDK release was not verified in this revision; check armory3d.org downloads."
+spec:
+  interface: "gui"
+  install_methods: ["Download the Armory3D SDK zip from armory3d.org", "Install the Armory Blender addon from the SDK"]
+  primary_workflows: ["Author scenes and logic in Blender", "Build Krom, HTML5, and native targets", "Iterate with immediate playback"]
+  config_files: ["*.blend scenes", "Armory addon preferences"]
+  ci_integration: false
+  offline_capable: true
+  lsp_or_ide_support: false
+---
+# Armory3D
+## Overview
+Armory3D is a 3D game engine built around Blender.
+Scenes, materials, and logic live in `.blend` files.
+The addon exports to Krom, HTML5, and native targets.
+Game logic uses nodes and Haxe scripting.
+Upstream is in maintenance with infrequent releases.
+## When to use
+- You author scenes in Blender and want Armory exports to Krom, HTML5, or native targets.
+- You maintain an existing Armory project built around Blender scenes.
+- See the fit evidence IDs in the frontmatter for the documented basis.
+## When to avoid
+- You are starting a large commercial game; Unity/Godot ecosystems are deeper.
+- You need frequent engine releases; Armory upstream is in maintenance.
+## Installation and setup
+Download the SDK, then enable the addon inside Blender:
+```bash
+unzip armory3d-sdk.zip -d ~/armory3d
+# Blender: Edit > Preferences > Add-ons > Install armory.py from the SDK
+```
+## Configuration and usage
+In Blender, set the render engine to Armory and press play:
+```text
+Render Engine: Armory3D
+Scene > Armory > Build & Play (Krom)
+Export targets: Windows / Linux / macOS / HTML5 / Android
+```
+Your Blender scene becomes the playable game definition.
+## Limitations and trade-offs
+- Maintenance-mode upstream; check releases before committing.
+- Blender version compatibility gates the addon.
+- No dedicated game editor beyond Blender.
+- Asset pipeline depth trails Unity and Godot.
+## Security and trust
+- Armory3D builds run locally from Blender scenes: treat .blend files and imported assets as trusted content, and pin SDK and Blender versions together.
+- License and pricing claims are evidenced by ev-001; product claims by ev-002.
+## Version notes
+- Pin the Armory SDK with a supported Blender version.
+- Re-test exports per target after Blender upgrades.
+- Exact latest-stable versions are not pinned where unverified; see Unknowns.
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | The armory3d/armory repository distributes Armory3D under the MIT License. | https://github.com/armory3d/armory | 2026-12-11 |
+| `ev-002` | The official Armory3D site presents an open-source 3D engine focused on portability and Blender integration. | https://armory3d.org/engine/ | 2026-12-11 |
+**Unknowns:** Exact latest stable Armory3D version was not verified in this revision; check official Armory3D releases. Exact latest stable Armory3D SDK release was not verified in this revision; check armory3d.org downloads.

@@ -1,0 +1,106 @@
+---
+schema_version: "2.0.0"
+id: "tech:chocolatey"
+record_revision: 1
+kind: "runtime_toolchain"
+name: "Chocolatey"
+aliases: ["Choco"]
+summary: "Windows package manager automating software installation and upgrades through NuGet-based packages and PowerShell scripts."
+primary_category: "foundations"
+subcategory: "package-managers"
+tags: [package-manager, cli-first, terminal, desktop]
+maintainer: {"name": "Chocolatey Software", "type": "company", "url": "https://chocolatey.org/"}
+external_ids: {"github_repo": "chocolatey/choco"}
+links:
+  official_site: "https://chocolatey.org/"
+  documentation: "https://docs.chocolatey.org/en-us/"
+  repository: "https://github.com/chocolatey/choco"
+  changelog: "https://github.com/chocolatey/choco/releases"
+  pricing: null
+  security_advisories: null
+license: {"spdx": "Apache-2.0", "status": "verified", "evidence_ids": ["ev-001"]}
+pricing: {"model": "freemium", "summary": "Open-source Apache-2.0 CLI is free; Chocolatey for Business licensed extensions are paid.", "status": "verified", "evidence_ids": ["ev-002"]}
+platforms: [windows]
+languages: ["PowerShell"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Core CLI is open source Apache-2.0; licensed extensions add business features on top."
+verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+fit:
+  use_when:
+    - statement: "You provision Windows developer machines or servers installing software by script from the community repository."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "You need app-level or per-user installs only; winget or MSIX handles end-user Windows apps more natively."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Deep Windows automation via package scripts versus admin rights, script trust, and a paid tier for fleet features."
+      evidence_ids: ["ev-002"]
+relationships:
+  - {"target_id": "tech:nuget", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Chocolatey packages are built on NuGet infrastructure and package format.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:homebrew", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Homebrew manages user-space packages on macOS/Linux; Chocolatey manages Windows system software.", "status": "verified", "evidence_ids": ["ev-002"]}
+security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Package install scripts run elevated; review chocolateyinstall.ps1 scripts and pin versions before provisioning machines."}
+evidence:
+  - {"id": "ev-001", "claim": "The chocolatey/choco repository LICENSE states the Chocolatey CLI is distributed under the Apache License 2.0.", "source_url": "https://github.com/chocolatey/choco", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
+  - {"id": "ev-002", "claim": "Chocolatey documentation describes Chocolatey for Windows software management, the CLI, community repository, and licensed-extension offerings.", "source_url": "https://docs.chocolatey.org/en-us/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+unknowns:
+  - "The exact latest stable Chocolatey CLI minor was not recorded; check docs.chocolatey.org before scripting output."
+  - "Which features require the licensed Chocolatey for Business tier was not recorded."
+spec:
+  role: "package_manager"
+  target_languages: ["Windows software packages"]
+  install_methods: ["install_script", "msi_package"]
+  supported_specs: ["NuGet package format", "Chocolatey community repository"]
+  native_targets: ["windows-x64"]
+---
+
+# Chocolatey
+
+## Overview
+Chocolatey is the package manager for Windows: the `choco` CLI installs, upgrades, and removes software from the community repository, where each package wraps an installer with PowerShell automation. It underpins developer-machine provisioning scripts and server baselines, and the open-source CLI is extended by licensed Chocolatey for Business features such as central management. Packages typically require an elevated shell.
+
+## When to use
+- You provision Windows developer machines or servers installing software by script from the community repository.
+- Scripted Windows workstation/server provisioning and developer toolchain installation in enterprises.
+
+## When to avoid
+- You need app-level or per-user installs only; winget or MSIX handles end-user Windows apps more natively.
+- End-user app distribution (MSIX/winget) or per-user portable tools (Scoop) where elevation is unwanted.
+
+## Installation and setup
+Install from an elevated PowerShell using the official install script:
+```bash
+Set-ExecutionPolicy Bypass -Scope Process -Force
+iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+choco --version
+```
+
+## Configuration and usage
+Install a package non-interactively from an elevated shell:
+```powershell
+choco install -y git
+choco upgrade git -y
+```
+
+## Limitations and trade-offs
+- Package scripts run elevated installers; a malicious or sloppy package is a machine compromise.
+- Community repository moderation is lighter than vendor stores; pin versions for reproducibility.
+- Deep Windows automation via package scripts versus admin rights, script trust, and a paid tier for fleet features.
+
+## Security and trust
+- Review package scripts (chocolateyinstall.ps1) before first use on a machine.
+- Pin exact versions in provisioning scripts and prefer internal mirrors for fleets.
+
+## Version notes
+- The CLI follows semantic versioning; exact latest minor was not recorded.
+- Output formats and extension features differ between open-source and licensed editions.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | The chocolatey/choco repository LICENSE states the Chocolatey CLI is distributed under the Apache License 2.0. | github.com/chocolatey/choco | 2026-12-11 |
+| `ev-002` | Chocolatey documentation describes Chocolatey for Windows software management, the CLI, community repository, and licensed-extension offerings. | docs.chocolatey.org/en-us/ | 2026-12-11 |
+
+**Unknowns:** The exact latest stable Chocolatey CLI minor was not recorded; check docs.chocolatey.org before scripting output. Which features require the licensed Chocolatey for Business tier was not recorded.

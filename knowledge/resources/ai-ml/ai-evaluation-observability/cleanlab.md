@@ -1,0 +1,132 @@
+---
+schema_version: "2.0.0"
+id: "tech:cleanlab"
+record_revision: 1
+kind: "library"
+name: "Cleanlab"
+aliases: ["cleanlab (Data-Centric AI)"]
+summary: "Apache-2.0 Python library for data-centric AI: finding label errors, outliers, and duplicates to improve datasets/models."
+primary_category: "ai-ml"
+subcategory: "ai-evaluation-observability"
+tags: ["open-source", "python", "evaluation", "analytics"]
+maintainer:
+  name: "Cleanlab"
+  type: "company"
+  url: "https://www.cleanlab.ai"
+external_ids:
+  github_repo: "cleanlab/cleanlab"
+  pypi_package: "cleanlab"
+  purl: "pkg:pypi/cleanlab"
+links:
+  official_site: "https://www.cleanlab.ai"
+  documentation: "https://docs.cleanlab.ai"
+  repository: "https://github.com/cleanlab/cleanlab"
+  changelog: "https://github.com/cleanlab/cleanlab/releases"
+  pricing: null
+  security_advisories: null
+license:
+  spdx: "Apache-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002"]
+pricing:
+  model: "open_source_free"
+  summary: "Apache-2.0 open-source library free to run locally; Cleanlab hosted platform offerings are separate."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["Python"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Data-centric AI toolkit (confident learning, dataset health) for classification data quality before training."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {"statement": "You suspect label errors/outliers in training data and want confident-learning diagnostics.", "evidence_ids": ["ev-001", "ev-002"]}
+    - {"statement": "You want dataset-health reports (issues, duplicates, near-duplicates) before model training.", "evidence_ids": ["ev-001", "ev-002"]}
+  avoid_when:
+    - {"statement": "You need post-deployment drift monitoring; Evidently/NannyML target production data instead.", "evidence_ids": ["ev-001", "ev-002"]}
+    - {"statement": "You only evaluate LLM prompts; use an LLM-evaluation platform rather than label-error tooling.", "evidence_ids": ["ev-001", "ev-002"]}
+  tradeoffs:
+    - {"statement": "Dataset-quality diagnostics trade against needing out-of-sample predictions and human review of flagged rows.", "evidence_ids": ["ev-001", "ev-002"]}
+relationships:
+  - {"target_id": "tech:evidently", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Pre-training data-quality alternative to post-deployment monitoring reports.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Cleanlab consumes scikit-learn-style predicted probabilities for confident learning.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "PyPI"
+  openssf_scorecard: null
+  permissions_required: ["filesystem_read_write", "network_outbound"]
+  trust_notes: "Treat datasets as sensitive local inputs, review flagged-row exports before sharing, and pin cleanlab with your ML stack."
+evidence:
+  - {"id": "ev-001", "claim": "The cleanlab/cleanlab repository is Apache-2.0 licensed and presents Cleanlab for data-centric AI.", "source_url": "https://github.com/cleanlab/cleanlab", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-002", "claim": "Cleanlab documentation covers finding label errors and assessing dataset health.", "source_url": "https://docs.cleanlab.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+unknowns:
+  - "Issue-detection APIs and supported task types evolve across majors; pin cleanlab and snapshot expected issue formats."
+  - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "cleanlab"
+  install_command: "pip install cleanlab"
+  module_formats: ["python", "wheel"]
+  runtime_requirements: "Python with scikit-learn-class dependencies from the wheel; pin with your ML stack"
+  tree_shakeable: false
+  typescript_types: "none"
+  zero_dependencies: false
+---
+
+# Cleanlab
+
+## Overview
+Cleanlab is an Apache-2.0 Python library for data-centric AI: it finds likely label errors, outliers, and duplicates in classification datasets (confident learning) and reports dataset-health issues before training. Teams feed in labels plus out-of-sample predicted probabilities, review the flagged rows, and fix data rather than blindly tuning models.
+
+## When to use
+- You suspect label errors/outliers in training data and want confident-learning diagnostics.
+- You want dataset-health reports (issues, duplicates, near-duplicates) before model training.
+
+## When to avoid
+- You need post-deployment drift monitoring; Evidently/NannyML target production data instead.
+- You only evaluate LLM prompts; use an LLM-evaluation platform rather than label-error tooling.
+
+## Installation and setup
+Install the PyPI wheel:
+```bash
+pip install cleanlab
+```
+
+## Configuration and usage
+Find likely label errors from cross-validated predicted probabilities:
+```python
+import numpy as np
+from cleanlab.dataset import identify_label_issues
+
+issues = identify_label_issues(labels=np.array(y), pred_probs=np.array(p))
+print(issues.head())
+```
+
+## Limitations and trade-offs
+- Diagnostics are only as good as the out-of-sample predictions; weak models flag the wrong rows.
+- Flagged issues still need human judgement — auto-deleting them can remove hard-but-valid examples.
+
+## Security and trust
+- Datasets stay local with the library; review any issue exports before sharing them outside your boundary.
+- Pin cleanlab and treat labels/features from production systems as sensitive inputs.
+
+## Version notes
+- Releases are versioned on GitHub/PyPI; pin cleanlab with scikit-learn/numpy and re-baseline issue expectations.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Cleanlab repository | https://github.com/cleanlab/cleanlab | 2026-12-11 |
+| `ev-002` | Cleanlab documentation | https://docs.cleanlab.ai | 2026-12-11 |
+
+**Unknowns:** Issue-detection APIs and supported task types evolve across majors; pin cleanlab and snapshot expected issue formats. Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time.

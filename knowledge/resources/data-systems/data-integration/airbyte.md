@@ -1,0 +1,123 @@
+---
+schema_version: "2.0.0"
+id: tech:airbyte
+record_revision: 1
+kind: developer_tool
+name: "Airbyte"
+summary: "Open-core ELT platform that replicates data from APIs, databases, and files into warehouses and lakes with managed or self-hosted connectors."
+primary_category: data-systems
+subcategory: data-integration
+tags: ["self-hosted", "containers", "analytics", "api-first", "extensible"]
+maintainer:
+  name: "Airbyte"
+  type: company
+  url: "https://airbyte.com"
+external_ids:
+  github_repo: airbytehq/airbyte
+links:
+  official_site: "https://airbyte.com"
+  documentation: "https://docs.airbyte.com"
+  repository: "https://github.com/airbytehq/airbyte"
+license:
+  spdx: null
+  status: unknown
+  evidence_ids: ["ev-001"]
+pricing:
+  model: freemium
+  summary: "Self-hosted open-core deployment and hosted Cloud plans are offered separately; pricing and license boundaries were not verified in this record."
+  status: unknown
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["Python", "Java"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: partially_verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need many API, database, and file connectors replicated into a warehouse without building each pipeline by hand.", evidence_ids: ["ev-002"]}
+    - {statement: "Your team wants control over deployment, including self-hosted extraction close to private sources.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your main need is warehouse transformation modelling rather than source-to-destination replication.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Airbyte loads raw replicated data; transformation, modelling, and data-quality logic remain downstream concerns such as dbt.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:dbt, relation: works_with, status: conditional, conditions: "Airbyte loads raw tables into a warehouse or lake; dbt models can transform those tables downstream.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "PostgreSQL can act as a source or destination through Airbyte connectors.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:snowflake, relation: works_with, status: conditional, conditions: "Snowflake can act as a destination warehouse for Airbyte replication connections.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "database_credentials", "persistent_storage"]
+  trust_notes: "Connectors run with source and destination credentials; scope each connection narrowly, keep secrets in a vault, and restrict network egress from workers."
+lock_in:
+  level: medium
+  notes: "Destination tables are warehouse-native, but connector configurations and sync semantics are Airbyte-specific."
+evidence:
+  - {id: ev-001, claim: "Airbyte GitHub repository root LICENSE file is the Elastic License 2.0 text; component terms vary and were not fully verified.", source_url: "https://github.com/airbytehq/airbyte", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Airbyte documentation describes connector-based ELT replication between sources and destinations.", source_url: "https://docs.airbyte.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Airbyte edition license boundaries and Cloud pricing were not verified in this record."
+  - "Current connector inventory and per-connector capability boundaries were not verified in this record."
+spec:
+  interface: "browser"
+  install_methods: ["Docker", "Kubernetes", "Airbyte Cloud"]
+  primary_workflows: ["Configure source and destination connectors", "Run and monitor replication connections", "Sync data into warehouses and lakes"]
+  ci_integration: true
+---
+
+# Airbyte
+
+## Overview
+Airbyte is an ELT platform for replicating data from APIs, databases, files, and SaaS sources into warehouses and lakes. Connections define a source, a destination, sync mode, and schedule, and Airbyte handles extraction, normalization options, and loading.
+
+## When to use
+- You need many API, database, and file connectors replicated into a warehouse without building each pipeline by hand.
+- Your team wants control over deployment, including self-hosted extraction close to private sources.
+
+## When to avoid
+- Your main need is warehouse transformation modelling rather than source-to-destination replication.
+
+## Installation and setup
+Deploy self-hosted Airbyte with the official local installer, or use Airbyte Cloud for a hosted deployment:
+```bash
+abctl local install
+```
+
+## Configuration and usage
+A connection pairs one source connector with one destination connector and a sync schedule. Raw tables land in the destination first; downstream SQL or dbt models build curated tables on top:
+```sql
+select * from raw_airbyte.orders limit 10;
+```
+
+## Limitations and trade-offs
+- Airbyte loads raw replicated data; transformation, modelling, and data-quality logic remain downstream concerns such as dbt.
+- Connector behavior varies by source; field coverage, incremental keys, and API limits differ and must be checked per connector.
+- Self-hosting adds operational surface: workers, queues, metadata storage, and upgrades.
+
+## Security and trust
+- Connectors run with source and destination credentials; scope each connection narrowly, keep secrets in a vault, and restrict network egress from workers.
+- Review connector versions like production code and monitor extraction_logs for credential or schema errors.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+- Check edition license terms per component before redistribution or hosted-service use.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository | Official source | 2026-12-11 |
+| `ev-002` | Official docs | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Airbyte edition license boundaries and Cloud pricing were not verified in this record. Current connector inventory and per-connector capability boundaries were not verified in this record.

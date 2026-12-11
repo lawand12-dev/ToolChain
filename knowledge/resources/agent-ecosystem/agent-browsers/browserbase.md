@@ -1,0 +1,165 @@
+---
+schema_version: "2.0.0"
+id: tech:browserbase
+record_revision: 1
+kind: cloud_service
+name: Browserbase
+aliases: []
+summary: Managed cloud browser platform for AI agents and automation, providing hosted Chromium sessions with debugging and session tooling over an API.
+primary_category: agent-ecosystem
+subcategory: agent-browsers
+tags:
+- managed-saas
+- browser-automation
+- api-first
+- typescript
+- python
+maintainer:
+  name: Browserbase
+  type: company
+  url: https://www.browserbase.com
+external_ids: {}
+links:
+  official_site: https://www.browserbase.com
+  documentation: https://docs.browserbase.com
+  repository: null
+  changelog: null
+  pricing: null
+  security_advisories: null
+license:
+  spdx: null
+  status: unknown
+  evidence_ids:
+  - ev-001
+pricing:
+  model: unknown
+  summary: null
+  status: unknown
+platforms:
+- cloud
+languages:
+- TypeScript
+- Python
+software_status:
+  state: active
+  replaced_by: null
+  note: Hosted cloud browser service; exact pricing, plans, and session limits were not pinned here.
+verification:
+  status: partially_verified
+  last_verified_at: '2026-12-11'
+  review_interval_days: 180
+versions:
+  scheme: unversioned
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+  - statement: Your agents need scalable hosted Chromium sessions without operating a browser fleet or proxy infrastructure yourself.
+    evidence_ids:
+    - ev-002
+  - statement: You need hosted session features such as live view, replay, or debugging tooling around agent browser runs.
+    evidence_ids:
+    - ev-002
+  avoid_when:
+  - statement: Browsing must stay entirely on infrastructure you operate, for example inside a restricted VPC or offline environment.
+    evidence_ids:
+    - ev-002
+  - statement: Your workload is a single local browser and hosting, session minimums, or per-minute pricing would dominate cost.
+    evidence_ids:
+    - ev-002
+  tradeoffs:
+  - statement: Cloud browser pricing, concurrency limits, and regions are vendor-controlled and were not pinned here.
+    evidence_ids:
+    - ev-002
+relationships:
+- target_id: tech:codesandbox-sdk
+  relation: alternative_to
+  source_version_range: null
+  target_version_range: null
+  conditions: Both are managed infrastructure for agents; Browserbase hosts browsers, CodeSandbox SDK hosts cloud development sandboxes.
+  status: conditional
+  evidence_ids:
+  - ev-002
+security:
+  execution_model: remote_api
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required:
+  - browserbase_api_key
+  - outbound_https
+  trust_notes: Hosted sessions can observe pages and form data; use scoped project keys, short session lifetimes, and avoid entering production secrets.
+evidence:
+- id: ev-001
+  claim: Official Browserbase site describes a cloud platform for running hosted browsers for AI agents and automation.
+  source_url: https://www.browserbase.com
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
+- id: ev-002
+  claim: Official Browserbase documentation describes creating and controlling browser sessions through its API and SDKs.
+  source_url: https://docs.browserbase.com
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-11'
+unknowns:
+- Exact Browserbase pricing, plan limits, concurrency, and regions were not pinned here.
+- Service license terms for the hosted offering were not verified from a LICENSE file; recorded as unknown.
+spec:
+  service_model: saas_api
+  self_hostable: false
+  api_styles:
+  - rest_http
+  - sdk
+  auth_methods:
+  - api_key
+  regions_summary: null
+  compliance_certifications: []
+  sla_uptime: null
+  free_tier_limits: null
+  data_portability: null
+---
+
+# Browserbase
+
+## Overview
+Browserbase is a managed cloud browser platform built for AI agents and automation. It provides hosted Chromium sessions through an API and SDKs, so agent frameworks can rent browsers on demand instead of running and babysitting a fleet of headless Chrome instances.
+
+## When to use
+- Your agents need scalable hosted Chromium sessions without operating a browser fleet or proxy infrastructure yourself.
+- You need hosted session features such as live view, replay, or debugging tooling around agent browser runs.
+
+## When to avoid
+- Browsing must stay entirely on infrastructure you operate, for example inside a restricted VPC or offline environment.
+- Your workload is a single local browser and hosting, session minimums, or per-minute pricing would dominate cost.
+
+## Installation and setup
+No local server to run: install an official SDK or call the REST API with a Browserbase API key from environment config.
+
+```bash
+npm install @browserbasehq/sdk
+```
+
+## Configuration and usage
+Create a session through the API or SDK, connect your automation client (for example Playwright or Stagehand) to the returned session endpoint, and close the session when the task finishes:
+
+```text
+BROWSERBASE_API_KEY is set in the environment, never committed to the repository
+```
+
+## Limitations and trade-offs
+- Vendor-hosted service: pricing, session limits, and regions were not pinned here, and self-hosting is not claimed.
+
+## Security and trust
+- Hosted sessions can observe pages and form data; use scoped project keys, short session lifetimes, and avoid entering production secrets.
+
+## Version notes
+Recorded with `latest_stable: null`: no exact stable version was pinned during verification, so none is invented. Check the official package/repository releases before budgeting an upgrade.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Official Browserbase site describes a cloud platform for running hosted browse | Official primary source | 2026-12-11 |
+| `ev-002` | Official Browserbase documentation describes creating and controlling browser s | Official docs/site | 2026-12-11 |
+
+**Unknowns:** Exact Browserbase pricing, plan limits, concurrency, and regions were not pinned here.

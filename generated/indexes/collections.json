@@ -1,6 +1,143 @@
 [
   {
     "schema_version": "1.0.0",
+    "slug": "agent-browser-fleet-stack",
+    "title": "Agent Browser Fleet Stack",
+    "collection_type": "use_case",
+    "summary": "Cloud browser infrastructure for agents: Browserbase, Anchor, Hyperbrowser, and Steel for fleets, Stagehand and browser-use for actuation, Skyvern for workflow automation.",
+    "problem_statement": "Agents that drive local headless browsers break on bot defenses, leak session state between tasks, and cannot scale; production web automation needs managed browser fleets and structured actuation.",
+    "architecture_notes": "Run browsers in cloud fleets (Browserbase, Anchor Browser, Hyperbrowser, or self-hosted Steel) with per-task isolated sessions and proxy controls; actuate with Stagehand or browser-use structured primitives; deploy repeatable workflow automations with Skyvern where the flow is stable.",
+    "setup_order": [
+      "Choose managed fleet vs self-hosted Steel by compliance and concurrency needs.",
+      "Actuate through Stagehand or browser-use; reserve raw Playwright for deterministic scripts.",
+      "Isolate sessions per task and tenant; destroy browser state after each run.",
+      "Add human approval gates before irreversible actions and budget browser minutes per task."
+    ],
+    "tradeoffs": [
+      "Managed fleets cost per session-minute but remove fingerprinting, proxy, and scaling work.",
+      "Vision-capable fallbacks (Skyvern) handle structureless pages at higher cost and lower determinism."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:browserbase",
+        "role": "Managed cloud browser infrastructure for agent fleets."
+      },
+      {
+        "id": "tech:anchor-browser",
+        "role": "Cloud browser platform designed for AI agent sessions."
+      },
+      {
+        "id": "tech:hyperbrowser",
+        "role": "Cloud browser API with stealth and captcha handling features."
+      },
+      {
+        "id": "tech:steel-browser",
+        "role": "Open-source browser API to self-host agent browser fleets."
+      },
+      {
+        "id": "tech:stagehand",
+        "role": "Structured act/extract/observe primitives over Playwright."
+      },
+      {
+        "id": "tech:browser-use",
+        "role": "Python browser-agent framework for LLM-driven web tasks."
+      },
+      {
+        "id": "tech:skyvern",
+        "role": "Workflow automation that combines LLM planning with browser execution."
+      },
+      {
+        "id": "tech:playwright",
+        "role": "Deterministic browser automation layer under agent frameworks."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:browserbase",
+        "role": "Managed cloud browser infrastructure for agent fleets.",
+        "name": "Browserbase",
+        "kind": "cloud_service",
+        "summary": "Managed cloud browser platform for AI agents and automation, providing hosted Chromium sessions with debugging and session tooling over an API.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/browserbase.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:anchor-browser",
+        "role": "Cloud browser platform designed for AI agent sessions.",
+        "name": "Anchor Browser",
+        "kind": "cloud_service",
+        "summary": "Cloud browser infrastructure for AI agents that provides hosted browser sessions with automation-ready controls for web tasks.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/anchor-browser.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:hyperbrowser",
+        "role": "Cloud browser API with stealth and captcha handling features.",
+        "name": "Hyperbrowser",
+        "kind": "cloud_service",
+        "summary": "Cloud browser API for AI agents providing managed browser sessions, scraping and automation endpoints without self-hosted browser fleets.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/hyperbrowser.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:steel-browser",
+        "role": "Open-source browser API to self-host agent browser fleets.",
+        "name": "Steel",
+        "kind": "developer_tool",
+        "summary": "Open-source browser API that provides session-based Chromium browsers for AI agents, compatible with Playwright and Puppeteer clients over CDP.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/steel-browser.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stagehand",
+        "role": "Structured act/extract/observe primitives over Playwright.",
+        "name": "Stagehand",
+        "kind": "library",
+        "summary": "TypeScript browser-automation library from Browserbase that lets LLM agents act on and extract structured data from web pages using natural-language actions.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/stagehand.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:browser-use",
+        "role": "Python browser-agent framework for LLM-driven web tasks.",
+        "name": "browser-use",
+        "kind": "library",
+        "summary": "Python library that gives LLM agents a browser to navigate websites, click elements, and fill forms from a natural-language goal.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/browser-use.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:skyvern",
+        "role": "Workflow automation that combines LLM planning with browser execution.",
+        "name": "Skyvern",
+        "kind": "developer_tool",
+        "summary": "Open-source AI browser-automation platform that runs LLM and vision workflows for web tasks such as form filling, extraction, and site navigation.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/skyvern.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:playwright",
+        "role": "Deterministic browser automation layer under agent frameworks.",
+        "name": "Playwright",
+        "kind": "framework",
+        "summary": "Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer.",
+        "path": "knowledge/resources/quality-security/browser-e2e-testing/playwright.md",
+        "icon_url": "https://media.brand.dev/928b4f64-c8a2-4f9b-90d6-61852bdd9998.png",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "agent-context-and-skills-kit",
     "title": "Coding Agent Context, Documentation & Skills Kit",
     "collection_type": "use_case",
@@ -484,6 +621,158 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "authorized-pentest-lab-stack",
+    "title": "Authorized Pentest Lab Stack",
+    "collection_type": "use_case",
+    "summary": "Authorized security testing toolkit: Nmap discovery, Nuclei and ZAP/Nikto checks, sqlmap exploitation in staging, Burp Suite web testing, ffuf fuzzing, and Prowler cloud posture.",
+    "problem_statement": "Ad-hoc scanner runs produce duplicate noise and occasional outages; a disciplined lab stack with scoped authorization, staging-first exploitation, and reproducible evidence makes findings actionable.",
+    "architecture_notes": "Enumerate with Nmap, template-scan with Nuclei and Nikto, intercept and proxy with Burp Suite or ZAP for web apps, fuzz parameters with ffuf, exploit SQLi only in staging with sqlmap, exercise adversary emulation with Metasploit in the lab, and continuously check cloud posture with Prowler.",
+    "setup_order": [
+      "Record written authorization, scope, window, and rate limits before any active scan.",
+      "Discover with Nmap and template-scan with Nuclei/ZAP baseline in staging first.",
+      "Proxy web flows through Burp Suite; fuzz parameters with ffuf wordlists you own.",
+      "Run sqlmap and Metasploit modules only against lab/staging targets with approval.",
+      "Feed cloud findings from Prowler into the same tracker with deduplication."
+    ],
+    "tradeoffs": [
+      "Intrusive tools (sqlmap, Metasploit) are lab-grade hazards in production; staging fidelity becomes the bottleneck.",
+      "Template scanners drift weekly; pin and update Nuclei templates deliberately."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:nmap",
+        "role": "Network discovery and service/version enumeration."
+      },
+      {
+        "id": "tech:nuclei",
+        "role": "Template-based vulnerability scanning across technologies."
+      },
+      {
+        "id": "tech:owasp-zap",
+        "role": "Web application proxy and automated security scanner."
+      },
+      {
+        "id": "tech:sqlmap",
+        "role": "SQL injection detection and exploitation in authorized staging targets."
+      },
+      {
+        "id": "tech:metasploit",
+        "role": "Exploit framework for authorized lab adversary emulation."
+      },
+      {
+        "id": "tech:ffuf",
+        "role": "Fast web fuzzer for parameters, vhosts, and content discovery."
+      },
+      {
+        "id": "tech:burp",
+        "role": "Manual web application testing proxy and suite."
+      },
+      {
+        "id": "tech:nikto",
+        "role": "Web server misconfiguration and known-vulnerability scanner."
+      },
+      {
+        "id": "tech:prowler",
+        "role": "Cloud security posture checks for AWS, Azure, and GCP accounts."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:nmap",
+        "role": "Network discovery and service/version enumeration.",
+        "name": "Nmap",
+        "kind": "developer_tool",
+        "summary": "Nmap is a network discovery and security auditing tool that maps hosts and services and probes them for open ports, service banners, OS hints, and scripted checks.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/nmap.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:nuclei",
+        "role": "Template-based vulnerability scanning across technologies.",
+        "name": "Nuclei",
+        "kind": "developer_tool",
+        "summary": "MIT-licensed fast vulnerability scanner by ProjectDiscovery that probes applications, infrastructure, and cloud targets with a vast community template library over HTTP, DNS, and network protocols.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/nuclei.md",
+        "icon_url": "https://media.brand.dev/eea1f089-9e42-412e-9ed6-25adf175a7fd.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:owasp-zap",
+        "role": "Web application proxy and automated security scanner.",
+        "name": "OWASP ZAP",
+        "kind": "developer_tool",
+        "summary": "OWASP ZAP is a free, open-source web application security scanner (DAST) for finding vulnerabilities in running web apps via proxy, spidering, and active scans.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/owasp-zap.md",
+        "icon_url": "https://media.brand.dev/cd28cefb-cacb-4d36-9107-4b449ec874c2.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:sqlmap",
+        "role": "SQL injection detection and exploitation in authorized staging targets.",
+        "name": "sqlmap",
+        "kind": "developer_tool",
+        "summary": "sqlmap is an open-source automatic SQL injection tool that detects and exploits injection flaws in web applications and can extract database contents from vulnerable backends.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/sqlmap.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:metasploit",
+        "role": "Exploit framework for authorized lab adversary emulation.",
+        "name": "Metasploit Framework",
+        "kind": "developer_tool",
+        "summary": "Metasploit Framework is Rapid7's exploitation and post-exploitation framework providing msfconsole, exploit/auxiliary modules, payloads, and encoders for authorised penetration testing.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/metasploit.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ffuf",
+        "role": "Fast web fuzzer for parameters, vhosts, and content discovery.",
+        "name": "ffuf",
+        "kind": "developer_tool",
+        "summary": "ffuf is a fast Go web fuzzer that discovers content, directories, parameters, subdomains, and vulnerabilities by sending crafted HTTP requests and filtering responses.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/ffuf.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:burp",
+        "role": "Manual web application testing proxy and suite.",
+        "name": "Burp Suite",
+        "kind": "developer_tool",
+        "summary": "Burp Suite is PortSwigger's web application security testing platform combining an intercepting proxy with scanner, intruder, repeater, and collaborator tools for authorised assessments.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/burp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:nikto",
+        "role": "Web server misconfiguration and known-vulnerability scanner.",
+        "name": "Nikto",
+        "kind": "developer_tool",
+        "summary": "Nikto is an open-source web server scanner that checks for dangerous files, outdated software, server misconfigurations, and other security issues on web servers.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/nikto.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:prowler",
+        "role": "Cloud security posture checks for AWS, Azure, and GCP accounts.",
+        "name": "Prowler",
+        "kind": "developer_tool",
+        "summary": "Prowler is an open-source cloud security tool that audits AWS, Azure, GCP, and Kubernetes environments against CIS benchmarks and compliance frameworks.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/prowler.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "ci-quality-and-supply-chain-gate",
     "title": "CI Quality, E2E & Supply-Chain Security Gate",
     "collection_type": "use_case",
@@ -579,6 +868,2051 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "cloud-security-posture-stack",
+    "title": "Cloud Security Posture Stack",
+    "collection_type": "use_case",
+    "summary": "CNAPP platforms (Wiz, Orca Security, Aqua Security, Prisma Cloud) for agentless cloud visibility, complemented by Prowler posture checks and Trivy/Checkov scanning.",
+    "problem_statement": "Multi-cloud estates hide critical exposure paths across identities, workloads, and data; per-tool findings without graph context bury the reachable-risk signal.",
+    "architecture_notes": "CNAPPs ingest cloud control planes agentlessly (Wiz, Orca) or via workload protection (Aqua, Prisma Cloud) and correlate exposure with identity and data context. Prowler provides open-source benchmark checks; Trivy and Checkov gate images and IaC in CI.",
+    "setup_order": [
+      "Connect cloud accounts read-only to the primary CNAPP; scope by subscription/project.",
+      "Enable identity-graph and data-context correlation; tune external-exposure suppressions.",
+      "Run Prowler checks in CI for benchmark drift even with a CNAPP present.",
+      "Gate image and IaC changes with Trivy/Checkov before merge."
+    ],
+    "tradeoffs": [
+      "CNAPP agentless scans miss runtime behavior sensors catch; runtime-heavy stacks may need both.",
+      "Platform consolidation simplifies reporting but concentrates vendor risk and cost."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:wiz",
+        "role": "Agentless CNAPP correlating cloud, identity, workload, and data risk."
+      },
+      {
+        "id": "tech:orca-security",
+        "role": "Agentless CNAPP with deep cloud asset inventory."
+      },
+      {
+        "id": "tech:aqua-security",
+        "role": "Cloud-native application protection across build and runtime."
+      },
+      {
+        "id": "tech:prisma-cloud",
+        "role": "Palo Alto Networks cloud security platform (CWPP/CSPM lineage)."
+      },
+      {
+        "id": "tech:prowler",
+        "role": "Open-source multi-cloud security benchmark checks."
+      },
+      {
+        "id": "tech:trivy",
+        "role": "Image, filesystem, and IaC vulnerability scanning in CI."
+      },
+      {
+        "id": "tech:checkov",
+        "role": "IaC static analysis for cloud misconfigurations."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:wiz",
+        "role": "Agentless CNAPP correlating cloud, identity, workload, and data risk.",
+        "name": "Wiz",
+        "kind": "cloud_service",
+        "summary": "Wiz is a cloud-native application protection platform (CNAPP) that scans cloud, Kubernetes, code, and workload assets agentlessly and prioritises exploitable risk paths across multi-cloud estates.",
+        "path": "knowledge/resources/quality-security/cloud-security-platforms/wiz.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:orca-security",
+        "role": "Agentless CNAPP with deep cloud asset inventory.",
+        "name": "Orca Security",
+        "kind": "cloud_service",
+        "summary": "Orca Security is a CNAPP platform that scans cloud workloads agentlessly across AWS, Azure, and Google Cloud, correlating vulnerabilities, identity, and posture findings into prioritised risk.",
+        "path": "knowledge/resources/quality-security/cloud-security-platforms/orca-security.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aqua-security",
+        "role": "Cloud-native application protection across build and runtime.",
+        "name": "Aqua Security",
+        "kind": "cloud_service",
+        "summary": "Aqua Security is a CNAPP platform securing containers, Kubernetes, and cloud workloads, combining image and infrastructure scanning, posture management, and runtime protection across multi-cloud estates.",
+        "path": "knowledge/resources/quality-security/cloud-security-platforms/aqua-security.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:prisma-cloud",
+        "role": "Palo Alto Networks cloud security platform (CWPP/CSPM lineage).",
+        "name": "Prisma Cloud (Palo Alto Networks)",
+        "kind": "cloud_service",
+        "summary": "Prisma Cloud by Palo Alto Networks is a CNAPP that secures cloud infrastructure, workloads, and code across CSPM, CWPP, and shift-left scanning for multi-cloud estates.",
+        "path": "knowledge/resources/quality-security/cloud-security-platforms/prisma-cloud.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:prowler",
+        "role": "Open-source multi-cloud security benchmark checks.",
+        "name": "Prowler",
+        "kind": "developer_tool",
+        "summary": "Prowler is an open-source cloud security tool that audits AWS, Azure, GCP, and Kubernetes environments against CIS benchmarks and compliance frameworks.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/prowler.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:trivy",
+        "role": "Image, filesystem, and IaC vulnerability scanning in CI.",
+        "name": "Trivy",
+        "kind": "developer_tool",
+        "summary": "All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/trivy.md",
+        "icon_url": "https://media.brand.dev/e78c0a33-171c-4c2a-a246-f9624ce2e82e.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:checkov",
+        "role": "IaC static analysis for cloud misconfigurations.",
+        "name": "Checkov",
+        "kind": "developer_tool",
+        "summary": "IaC security scanner by Bridgecrew (Palo Alto Networks) that checks Terraform, CloudFormation, Kubernetes, Helm, and Dockerfiles for misconfigurations against policy-as-code rules.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/checkov.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "commerce-platform-stack",
+    "title": "Commerce Platform Stack",
+    "collection_type": "reference_stack",
+    "summary": "Headless and coupled commerce choices: Medusa, Saleor, WooCommerce, and Adobe Commerce as engines, Shopify as hosted platform, with Stripe for payments.",
+    "problem_statement": "Commerce builds fail on catalog modeling, checkout extensibility, and payment integration long before storefront design; picking the engine by demo storefronts hides the expensive parts.",
+    "architecture_notes": "Headless engines (Medusa, Saleor) expose commerce APIs consumed by custom storefronts; WooCommerce/Adobe Commerce bundle WordPress/PHP ecosystems; Shopify trades extensibility for hosted reliability. Payments stay with Stripe behind webhooks regardless of engine.",
+    "setup_order": [
+      "Model catalog, pricing, inventory, and order lifecycles against each candidate's core entities.",
+      "Prototype checkout and the two hardest promotions in the top two engines.",
+      "Integrate Stripe with idempotent webhook handling from the first vertical slice.",
+      "Prove data export (products, orders, customers) before committing content."
+    ],
+    "tradeoffs": [
+      "Hosted Shopify minimizes ops but caps checkout/backend customization; headless engines invert the tradeoff.",
+      "Plugin ecosystems (WooCommerce) accelerate launch and accumulate maintenance debt."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:medusa",
+        "role": "Open-source headless commerce engine with modules and workflows."
+      },
+      {
+        "id": "tech:saleor",
+        "role": "GraphQL-first headless commerce platform."
+      },
+      {
+        "id": "tech:woocommerce",
+        "role": "WordPress-based coupled commerce plugin ecosystem."
+      },
+      {
+        "id": "tech:adobe-commerce",
+        "role": "Enterprise commerce platform (Magento lineage) for complex catalogs."
+      },
+      {
+        "id": "tech:shopify",
+        "role": "Hosted commerce platform with storefront and admin tooling."
+      },
+      {
+        "id": "tech:stripe-node",
+        "role": "Payments, subscriptions, and Checkout integration layer."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:medusa",
+        "role": "Open-source headless commerce engine with modules and workflows.",
+        "name": "Medusa",
+        "kind": "framework",
+        "summary": "Open-source headless commerce platform and TypeScript framework on Node.js and PostgreSQL, exposing REST Store and Admin APIs with modules and workflows for custom logic.",
+        "path": "knowledge/resources/application-engineering/commerce-platforms/medusa.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:saleor",
+        "role": "GraphQL-first headless commerce platform.",
+        "name": "Saleor",
+        "kind": "framework",
+        "summary": "Open-source headless commerce platform in Python and Django on PostgreSQL, exposing a GraphQL-first API for storefronts, channels, and composable extensions.",
+        "path": "knowledge/resources/application-engineering/commerce-platforms/saleor.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:woocommerce",
+        "role": "WordPress-based coupled commerce plugin ecosystem.",
+        "name": "WooCommerce",
+        "kind": "framework",
+        "summary": "Open-source GPL e-commerce plugin for WordPress in PHP that adds products, cart, checkout, orders, and payments to WordPress sites with themes and extensions.",
+        "path": "knowledge/resources/application-engineering/commerce-platforms/woocommerce.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:adobe-commerce",
+        "role": "Enterprise commerce platform (Magento lineage) for complex catalogs.",
+        "name": "Adobe Commerce (Magento)",
+        "kind": "framework",
+        "summary": "Enterprise e-commerce platform from Adobe, evolved from Magento, providing catalog, cart, checkout, and orders in PHP with themes, extensions, and B2B features.",
+        "path": "knowledge/resources/application-engineering/commerce-platforms/adobe-commerce.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:shopify",
+        "role": "Hosted commerce platform with storefront and admin tooling.",
+        "name": "Shopify",
+        "kind": "cloud_service",
+        "summary": "Managed SaaS commerce platform for online stores with hosted storefronts, checkout, payments, apps, and Admin, Storefront, and Liquid APIs for customisation.",
+        "path": "knowledge/resources/application-engineering/commerce-platforms/shopify.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stripe-node",
+        "role": "Payments, subscriptions, and Checkout integration layer.",
+        "name": "Stripe Node SDK",
+        "kind": "library",
+        "summary": "Official TypeScript and Node.js SDK for the Stripe payments, subscriptions, Checkout, Billing, Connect, and webhook verification APIs.",
+        "path": "knowledge/resources/application-engineering/api-protocols/stripe-node.md",
+        "icon_url": "https://media.brand.dev/e771957c-f997-45f8-9bbb-7705933d17eb.svg",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "continuous-fuzzing-stack",
+    "title": "Continuous Fuzzing Stack",
+    "collection_type": "use_case",
+    "summary": "Coverage-guided fuzzing in CI: libFuzzer and AFL++ natively, Jazzer for the JVM, go-fuzz for Go, orchestrated continuously by OSS-Fuzz with sanitizers on.",
+    "problem_statement": "Crash bugs hide in parsers and edge cases that unit tests never generate; one-off fuzz runs find them too late and without regression triage.",
+    "architecture_notes": "Compile targets with clang/libFuzzer or AFL++ instrumentation plus ASan/UBSan, seed corpora from unit-test inputs, and run OSS-Fuzz-style continuous builds that bisect, deduplicate, and file issues. Jazzer brings coverage-guided fuzzing to JVM libraries; Go fuzzing is built into go test.",
+    "setup_order": [
+      "Pick one native engine (libFuzzer/AFL++) and one managed engine (Jazzer/go-fuzz) for JVM/Go code.",
+      "Seed each harness from existing unit-test inputs and protocol captures.",
+      "Run short fuzz jobs per PR and long campaigns nightly with sanitizers enabled.",
+      "Auto-bisect regressions and keep minimized crash inputs as regression tests."
+    ],
+    "tradeoffs": [
+      "Continuous fuzzing finds real crashers but generates triage load; budget maintainer time per harness.",
+      "Managed fuzzing (OSS-Fuzz) covers open source well; proprietary code needs self-hosted equivalents."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:oss-fuzz",
+        "role": "Continuous fuzzing infrastructure for open-source projects."
+      },
+      {
+        "id": "tech:libfuzzer",
+        "role": "Clang in-process coverage-guided fuzzing engine."
+      },
+      {
+        "id": "tech:aflplusplus",
+        "role": "Fork-server based fuzzing for binaries and protocols."
+      },
+      {
+        "id": "tech:jazzer",
+        "role": "Coverage-guided JVM fuzzing powered by libFuzzer."
+      },
+      {
+        "id": "tech:go-fuzz",
+        "role": "Go fuzzing heritage and native go test fuzz integration."
+      },
+      {
+        "id": "tech:clang",
+        "role": "Compiler providing instrumentation and sanitizer runtimes."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:oss-fuzz",
+        "role": "Continuous fuzzing infrastructure for open-source projects.",
+        "name": "OSS-Fuzz",
+        "kind": "developer_tool",
+        "summary": "OSS-Fuzz is Google's continuous fuzzing service and framework that builds open-source projects with sanitizers and fuzz targets and reports crashes at scale.",
+        "path": "knowledge/resources/quality-security/fuzzing/oss-fuzz.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:libfuzzer",
+        "role": "Clang in-process coverage-guided fuzzing engine.",
+        "name": "libFuzzer",
+        "kind": "developer_tool",
+        "summary": "libFuzzer is an in-process, coverage-guided fuzzing engine for C and C++ built into the LLVM/Clang toolchain that mutates inputs against a fuzz target.",
+        "path": "knowledge/resources/quality-security/fuzzing/libfuzzer.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aflplusplus",
+        "role": "Fork-server based fuzzing for binaries and protocols.",
+        "name": "AFL++",
+        "kind": "developer_tool",
+        "summary": "AFL++ is a coverage-guided, binary-only and in-process fuzzer forked from American Fuzzy Lop for fast mutation of binaries and libraries on Linux.",
+        "path": "knowledge/resources/quality-security/fuzzing/aflplusplus.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:jazzer",
+        "role": "Coverage-guided JVM fuzzing powered by libFuzzer.",
+        "name": "Jazzer",
+        "kind": "developer_tool",
+        "summary": "Jazzer is a coverage-guided, in-process fuzzer for the JVM developed by Code Intelligence that fuzzes Java and Kotlin APIs with libFuzzer-style guidance.",
+        "path": "knowledge/resources/quality-security/fuzzing/jazzer.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:go-fuzz",
+        "role": "Go fuzzing heritage and native go test fuzz integration.",
+        "name": "go-fuzz",
+        "kind": "developer_tool",
+        "summary": "go-fuzz is the original coverage-guided fuzzing tool for Go programs that mutates inputs against fuzz functions before Go's native fuzzing arrived.",
+        "path": "knowledge/resources/quality-security/fuzzing/go-fuzz.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:clang",
+        "role": "Compiler providing instrumentation and sanitizer runtimes.",
+        "name": "Clang",
+        "kind": "runtime_toolchain",
+        "summary": "C-family language front end built on LLVM providing the fast Clang compiler and GCC-compatible driver for C, C++, Objective-C, and CUDA.",
+        "path": "knowledge/resources/foundations/compilers-toolchains/clang.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "enterprise-mcp-server-fleet",
+    "title": "Enterprise MCP Server Fleet",
+    "collection_type": "use_case",
+    "summary": "Official enterprise MCP servers for agents: Oracle, Snowflake, Databricks, Datadog, Figma, Vercel, Google Workspace, HubSpot, Shopify, Slack, Salesforce, Airtable, Intercom, and Asana.",
+    "problem_statement": "Agents need governed access to enterprise systems; each vendor exposes different auth, permission, and mutation semantics through MCP, and unmanaged servers become shadow integrations.",
+    "architecture_notes": "Prefer vendor-hosted remote MCP servers (streamable HTTP + OAuth) so permissions stay in the source system; scope tokens per user/team, disable mutation tools by default, and audit every tool call server-side. Self-host only where data-residency requires it.",
+    "setup_order": [
+      "Inventory systems agents may touch and classify read vs mutate tools per server.",
+      "Connect hosted servers with per-user OAuth; never share service credentials with agents.",
+      "Disable or gate mutating tools behind human approval for production data.",
+      "Centralize MCP config and audit logs; review permission scopes quarterly."
+    ],
+    "tradeoffs": [
+      "Hosted MCPs inherit vendor availability and pricing; self-hosting trades ops work for control.",
+      "Permission-forwarding servers are safer but noisier to debug than omnipotent service tokens."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "mcp:oracle-mcp",
+        "role": "Official Oracle database/agent MCP access (verified)."
+      },
+      {
+        "id": "mcp:snowflake-mcp",
+        "role": "Official Snowflake managed MCP for Cortex tools and SQL."
+      },
+      {
+        "id": "mcp:databricks-mcp",
+        "role": "Official Databricks managed MCP servers for data estate access."
+      },
+      {
+        "id": "mcp:datadog-mcp",
+        "role": "Official Datadog hosted MCP forwarding caller permissions."
+      },
+      {
+        "id": "mcp:figma-mcp",
+        "role": "Official Figma MCP server for design-to-code context."
+      },
+      {
+        "id": "mcp:vercel-mcp",
+        "role": "Official Vercel MCP server for deployment platform access."
+      },
+      {
+        "id": "mcp:google-workspace-mcp",
+        "role": "Official Google Workspace MCP servers for productivity data."
+      },
+      {
+        "id": "mcp:hubspot-mcp",
+        "role": "Official HubSpot CRM/developer MCP servers."
+      },
+      {
+        "id": "mcp:shopify-mcp",
+        "role": "Official Shopify.dev MCP server for commerce context."
+      },
+      {
+        "id": "mcp:slack-mcp",
+        "role": "Official hosted Slack MCP server for workspace messaging."
+      },
+      {
+        "id": "mcp:salesforce-mcp",
+        "role": "Official Salesforce hosted MCP servers for CRM data."
+      },
+      {
+        "id": "mcp:airtable-mcp",
+        "role": "Official Airtable MCP server mirroring user permissions."
+      },
+      {
+        "id": "mcp:intercom-mcp",
+        "role": "Official Intercom MCP server for support conversations."
+      },
+      {
+        "id": "mcp:asana-mcp",
+        "role": "Official Asana MCP server for Work Graph access."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "mcp:oracle-mcp",
+        "role": "Official Oracle database/agent MCP access (verified).",
+        "name": "Oracle MCP Server",
+        "kind": "mcp_server",
+        "summary": "Oracle's official managed MCP server that gives MCP-compatible AI agents secure, standardised access to Oracle AI Database tools and features.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/oracle-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:snowflake-mcp",
+        "role": "Official Snowflake managed MCP for Cortex tools and SQL.",
+        "name": "Snowflake MCP Server",
+        "kind": "mcp_server",
+        "summary": "Snowflake's official managed MCP server that lets AI agents securely query Snowflake accounts and invoke configured Cortex tools through MCP.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/snowflake-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:databricks-mcp",
+        "role": "Official Databricks managed MCP servers for data estate access.",
+        "name": "Databricks MCP Server",
+        "kind": "mcp_server",
+        "summary": "Databricks' official managed MCP servers that let AI agents securely connect to Unity Catalog data, Databricks tools, and external APIs over MCP.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/databricks-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:datadog-mcp",
+        "role": "Official Datadog hosted MCP forwarding caller permissions.",
+        "name": "Datadog MCP Server",
+        "kind": "mcp_server",
+        "summary": "Datadog's official remote MCP server that gives MCP-compatible AI agents structured access to observability data across Datadog products.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/datadog-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:figma-mcp",
+        "role": "Official Figma MCP server for design-to-code context.",
+        "name": "Figma MCP Server",
+        "kind": "mcp_server",
+        "summary": "Figma's official MCP server with a hosted remote endpoint and a desktop variant, giving coding agents design context and optional canvas write tools.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/figma-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:vercel-mcp",
+        "role": "Official Vercel MCP server for deployment platform access.",
+        "name": "Vercel MCP Server",
+        "kind": "mcp_server",
+        "summary": "Vercel's official hosted MCP server connecting AI assistants to Vercel projects for deployment, log, project, and analytics queries via MCP clients.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/vercel-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:google-workspace-mcp",
+        "role": "Official Google Workspace MCP servers for productivity data.",
+        "name": "Google Workspace MCP Servers",
+        "kind": "mcp_server",
+        "summary": "Google's official hosted MCP servers for Workspace services such as Gmail, Drive, Calendar, and Docs, exposed as remote endpoints with per-service tool references.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/google-workspace-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:hubspot-mcp",
+        "role": "Official HubSpot CRM/developer MCP servers.",
+        "name": "HubSpot MCP Server",
+        "kind": "mcp_server",
+        "summary": "HubSpot's official remote MCP server that lets MCP-compatible agents read and write authorized HubSpot CRM records such as contacts, companies, and deals.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/hubspot-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:shopify-mcp",
+        "role": "Official Shopify.dev MCP server for commerce context.",
+        "name": "Shopify Dev MCP Server",
+        "kind": "mcp_server",
+        "summary": "Shopify's official local Dev MCP server giving coding agents Shopify documentation, API schemas, and GraphQL validation tools with no store authentication required.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/shopify-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:slack-mcp",
+        "role": "Official hosted Slack MCP server for workspace messaging.",
+        "name": "Slack MCP Server",
+        "kind": "mcp_server",
+        "summary": "Slack's hosted MCP server over Streamable HTTP letting agents search Slack content and send messages after admin approval and OAuth consent.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/slack-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:salesforce-mcp",
+        "role": "Official Salesforce hosted MCP servers for CRM data.",
+        "name": "Salesforce MCP Server",
+        "kind": "mcp_server",
+        "summary": "Salesforce's official hosted MCP servers that let MCP-compatible clients access authorized Salesforce org data and automation through governed per-user OAuth.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/salesforce-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:airtable-mcp",
+        "role": "Official Airtable MCP server mirroring user permissions.",
+        "name": "Airtable MCP Server",
+        "kind": "mcp_server",
+        "summary": "Airtable's official MCP server that lets MCP-compatible AI tools read and write Airtable bases and records with the user's permissions.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/airtable-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:intercom-mcp",
+        "role": "Official Intercom MCP server for support conversations.",
+        "name": "Intercom MCP Server",
+        "kind": "mcp_server",
+        "summary": "Intercom's official remote MCP server that lets AI tools securely access conversations, contacts, companies, and Help Center articles.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/intercom-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:asana-mcp",
+        "role": "Official Asana MCP server for Work Graph access.",
+        "name": "Asana MCP Server",
+        "kind": "mcp_server",
+        "summary": "Asana's official MCP V2 server that lets MCP-compatible clients access the Asana Work Graph, including tasks and projects, over Streamable HTTP.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/asana-mcp.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "flagship-cloud-services-stack",
+    "title": "Flagship Cloud Services Stack",
+    "collection_type": "use_case",
+    "summary": "Anchor services across clouds: Amazon S3, EC2, Lambda, and EKS on AWS; Google Cloud Storage and GKE on Google Cloud; Cloudflare Pages at the edge, driven by the three cloud CLIs.",
+    "problem_statement": "Teams mix hyperscaler primitives ad hoc and rediscover the same storage, compute, and CLI patterns per provider; a deliberate flagship-services baseline keeps migrations mechanical.",
+    "architecture_notes": "Object storage (S3/GCS) holds artifacts and data-lake tables; EC2/GKE run stateful or long-lived workloads; Lambda handles event-driven glue; EKS/GKE run container platforms; Cloudflare Pages serves static/global frontends. AWS CLI, gcloud, and Azure CLI provide the automation surface for all of it.",
+    "setup_order": [
+      "Standardize object storage with lifecycle rules and versioning from day one.",
+      "Prefer managed Kubernetes (EKS/GKE) over self-managed control planes.",
+      "Use Lambda only for event-shaped work; keep request-path logic in services you can test locally.",
+      "Script everything through the cloud CLIs in CI with scoped credentials."
+    ],
+    "tradeoffs": [
+      "Flagship primitives are portable in concept but not in API; abstraction layers leak provider semantics.",
+      "Lambda's speed of delivery trades against cold starts, timeouts, and local testability."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:amazon-s3",
+        "role": "AWS object storage for artifacts, data lakes, and static assets."
+      },
+      {
+        "id": "tech:amazon-ec2",
+        "role": "AWS virtual servers for stateful and legacy workloads."
+      },
+      {
+        "id": "tech:aws-lambda",
+        "role": "AWS event-driven serverless functions."
+      },
+      {
+        "id": "tech:amazon-eks",
+        "role": "Managed Kubernetes control plane on AWS."
+      },
+      {
+        "id": "tech:gcs",
+        "role": "Google Cloud object storage counterpart to S3."
+      },
+      {
+        "id": "tech:gke",
+        "role": "Google managed Kubernetes offering."
+      },
+      {
+        "id": "tech:cloudflare-pages",
+        "role": "Global static hosting and frontend deployment on Cloudflare."
+      },
+      {
+        "id": "tech:aws-cli",
+        "role": "AWS command-line automation surface."
+      },
+      {
+        "id": "tech:gcloud",
+        "role": "Google Cloud command-line automation surface."
+      },
+      {
+        "id": "tech:azure-cli",
+        "role": "Azure command-line automation surface."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:amazon-s3",
+        "role": "AWS object storage for artifacts, data lakes, and static assets.",
+        "name": "Amazon S3",
+        "kind": "cloud_service",
+        "summary": "Amazon Web Services object storage for storing and retrieving data at any scale, with S3 APIs, storage classes, versioning, lifecycle rules and event notifications.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/amazon-s3.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:amazon-ec2",
+        "role": "AWS virtual servers for stateful and legacy workloads.",
+        "name": "Amazon EC2",
+        "kind": "cloud_service",
+        "summary": "Amazon Web Services virtual servers (instances) with configurable instance types, AMIs, block storage and networking for running applications under your own OS-level control.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/amazon-ec2.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aws-lambda",
+        "role": "AWS event-driven serverless functions.",
+        "name": "AWS Lambda",
+        "kind": "cloud_service",
+        "summary": "AWS serverless compute service that runs event-driven functions in response to triggers without provisioning servers, scaling automatically with each invocation.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/aws-lambda.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:amazon-eks",
+        "role": "Managed Kubernetes control plane on AWS.",
+        "name": "Amazon EKS",
+        "kind": "cloud_service",
+        "summary": "Amazon Web Services managed Kubernetes control plane for running container workloads on AWS, with managed node groups, Fargate profiles and IAM integration.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/amazon-eks.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gcs",
+        "role": "Google Cloud object storage counterpart to S3.",
+        "name": "Google Cloud Storage",
+        "kind": "cloud_service",
+        "summary": "Google Cloud object storage for durable buckets with storage classes, lifecycle policies and REST APIs, accessed through gcloud, client libraries and signed URLs.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/gcs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gke",
+        "role": "Google managed Kubernetes offering.",
+        "name": "Google Kubernetes Engine",
+        "kind": "cloud_service",
+        "summary": "Google Cloud managed Kubernetes service operating container workloads on Google-managed control planes in Standard or Autopilot mode via gcloud and Kubernetes APIs.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/gke.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cloudflare-pages",
+        "role": "Global static hosting and frontend deployment on Cloudflare.",
+        "name": "Cloudflare Pages",
+        "kind": "cloud_service",
+        "summary": "Hosted platform for deploying static sites and front-end applications from Git, with automatic preview deployments, custom domains and delivery on Cloudflare's network.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/cloudflare-pages.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aws-cli",
+        "role": "AWS command-line automation surface.",
+        "name": "AWS CLI",
+        "kind": "developer_tool",
+        "summary": "Official Amazon command-line interface for managing AWS services, credentials, and API calls from terminals, scripts, and CI pipelines.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/aws-cli.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gcloud",
+        "role": "Google Cloud command-line automation surface.",
+        "name": "Google Cloud CLI (gcloud)",
+        "kind": "developer_tool",
+        "summary": "Official Google Cloud command-line interface (gcloud) for managing Google Cloud resources, authentication, and workloads from terminals and CI.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/gcloud.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:azure-cli",
+        "role": "Azure command-line automation surface.",
+        "name": "Azure CLI",
+        "kind": "developer_tool",
+        "summary": "Official Microsoft command-line interface for managing Azure resources, subscriptions, and deployments from terminals, scripts, and CI pipelines.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/azure-cli.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "flagship-developer-tools",
+    "title": "Flagship Developer Tools",
+    "collection_type": "use_case",
+    "summary": "The durable Unix-era toolchain every engineer reaches for: Docker Compose, kubectl, curl, Wget, OpenSSH, rsync, OpenSSL, FFmpeg, and ImageMagick.",
+    "problem_statement": "Modern stacks reinvent what curl, ssh, rsync, openssl, and ffmpeg already do reliably; knowing the flagship tools — and their modern flags — prevents bespoke reinvention.",
+    "architecture_notes": "Compose defines local multi-service stacks; kubectl operates clusters; curl/wget fetch and probe; OpenSSH moves files and tunnels; rsync synchronizes trees efficiently; OpenSSL underpins TLS debugging; FFmpeg and ImageMagick process media in pipelines.",
+    "setup_order": [
+      "Standardize local stacks in Compose files committed to the repo.",
+      "Script probes and fetches with curl (JSON output, fail flags) instead of ad-hoc clients.",
+      "Use rsync/OpenSSH for artifact and tree movement; pin host keys via SSH config.",
+      "Keep OpenSSL/ffmpeg/imagemagick tasks in CI images with pinned versions."
+    ],
+    "tradeoffs": [
+      "Flagship tools reward mastery but hide options behind man pages; wrap common flows in documented scripts.",
+      "Compose mirrors production topology imperfectly; validate against real orchestrators before release."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:docker-compose",
+        "role": "Multi-service local container composition."
+      },
+      {
+        "id": "tech:kubectl",
+        "role": "Kubernetes command-line operations."
+      },
+      {
+        "id": "tech:curl",
+        "role": "HTTP transfer and API probing from the terminal."
+      },
+      {
+        "id": "tech:wget",
+        "role": "Non-interactive recursive downloading."
+      },
+      {
+        "id": "tech:openssh",
+        "role": "Secure shell, tunneling, and file transfer."
+      },
+      {
+        "id": "tech:rsync",
+        "role": "Efficient incremental tree synchronization."
+      },
+      {
+        "id": "tech:openssl",
+        "role": "TLS certificates, keys, and cryptographic operations."
+      },
+      {
+        "id": "tech:ffmpeg",
+        "role": "Media conversion and stream processing."
+      },
+      {
+        "id": "tech:imagemagick",
+        "role": "Image manipulation scripting."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:docker-compose",
+        "role": "Multi-service local container composition.",
+        "name": "Docker Compose",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 Compose plugin defining multi-container Docker applications in compose.yaml and managing their lifecycle with docker compose up/down/logs.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/docker-compose.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kubectl",
+        "role": "Kubernetes command-line operations.",
+        "name": "kubectl",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 official Kubernetes command-line client for applying manifests, inspecting workloads, exec-ing into pods, and streaming logs from a terminal.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/kubectl.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:curl",
+        "role": "HTTP transfer and API probing from the terminal.",
+        "name": "curl",
+        "kind": "developer_tool",
+        "summary": "curl command-line URL transfer tool for HTTP and other protocols, used to probe APIs, download files, and script web requests from shell pipelines.",
+        "path": "knowledge/resources/developer-tools/terminal-shells/curl.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:wget",
+        "role": "Non-interactive recursive downloading.",
+        "name": "Wget",
+        "kind": "developer_tool",
+        "summary": "GNU Wget non-interactive network retriever for downloading web content, mirroring sites, and resuming interrupted transfers with recursive retrieval support.",
+        "path": "knowledge/resources/developer-tools/terminal-shells/wget.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openssh",
+        "role": "Secure shell, tunneling, and file transfer.",
+        "name": "OpenSSH",
+        "kind": "developer_tool",
+        "summary": "OpenSSH secure remote login and file transfer suite providing the ssh, scp, sftp, and sshd programs for encrypted administration of Unix-like systems.",
+        "path": "knowledge/resources/developer-tools/terminal-shells/openssh.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:rsync",
+        "role": "Efficient incremental tree synchronization.",
+        "name": "rsync",
+        "kind": "developer_tool",
+        "summary": "rsync fast incremental file synchronisation tool that copies and updates files locally and over SSH or rsync daemon with delta transfer and resume support.",
+        "path": "knowledge/resources/developer-tools/terminal-shells/rsync.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openssl",
+        "role": "TLS certificates, keys, and cryptographic operations.",
+        "name": "OpenSSL",
+        "kind": "library",
+        "summary": "OpenSSL 3.x cryptography library and openssl CLI providing TLS, X.509 certificates, hashing, and signing primitives for applications and operators.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/openssl.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ffmpeg",
+        "role": "Media conversion and stream processing.",
+        "name": "FFmpeg",
+        "kind": "developer_tool",
+        "summary": "FFmpeg multimedia framework and CLI for decoding, transcoding, filtering, and streaming audio/video; placed in multimodal-generation by media theme.",
+        "path": "knowledge/resources/ai-ml/multimodal-generation/ffmpeg.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:imagemagick",
+        "role": "Image manipulation scripting.",
+        "name": "ImageMagick",
+        "kind": "developer_tool",
+        "summary": "ImageMagick suite of command-line image tools (magick/convert/identify) for creating, converting, compositing, and inspecting raster and vector images.",
+        "path": "knowledge/resources/ai-ml/computer-vision/imagemagick.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "frontend-visualization-and-editors",
+    "title": "Frontend Visualization and Editors Kit",
+    "collection_type": "use_case",
+    "summary": "Browser data-viz and editing building blocks: ECharts, Chart.js, Highcharts and Leaflet/Mapbox for rendering, Tiptap, Quill, Lexical, and AG Grid for rich interaction.",
+    "problem_statement": "Dashboards and content products assemble charts, maps, grids, and editors from mismatched libraries with inconsistent theming, accessibility, and bundle costs.",
+    "architecture_notes": "Render charts with ECharts/Chart.js/Highcharts behind a shared theme, maps with Leaflet (self-hosted tiles) or Mapbox (hosted vector), editing via Tiptap/Lexical/Quill headless editors, and data grids with AG Grid. Keep form state in React Hook Form so viz/editor widgets stay controlled components.",
+    "setup_order": [
+      "Pick one charting library per surface area needed (canvas dashboards vs declarative charts).",
+      "Wrap maps behind an internal component so tile provider swaps stay local.",
+      "Build editing on a headless editor (Tiptap/Lexical/Quill) with your own chrome and collaboration layer.",
+      "Standardize grid behavior (sorting/filtering/virtualization) behind AG Grid wrappers."
+    ],
+    "tradeoffs": [
+      "Highcharts/AG Grid Enterprise licensing buys support and advanced features; open alternatives cap support obligations.",
+      "Headless editors maximize control but put collaboration, comments, and mentions on your roadmap."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:echarts",
+        "role": "Apache ECharts canvas/SVG charting for dashboards."
+      },
+      {
+        "id": "tech:chart-js",
+        "role": "Lightweight canvas charts for simple visualizations."
+      },
+      {
+        "id": "tech:highcharts",
+        "role": "Commercial charting library with finance-grade features."
+      },
+      {
+        "id": "tech:leaflet",
+        "role": "Lightweight open-source interactive maps."
+      },
+      {
+        "id": "tech:mapbox",
+        "role": "Hosted vector-map platform and rendering SDKs."
+      },
+      {
+        "id": "tech:tiptap",
+        "role": "Headless ProseMirror-based rich-text editor toolkit."
+      },
+      {
+        "id": "tech:lexical",
+        "role": "Meta's extensible text editor framework."
+      },
+      {
+        "id": "tech:quill",
+        "role": "Classic embeddable rich-text editor."
+      },
+      {
+        "id": "tech:ag-grid",
+        "role": "Enterprise-grade data grid components."
+      },
+      {
+        "id": "tech:react-hook-form",
+        "role": "Uncontrolled form state library for editor/diagram-heavy UIs."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:echarts",
+        "role": "Apache ECharts canvas/SVG charting for dashboards.",
+        "name": "Apache ECharts",
+        "kind": "library",
+        "summary": "Apache-2.0 open-source JavaScript visualization library rendering interactive charts on Canvas or SVG with rich series types, components, streaming, and large-dataset rendering.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/echarts.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:chart-js",
+        "role": "Lightweight canvas charts for simple visualizations.",
+        "name": "Chart.js",
+        "kind": "library",
+        "summary": "MIT-licensed open-source JavaScript charting library rendering animated charts on HTML5 canvas with a small API, built-in types, and framework wrappers.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/chart-js.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:highcharts",
+        "role": "Commercial charting library with finance-grade features.",
+        "name": "Highcharts",
+        "kind": "library",
+        "summary": "Proprietary commercial JavaScript charting library for interactive HTML5 charts (line, bar, pie, maps, stock) with accessibility tooling, export, and enterprise support plans.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/highcharts.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:leaflet",
+        "role": "Lightweight open-source interactive maps.",
+        "name": "Leaflet",
+        "kind": "library",
+        "summary": "BSD-2-Clause open-source JavaScript library for lightweight interactive slippy maps with vector/marker layers, GeoJSON, controls, and tile providers in the browser.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/leaflet.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:mapbox",
+        "role": "Hosted vector-map platform and rendering SDKs.",
+        "name": "Mapbox",
+        "kind": "cloud_service",
+        "summary": "Mapbox is a hosted location platform providing maps, geocoding, directions, navigation, and tile APIs plus Mapbox GL JS for embedding interactive maps in web applications.",
+        "path": "knowledge/resources/application-engineering/api-protocols/mapbox.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:tiptap",
+        "role": "Headless ProseMirror-based rich-text editor toolkit.",
+        "name": "Tiptap",
+        "kind": "library",
+        "summary": "MIT-licensed headless rich-text editor framework built on ProseMirror providing a composable node/mark/function extension system for React, Vue, and vanilla JavaScript.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/tiptap.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:lexical",
+        "role": "Meta's extensible text editor framework.",
+        "name": "Lexical",
+        "kind": "library",
+        "summary": "MIT-licensed extensible text editor framework from Meta providing a reliable editor core with a node/transformer model and listeners for React and vanilla applications.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/lexical.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:quill",
+        "role": "Classic embeddable rich-text editor.",
+        "name": "Quill",
+        "kind": "library",
+        "summary": "BSD-3-Clause open-source WYSIWYG rich-text editor for the web providing a modern API, Delta document format, modules/themes, and framework wrappers.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/quill.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ag-grid",
+        "role": "Enterprise-grade data grid components.",
+        "name": "AG Grid",
+        "kind": "library",
+        "summary": "MIT-licensed (Community) high-performance JavaScript data grid for React/Angular/Vue/vanilla with sorting, filtering, editing, virtualisation, and separately licensed Enterprise features.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/ag-grid.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:react-hook-form",
+        "role": "Uncontrolled form state library for editor/diagram-heavy UIs.",
+        "name": "React Hook Form",
+        "kind": "library",
+        "summary": "MIT-licensed performant React form library using uncontrolled inputs and refs to minimise re-renders, with validation resolvers, field arrays, and Controller for controlled components.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/react-hook-form.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "game-and-realtime-stack",
+    "title": "Game and Realtime Interaction Stack",
+    "collection_type": "use_case",
+    "summary": "Engines and runtimes for interactive products: Godot, Unity, Phaser, Three.js, and Babylon.js for rendering, with LiveKit, WebRTC, and mediasoup for realtime media.",
+    "problem_statement": "Teams building games, simulations, or live interactive experiences often over-buy a full engine when a web renderer suffices, or hand-roll media transport that WebRTC infrastructure already solves.",
+    "architecture_notes": "Choose the renderer by platform reach: Godot or Unity for native/stores distribution, Phaser for 2D web games, Three.js/Babylon.js for 3D in the browser. Layer LiveKit (managed SFU) or mediasoup (self-hosted SFU) over WebRTC for voice, video, and data channels.",
+    "setup_order": [
+      "Pick the engine by target platforms and team language, not by demo graphics.",
+      "Prototype the core loop in the browser renderer before committing to a native engine.",
+      "Add realtime media with LiveKit tokens server-side; never expose signing secrets to clients.",
+      "Load-test SFU capacity with simulated publishers before launch events."
+    ],
+    "tradeoffs": [
+      "Unity/Unreal carry editor and licensing overhead that web engines avoid; web engines cap native platform features.",
+      "Managed SFUs cost per minute but remove media-server operations from the team."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:godot",
+        "role": "Open-source 2D/3D engine exporting to desktop, mobile, web, and servers."
+      },
+      {
+        "id": "tech:unity",
+        "role": "Commercial cross-platform engine with large asset ecosystem."
+      },
+      {
+        "id": "tech:phaser",
+        "role": "2D HTML5 game framework for browser titles."
+      },
+      {
+        "id": "tech:threejs",
+        "role": "WebGL/WebGPU 3D rendering library for the browser."
+      },
+      {
+        "id": "tech:babylonjs",
+        "role": "Full-featured 3D engine running in the browser."
+      },
+      {
+        "id": "tech:webrtc",
+        "role": "Browser-native realtime media and data-channel standard."
+      },
+      {
+        "id": "tech:livekit",
+        "role": "Managed SFU and realtime infrastructure on WebRTC."
+      },
+      {
+        "id": "tech:mediasoup",
+        "role": "Self-hosted WebRTC SFU library for custom media servers."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:godot",
+        "role": "Open-source 2D/3D engine exporting to desktop, mobile, web, and servers.",
+        "name": "Godot Engine",
+        "kind": "framework",
+        "summary": "Free open-source game engine with a built-in editor and GDScript/C#/C++ support for creating 2D and 3D games exported to desktop, mobile, and web.",
+        "path": "knowledge/resources/application-engineering/desktop-frameworks/godot.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:unity",
+        "role": "Commercial cross-platform engine with large asset ecosystem.",
+        "name": "Unity",
+        "kind": "developer_tool",
+        "summary": "Proprietary cross-platform game engine and editor for building 2D and 3D games with C# scripting, the Unity Editor, and PC, mobile, console, and web builds.",
+        "path": "knowledge/resources/application-engineering/game-development/unity.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:phaser",
+        "role": "2D HTML5 game framework for browser titles.",
+        "name": "Phaser",
+        "kind": "library",
+        "summary": "Open-source HTML5 game framework for building 2D browser games with scenes, sprites, physics, input, audio, and WebGL or Canvas rendering.",
+        "path": "knowledge/resources/application-engineering/game-development/phaser.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:threejs",
+        "role": "WebGL/WebGPU 3D rendering library for the browser.",
+        "name": "Three.js",
+        "kind": "library",
+        "summary": "Open-source JavaScript 3D library for WebGL rendering with a scene graph, cameras, lights, materials, geometry, and loaders for browser graphics and games.",
+        "path": "knowledge/resources/application-engineering/game-development/threejs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:babylonjs",
+        "role": "Full-featured 3D engine running in the browser.",
+        "name": "Babylon.js",
+        "kind": "library",
+        "summary": "Open-source 3D engine and rendering framework for the web with a scene graph, physics, GUI, Inspector, and WebGL and WebGPU support.",
+        "path": "knowledge/resources/application-engineering/game-development/babylonjs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:webrtc",
+        "role": "Browser-native realtime media and data-channel standard.",
+        "name": "WebRTC",
+        "kind": "engineering_resource",
+        "summary": "Open web standard and browser APIs for real-time voice, video, and data communication between peers without plugins, using RTCPeerConnection and media streams.",
+        "path": "knowledge/resources/application-engineering/realtime-communication/webrtc.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:livekit",
+        "role": "Managed SFU and realtime infrastructure on WebRTC.",
+        "name": "LiveKit",
+        "kind": "cloud_service",
+        "summary": "Open-source WebRTC SFU server and cloud platform for building scalable live audio and video applications with rooms, participants, and client SDKs.",
+        "path": "knowledge/resources/application-engineering/realtime-communication/livekit.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:mediasoup",
+        "role": "Self-hosted WebRTC SFU library for custom media servers.",
+        "name": "mediasoup",
+        "kind": "library",
+        "summary": "Open-source Node.js SFU library for WebRTC media routing giving applications control over producers, consumers, transports, and simulcast or SVC layers.",
+        "path": "knowledge/resources/application-engineering/realtime-communication/mediasoup.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "golang-backend-stack",
+    "title": "Go Backend Stack",
+    "collection_type": "reference_stack",
+    "summary": "Batteries-optional Go services pairing the Go toolchain with Gin, Fiber, or Echo, sqlc/GORM data access, and testify plus nextest-style verification discipline.",
+    "problem_statement": "Go teams pick a web framework, ORM, and test style per service and end up with inconsistent request handling, query safety, and test conventions across the fleet.",
+    "architecture_notes": "The Go toolchain and modules standardize builds; one HTTP framework per service (Gin, Fiber, or Echo) owns routing; sqlc generates type-safe SQL from queries while GORM covers CRUD-heavy domains; testify assertions with standard Go tests keep suites uniform.",
+    "setup_order": [
+      "Pin the Go version and module layout, then choose exactly one HTTP framework per service.",
+      "Model data access with sqlc queries for hot paths; reserve GORM for administrative CRUD.",
+      "Standardize tests on the Go standard runner with testify assertions and table-driven cases.",
+      "Gate merges on go vet, static analysis, and race-enabled test runs in CI."
+    ],
+    "tradeoffs": [
+      "sqlc gives compile-time query checks but no runtime flexibility; GORM trades some safety for developer speed.",
+      "Fiber is Express-inspired but not net/http compatible; Gin and Echo stay closer to the standard library."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:go",
+        "role": "Compiled language and toolchain for the services."
+      },
+      {
+        "id": "tech:gin",
+        "role": "Minimal high-performance HTTP framework for JSON APIs."
+      },
+      {
+        "id": "tech:fiber",
+        "role": "Express-inspired framework on fasthttp for high-throughput APIs."
+      },
+      {
+        "id": "tech:echo",
+        "role": "Extensible minimal web framework with strong middleware support."
+      },
+      {
+        "id": "tech:gorm",
+        "role": "Developer-friendly ORM for CRUD-heavy Go services."
+      },
+      {
+        "id": "tech:sqlc",
+        "role": "Type-safe SQL generation from annotated queries."
+      },
+      {
+        "id": "tech:testify",
+        "role": "Assertions, suites, and mocks complementing the standard test package."
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Relational store reached through generated or ORM data access."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:go",
+        "role": "Compiled language and toolchain for the services.",
+        "name": "Go",
+        "kind": "language",
+        "summary": "Statically typed, compiled language designed for concurrent network services and infrastructure tooling with goroutines, channels, fast compilation, and static binaries.",
+        "path": "knowledge/resources/foundations/languages/go.md",
+        "icon_url": "https://media.brand.dev/3cb1678f-3e66-4438-9851-ee34362ad7c0.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:gin",
+        "role": "Minimal high-performance HTTP framework for JSON APIs.",
+        "name": "Gin",
+        "kind": "framework",
+        "summary": "High-performance Go HTTP web framework with a concise routing API, middleware chain, JSON binding, and template rendering for APIs and services.",
+        "path": "knowledge/resources/application-engineering/backend-frameworks/gin.md",
+        "icon_url": "https://media.brand.dev/10a549a9-9891-47cb-b7aa-74a76e453554.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:fiber",
+        "role": "Express-inspired framework on fasthttp for high-throughput APIs.",
+        "name": "Fiber",
+        "kind": "framework",
+        "summary": "Express-inspired Go web framework built on Fasthttp providing routing, middleware, and fast HTTP handlers with a familiar API.",
+        "path": "knowledge/resources/application-engineering/backend-frameworks/fiber.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:echo",
+        "role": "Extensible minimal web framework with strong middleware support.",
+        "name": "Echo (Go)",
+        "kind": "framework",
+        "summary": "High-performance minimalist Go web framework providing routing, middleware, and rendering helpers for building HTTP APIs and services.",
+        "path": "knowledge/resources/application-engineering/backend-frameworks/echo.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gorm",
+        "role": "Developer-friendly ORM for CRUD-heavy Go services.",
+        "name": "GORM",
+        "kind": "library",
+        "summary": "Object-relational mapper for Go providing CRUD, associations, migrations, and hooks over SQL databases with developer-friendly APIs.",
+        "path": "knowledge/resources/data-systems/orms-query-builders/gorm.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sqlc",
+        "role": "Type-safe SQL generation from annotated queries.",
+        "name": "sqlc",
+        "kind": "library",
+        "summary": "CLI that compiles SQL queries and schemas into type-safe application code for Go, Kotlin, Python, and TypeScript targets.",
+        "path": "knowledge/resources/data-systems/orms-query-builders/sqlc.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:testify",
+        "role": "Assertions, suites, and mocks complementing the standard test package.",
+        "name": "testify (Go)",
+        "kind": "library",
+        "summary": "testify is a Go testing toolkit that adds readable assertions, requirements, mocking, and suites on top of the standard library testing package.",
+        "path": "knowledge/resources/quality-security/testing-frameworks/testify.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Relational store reached through generated or ORM data access.",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "gpu-cloud-inference-stack",
+    "title": "GPU Cloud Inference Stack",
+    "collection_type": "use_case",
+    "summary": "GPU capacity options for inference without buying hardware: Lambda, CoreWeave, and RunPod raw GPU clouds, plus Baseten, Together AI, Fireworks, and Modal managed serving.",
+    "problem_statement": "GPU prices and availability swing weekly; teams need a capacity strategy spanning raw instances, managed endpoints, and serverless workers without rewriting serving code per vendor.",
+    "architecture_notes": "Standardize on OpenAI-compatible serving (vLLM) so workloads move between raw GPU clouds (Lambda, CoreWeave, RunPod) and managed platforms (Baseten, Together, Fireworks, Modal). Keep model artifacts in portable formats (HF repos, GGUF) and infrastructure as code per provider.",
+    "setup_order": [
+      "Pick the primary serving layer (vLLM) and expose one internal OpenAI-compatible API.",
+      "Provision raw GPU capacity on Lambda/CoreWeave/RunPod via IaC with spot/interrupt handling.",
+      "Add a managed endpoint (Baseten/Together/Fireworks) as overflow and baseline.",
+      "Load-test failover between providers; measure tokens/sec/$ on your models, not list prices."
+    ],
+    "tradeoffs": [
+      "Raw GPUs are cheapest per token at steady utilization and most expensive in idle time and ops labor.",
+      "Managed endpoints cost more per token but absorb spikes and remove driver/kernel toil."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:lambda-labs",
+        "role": "Raw GPU cloud instances for self-managed serving."
+      },
+      {
+        "id": "tech:coreweave",
+        "role": "Kubernetes-native GPU cloud for large training and inference fleets."
+      },
+      {
+        "id": "tech:runpod",
+        "role": "Flexible GPU cloud with pod and serverless workers."
+      },
+      {
+        "id": "tech:baseten",
+        "role": "Managed model serving platform with autoscaling endpoints."
+      },
+      {
+        "id": "tech:together-ai",
+        "role": "Managed open-weight inference with broad model catalog."
+      },
+      {
+        "id": "tech:fireworks",
+        "role": "Managed fine-tuning and inference platform."
+      },
+      {
+        "id": "tech:modal",
+        "role": "Serverless compute for bursty inference and batch jobs."
+      },
+      {
+        "id": "tech:vllm",
+        "role": "Portable high-throughput serving engine across GPU vendors."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:lambda-labs",
+        "role": "Raw GPU cloud instances for self-managed serving.",
+        "name": "Lambda Labs",
+        "kind": "cloud_service",
+        "summary": "GPU cloud provider offering on-demand and reserved cloud GPUs and workstations for AI training and inference workloads.",
+        "path": "knowledge/resources/ai-ml/model-providers/lambda-labs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:coreweave",
+        "role": "Kubernetes-native GPU cloud for large training and inference fleets.",
+        "name": "CoreWeave",
+        "kind": "cloud_service",
+        "summary": "Specialized GPU cloud offering high-performance GPU instances and Kubernetes-native AI infrastructure at scale.",
+        "path": "knowledge/resources/ai-ml/model-providers/coreweave.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:runpod",
+        "role": "Flexible GPU cloud with pod and serverless workers.",
+        "name": "RunPod",
+        "kind": "cloud_service",
+        "summary": "On-demand GPU cloud renting consumer and datacenter GPUs by the hour for training, inference, and ephemeral pods.",
+        "path": "knowledge/resources/ai-ml/model-providers/runpod.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:baseten",
+        "role": "Managed model serving platform with autoscaling endpoints.",
+        "name": "Baseten",
+        "kind": "cloud_service",
+        "summary": "Baseten hosted model inference platform for deploying custom and open-weight models behind production APIs.",
+        "path": "knowledge/resources/ai-ml/model-providers/baseten.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:together-ai",
+        "role": "Managed open-weight inference with broad model catalog.",
+        "name": "Together AI",
+        "kind": "cloud_service",
+        "summary": "Hosted inference, fine-tuning, and dedicated-endpoint platform for open-weight models with an OpenAI-compatible API and usage-based pricing.",
+        "path": "knowledge/resources/ai-ml/model-providers/together-ai.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:fireworks",
+        "role": "Managed fine-tuning and inference platform.",
+        "name": "Fireworks AI",
+        "kind": "cloud_service",
+        "summary": "Hosted inference platform for open-weight LLMs and multimodal models with an OpenAI-compatible API, fine-tuning, and usage-based pricing.",
+        "path": "knowledge/resources/ai-ml/model-providers/fireworks.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:modal",
+        "role": "Serverless compute for bursty inference and batch jobs.",
+        "name": "Modal",
+        "kind": "cloud_service",
+        "summary": "Serverless cloud platform and Python SDK for running containers, GPUs, endpoints, and isolated Modal Sandboxes for untrusted agent-generated code.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/modal.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vllm",
+        "role": "Portable high-throughput serving engine across GPU vendors.",
+        "name": "vLLM",
+        "kind": "runtime_toolchain",
+        "summary": "High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API.",
+        "path": "knowledge/resources/ai-ml/inference-engines/vllm.md",
+        "icon_url": "https://media.brand.dev/2fc1b86b-4336-4d11-93e4-96749fcb0575.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "lakehouse-streaming-stack",
+    "title": "Lakehouse and Streaming SQL Stack",
+    "collection_type": "reference_stack",
+    "summary": "Open lakehouse tables (Iceberg, Delta Lake) on object storage, queried with Trino, fed by Kafka and Flink streaming, with Polars and DuckDB for local analytics.",
+    "problem_statement": "Batch-only warehouses react too slowly, proprietary tables lock data in, and streaming SQL products multiply; teams need one storage format serving batch and incremental workloads.",
+    "architecture_notes": "Kafka lands events; Flink processes streams; Iceberg or Delta Lake tables on S3/GCS provide ACID table semantics readable by Trino for federation, Polars for DataFrame work, and DuckDB locally. Materialize/RisingWave serve incremental materialized views where sub-second freshness matters.",
+    "setup_order": [
+      "Pick one table format (Iceberg or Delta Lake) and standardize writers on it.",
+      "Land raw events through Kafka with schema registry enforcement.",
+      "Process with Flink for arbitrary streaming logic; use Materialize/RisingWave only for incremental views.",
+      "Serve BI through Trino; keep Polars/DuckDB for notebook and local analysis."
+    ],
+    "tradeoffs": [
+      "Two table formats in one lake double compaction and governance work; choose one primary.",
+      "Incremental-view engines simplify freshness but add a stateful system to operate."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:iceberg",
+        "role": "Open table format with hidden partitioning and schema evolution."
+      },
+      {
+        "id": "tech:delta-lake",
+        "role": "ACID table storage layer for Lakehouse architectures."
+      },
+      {
+        "id": "tech:trino",
+        "role": "Federated distributed SQL query engine over lakehouse tables."
+      },
+      {
+        "id": "tech:flink",
+        "role": "Stateful stream processing framework for continuous pipelines."
+      },
+      {
+        "id": "tech:kafka",
+        "role": "Event streaming backbone feeding tables and stream jobs."
+      },
+      {
+        "id": "tech:materialize",
+        "role": "Streaming SQL database maintaining incremental materialized views."
+      },
+      {
+        "id": "tech:polars",
+        "role": "Fast Rust DataFrame library for local and cluster analytics."
+      },
+      {
+        "id": "tech:duckdb",
+        "role": "Embedded analytical SQL engine for local lakehouse queries."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:iceberg",
+        "role": "Open table format with hidden partitioning and schema evolution.",
+        "name": "Apache Iceberg",
+        "kind": "engineering_resource",
+        "summary": "Open table format for large analytical datasets on object storage providing ACID transactions, schema evolution, and partition evolution.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/iceberg.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:delta-lake",
+        "role": "ACID table storage layer for Lakehouse architectures.",
+        "name": "Delta Lake",
+        "kind": "engineering_resource",
+        "summary": "Open storage layer over Parquet on object storage adding ACID transactions, schema enforcement, and time travel for lakehouse tables.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/delta-lake.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:trino",
+        "role": "Federated distributed SQL query engine over lakehouse tables.",
+        "name": "Trino",
+        "kind": "database_engine",
+        "summary": "Distributed federated SQL query engine querying data across heterogeneous sources and lakehouse tables without moving data into the engine.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/trino.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:flink",
+        "role": "Stateful stream processing framework for continuous pipelines.",
+        "name": "Apache Flink",
+        "kind": "developer_tool",
+        "summary": "Distributed stream processing framework running dataflow and streaming SQL jobs with event-time windows, checkpoints, and exactly-once state.",
+        "path": "knowledge/resources/data-systems/stream-processing/flink.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kafka",
+        "role": "Event streaming backbone feeding tables and stream jobs.",
+        "name": "Apache Kafka",
+        "kind": "framework",
+        "summary": "Distributed event-streaming platform organizing durable, partitioned, replicated log records into topics consumed by stream processors and services at scale.",
+        "path": "knowledge/resources/data-systems/messaging-pipelines/kafka.md",
+        "icon_url": "https://media.brand.dev/297d6f58-b672-4e92-bf06-fbc7a2c11e13.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:materialize",
+        "role": "Streaming SQL database maintaining incremental materialized views.",
+        "name": "Materialize",
+        "kind": "database_engine",
+        "summary": "Streaming SQL database maintaining materialized views incrementally from operational sources so queries return consistently fresh results.",
+        "path": "knowledge/resources/data-systems/stream-processing/materialize.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:polars",
+        "role": "Fast Rust DataFrame library for local and cluster analytics.",
+        "name": "Polars",
+        "kind": "library",
+        "summary": "Fast dataframe library in Rust with Python bindings applying lazy query plans and Arrow memory format to large in-memory datasets.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/polars.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:duckdb",
+        "role": "Embedded analytical SQL engine for local lakehouse queries.",
+        "name": "DuckDB",
+        "kind": "database_engine",
+        "summary": "In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage.",
+        "path": "knowledge/resources/data-systems/nosql-databases/duckdb.md",
+        "icon_url": "https://media.brand.dev/f9cbb59e-f4e9-47aa-9ac0-187b3800b6b1.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "legacy-database-estate-stack",
+    "title": "Legacy Database Estate Stack",
+    "collection_type": "use_case",
+    "summary": "Operating and migrating legacy database estates: Oracle, Db2, SQL Server, SAP HANA, and Teradata alongside Percona MySQL and Firebird, with migration paths to PostgreSQL.",
+    "problem_statement": "Enterprises run revenue-critical workloads on Oracle, Db2, SQL Server, SAP HANA, and Teradata with licensing, skills, and mainframe-adjacent constraints that make rip-and-replace fantasy.",
+    "architecture_notes": "Keep licensing and support boundaries explicit per engine; replicate change data capture into PostgreSQL/warehouse targets incrementally; wrap legacy stored procedures behind APIs before rewriting; modernize drivers and connection pooling before schema work.",
+    "setup_order": [
+      "Inventory engines, versions, licensing metrics, and dependent applications.",
+      "Stabilize drivers, pooling, and observability on the legacy engines first.",
+      "Replicate read models to PostgreSQL or a warehouse via CDC for new workloads.",
+      "Migrate schemas app-by-app behind API contracts; decommission only with rollback paths."
+    ],
+    "tradeoffs": [
+      "Legacy engines carry unmatched maturity and vendor support at premium license and skills cost.",
+      "CDC-first migration keeps the old estate livable while new systems grow beside it."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:oracle",
+        "role": "Flagship enterprise relational database in long-lived estates."
+      },
+      {
+        "id": "tech:db2",
+        "role": "IBM relational database tied to mainframe and enterprise estates."
+      },
+      {
+        "id": "tech:mssql",
+        "role": "Microsoft SQL Server in Windows/.NET enterprise applications."
+      },
+      {
+        "id": "tech:sap-hana",
+        "role": "In-memory SAP platform database for ERP workloads."
+      },
+      {
+        "id": "tech:teradata",
+        "role": "Analytical MPP warehouse in large enterprise data estates."
+      },
+      {
+        "id": "tech:percona",
+        "role": "Community MySQL-compatible server with enterprise tooling."
+      },
+      {
+        "id": "tech:firebird",
+        "role": "Open-source relational database in long-tail business applications."
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Migration target and modern default for replicated workloads."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:oracle",
+        "role": "Flagship enterprise relational database in long-lived estates.",
+        "name": "Oracle Database",
+        "kind": "database_engine",
+        "summary": "Oracle enterprise relational database providing SQL and PL/SQL, RAC clustering, and ACID transactions for large transactional systems.",
+        "path": "knowledge/resources/data-systems/relational-databases/oracle.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:db2",
+        "role": "IBM relational database tied to mainframe and enterprise estates.",
+        "name": "IBM Db2",
+        "kind": "database_engine",
+        "summary": "IBM enterprise relational database providing SQL, ACID transactions, and mixed transactional and analytical workloads on Db2 editions.",
+        "path": "knowledge/resources/data-systems/relational-databases/db2.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:mssql",
+        "role": "Microsoft SQL Server in Windows/.NET enterprise applications.",
+        "name": "Microsoft SQL Server",
+        "kind": "database_engine",
+        "summary": "Microsoft relational database engine providing T-SQL, ACID transactions, and enterprise OLTP features on Windows, Linux, and containers.",
+        "path": "knowledge/resources/data-systems/relational-databases/mssql.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sap-hana",
+        "role": "In-memory SAP platform database for ERP workloads.",
+        "name": "SAP HANA",
+        "kind": "database_engine",
+        "summary": "SAP in-memory relational database combining row and column storage, SQL execution, and ACID transactions for SAP and analytic workloads.",
+        "path": "knowledge/resources/data-systems/relational-databases/sap-hana.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:teradata",
+        "role": "Analytical MPP warehouse in large enterprise data estates.",
+        "name": "Teradata",
+        "kind": "database_engine",
+        "summary": "Teradata enterprise analytical database providing massively parallel SQL, columnar storage, and ACID transactions for warehouse workloads.",
+        "path": "knowledge/resources/data-systems/relational-databases/teradata.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:percona",
+        "role": "Community MySQL-compatible server with enterprise tooling.",
+        "name": "Percona Server",
+        "kind": "database_engine",
+        "summary": "MySQL-compatible relational database server adding enhanced InnoDB performance, diagnostics, pluggable storage engines, and backup tooling.",
+        "path": "knowledge/resources/data-systems/relational-databases/percona.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:firebird",
+        "role": "Open-source relational database in long-tail business applications.",
+        "name": "Firebird",
+        "kind": "database_engine",
+        "summary": "Embeddable and server relational database providing SQL, stored procedures, and triggers with a small footprint for desktop and service applications.",
+        "path": "knowledge/resources/data-systems/relational-databases/firebird.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Migration target and modern default for replicated workloads.",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "legacy-frontend-modernization-kit",
+    "title": "Legacy Frontend Modernization Kit",
+    "collection_type": "use_case",
+    "summary": "Inventory and migration path for legacy web stacks: AngularJS, Backbone, Knockout, Dojo, Polymer, Ext JS, and Cordova hybrid apps moving to React/Vue/Capacitor.",
+    "problem_statement": "Long-lived frontends on AngularJS, Backbone, Knockout, Dojo, Polymer, or Ext JS accumulate unmaintained dependencies while business logic is too valuable to rewrite blindly.",
+    "architecture_notes": "Freeze features, characterize behavior with tests, then migrate incrementally: strangler-fig shells embed modern islands (React/Vue) behind the legacy router, data layers move first (REST contracts unchanged), and Cordova shells convert to Capacitor before any UI rewrite.",
+    "setup_order": [
+      "Inventory framework versions, plugins, and browser targets; record end-of-life dates.",
+      "Add characterization tests around critical user flows before touching code.",
+      "Convert hybrid shells from Cordova to Capacitor to stabilize the container.",
+      "Migrate leaf modules to modern components behind flags; retire legacy modules as islands prove out."
+    ],
+    "tradeoffs": [
+      "Strangler migration prolongs the legacy tail but de-risks revenue flows; big-bang rewrites are faster only when the app is small.",
+      "Legacy frameworks still run fine until browser or dependency rot forces the issue — schedule by risk, not fashion."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:angularjs",
+        "role": "Archived legacy framework whose apps this kit migrates away from."
+      },
+      {
+        "id": "tech:backbone",
+        "role": "Legacy MVC library commonly found in older dashboards."
+      },
+      {
+        "id": "tech:knockout",
+        "role": "MVVM library still present in enterprise line-of-business apps."
+      },
+      {
+        "id": "tech:dojo",
+        "role": "Legacy enterprise toolkit requiring staged replacement."
+      },
+      {
+        "id": "tech:polymer",
+        "role": "Archived web-components predecessor to Lit."
+      },
+      {
+        "id": "tech:extjs",
+        "role": "Commercial enterprise grid/UI suite in long-lived admin apps."
+      },
+      {
+        "id": "tech:cordova",
+        "role": "Archived hybrid-app shell converted to Capacitor during migration."
+      },
+      {
+        "id": "tech:capacitor",
+        "role": "Modern native bridge replacing Cordova shells."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:angularjs",
+        "role": "Archived legacy framework whose apps this kit migrates away from.",
+        "name": "AngularJS",
+        "kind": "library",
+        "summary": "Legacy JavaScript MVW framework that extended HTML with data binding, directives, scopes, and dependency injection for single-page applications before support ended.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/angularjs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:backbone",
+        "role": "Legacy MVC library commonly found in older dashboards.",
+        "name": "Backbone.js",
+        "kind": "library",
+        "summary": "Lightweight JavaScript MV* library providing Models, Views, Collections, events, and a Router synced to REST endpoints for single-page applications.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/backbone.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:knockout",
+        "role": "MVVM library still present in enterprise line-of-business apps.",
+        "name": "Knockout.js",
+        "kind": "library",
+        "summary": "Client-side JavaScript library for building rich interfaces with declarative bindings, observables, and computed values on a view model.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/knockout.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:dojo",
+        "role": "Legacy enterprise toolkit requiring staged replacement.",
+        "name": "Dojo Toolkit",
+        "kind": "library",
+        "summary": "Legacy JavaScript toolkit and widget library providing AMD modules, Dijit widgets, Ajax utilities, and cross-browser DOM, event, and data tooling.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/dojo.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:polymer",
+        "role": "Archived web-components predecessor to Lit.",
+        "name": "Polymer",
+        "kind": "library",
+        "summary": "Google-originated JavaScript library for building web components with custom elements, property systems, and data binding, now superseded in practice by Lit and modern web standards.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/polymer.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:extjs",
+        "role": "Commercial enterprise grid/UI suite in long-lived admin apps.",
+        "name": "Ext JS",
+        "kind": "library",
+        "summary": "Commercial JavaScript widget framework from Sencha providing a component model, data package, charts, and enterprise grid and form widgets for web applications.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/extjs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cordova",
+        "role": "Archived hybrid-app shell converted to Capacitor during migration.",
+        "name": "Apache Cordova",
+        "kind": "framework",
+        "summary": "Apache Cordova is a mobile framework that wraps HTML/CSS/JavaScript apps in native iOS/Android shells with plugins for device APIs; its parts are deprecated/archived and Capacitor is the successor for new apps.",
+        "path": "knowledge/resources/application-engineering/mobile-frameworks/cordova.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:capacitor",
+        "role": "Modern native bridge replacing Cordova shells.",
+        "name": "Capacitor",
+        "kind": "framework",
+        "summary": "Ionic cross-platform native runtime for running web apps as native iOS and Android apps with a TypeScript plugin bridge.",
+        "path": "knowledge/resources/application-engineering/mobile-frameworks/capacitor.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "llm-gateway-routing-and-eval-stack",
+    "title": "LLM Gateway Routing and Evaluation Stack",
+    "collection_type": "use_case",
+    "summary": "Multi-provider LLM access through OpenRouter, Groq, Together AI, Bedrock, and Vertex AI, with Braintrust, Helicone, Ragas, and Langfuse for tracing and evaluation.",
+    "problem_statement": "Applications hard-wired to one model provider break on outages, price changes, and rate limits, and ship prompt changes without evals that catch retrieval or answer-quality regressions.",
+    "architecture_notes": "Route requests through a gateway (OpenRouter by default) with ordered model fallbacks and per-provider keys kept server-side; send traces to Helicone or Langfuse; gate prompt and retrieval changes with Ragas metrics and Braintrust experiments before promotion.",
+    "setup_order": [
+      "Create provider accounts and store API keys in the secret manager, never in client code.",
+      "Point the app at OpenRouter with an ordered fallback model list matching your latency and cost budget.",
+      "Add Helicone or Langfuse tracing on the gateway client to capture model, tokens, cost, and latency.",
+      "Build a small golden dataset and run Ragas retrieval/answer metrics in CI for prompt changes.",
+      "Promote prompt versions only after Braintrust experiments beat the current production baseline."
+    ],
+    "tradeoffs": [
+      "Gateway routing adds a network hop and a vendor between the app and providers; direct SDKs remove that hop at the cost of owning failover logic.",
+      "Fallback models differ in quality and format adherence; treat a fallback as a degraded mode that still needs eval coverage, not an invisible swap."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:openrouter",
+        "role": "Primary gateway with provider routing, model fallbacks, and unified API keys."
+      },
+      {
+        "id": "tech:groq",
+        "role": "Low-latency inference provider used as a speed-optimized fallback target."
+      },
+      {
+        "id": "tech:together-ai",
+        "role": "Open-weight model hosting provider for cost-sensitive fallback chains."
+      },
+      {
+        "id": "tech:amazon-bedrock",
+        "role": "AWS-native model access when data residency or IAM controls require it."
+      },
+      {
+        "id": "tech:vertex-ai",
+        "role": "Google Cloud model access for workloads already standardized on GCP."
+      },
+      {
+        "id": "tech:openai-api",
+        "role": "Direct frontier model access when gateway abstraction is not wanted."
+      },
+      {
+        "id": "tech:anthropic-api",
+        "role": "Direct Anthropic model access as a first-party provider option."
+      },
+      {
+        "id": "tech:helicone",
+        "role": "Gateway-level observability for cost, latency, and cache behavior."
+      },
+      {
+        "id": "tech:langfuse",
+        "role": "Self-hostable LLM tracing and prompt/version management."
+      },
+      {
+        "id": "tech:braintrust",
+        "role": "Experiment tracking and eval-driven promotion of prompt changes."
+      },
+      {
+        "id": "tech:ragas",
+        "role": "RAG quality metrics for retrieval and answer faithfulness in CI."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:openrouter",
+        "role": "Primary gateway with provider routing, model fallbacks, and unified API keys.",
+        "name": "OpenRouter",
+        "kind": "cloud_service",
+        "summary": "Hosted multi-provider LLM gateway exposing models from many vendors through one OpenAI-compatible API with usage-based per-token billing.",
+        "path": "knowledge/resources/ai-ml/model-providers/openrouter.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:groq",
+        "role": "Low-latency inference provider used as a speed-optimized fallback target.",
+        "name": "Groq",
+        "kind": "cloud_service",
+        "summary": "Hosted LLM inference API on Groq LPU hardware, offering OpenAI-compatible chat completions focused on very low latency and usage-based billing.",
+        "path": "knowledge/resources/ai-ml/model-providers/groq.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:together-ai",
+        "role": "Open-weight model hosting provider for cost-sensitive fallback chains.",
+        "name": "Together AI",
+        "kind": "cloud_service",
+        "summary": "Hosted inference, fine-tuning, and dedicated-endpoint platform for open-weight models with an OpenAI-compatible API and usage-based pricing.",
+        "path": "knowledge/resources/ai-ml/model-providers/together-ai.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:amazon-bedrock",
+        "role": "AWS-native model access when data residency or IAM controls require it.",
+        "name": "Amazon Bedrock",
+        "kind": "cloud_service",
+        "summary": "AWS managed service providing access to foundation models from AWS and third parties via Converse and InvokeModel APIs with IAM-based authentication.",
+        "path": "knowledge/resources/ai-ml/model-providers/amazon-bedrock.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vertex-ai",
+        "role": "Google Cloud model access for workloads already standardized on GCP.",
+        "name": "Google Vertex AI",
+        "kind": "cloud_service",
+        "summary": "Google Cloud managed ML platform giving API access to Gemini and partner/open models via Model Garden with Google-account IAM authentication.",
+        "path": "knowledge/resources/ai-ml/model-providers/vertex-ai.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openai-api",
+        "role": "Direct frontier model access when gateway abstraction is not wanted.",
+        "name": "OpenAI API",
+        "kind": "cloud_service",
+        "summary": "Hosted multimodal LLM and reasoning model platform offering the Responses API, Structured Outputs, embeddings, audio, and official TypeScript/Python SDKs.",
+        "path": "knowledge/resources/ai-ml/model-providers/openai-api.md",
+        "icon_url": "https://media.brand.dev/f8259c33-850d-47d0-8bcd-6106143f96af.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:anthropic-api",
+        "role": "Direct Anthropic model access as a first-party provider option.",
+        "name": "Anthropic Claude API",
+        "kind": "cloud_service",
+        "summary": "Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration.",
+        "path": "knowledge/resources/ai-ml/model-providers/anthropic-api.md",
+        "icon_url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:helicone",
+        "role": "Gateway-level observability for cost, latency, and cache behavior.",
+        "name": "Helicone",
+        "kind": "cloud_service",
+        "summary": "Hosted LLM observability and AI gateway that logs requests, cost, and latency through a proxy header or base-URL change, with caching and rate-limit features.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/helicone.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:langfuse",
+        "role": "Self-hostable LLM tracing and prompt/version management.",
+        "name": "Langfuse",
+        "kind": "developer_tool",
+        "summary": "Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/langfuse.md",
+        "icon_url": "https://media.brand.dev/8808845b-dfb8-445b-9dd9-bc4a3092220f.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:braintrust",
+        "role": "Experiment tracking and eval-driven promotion of prompt changes.",
+        "name": "Braintrust",
+        "kind": "cloud_service",
+        "summary": "Hosted AI evaluation and observability platform for scoring LLM outputs, running eval datasets in CI, and tracing production AI applications.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/braintrust.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ragas",
+        "role": "RAG quality metrics for retrieval and answer faithfulness in CI.",
+        "name": "Ragas",
+        "kind": "library",
+        "summary": "Apache-2.0 Python library for evaluating RAG pipelines with metrics such as faithfulness, answer relevancy, and context recall precision.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/ragas.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "local-first-developer-toolkit",
     "title": "Local-First Fast Developer Toolkit",
     "collection_type": "use_case",
@@ -668,6 +3002,417 @@
         "path": "knowledge/resources/ai-ml/inference-engines/ollama.md",
         "icon_url": "https://media.brand.dev/a317d1c6-497b-4764-887a-81adabe91f3a.png",
         "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "local-kubernetes-gitops-stack",
+    "title": "Local Kubernetes and GitOps Stack",
+    "collection_type": "reference_stack",
+    "summary": "Reproducible local clusters with kind or K3s, Helm-packaged workloads, and Argo CD or Flux reconciliation from Git, matching production Kubernetes semantics.",
+    "problem_statement": "Docker-Compose-only local setups hide Kubernetes-specific failures (probes, RBAC, scheduling, ingress) that surface only after deployment, and manual cluster setup drifts between laptops.",
+    "architecture_notes": "kind spins a throwaway conformance cluster in Docker for CI-scale testing; K3s runs a lightweight full distribution locally; Helm templates the workload once; Argo CD or Flux reconciles the cluster from Git so local behavior matches the production GitOps loop.",
+    "setup_order": [
+      "Create the throwaway cluster with kind for tests or K3s for a persistent local cluster.",
+      "Package the workload as a versioned Helm chart with environment values overlays.",
+      "Install Argo CD or Flux and point it at the Git repository holding chart values.",
+      "Confirm reconciliation, drift correction, and rollback work before calling the setup done."
+    ],
+    "tradeoffs": [
+      "kind clusters run Kubernetes-in-Docker and cannot test node-level behavior; K3s is closer to a real node but heavier.",
+      "Running both Argo CD and Flux duplicates controllers; pick one reconciler per cluster."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:kind",
+        "role": "Throwaway Kubernetes-in-Docker clusters for local and CI testing."
+      },
+      {
+        "id": "tech:k3s",
+        "role": "Lightweight certified Kubernetes distribution for local clusters."
+      },
+      {
+        "id": "tech:kubernetes",
+        "role": "Container orchestration platform the local stack mirrors."
+      },
+      {
+        "id": "tech:helm",
+        "role": "Chart packaging and templating for Kubernetes workloads."
+      },
+      {
+        "id": "tech:argo-cd",
+        "role": "Declarative GitOps continuous delivery controller."
+      },
+      {
+        "id": "tech:fluxcd",
+        "role": "GitOps toolkit reconciling clusters and workloads from Git."
+      },
+      {
+        "id": "tech:docker",
+        "role": "Container runtime underpinning kind clusters."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:kind",
+        "role": "Throwaway Kubernetes-in-Docker clusters for local and CI testing.",
+        "name": "kind",
+        "kind": "developer_tool",
+        "summary": "Tool running local Kubernetes clusters inside Docker containers for fast, reproducible developer and CI testing of cluster-native workloads.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/kind.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:k3s",
+        "role": "Lightweight certified Kubernetes distribution for local clusters.",
+        "name": "K3s",
+        "kind": "runtime_toolchain",
+        "summary": "Lightweight certified Kubernetes distribution packaging a production-grade cluster into a single small binary with containerd and embedded storage options.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/k3s.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kubernetes",
+        "role": "Container orchestration platform the local stack mirrors.",
+        "name": "Kubernetes",
+        "kind": "developer_tool",
+        "summary": "Open-source container orchestration platform for declarative workload scheduling, service discovery, rolling deployments, autoscaling, and multi-node resilience.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/kubernetes.md",
+        "icon_url": "https://media.brand.dev/a6452c31-62d6-448f-95c5-b717c59d2f7f.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:helm",
+        "role": "Chart packaging and templating for Kubernetes workloads.",
+        "name": "Helm",
+        "kind": "runtime_toolchain",
+        "summary": "Kubernetes package manager templating YAML manifests into versioned charts with dependency management, values overrides, and release rollback.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/helm.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:argo-cd",
+        "role": "Declarative GitOps continuous delivery controller.",
+        "name": "Argo CD",
+        "kind": "cloud_service",
+        "summary": "Declarative GitOps continuous-delivery controller syncing Kubernetes cluster state from Git with application health, diffs, rollbacks, and a UI.",
+        "path": "knowledge/resources/infrastructure-ops/iac-provisioning/argo-cd.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:fluxcd",
+        "role": "GitOps toolkit reconciling clusters and workloads from Git.",
+        "name": "Flux CD",
+        "kind": "developer_tool",
+        "summary": "CNCF GitOps toolkit reconciling Kubernetes clusters from Git using a CLI, source/image automation controllers, and declarative Flux resources.",
+        "path": "knowledge/resources/infrastructure-ops/iac-provisioning/fluxcd.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:docker",
+        "role": "Container runtime underpinning kind clusters.",
+        "name": "Docker Engine (Moby)",
+        "kind": "developer_tool",
+        "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/docker.md",
+        "icon_url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
+        "icon_mode": "opaque"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "managed-cloud-data-services",
+    "title": "Managed Cloud Data Services",
+    "collection_type": "use_case",
+    "summary": "Serverless and managed data services spanning Spanner, Aurora, Neptune, DynamoDB, Zilliz, SQS, Pub/Sub, and Cloudflare KV for teams that want operations outsourced.",
+    "problem_statement": "Self-hosting every database engine consumes the team; but each managed service has different consistency, query, and pricing semantics that must be chosen deliberately.",
+    "architecture_notes": "Globally consistent relational workloads land on Spanner or Aurora; document/key-value access uses DynamoDB or Cloudflare KV at the edge; graph traversal uses Neptune; vector search uses Zilliz; queues use SQS or Google Pub/Sub with dead-letter handling end to end.",
+    "setup_order": [
+      "Classify each workload by consistency, latency, and query shape before picking a service.",
+      "Model access patterns first for key-value and document stores; managed does not fix data modeling.",
+      "Wire queues with dead-letter queues and idempotent consumers from day one.",
+      "Set budget alerts per service; serverless pricing punishes unbounded request loops."
+    ],
+    "tradeoffs": [
+      "Managed services trade operational control and portability for availability and elastic scaling.",
+      "Per-request pricing makes chatty access patterns expensive; batch and cache deliberately."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:spanner",
+        "role": "Globally distributed relational database with strong consistency."
+      },
+      {
+        "id": "tech:aurora",
+        "role": "Managed MySQL/PostgreSQL-compatible relational offering on AWS."
+      },
+      {
+        "id": "tech:neptune",
+        "role": "Managed property graph database for connected-data queries."
+      },
+      {
+        "id": "tech:dynamodb",
+        "role": "Serverless key-value and document database with single-digit-ms access."
+      },
+      {
+        "id": "tech:cloudflare-kv",
+        "role": "Edge key-value store for configuration and read-heavy cached data."
+      },
+      {
+        "id": "tech:zilliz",
+        "role": "Managed vector database service built on Milvus."
+      },
+      {
+        "id": "tech:sqs",
+        "role": "Managed message queue for decoupling AWS workloads."
+      },
+      {
+        "id": "tech:pubsub",
+        "role": "Managed global pub/sub messaging for event pipelines."
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Portable relational baseline the managed SQL services mirror."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:spanner",
+        "role": "Globally distributed relational database with strong consistency.",
+        "name": "Google Cloud Spanner",
+        "kind": "database_engine",
+        "summary": "Google Cloud globally distributed relational database providing external consistency, horizontal scalability, and SQL transactions across regions.",
+        "path": "knowledge/resources/data-systems/relational-databases/spanner.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aurora",
+        "role": "Managed MySQL/PostgreSQL-compatible relational offering on AWS.",
+        "name": "Amazon Aurora",
+        "kind": "database_engine",
+        "summary": "AWS-managed MySQL- and PostgreSQL-compatible relational database using a distributed storage layer separated from compute.",
+        "path": "knowledge/resources/data-systems/relational-databases/aurora.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:neptune",
+        "role": "Managed property graph database for connected-data queries.",
+        "name": "Amazon Neptune",
+        "kind": "database_engine",
+        "summary": "AWS-managed graph database supporting property graphs with Gremlin and Cypher plus RDF with SPARQL in one service.",
+        "path": "knowledge/resources/data-systems/graph-databases/neptune.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:dynamodb",
+        "role": "Serverless key-value and document database with single-digit-ms access.",
+        "name": "Amazon DynamoDB",
+        "kind": "database_engine",
+        "summary": "AWS-managed serverless NoSQL database using key-value and document items, with single-digit-millisecond access at virtually any scale.",
+        "path": "knowledge/resources/data-systems/nosql-databases/dynamodb.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cloudflare-kv",
+        "role": "Edge key-value store for configuration and read-heavy cached data.",
+        "name": "Cloudflare KV",
+        "kind": "cloud_service",
+        "summary": "Cloudflare edge key-value storage service that replicates data globally for low-latency reads from Workers at the edge.",
+        "path": "knowledge/resources/data-systems/caching-kv/cloudflare-kv.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:zilliz",
+        "role": "Managed vector database service built on Milvus.",
+        "name": "Zilliz Cloud",
+        "kind": "cloud_service",
+        "summary": "Fully managed cloud vector database service based on Milvus for hosting embeddings and similarity search without operating clusters.",
+        "path": "knowledge/resources/data-systems/vector-databases/zilliz.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sqs",
+        "role": "Managed message queue for decoupling AWS workloads.",
+        "name": "Amazon SQS",
+        "kind": "cloud_service",
+        "summary": "AWS-managed message queue service providing standard and FIFO queues with at-least-once delivery for decoupling distributed components.",
+        "path": "knowledge/resources/data-systems/messaging-pipelines/sqs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:pubsub",
+        "role": "Managed global pub/sub messaging for event pipelines.",
+        "name": "Google Cloud Pub/Sub",
+        "kind": "cloud_service",
+        "summary": "Google Cloud managed messaging service providing globally distributed publish/subscribe topics and subscriptions with at-least-once delivery.",
+        "path": "knowledge/resources/data-systems/messaging-pipelines/pubsub.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Portable relational baseline the managed SQL services mirror.",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "managed-warehouse-and-graph-stack",
+    "title": "Managed Warehouse and Graph Analytics Stack",
+    "collection_type": "use_case",
+    "summary": "Cloud data warehouses (Snowflake, BigQuery, Redshift, Doris) for analytical workloads, federated with Trino/Presto and graph engines TerminusDB and Stardog for connected data.",
+    "problem_statement": "Analytical teams outgrow single-node warehouses while graph-shaped questions (fraud rings, lineage, identity) fit SQL poorly; managed services help but pricing and federation semantics differ sharply.",
+    "architecture_notes": "Land analytical data in one warehouse (Snowflake, BigQuery, or Redshift) or Doris for real-time serving; federate across sources with Trino/Presto instead of ETL-ing everything; project entity relationships into TerminusDB or Stardog when traversal queries dominate.",
+    "setup_order": [
+      "Pick the warehouse by concurrency model and pricing shape with real query benchmarks.",
+      "Keep raw data in open lakehouse tables so Trino federation remains an exit option.",
+      "Model graph projections as derived datasets, regenerated from warehouse tables.",
+      "Set per-workload warehouse size caps and query timeouts before onboarding teams."
+    ],
+    "tradeoffs": [
+      "Serverless warehouses (BigQuery) remove sizing work but per-byte pricing punishes repeated full scans.",
+      "Dual warehouse plus graph store doubles governance; only add the graph tier when traversal is a hot path."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:snowflake",
+        "role": "Managed analytical warehouse with separated storage and compute."
+      },
+      {
+        "id": "tech:bigquery",
+        "role": "Serverless warehouse with per-byte query pricing on Google Cloud."
+      },
+      {
+        "id": "tech:redshift",
+        "role": "AWS analytical warehouse with RA3 compute/storage choices."
+      },
+      {
+        "id": "tech:doris",
+        "role": "Real-time analytical database for serving-grade OLAP queries."
+      },
+      {
+        "id": "tech:presto",
+        "role": "Federated SQL engine competing with Trino for cross-source queries."
+      },
+      {
+        "id": "tech:trino",
+        "role": "Federated query layer over warehouses, lakes, and catalogs."
+      },
+      {
+        "id": "tech:terminusdb",
+        "role": "Git-like document/graph database with versioned data products."
+      },
+      {
+        "id": "tech:stardog",
+        "role": "Knowledge graph platform with RDF, reasoning, and virtual graphs."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:snowflake",
+        "role": "Managed analytical warehouse with separated storage and compute.",
+        "name": "Snowflake",
+        "kind": "cloud_service",
+        "summary": "Cloud data platform providing separated storage and compute SQL warehousing with multi-cluster scaling and governed data sharing.",
+        "path": "knowledge/resources/data-systems/nosql-databases/snowflake.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:bigquery",
+        "role": "Serverless warehouse with per-byte query pricing on Google Cloud.",
+        "name": "Google BigQuery",
+        "kind": "cloud_service",
+        "summary": "Google Cloud serverless data warehouse providing SQL analytics over petabyte-scale columnar storage with separation of storage and compute.",
+        "path": "knowledge/resources/data-systems/nosql-databases/bigquery.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:redshift",
+        "role": "AWS analytical warehouse with RA3 compute/storage choices.",
+        "name": "Amazon Redshift",
+        "kind": "cloud_service",
+        "summary": "AWS-managed petabyte-scale data warehouse providing columnar SQL analytics, massively parallel query execution, and integrations with AWS storage.",
+        "path": "knowledge/resources/data-systems/relational-databases/redshift.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:doris",
+        "role": "Real-time analytical database for serving-grade OLAP queries.",
+        "name": "Apache Doris",
+        "kind": "database_engine",
+        "summary": "MPP columnar analytical database providing real-time SQL querying over large partitioned tables for dashboards and reporting workloads.",
+        "path": "knowledge/resources/data-systems/nosql-databases/doris.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:presto",
+        "role": "Federated SQL engine competing with Trino for cross-source queries.",
+        "name": "PrestoDB",
+        "kind": "database_engine",
+        "summary": "Distributed SQL query engine federating interactive analytics across data warehouses, lakes, and relational sources in place.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/presto.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:trino",
+        "role": "Federated query layer over warehouses, lakes, and catalogs.",
+        "name": "Trino",
+        "kind": "database_engine",
+        "summary": "Distributed federated SQL query engine querying data across heterogeneous sources and lakehouse tables without moving data into the engine.",
+        "path": "knowledge/resources/data-systems/lakehouse-formats/trino.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:terminusdb",
+        "role": "Git-like document/graph database with versioned data products.",
+        "name": "TerminusDB",
+        "kind": "database_engine",
+        "summary": "Versioned document-graph database storing RDF-backed data with Git-like branching, schema constraints, and GraphQL and WOQL querying.",
+        "path": "knowledge/resources/data-systems/graph-databases/terminusdb.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stardog",
+        "role": "Knowledge graph platform with RDF, reasoning, and virtual graphs.",
+        "name": "Stardog",
+        "kind": "database_engine",
+        "summary": "Enterprise knowledge graph platform storing RDF data with SPARQL querying, virtual graphs over relational sources, and governed access.",
+        "path": "knowledge/resources/data-systems/graph-databases/stardog.md",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },
@@ -947,6 +3692,171 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "open-weights-local-inference-stack",
+    "title": "Open-Weight Local Inference Stack",
+    "collection_type": "use_case",
+    "summary": "Run open-weight models locally with llama.cpp, Ollama, LM Studio, KoboldCpp, and Jan; serve at scale with vLLM; add Whisper, Kokoro TTS, and Stable Diffusion/FLUX media pipelines.",
+    "problem_statement": "Teams want capable models without per-token APIs, but local stacks differ wildly in quantization support, GPU utilization, and multimodal coverage, and picking blind wastes weeks.",
+    "architecture_notes": "Start development with Ollama or LM Studio for one-click local GGUF models; llama.cpp underpins custom builds; KoboldCpp/Jan serve text-generation hobby and offline cases; production GPU serving moves to vLLM. Pipeline services wrap faster-whisper (STT), Kokoro (TTS), and Stable Diffusion/FLUX (images) behind the same API habits.",
+    "setup_order": [
+      "Benchmark candidate models in LM Studio/Ollama against your golden prompts on target hardware.",
+      "Standardize on Ollama for developer laptops; pin model digests in project config.",
+      "Add faster-whisper and Kokoro sidecars where voice I/O is required.",
+      "Promote winning model+quantization combos to vLLM serving for shared GPU environments."
+    ],
+    "tradeoffs": [
+      "Local inference trades per-token cost for hardware, thermals, and model-update operations.",
+      "GGUF quantizations vary in quality loss; the same model at different quant levels is a different product."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:llama-cpp",
+        "role": "C++ inference engine for GGUF models on CPU/GPU/edge hardware."
+      },
+      {
+        "id": "tech:ollama",
+        "role": "One-command local model runner with a simple HTTP API."
+      },
+      {
+        "id": "tech:lm-studio",
+        "role": "Desktop GUI for discovering and testing local models."
+      },
+      {
+        "id": "tech:koboldcpp",
+        "role": "Single-binary local text generation server with broad format support."
+      },
+      {
+        "id": "tech:jan",
+        "role": "Offline desktop AI assistant running local models."
+      },
+      {
+        "id": "tech:vllm",
+        "role": "High-throughput GPU serving for shared/production environments."
+      },
+      {
+        "id": "tech:faster-whisper",
+        "role": "Fast Whisper speech-to-text inference runtime."
+      },
+      {
+        "id": "tech:kokoro",
+        "role": "Lightweight local text-to-speech model and pipeline."
+      },
+      {
+        "id": "tech:stable-diffusion",
+        "role": "Open-weight text-to-image model family for local generation."
+      },
+      {
+        "id": "tech:flux",
+        "role": "Flux image generation models from Black Forest Labs."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:llama-cpp",
+        "role": "C++ inference engine for GGUF models on CPU/GPU/edge hardware.",
+        "name": "llama.cpp",
+        "kind": "runtime_toolchain",
+        "summary": "llama.cpp is a lightweight C/C++ LLM inference engine running GGUF-quantized models locally on CPU, Apple Silicon, and GPUs via multiple backends.",
+        "path": "knowledge/resources/ai-ml/inference-engines/llama-cpp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ollama",
+        "role": "One-command local model runner with a simple HTTP API.",
+        "name": "Ollama",
+        "kind": "developer_tool",
+        "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
+        "path": "knowledge/resources/ai-ml/inference-engines/ollama.md",
+        "icon_url": "https://media.brand.dev/a317d1c6-497b-4764-887a-81adabe91f3a.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:lm-studio",
+        "role": "Desktop GUI for discovering and testing local models.",
+        "name": "LM Studio",
+        "kind": "developer_tool",
+        "summary": "Free desktop GUI application for discovering, downloading, and running local LLMs with a built-in OpenAI-compatible local server.",
+        "path": "knowledge/resources/ai-ml/inference-engines/lm-studio.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:koboldcpp",
+        "role": "Single-binary local text generation server with broad format support.",
+        "name": "KoboldCpp",
+        "kind": "developer_tool",
+        "summary": "Self-contained local text-generation application bundling llama.cpp-derived inference for chat, roleplay, and story generation.",
+        "path": "knowledge/resources/ai-ml/inference-engines/koboldcpp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:jan",
+        "role": "Offline desktop AI assistant running local models.",
+        "name": "Jan",
+        "kind": "developer_tool",
+        "summary": "AGPL-3.0-only open-source desktop app for running local LLMs offline with model management and a local OpenAI-compatible server.",
+        "path": "knowledge/resources/ai-ml/inference-engines/jan.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vllm",
+        "role": "High-throughput GPU serving for shared/production environments.",
+        "name": "vLLM",
+        "kind": "runtime_toolchain",
+        "summary": "High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API.",
+        "path": "knowledge/resources/ai-ml/inference-engines/vllm.md",
+        "icon_url": "https://media.brand.dev/2fc1b86b-4336-4d11-93e4-96749fcb0575.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:faster-whisper",
+        "role": "Fast Whisper speech-to-text inference runtime.",
+        "name": "faster-whisper",
+        "kind": "library",
+        "summary": "MIT Python library reimplementing OpenAI Whisper speech recognition on CTranslate2 for fast local transcription on CPU and GPU.",
+        "path": "knowledge/resources/ai-ml/speech-audio-ai/faster-whisper.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kokoro",
+        "role": "Lightweight local text-to-speech model and pipeline.",
+        "name": "Kokoro TTS",
+        "kind": "library",
+        "summary": "Apache-2.0 small text-to-speech model and Python package generating natural speech locally in many voices/languages.",
+        "path": "knowledge/resources/ai-ml/speech-audio-ai/kokoro.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stable-diffusion",
+        "role": "Open-weight text-to-image model family for local generation.",
+        "name": "Stable Diffusion",
+        "kind": "ai_model",
+        "summary": "Stability AI text-to-image latent diffusion family conditioned by a CLIP text encoder truncated at 77 tokens per prompt chunk.",
+        "path": "knowledge/resources/ai-ml/open-weight-models/stable-diffusion.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:flux",
+        "role": "Flux image generation models from Black Forest Labs.",
+        "name": "FLUX (Black Forest Labs)",
+        "kind": "ai_model",
+        "summary": "Black Forest Labs text-to-image diffusion-transformer family conditioned on T5/CLIP encoders; one prompt yields one image.",
+        "path": "knowledge/resources/ai-ml/open-weight-models/flux.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "python-ai-agent-backend",
     "title": "Python AI Agent & API Reference Stack",
     "collection_type": "reference_stack",
@@ -1070,6 +3980,115 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "rust-native-toolchain-stack",
+    "title": "Rust Native Toolchain Stack",
+    "collection_type": "reference_stack",
+    "summary": "End-to-end Rust development with Cargo builds, Clippy lints, Cargo Test suites, and Wasmtime sandboxed execution for native binaries and WebAssembly components.",
+    "problem_statement": "Rust teams often assemble build, lint, test, and sandbox tooling ad hoc, losing the guarantees Cargo workspaces, Clippy lints, and capability-based Wasm execution provide by default.",
+    "architecture_notes": "Cargo drives builds, dependency resolution, and workspace tests; Clippy raises lint levels in CI; binaries or Wasm components run under Wasmtime when untrusted code must execute with capability-limited host access.",
+    "setup_order": [
+      "Scaffold the workspace with Cargo and pin the toolchain with rust-toolchain.toml.",
+      "Run Clippy with warnings denied in CI alongside formatting checks.",
+      "Exercise library and binary crates with Cargo Test before release builds.",
+      "Execute untrusted plugin code through Wasmtime components instead of in-process linking."
+    ],
+    "tradeoffs": [
+      "Compile-time guarantees cost iteration speed; keep incremental profiles tuned rather than weakening checks.",
+      "Wasmtime capability restrictions require explicit host-function design for plugins that need I/O."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:rust",
+        "role": "Systems language with compile-time memory and thread safety."
+      },
+      {
+        "id": "tech:cargo",
+        "role": "Build system and package manager for Rust crates and workspaces."
+      },
+      {
+        "id": "tech:clippy",
+        "role": "Official lint suite integrated with Cargo."
+      },
+      {
+        "id": "tech:cargo-test",
+        "role": "Standard test runner for Rust unit and integration suites."
+      },
+      {
+        "id": "tech:wasmtime",
+        "role": "WebAssembly runtime for sandboxed component execution."
+      },
+      {
+        "id": "tech:tauri",
+        "role": "Desktop application backend written in Rust."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:rust",
+        "role": "Systems language with compile-time memory and thread safety.",
+        "name": "Rust",
+        "kind": "language",
+        "summary": "Compiled systems programming language enforcing compile-time memory safety and thread safety via ownership and borrowing without a garbage collector.",
+        "path": "knowledge/resources/foundations/languages/rust.md",
+        "icon_url": "https://media.brand.dev/86035ec8-33d0-4d4a-bdb4-a767f9f63072.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:cargo",
+        "role": "Build system and package manager for Rust crates and workspaces.",
+        "name": "Cargo",
+        "kind": "runtime_toolchain",
+        "summary": "Rust build system and package manager resolving crates.io dependencies, compiling workspaces, and producing reproducible Cargo.lock builds.",
+        "path": "knowledge/resources/foundations/package-managers/cargo.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:clippy",
+        "role": "Official lint suite integrated with Cargo.",
+        "name": "Clippy",
+        "kind": "developer_tool",
+        "summary": "Rust's official linter (Clippy) that catches idiomatic mistakes, perf issues, and style problems beyond rustc warnings, with machine-applicable fix suggestions.",
+        "path": "knowledge/resources/quality-security/linting-formatting/clippy.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cargo-test",
+        "role": "Standard test runner for Rust unit and integration suites.",
+        "name": "Cargo Test",
+        "kind": "developer_tool",
+        "summary": "Cargo's built-in test runner that compiles unit/integration tests and doc tests, runs them in parallel by default, and reports failures with backtraces.",
+        "path": "knowledge/resources/quality-security/testing-frameworks/cargo-test.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:wasmtime",
+        "role": "WebAssembly runtime for sandboxed component execution.",
+        "name": "Wasmtime",
+        "kind": "runtime_toolchain",
+        "summary": "Standalone WebAssembly runtime from the Bytecode Alliance executing Wasm modules and components with WASI system access.",
+        "path": "knowledge/resources/foundations/runtimes/wasmtime.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:tauri",
+        "role": "Desktop application backend written in Rust.",
+        "name": "Tauri",
+        "kind": "framework",
+        "summary": "Rust-backed framework for small, memory-safe cross-platform desktop and mobile apps pairing any web frontend with the OS native WebView.",
+        "path": "knowledge/resources/application-engineering/desktop-frameworks/tauri.md",
+        "icon_url": "https://media.brand.dev/67212827-9722-47b9-bb42-c3e64b4f0711.svg",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "self-hosted-infra-and-observability",
     "title": "Self-Hosted Infrastructure & Telemetry Stack",
     "collection_type": "reference_stack",
@@ -1160,6 +4179,158 @@
         "path": "knowledge/resources/infrastructure-ops/observability-telemetry/opentelemetry.md",
         "icon_url": "https://media.brand.dev/634b5d83-fe10-4e30-a9ff-ffe3954c55e2.svg",
         "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "supply-chain-signing-and-sbom-gate",
+    "title": "Supply-Chain Signing and SBOM Gate",
+    "collection_type": "use_case",
+    "summary": "Keyless artifact signing with Sigstore and Cosign, SLSA provenance, CycloneDX SBOMs from Syft, and advisory scans with OSV-Scanner and Trivy gating releases.",
+    "problem_statement": "Teams ship container images and packages with no verifiable link between the built artifact, its source commit, and its component inventory, so incident response starts from guesswork.",
+    "architecture_notes": "CI builds the artifact, Syft emits a CycloneDX SBOM, Cosign signs keylessly via Sigstore Fulcio/Rekor, and the SLSA provenance attestation binds artifact to workflow and commit; OSV-Scanner and Trivy fail the gate on known-vulnerable components before deploy-time verification.",
+    "setup_order": [
+      "Generate a CycloneDX SBOM for every build artifact with Syft in CI.",
+      "Sign images and blobs keylessly with Cosign using the CI OIDC identity.",
+      "Attach SLSA provenance so verifiers can check builder, workflow, and source ref.",
+      "Scan the SBOM and image with OSV-Scanner and Trivy; fail on fixable criticals.",
+      "Verify signatures and provenance at deploy time before admitting the artifact."
+    ],
+    "tradeoffs": [
+      "Keyless signing removes key custody but ties trust to the OIDC issuer and transparency log availability.",
+      "SBOM completeness depends on scanner coverage; a green gate means no known advisories, not no vulnerabilities."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:sigstore",
+        "role": "Keyless signing infrastructure: Fulcio CA and Rekor transparency log."
+      },
+      {
+        "id": "tech:cosign",
+        "role": "CLI that signs and verifies containers, blobs, and attestations."
+      },
+      {
+        "id": "tech:slsa",
+        "role": "Provenance framework levels for build integrity claims."
+      },
+      {
+        "id": "tech:syft",
+        "role": "SBOM generation in CycloneDX and SPDX formats from images and filesystems."
+      },
+      {
+        "id": "resource:cyclonedx-specification",
+        "role": "SBOM format specification exchanged with scanners and registries."
+      },
+      {
+        "id": "tech:osv-scanner",
+        "role": "Lockfile and SBOM vulnerability scanning against the OSV database."
+      },
+      {
+        "id": "tech:trivy",
+        "role": "Image, filesystem, and IaC scanning for known vulnerabilities."
+      },
+      {
+        "id": "tech:openssf-scorecard",
+        "role": "Repository supply-chain hygiene scoring for upstream dependencies."
+      },
+      {
+        "id": "tech:github-actions",
+        "role": "CI platform whose OIDC identity anchors keyless signing."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:sigstore",
+        "role": "Keyless signing infrastructure: Fulcio CA and Rekor transparency log.",
+        "name": "Sigstore",
+        "kind": "developer_tool",
+        "summary": "Open-source signing ecosystem (Fulcio CA, Rekor transparency log, and Cosign CLI) for keyless signing and verification of containers, blobs, and attestations.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/sigstore.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cosign",
+        "role": "CLI that signs and verifies containers, blobs, and attestations.",
+        "name": "cosign",
+        "kind": "developer_tool",
+        "summary": "Sigstore CLI for signing and verifying container images and artifacts with keyless OIDC identity, transparency logs, and SBOM attestations.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/cosign.md",
+        "icon_url": "https://media.brand.dev/526b998e-53d9-4261-ab2e-bf1c71cdd97b.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:slsa",
+        "role": "Provenance framework levels for build integrity claims.",
+        "name": "SLSA",
+        "kind": "engineering_resource",
+        "summary": "SLSA (Supply-chain Levels for Software Artifacts) is an OpenSSF security framework defining build levels and provenance requirements to prevent tampering with software artifacts.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/slsa.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:syft",
+        "role": "SBOM generation in CycloneDX and SPDX formats from images and filesystems.",
+        "name": "Syft",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 CLI tool and Go library by Anchore that generates a Software Bill of Materials (SBOM) from container images, filesystems, and archives across dozens of packaging ecosystems.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/syft.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "resource:cyclonedx-specification",
+        "role": "SBOM format specification exchanged with scanners and registries.",
+        "name": "CycloneDX Specification",
+        "kind": "engineering_resource",
+        "summary": "Open standard (OWASP) for Software Bills of Materials describing components, dependencies, vulnerabilities, and supplier data in JSON/XML documents.",
+        "path": "knowledge/resources/engineering-resources/open-standards-specs/cyclonedx-specification.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:osv-scanner",
+        "role": "Lockfile and SBOM vulnerability scanning against the OSV database.",
+        "name": "OSV-Scanner",
+        "kind": "developer_tool",
+        "summary": "Google's open-source vulnerability scanner matching lockfiles, SBOMs, Git commits, and container images against the distributed OSV.dev advisory database.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/osv-scanner.md",
+        "icon_url": "https://media.brand.dev/3f68d258-d64c-443e-9c3f-e447e0689318.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:trivy",
+        "role": "Image, filesystem, and IaC scanning for known vulnerabilities.",
+        "name": "Trivy",
+        "kind": "developer_tool",
+        "summary": "All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/trivy.md",
+        "icon_url": "https://media.brand.dev/e78c0a33-171c-4c2a-a246-f9624ce2e82e.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:openssf-scorecard",
+        "role": "Repository supply-chain hygiene scoring for upstream dependencies.",
+        "name": "OpenSSF Scorecard",
+        "kind": "developer_tool",
+        "summary": "OpenSSF Scorecard analyses open-source repositories against security best-practice checks (branch protection, pinned deps, code review, fuzzing, and more) and emits scores for CI and public dashboards.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/openssf-scorecard.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:github-actions",
+        "role": "CI platform whose OIDC identity anchors keyless signing.",
+        "name": "GitHub Actions",
+        "kind": "cloud_service",
+        "summary": "Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners.",
+        "path": "knowledge/resources/infrastructure-ops/ci-cd/github-actions.md",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "icon_mode": "dark"
       }
     ]
   },

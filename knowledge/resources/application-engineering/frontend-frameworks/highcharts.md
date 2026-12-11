@@ -1,0 +1,111 @@
+---
+schema_version: "2.0.0"
+id: "tech:highcharts"
+record_revision: 1
+kind: "library"
+name: "Highcharts"
+aliases:
+  - "Highcharts JS"
+summary: "Proprietary commercial JavaScript charting library for interactive HTML5 charts (line, bar, pie, maps, stock) with accessibility tooling, export, and enterprise support plans."
+primary_category: "application-engineering"
+subcategory: "frontend-frameworks"
+tags: ["frontend", "javascript", "typescript", "analytics"]
+maintainer: {name: "Highsoft", type: "company", url: "https://www.highcharts.com"}
+external_ids: {github_repo: "highcharts/highcharts", npm_package: "highcharts", purl: "pkg:npm/highcharts"}
+links: {official_site: "https://www.highcharts.com", documentation: "https://www.highcharts.com/docs/", repository: "https://github.com/highcharts/highcharts", changelog: null, pricing: "https://www.highcharts.com/pricing/", security_advisories: null}
+license:
+  spdx: null
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "paid"
+  summary: "Commercial proprietary licence with paid plans (personal/commercial/enterprise); free evaluation terms apply. Verify current tiers on highcharts.com/pricing."
+  status: "unknown"
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["browser", "cross-platform"]
+languages: ["JavaScript", "TypeScript"]
+software_status: {state: "active", replaced_by: null, note: "Proprietary null licence in this record: Highcharts JS is commercially licensed (non-commercial/free tiers exist) — verify terms before production use."}
+verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+fit:
+  use_when:
+    - {statement: "Customer-facing dashboards needing polished interactive charts, accessibility module, and supported commercial licensing.", evidence_ids: ["ev-002"]}
+    - {statement: "Stock/map/chart products that benefit from Highcharts' module ecosystem and vendor support.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "OSS-licensed-only stacks that cannot accept a commercial charting licence per developer/domain.", evidence_ids: ["ev-002"]}
+    - {statement: "Simple charts where MIT/Apache libraries (Chart.js/ECharts) meet requirements without licence cost.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Licence compliance (developer count, domains, OEM redistribution) is a procurement task, not just an npm install.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:react", relation: "works_with", status: "conditional", conditions: "Highcharts runs in React apps imperatively (or via wrappers) as it targets the browser DOM directly.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: local_code
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["browser_dom_access"]
+  trust_notes: "Sanitize data/labels bound into chart titles and tooltips when they originate from user input."
+evidence:
+  - {id: "ev-001", claim: "Highcharts official site/docs describe its commercial JavaScript charting library including chart types, accessibility, and export features.", source_url: "https://www.highcharts.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "The highcharts/highcharts repository contains the Highcharts JS source; production use is governed by Highsoft commercial licences.", source_url: "https://github.com/highcharts/highcharts", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Current per-developer pricing tiers and OEM terms were not pinned; check the official pricing page."
+  - "Rangeserver/export-server deployment terms were not pinned in this revision."
+spec:
+  package_ecosystem: npm
+  package_name: highcharts
+  install_command: npm install highcharts
+  module_formats: ["esm", "cjs", "umd"]
+  typescript_types: bundled
+---
+
+# Highcharts
+
+## Overview
+Highcharts JS is a mature commercial charting library rendering interactive charts in HTML5. It offers a broad chart-type catalogue plus accessibility, exporting, stock, and map modules, backed by paid licences and support.
+
+## When to use
+- Customer-facing dashboards needing polished interactive charts, accessibility module, and supported commercial licensing.
+- Stock/map/chart products that benefit from Highcharts' module ecosystem and vendor support.
+
+## When to avoid
+- OSS-licensed-only stacks that cannot accept a commercial charting licence per developer/domain.
+- Simple charts where MIT/Apache libraries (Chart.js/ECharts) meet requirements without licence cost.
+
+## Installation and setup
+```bash
+npm install highcharts
+```
+
+## Configuration and usage
+Minimal usage:
+
+```typescript
+import Highcharts from "highcharts";
+
+Highcharts.chart("container", {
+  title: { text: "Quarterly sales" },
+  series: [{ name: "Sales", data: [120, 200, 150] }],
+});
+```
+
+## Limitations and trade-offs
+- Licence compliance (developer count, domains, OEM redistribution) is a procurement task, not just an npm install.
+- Exporting and stock/map features are separate modules/products with their own terms.
+- Licence, pricing, and feature claims in this record are limited to ev-001/ev-002 (official sources, observed 2026-12-11); exact current versions/prices are listed under Unknowns.
+
+## Security and trust
+- Sanitize data/labels bound into chart titles and tooltips when they originate from user input.
+- Keep highcharts patched; disable unused export/server modules in production bundles.
+- Official documentation: https://www.highcharts.com/docs/
+
+## Version notes
+- Highcharts ships frequent minor releases; pin a version and review upgrade notes for accessibility/rendering changes.
+- `latest_stable` is intentionally null in this revision (partially_verified, 2026-12-11); confirm the current release on the official repository/docs before pinning.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Highcharts official site/docs describe its commercial JavaScript charting library including chart types, accessibility, and export features. | https://www.highcharts.com | 2026-12-11 |
+| `ev-002` | The highcharts/highcharts repository contains the Highcharts JS source; production use is governed by Highsoft commercial licences. | https://github.com/highcharts/highcharts | 2026-12-11 |
+
+**Unknowns:** Current per-developer pricing tiers and OEM terms were not pinned; check the official pricing page. Rangeserver/export-server deployment terms were not pinned in this revision.

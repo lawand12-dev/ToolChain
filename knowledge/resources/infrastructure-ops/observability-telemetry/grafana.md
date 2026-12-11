@@ -1,0 +1,147 @@
+---
+schema_version: "2.0.0"
+id: "tech:grafana"
+record_revision: 1
+kind: "developer_tool"
+name: "Grafana"
+aliases: []
+summary: "Open-source observability platform visualising metrics, logs, and traces from Prometheus, Loki, Tempo, and other sources through dashboards and alerts."
+primary_category: "infrastructure-ops"
+subcategory: "observability-telemetry"
+tags: ["open-source", "self-hosted", "observability", "metrics", "analytics"]
+maintainer:
+  name: "Grafana Labs"
+  type: "company"
+  url: "https://grafana.com"
+external_ids:
+  github_repo: "grafana/grafana"
+links:
+  official_site: "https://grafana.com"
+  documentation: "https://grafana.com/docs/grafana/latest/"
+  repository: "https://github.com/grafana/grafana"
+  changelog: "https://github.com/grafana/grafana/releases"
+  pricing: "https://grafana.com/pricing/"
+  security_advisories: "https://github.com/grafana/grafana/security/advisories"
+license:
+  spdx: "AGPL-3.0-only"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "Grafana OSS is AGPL-3.0-only and free to self-host; Grafana Cloud and Enterprise features are commercial."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "browser", "cloud"]
+languages: ["Go", "TypeScript"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Distinguish AGPL-3.0 Grafana OSS from Grafana Cloud/Enterprise offerings sold by Grafana Labs."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: "You need dashboards and alerting over Prometheus metrics, Loki logs, and traces from many sources in one queryable UI."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "You only need raw metric storage/alert evaluation (Prometheus) with no visualisation layer, or licence policy forbids AGPL-3.0."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Best-in-class multi-source dashboards, traded against AGPL-3.0 obligations and operating provisioning/access control yourself."
+      evidence_ids: ["ev-001", "ev-002"]
+relationships:
+  - target_id: "tech:prometheus"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Grafana queries Prometheus through its native datasource and ships with Prometheus-focused dashboards and alerting."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+security:
+  execution_model: "network_service"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["datasource_credentials", "outbound_network"]
+  trust_notes: "Grafana admins can reach every connected datasource: enforce SSO/least-privilege roles, scope datasource permissions, and keep provisioning secrets out of Git."
+evidence:
+  - id: "ev-001"
+    claim: "The grafana/grafana repository publishes Grafana OSS under the AGPL-3.0-only license on GitHub."
+    source_url: "https://github.com/grafana/grafana"
+    source_tier: "tier1_official_primary"
+    version_scope: "all"
+    observed_at: "2026-12-11"
+  - id: "ev-002"
+    claim: "Official Grafana documentation covers dashboards, datasources (Prometheus, Loki, Tempo), alerting, and provisioning."
+    source_url: "https://grafana.com/docs/grafana/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-11"
+unknowns:
+  - "Latest stable Grafana release number is not pinned in this entry; check grafana/grafana releases before pinning."
+spec:
+  interface: "browser"
+  install_methods: ["docker image grafana/grafana", "apt/rpm packages", "Helm chart"]
+  primary_workflows: ["dashboard_visualisation", "multi_datasource_querying", "alerting", "provisioning"]
+  config_files: ["grafana.ini", "provisioning/"]
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
+---
+
+# Grafana
+
+## Overview
+Grafana is an open-source observability visualisation platform that queries metrics, logs, and traces from Prometheus, Loki, Tempo, and dozens of other datasources behind one dashboard/alerting UI. Dashboards are JSON intended for Git provisioning, and Explore correlates signals around a single investigation. Grafana OSS is AGPL-3.0-only; Grafana Cloud is the managed commercial counterpart.
+
+## When to use
+- You need dashboards and alerting over Prometheus metrics, Loki logs, and traces from many sources in one queryable UI.
+
+## When to avoid
+- You only need raw metric storage/alert evaluation (Prometheus) with no visualisation layer, or licence policy forbids AGPL-3.0.
+
+## Installation and setup
+Open `http://localhost:3000` for the first-run admin setup, then add Prometheus/Loki datasources. Persist `/var/lib/grafana` in a volume for production.
+
+```bash
+docker run -d --name grafana -p 127.0.0.1:3000:3000 grafana/grafana
+```
+
+## Configuration and usage
+Provision datasources declaratively instead of click-configuring them (file above: `provisioning/datasources/prometheus.yaml`):
+
+```yaml
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true
+```
+
+## Limitations and trade-offs
+- Grafana stores no telemetry itself; long-term retention and querying depend on your Prometheus/Loki/Tempo backends.
+- AGPL-3.0 terms apply to modified/distributed Grafana OSS code; Enterprise features are separately licensed.
+
+## Security and trust
+- Put Grafana behind SSO, disable anonymous admin, and scope datasource access per team; dashboard viewers can often query sensitive telemetry.
+- Rotate datasource credentials and audit API-key usage; treat exported dashboards as internal documents.
+
+## Version notes
+- Grafana releases frequently on the 11.x/12.x-era lines; the exact latest stable release is not pinned in this entry — check GitHub releases.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | The grafana/grafana repository publishes Grafana OSS under the AGPL-3.0-only license on GitHub. | github.com | 2026-12-11 |
+| `ev-002` | Official Grafana documentation covers dashboards, datasources (Prometheus, Loki, Tempo), alerting, and provisioning. | grafana.com | 2026-12-11 |
+
+**Unknowns:** Latest stable Grafana release number is not pinned in this entry; check grafana/grafana releases before pinning.

@@ -1,0 +1,120 @@
+---
+schema_version: "2.0.0"
+id: "tech:okta"
+record_revision: 1
+kind: "cloud_service"
+name: "Okta"
+aliases: ["Okta Identity Cloud"]
+summary: "Okta is an enterprise customer- and workforce-identity cloud providing SSO, MFA, federation, directories, and OAuth/OIDC token services for applications."
+primary_category: "application-engineering"
+subcategory: "auth-identity"
+tags: ["managed-saas", "auth", "api-first", "security"]
+maintainer: {name: "Okta", type: "company", url: "https://www.okta.com"}
+links: {official_site: "https://www.okta.com", documentation: "https://developer.okta.com/docs/", repository: null, changelog: null, pricing: "https://www.okta.com/pricing/", security_advisories: null}
+license:
+  spdx: null
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "unknown"
+  summary: "Hosted identity pricing is plan- and usage-based; confirm current Okta pricing before budgeting."
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+platforms: ["cloud", "browser"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Okta is a continuously updated managed identity SaaS; features and pricing change by plan."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "unversioned"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need enterprise SSO, federation, MFA, and directory services without operating an identity server.", evidence_ids: ["ev-002"]}
+    - {statement: "Your organisation standardises workforce/customer identity on Okta across many applications.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You require self-hosting or full data-residency control of the identity store inside your own infrastructure.", evidence_ids: ["ev-002"]}
+    - {statement: "You want auth tables in your database via a self-hosted library instead of per-user hosted pricing.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Okta removes identity operations and enterprise federation burden, but user data, customisation, and cost are governed by the vendor tenant and plan.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:auth0", relation: "alternative_to", status: "conditional", conditions: "Auth0 is Okta's customer-identity product line; Okta Identity Cloud also covers workforce identity at enterprise scale.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "remote_api"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_access_to_okta_tenant", "api_secret"]
+  trust_notes: "Protect Okta tenant admins with MFA/hardware keys, scope Management API tokens minimally, and validate token issuer/audience/signature in every API."
+evidence:
+  - {id: "ev-001", claim: "Okta presents Okta Identity Cloud on okta.com as its enterprise identity and access-management platform.", source_url: "https://www.okta.com/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Okta developer documentation covers OAuth 2.0/OIDC flows, tokens, users, groups, and application integration.", source_url: "https://developer.okta.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
+  - "Okta pricing, MAU/action limits, and plan-gated features were not verified in this revision; check okta.com/pricing."
+spec:
+  service_model: "saas_api"
+  self_hostable: false
+  api_styles: ["REST", "OAuth 2.0", "OpenID Connect", "SCIM"]
+  auth_methods: ["password", "enterprise_sso", "social_login", "mfa", "passkeys", "saml"]
+  free_tier_limits: null
+  data_portability: "Users/groups can be exported via APIs/SCIM; hosted directory and policies are vendor-managed."
+---
+
+# Okta
+
+## Overview
+Okta is an enterprise identity cloud for workforce and customer identity. Applications delegate sign-in to Okta tenants and receive OAuth2/OIDC tokens, while Okta provides SSO, MFA, lifecycle/directory management, federation, and admin APIs instead of a self-hosted identity server.
+
+## When to use
+- You need enterprise SSO, federation, MFA, and directory services without operating an identity server.
+- Your organisation standardises workforce/customer identity on Okta across many applications.
+- See the fit evidence IDs in the frontmatter for the documented basis of these conditions.
+
+## When to avoid
+- You require self-hosting or full data-residency control of the identity store inside your own infrastructure.
+- You want auth tables in your database via a self-hosted library instead of per-user hosted pricing.
+
+## Installation and setup
+Create an Okta tenant/application, then install the SDK for your stack:
+
+```bash
+npm install @okta/okta-auth-js
+```
+
+## Configuration and usage
+```typescript
+import { OktaAuth } from '@okta/okta-auth-js';
+
+const auth = new OktaAuth({
+  issuer: 'https://<your-tenant>.okta.com',
+  clientId: '<your-client-id>',
+  redirectUri: 'http://localhost:3000/login/callback'
+});
+```
+
+## Limitations and trade-offs
+- Okta removes identity operations and enterprise federation burden, but user data, customisation, and cost are governed by the vendor tenant and plan.
+- Customisation, user storage, and advanced features are plan- and tenant-bound; migration means re-homing users and policies.
+- Per-user/per-action pricing can dominate cost at large consumer scale.
+
+## Security and trust
+- Protect Okta tenant admins with MFA/hardware keys, scope Management API tokens minimally, and validate token issuer/audience/signature in every API.
+- Lock down tenant admins, rotate API tokens/secrets, and verify JWT issuer, audience, signature, and expiry on every protected API.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official documentation).
+
+## Version notes
+- Okta is a continuously updated SaaS with versioned SDKs; pin SDK versions and follow Okta release notes for SDK changes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Okta presents Okta Identity Cloud on okta.com as its enterprise identity and access-management platform. | https://www.okta.com/ | 2026-12-11 |
+| `ev-002` | Official Okta developer documentation covers OAuth 2.0/OIDC flows, tokens, users, groups, and application integration. | https://developer.okta.com/docs/ | 2026-12-11 |
+
+**Unknowns:** Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision. Okta pricing, MAU/action limits, and plan-gated features were not verified in this revision; check okta.com/pricing.

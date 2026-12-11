@@ -1,0 +1,119 @@
+---
+schema_version: "2.0.0"
+id: tech:redpanda
+record_revision: 1
+kind: database_engine
+name: "Redpanda"
+summary: "Kafka-compatible event streaming platform with a distributed replicated log, tiered storage, and the rpk CLI for topics and clusters."
+primary_category: data-systems
+subcategory: messaging-pipelines
+tags: ["messaging", "distributed-systems", "open-source", "self-hosted", "api-first"]
+maintainer:
+  name: "Redpanda Data"
+  type: company
+  url: "https://redpanda.com"
+external_ids:
+  github_repo: redpanda-data/redpanda
+links:
+  official_site: "https://redpanda.com"
+  documentation: "https://docs.redpanda.com"
+  repository: "https://github.com/redpanda-data/redpanda"
+license:
+  spdx: "Apache-2.0"
+  status: verified
+  evidence_ids: ["ev-001"]
+pricing:
+  model: freemium
+  summary: "Redpanda core is Apache-2.0 open source; enterprise features and Redpanda Cloud are commercially licensed."
+  status: verified
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You want Kafka-compatible streaming without ZooKeeper-era operations or JVM tuning.", evidence_ids: ["ev-002"]}
+    - {statement: "Your services need durable partitioned topics with consumer groups and standard Kafka clients.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You need the full Apache Kafka ecosystem edge - Connect and Kafka Streams JVM tooling - unchanged.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Kafka compatibility is broad but not identical; validate client, protocol, and Connect features you depend on.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:kafka, relation: alternative_to, status: conditional, conditions: "Redpanda implements Kafka-compatible APIs with different operational and licensing characteristics from Apache Kafka.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Secure Kafka listeners with TLS and SASL authentication in production; default local listeners are for development only."
+lock_in:
+  level: medium
+  notes: "Kafka-compatible APIs ease migration, but some features and tooling are Redpanda-specific."
+evidence:
+  - {id: ev-001, claim: "Redpanda GitHub repository is the primary source for the Kafka-compatible streaming platform; its core carries the Apache License 2.0.", source_url: "https://github.com/redpanda-data/redpanda", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Redpanda documentation describes topics, partition replication, tiered storage, and the rpk CLI.", source_url: "https://docs.redpanda.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Redpanda enterprise feature licensing and Redpanda Cloud pricing were not verified in this record."
+spec:
+  data_model: "distributed_event_log"
+  query_languages: ["Kafka API", "HTTP API"]
+  acid_support: false
+  deployment_modes: ["self_hosted", "managed", "distributed"]
+---
+
+# Redpanda
+
+## Overview
+Redpanda is a Kafka-compatible event streaming platform that stores records in a distributed replicated log. Producers and consumers use familiar Kafka clients while operators manage clusters with the rpk CLI.
+
+## When to use
+- You want Kafka-compatible streaming without ZooKeeper-era operations or JVM tuning.
+- Your services need durable partitioned topics with consumer groups and standard Kafka clients.
+
+## When to avoid
+- You need the full Apache Kafka ecosystem edge - Connect and Kafka Streams JVM tooling - unchanged.
+
+## Installation and setup
+```bash
+docker run -p 9092:9092 -it docker.redpanda.com/redpandadata/redpanda:latest \
+  redpanda start --overprovisioned --smp 1 \
+  --kafka-addr internal://0.0.0.0:9092 \
+  --advertise-kafka-addr external://127.0.0.1:9092
+```
+
+## Configuration and usage
+```bash
+rpk topic create orders
+echo '{"id": 1}' | rpk topic produce orders
+```
+
+## Limitations and trade-offs
+- Kafka compatibility is broad but not identical; validate client, protocol, and Connect features you depend on.
+- Enterprise and cloud features are licensed separately from the Apache-2.0 core.
+
+## Security and trust
+- Secure Kafka listeners with TLS and SASL authentication in production; default local listeners are for development only.
+- Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository | Official source | 2026-12-11 |
+| `ev-002` | Official docs | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Redpanda enterprise feature licensing and Redpanda Cloud pricing were not verified in this record.

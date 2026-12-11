@@ -1,0 +1,118 @@
+---
+schema_version: "2.0.0"
+id: "tech:obsidian"
+record_revision: 1
+kind: "developer_tool"
+name: "Obsidian"
+aliases: ["Obsidian notes", "obsidian.md"]
+summary: "Local-first Markdown knowledge-base app for linked notes with a graph view, extensible plugin ecosystem, and plain-text vaults you own on every platform."
+primary_category: "developer-tools"
+subcategory: "docs-authoring"
+tags: ["desktop", "markdown", "local-first", "extensible", "documentation"]
+maintainer:
+  name: "Obsidian"
+  type: "company"
+  url: "https://obsidian.md/"
+links:
+  official_site: "https://obsidian.md/"
+  documentation: "https://help.obsidian.md/"
+  repository: null
+license:
+  spdx: null
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Free for personal use with optional commercial and supporter licences; proprietary terms were not pinned as one SPDX record here."
+  status: "unknown"
+platforms: ["linux", "macos", "windows", "ios", "android"]
+languages: ["TypeScript", "JavaScript"]
+software_status:
+  state: "active"
+  note: "Widely adopted proprietary local-first note app; vaults are plain Markdown files, with plugins and Sync/Publish as paid extras."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You think in linked Markdown notes and want graph/backlink navigation over files on your own disk.", evidence_ids: ["ev-002"]}
+    - {statement: "You want daily-driver note-taking that stays usable offline and keeps data in portable files.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You require fully open-source software for policy reasons; Logseq/Trilium-class alternatives are open.", evidence_ids: ["ev-002"]}
+    - {statement: "Your team needs synchronous multi-user editing rather than vault sync through files/Git.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Polished local-first Markdown workflows and plugins, traded against proprietary app licensing (vault files stay yours and portable regardless.", evidence_ids: ["ev-001", "ev-002"]}
+relationships:
+  - {target_id: "tech:logseq", relation: "alternative_to", conditions: "Both are local-first linked-note apps over Markdown; Obsidian is proprietary and file-centric, Logseq is open-source and block/outliner-centric.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:trilium", relation: "alternative_to", conditions: "Both note apps with trees/graphs; Obsidian is local-file based, Trilium is a self-hosted database-backed knowledge base.", status: "verified", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
+  trust_notes: "Notes are local files, but community plugins execute JS in the app; install plugins from trusted sources and sync vaults via encrypted channels, since vaults often hold sensitive thinking."
+evidence:
+  - {id: "ev-001", claim: "Obsidian's official site presents Obsidian as a private, local-first Markdown knowledge base app available on desktop and mobile.", source_url: "https://obsidian.md/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Obsidian help documentation documents Obsidian's official product/documentation surface.", source_url: "https://help.obsidian.md/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable release number was not pinned for this record on 2026-12-11; check obsidian.md before citing one."
+  - "The app is proprietary with free personal use and paid commercial/Sync/Publish terms; no single SPDX identifier is recorded here."
+spec:
+  interface: "gui"
+  install_methods: ["installer"]
+  primary_workflows: ["markdown_note_taking", "knowledge_base_authoring", "link_graph_navigation", "daily_notes_and_journaling"]
+  config_files: ["<vault>/.obsidian/"]
+  ci_integration: false
+  offline_capable: true
+  lsp_or_ide_support: false
+---
+
+# Obsidian
+
+## Overview
+Obsidian is a local-first knowledge-base application built around a vault of plain Markdown files. Notes link with wikilinks, backlinks and a graph view surface the web of your thinking, and daily notes, templates, and community plugins extend it into a personal wiki, research notebook, or docs drafting space. The app is proprietary (free for personal use, paid commercial/Sync/Publish plans) but your vault remains ordinary files you can move, Git-version, or open anywhere.
+
+## When to use
+- You think in linked Markdown notes and want graph/backlink navigation over files on your own disk.
+- You want daily-driver note-taking that stays usable offline and keeps data in portable files.
+
+## When to avoid
+- You require fully open-source software for policy reasons; Logseq/Trilium-class alternatives are open.
+- Your team needs synchronous multi-user editing rather than vault sync through files/Git.
+
+## Installation and setup
+Install Obsidian with the package manager for your platform:
+```bash
+# Download the installer for your OS from obsidian.md, then open or create a vault folder
+ls ~/Documents  # pick any folder as your vault; notes are plain .md files
+```
+
+## Configuration and usage
+App and plugin settings live in `<vault>/.obsidian/`; because vaults are folders, you can version them with Git (mind large attachments):
+```bash
+cd ~/my-vault && git init && git add .obsidian *.md && git status --short
+```
+
+## Limitations and trade-offs
+- Proprietary client: open-source-only organisations should weigh Logseq/Trilium instead.
+- Sync/Publish are paid services; multi-device setups need them or your own file-sync/Git discipline.
+- Plugin count is a trust surface: community plugins run arbitrary JS inside the app.
+
+## Security and trust
+- Audit community plugins before enabling them in vaults containing secrets; plugins see every note.
+- Encrypted sync exists as a paid option — if you sync via third-party file sync, verify its encryption story.
+
+## Version notes
+- Exact latest stable release was not pinned for this record; check obsidian.md download page for the current release.
+- No single SPDX identifier is pinned here; personal use is free, commercial use needs the applicable licence.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Official Obsidian site | obsidian.md | 2026-12-11 |
+| `ev-002` | Official Obsidian help documentation | help.obsidian.md | 2026-12-11 |
+
+**Unknowns:** Exact latest stable release number was not pinned for this record on 2026-12-11; check obsidian.md before citing one. The app is proprietary with free personal use and paid commercial/Sync/Publish terms; no single SPDX identifier is recorded here.

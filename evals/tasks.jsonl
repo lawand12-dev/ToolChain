@@ -10,3 +10,9 @@
 {"id":"t-010","task":"Linter and formatter for JavaScript and TypeScript","constraints":["kind=developer_tool"],"expected_ids":["tech:biome"],"required_paths":["latest_stable","fit.use_when","fit.avoid_when"]}
 {"id":"t-011","task":"Semantic code navigation MCP server","constraints":["kind=mcp_server"],"expected_ids":["mcp:oraios-serena"],"required_paths":["latest_stable","fit.use_when","security"]}
 {"id":"t-012","task":"Agent instruction convention for a repo","constraints":[],"expected_ids":["resource:agents-md"],"required_paths":["latest_stable","fit.use_when","coverage.records_in_subcategory"]}
+{"id":"t-013","task":"Pick a serverless Postgres for a Next.js app","constraints":["kind=database_engine"],"expected_ids":["tech:neon"],"required_paths":["latest_stable","fit.use_when","pricing.model"]}
+{"id":"t-014","task":"Pick an LLM gateway with provider fallbacks","constraints":["kind=cloud_service"],"expected_ids":["tech:openrouter"],"required_paths":["fit.use_when","fit.avoid_when","security"]}
+{"id":"t-015","task":"Pick a throwaway local Kubernetes for CI","constraints":["kind=developer_tool"],"expected_ids":["tech:kind"],"required_paths":["fit.use_when","fit.tradeoffs"]}
+{"id":"t-016","task":"Pick a fast Rust bundler for a Vite app","constraints":["kind=runtime_toolchain"],"expected_ids":["tech:rolldown"],"required_paths":["fit.use_when","fit.avoid_when"]}
+{"id":"t-017","task":"Pick a cloud sandbox to run agent code","constraints":["kind=cloud_service"],"expected_ids":["tech:daytona","tech:e2b"],"required_paths":["fit.use_when","security"]}
+{"id":"t-018","task":"Pick keyless signing for container images","constraints":[],"expected_ids":["tech:sigstore"],"required_paths":["fit.use_when","fit.tradeoffs","pricing.model"]}

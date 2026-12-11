@@ -1,0 +1,103 @@
+---
+schema_version: "2.0.0"
+id: "tech:wasmtime"
+record_revision: 1
+kind: "runtime_toolchain"
+name: "Wasmtime"
+aliases: []
+summary: "Standalone WebAssembly runtime from the Bytecode Alliance executing Wasm modules and components with WASI system access."
+primary_category: "foundations"
+subcategory: "runtimes"
+tags: ["open-source", "runtime", "webassembly", "sandbox", "cross-platform", "cli-first"]
+maintainer: {"name": "Bytecode Alliance", "type": "foundation", "url": "https://bytecodealliance.org"}
+external_ids:
+  github_repo: "bytecodealliance/wasmtime"
+links:
+  official_site: "https://wasmtime.dev"
+  documentation: "https://docs.wasmtime.dev/"
+  repository: "https://github.com/bytecodealliance/wasmtime"
+  changelog: "https://github.com/bytecodealliance/wasmtime/releases"
+  pricing: null
+  security_advisories: null
+license: {"spdx": "Apache-2.0", "status": "verified", "evidence_ids": ["ev-001"]}
+pricing: {"model": "open_source_free", "summary": "Apache-2.0 licensed open-source runtime.", "status": "verified", "evidence_ids": ["ev-001"]}
+platforms: ["linux", "macos", "windows", "wasm", "cross-platform"]
+languages: ["WebAssembly"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Implements Wasm core, WASI, and the Component Model."
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+fit:
+  use_when:
+    - statement: "You embed or run untrusted/sandboxed WebAssembly components, build plugin systems, or run WASI workloads with capability-based permissions."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "You need a full application runtime with HTTP servers and package management, which Wasmtime deliberately does not provide."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Strong sandboxing and fast startup come with a component-model ecosystem that is still maturing and a lower-level API surface."
+      evidence_ids: ["ev-002"]
+relationships:
+  - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Rust compiles to WebAssembly that Wasmtime executes; its tooling handles WASI/component targets.", "status": "verified", "evidence_ids": ["ev-002"]}
+security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Run modules with least-privilege WASI permissions (--dir/--env only where needed); treat guest code as untrusted."}
+evidence:
+  - {"id": "ev-001", "claim": "The bytecodealliance/wasmtime repository LICENSE states Wasmtime is distributed under the Apache License 2.0.", "source_url": "https://github.com/bytecodealliance/wasmtime/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
+  - {"id": "ev-002", "claim": "Official Wasmtime docs describe Wasmtime as a standalone runtime for WebAssembly, WASI, and the Component Model by the Bytecode Alliance.", "source_url": "https://docs.wasmtime.dev/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+unknowns:
+  - "The exact latest stable Wasmtime release minor version was not recorded; check wasmtime.dev/releases before pinning."
+spec:
+  role: "runtime"
+  target_languages: ["WebAssembly"]
+  install_methods: ["standalone_installer", "cargo_install", "homebrew"]
+  supported_specs: ["WebAssembly core", "WASI", "Component Model"]
+  native_targets: ["linux-x64", "linux-arm64", "darwin-arm64", "windows-x64"]
+---
+
+# Wasmtime
+
+## Overview
+Wasmtime is a fast, secure standalone runtime for WebAssembly modules and components, implementing the Wasm core spec, WASI previews, and the Component Model. It is embedded in proxies, plugin systems, and edge/isolate platforms, and used directly from the CLI to run `.wasm` binaries with explicitly granted directory and environment access.
+
+## When to use
+- You embed or run untrusted/sandboxed WebAssembly components, build plugin systems, or run WASI workloads with capability-based permissions.
+- Plugin sandboxes, embeddable scripting in native apps, and running WASI CLI tools compiled from Rust/Go/C.
+
+## When to avoid
+- You need a full application runtime with HTTP servers and package management, which Wasmtime deliberately does not provide.
+- General web application serving; pair it with a host (proxy, server) rather than expecting framework features.
+
+## Installation and setup
+Install Wasmtime with the official installer script:
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://wasmtime.dev/install.sh | bash
+wasmtime --version
+```
+
+## Configuration and usage
+Run a Wasm binary with an explicitly granted directory:
+```bash
+wasmtime run --dir . ./app.wasm
+```
+
+## Limitations and trade-offs
+- The Component Model and WASI preview2 ecosystem is still stabilizing; APIs move between releases.
+- Wasmtime provides execution, not a package manager or HTTP framework — hosts supply those layers.
+- Strong sandboxing and fast startup come with a component-model ecosystem that is still maturing and a lower-level API surface.
+
+## Security and trust
+- Wasmtime's security model is capability-based: guests get only the filesystem/network access you grant.
+- Never map host directories or environment secrets into a guest that does not strictly need them.
+
+## Version notes
+- Wasmtime ships frequent minor releases tracking Wasm/WASI proposal maturity; exact latest minor was not recorded (see unknowns).
+- Pin a Wasmtime version when embedding, since WASI/component APIs differ across releases.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | The bytecodealliance/wasmtime repository LICENSE states Wasmtime is distributed under the Apache License 2.0. | github.com/bytecodealliance/wasmtime/blob/main/LICENSE | 2026-12-11 |
+| `ev-002` | Official Wasmtime docs describe Wasmtime as a standalone runtime for WebAssembly, WASI, and the Component Model by the Bytecode Alliance. | docs.wasmtime.dev/ | 2026-12-11 |
+
+**Unknowns:** The exact latest stable Wasmtime release minor version was not recorded; check wasmtime.dev/releases before pinning.

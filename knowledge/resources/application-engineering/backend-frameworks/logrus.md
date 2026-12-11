@@ -1,0 +1,123 @@
+---
+schema_version: "2.0.0"
+id: "tech:logrus"
+record_revision: 1
+kind: "library"
+name: "Logrus"
+aliases: ["logrus", "github.com/sirupsen/logrus"]
+summary: "Structured logging library for Go providing leveled loggers, formatters, and hooks; upstream v1 is maintenance-oriented, so check support before new adoption."
+primary_category: "application-engineering"
+subcategory: "backend-frameworks"
+tags: ["open-source", "go", "observability"]
+maintainer: {name: "Logrus contributors", type: "community", url: "https://github.com/sirupsen/logrus"}
+external_ids: {github_repo: "sirupsen/logrus"}
+links: {official_site: null, documentation: "https://pkg.go.dev/github.com/sirupsen/logrus", repository: "https://github.com/sirupsen/logrus", changelog: "https://github.com/sirupsen/logrus/releases", pricing: null, security_advisories: null}
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "MIT-licensed open-source Go library."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows"]
+languages: ["Go"]
+software_status:
+  state: "maintenance"
+  replaced_by: null
+  note: "Upstream v1 line is in maintenance mode; prefer stdlib slog or Zap for new projects unless Logrus formatters/hooks are already in use."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "An existing Go service already uses Logrus fields, formatters, or hooks and needs a compatible maintenance-line logger.", evidence_ids: ["ev-002"]}
+    - {statement: "You need leveled structured output (JSON or text formatters) with entry fields and hooks in a small Go codebase.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You are starting a new Go service and can use stdlib slog or Zap instead of adopting a maintenance-mode logger.", evidence_ids: ["ev-002"]}
+    - {statement: "Log volume or allocation overhead is critical; Logrus formatter/reflection costs are higher than Zap on hot paths.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Familiar API and rich formatter/hook ecosystem, traded against maintenance-mode upstream and slower hot-path performance.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:go", relation: "requires", status: "verified", conditions: "Logrus is a Go module (github.com/sirupsen/logrus) and must be built with the Go toolchain.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "Go"
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: "Never log secrets as fields; pin module versions in go.mod/go.sum, run govulncheck in CI, and verify upstream maintenance status before new adoption."
+evidence:
+  - {id: "ev-001", claim: "Logrus GitHub repository publishes the Go structured logger under the MIT License.", source_url: "https://github.com/sirupsen/logrus/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Logrus repository describes a structured logger for Go with levels, JSON/text formatters, fields, and hooks.", source_url: "https://github.com/sirupsen/logrus", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable Logrus v1 patch version was not pinned in this revision; check the sirupsen/logrus releases before upgrading."
+  - "Exact current upstream maintenance/security-fix policy should be confirmed in the repository before adopting Logrus for a new service."
+spec:
+  package_ecosystem: "Go"
+  package_name: "github.com/sirupsen/logrus"
+  install_command: "go get github.com/sirupsen/logrus"
+  module_formats: ["library"]
+  typescript_types: "none"
+---
+
+# Logrus
+
+## Overview
+Logrus is a structured logger for Go, distributed as `github.com/sirupsen/logrus`. It provides leveled log entries with fields, interchangeable `TextFormatter`/`JSONFormatter` output, and hooks for shipping entries to external systems. Logrus is widely deployed in legacy Go services, but the upstream v1 line is in maintenance mode, so new projects should usually prefer stdlib `log/slog` or Zap.
+
+## When to use
+- Maintaining existing Go services already built on Logrus fields, formatters, or hooks.
+- Small Go tools needing leveled JSON/text logs with per-entry fields without composing a logger core.
+
+## When to avoid
+- Greenfield Go services; adopt `log/slog` (stdlib) or Zap (performance) unless a Logrus-specific formatter/hook is required.
+- High-throughput paths where allocation and formatter overhead matter.
+- Teams expecting active feature development upstream on the v1 line.
+
+## Installation and setup
+```bash
+go get github.com/sirupsen/logrus
+```
+
+## Configuration and usage
+```go
+package main
+
+import "github.com/sirupsen/logrus"
+
+func main() {
+	logrus.SetFormatter(&logrus.JSONFormatter{})
+	logrus.WithFields(logrus.Fields{
+		"env": "prod",
+		"component": "api",
+	}).Info("server started")
+}
+```
+
+## Limitations and trade-offs
+- Maintenance-mode upstream: expect security/bug maintenance rather than new features on v1.
+- Formatter and reflection costs are higher than Zap's typed-field path on hot paths.
+- Global logger state (`logrus.StandardLogger`) needs care in tests and multi-tenant code.
+
+## Security and trust
+- Never log secrets, tokens, or raw credentials as fields; sanitize untrusted values before logging.
+- Pin the module in `go.mod`/`go.sum` and run `govulncheck` in CI; confirm upstream maintenance status before new adoption.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official repository).
+
+## Version notes
+- Exact latest stable v1 patch version is not pinned in this record (`versions.latest_stable: null`); Logrus is treated as maintenance-mode here, so check the sirupsen/logrus releases and README before upgrading or adopting.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Logrus repository publishes the logger under the MIT License. | https://github.com/sirupsen/logrus/blob/master/LICENSE | 2026-12-11 |
+| `ev-002` | Official repository describes levels, formatters, fields, and hooks. | https://github.com/sirupsen/logrus | 2026-12-11 |
+
+**Unknowns:** Exact latest stable Logrus v1 patch version was not pinned in this revision; check the sirupsen/logrus releases before upgrading. Exact current upstream maintenance/security-fix policy should be confirmed in the repository before adopting Logrus for a new service.

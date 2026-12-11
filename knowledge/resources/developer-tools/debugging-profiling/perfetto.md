@@ -1,0 +1,119 @@
+---
+schema_version: "2.0.0"
+id: "tech:perfetto"
+record_revision: 1
+kind: "developer_tool"
+name: "Perfetto"
+aliases: ["Perfetto tracing"]
+summary: "Production-grade tracing and profiling stack from Google for recording system and app timelines and analysing them in a web UI or trace_processor."
+primary_category: "developer-tools"
+subcategory: "debugging-profiling"
+tags: ["debugging", "observability", "performance", "open-source", "cli-first", "metrics"]
+maintainer:
+  name: "Google (Perfetto team)"
+  type: "company"
+  url: "https://perfetto.dev/"
+external_ids:
+  github_repo: "google/perfetto"
+links:
+  official_site: "https://perfetto.dev/"
+  documentation: "https://perfetto.dev/docs/"
+  repository: "https://github.com/google/perfetto"
+license:
+  spdx: "Apache-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "Apache-2.0-licensed open-source software."
+  status: "verified"
+platforms: ["linux", "macos", "windows", "android"]
+languages: ["C++"]
+software_status:
+  state: "active"
+  note: "Google production tracing stack used across Android and Chrome, with SDK instrumentation, traced daemon, and trace analysis tools."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need a unified timeline of CPU, memory, scheduling, and app events for a system or Android performance investigation.", evidence_ids: ["ev-002"]}
+    - {statement: "You want to capture traces in production and analyse them later with SQL via trace_processor or the web UI.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You only need a quick Linux function profile; perf or async-profiler answer narrower questions with less setup.", evidence_ids: ["ev-002"]}
+    - {statement: "You cannot instrument your app or enable platform tracing; Perfetto insights depend on recorded trace data.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Deep system-wide timelines queryable with SQL and a web UI, traded against instrumentation and trace-format learning curves.", evidence_ids: ["ev-001", "ev-002"]}
+relationships:
+  - {target_id: "tech:perf", relation: "alternative_to", conditions: "Both profile Linux performance; perf focuses on sampling counters and stacks, Perfetto records holistic system traces incl. Android for the web UI.", status: "verified", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
+  trust_notes: "Perfetto traces can contain sensitive system and app data such as process names, arguments, and logs; treat trace files as confidential and scrub before sharing."
+evidence:
+  - {id: "ev-001", claim: "The official google/perfetto repository publishes Perfetto under the Apache License 2.0 as a production-grade tracing and profiling stack.", source_url: "https://github.com/google/perfetto", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Perfetto documentation documents recording traces, the Perfetto SDK, trace_processor, and the web-based trace viewer.", source_url: "https://perfetto.dev/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable release number was not pinned for this record on 2026-12-11; check perfetto.dev before citing one."
+  - "Trace categories and SQL tables differ by platform and build; confirm available data sources for your target operating system."
+spec:
+  interface: "cli"
+  install_methods: ["binary_release", "sdk"]
+  primary_workflows: ["system_trace_recording", "trace_sql_analysis", "android_performance_tracing", "profiling_timeline_viewing"]
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
+---
+
+# Perfetto
+
+## Overview
+Perfetto is Google's production-grade stack for performance instrumentation and trace analysis. Applications and the platform emit events into traces that capture scheduling, CPU and memory activity, graphics, and custom application markers over time, and those traces can be inspected in a web-based viewer or queried with SQL through `trace_processor`. It comes from Android and Chrome platform tracing, so it is strongest when you need one holistic timeline across system and app behaviour rather than a single sampled profile.
+
+## When to use
+- You need a unified timeline of CPU, memory, scheduling, and app events for a system or Android performance investigation.
+- You want to capture traces in production and analyse them later with SQL via trace_processor or the web UI.
+
+## When to avoid
+- You only need a quick Linux function profile; perf or async-profiler answer narrower questions with less setup.
+- You cannot instrument your app or enable platform tracing; Perfetto insights depend on recorded trace data.
+
+## Installation and setup
+Get the prebuilt tools for your platform from perfetto.dev (trace_processor shown):
+```bash
+# Download trace_processor_shell for your OS from perfetto.dev/docs, then:
+trace_processor_shell --version 2>/dev/null || echo "launch the downloaded trace_processor_shell"
+```
+
+## Configuration and usage
+Record a trace with the platform tooling or SDK, then query or open it — SQL in trace_processor is the scriptable path:
+```bash
+trace_processor_shell -Q "SELECT COUNT(*) FROM sched" trace.pb
+```
+
+## Limitations and trade-offs
+- Value depends on instrumentation: sparse events produce sparse timelines, and setting categories up takes platform knowledge.
+- Trace files can be large and sensitive; storage, redaction, and sharing need deliberate handling.
+- The web viewer is excellent for exploration but is not a hosted monitoring service with alerting or retention.
+
+## Security and trust
+- Traces may include command lines, file paths, and log content from the traced system; scrub or restrict them before filing bugs publicly.
+- Analysis runs locally in trace_processor or your browser from a local file; only open traces from trusted sources and teams.
+
+## Version notes
+- Exact latest stable release was not pinned for this record; check perfetto.dev downloads and GitHub releases of google/perfetto.
+- Perfetto is Apache-2.0 licensed; platform tracing service versions ship with the operating system on Android.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Perfetto repository and Apache-2.0 licence | github.com | 2026-12-11 |
+| `ev-002` | Official Perfetto documentation | perfetto.dev | 2026-12-11 |
+
+**Unknowns:** Exact latest stable release number was not pinned for this record on 2026-12-11; check perfetto.dev before citing one. Trace categories and SQL tables differ by platform and build; confirm available data sources for your target operating system.

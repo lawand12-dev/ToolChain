@@ -7,7 +7,6 @@ name: DeepSeek (V3 & R1 Open-Weight Family)
 aliases:
   - DeepSeek-V3
   - DeepSeek-V3.2
-  - DeepSeek-R1
 summary: MIT-licensed open-weight Mixture-of-Experts (MoE) and reasoning model family offering frontier coding and math performance for self-hosted GPU clusters or API serving.
 primary_category: ai-ml
 subcategory: open-weight-models

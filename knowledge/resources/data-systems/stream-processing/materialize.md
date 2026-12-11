@@ -1,0 +1,126 @@
+---
+schema_version: "2.0.0"
+id: tech:materialize
+record_revision: 1
+kind: database_engine
+name: "Materialize"
+aliases: []
+summary: "Streaming SQL database maintaining materialized views incrementally from operational sources so queries return consistently fresh results."
+primary_category: data-systems
+subcategory: stream-processing
+tags: ["sql", "analytics", "acid", "distributed-systems", "api-first"]
+maintainer:
+  name: "Materialize, Inc."
+  type: company
+  url: "https://materialize.com"
+external_ids:
+  github_repo: MaterializeInc/materialize
+links:
+  official_site: "https://materialize.com/"
+  documentation: "https://materialize.com/docs/"
+  repository: "https://github.com/MaterializeInc/materialize"
+license:
+  spdx: null
+  status: unknown
+  evidence_ids: ["ev-001"]
+pricing:
+  model: usage_based
+  summary: "Materialize offers cloud and self-managed deployments under commercial terms; exact licensing and pricing were not verified in this record."
+  status: unknown
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "cloud"]
+languages: ["SQL"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: partially_verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "Applications need SQL views over changing operational data that stay current without polling or scheduled refreshes.", evidence_ids: ["ev-002"]}
+    - {statement: "Kafka or PostgreSQL change streams must feed low-latency analytical queries through maintained materialized views.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your workload is batch reporting over a warehouse, or you require a fully Apache-2.0 streaming engine.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Incremental view maintenance makes reads fresh but pays continuous compute for every source change, even without readers.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:kafka, relation: works_with, status: conditional, conditions: "Materialize commonly subscribes to Kafka topics as streaming sources for materialized views.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Materialize ingests PostgreSQL logical replication changes as a source for streaming SQL.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage", "database_credentials"]
+  trust_notes: "Scope source credentials to read-only replication access and mz users to least privilege; SQL access exposes live operational data."
+lock_in:
+  level: medium
+  notes: "Views and sources are standard SQL shapes, but cloud regions, sizing, and source connectors are Materialize-operated."
+evidence:
+  - {id: ev-001, claim: "Materialize GitHub repository is a primary source for the streaming SQL database implementation.", source_url: "https://github.com/MaterializeInc/materialize", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Materialize documentation covers sources, materialized views, streaming SQL, and clusters.", source_url: "https://materialize.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Materialize license terms for self-managed deployments and cloud pricing were not verified in this record."
+spec:
+  data_model: "streaming_sql_materialized_views"
+  query_languages: ["SQL", "PostgreSQL wire protocol"]
+  acid_support: true
+  deployment_modes: ["self_hosted", "managed", "distributed"]
+---
+
+# Materialize
+
+## Overview
+Materialize is a streaming SQL database that maintains materialized views incrementally as source data changes. Sources connect to systems such as Kafka and PostgreSQL, and ordinary SQL queries against views return results that are current as of a consistent frontier.
+
+## When to use
+- Applications need SQL views over changing operational data that stay current without polling or scheduled refreshes.
+- Kafka or PostgreSQL change streams must feed low-latency analytical queries through maintained materialized views.
+
+## When to avoid
+- Your workload is batch reporting over a warehouse, or you require a fully Apache-2.0 streaming engine.
+
+## Installation and setup
+```bash
+docker run -d --name materialize -p 6875:6875 materialize/materialized:latest -w mz_persist_backend=filesystem
+```
+
+## Configuration and usage
+```sql
+CREATE SOURCE orders_src
+  FROM KAFKA BROKER 'kafka:9092'
+  TOPIC 'orders'
+  FORMAT JSON VALUE;
+
+CREATE MATERIALIZED VIEW revenue AS
+  SELECT customer_id, SUM(amount) AS total
+  FROM orders_src
+  GROUP BY customer_id;
+```
+
+## Limitations and trade-offs
+- Incremental view maintenance makes reads fresh but pays continuous compute for every source change, even without readers.
+- Complex views consume cluster resources proportional to input churn; size clusters per view group.
+
+## Security and trust
+- Scope source credentials to read-only replication access and database users to least privilege; SQL access exposes live operational data.
+- Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository | Official source | 2026-12-11 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Materialize license terms for self-managed deployments and cloud pricing were not verified in this record.

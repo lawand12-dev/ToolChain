@@ -1,0 +1,159 @@
+---
+schema_version: "2.0.0"
+id: "tech:tap"
+record_revision: 1
+kind: "library"
+name: "node-tap"
+aliases: ["tapjs", "node-tap-runner"]
+summary: "node-tap (tap) is a Node.js test runner and assertion library built around the TAP format, with parallel execution, coverage, fixtures, snapshots, and mocking."
+primary_category: "quality-security"
+subcategory: "testing-frameworks"
+tags: ["open-source", "testing", "unit-testing", "javascript", "nodejs", "local-first", "ci-cd", "extensible"]
+maintainer:
+  name: "tap.js contributors"
+  type: "community"
+  url: "https://node-tap.org"
+external_ids:
+  github_repo: "tapjs/node-tap"
+links:
+  official_site: "https://node-tap.org"
+  documentation: "https://node-tap.org/docs/"
+  repository: "https://github.com/tapjs/node-tap"
+  changelog: null
+  pricing: null
+  security_advisories: "https://github.com/tapjs/node-tap/security/advisories"
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "MIT-licensed open-source Node.js test runner (published as the tap npm package)."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows"]
+languages: ["JavaScript", "TypeScript"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "tap v16+ is ESM-first with built-in coverage via c8-style instrumentation, tcompare matchers, and fixture/snapshot helpers."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: "A Node.js project wants a TAP-producing runner with subtests, coverage, snapshots, and mocking in one dependency."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "A browser/DOM-heavy suite where Jest/Vitest jsdom ecosystems or Playwright component testing fit better."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Batteries-included runner with TAP output interoperable with other TAP consumers, balanced against parallel/coverage configuration complexity."
+      evidence_ids: ["ev-002"]
+relationships:
+  - target_id: "tech:mocha"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compare tap's built-in coverage/assertions with Mocha plus separate assertion/coverage tools."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:jest"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compare tap TAP output and async subtests with Jest's ecosystem for Node suites."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["local_test_execution", "workspace_read"]
+  trust_notes: "tap runs Node code and may spawn child test processes; run untrusted repos only in isolated CI and pin versions."
+evidence:
+  - id: "ev-001"
+    claim: "node-tap is released on GitHub under the MIT license."
+    source_url: "https://github.com/tapjs/node-tap"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-11"
+  - id: "ev-002"
+    claim: "Official tap documentation describes the TAP test runner, subtests, assertions, coverage, and configuration."
+    source_url: "https://node-tap.org/docs/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-11"
+unknowns:
+  - "Exact latest stable tap version was not pinned in this entry; check npm/GitHub releases before pinning."
+  - "Coverage provider details (v8 vs babel/istanbul hooks) vary by major; verify the pinned major's docs."
+spec:
+  package_ecosystem: "npm"
+  package_name: "tap"
+  install_command: "npm install --save-dev tap"
+  module_formats: ["esm", "cjs"]
+---
+
+# node-tap
+
+## Overview
+tap is a Node.js test runner built around TAP13 output. Tests call `t.test()` for nested subtests, assert with tcompare-backed matchers, and get parallel file execution, built-in coverage reporting, fixtures, snapshots, and mocking helpers without assembling separate assertion/coverage packages.
+
+## When to use
+- Node libraries/CLIs wanting TAP output for CI parsers plus coverage and snapshots in one tool.
+- Suites already emitting/consuming TAP across languages.
+
+## When to avoid
+- Browser-first suites needing jsdom/component ecosystems (Jest/Vitest) or end-to-end browser drivers.
+- Teams wanting Mocha's minimal core with hand-picked plugins.
+
+## Installation and setup
+Install tap as a dev dependency and add a test script:
+
+```bash
+npm install --save-dev tap
+npx tap --version
+```
+
+## Configuration and usage
+Write a subtest with matchers:
+
+```javascript
+import tap from 'tap';
+
+tap.test('adds numbers', async (t) => {
+  t.equal(2 + 3, 5);
+  await t.test('nested', async (t) => {
+    t.match({ ok: true }, { ok: true });
+  });
+});
+t.coverageReport();
+```
+
+Run with `npx tap` (add `--coverage` per your pinned major's documented flags).
+
+## Limitations and trade-offs
+- Parallel execution and coverage instrumentation need care with shared state and child processes.
+- TAP-first mental model differs from Jest/Mocha idioms; teams must learn subtest and tcompare semantics.
+
+## Security and trust
+- Tests execute Node code locally, and coverage may spawn subprocesses; isolate untrusted repos in CI.
+- Pin tap and plugin versions; review npm updates like any dependency.
+
+## Version notes
+- tap majors change ESM/coverage internals; re-check flags and config keys (`tap.rc`, package.json `tap` key) on upgrade.
+- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | node-tap is released on GitHub under the MIT license. | https://github.com/tapjs/node-tap | 2026-12-11 |
+| `ev-002` | Official tap documentation describes the TAP test runner, subtests, assertions, coverage, and configuration. | https://node-tap.org/docs/ | 2026-12-11 |
+
+**Unknowns:** Exact latest stable tap version was not pinned in this entry; check npm/GitHub releases before pinning. Coverage provider details (v8 vs babel/istanbul hooks) vary by major; verify the pinned major's docs.

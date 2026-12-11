@@ -1,0 +1,121 @@
+---
+schema_version: "2.0.0"
+id: "tech:beekeeper-studio"
+record_revision: 1
+kind: "developer_tool"
+name: "Beekeeper Studio"
+aliases: ["beekeeper"]
+summary: "Modern cross-platform SQL editor and database manager with a clean query/table UI for PostgreSQL, MySQL, SQLite, and more, with a GPL community edition and commercial Ultimate features."
+primary_category: "developer-tools"
+subcategory: "database-dev-tools"
+tags: ["open-source", "sql", "desktop", "cross-platform", "editor", "gpl"]
+maintainer:
+  name: "Beekeeper Studio, Inc."
+  type: "company"
+  url: "https://www.beekeeperstudio.io"
+external_ids:
+  github_repo: "beekeeper-studio/beekeeper-studio"
+links:
+  official_site: "https://www.beekeeperstudio.io/"
+  documentation: "https://docs.beekeeperstudio.io/"
+  repository: "https://github.com/beekeeper-studio/beekeeper-studio"
+  changelog: "https://github.com/beekeeper-studio/beekeeper-studio/releases"
+license:
+  spdx: "GPL-3.0-or-later"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Community Edition is GPL-3.0 free and open source; Ultimate adds commercial features under a separate EULA."
+  status: "verified"
+platforms: ["linux", "macos", "windows"]
+languages: ["TypeScript", "JavaScript"]
+software_status:
+  state: "active"
+  note: "Community code is in the public repository under GPLv3; Ultimate features are commercial additions in the same codebase."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You want a modern, simple SQL/table GUI with a free GPL community edition for everyday database work.", evidence_ids: ["ev-002"]}
+    - {statement: "You browse PostgreSQL, MySQL, or SQLite data with a friendlier UI than terminal clients or pgAdmin.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You need PostgreSQL server administration (users, backups, dashboards); pgAdmin is purpose-built there.", evidence_ids: ["ev-002"]}
+    - {statement: "You need schema-diff/migration IDE depth or universal JDBC coverage; DataGrip or DBeaver fit better.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Clean modern GUI with a genuine GPL community edition, traded against Ultimate-only commercial features and less universal driver coverage than DBeaver.", evidence_ids: ["ev-001", "ev-002"]}
+relationships:
+  - {target_id: "tech:postgresql", relation: "works_with", conditions: "Beekeeper Studio connects to PostgreSQL for query editing, table browsing, and schema inspection.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:sqlite", relation: "works_with", conditions: "Beekeeper Studio opens SQLite databases for local table browsing and SQL queries.", status: "verified", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  permissions_required: ["workspace_filesystem", "outbound_network", "database_credentials"]
+  trust_notes: "Beekeeper stores connection credentials locally and runs SQL with your database privileges; use read-only production roles and SSH tunnels for remote databases."
+evidence:
+  - {id: "ev-001", claim: "The official beekeeper-studio/beekeeper-studio repository states the Community Edition is GPLv3 licensed while Ultimate features are commercial.", source_url: "https://github.com/beekeeper-studio/beekeeper-studio", source_tier: "tier1_official_primary", version_scope: "Community Edition", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Beekeeper Studio documentation covers connections, query editor, table browsing, and supported databases.", source_url: "https://docs.beekeeperstudio.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
+  - "Community versus Ultimate feature boundaries change over time; verify current terms before standardising on Ultimate features."
+spec:
+  interface: "gui"
+  install_methods: ["installer", "homebrew", "apt", "winget"]
+  primary_workflows: ["database_browsing", "sql_editing_and_execution", "inline_data_editing"]
+  config_files: ["~/.config/beekeeper-studio/"]
+  ci_integration: false
+  offline_capable: true
+  lsp_or_ide_support: false
+---
+
+# Beekeeper Studio
+
+## Overview
+Beekeeper Studio is a modern, cross-platform database manager with a query editor, table/data browsing, and schema inspection for PostgreSQL, MySQL, SQLite, SQL Server, and others. The Community Edition in the public repository is GPL-licensed, while Ultimate adds commercial features, positioning it between terminal clients and heavier IDEs like DataGrip.
+
+## When to use
+- You want a modern, simple SQL/table GUI with a free GPL community edition for everyday database work.
+- You browse PostgreSQL, MySQL, or SQLite data with a friendlier UI than terminal clients or pgAdmin.
+
+## When to avoid
+- You need PostgreSQL server administration (users, backups, dashboards); pgAdmin is purpose-built there.
+- You need schema-diff/migration IDE depth or universal JDBC coverage; DataGrip or DBeaver fit better.
+
+## Installation and setup
+Install Beekeeper Studio from beekeeperstudio.io (Homebrew shown on macOS):
+```bash
+brew install --cask beekeeper-studio
+```
+
+## Configuration and usage
+Add a connection per environment, keep production read-only at the database role level, then verify the same target from the CLI:
+```bash
+psql "$DATABASE_URL" -c '\dt'
+# in Beekeeper: open the connection and confirm tables/query results match psql
+```
+
+## Limitations and trade-offs
+- Ultimate features sit behind a commercial EULA in the same codebase; document which tier your team uses.
+- Driver/database coverage is narrower than DBeaver's universal JDBC approach.
+- Electron-class desktop footprint is heavier than native TablePlus for quick lookups.
+
+## Security and trust
+- Saved connections hold credentials on disk; protect the OS account and prefer SSH tunnels/SSL for remote databases.
+- The query editor executes with your login's privileges; browse production with read-only roles.
+
+## Version notes
+- Exact latest stable release was not pinned for this record; releases are published on GitHub.
+- Community Edition is GPL-3.0-or-later; Ultimate Edition features are licensed commercially and recorded separately.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Beekeeper repository and GPL licence | github.com | 2026-12-11 |
+| `ev-002` | Official Beekeeper Studio documentation | docs.beekeeperstudio.io | 2026-12-11 |
+
+**Unknowns:** Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one. Community versus Ultimate feature boundaries change over time; verify current terms before standardising on Ultimate features.
