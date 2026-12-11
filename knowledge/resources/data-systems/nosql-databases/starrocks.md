@@ -1,0 +1,121 @@
+---
+schema_version: "2.0.0"
+id: tech:starrocks
+record_revision: 1
+kind: database_engine
+name: "StarRocks"
+summary: "High-performance analytical database using a columnar MPP engine for real-time OLAP queries over large datasets with SQL."
+primary_category: data-systems
+subcategory: nosql-databases
+tags: ["analytics", "sql", "distributed-systems", "open-source", "self-hosted"]
+maintainer:
+  name: "StarRocks"
+  type: company
+  url: "https://www.starrocks.io"
+external_ids:
+  github_repo: StarRocks/starrocks
+links:
+  official_site: "https://www.starrocks.io"
+  documentation: "https://docs.starrocks.io/en/latest/"
+  repository: "https://github.com/StarRocks/starrocks"
+license:
+  spdx: "Apache-2.0"
+  status: verified
+  evidence_ids: ["ev-001"]
+pricing:
+  model: freemium
+  summary: "StarRocks core is Apache-2.0 open source; StarRocks managed cloud offerings are commercial."
+  status: verified
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["SQL", "C++"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "Interactive analytics needs fast OLAP queries over billions of rows through SQL.", evidence_ids: ["ev-002"]}
+    - {statement: "You want an open-source columnar engine with materialized views and real-time ingest.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your primary workload is OLTP transactional processing rather than analytical querying.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "The MPP columnar design needs data modeling around sort keys and partitioning; point OLTP lookups are not its strength.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both are columnar OLAP engines; StarRocks emphasizes SQL compatibility and materialized views.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:duckdb, relation: alternative_to, status: conditional, conditions: "DuckDB is embedded single-node analytics, while StarRocks is a distributed cluster engine.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Restrict frontend and backend ports to trusted networks and enable authentication and TLS for production clusters."
+lock_in:
+  level: low
+  notes: "Apache-2.0 engine with standard SQL; proprietary managed features and internal metadata remain vendor-specific."
+evidence:
+  - {id: ev-001, claim: "StarRocks GitHub repository publishes the analytical database under the Apache License 2.0.", source_url: "https://github.com/StarRocks/starrocks", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official StarRocks documentation describes the columnar MPP engine, materialized views, and SQL analytics.", source_url: "https://docs.starrocks.io/en/latest/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "StarRocks managed cloud pricing and feature limits were not verified in this record."
+spec:
+  data_model: "relational_columnar_olap"
+  query_languages: ["SQL"]
+  acid_support: true
+  deployment_modes: ["self_hosted", "managed", "distributed"]
+---
+
+# StarRocks
+
+## Overview
+StarRocks is a high-performance analytical database built on a columnar MPP architecture for real-time OLAP. It serves SQL queries over large replicated datasets with materialized views, star-join optimization, and streaming ingest from external catalogs.
+
+## When to use
+- Interactive analytics needs fast OLAP queries over billions of rows through SQL.
+- You want an open-source columnar engine with materialized views and real-time ingest.
+
+## When to avoid
+- Your primary workload is OLTP transactional processing rather than analytical querying.
+
+## Installation and setup
+```bash
+docker run -d --name starrocks -p 9030:9030 -p 8030:8030 -p 8040:8040 starrocks/allin1-ubuntu:latest
+```
+
+## Configuration and usage
+```sql
+CREATE TABLE sales (
+  user_id BIGINT,
+  amount DECIMAL(12, 2)
+) ENGINE=OLAP
+DISTRIBUTED BY HASH(user_id) BUCKETS 32;
+```
+
+## Limitations and trade-offs
+- The MPP columnar design needs data modeling around sort keys and partitioning; point OLTP lookups are not its strength.
+- Frontend metadata and backend storage must be sized for retention and compaction; capacity planning differs from row stores.
+
+## Security and trust
+- Restrict frontend and backend ports to trusted networks and enable authentication and TLS for production clusters.
+- Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository or official product page | Official source | 2026-12-11 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. StarRocks managed cloud pricing and feature limits were not verified in this record.

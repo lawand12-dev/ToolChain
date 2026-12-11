@@ -1,0 +1,120 @@
+---
+schema_version: "2.0.0"
+id: tech:manticoresearch
+record_revision: 1
+kind: database_engine
+name: "Manticore Search"
+aliases: ["Manticore"]
+summary: "Open-source search database providing full-text, vector, and hybrid search with real-time indexing and a SQL interface."
+primary_category: data-systems
+subcategory: search-engines
+tags: ["full-text-search", "hybrid-search", "sql", "open-source", "self-hosted", "gpl"]
+maintainer:
+  name: "Manticore Software"
+  type: company
+  url: "https://manticoresearch.com"
+external_ids:
+  github_repo: manticoresoftware/manticoresearch
+links:
+  official_site: "https://manticoresearch.com"
+  documentation: "https://manual.manticoresearch.com/"
+  repository: "https://github.com/manticoresoftware/manticoresearch"
+license:
+  spdx: "GPL-3.0-only"
+  status: verified
+  evidence_ids: ["ev-001"]
+pricing:
+  model: open_source_free
+  summary: "Manticore Search is open source under GPLv3; managed cloud offerings are billed separately."
+  status: verified
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["SQL", "C++"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need full-text search with a SQL interface and real-time indexing.", evidence_ids: ["ev-002"]}
+    - {statement: "Hybrid lexical plus vector search should run in one self-hosted engine.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You cannot accept GPL obligations for the deployment or distribution model you have in mind.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "GPL terms and vendor roadmap should be reviewed; compare ecosystem maturity with Elasticsearch or OpenSearch before committing.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:elasticsearch, relation: alternative_to, status: conditional, conditions: "Both provide full-text search; Manticore uses a SQL interface and GPL licensing instead of a JSON DSL ecosystem.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:opensearch, relation: alternative_to, status: conditional, conditions: "Both are self-hostable search engines; Manticore emphasizes SQL and lightweight operations.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Search daemons accept queries and indexing commands; bind them to trusted networks and enable authentication for production."
+lock_in:
+  level: low
+  notes: "Open source with a SQL interface keeps data export straightforward, although GPL terms constrain some deployments."
+evidence:
+  - {id: ev-001, claim: "Manticore Search GitHub LICENSE publishes the search database under GPL version 3.", source_url: "https://github.com/manticoresoftware/manticoresearch/blob/main/LICENSE", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Manticore manual describes SQL-created indexes, full-text and vector search, and real-time indexing.", source_url: "https://manual.manticoresearch.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Exact GPL obligations for a specific distribution model were not verified in this record."
+spec:
+  data_model: "document_search"
+  query_languages: ["SQL", "REST API"]
+  acid_support: false
+  deployment_modes: ["self_hosted", "managed"]
+---
+
+# Manticore Search
+
+## Overview
+Manticore Search is an open-source search database derived from Sphinx, offering full-text, vector, and hybrid search in one engine. Indexes are created and queried with SQL, with real-time updates and replication across nodes.
+
+## When to use
+- You need full-text search with a SQL interface and real-time indexing.
+- Hybrid lexical plus vector search should run in one self-hosted engine.
+
+## When to avoid
+- You cannot accept GPL obligations for the deployment or distribution model you have in mind.
+
+## Installation and setup
+```bash
+docker run -d --name manticore -p 9308:9308 manticoresearch/manticore:latest
+```
+
+## Configuration and usage
+```sql
+CREATE TABLE products (title TEXT, price INT);
+INSERT INTO products (id, title, price) VALUES (1, 'wireless keyboard', 49);
+SELECT * FROM products WHERE MATCH('keyboard');
+```
+
+## Limitations and trade-offs
+- GPL terms and vendor roadmap should be reviewed; compare ecosystem maturity with Elasticsearch or OpenSearch before committing.
+- Index design and tokenization determine relevance; tune morphological and stop-field settings per corpus.
+
+## Security and trust
+- Search daemons accept queries and indexing commands; bind them to trusted networks and enable authentication for production.
+- Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository or official product page | Official source | 2026-12-11 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Exact GPL obligations for a specific distribution model were not verified in this record.

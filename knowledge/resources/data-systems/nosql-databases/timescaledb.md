@@ -1,0 +1,122 @@
+---
+schema_version: "2.0.0"
+id: tech:timescaledb
+record_revision: 1
+kind: database_engine
+name: "TimescaleDB"
+summary: "PostgreSQL extension that turns time-series data into hypertables with compression and continuous aggregates while keeping full SQL."
+primary_category: data-systems
+subcategory: nosql-databases
+tags: ["sql", "postgresql", "analytics", "acid", "self-hosted"]
+maintainer:
+  name: "Timescale"
+  type: company
+  url: "https://www.timescale.com"
+external_ids:
+  github_repo: timescale/timescaledb
+links:
+  official_site: "https://www.timescale.com/"
+  documentation: "https://docs.timescale.com/"
+  repository: "https://github.com/timescale/timescaledb"
+license:
+  spdx: null
+  status: unknown
+  evidence_ids: ["ev-001"]
+pricing:
+  model: freemium
+  summary: "TimescaleDB community features and Timescale Cloud are offered under separate terms; exact licensing boundaries were not verified in this record."
+  status: unknown
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["SQL", "PostgreSQL"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: partially_verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "Time-series data grows large in PostgreSQL and needs partitioning by time with compression.", evidence_ids: ["ev-002"]}
+    - {statement: "You need continuous aggregates and retention policies inside SQL transactions.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your analytical workload spans many sources or shapes better served by a dedicated OLAP warehouse.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Hypertable chunk design and compression policies need tuning; wrong chunk intervals hurt ingest and query performance.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "TimescaleDB runs as a PostgreSQL extension, so existing PostgreSQL tooling and SQL apply.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both target time-series analytics; TimescaleDB stays inside PostgreSQL while ClickHouse is a columnar OLAP engine.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Harden PostgreSQL authentication and TLS as usual; extension code runs inside the database process."
+lock_in:
+  level: medium
+  notes: "Built on PostgreSQL tables and SQL, but hypertables, compression, and continuous aggregates are Timescale-specific."
+evidence:
+  - {id: ev-001, claim: "TimescaleDB GitHub repository is a primary source for the PostgreSQL time-series extension.", source_url: "https://github.com/timescale/timescaledb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Timescale documentation describes hypertables, compression, continuous aggregates, and retention policies.", source_url: "https://docs.timescale.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Exact TimescaleDB licensing boundaries between community and enterprise features were not verified in this record."
+spec:
+  data_model: "relational_time_series_hypertables"
+  query_languages: ["SQL"]
+  acid_support: true
+  deployment_modes: ["self_hosted", "managed"]
+---
+
+# TimescaleDB
+
+## Overview
+TimescaleDB is a PostgreSQL extension that converts regular tables into hypertables partitioned automatically by time. It adds columnar compression, continuous aggregates, data retention policies, and job scheduling while preserving full PostgreSQL SQL and transactions.
+
+## When to use
+- Time-series data grows large in PostgreSQL and needs partitioning by time with compression.
+- You need continuous aggregates and retention policies inside SQL transactions.
+
+## When to avoid
+- Your analytical workload spans many sources or shapes better served by a dedicated OLAP warehouse.
+
+## Installation and setup
+```bash
+docker run -d --name timescaledb -p 5432:5432 -e POSTGRES_PASSWORD=localdevonly timescale/timescaledb:latest-pg16
+```
+
+## Configuration and usage
+```sql
+CREATE TABLE readings (
+  time TIMESTAMPTZ NOT NULL,
+  device_id INT,
+  temperature FLOAT
+);
+SELECT create_hypertable('readings', 'time');
+```
+
+## Limitations and trade-offs
+- Hypertable chunk design and compression policies need tuning; wrong chunk intervals hurt ingest and query performance.
+- Compression segments and columnstore conversion change query plans; test policies against production-like data volume.
+
+## Security and trust
+- Harden PostgreSQL authentication and TLS as usual; extension code runs inside the database process.
+- Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository or official product page | Official source | 2026-12-11 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Exact TimescaleDB licensing boundaries between community and enterprise features were not verified in this record.

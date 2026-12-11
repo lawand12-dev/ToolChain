@@ -1,0 +1,122 @@
+---
+schema_version: "2.0.0"
+id: "tech:mockoon"
+record_revision: 1
+kind: "developer_tool"
+name: "Mockoon"
+aliases: ["mockoon mock api"]
+summary: "Local API mocking tool with desktop, CLI, and server modes that serves configurable mock REST endpoints from environment JSON files."
+primary_category: "developer-tools"
+subcategory: "api-dev-clients"
+tags: ["open-source", "api-client", "testing", "local-first", "desktop", "cross-platform"]
+maintainer:
+  name: "Mockoon contributors"
+  type: "community"
+  url: "https://github.com/mockoon"
+external_ids:
+  github_repo: "mockoon/mockoon"
+links:
+  official_site: "https://mockoon.com/"
+  documentation: "https://github.com/mockoon/mockoon/blob/main/README.md"
+  repository: "https://github.com/mockoon/mockoon"
+  changelog: "https://github.com/mockoon/mockoon/releases"
+license:
+  spdx: "MPL-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Open-source core is free; Mockoon Pro adds commercial features on top of the free tool."
+  status: "verified"
+platforms: ["linux", "macos", "windows"]
+languages: ["TypeScript", "JavaScript"]
+software_status:
+  state: "active"
+  note: "Runs mock REST servers from portable environment files in a desktop app, library, CLI, and deployable images."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need a shareable mock API server for a frontend team before the backend exists, without writing handler code.", evidence_ids: ["ev-002"]}
+    - {statement: "You prototype endpoints in a GUI and export the same environment JSON to CLI and CI.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You test in-process with code-level handlers and want MSW-style interception inside app tests.", evidence_ids: ["ev-002"]}
+    - {statement: "You need to exercise the real backend's persistence and webhooks end-to-end.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Code-free configurable mock servers from portable JSON environments, traded against mock drift from the real API.", evidence_ids: ["ev-001", "ev-002"]}
+relationships:
+  - {target_id: "tech:bruno", relation: "alternative_to", conditions: "Both work developer-side with HTTP APIs; Mockoon serves mock responses, Bruno sends real requests from collections.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:msw", relation: "alternative_to", conditions: "Both mock APIs for development; Mockoon runs a standalone configurable server, MSW intercepts requests in app code and tests.", status: "verified", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "network_service"
+  permissions_required: ["network_listen", "filesystem_read", "filesystem_write"]
+  trust_notes: "Mockoon response templating and callbacks execute when serving; only load environment files from trusted sources and bind locally by default."
+evidence:
+  - {id: "ev-001", claim: "The official mockoon/mockoon repository publishes Mockoon under the Mozilla Public License 2.0 terms.", source_url: "https://github.com/mockoon/mockoon", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "The official Mockoon README describes the desktop app, CLI, environments, and running mock REST APIs locally.", source_url: "https://github.com/mockoon/mockoon/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
+  - "Free versus Pro feature boundaries change over time; verify current terms before standardising on Pro features."
+spec:
+  interface: "gui"
+  install_methods: ["homebrew", "winget", "binary_release", "npm", "docker"]
+  primary_workflows: ["api_mocking", "local_mock_server", "contract_prototyping"]
+  config_files: ["mockoon-environment.json"]
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
+---
+
+# Mockoon
+
+## Overview
+Mockoon is a local API mocking tool that serves configurable mock REST endpoints defined in portable environment JSON files. It offers a desktop GUI for designing routes, responses, and templating, plus CLI and server modes so the same mocks can run in CI, containers, and team demos without any code.
+
+## When to use
+- You need a shareable mock API server for a frontend team before the backend exists, without writing handler code.
+- You prototype endpoints in a GUI and export the same environment JSON to CLI and CI.
+
+## When to avoid
+- You test in-process with code-level handlers and want MSW-style interception inside app tests.
+- You need to exercise the real backend's persistence and webhooks end-to-end.
+
+## Installation and setup
+Install the desktop app or the CLI:
+```bash
+brew install --cask mockoon
+npm install -g @mockoon/cli
+```
+
+## Configuration and usage
+Once environments are exported as JSON, run them headlessly and call them like a real API:
+```bash
+mockoon-cli start --data ./mockoon-environment.json --port 3001
+curl http://localhost:3001/users
+```
+
+## Limitations and trade-offs
+- Mocks drift from the real API; keep contract tests against a real backend in the pipeline.
+- Advanced behaviours (templating, callbacks, proxies) need JSON-environment care to stay reviewable.
+- Pro features are commercial; confirm which capabilities your team may rely on.
+
+## Security and trust
+- Bind mock servers to localhost unless a deliberate shared demo needs otherwise; mocks can echo templated secrets.
+- Treat imported environment JSON as code: response helpers and callbacks can execute logic when serving.
+
+## Version notes
+- Exact latest stable release was not pinned for this record; releases are published on GitHub (MPL-2.0 core).
+- Environment file formats evolve; round-trip files through your pinned Mockoon version in CI.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Mockoon repository and MPL-2.0 licence | github.com | 2026-12-11 |
+| `ev-002` | Official Mockoon README | github.com | 2026-12-11 |
+
+**Unknowns:** Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one. Free versus Pro feature boundaries change over time; verify current terms before standardising on Pro features.

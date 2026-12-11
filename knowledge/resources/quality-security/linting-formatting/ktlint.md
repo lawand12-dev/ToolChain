@@ -1,0 +1,148 @@
+---
+schema_version: "2.0.0"
+id: "tech:ktlint"
+record_revision: 1
+kind: "developer_tool"
+name: "ktlint"
+aliases: ["pinterest-ktlint"]
+summary: "ktlint is a Kotlin linter and formatter that enforces idiomatic style rules and can auto-correct violations from the command line or editor integration."
+primary_category: "quality-security"
+subcategory: "linting-formatting"
+tags: ["open-source", "linting", "formatting", "cli-first", "ci-cd", "local-first"]
+maintainer:
+  name: "Pinterest"
+  type: "company"
+  url: "https://ktlint.github.io/ktlint/"
+external_ids:
+  github_repo: "pinterest/ktlint"
+links:
+  official_site: "https://ktlint.github.io/ktlint/"
+  documentation: "https://ktlint.github.io/ktlint/latest/"
+  repository: "https://github.com/pinterest/ktlint"
+  changelog: null
+  pricing: null
+  security_advisories: "https://github.com/pinterest/ktlint/security/advisories"
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "MIT-licensed open-source Kotlin linter/formatter."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows"]
+languages: ["Kotlin", "Java"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Standard ruleset plus experimental rules; `.editorconfig` drives most settings and `ktlint -F` auto-formats."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: "A Kotlin codebase wants one tool for linting and formatting enforced identically in editor, CLI, and CI."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "Non-Kotlin codebases, or projects whose style is already fully owned by another formatter without migration budget."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Opinionated, fast feedback with auto-correct, balanced against ruleset churn across ktlint/Kotlin versions."
+      evidence_ids: ["ev-002"]
+relationships:
+  - target_id: "tech:eslint"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compare ktlint Kotlin style enforcement with ESLint-style linting in other ecosystems."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+security:
+  execution_model: "local_code"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["workspace_read_write"]
+  trust_notes: "ktlint can rewrite files with --format; review autofix diffs in version control before committing."
+evidence:
+  - id: "ev-001"
+    claim: "ktlint is released on GitHub under the MIT license."
+    source_url: "https://github.com/pinterest/ktlint"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-11"
+  - id: "ev-002"
+    claim: "Official ktlint documentation describes standard rules, configuration via .editorconfig, and the CLI flags."
+    source_url: "https://ktlint.github.io/ktlint/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-11"
+unknowns:
+  - "Exact latest stable ktlint version was not pinned in this entry; check GitHub releases before pinning."
+  - "Standard/experimental rule promotion between ktlint releases can break -D-style strict CI gates on upgrade."
+spec:
+  interface: "cli"
+  install_methods: ["homebrew", "jar_release", "sdkman"]
+  primary_workflows: ["linting", "formatting", "autofix", "ci_lint_gate"]
+  config_files: [".editorconfig"]
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
+---
+
+# ktlint
+
+## Overview
+ktlint is a linter for Kotlin (and Java) code that checks an opinionated standard ruleset covering indentation, import ordering, spacing, and filename/structure conventions. It runs as a CLI or editor/CI check and can automatically correct many violations.
+
+## When to use
+- Android/Kotlin services and libraries enforcing one style in local editor, pre-commit, and CI.
+- Teams migrating from mixed formatters to a single `.editorconfig`-driven style.
+
+## When to avoid
+- Projects needing fully custom corporate style systems with many bespoke rules.
+- Mixed-language repos where Kotlin is a tiny slice; scope ktlint to Kotlin paths only.
+
+## Installation and setup
+Install ktlint for your platform, for example with Homebrew:
+
+```bash
+brew install ktlint
+ktlint --version
+```
+
+## Configuration and usage
+Lint Kotlin sources, then auto-format fixable violations:
+
+```
+ktlint "src/**/*.kt"
+ktlint -F "src/**/*.kt"
+```
+
+Configure style through `.editorconfig` (indentation, max line length) shared with editors.
+
+## Limitations and trade-offs
+- Experimental rules can churn between releases; enable them deliberately per project.
+- Auto-format rewrites files; run it in a clean tree and review the diff like any refactor.
+
+## Security and trust
+- Native binary/JAR only parses source locally; download releases from official channels and pin versions in CI.
+- Review ktlint's bulk rewrites before committing, especially on large formatting migrations.
+
+## Version notes
+- ktlint versions are tied to Kotlin releases and ruleset changes; check upgrade notes before bumping in CI.
+- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | ktlint is released on GitHub under the MIT license. | https://github.com/pinterest/ktlint | 2026-12-11 |
+| `ev-002` | Official ktlint documentation describes standard rules, configuration via .editorconfig, and the CLI flags. | https://ktlint.github.io/ktlint/latest/ | 2026-12-11 |
+
+**Unknowns:** Exact latest stable ktlint version was not pinned in this entry; check GitHub releases before pinning. Standard/experimental rule promotion between ktlint releases can break -D-style strict CI gates on upgrade.

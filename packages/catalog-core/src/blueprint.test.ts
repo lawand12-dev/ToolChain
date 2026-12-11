@@ -65,14 +65,16 @@ describe("prepareProjectBlueprint", () => {
     expect(md).toContain("review before executing");
   });
 
-  it("respects permissive-license constraint (filters AGPL Redis in favor of BSD Valkey)", () => {
+  it("respects permissive-license constraint (filters AGPL Redis in favor of permissive caches)", () => {
     const bp = prepareProjectBlueprint(catalog, collections, {
       description: "High-throughput API caching and rate limiting layer",
       constraints: ["permissive-license"],
     });
     const cacheLayer = bp.layers.find((l) => l.layer === "caching_search_pipelines");
     const ids = (cacheLayer?.candidates ?? []).map((c) => c.id);
-    expect(ids).toContain("tech:valkey");
+    // Catalog growth added Garnet/KeyDB; any permissive cache pick satisfies
+    // the constraint, but AGPL-licensed Redis must stay filtered out.
+    expect(ids.some((id) => ["tech:valkey", "tech:garnet", "tech:keydb"].includes(id))).toBe(true);
     expect(ids).not.toContain("tech:redis");
   });
 });

@@ -17,7 +17,7 @@
 {"id":"q-017","task":"JavaScript bundler written in Go extreme speed","constraints":["kind=runtime_toolchain"],"expected_tools":["esbuild"],"expected_ids":["tech:esbuild"]}
 {"id":"q-018","task":"monorepo task runner with build cache","constraints":["kind=runtime_toolchain"],"expected_tools":["nx","turborepo"],"expected_ids":["tech:nx","tech:turborepo"]}
 {"id":"q-019","task":"browser end to end testing framework","constraints":["kind=framework"],"expected_tools":["playwright"],"expected_ids":["tech:playwright"]}
-{"id":"q-020","task":"JavaScript test framework mocks and snapshots","constraints":["kind=developer_tool"],"expected_tools":["jest"],"expected_ids":["tech:jest"]}
+{"id":"q-020","task":"JavaScript test framework mocks and snapshots","constraints":["kind=developer_tool"],"expected_tools":["jest","vitest"],"expected_ids":["tech:jest","tech:vitest"]}
 {"id":"q-021","task":"vendor neutral tracing metrics and logs SDK","constraints":["kind=library"],"expected_tools":["opentelemetry"],"expected_ids":["tech:opentelemetry"]}
 {"id":"q-022","task":"metrics monitoring and PromQL alerting","constraints":[],"expected_tools":["prometheus"],"expected_ids":["tech:prometheus"]}
 {"id":"q-023","task":"error tracking and performance monitoring SaaS","constraints":[],"expected_tools":["sentry"],"expected_ids":["tech:sentry"]}
@@ -39,7 +39,7 @@
 {"id":"q-039","task":"cross platform mobile app framework TypeScript","constraints":["kind=framework"],"expected_tools":["expo","flutter","compose-multiplatform"],"expected_ids":["tech:expo","tech:flutter","tech:compose-multiplatform"]}
 {"id":"q-040","task":"LLM model provider API for Claude models","constraints":[],"expected_tools":["anthropic-api"],"expected_ids":["tech:anthropic-api"]}
 {"id":"q-041","task":"TypeScript SDK for LLM streaming and tool calls","constraints":["kind=library"],"expected_tools":["vercel-ai-sdk"],"expected_ids":["tech:vercel-ai-sdk"]}
-{"id":"q-042","task":"agent framework for stateful LLM workflows in Python","constraints":["kind=framework"],"expected_tools":["langgraph","pydantic-ai"],"expected_ids":["tech:langgraph","tech:pydantic-ai"]}
+{"id":"q-042","task":"agent framework for stateful LLM workflows in Python","constraints":["kind=framework"],"expected_tools":["langgraph","pydantic-ai","atomic-agents","strands-agents"],"expected_ids":["tech:langgraph","tech:pydantic-ai","tech:atomic-agents","tech:strands-agents"]}
 {"id":"q-043","task":"self hosted LLM inference server GPU","constraints":[],"expected_tools":["vllm","ollama"],"expected_ids":["tech:vllm","tech:ollama"]}
 {"id":"q-044","task":"durable workflow orchestration for background jobs","constraints":["kind=framework"],"expected_tools":["temporal"],"expected_ids":["tech:temporal"]}
 {"id":"q-045","task":"type safe API layer without REST schemas","constraints":["kind=library"],"expected_tools":["trpc"],"expected_ids":["tech:trpc"]}
@@ -75,3 +75,16 @@
 {"id":"q-075","task":"terminal fuzzy finder fzf command line search","constraints":["kind=developer_tool"],"expected_tools":["fzf"],"expected_ids":["tech:fzf"]}
 {"id":"q-076","task":"PyTorch deep learning framework training","constraints":["kind=library"],"expected_tools":["pytorch"],"expected_ids":["tech:pytorch"]}
 {"id":"q-077","task":"GraphQL server Apollo Server API","constraints":["kind=library"],"expected_tools":["apollo-server"],"expected_ids":["tech:apollo-server"]}
+{"id":"q-078","task":"functional programming language Haskell type system","constraints":["kind=language"],"expected_tools":["haskell"],"expected_ids":["tech:haskell"]}
+{"id":"q-079","task":"build system Meson Ninja Buck2 native compilation","constraints":["kind=runtime_toolchain"],"expected_tools":["meson","ninja","buck2"],"expected_ids":["tech:meson","tech:ninja","tech:buck2"]}
+{"id":"q-080","task":"Bun web framework Elysia backend TypeScript","constraints":["kind=framework"],"expected_tools":["elysia"],"expected_ids":["tech:elysia"]}
+{"id":"q-081","task":"PHP full stack framework Symfony Laravel alternative","constraints":["kind=framework"],"expected_tools":["symfony"],"expected_ids":["tech:symfony"]}
+{"id":"q-082","task":"globally distributed relational database Spanner strong consistency","constraints":["kind=database_engine"],"expected_tools":["spanner"],"expected_ids":["tech:spanner"]}
+{"id":"q-083","task":"Go ORM GORM database access","constraints":["kind=library"],"expected_tools":["gorm"],"expected_ids":["tech:gorm"]}
+{"id":"q-084","task":"LLM search API Perplexity answers grounded","constraints":["kind=cloud_service"],"expected_tools":["perplexity"],"expected_ids":["tech:perplexity"]}
+{"id":"q-085","task":"Keras deep learning API TensorFlow PyTorch alternative","constraints":["kind=library"],"expected_tools":["keras"],"expected_ids":["tech:keras"]}
+{"id":"q-086","task":"stateful AI agent memory framework Letta agents","constraints":["kind=framework"],"expected_tools":["letta"],"expected_ids":["tech:letta"]}
+{"id":"q-087","task":"observability platform Datadog APM metrics traces","constraints":["kind=cloud_service"],"expected_tools":["datadog"],"expected_ids":["tech:datadog"]}
+{"id":"q-088","task":"network scanner Nmap port discovery authorized testing","constraints":["kind=developer_tool"],"expected_tools":["nmap"],"expected_ids":["tech:nmap"]}
+{"id":"q-089","task":"mobile end to end testing Detox React Native Maestro flows","constraints":[],"expected_tools":["detox","maestro"],"expected_ids":["tech:detox","tech:maestro"]}
+{"id":"q-090","task":"static site generator Hugo fast builds documentation","constraints":["kind=developer_tool"],"expected_tools":["hugo"],"expected_ids":["tech:hugo"]}

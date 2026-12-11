@@ -105,6 +105,133 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "authorized-security-scanning",
+    "title": "Authorized Security Scanning Without Chaos",
+    "domain": "security-engineering",
+    "summary": "Scope, authorize, and rate-limit active scanners (Nmap, Nikto, sqlmap, Nuclei, ZAP) and cloud posture checks (Prowler) so findings are reproducible and no production system is harmed.",
+    "symptoms": [
+      "A scan knocks over a fragile staging service and the team disables scanning entirely.",
+      "Scanner output floods the tracker with duplicates nobody triages.",
+      "Nobody can prove which targets were in scope when legal asks.",
+      "sqlmap runs against production because staging 'wasn't realistic'."
+    ],
+    "pitfalls": [
+      {
+        "title": "Scanning without written authorization and scope",
+        "detail": "Active testing against systems you do not own, or outside agreed scope, can be unlawful and will void trust with the asset owner. Authorization and target list come first."
+      },
+      {
+        "title": "Default-aggressive templates in production",
+        "detail": "Full template sets and intrusive checks against production cause outages. Production gets safe checks; intrusive checks stay in staging."
+      },
+      {
+        "title": "Findings without reproduction steps",
+        "detail": "A scanner alert pasted into a ticket cannot be retested. Capture command, version, target, timestamp, and raw output."
+      },
+      {
+        "title": "One giant scan, quarterly",
+        "detail": "Quarterly mega-scans produce stale, unactionable backlogs. Small frequent scans with SLOs beat annual theater."
+      }
+    ],
+    "recommended_patterns": [
+      "Record written authorization, target scope, testing window, and rate limits before any active scan.",
+      "Start with discovery (Nmap) and template-based checks (Nuclei, ZAP); reserve intrusive tools (sqlmap) for staging or explicit approval.",
+      "Run cloud posture checks (Prowler) continuously against IaC and accounts, separate from network scanning.",
+      "Deduplicate into tracked findings with reproduction commands and retest criteria."
+    ],
+    "related_resource_ids": [
+      "tech:nmap",
+      "tech:nikto",
+      "tech:sqlmap",
+      "tech:nuclei",
+      "tech:owasp-zap",
+      "tech:prowler",
+      "tech:trivy"
+    ],
+    "verification_checklist": [
+      "Authorization record and scoped target list exist and are attached to the engagement.",
+      "Scan parameters (rate, templates, window) are recorded and reproducible.",
+      "Every accepted finding has a reproduction command and retest result.",
+      "Intrusive checks ran only in staging or under explicit production approval."
+    ],
+    "sources": [
+      {
+        "label": "Nmap book: legal considerations",
+        "url": "https://nmap.org/book/legal-issues.html"
+      },
+      {
+        "label": "OWASP ZAP documentation",
+        "url": "https://www.zaproxy.org/docs/"
+      },
+      {
+        "label": "Prowler documentation",
+        "url": "https://docs.prowler.com/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Authorized Security Scanning Without Chaos\n\n## Paperwork before packets\n\nActive scanning is testing someone else's system, even when that someone is your own company structure. Written authorization stating owner, targets, window, techniques, and rate limits protects both sides and makes findings admissible in remediation planning. If scope is ambiguous, the scan does not run.\n\n## Match intrusiveness to environment\n\nDiscovery and banner/template checks (Nmap service probes, Nikto, Nuclei templates, ZAP baseline) are comparatively safe. sqlmap's exploitation attempts belong in staging or in a maintenance window with explicit approval. Rate-limit everything; a scanner that looks like an attack will be treated like one, correctly.\n\n## Evidence that retests cleanly\n\nTool name and version, exact command, target, timestamp, and raw output travel with every finding. Deduplicate across tools (the same exposed service will be found by three of them) and close findings only on retest, never on assertion.\n\n## Cloud posture is a separate lane\n\nProwler-style checks against cloud accounts and IaC find misconfigurations without touching running workloads. Run them continuously; they complement, never replace, network-layer scanning.\n\n## Review questions\n\n- Where is the signed authorization and scoped target list for the last scan?\n- Which tools ran intrusive checks, and where?\n- Can a finding be reproduced from its ticket alone?\n- How old is the oldest open finding, and who owns it?",
+    "path": "knowledge/problems/authorized-security-scanning.md",
+    "resolved_resources": [
+      {
+        "id": "tech:nmap",
+        "name": "Nmap",
+        "kind": "developer_tool",
+        "summary": "Nmap is a network discovery and security auditing tool that maps hosts and services and probes them for open ports, service banners, OS hints, and scripted checks.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:nikto",
+        "name": "Nikto",
+        "kind": "developer_tool",
+        "summary": "Nikto is an open-source web server scanner that checks for dangerous files, outdated software, server misconfigurations, and other security issues on web servers.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sqlmap",
+        "name": "sqlmap",
+        "kind": "developer_tool",
+        "summary": "sqlmap is an open-source automatic SQL injection tool that detects and exploits injection flaws in web applications and can extract database contents from vulnerable backends.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:nuclei",
+        "name": "Nuclei",
+        "kind": "developer_tool",
+        "summary": "MIT-licensed fast vulnerability scanner by ProjectDiscovery that probes applications, infrastructure, and cloud targets with a vast community template library over HTTP, DNS, and network protocols.",
+        "icon_url": "https://media.brand.dev/eea1f089-9e42-412e-9ed6-25adf175a7fd.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:owasp-zap",
+        "name": "OWASP ZAP",
+        "kind": "developer_tool",
+        "summary": "OWASP ZAP is a free, open-source web application security scanner (DAST) for finding vulnerabilities in running web apps via proxy, spidering, and active scans.",
+        "icon_url": "https://media.brand.dev/cd28cefb-cacb-4d36-9107-4b449ec874c2.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:prowler",
+        "name": "Prowler",
+        "kind": "developer_tool",
+        "summary": "Prowler is an open-source cloud security tool that audits AWS, Azure, GCP, and Kubernetes environments against CIS benchmarks and compliance frameworks.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:trivy",
+        "name": "Trivy",
+        "kind": "developer_tool",
+        "summary": "All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation.",
+        "icon_url": "https://media.brand.dev/e78c0a33-171c-4c2a-a246-f9624ce2e82e.svg",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "fine-tuning-pipeline",
     "title": "Fine-Tuning Pipelines That Reproduce",
     "domain": "ai-engineering",
@@ -760,6 +887,129 @@
         "kind": "engineering_resource",
         "summary": "Open cross-tool Markdown convention for placing machine-readable build, test, commit, and architectural guidelines at repository roots for AI coding agents.",
         "icon_url": "https://media.brand.dev/7bec4ede-5963-4e61-9278-37f145c1a01d.png",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "mobile-e2e-testing",
+    "title": "Mobile E2E Testing That Survives CI",
+    "domain": "quality-engineering",
+    "summary": "Drive real user flows on emulators and devices with Detox on React Native or Maestro YAML flows, keep the suite small and hermetic, and run it on every release candidate.",
+    "symptoms": [
+      "Mobile releases break on the login, paywall, or checkout flow QA found by hand.",
+      "The E2E suite runs for an hour and flakes reshape every sprint.",
+      "Tests assert on internal widgets instead of what users see.",
+      "CI has no simulator and the suite only runs on one developer's laptop."
+    ],
+    "pitfalls": [
+      {
+        "title": "Testing implementation details",
+        "detail": "Selectors bound to component internals break on every refactor. Assert on visible text, accessibility labels, and test IDs meant for tests."
+      },
+      {
+        "title": "Shared mutable state between tests",
+        "detail": "Flows depend on order and leftover app state. Reset app data, use isolated test accounts, and make each flow independently runnable."
+      },
+      {
+        "title": "Huge flaky suites",
+        "detail": "Hundreds of device tests with real network calls flake constantly. Keep a small golden-path suite on devices; push breadth to unit and API tests."
+      },
+      {
+        "title": "No CI device runs",
+        "detail": "A suite that only runs locally does not gate releases. Emulators in CI are slow but mandatory for release candidates."
+      }
+    ],
+    "recommended_patterns": [
+      "Use Detox for React Native gray-box tests or Maestro for declarative YAML flows across native stacks.",
+      "Cover only golden paths end-to-end (install, onboarding, auth, core transaction, settings) on devices.",
+      "Stub or fixture network backends; never depend on production services from E2E.",
+      "Run the device suite per release candidate and on-nightly; quarantine flakes with owners and expiry."
+    ],
+    "related_resource_ids": [
+      "tech:detox",
+      "tech:maestro",
+      "tech:playwright",
+      "tech:cypress",
+      "tech:flutter",
+      "tech:react-native",
+      "tech:expo"
+    ],
+    "verification_checklist": [
+      "Golden-path flows pass on a clean CI emulator from a cold install.",
+      "Each flow runs independently with reset state and a dedicated test account.",
+      "No E2E test calls production endpoints.",
+      "Flaky tests are quarantined with an owner and a fix-by date."
+    ],
+    "sources": [
+      {
+        "label": "Detox documentation",
+        "url": "https://wix.github.io/Detox/docs/introduction/getting-started"
+      },
+      {
+        "label": "Maestro documentation",
+        "url": "https://maestro.mobile.dev/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Mobile E2E Testing That Survives CI\n\n## Few flows, real devices\n\nDevice E2E is the most expensive test layer and the least stable, so spend it only where unit and API tests cannot see: install and cold start, onboarding, authentication, the core transaction, and permission prompts. Everything else belongs lower in the pyramid.\n\n## Gray-box or YAML, pick one style\n\nDetox synchronizes with the app runtime for React Native, eliminating whole classes of timing flakes. Maestro's declarative YAML flows run across React Native, Flutter, and native apps with a gentler learning curve. Mixing two device frameworks in one repo doubles maintenance; choose per app surface and revisit yearly.\n\n## Hermetic by construction\n\nEach flow starts from reset state with its own test account against a fixture backend. Tests that need production data, shared accounts, or execution order will flake in CI exactly when they matter most — on the release candidate.\n\n## Quarantine with teeth\n\nFlakes happen; untracked flakes become permanent noise. Quarantined tests get an owner and an expiry date, and the nightly run reports quarantine age. A suite developers ignore is worse than a smaller suite they trust.\n\n## Review questions\n\n- Which five flows would block a release if broken, and are they covered?\n- Can any test run alone, cold, in CI?\n- What is the oldest quarantined test and who owns it?\n- Are selectors user-visible contracts or implementation leaks?",
+    "path": "knowledge/problems/mobile-e2e-testing.md",
+    "resolved_resources": [
+      {
+        "id": "tech:detox",
+        "name": "Detox",
+        "kind": "library",
+        "summary": "Detox is a JavaScript end-to-end testing library for React Native apps that drives iOS Simulator and Android Emulator with grey-box synchronisation.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:maestro",
+        "name": "Maestro",
+        "kind": "developer_tool",
+        "summary": "Maestro is an open-source mobile testing tool that runs declarative YAML flows against iOS, Android, and web apps with built-in waiting and assertions.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:playwright",
+        "name": "Playwright",
+        "kind": "framework",
+        "summary": "Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer.",
+        "icon_url": "https://media.brand.dev/928b4f64-c8a2-4f9b-90d6-61852bdd9998.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:cypress",
+        "name": "Cypress",
+        "kind": "framework",
+        "summary": "MIT-licensed JavaScript end-to-end testing framework that runs tests in a real browser with automatic waiting, time-travel debugging, and component testing.",
+        "icon_url": "https://media.brand.dev/36436804-bbb2-4367-8c50-5921777ed173.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:flutter",
+        "name": "Flutter",
+        "kind": "framework",
+        "summary": "Google-backed open-source Dart UI toolkit compiling ahead-of-time to native ARM/x64 code with its own Impeller graphics rendering engine.",
+        "icon_url": "https://media.brand.dev/744b1e1e-1860-4026-b8db-08c8ffc80af4.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:react-native",
+        "name": "React Native",
+        "kind": "framework",
+        "summary": "React Native is Meta's open-source framework for building native iOS and Android apps with React and TypeScript, using native UI components and APIs.",
+        "icon_url": "https://media.brand.dev/12970b49-004e-4739-8b0f-75698ca6e059.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:expo",
+        "name": "Expo",
+        "kind": "framework",
+        "summary": "Open-source React Native framework and toolchain providing file-based routing, native module APIs, and optional EAS cloud builds and OTA updates.",
+        "icon_url": "https://media.brand.dev/84df1c99-693c-43c7-a45d-0d54021718fb.png",
         "icon_mode": "light"
       }
     ]

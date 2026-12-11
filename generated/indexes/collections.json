@@ -579,6 +579,143 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "golang-backend-stack",
+    "title": "Go Backend Stack",
+    "collection_type": "reference_stack",
+    "summary": "Batteries-optional Go services pairing the Go toolchain with Gin, Fiber, or Echo, sqlc/GORM data access, and testify plus nextest-style verification discipline.",
+    "problem_statement": "Go teams pick a web framework, ORM, and test style per service and end up with inconsistent request handling, query safety, and test conventions across the fleet.",
+    "architecture_notes": "The Go toolchain and modules standardize builds; one HTTP framework per service (Gin, Fiber, or Echo) owns routing; sqlc generates type-safe SQL from queries while GORM covers CRUD-heavy domains; testify assertions with standard Go tests keep suites uniform.",
+    "setup_order": [
+      "Pin the Go version and module layout, then choose exactly one HTTP framework per service.",
+      "Model data access with sqlc queries for hot paths; reserve GORM for administrative CRUD.",
+      "Standardize tests on the Go standard runner with testify assertions and table-driven cases.",
+      "Gate merges on go vet, static analysis, and race-enabled test runs in CI."
+    ],
+    "tradeoffs": [
+      "sqlc gives compile-time query checks but no runtime flexibility; GORM trades some safety for developer speed.",
+      "Fiber is Express-inspired but not net/http compatible; Gin and Echo stay closer to the standard library."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:go",
+        "role": "Compiled language and toolchain for the services."
+      },
+      {
+        "id": "tech:gin",
+        "role": "Minimal high-performance HTTP framework for JSON APIs."
+      },
+      {
+        "id": "tech:fiber",
+        "role": "Express-inspired framework on fasthttp for high-throughput APIs."
+      },
+      {
+        "id": "tech:echo",
+        "role": "Extensible minimal web framework with strong middleware support."
+      },
+      {
+        "id": "tech:gorm",
+        "role": "Developer-friendly ORM for CRUD-heavy Go services."
+      },
+      {
+        "id": "tech:sqlc",
+        "role": "Type-safe SQL generation from annotated queries."
+      },
+      {
+        "id": "tech:testify",
+        "role": "Assertions, suites, and mocks complementing the standard test package."
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Relational store reached through generated or ORM data access."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:go",
+        "role": "Compiled language and toolchain for the services.",
+        "name": "Go",
+        "kind": "language",
+        "summary": "Statically typed, compiled language designed for concurrent network services and infrastructure tooling with goroutines, channels, fast compilation, and static binaries.",
+        "path": "knowledge/resources/foundations/languages/go.md",
+        "icon_url": "https://media.brand.dev/3cb1678f-3e66-4438-9851-ee34362ad7c0.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:gin",
+        "role": "Minimal high-performance HTTP framework for JSON APIs.",
+        "name": "Gin",
+        "kind": "framework",
+        "summary": "High-performance Go HTTP web framework with a concise routing API, middleware chain, JSON binding, and template rendering for APIs and services.",
+        "path": "knowledge/resources/application-engineering/backend-frameworks/gin.md",
+        "icon_url": "https://media.brand.dev/10a549a9-9891-47cb-b7aa-74a76e453554.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:fiber",
+        "role": "Express-inspired framework on fasthttp for high-throughput APIs.",
+        "name": "Fiber",
+        "kind": "framework",
+        "summary": "Express-inspired Go web framework built on Fasthttp providing routing, middleware, and fast HTTP handlers with a familiar API.",
+        "path": "knowledge/resources/application-engineering/backend-frameworks/fiber.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:echo",
+        "role": "Extensible minimal web framework with strong middleware support.",
+        "name": "Echo (Go)",
+        "kind": "framework",
+        "summary": "High-performance minimalist Go web framework providing routing, middleware, and rendering helpers for building HTTP APIs and services.",
+        "path": "knowledge/resources/application-engineering/backend-frameworks/echo.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gorm",
+        "role": "Developer-friendly ORM for CRUD-heavy Go services.",
+        "name": "GORM",
+        "kind": "library",
+        "summary": "Object-relational mapper for Go providing CRUD, associations, migrations, and hooks over SQL databases with developer-friendly APIs.",
+        "path": "knowledge/resources/data-systems/orms-query-builders/gorm.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sqlc",
+        "role": "Type-safe SQL generation from annotated queries.",
+        "name": "sqlc",
+        "kind": "library",
+        "summary": "CLI that compiles SQL queries and schemas into type-safe application code for Go, Kotlin, Python, and TypeScript targets.",
+        "path": "knowledge/resources/data-systems/orms-query-builders/sqlc.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:testify",
+        "role": "Assertions, suites, and mocks complementing the standard test package.",
+        "name": "testify (Go)",
+        "kind": "library",
+        "summary": "testify is a Go testing toolkit that adds readable assertions, requirements, mocking, and suites on top of the standard library testing package.",
+        "path": "knowledge/resources/quality-security/testing-frameworks/testify.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Relational store reached through generated or ORM data access.",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "llm-gateway-routing-and-eval-stack",
     "title": "LLM Gateway Routing and Evaluation Stack",
     "collection_type": "use_case",
@@ -971,6 +1108,157 @@
         "path": "knowledge/resources/infrastructure-ops/containers-orchestration/docker.md",
         "icon_url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
         "icon_mode": "opaque"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "managed-cloud-data-services",
+    "title": "Managed Cloud Data Services",
+    "collection_type": "use_case",
+    "summary": "Serverless and managed data services spanning Spanner, Aurora, Neptune, DynamoDB, Zilliz, SQS, Pub/Sub, and Cloudflare KV for teams that want operations outsourced.",
+    "problem_statement": "Self-hosting every database engine consumes the team; but each managed service has different consistency, query, and pricing semantics that must be chosen deliberately.",
+    "architecture_notes": "Globally consistent relational workloads land on Spanner or Aurora; document/key-value access uses DynamoDB or Cloudflare KV at the edge; graph traversal uses Neptune; vector search uses Zilliz; queues use SQS or Google Pub/Sub with dead-letter handling end to end.",
+    "setup_order": [
+      "Classify each workload by consistency, latency, and query shape before picking a service.",
+      "Model access patterns first for key-value and document stores; managed does not fix data modeling.",
+      "Wire queues with dead-letter queues and idempotent consumers from day one.",
+      "Set budget alerts per service; serverless pricing punishes unbounded request loops."
+    ],
+    "tradeoffs": [
+      "Managed services trade operational control and portability for availability and elastic scaling.",
+      "Per-request pricing makes chatty access patterns expensive; batch and cache deliberately."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:spanner",
+        "role": "Globally distributed relational database with strong consistency."
+      },
+      {
+        "id": "tech:aurora",
+        "role": "Managed MySQL/PostgreSQL-compatible relational offering on AWS."
+      },
+      {
+        "id": "tech:neptune",
+        "role": "Managed property graph database for connected-data queries."
+      },
+      {
+        "id": "tech:dynamodb",
+        "role": "Serverless key-value and document database with single-digit-ms access."
+      },
+      {
+        "id": "tech:cloudflare-kv",
+        "role": "Edge key-value store for configuration and read-heavy cached data."
+      },
+      {
+        "id": "tech:zilliz",
+        "role": "Managed vector database service built on Milvus."
+      },
+      {
+        "id": "tech:sqs",
+        "role": "Managed message queue for decoupling AWS workloads."
+      },
+      {
+        "id": "tech:pubsub",
+        "role": "Managed global pub/sub messaging for event pipelines."
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Portable relational baseline the managed SQL services mirror."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:spanner",
+        "role": "Globally distributed relational database with strong consistency.",
+        "name": "Google Cloud Spanner",
+        "kind": "database_engine",
+        "summary": "Google Cloud globally distributed relational database providing external consistency, horizontal scalability, and SQL transactions across regions.",
+        "path": "knowledge/resources/data-systems/relational-databases/spanner.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aurora",
+        "role": "Managed MySQL/PostgreSQL-compatible relational offering on AWS.",
+        "name": "Amazon Aurora",
+        "kind": "database_engine",
+        "summary": "AWS-managed MySQL- and PostgreSQL-compatible relational database using a distributed storage layer separated from compute.",
+        "path": "knowledge/resources/data-systems/relational-databases/aurora.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:neptune",
+        "role": "Managed property graph database for connected-data queries.",
+        "name": "Amazon Neptune",
+        "kind": "database_engine",
+        "summary": "AWS-managed graph database supporting property graphs with Gremlin and Cypher plus RDF with SPARQL in one service.",
+        "path": "knowledge/resources/data-systems/graph-databases/neptune.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:dynamodb",
+        "role": "Serverless key-value and document database with single-digit-ms access.",
+        "name": "Amazon DynamoDB",
+        "kind": "database_engine",
+        "summary": "AWS-managed serverless NoSQL database using key-value and document items, with single-digit-millisecond access at virtually any scale.",
+        "path": "knowledge/resources/data-systems/nosql-databases/dynamodb.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cloudflare-kv",
+        "role": "Edge key-value store for configuration and read-heavy cached data.",
+        "name": "Cloudflare KV",
+        "kind": "cloud_service",
+        "summary": "Cloudflare edge key-value storage service that replicates data globally for low-latency reads from Workers at the edge.",
+        "path": "knowledge/resources/data-systems/caching-kv/cloudflare-kv.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:zilliz",
+        "role": "Managed vector database service built on Milvus.",
+        "name": "Zilliz Cloud",
+        "kind": "cloud_service",
+        "summary": "Fully managed cloud vector database service based on Milvus for hosting embeddings and similarity search without operating clusters.",
+        "path": "knowledge/resources/data-systems/vector-databases/zilliz.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sqs",
+        "role": "Managed message queue for decoupling AWS workloads.",
+        "name": "Amazon SQS",
+        "kind": "cloud_service",
+        "summary": "AWS-managed message queue service providing standard and FIFO queues with at-least-once delivery for decoupling distributed components.",
+        "path": "knowledge/resources/data-systems/messaging-pipelines/sqs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:pubsub",
+        "role": "Managed global pub/sub messaging for event pipelines.",
+        "name": "Google Cloud Pub/Sub",
+        "kind": "cloud_service",
+        "summary": "Google Cloud managed messaging service providing globally distributed publish/subscribe topics and subscriptions with at-least-once delivery.",
+        "path": "knowledge/resources/data-systems/messaging-pipelines/pubsub.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:postgresql",
+        "role": "Portable relational baseline the managed SQL services mirror.",
+        "name": "PostgreSQL",
+        "kind": "database_engine",
+        "summary": "Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem.",
+        "path": "knowledge/resources/data-systems/relational-databases/postgresql.md",
+        "icon_url": "https://media.brand.dev/d6509430-1bff-42ba-85f3-9d3cf1c673b2.png",
+        "icon_mode": "dark"
       }
     ]
   },
