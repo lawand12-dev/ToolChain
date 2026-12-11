@@ -11,21 +11,12 @@
  * `--skip-api` omits `/api/mcp`, which is a Vercel serverless function. The
  * local static server does not host it; local MCP is the stdio transport.
  */
-const DEFAULT_BASE = "https://toolchain.run";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-function readBase(args) {
-  const inline = args.find((arg) => arg.startsWith("--base="));
-  if (inline) return inline.slice("--base=".length);
-  const index = args.indexOf("--base");
-  if (index >= 0 && args[index + 1]) return args[index + 1];
-  return process.env["WEB_BASE_URL"] ?? DEFAULT_BASE;
-}
+export const DEFAULT_BASE = "https://toolchain.run";
 
-const args = process.argv.slice(2);
-const base = readBase(args).replace(/\/+$/, "");
-const skipApi = args.includes("--skip-api");
-
-const htmlRoutes = [
+export const HTML_ROUTES = [
   "/",
   "/browse",
   "/prepare",
@@ -37,7 +28,7 @@ const htmlRoutes = [
   "/resources/tech:react",
 ];
 
-const staticRoutes = [
+export const STATIC_ROUTES = [
   "/catalog.json",
   "/server.json",
   "/llms.txt",
@@ -48,45 +39,79 @@ const staticRoutes = [
   "/badges/tech--react.svg",
 ];
 
-const binaryRoutes = ["/downloads/latest/catalog.sqlite"];
-const apiRoutes = skipApi ? [] : ["/api/mcp"];
+export const BINARY_ROUTES = ["/downloads/latest/catalog.sqlite"];
 
-const failures = [];
+export const API_ROUTES = ["/api/mcp"];
 
-async function check(path, method, expect) {
-  const url = `${base}${path}`;
-  try {
-    const response = await fetch(url, {
-      method,
-      redirect: "follow",
-      signal: AbortSignal.timeout(20_000),
-    });
-    const contentType = response.headers.get("content-type") ?? "";
-    if (!response.ok) {
-      failures.push(`${method} ${path} -> ${response.status} ${response.statusText}`);
-      return;
+function stripTrailingSlashes(value) {
+  return value.replace(/\/+$/, "");
+}
+
+export function readBase(args = [], env = process.env) {
+  const inline = args.find((arg) => arg.startsWith("--base="));
+  if (inline) return stripTrailingSlashes(inline.slice("--base=".length));
+  const index = args.indexOf("--base");
+  if (index >= 0 && args[index + 1]) return stripTrailingSlashes(args[index + 1]);
+  return stripTrailingSlashes(env?.["WEB_BASE_URL"] ?? DEFAULT_BASE);
+}
+
+export function buildRouteChecks({ skipApi = false } = {}) {
+  const apiRoutes = skipApi ? [] : API_ROUTES;
+  return [
+    ...HTML_ROUTES.map((path) => ({ path, method: "GET", expect: "text/html" })),
+    ...STATIC_ROUTES.map((path) => ({ path, method: "GET", expect: undefined })),
+    ...BINARY_ROUTES.map((path) => ({ path, method: "HEAD", expect: undefined })),
+    ...apiRoutes.map((path) => ({ path, method: "GET", expect: "application/json" })),
+  ];
+}
+
+const isMain =
+  process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMain) {
+  const args = process.argv.slice(2);
+  const base = readBase(args, process.env);
+  const skipApi = args.includes("--skip-api");
+  const routeChecks = buildRouteChecks({ skipApi });
+
+  const failures = [];
+
+  async function check(path, method, expect) {
+    const url = `${base}${path}`;
+    try {
+      const response = await fetch(url, {
+        method,
+        redirect: "follow",
+        signal: AbortSignal.timeout(20_000),
+      });
+      const contentType = response.headers.get("content-type") ?? "";
+      if (!response.ok) {
+        failures.push(`${method} ${path} -> ${response.status} ${response.statusText}`);
+        return;
+      }
+      if (expect && !contentType.includes(expect)) {
+        failures.push(`${method} ${path} -> unexpected content-type "${contentType}"`);
+        return;
+      }
+      process.stdout.write(`ok  ${method.padEnd(4)} ${path} (${response.status})\n`);
+    } catch (error) {
+      failures.push(
+        `${method} ${path} -> ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
-    if (expect && !contentType.includes(expect)) {
-      failures.push(`${method} ${path} -> unexpected content-type "${contentType}"`);
-      return;
-    }
-    process.stdout.write(`ok  ${method.padEnd(4)} ${path} (${response.status})\n`);
-  } catch (error) {
-    failures.push(`${method} ${path} -> ${error instanceof Error ? error.message : String(error)}`);
   }
+
+  for (const routeCheck of routeChecks) {
+    await check(routeCheck.path, routeCheck.method, routeCheck.expect);
+  }
+
+  if (failures.length > 0) {
+    process.stderr.write(`\n${failures.length} route check(s) failed against ${base}:\n`);
+    for (const failure of failures) process.stderr.write(`- ${failure}\n`);
+    process.exit(1);
+  }
+
+  process.stdout.write(
+    `\nAll ${routeChecks.length} route checks passed against ${base}${skipApi ? " (API check skipped)" : ""}.\n`,
+  );
 }
-
-for (const path of htmlRoutes) await check(path, "GET", "text/html");
-for (const path of staticRoutes) await check(path, "GET");
-for (const path of binaryRoutes) await check(path, "HEAD");
-for (const path of apiRoutes) await check(path, "GET", "application/json");
-
-if (failures.length > 0) {
-  process.stderr.write(`\n${failures.length} route check(s) failed against ${base}:\n`);
-  for (const failure of failures) process.stderr.write(`- ${failure}\n`);
-  process.exit(1);
-}
-
-process.stdout.write(
-  `\nAll ${htmlRoutes.length + staticRoutes.length + binaryRoutes.length + apiRoutes.length} route checks passed against ${base}${skipApi ? " (API check skipped)" : ""}.\n`,
-);

@@ -92,6 +92,15 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:playwright
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: ASVS L1/L2 runtime controls (Secure/HttpOnly/SameSite session cookies, CSP/HSTS headers, access control) can be asserted in real-browser Playwright tests, complementing Semgrep SAST and ZAP DAST checks.
+    status: verified
+    evidence_ids:
+      - ev-001
+      - ev-005
 security:
   execution_model: static_reference
   osv_ecosystem: null
@@ -122,6 +131,12 @@ evidence:
     source_url: https://github.com/OWASP/ASVS/blob/master/README.md
     source_tier: tier1_official_primary
     version_scope: 5.x
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Playwright authentication documentation covers signed-in browser test setup via storageState reuse across Chromium, Firefox, and WebKit.
+    source_url: https://playwright.dev/docs/auth
+    source_tier: tier1_official_primary
+    version_scope: 1.x
     observed_at: 2026-12-11
 unknowns:
   - Exact mapping between ASVS v5.0 control numbers and legacy v4.0.3 spreadsheets requires consulting the official OWASP migration notes.

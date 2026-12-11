@@ -65,6 +65,38 @@ npm test
 npm run build
 ```
 
+## Version delta snapshots
+
+A version delta snapshot documents one superseded major: what breaks versus its successor, whether
+it is still supported, and how to migrate off it. Snapshots are not catalog entries and carry no
+evidence IDs.
+
+Store each snapshot at `knowledge/versions/tech-<slug>/<major>.md`, following
+[`knowledge/versions/tech-react/18.md`](knowledge/versions/tech-react/18.md) and
+[`knowledge/versions/tech-vue/2.md`](knowledge/versions/tech-vue/2.md). Start from this frontmatter
+(all fields required):
+
+```yaml
+---
+resource_id: "tech:<slug>"
+applies_to_major: "<major>"
+status: "maintenance" # supported | maintenance | eol — mirror the tracked major's status
+superseded_by_major: "<next major>"
+migration_url: "<official migration guide or changelog for the successor>"
+last_verified_at: "YYYY-MM-DD"
+---
+```
+
+Rules:
+
+- Verify every breaking change against the official migration guide, upgrade guide, or changelog
+  only. Do not infer deltas from release version numbers.
+- Source any EOL date from the vendor's official statement. Never invent dates; omit an unknown
+  date rather than guessing.
+- Link the snapshot from the resource's `versions.tracked_majors` entry for that superseded major
+  only (`snapshot_path` on the superseded major; the current major keeps `snapshot_path: null`).
+- Run `npm run validate` after adding or editing a snapshot.
+
 ## Add a taxonomy category or controlled tag
 
 Categories and subcategories are defined in [`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml) and controlled tags live in [`knowledge/taxonomy/tags.yaml`](knowledge/taxonomy/tags.yaml).

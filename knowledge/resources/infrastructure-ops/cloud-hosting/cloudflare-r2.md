@@ -107,6 +107,15 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:supabase
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: Supabase Storage provides S3-compatible object storage bundled with its Postgres/auth BaaS; R2 is standalone S3-compatible storage with zero egress fees, making them alternatives for user-upload storage.
+    status: verified
+    evidence_ids:
+      - ev-001
+      - ev-006
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -145,6 +154,12 @@ evidence:
     source_url: https://developers.cloudflare.com/r2/pricing/
     source_tier: tier1_official_primary
     version_scope: null
+    observed_at: 2026-12-11
+  - id: ev-006
+    claim: Official Supabase Storage documentation describes an S3-compatible storage service for managing files and user uploads.
+    source_url: https://supabase.com/docs/guides/storage
+    source_tier: tier1_official_primary
+    version_scope: all
     observed_at: 2026-12-11
 unknowns:
   - Exact Infrequent Access storage minimums and Class A/B operation rates are subject to pricing page updates.
