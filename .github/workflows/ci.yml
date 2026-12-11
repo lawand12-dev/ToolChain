@@ -18,6 +18,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run validate
+      - run: npx tsx scripts/validate-docs-examples.ts
       - run: npm run build
       - name: Web route smoke
         run: |

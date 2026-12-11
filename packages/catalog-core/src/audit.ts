@@ -59,7 +59,10 @@ export type ResolvedDependencyAudit = {
   resource_name: string;
   kind: string;
   license_spdx: string | null;
+  /** Canonical catalog PURL. Unchanged for compat; per-package native PURL is `package_purl`. */
   purl: string | null;
+  /** Package-native PURL built from the declared name (e.g. `pkg:npm/react-dom@19.0.0`). */
+  package_purl: string | null;
   osv_ecosystem: string | null;
   version_check: VersionStatusReport;
 };
@@ -899,6 +902,95 @@ function parseManifestInput(input: ManifestInput): {
     default:
       return { kind: "manual", deps: [] };
   }
+}
+
+/** Strip any `@version` suffix (and qualifiers) from a PURL, keeping scoped/npm `@scope/name` intact. */
+function stripPurlVersion(purl: string): string {
+  const clean = purl.split(/[?#]/)[0] ?? purl;
+  const at = clean.lastIndexOf("@");
+  const slash = clean.lastIndexOf("/");
+  return at > slash ? clean.slice(0, at) : clean;
+}
+
+/** Extract decoded type/body from a catalog PURL, or null when absent/malformed. */
+function catalogPurlParts(purl: string | null): { type: string; body: string } | null {
+  if (!purl) return null;
+  const m = purl.match(/^pkg:([^/]+)\/(.+)$/i);
+  if (!m?.[1] || !m[2]) return null;
+  const rawBody = stripPurlVersion(m[2]);
+  let body = rawBody;
+  try {
+    body = decodeURIComponent(rawBody);
+  } catch {
+    body = rawBody;
+  }
+  return { type: m[1].toLowerCase(), body };
+}
+
+/**
+ * Build the declared package's own PURL. Known ecosystems use their native
+ * type with the declared name (never the canonical record's package name);
+ * ruby/maven/unknown fall back to the catalog PURL when the declared name
+ * matches the catalog package identity, else construct analogously (for
+ * unknown, using the catalog PURL's type).
+ */
+function buildPackagePurl(dep: ParsedDependency, catalogPurl: string | null): string | null {
+  const declared = dep.package_name.trim();
+  if (!declared) return catalogPurl;
+  const version = dep.normalized_version ? `@${dep.normalized_version}` : "";
+  const catalog = catalogPurlParts(catalogPurl);
+  const matchesCatalog = (candidate: string): boolean =>
+    Boolean(catalog && catalog.body.toLowerCase() === candidate.toLowerCase());
+  const catalogPurlWithVersion = (): string =>
+    dep.normalized_version && catalogPurl
+      ? `${stripPurlVersion(catalogPurl)}${version}`
+      : (catalogPurl ?? "");
+  switch (dep.ecosystem) {
+    case "npm":
+      return `pkg:npm/${declared}${version}`;
+    case "pypi":
+      return `pkg:pypi/${declared.toLowerCase()}${version}`;
+    case "cargo":
+      return `pkg:cargo/${declared}${version}`;
+    case "golang":
+      return `pkg:golang/${declared}${version}`;
+    case "ruby":
+      return matchesCatalog(declared) && catalogPurl
+        ? catalogPurlWithVersion()
+        : `pkg:gem/${declared}${version}`;
+    case "maven": {
+      const mavenName = declared.replace(":", "/");
+      return matchesCatalog(mavenName) && catalogPurl
+        ? catalogPurlWithVersion()
+        : `pkg:maven/${mavenName}${version}`;
+    }
+    default: {
+      if (!catalog || !catalogPurl) return null;
+      const candidate = catalog.type === "maven" ? declared.replace(":", "/") : declared;
+      return matchesCatalog(candidate)
+        ? catalogPurlWithVersion()
+        : `pkg:${catalog.type}/${candidate}${version}`;
+    }
+  }
+}
+
+/**
+ * Dedup identity is the declared package (`ecosystem:name`), not the canonical
+ * resource: aliased packages (react + react-dom) stay distinct. Unknown-
+ * ecosystem structured maps carry no ecosystem signal, so they merge with the
+ * same name under any known ecosystem (and vice versa) via `keyByName`.
+ */
+function findExistingPackageKey<T>(
+  byPackage: Map<string, T>,
+  keyByName: Map<string, string>,
+  ecosystem: ParsedDependency["ecosystem"],
+  nameLower: string,
+): string | undefined {
+  const ownKey = `${ecosystem}:${nameLower}`;
+  if (byPackage.has(ownKey)) return ownKey;
+  if (ecosystem === "unknown") return keyByName.get(nameLower);
+  const unknownKey = `unknown:${nameLower}`;
+  return byPackage.has(unknownKey) ? unknownKey : undefined;
 }
 
 function buildPackageLookup(records: CatalogRecord[]): Map<string, CatalogRecord> {

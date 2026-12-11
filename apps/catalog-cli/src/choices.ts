@@ -1,5 +1,7 @@
 /** Local project choices + change alerts. Stored on disk; never uploaded. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { resolveEntity } from "@toolchain/catalog-core";
+import type { CatalogRecord, RedirectsRegistry } from "@toolchain/catalog-schema";
 
 export type CatalogChoice = {
   id: string;
@@ -36,6 +38,38 @@ export function removeChoice(id: string, file = DEFAULT_FILE): CatalogChoice[] {
   return next;
 }
 
+export type ChoiceResourceResolution =
+  | { status: "resolved"; canonical_id: string; record: CatalogRecord }
+  | { status: "not_found"; reason: string }
+  | { status: "ambiguous"; reason: string; candidates: string[] };
+
+/** Resolve a `choose --resource` input to a canonical record, or refuse to save. */
+export function resolveChoiceResource(
+  records: CatalogRecord[],
+  redirects: RedirectsRegistry | null,
+  input: string,
+): ChoiceResourceResolution {
+  const res = resolveEntity(records, redirects, input);
+  if (res.status === "resolved") {
+    return { status: "resolved", canonical_id: res.canonical_id, record: res.record };
+  }
+  if (res.status === "ambiguous") {
+    return {
+      status: "ambiguous",
+      reason: res.reason,
+      candidates: res.candidates.map((c) => c.id),
+    };
+  }
+  const suggestions = res.suggestions.map((s) => s.id);
+  return {
+    status: "not_found",
+    reason:
+      suggestions.length > 0
+        ? `${res.reason} Did you mean: ${suggestions.join(", ")}?`
+        : res.reason,
+  };
+}
+
 /** Flag a saved choice if any cited evidence id is no longer present, or resource is stale/deprecated. */
 export function alertsFor(
   choices: CatalogChoice[],
@@ -45,7 +79,7 @@ export function alertsFor(
   const out: { choice_id: string; resource_id: string; kind: string; detail: string }[] = [];
   for (const c of choices) {
     const ev = currentEvidence.get(c.resource_id) ?? [];
-    for (const id of c.cited_evidence_ids) {
+    for (const id of c.cited_evidence_ids ?? []) {
       if (!ev.includes(id))
         out.push({
           choice_id: c.id,

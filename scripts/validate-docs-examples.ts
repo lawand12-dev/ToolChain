@@ -6,6 +6,8 @@ import { validateResource } from "@toolchain/catalog-schema";
 
 const DOCS = "docs";
 let bad = 0;
+let validated = 0;
+let skipped = 0;
 function walk(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".md") ? [join(dir, e.name)] : [],
@@ -22,12 +24,24 @@ for (const file of walk(DOCS)) {
     } catch {
       continue;
     }
-    // only check objects that look like full catalog records
+    // Only check objects that look like full catalog records: schema_version
+    // alone is insufficient (e.g. the redirect registry uses it too), so
+    // also require resource identity fields id/kind/name as strings.
     if (
       obj &&
       typeof obj === "object" &&
       (obj as Record<string, unknown>)["schema_version"] === "1.0.0"
     ) {
+      const record = obj as Record<string, unknown>;
+      const isResource =
+        typeof record["id"] === "string" &&
+        typeof record["kind"] === "string" &&
+        typeof record["name"] === "string";
+      if (!isResource) {
+        skipped++;
+        continue;
+      }
+      validated++;
       const { valid, errors } = validateResource(obj);
       if (!valid) {
         bad++;
@@ -37,7 +51,7 @@ for (const file of walk(DOCS)) {
   }
 }
 if (bad) {
-  console.error(`${bad} invalid doc example(s)`);
+  console.error(`${bad} invalid doc example(s) (${validated} validated, ${skipped} skipped)`);
   process.exit(1);
 }
-console.log("✓ doc examples valid");
+console.log(`✓ doc examples valid (${validated} validated, ${skipped} skipped)`);
