@@ -1,6 +1,7 @@
 import { makeTestRecord } from "@toolchain/catalog-core";
 import type { RedirectsRegistry } from "@toolchain/catalog-schema";
 import { describe, expect, it } from "vitest";
+import type { CatalogChoice } from "./choices";
 import { alertsFor, resolveChoiceResource } from "./choices";
 
 const pgRecord = makeTestRecord({
@@ -104,7 +105,7 @@ describe("alertsFor", () => {
       alternatives: [],
       saved_at: "now",
       cited_evidence_ids: undefined,
-    } as never;
+    } as unknown as CatalogChoice;
     expect(() => alertsFor([legacy], new Map(), new Map())).not.toThrow();
     expect(alertsFor([legacy], new Map(), new Map())).toEqual([]);
     expect(alertsFor([{ ...legacy, cited_evidence_ids: [] }], new Map(), new Map())).toEqual([]);

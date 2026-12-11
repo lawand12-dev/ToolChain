@@ -20,6 +20,7 @@ import {
   resolveEntity,
   traverseCompatibilityGraph,
 } from "@toolchain/catalog-core";
+import type { RedirectsRegistry } from "@toolchain/catalog-schema";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import {
   allRecords,
@@ -37,7 +38,7 @@ import {
 import { Command } from "commander";
 import pkg from "../package.json";
 import type { CatalogChoice } from "./choices";
-import { alertsFor, loadChoices, removeChoice, saveChoice } from "./choices";
+import { alertsFor, loadChoices, removeChoice, resolveChoiceResource, saveChoice } from "./choices";
 import { summarizeCollection, summarizePlaybook } from "./commands";
 import { type AgentTarget, agentInstall } from "./init";
 
@@ -699,9 +700,34 @@ program
       id?: string;
     }) => {
       const c = db();
-      const { canonicalId } = resolveRedirectId(c, opts.resource);
-      const rec = storeGet(c, canonicalId);
+      const records = allRecords(c);
+      let redirectRows: RedirectsRegistry["redirects"] = [];
+      try {
+        redirectRows = c.db
+          .prepare(
+            "SELECT from_id, from_path, to_id, to_path, type, moved_at, reason FROM redirects",
+          )
+          .all() as RedirectsRegistry["redirects"];
+      } catch {
+        redirectRows = [];
+      }
       c.db.close();
+      const resolved = resolveChoiceResource(
+        records,
+        { schema_version: "1.0.0", redirects: redirectRows },
+        opts.resource,
+      );
+      if (resolved.status !== "resolved") {
+        const detail =
+          resolved.status === "ambiguous"
+            ? `${resolved.reason} Candidates: ${resolved.candidates.join(", ")}`
+            : resolved.reason;
+        process.stderr.write(`cannot resolve resource "${opts.resource}": ${detail}\n`);
+        process.exitCode = 1;
+        return;
+      }
+      const canonicalId = resolved.canonical_id;
+      const rec = resolved.record;
       const choice: CatalogChoice = {
         id: opts.id ?? `${opts.project}-${canonicalId}`,
         resource_id: canonicalId,
@@ -710,7 +736,7 @@ program
         constraints: opts.constraint,
         alternatives: opts.alternative,
         saved_at: new Date().toISOString(),
-        cited_evidence_ids: (rec?.evidence ?? []).map((e) => e.id),
+        cited_evidence_ids: (rec.evidence ?? []).map((e) => e.id),
       };
       saveChoice(choice);
       out(`saved choice ${choice.id}`);
