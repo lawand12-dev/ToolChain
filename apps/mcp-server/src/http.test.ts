@@ -270,7 +270,10 @@ describe("HTTP rate limiter", () => {
     // limiter parameter received the platform response and every POST 500'd.
     const req = new Request("https://toolchain.run/api/mcp", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
     });
     const res = await POST(req, {} as never);
