@@ -803,7 +803,26 @@ export function parsePyprojectTomlManifest(content: string): ParsedDependency[] 
     if (boundaryOk && content.charAt(i) === "=") {
       i = skipAnyWs(content, i + 1);
       if (content.charAt(i) === "[") {
-        const close = content.indexOf("]", i + 1);
+        // Quote-aware bracket match so extras like `requests[security]` do not end the array.
+        let close = -1;
+        let depth = 1;
+        let quote = "";
+        for (let k = i + 1; k < content.length; k += 1) {
+          const ch = content.charAt(k);
+          if (quote) {
+            if (ch === quote) quote = "";
+          } else if (ch === '"' || ch === "'") {
+            quote = ch;
+          } else if (ch === "[") {
+            depth += 1;
+          } else if (ch === "]") {
+            depth -= 1;
+            if (depth === 0) {
+              close = k;
+              break;
+            }
+          }
+        }
         if (close < 0) break;
         const inner = content.slice(i + 1, close);
         for (const token of scanQuotedValues(inner)) {
@@ -1649,6 +1668,7 @@ function parseManifestInput(input: ManifestInput): {
     };
   }
   const content = input.content ?? "";
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return { kind, deps: [] };
   switch (kind) {
     case "package.json":
       return { kind, deps: parsePackageJsonManifest(content) };

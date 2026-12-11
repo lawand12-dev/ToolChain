@@ -5,6 +5,7 @@ import {
   detectManifestKind,
   extractVersionFromSpec,
   formatAuditMarkdown,
+  MAX_MANIFEST_CONTENT_LENGTH,
   parseCargoLockManifest,
   parseCargoTomlManifest,
   parseGemfileLockManifest,
@@ -824,5 +825,106 @@ describe("manifest repo auditing", () => {
     expect(componentPurls.get("react-dom")).toBe("pkg:npm/react-dom@19.0.0");
     // Declared name matches catalog identity: use the catalog PURL coordinate.
     expect(componentPurls.get("fastapi")).toBe("pkg:pypi/fastapi@0.117.0");
+  });
+
+  it("rejects oversized manifest content gracefully at every entry point", () => {
+    const huge = "x".repeat(MAX_MANIFEST_CONTENT_LENGTH + 1);
+    expect(parsePyprojectTomlManifest(huge)).toEqual([]);
+    expect(parseCargoTomlManifest(huge)).toEqual([]);
+    expect(parsePomXmlManifest(huge)).toEqual([]);
+    expect(parseRequirementsTxtManifest(huge)).toEqual([]);
+    expect(parseGemfileManifest(huge)).toEqual([]);
+    const report = auditProjectManifests(RECORDS, PLAYBOOKS, [
+      { filename: "package.json", content: huge },
+    ]);
+    expect(report.manifests_parsed).toEqual([{ kind: "package.json", dependency_count: 0 }]);
+    expect(report.summary.total_dependencies).toBe(0);
+    // Detection runs on the capped prefix; a single name-only line reads as requirements.txt.
+    expect(detectManifestKind({ content: huge })).toBe("requirements.txt");
+  });
+
+  it("handles crafted near-match evil inputs fast with graceful results", () => {
+    const expectFast = (fn: () => void): void => {
+      const started = Date.now();
+      fn();
+      expect(Date.now() - started).toBeLessThan(1000);
+    };
+    expectFast(() => {
+      expect(parsePipfileManifest(`[${" ".repeat(50_000)}`)).toEqual([]);
+      expect(parsePipfileManifest(`[packages]\n-=${" ".repeat(50_000)}`)).toEqual([]);
+    });
+    expectFast(() => {
+      expect(parseYarnLockManifest(`!:\n${"\n".repeat(50_000)}`)).toEqual([]);
+      expect(detectManifestKind({ content: `!:\n${"\n".repeat(50_000)}` })).toBe("manual");
+    });
+    expectFast(() => {
+      expect(parsePyprojectTomlManifest("\ndependencies=[a".repeat(20_000))).toEqual([]);
+      expect(parsePyprojectTomlManifest("\n".repeat(50_000))).toEqual([]);
+      const inner = parsePyprojectTomlManifest(
+        `[project]\ndependencies = ["${"-[".repeat(20_000)}"]\n`,
+      );
+      expect(inner.every((d) => d.package_name === "-")).toBe(true);
+    });
+    expectFast(() => {
+      expect(parsePyprojectTomlManifest("[tool.poetry.dependencies]a".repeat(20_000))).toEqual([]);
+      expect(parseCargoTomlManifest("[dependencies]a".repeat(20_000))).toEqual([]);
+      expect(parseCargoLockManifest("[[package]]a".repeat(20_000))).toEqual([]);
+      expect(parsePoetryLockManifest("[[package]]a".repeat(20_000))).toEqual([]);
+    });
+    expectFast(() => {
+      expect(parseGoModManifest("require(a".repeat(20_000))).toEqual([]);
+      expect(parseGoSumManifest(`${"a".repeat(20_000)} v1.0.0 h1:x\n`)).toEqual([]);
+    });
+    expectFast(() => {
+      expect(parseGemfileManifest(`gem "a",${" ".repeat(50_000)}`)).toEqual([]);
+      expect(parsePnpmWorkspaceManifest(`catalog:\n  !:${" ".repeat(50_000)}`)).toEqual([]);
+      expect(parsePomXmlManifest("<properties>a".repeat(20_000))).toEqual([]);
+      expect(parsePomXmlManifest("<build>".repeat(20_000))).toEqual([]);
+    });
+    expectFast(() => {
+      expect(detectManifestKind({ content: `GEM\n${"\n".repeat(50_000)}` })).toBe(
+        "requirements.txt",
+      );
+      expect(detectManifestKind({ content: `-;${" ".repeat(50_000)}` })).toBe("requirements.txt");
+      expect(extractVersionFromSpec("9.".repeat(50_000))).toBe("9.9.9");
+      expect(extractVersionFromSpec("a".repeat(50_000))).toBeNull();
+    });
+  });
+
+  it("preserves edge behavior in rewritten parsers", () => {
+    const pyDeps = parsePyprojectTomlManifest(
+      '[project]\ndependencies = ["requests[security]>=2.31", "django"]\n',
+    );
+    expect(pyDeps.map((d) => [d.package_name, d.spec])).toEqual([
+      ["requests", ">=2.31"],
+      ["django", "*"],
+    ]);
+
+    const goDeps = parseGoModManifest(
+      "module example.com/app\nrequire github.com/foo/bar v1.2.3\nrequire (example.com/baz v0.1.0)\n",
+    );
+    expect(goDeps.map((d) => [d.package_name, d.spec])).toEqual([
+      ["github.com/foo/bar", "v1.2.3"],
+      ["example.com/baz", "v0.1.0"],
+    ]);
+
+    const cargoDeps = parseCargoTomlManifest(
+      '[workspace.dependencies]\nserde = { version = "1.0.0" }\n',
+    );
+    expect(cargoDeps.map((d) => [d.package_name, d.section])).toEqual([
+      ["serde", "workspace.dependencies"],
+    ]);
+
+    expect(parseGemfileManifest('gem "x" require: false\n')).toEqual([]);
+
+    const pnpmDeps = parsePnpmWorkspaceManifest("catalog: {'react': 19.0.0}\n");
+    expect(pnpmDeps.map((d) => [d.package_name, d.spec])).toEqual([["react", "19.0.0"]]);
+
+    const pomDeps = parsePomXmlManifest(
+      "<m:project><m:properties><v>6.0.0</v></m:properties>" +
+        "<m:dependency><m:groupId>g</m:groupId><m:artifactId>a</m:artifactId>" +
+        `<m:version>\${v}</m:version></m:dependency></m:project>`,
+    );
+    expect(pomDeps.map((d) => [d.package_name, d.spec])).toEqual([["g:a", "6.0.0"]]);
   });
 });
