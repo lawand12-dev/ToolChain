@@ -15,6 +15,7 @@ import {
   traverseCompatibilityGraph,
 } from "@toolchain/catalog-core";
 import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema";
+import { satisfiesVersionRange } from "@toolchain/catalog-schema/semver";
 import type { CollectionManifest } from "@toolchain/catalog-schema/types";
 import { buildSearchPayload } from "./cards";
 import { catalogMeta } from "./catalog-meta";
@@ -525,6 +526,158 @@ export function getCompatibilityTool(
     latest_stable: rec.versions?.latest_stable ?? null,
     edges,
     ...(conflicts.length > 0 ? { conflicts } : {}),
+  };
+}
+
+const POSITIVE_COMPATIBILITY_RELATIONS = new Set([
+  "works_with",
+  "integrates_with",
+  "requires",
+  "alternative_to",
+]);
+
+/**
+ * Binary compatibility verdict for one pair of resources.
+ *
+ * Wraps `getCompatibilityTool` with a target filter instead of re-deriving
+ * edges, so both tools read the same graph. `compatible` is `null` when the
+ * catalog has no direct edge for the pair (unknown, not incompatible), when
+ * the only edge relation carries no verdict (`replaces`, `supersedes`), or
+ * when a supplied edge's version ranges do not apply to the checked versions.
+ * Versions default to each record's `latest_stable`, matching the stack audit.
+ */
+export function checkCompatibilityTool(
+  source: CatalogSource,
+  aId: string,
+  bId: string,
+  opts: { aVersion?: string; bVersion?: string } = {},
+) {
+  const a = source.resolveId(aId);
+  const b = source.resolveId(bId);
+  const recA = source.records.find((r) => r.id === a.canonicalId);
+  const recB = source.records.find((r) => r.id === b.canonicalId);
+  const checkedVersions = {
+    a: opts.aVersion ?? recA?.versions?.latest_stable ?? null,
+    b: opts.bVersion ?? recB?.versions?.latest_stable ?? null,
+  };
+  if (!recA || !recB) {
+    const missing = [...(!recA ? [aId] : []), ...(!recB ? [bId] : [])];
+    return {
+      found: false as const,
+      a_id: a.canonicalId,
+      b_id: b.canonicalId,
+      compatible: null,
+      relation: null,
+      edges: [],
+      checked_versions: checkedVersions,
+      missing_ids: missing,
+      reason: `unknown resource: ${missing.join(", ")}`,
+      error: `not found: ${missing.join(", ")}`,
+    };
+  }
+
+  const out = getCompatibilityTool(source, a.canonicalId, { targetId: b.canonicalId });
+  const rawEdges = out.found && "edges" in out && out.edges ? out.edges : [];
+  const edges = rawEdges.map((edge) => {
+    const isOutgoing = edge.direction === "outgoing";
+    const sourceRange = edge.source_version_range ?? edge.version_constraint ?? null;
+    const targetRange = edge.target_version_range ?? null;
+    const sourceStatus = sourceRange
+      ? satisfiesVersionRange(isOutgoing ? checkedVersions.a : checkedVersions.b, sourceRange)
+      : "satisfied";
+    const targetStatus = targetRange
+      ? satisfiesVersionRange(isOutgoing ? checkedVersions.b : checkedVersions.a, targetRange)
+      : "satisfied";
+    const status =
+      sourceStatus === "violated" || targetStatus === "violated"
+        ? "violated"
+        : sourceStatus === "unknown" || targetStatus === "unknown"
+          ? "unknown"
+          : "satisfied";
+    return {
+      ...edge,
+      version_check: {
+        source_range: sourceRange,
+        target_range: targetRange,
+        source_status: sourceStatus,
+        target_status: targetStatus,
+        status,
+      },
+    };
+  });
+  const pairConflicts = conflictsFor(source.records, a.canonicalId).filter(
+    (conflict) =>
+      (conflict.a === a.canonicalId && conflict.b === b.canonicalId) ||
+      (conflict.a === b.canonicalId && conflict.b === a.canonicalId),
+  );
+  const base = {
+    found: true as const,
+    a_id: a.canonicalId,
+    b_id: b.canonicalId,
+    ...(a.redirectedFrom ? { resolved_from_a: a.redirectedFrom } : {}),
+    ...(b.redirectedFrom ? { resolved_from_b: b.redirectedFrom } : {}),
+    checked_versions: checkedVersions,
+    edges,
+    ...(pairConflicts.length > 0 ? { conflicts: pairConflicts } : {}),
+  };
+
+  if (edges.length === 0) {
+    return {
+      ...base,
+      compatible: null,
+      relation: null,
+      reason: `no direct edge between ${a.canonicalId} and ${b.canonicalId}`,
+    };
+  }
+
+  const applicable = edges.filter((edge) => edge.version_check.status !== "violated");
+  const incompatible = applicable.find((edge) => edge.relation === "incompatible_with");
+  if (incompatible) {
+    return {
+      ...base,
+      compatible: false,
+      relation: incompatible.relation,
+      reason: `${a.canonicalId} is marked incompatible_with ${b.canonicalId}`,
+    };
+  }
+  const positive = applicable.find((edge) => POSITIVE_COMPATIBILITY_RELATIONS.has(edge.relation));
+  if (positive) {
+    return {
+      ...base,
+      compatible: true,
+      relation: positive.relation,
+      reason: `${a.canonicalId} ${positive.relation} ${b.canonicalId}`,
+    };
+  }
+  if (applicable.length > 0) {
+    const [edge] = applicable;
+    return {
+      ...base,
+      compatible: null,
+      relation: edge?.relation ?? null,
+      reason: `direct edge relation "${edge?.relation}" is not a compatibility verdict`,
+    };
+  }
+
+  const violatedPositive = edges.find(
+    (edge) =>
+      edge.version_check.status === "violated" &&
+      POSITIVE_COMPATIBILITY_RELATIONS.has(edge.relation),
+  );
+  if (violatedPositive) {
+    return {
+      ...base,
+      compatible: false,
+      relation: violatedPositive.relation,
+      reason: `checked versions violate the ${violatedPositive.relation} range for ${a.canonicalId} and ${b.canonicalId}`,
+    };
+  }
+  const [firstEdge] = edges;
+  return {
+    ...base,
+    compatible: null,
+    relation: firstEdge?.relation ?? null,
+    reason: "direct edge does not apply to the checked versions",
   };
 }
 

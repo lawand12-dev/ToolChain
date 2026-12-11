@@ -61,15 +61,19 @@ jobs:
           npm pack --dry-run --workspace=@toolchain/mcp-server
           npm pack --dry-run --workspace=@toolchain/catalog-cli
 
-      - name: Publish npm packages (skips without NPM_TOKEN)
-        if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Install mcp-publisher binary
+        if: startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_MCP_REGISTRY_PUBLISH == 'true'
         run: |
-          if [ -z "${NODE_AUTH_TOKEN}" ]; then
-            echo "::warning::NPM_TOKEN is not configured; skipping npm publish."
-            exit 0
-          fi
+          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --help
+
+      - name: Validate server.json against the MCP Registry schema
+        if: startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_MCP_REGISTRY_PUBLISH == 'true'
+        run: ./mcp-publisher validate
+
+      - name: Publish npm packages (trusted publishing, no token secret)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
           npm publish --workspace=@toolchain/mcp-server --access public --provenance
           npm publish --workspace=@toolchain/catalog-cli --access public --provenance
 
@@ -87,5 +91,5 @@ jobs:
       - name: Publish server.json to official MCP Registry (when enabled)
         if: startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_MCP_REGISTRY_PUBLISH == 'true'
         run: |
-          npx -y @modelcontextprotocol/publisher login github-oidc
-          npx -y @modelcontextprotocol/publisher publish
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

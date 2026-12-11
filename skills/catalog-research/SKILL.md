@@ -7,7 +7,7 @@ description: Query the ToolChain v2.0.0 evidence-first engineering knowledge cat
 
 Use the read-only ToolChain MCP server (`https://toolchain.run/api/mcp` or offline `apps/mcp-server`) to retrieve structured, sourced engineering knowledge with minimal token overhead. Never duplicate catalog contents in prompts or skills. Read `toolchain://contract` once for the routing table, token budgets, and recovery codes.
 
-## Progressive retrieval workflow (14 read-only tools)
+## Progressive retrieval workflow (15 read-only tools)
 
 Always retrieve the narrowest layer needed for the current decision:
 

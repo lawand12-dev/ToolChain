@@ -73,9 +73,9 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("keeps the tools/list payload inside its context budget", async () => {
     const res = await POST(rpc("tools/list", {}, 2));
     const text = await res.text();
-    expect(JSON.parse(text).result.tools).toHaveLength(14);
+    expect(JSON.parse(text).result.tools).toHaveLength(15);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(8_800);
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(9_200);
   });
 
   it("enforces max_tokens and recovers from unknown projection fields", async () => {

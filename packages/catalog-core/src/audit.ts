@@ -1,7 +1,8 @@
 /**
  * Deterministic, zero-LLM repository manifest auditing engine.
  *
- * Parses package.json, pyproject.toml, Cargo.toml, go.mod, or structured
+ * Parses package.json, pyproject.toml, requirements.txt, Pipfile,
+ * Pipfile.lock, Cargo.toml, go.mod, Gemfile, pom.xml, or structured
  * dependency maps, resolves packages against canonical ToolChain records,
  * runs EOL/version checks, license/copyleft checks, stack conflict analysis,
  * playbook matching, and CycloneDX 1.6 SBOM component projection.
@@ -12,11 +13,21 @@ import { detectStackConflicts } from "./impact.js";
 import type { VersionStatusReport } from "./version.js";
 import { checkVersionStatus } from "./version.js";
 
-export type ManifestKind = "package.json" | "pyproject.toml" | "Cargo.toml" | "go.mod" | "manual";
+export type ManifestKind =
+  | "package.json"
+  | "pyproject.toml"
+  | "requirements.txt"
+  | "Pipfile"
+  | "Pipfile.lock"
+  | "Cargo.toml"
+  | "go.mod"
+  | "Gemfile"
+  | "pom.xml"
+  | "manual";
 
 export type ParsedDependency = {
   package_name: string;
-  ecosystem: "npm" | "pypi" | "cargo" | "golang" | "unknown";
+  ecosystem: "npm" | "pypi" | "cargo" | "golang" | "ruby" | "maven" | "unknown";
   spec: string;
   normalized_version: string | null;
   section: string;
@@ -389,6 +400,176 @@ export function parseGoModManifest(content: string): ParsedDependency[] {
   return out;
 }
 
+/** Parse pip requirements.txt lines; `-r` includes and VCS/URL references are skipped, not followed. */
+export function parseRequirementsTxtManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  // Join backslash-continued lines (e.g. pinned --hash entries) before parsing.
+  const joined = content.replace(/\\\r?\n/g, " ");
+  for (const rawLine of joined.split("\n")) {
+    const withoutComment = rawLine.replace(/\s+#.*$/, "").trim();
+    if (!withoutComment || withoutComment.startsWith("#")) continue;
+    // Option lines (-r/-c/--index-url/-e/--hash/...): includes are ignored, never followed.
+    if (withoutComment.startsWith("-")) continue;
+    if (/^(https?|git\+|git|hg\+|svn\+|bzr\+)/i.test(withoutComment)) continue;
+    if (/^[A-Za-z0-9_.-]+(\[[^\]]*\])?\s*@/.test(withoutComment)) continue; // direct reference `name @ url`
+    // Strip environment marker (`; python_version < "3.12"`) and trailing `--hash=...` options.
+    const line =
+      withoutComment
+        .split(";")[0]
+        ?.replace(/\s+--[^\s]*.*$/, "")
+        .trim() ?? "";
+    const m = line.match(/^([A-Za-z0-9_.-]+)(?:\[[^\]]*\])?\s*(.*)$/);
+    if (!m?.[1]) continue;
+    const spec = (m[2] ?? "").trim() || "*";
+    out.push({
+      package_name: m[1].toLowerCase(),
+      ecosystem: "pypi",
+      spec,
+      normalized_version: extractVersionFromSpec(spec),
+      section: "dependencies",
+      source_manifest: "requirements.txt",
+    });
+  }
+  return out;
+}
+
+/** Parse Pipfile [packages]/[dev-packages] via a basic TOML line scan (no TOML lib). */
+export function parsePipfileManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  let section: string | null = null;
+  for (const rawLine of content.split("\n")) {
+    const line = rawLine.split("#")[0]?.trim() ?? "";
+    if (!line) continue;
+    const header = line.match(/^\[+\s*([^\]]+?)\s*\]+$/);
+    if (header?.[1]) {
+      section = header[1].trim();
+      continue;
+    }
+    if (section !== "packages" && section !== "dev-packages") continue;
+    const kv = line.match(/^"?([A-Za-z0-9_.-]+)"?\s*=\s*(.+)$/);
+    if (!kv?.[1] || !kv[2]) continue;
+    const val = kv[2].trim();
+    const quoted = val.match(/^["']([^"']+)["']$/);
+    const versionInTable = val.match(/version\s*=\s*["']([^"']+)["']/);
+    const spec = quoted?.[1] ?? versionInTable?.[1] ?? "*";
+    out.push({
+      package_name: kv[1].toLowerCase(),
+      ecosystem: "pypi",
+      spec,
+      normalized_version: extractVersionFromSpec(spec),
+      section,
+      source_manifest: "Pipfile",
+    });
+  }
+  return out;
+}
+
+/** Parse Pipfile.lock (JSON) default/develop entries, with a regex fallback for malformed JSON. */
+export function parsePipfileLockManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  try {
+    const lock = JSON.parse(content) as Record<string, unknown>;
+    for (const section of ["default", "develop"]) {
+      const entries = lock[section];
+      if (!entries || typeof entries !== "object" || Array.isArray(entries)) continue;
+      for (const [name, entry] of Object.entries(entries as Record<string, unknown>)) {
+        const version =
+          typeof entry === "string"
+            ? entry
+            : entry && typeof entry === "object" && !Array.isArray(entry)
+              ? (entry as Record<string, unknown>)["version"]
+              : undefined;
+        const spec = typeof version === "string" && version ? version : "*";
+        out.push({
+          package_name: name.toLowerCase(),
+          ecosystem: "pypi",
+          spec,
+          normalized_version: extractVersionFromSpec(spec),
+          section,
+          source_manifest: "Pipfile.lock",
+        });
+      }
+    }
+    return out;
+  } catch {
+    // Fall through to the regex scan below.
+  }
+  for (const m of content.matchAll(/"([A-Za-z0-9_.-]+)"\s*:\s*\{\s*"version"\s*:\s*"([^"]+)"/g)) {
+    if (!m[1] || !m[2]) continue;
+    out.push({
+      package_name: m[1].toLowerCase(),
+      ecosystem: "pypi",
+      spec: m[2],
+      normalized_version: extractVersionFromSpec(m[2]),
+      section: "default",
+      source_manifest: "Pipfile.lock",
+    });
+  }
+  return out;
+}
+
+/** Parse Ruby Gemfile `gem "name", "~> x.y"` lines. Dynamic Ruby (eval, variables, ENV) is not evaluated. */
+export function parseGemfileManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  for (const rawLine of content.split("\n")) {
+    const line = rawLine.replace(/\s+#.*$/, "").trim();
+    const m = line.match(/^gem\s+["']([^"']+)["']\s*(?:,\s*(.*))?$/);
+    if (!m?.[1]) continue;
+    const constraints = [...(m[2] ?? "").matchAll(/["']([^"']+)["']/g)]
+      .map((q) => q[1]?.trim() ?? "")
+      .filter((q) => /^(~>|>=|<=|!=|>|<|=)?\s*\d/.test(q));
+    const spec = constraints.join(", ") || "*";
+    out.push({
+      package_name: m[1],
+      ecosystem: "ruby",
+      spec,
+      normalized_version: extractVersionFromSpec(spec),
+      section: "dependencies",
+      source_manifest: "Gemfile",
+    });
+  }
+  return out;
+}
+
+/** Parse Maven pom.xml <dependencies> via XML-lite regex (no XML lib); build-plugin deps excluded. */
+export function parsePomXmlManifest(content: string): ParsedDependency[] {
+  const out: ParsedDependency[] = [];
+  const properties = new Map<string, string>();
+  const propsBlock = content.match(/<(?:\w+:)?properties>([\s\S]*?)<\/(?:\w+:)?properties>/);
+  if (propsBlock?.[1]) {
+    for (const m of propsBlock[1].matchAll(/<([A-Za-z0-9_.-]+)>([^<]+)<\/\1>/g)) {
+      if (m[1] && m[2]) properties.set(m[1], m[2].trim());
+    }
+  }
+  // Strip <build> so plugin <dependencies> are not reported as project dependencies.
+  const withoutBuild = content.replace(/<(?:\w+:)?build>[\s\S]*?<\/(?:\w+:)?build>/g, "");
+  for (const block of withoutBuild.matchAll(
+    /<(?:\w+:)?dependency>([\s\S]*?)<\/(?:\w+:)?dependency>/g,
+  )) {
+    const body = block[1] ?? "";
+    const tag = (name: string): string | undefined =>
+      body.match(new RegExp(`<(?:\\w+:)?${name}>([^<]+)<\\/(?:\\w+:)?${name}>`))?.[1]?.trim();
+    const groupId = tag("groupId");
+    const artifactId = tag("artifactId");
+    if (!groupId || !artifactId) continue;
+    const rawSpec = tag("version") ?? "*";
+    const propMatch = rawSpec.match(/^\$\{([^}]+)\}$/);
+    const spec =
+      propMatch?.[1] && properties.has(propMatch[1])
+        ? (properties.get(propMatch[1]) as string)
+        : rawSpec;
+    out.push({
+      package_name: `${groupId}:${artifactId}`,
+      ecosystem: "maven",
+      spec,
+      normalized_version: spec.includes("${") ? null : extractVersionFromSpec(spec),
+      section: "dependencies",
+      source_manifest: "pom.xml",
+    });
+  }
+  return out;
+}
+
 /** Detect manifest kind from filename or content heuristics. */
 export function detectManifestKind(input: ManifestInput): ManifestKind {
   if (input.kind) return input.kind;
@@ -397,11 +578,50 @@ export function detectManifestKind(input: ManifestInput): ManifestKind {
   if (fname.endsWith("pyproject.toml")) return "pyproject.toml";
   if (fname.endsWith("cargo.toml")) return "Cargo.toml";
   if (fname.endsWith("go.mod")) return "go.mod";
+  if (/(^|\/)requirements[^/]*\.txt$/.test(fname)) return "requirements.txt";
+  if (fname.endsWith("pipfile.lock")) return "Pipfile.lock";
+  if (fname.endsWith("pipfile")) return "Pipfile";
+  if (fname.endsWith("gemfile")) return "Gemfile";
+  if (fname.endsWith("pom.xml")) return "pom.xml";
   const content = (input.content ?? "").trim();
+  if (
+    content.startsWith("{") &&
+    /"_meta"\s*:/.test(content) &&
+    /"(default|develop)"\s*:/.test(content)
+  ) {
+    return "Pipfile.lock";
+  }
   if (content.startsWith("{")) return "package.json";
+  if (/<(?:\w+:)?project[\s>]/.test(content) || /<(?:\w+:)?artifactId>/.test(content)) {
+    return "pom.xml";
+  }
   if (/\[tool\.poetry|requires-python|\[project\]/.test(content)) return "pyproject.toml";
   if (/\[package\]|\[dependencies\]/.test(content)) return "Cargo.toml";
   if (/^module\s+/m.test(content)) return "go.mod";
+  if (/^\[packages\]|^\[dev-packages\]/m.test(content)) return "Pipfile";
+  if (
+    /^\s*gem\s+["']/m.test(content) ||
+    /^\s*source\s+["']https:\/\/rubygems\.org/m.test(content)
+  ) {
+    return "Gemfile";
+  }
+  const reqLines = content
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"));
+  if (
+    reqLines.length > 0 &&
+    reqLines.every(
+      (l) =>
+        l.startsWith("-") ||
+        /^(https?|git\+|hg\+|svn\+)/i.test(l) ||
+        /^[A-Za-z0-9_.-]+(?:\[[^\]]*\])?\s*(?:(?:===?|>=|<=|~=|!=|>|<)\s*\S.*|@\s*\S+)?\s*(?:;.*)?$/.test(
+          l,
+        ),
+    )
+  ) {
+    return "requirements.txt";
+  }
   return "manual";
 }
 
@@ -430,10 +650,20 @@ function parseManifestInput(input: ManifestInput): {
       return { kind, deps: parsePackageJsonManifest(content) };
     case "pyproject.toml":
       return { kind, deps: parsePyprojectTomlManifest(content) };
+    case "requirements.txt":
+      return { kind, deps: parseRequirementsTxtManifest(content) };
+    case "Pipfile":
+      return { kind, deps: parsePipfileManifest(content) };
+    case "Pipfile.lock":
+      return { kind, deps: parsePipfileLockManifest(content) };
     case "Cargo.toml":
       return { kind, deps: parseCargoTomlManifest(content) };
     case "go.mod":
       return { kind, deps: parseGoModManifest(content) };
+    case "Gemfile":
+      return { kind, deps: parseGemfileManifest(content) };
+    case "pom.xml":
+      return { kind, deps: parsePomXmlManifest(content) };
     default:
       return { kind: "manual", deps: [] };
   }

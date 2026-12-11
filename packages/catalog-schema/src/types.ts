@@ -203,6 +203,10 @@ export type ExternalIds = {
   mcp_registry_name?: string;
   github_repo?: string;
   wikidata_qid?: string;
+  npm_package?: string;
+  pypi_package?: string;
+  crates_crate?: string;
+  context7_id?: string;
 };
 
 export type MaintainerInfo = {

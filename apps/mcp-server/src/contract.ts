@@ -21,6 +21,7 @@ Cite links and keep \`unknowns\` visible.
 | Shortlist details | \`get_resources\` (<=10 in one call) |
 | Deep trade-offs | \`compare_resources\` (2-5) |
 | What works with what | \`get_compatibility\` |
+| Compatible? yes/no/unknown | \`check_compatibility\` (null = no direct edge) |
 | Migration/upgrade steps | \`upgrade_plan\` |
 | Stack under constraints | \`select_stack\` |
 | Existing manifest risk | \`audit_project_manifest\` |

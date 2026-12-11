@@ -29,6 +29,8 @@ ToolChain is a knowledge and preparation layer, not a coding agent:
 - No aggregate quality scores or hardcoded universal winners
 - No automatic execution of third-party installation commands
 
+ToolChain is the pre-coding layer — stack selection and audit before you write code. Context7 is the post-choice layer — version-scoped docs for the library you picked. They compose: pick the stack with ToolChain, then read that library's exact-version docs with Context7.
+
 <p align="center">
   <a href="https://toolchain.run"><img alt="ToolChain homepage showing a live verified canonical record" src="assets/screenshots/home.png" width="880" /></a>
 </p>
@@ -125,7 +127,15 @@ npm run serve --workspace=@toolchain/catalog-web
 
 ### Connect your coding agent via MCP
 
-Zero-install Remote MCP (`toolchain.run`):
+Zero-install Remote MCP (`toolchain.run`), per client:
+
+Claude Code (local stdio via npx):
+
+```bash
+claude mcp add toolchain -- npx -y @toolchain/mcp-server
+```
+
+Cursor (`.cursor/mcp.json`), Claude Code (`.mcp.json`), and other `mcpServers` clients:
 
 ```json
 {
@@ -136,6 +146,41 @@ Zero-install Remote MCP (`toolchain.run`):
   }
 }
 ```
+
+VS Code (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "toolchain": {
+      "type": "http",
+      "url": "https://toolchain.run/api/mcp"
+    }
+  }
+}
+```
+
+Codex (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.toolchain]
+url = "https://toolchain.run/api/mcp"
+```
+
+OpenCode (`opencode.json`):
+
+```json
+{
+  "mcp": {
+    "toolchain": {
+      "type": "remote",
+      "url": "https://toolchain.run/api/mcp"
+    }
+  }
+}
+```
+
+Or generate the config for your client instead of hand-writing it: `npm run catalog -- init --agent cursor|claude|codex|opencode --write`.
 
 Or 100% offline local stdio MCP:
 
@@ -238,6 +283,22 @@ npx tsx scripts/benchmark-scenarios.ts       # 7-scenario retrieval, version, bl
 
 CI runs all of the above, plus CodeQL, a secret scan, generated-output drift detection, and a scheduled production route smoke test.
 
+### Measured token costs
+
+Measured, not estimated from prose — `tools/list` byte counts are live schema sizes, and per-call costs are from `npm run report:tokens` (bytes / 4):
+
+| Metric                                                   | Value                                                                                |
+| :------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| MCP tools exposed                                        | **14** read-only tools (+ 3 prompts, 7 URI templates)                                |
+| `tools/list` schema size (ToolChain, `v2.1.0`, live)     | **9,319 bytes** (~2,329 tokens)                                                      |
+| `tools/list` schema size (Context7, for comparison)      | 2 tools, ~985 tokens — leaner schema, but docs retrieval only; see positioning above |
+| Progressive retrieval vs full-catalog dump (benchmark)   | **99.77%** payload reduction (`scripts/benchmark-scenarios.ts`, scenario 7)          |
+| `search_resources`, `limit=5` (`npm run report:tokens`)  | 4,693 bytes, **~1,174 tokens**                                                       |
+| `get_resource`, summary detail (`npm run report:tokens`) | 2,672 bytes, **~668 tokens**                                                         |
+| `compare_resources` ×2 (`npm run report:tokens`)         | 1,960 bytes, **~490 tokens**                                                         |
+
+Directory presence (Smithery, Glama, mcp.so, official MCP Registry) is a stated goal, not a claimed listing: submission checklist in [`docs/guides/registry-listings.md`](docs/guides/registry-listings.md).
+
 ## Contributing & governance
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Every record requires primary-source evidence and explicit unknowns; unsupported claims are not merged.
@@ -261,6 +322,7 @@ New here? Start with a [`good first issue`](https://github.com/lawand12-dev/Tool
 - Design system: [`DESIGN.md`](DESIGN.md)
 - Vercel deployment runbook: [`docs/guides/vercel-deployment.md`](docs/guides/vercel-deployment.md)
 - MCP & agent serving guide: [`docs/guides/mcp-and-agent-serving.md`](docs/guides/mcp-and-agent-serving.md)
+- MCP directory listings checklist: [`docs/guides/registry-listings.md`](docs/guides/registry-listings.md)
 - Active roadmap: [`docs/plans/ROADMAP.md`](docs/plans/ROADMAP.md)
 - Catalog index: [`CATALOG.md`](CATALOG.md)
 - Good first issues: <https://github.com/lawand12-dev/ToolChain/labels/good%20first%20issue>

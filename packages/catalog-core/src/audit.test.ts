@@ -6,9 +6,14 @@ import {
   extractVersionFromSpec,
   formatAuditMarkdown,
   parseCargoTomlManifest,
+  parseGemfileManifest,
   parseGoModManifest,
   parsePackageJsonManifest,
+  parsePipfileLockManifest,
+  parsePipfileManifest,
+  parsePomXmlManifest,
   parsePyprojectTomlManifest,
+  parseRequirementsTxtManifest,
 } from "./audit";
 import { makeTestRecord } from "./make-test-record";
 
@@ -139,13 +144,169 @@ describe("manifest repo auditing", () => {
     expect(goDeps.map((d) => d.package_name)).toEqual(["go", "github.com/caddyserver/caddy/v2"]);
   });
 
+  it("parses requirements.txt with markers, extras, ranges, and skipped VCS/URL/includes", () => {
+    const deps = parseRequirementsTxtManifest(
+      [
+        "# pinned deps",
+        "fastapi==0.115.0",
+        "requests[security]>=2.31,<3.0",
+        'uvicorn~=0.29; python_version >= "3.8"',
+        "django",
+        "package-with-hash==1.2.3 \\",
+        "    --hash=sha256:abc123",
+        "-r other-requirements.txt",
+        "--index-url https://pypi.org/simple",
+        "-e git+https://github.com/org/repo.git#egg=editable-pkg",
+        "git+https://github.com/org/repo.git#egg=vcs-pkg",
+        "https://example.com/pkg-1.0.tar.gz",
+        "direct-ref @ https://example.com/direct-ref-1.0.whl",
+      ].join("\n"),
+    );
+    expect(deps.map((d) => d.package_name)).toEqual([
+      "fastapi",
+      "requests",
+      "uvicorn",
+      "django",
+      "package-with-hash",
+    ]);
+    expect(deps.map((d) => d.spec)).toEqual(["==0.115.0", ">=2.31,<3.0", "~=0.29", "*", "==1.2.3"]);
+    expect(deps.map((d) => d.normalized_version)).toEqual([
+      "0.115.0",
+      "2.31",
+      "0.29",
+      null,
+      "1.2.3",
+    ]);
+    expect(
+      deps.every((d) => d.ecosystem === "pypi" && d.source_manifest === "requirements.txt"),
+    ).toBe(true);
+  });
+
+  it("parses Pipfile and Pipfile.lock", () => {
+    const pipfileDeps = parsePipfileManifest(
+      `[[source]]\nurl = "https://pypi.org/simple"\n[packages]\nrequests = "==2.31.0"\nflask = {version = ">=2.0", extras = ["async"]}\ndjango = "*"\n[dev-packages]\npytest = "~=7.4"\n`,
+    );
+    expect(pipfileDeps.map((d) => d.package_name)).toEqual([
+      "requests",
+      "flask",
+      "django",
+      "pytest",
+    ]);
+    expect(pipfileDeps.map((d) => d.spec)).toEqual(["==2.31.0", ">=2.0", "*", "~=7.4"]);
+    expect(pipfileDeps.map((d) => d.section)).toEqual([
+      "packages",
+      "packages",
+      "packages",
+      "dev-packages",
+    ]);
+    expect(pipfileDeps.every((d) => d.source_manifest === "Pipfile")).toBe(true);
+
+    const lockDeps = parsePipfileLockManifest(
+      JSON.stringify({
+        _meta: { requires: { python_version: "3.12" } },
+        default: {
+          requests: { version: "==2.31.0", hashes: ["sha256:abc"] },
+          flask: { version: ">=2.0" },
+        },
+        develop: { pytest: { version: "==7.4.0" } },
+      }),
+    );
+    expect(lockDeps.map((d) => d.package_name)).toEqual(["requests", "flask", "pytest"]);
+    expect(lockDeps.map((d) => d.spec)).toEqual(["==2.31.0", ">=2.0", "==7.4.0"]);
+    expect(lockDeps.map((d) => d.section)).toEqual(["default", "default", "develop"]);
+    expect(lockDeps.every((d) => d.source_manifest === "Pipfile.lock")).toBe(true);
+
+    const fallbackDeps = parsePipfileLockManifest(
+      '{"default": {"requests": {"version": "==2.31.0"},}',
+    );
+    expect(fallbackDeps.map((d) => d.package_name)).toEqual(["requests"]);
+    expect(fallbackDeps.map((d) => d.spec)).toEqual(["==2.31.0"]);
+  });
+
+  it("parses Gemfile gem lines and ignores dynamic/commented entries", () => {
+    const gemDeps = parseGemfileManifest(
+      [
+        'source "https://rubygems.org"',
+        'gem "rails", "~> 7.1.0"',
+        "gem 'puma', '>= 6.0'",
+        'gem "sidekiq", "~> 7.2", require: false',
+        'gem "debug"',
+        '# gem "commented", "~> 1.0"',
+        'gem ENV.fetch("DYNAMIC_GEM")',
+        "group :test do",
+        '  gem "rspec"',
+        "end",
+      ].join("\n"),
+    );
+    expect(gemDeps.map((d) => d.package_name)).toEqual([
+      "rails",
+      "puma",
+      "sidekiq",
+      "debug",
+      "rspec",
+    ]);
+    expect(gemDeps.map((d) => d.spec)).toEqual(["~> 7.1.0", ">= 6.0", "~> 7.2", "*", "*"]);
+    expect(gemDeps.map((d) => d.normalized_version)).toEqual(["7.1.0", "6.0", "7.2", null, null]);
+    expect(gemDeps.every((d) => d.ecosystem === "ruby" && d.source_manifest === "Gemfile")).toBe(
+      true,
+    );
+  });
+
+  it("parses pom.xml dependencies, resolves properties, and excludes build plugins", () => {
+    const pomDeps = parsePomXmlManifest(
+      [
+        "<project>",
+        "<groupId>com.example</groupId><artifactId>app</artifactId><version>1.0.0</version>",
+        "<properties><spring.version>6.1.0</spring.version></properties>",
+        "<dependencies>",
+        "<dependency><groupId>org.springframework</groupId><artifactId>spring-core</artifactId><version>${spring.version}</version></dependency>",
+        "<dependency><groupId>junit</groupId><artifactId>junit</artifactId><version>4.13.2</version><scope>test</scope></dependency>",
+        "<dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId></dependency>",
+        "<dependency><groupId>com.example</groupId><artifactId>unresolved-prop</artifactId><version>${unknown.version}</version></dependency>",
+        "</dependencies>",
+        "<build><plugins><plugin><dependencies><dependency><groupId>should-not</groupId><artifactId>plugin-dep</artifactId><version>9.9.9</version></dependency></dependencies></plugin></plugins></build>",
+        "</project>",
+      ].join("\n"),
+    );
+    expect(pomDeps.map((d) => d.package_name)).toEqual([
+      "org.springframework:spring-core",
+      "junit:junit",
+      "com.google.guava:guava",
+      "com.example:unresolved-prop",
+    ]);
+    expect(pomDeps.map((d) => d.spec)).toEqual(["6.1.0", "4.13.2", "*", "${unknown.version}"]);
+    expect(pomDeps.map((d) => d.normalized_version)).toEqual(["6.1.0", "4.13.2", null, null]);
+    expect(pomDeps.every((d) => d.ecosystem === "maven" && d.source_manifest === "pom.xml")).toBe(
+      true,
+    );
+  });
+
   it("detects manifest types from filenames and content", () => {
     expect(detectManifestKind({ filename: "package.json" })).toBe("package.json");
     expect(detectManifestKind({ filename: "pyproject.toml" })).toBe("pyproject.toml");
     expect(detectManifestKind({ filename: "Cargo.toml" })).toBe("Cargo.toml");
     expect(detectManifestKind({ filename: "go.mod" })).toBe("go.mod");
+    expect(detectManifestKind({ filename: "requirements.txt" })).toBe("requirements.txt");
+    expect(detectManifestKind({ filename: "requirements-dev.txt" })).toBe("requirements.txt");
+    expect(detectManifestKind({ filename: "Pipfile" })).toBe("Pipfile");
+    expect(detectManifestKind({ filename: "Pipfile.lock" })).toBe("Pipfile.lock");
+    expect(detectManifestKind({ filename: "Gemfile" })).toBe("Gemfile");
+    expect(detectManifestKind({ filename: "pom.xml" })).toBe("pom.xml");
     expect(detectManifestKind({ content: '{"dependencies":{}}' })).toBe("package.json");
     expect(detectManifestKind({ content: "module github.com/foo/bar\n" })).toBe("go.mod");
+    expect(detectManifestKind({ content: "fastapi==0.115.0\nrequests>=2.0\n" })).toBe(
+      "requirements.txt",
+    );
+    expect(detectManifestKind({ content: '[packages]\nrequests = "==2.31.0"\n' })).toBe("Pipfile");
+    expect(
+      detectManifestKind({
+        content: '{"_meta":{},"default":{"requests":{"version":"==2.31.0"}}}',
+      }),
+    ).toBe("Pipfile.lock");
+    expect(detectManifestKind({ content: 'gem "rails", "~> 7.1.0"\n' })).toBe("Gemfile");
+    expect(detectManifestKind({ content: "<project><artifactId>app</artifactId></project>" })).toBe(
+      "pom.xml",
+    );
   });
 
   it("audits manifests end-to-end with EOL, SemVer mismatch, copyleft, playbooks, and CycloneDX", () => {

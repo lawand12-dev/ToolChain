@@ -96,7 +96,11 @@
         "purl": { "type": "string", "pattern": "^pkg:[a-z0-9.+-]+/" },
         "mcp_registry_name": { "type": "string" },
         "github_repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
-        "wikidata_qid": { "type": "string", "pattern": "^Q[0-9]+$" }
+        "wikidata_qid": { "type": "string", "pattern": "^Q[0-9]+$" },
+        "npm_package": { "type": "string", "minLength": 1 },
+        "pypi_package": { "type": "string", "minLength": 1 },
+        "crates_crate": { "type": "string", "minLength": 1 },
+        "context7_id": { "type": "string", "pattern": "^/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" }
       }
     },
     "links": {

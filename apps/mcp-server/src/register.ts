@@ -25,6 +25,7 @@ import type { CatalogSource } from "./source";
 import {
   auditProjectManifestTool,
   changesSinceTool,
+  checkCompatibilityTool,
   compareResourcesTool,
   evidenceRefs,
   getCollectionTool,
@@ -43,6 +44,38 @@ import {
 
 export { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES };
 
+/** Tools kept in the slim `TOOLCHAIN_PROFILE=core` registration. */
+export const CORE_TOOL_NAMES = [
+  "search_resources",
+  "get_resource",
+  "compare_resources",
+  "audit_project_manifest",
+  "select_stack",
+] as const;
+
+/**
+ * Every tool the full profile registers. `check_compatibility` is appended
+ * here (deduped) so the fingerprint and profile filter stay correct whether
+ * or not catalog-core has adopted it into `MCP_TOOL_NAMES` yet.
+ */
+export const ALL_TOOL_NAMES: readonly string[] = [
+  ...new Set<string>([...MCP_TOOL_NAMES, "check_compatibility"]),
+];
+
+export type ToolchainProfile = "core" | "full";
+
+/** Resolve the tool profile from the environment; anything but `core` is full. */
+export function resolveToolProfile(
+  env: Record<string, string | undefined> = process.env,
+): ToolchainProfile {
+  return env["TOOLCHAIN_PROFILE"]?.trim().toLowerCase() === "core" ? "core" : "full";
+}
+
+/** Tool names registered for a profile. Resources and prompts are unaffected. */
+export function toolNamesForProfile(profile: ToolchainProfile): readonly string[] {
+  return profile === "core" ? CORE_TOOL_NAMES : ALL_TOOL_NAMES;
+}
+
 const READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,
   destructiveHint: false,
@@ -56,7 +89,7 @@ export const MCP_CACHE_HINTS = {
 /** Deterministic SHA-256 fingerprint of the read-only MCP tool catalog contract (rug-pull check). */
 export function computeToolCatalogFingerprint(): string {
   const manifest = {
-    tools: [...MCP_TOOL_NAMES],
+    tools: [...ALL_TOOL_NAMES],
     prompts: [...MCP_PROMPT_NAMES],
     uri_templates: [...MCP_URI_TEMPLATES],
     annotations: READ_ONLY_ANNOTATIONS,
@@ -92,14 +125,26 @@ function finish(
   return renderPayload(withTokenEstimate(withCatalog(payload, catalog)));
 }
 
-export function registerTools(server: McpServer, source: CatalogSource): void {
+export function registerTools(
+  server: McpServer,
+  source: CatalogSource,
+  opts: {
+    profile?: ToolchainProfile;
+    env?: Record<string, string | undefined>;
+  } = {},
+): void {
   const catalog = catalogMeta(source);
   const decorate = (out: Record<string, unknown>) => withCatalog(out, catalog);
   const resourceIds = source.records.map((r) => r.id);
   const collectionSlugs = source.collections.map((c) => c.slug);
   const playbookSlugs = source.playbooks.map((p) => p.slug);
+  const enabledTools = new Set(toolNamesForProfile(opts.profile ?? resolveToolProfile(opts.env)));
+  const registerTool = ((name: string, config: unknown, handler: unknown) => {
+    if (!enabledTools.has(name)) return;
+    (server.registerTool as (...args: unknown[]) => unknown)(name, config, handler);
+  }) as McpServer["registerTool"];
 
-  server.registerTool(
+  registerTool(
     "list_taxonomy",
     {
       description: "Categories, subcategories, counts, and kinds. detail='full' adds labels.",
@@ -117,7 +162,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "search_resources",
     {
       description: "Ranked discovery cards with hard filters. Page with cursor; trim with fields.",
@@ -176,7 +221,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "get_resource",
     {
       description:
@@ -221,7 +266,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "get_resources",
     {
       description: "Up to 10 resource summaries in one call; unknown IDs land in missing_ids.",
@@ -255,7 +300,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "compare_resources",
     {
       description: "Dimension matrix for 2-5 resources. Never crowns a winner.",
@@ -276,7 +321,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "get_compatibility",
     {
       description: "Versioned edges, multi-hop, shortest path, or change impact.",
@@ -321,7 +366,33 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
+    "check_compatibility",
+    {
+      description:
+        "Yes/no/unknown verdict for a pair: edge, relation, and checked-version ranges. null = no direct edge.",
+      inputSchema: {
+        a_id: z.string(),
+        b_id: z.string(),
+        a_version: z.string().optional(),
+        b_version: z.string().optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = checkCompatibilityTool(source, args.a_id, args.b_id, {
+        aVersion: args.a_version,
+        bVersion: args.b_version,
+      });
+      return {
+        ...(out.found === false
+          ? renderErrorPayload(out)
+          : renderPayload(withTokenEstimate(decorate(out)))),
+      };
+    },
+  );
+
+  registerTool(
     "select_stack",
     {
       description:
@@ -356,7 +427,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "upgrade_plan",
     {
       description: "Ordered upgrade steps, breaking changes, and edges to re-check.",
@@ -377,7 +448,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "get_collection",
     {
       description: "Curated collections, or one collection with hydrated members.",
@@ -396,7 +467,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "prepare_project_blueprint",
     {
       description:
@@ -422,7 +493,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "get_playbook",
     {
       description: "Playbook index, or one playbook with pitfalls and checklists.",
@@ -447,7 +518,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "resolve_entity",
     {
       description: "Resolve a name, alias, domain, PURL, repo, or legacy ID to a canonical ID.",
@@ -464,7 +535,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "changes_since",
     {
       description: "Diff a cached catalog snapshot: unchanged, or changed and added IDs.",
@@ -483,7 +554,7 @@ export function registerTools(server: McpServer, source: CatalogSource): void {
     },
   );
 
-  server.registerTool(
+  registerTool(
     "audit_project_manifest",
     {
       description:

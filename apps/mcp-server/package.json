@@ -1,5 +1,6 @@
 {
   "name": "@toolchain/mcp-server",
+  "mcpName": "run.toolchain/catalog",
   "private": false,
   "description": "Read-only evidence-first ToolChain engineering knowledge catalog & problem playbook MCP server (stdio + bundled SQLite snapshot).",
   "version": "2.1.0",
@@ -51,7 +52,8 @@
   },
   "main": "dist/index.js",
   "files": [
-    "dist",
+    "dist/index.js",
+    "dist/catalog.sqlite",
     "README.md"
   ],
   "publishConfig": {

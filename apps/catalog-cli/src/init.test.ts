@@ -18,12 +18,12 @@ describe("agent install presets", () => {
     expect(result.files.some((file) => file.path === ".agents/toolchain/SKILL.md")).toBe(true);
   });
 
-  it("emits OpenCode's mcp.servers schema for the opencode target", () => {
+  it("emits OpenCode's mcp schema for the opencode target", () => {
     const result = agentInstall("opencode");
     const config = result.files.find((file) => file.path === "opencode.json");
     expect(config).toBeDefined();
     const parsed = JSON.parse(config?.content ?? "{}");
-    expect(parsed.mcp.servers.toolchain).toEqual({
+    expect(parsed.mcp.toolchain).toEqual({
       type: "remote",
       url: "https://toolchain.run/api/mcp",
     });

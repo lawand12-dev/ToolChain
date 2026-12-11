@@ -17,9 +17,11 @@ import {
   SCHEMA_SQL,
 } from "@toolchain/catalog-store-sqlite";
 import { catalogMeta } from "./catalog-meta";
+import { jsonSource } from "./source";
 import { sqliteSource } from "./source-sqlite";
 import {
   changesSinceTool,
+  checkCompatibilityTool,
   compareResourcesTool,
   coverageFor,
   evidenceRefs,
@@ -321,6 +323,80 @@ describe("mcp tools v2", () => {
       impactEvent: { event_kind: "security_advisory", advisory_id: "GHSA-test" },
     });
     expect(imp.found && "impact" in imp && Boolean(imp.impact?.source_resource_found)).toBe(true);
+  });
+
+  it("check_compatibility gives a binary verdict from the direct edge, gated by versions", () => {
+    const ok = checkCompatibilityTool(source, "legacy-alpha", "tech:beta", {
+      aVersion: "2.1.0",
+      bVersion: "1.0.0",
+    });
+    expect(ok.found).toBe(true);
+    expect(ok.compatible).toBe(true);
+    expect(ok.relation).toBe("works_with");
+    expect(ok.a_id).toBe("tech:alpha");
+    expect(ok.checked_versions).toEqual({ a: "2.1.0", b: "1.0.0" });
+    expect(ok.edges).toHaveLength(1);
+    expect(ok.edges[0]?.version_check.status).toBe("satisfied");
+
+    const violated = checkCompatibilityTool(source, "tech:alpha", "tech:beta", {
+      aVersion: "1.0.0",
+    });
+    expect(violated.compatible).toBe(false);
+    expect(violated.relation).toBe("works_with");
+    expect(violated.reason).toContain("violate");
+  });
+
+  it("check_compatibility returns null (not false) without a direct edge, and flags missing ids", () => {
+    const pairSource = jsonSource({
+      records: [
+        makeTestRecord({ id: "tech:a", name: "A" }),
+        makeTestRecord({
+          id: "tech:b",
+          name: "B",
+          profile: {
+            compatibility: [
+              {
+                target_id: "tech:a",
+                relation: "incompatible_with",
+                status: "verified",
+                conditions: "Never together",
+                evidence_ids: ["ev-1"],
+              },
+            ],
+          },
+        }),
+      ],
+      taxonomy: [],
+      collections: [],
+      playbooks: [],
+      redirects: new Map(),
+      redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+      skillMarkdown: "",
+    });
+    const incompatible = checkCompatibilityTool(pairSource, "tech:a", "tech:b");
+    expect(incompatible.compatible).toBe(false);
+    expect(incompatible.relation).toBe("incompatible_with");
+
+    const noEdgeSource = jsonSource({
+      records: [makeTestRecord({ id: "tech:a" }), makeTestRecord({ id: "tech:b" })],
+      taxonomy: [],
+      collections: [],
+      playbooks: [],
+      redirects: new Map(),
+      redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+      skillMarkdown: "",
+    });
+    const unknown = checkCompatibilityTool(noEdgeSource, "tech:a", "tech:b");
+    expect(unknown.found).toBe(true);
+    expect(unknown.compatible).toBeNull();
+    expect(unknown.relation).toBeNull();
+    expect(unknown.edges).toEqual([]);
+    expect(unknown.reason).toContain("no direct edge");
+
+    const missing = checkCompatibilityTool(source, "tech:alpha", "tech:missing");
+    expect(missing.found).toBe(false);
+    expect(missing.compatible).toBeNull();
+    expect(missing.missing_ids).toEqual(["tech:missing"]);
   });
 
   it("get_collection lists and hydrates curated collections", () => {
