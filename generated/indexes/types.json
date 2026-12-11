@@ -1,13 +1,17 @@
 {
   "mcp_server": [
     "mcp:chrome-devtools-mcp",
+    "mcp:cloudflare",
+    "mcp:filesystem",
     "mcp:firecrawl-mcp-server",
     "mcp:github-mcp-server",
     "mcp:gitlab-mcp",
     "mcp:linear-mcp",
     "mcp:microsoft-playwright",
+    "mcp:notion",
     "mcp:oraios-serena",
     "mcp:sentry-mcp",
+    "mcp:storytold-craft-anything",
     "mcp:supabase-mcp",
     "mcp:upstash-context7"
   ],
@@ -15,7 +19,9 @@
     "plugin:claude-code-plugins",
     "plugin:cline",
     "plugin:continue",
-    "plugin:kilo-code"
+    "plugin:kilo-code",
+    "plugin:oh-my-claudecode",
+    "plugin:wshobson-agents"
   ],
   "engineering_resource": [
     "resource:agents-md",
@@ -42,7 +48,10 @@
     "resource:webarena"
   ],
   "agent_skill": [
+    "skill:addyosmani-agent-skills",
     "skill:anthropic-skills",
+    "skill:mattpocock-skills",
+    "skill:obra-superpowers",
     "skill:samber-caveman",
     "skill:samber-ponytail",
     "skill:toolchain-catalog-research",
@@ -76,8 +85,10 @@
     "tech:git",
     "tech:github-copilot",
     "tech:gitleaks",
+    "tech:goose",
     "tech:gvisor",
     "tech:hashicorp-vault",
+    "tech:hermes-agent",
     "tech:hoppscotch",
     "tech:httpie",
     "tech:infisical",
@@ -97,9 +108,11 @@
     "tech:nushell",
     "tech:ollama",
     "tech:openbao",
+    "tech:openhands",
     "tech:opentofu",
     "tech:osv-scanner",
     "tech:owasp-zap",
+    "tech:pi-coding-agent",
     "tech:podman",
     "tech:pr-agent",
     "tech:prettier",
@@ -137,11 +150,13 @@
     "tech:electron",
     "tech:expo",
     "tech:fastapi",
+    "tech:fastify",
     "tech:flutter",
     "tech:gin",
     "tech:hono",
     "tech:ionic-framework",
     "tech:kafka",
+    "tech:langchain",
     "tech:langgraph",
     "tech:mkdocs-material",
     "tech:nats",
@@ -193,6 +208,7 @@
     "tech:better-auth",
     "tech:chakra-ui",
     "tech:drizzle-orm",
+    "tech:dspy",
     "tech:grpc",
     "tech:haystack",
     "tech:kysely",
@@ -202,6 +218,7 @@
     "tech:opentelemetry",
     "tech:peft",
     "tech:prisma",
+    "tech:pydantic",
     "tech:radix-ui",
     "tech:react",
     "tech:react-router",
@@ -219,6 +236,7 @@
     "tech:txtai",
     "tech:unsloth",
     "tech:vercel-ai-sdk",
+    "tech:zod",
     "tech:zustand"
   ],
   "runtime_toolchain": [
@@ -276,14 +294,21 @@
   ],
   "ai_model": [
     "tech:deepseek",
+    "tech:gemma",
     "tech:glm",
+    "tech:gpt-oss",
+    "tech:kimi",
+    "tech:llama",
     "tech:mistral",
     "tech:qwen"
   ],
   "language": [
     "tech:go",
+    "tech:java",
     "tech:python",
     "tech:rust",
-    "tech:typescript"
+    "tech:swift",
+    "tech:typescript",
+    "tech:zig"
   ]
 }

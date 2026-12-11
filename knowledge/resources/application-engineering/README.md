@@ -40,6 +40,7 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [FastAPI](./backend-frameworks/fastapi.md) | `tech:fastapi` | `framework` | `0.117.0` | `MIT` | active (verified) | Modern async Python ASGI web framework built on Starlette and Pydantic that derives request validation, dependency injection, and OpenAPI schemas from Python type hints. |
+| [Fastify](./backend-frameworks/fastify.md) | `tech:fastify` | `framework` | `5.12.8` | `MIT` | active (verified) | High-throughput Node.js HTTP framework with schema-driven validation/serialization, plugin encapsulation, and hooks; v5 current. |
 | [Gin](./backend-frameworks/gin.md) | `tech:gin` | `framework` | `1.12.0` | `MIT` | active (verified) | High-performance Go HTTP web framework with a concise routing API, middleware chain, JSON binding, and template rendering for APIs and services. |
 | [Hono](./backend-frameworks/hono.md) | `tech:hono` | `framework` | `4.13.23` | `MIT` | active (verified) | Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge. |
 | [NestJS](./backend-frameworks/nestjs.md) | `tech:nestjs` | `framework` | `12.6.3` | `MIT` | active (verified) | NestJS is a progressive TypeScript framework for Node.js backends using Angular-inspired modular architecture with dependency injection over Express or Fastify. |
@@ -78,9 +79,11 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [gRPC](./api-protocols/grpc.md) | `tech:grpc` | `library` | `1.86.0` | `Apache-2.0` | active (verified) | High-performance RPC framework (binary HTTP/2 + Protocol Buffers) with code generation for many languages, streaming, deadlines, and pluggable auth. |
+| [Pydantic](./api-protocols/pydantic.md) | `tech:pydantic` | `library` | `2.14.4` | `MIT` | active (verified) | Python data validation using type hints: define models once and get runtime parsing, coercion, and JSON Schema generation. |
 | [Resend](./api-protocols/resend.md) | `tech:resend` | `cloud_service` | `6.41.0` | `MIT` | active (verified) | Developer-focused transactional and broadcast email delivery API with TypeScript/React Email templates, webhooks, and domain DKIM/SPF verification. |
 | [Stripe Node SDK](./api-protocols/stripe-node.md) | `tech:stripe-node` | `library` | `23.0.1` | `MIT` | active (verified) | Official TypeScript and Node.js SDK for the Stripe payments, subscriptions, Checkout, Billing, Connect, and webhook verification APIs. |
 | [tRPC](./api-protocols/trpc.md) | `tech:trpc` | `library` | `11.32.2` | `MIT` | active (verified) | End-to-end typesafe RPC library for TypeScript monorepos that shares router types directly between server and client without code generation. |
+| [Zod](./api-protocols/zod.md) | `tech:zod` | `library` | `4.6.7` | `MIT` | active (verified) | TypeScript-first schema declaration and validation library deriving static types from runtime schemas, now on the v4 line. |
 
 ## Auth & Identity (`auth-identity/`)
 

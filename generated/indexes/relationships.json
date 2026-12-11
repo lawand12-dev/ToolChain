@@ -48,6 +48,82 @@
     ],
     "incoming": []
   },
+  "mcp:cloudflare": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Servers implement MCP 2026-07-28 with stateless streamable-HTTP request handling.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Workers Bindings and Workers Builds MCP servers manage Workers platform resources.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "mcp:upstash-context7",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cloudflare docs MCP retrieves Cloudflare reference info; Context7 retrieves versioned library docs generally.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:filesystem": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements MCP over stdio for both 2026-07-28 and 2025-era clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": ">=24",
+        "target_version_range": null,
+        "conditions": "Package engines require Node >=24 and runs via npx stdio.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "mcp:oraios-serena",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Serena is the code-aware local alternative; Filesystem MCP exposes raw confined file operations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:firecrawl-mcp-server": {
     "outgoing": [
       {
@@ -159,6 +235,18 @@
         ]
       },
       {
+        "source_id": "mcp:notion",
+        "target_id": "mcp:github-mcp-server",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official SaaS MCP servers (Notion docs, GitHub repos) commonly composed behind one agent client.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "resource:mcp-specification",
         "target_id": "mcp:github-mcp-server",
         "relation": "integrates_with",
@@ -249,7 +337,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "mcp:notion",
+        "target_id": "mcp:linear-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official OAuth SaaS workspace MCP servers; Notion covers docs/wikis, Linear covers issues.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "mcp:microsoft-playwright": {
     "outgoing": [
@@ -326,6 +427,44 @@
       }
     ]
   },
+  "mcp:notion": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both hosted and local servers expose Notion tools over MCP transports.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "mcp:linear-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official OAuth SaaS workspace MCP servers; Notion covers docs/wikis, Linear covers issues.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "mcp:github-mcp-server",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official SaaS MCP servers (Notion docs, GitHub repos) commonly composed behind one agent client.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:oraios-serena": {
     "outgoing": [
       {
@@ -362,7 +501,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "mcp:filesystem",
+        "target_id": "mcp:oraios-serena",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Serena is the code-aware local alternative; Filesystem MCP exposes raw confined file operations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hermes-agent",
+        "target_id": "mcp:oraios-serena",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hermes connects external MCP servers as tools and steers them from one MCP management screen (v1.0.0 notes).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "mcp:sentry-mcp": {
     "outgoing": [
@@ -397,6 +561,55 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "mcp:storytold-craft-anything": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": ">=1.97.0",
+        "conditions": "Source builds require Rust 1.97 or newer (a dependency needs it); release assets avoid the toolchain.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Craft Anything runs your own unmodified claude program for rebuilds (Claude Code supported first, under your own sign-in/agreement); other agents go through ACP adapters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:codex",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "A Codex adapter exists upstream but is explicitly not yet verified on a real install; treat as conditional until you smoke-test it.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The MCP server serves every engine tool over JSON-RPC stdio to any MCP client (craft-anything-cli mcp).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ],
@@ -477,6 +690,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:cloudflare",
+        "target_id": "mcp:upstash-context7",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cloudflare docs MCP retrieves Cloudflare reference info; Context7 retrieves versioned library docs generally.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "mcp:firecrawl-mcp-server",
         "target_id": "mcp:upstash-context7",
@@ -565,12 +790,48 @@
         ]
       },
       {
+        "source_id": "plugin:oh-my-claudecode",
+        "target_id": "plugin:claude-code-plugins",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Installs through the Claude Code plugin marketplace system as oh-my-claudecode.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "plugin:wshobson-agents",
+        "target_id": "plugin:claude-code-plugins",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Publishes .claude-plugin marketplace entries consumed by the Claude Code plugin system.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "skill:anthropic-skills",
         "target_id": "plugin:claude-code-plugins",
         "relation": "works_with",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Skills are installable in Claude Code as the anthropic-agent-skills/document-skills plugin marketplaces.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "skill:obra-superpowers",
+        "target_id": "plugin:claude-code-plugins",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ships as a Claude Code plugin via the official marketplace and the obra marketplace.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -808,6 +1069,82 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "plugin:oh-my-claudecode": {
+    "outgoing": [
+      {
+        "target_id": "plugin:claude-code-plugins",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Installs through the Claude Code plugin marketplace system as oh-my-claudecode.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The plugin extends Claude Code sessions; terminal commands run via the omc CLI runtime.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Team workers can delegate implementation/review stages to cursor-agent.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "plugin:wshobson-agents": {
+    "outgoing": [
+      {
+        "target_id": "plugin:claude-code-plugins",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Publishes .claude-plugin marketplace entries consumed by the Claude Code plugin system.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Plugin skills are SKILL.md folders loaded by the same agentskills.io mechanism.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "README quick start registers the marketplace inside Claude Code and installs python-development.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ],
@@ -1449,6 +1786,30 @@
         ]
       },
       {
+        "source_id": "mcp:cloudflare",
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Servers implement MCP 2026-07-28 with stateless streamable-HTTP request handling.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "mcp:filesystem",
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Implements MCP over stdio for both 2026-07-28 and 2025-era clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "mcp:firecrawl-mcp-server",
         "target_id": "resource:mcp-specification",
         "relation": "requires",
@@ -1509,6 +1870,18 @@
         ]
       },
       {
+        "source_id": "mcp:notion",
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both hosted and local servers expose Notion tools over MCP transports.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "mcp:oraios-serena",
         "target_id": "resource:mcp-specification",
         "relation": "integrates_with",
@@ -1530,6 +1903,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "mcp:storytold-craft-anything",
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The MCP server serves every engine tool over JSON-RPC stdio to any MCP client (craft-anything-cli mcp).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -1671,6 +2056,42 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Firecrawl exposes scraping tools to MCP clients for agent browsing workflows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:goose",
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Goose connects tools and data through the Model Context Protocol as extensions, shared between the desktop app and CLI configurations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hermes-agent",
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hermes acts as an MCP client for external servers alongside its 60+ built-in tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:pi-coding-agent",
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pi connects MCP servers as agent tools; the v1.9.1 release notes fix stdio MCP-server shutdown hangs on exit/reload/disable.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -2269,6 +2690,44 @@
       }
     ]
   },
+  "skill:addyosmani-agent-skills": {
+    "outgoing": [
+      {
+        "target_id": "tech:skills-cli",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fastest path installs all 26 skills with npx skills add addyosmani/agent-skills.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both publish agentskills.io-format SKILL.md packs consumable by Claude Code plugins.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marketplace route: /plugin marketplace add addyosmani/agent-skills then install agent-skills.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "skill:anthropic-skills": {
     "outgoing": [
       {
@@ -2307,6 +2766,54 @@
     ],
     "incoming": [
       {
+        "source_id": "plugin:wshobson-agents",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Plugin skills are SKILL.md folders loaded by the same agentskills.io mechanism.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "skill:addyosmani-agent-skills",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both publish agentskills.io-format SKILL.md packs consumable by Claude Code plugins.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "source_id": "skill:mattpocock-skills",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both publish SKILL.md packs following the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "source_id": "skill:obra-superpowers",
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both distribute SKILL.md packs against the agentskills.io specification.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "skill:vercel-agent-skills",
         "target_id": "skill:anthropic-skills",
         "relation": "works_with",
@@ -2319,6 +2826,82 @@
         ]
       }
     ]
+  },
+  "skill:mattpocock-skills": {
+    "outgoing": [
+      {
+        "target_id": "tech:skills-cli",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "skills.sh route installs via npx skills add mattpocock/skills for non-plugin harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both publish SKILL.md packs following the agentskills.io format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Claude Code route installs mattpocock-skills from the official plugin marketplace.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "skill:obra-superpowers": {
+    "outgoing": [
+      {
+        "target_id": "plugin:claude-code-plugins",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ships as a Claude Code plugin via the official marketplace and the obra marketplace.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "skill:anthropic-skills",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both distribute SKILL.md packs against the agentskills.io specification.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Primary harness; README documents Claude Code marketplace installation first.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "skill:samber-caveman": {
     "outgoing": [
@@ -2572,7 +3155,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:goose",
+        "target_id": "tech:aider",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source terminal coding agents; Aider focuses on Git-aware pair-programming edits and auto-commits, Goose on a general-purpose desktop/CLI agent with MCP extensions and ACP embedding.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pi-coding-agent",
+        "target_id": "tech:aider",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source terminal coding agents; Aider focuses on Git-aware pair-programming commits and repo maps, Pi on a minimal extensible harness with SDK/RPC modes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:angular": {
     "outgoing": [
@@ -3918,7 +4526,128 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "mcp:storytold-craft-anything",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Craft Anything runs your own unmodified claude program for rebuilds (Claude Code supported first, under your own sign-in/agreement); other agents go through ACP adapters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "plugin:oh-my-claudecode",
+        "target_id": "tech:claude-code",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The plugin extends Claude Code sessions; terminal commands run via the omc CLI runtime.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "plugin:wshobson-agents",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "README quick start registers the marketplace inside Claude Code and installs python-development.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "skill:addyosmani-agent-skills",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marketplace route: /plugin marketplace add addyosmani/agent-skills then install agent-skills.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "skill:mattpocock-skills",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Claude Code route installs mattpocock-skills from the official plugin marketplace.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "skill:obra-superpowers",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Primary harness; README documents Claude Code marketplace installation first.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:goose",
+        "target_id": "tech:claude-code",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are coding-capable agents, but Goose is open-source/model-agnostic with desktop and CLI surfaces and local-model support, while Claude Code is Anthropic's proprietary terminal product.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hermes-agent",
+        "target_id": "tech:claude-code",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are terminal coding/task agents; Hermes is open-source, self-hostable, model-agnostic, and memory-persistent, while Claude Code is Anthropic-proprietary and session-scoped.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:openhands",
+        "target_id": "tech:claude-code",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run coding agents, but OpenHands Agent Canvas is a self-hosted multi-backend control center that can also drive Claude Code (and other ACP agents) as a backend agent, while Claude Code is Anthropic's terminal product.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pi-coding-agent",
+        "target_id": "tech:claude-code",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are terminal coding agents; Pi is an open-source minimal harness you extend yourself, while Claude Code is a batteries-included proprietary Anthropic product.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:clerk": {
     "outgoing": [
@@ -4147,6 +4876,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:cloudflare",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Workers Bindings and Workers Builds MCP servers manage Workers platform resources.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:cloudflare-r2",
         "target_id": "tech:cloudflare-workers",
         "relation": "integrates_with",
@@ -4256,7 +4997,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "mcp:storytold-craft-anything",
+        "target_id": "tech:codex",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "A Codex adapter exists upstream but is explicitly not yet verified on a real install; treat as conditional until you smoke-test it.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:openhands",
+        "target_id": "tech:codex",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source coding-agent harnesses; Codex is a terminal agent with sandbox modes, OpenHands is a self-hosted web control center that can run Codex as an ACP backend agent among others.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:cohere-api": {
     "outgoing": [
@@ -4548,7 +5314,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "plugin:oh-my-claudecode",
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Team workers can delegate implementation/review stages to cursor-agent.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:cypress": {
     "outgoing": [
@@ -4648,6 +5427,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:kimi",
+        "target_id": "tech:deepseek",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MIT-licensed MoE alternative with a similar total-parameter scale and agent tuning.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -5095,6 +5886,18 @@
         ]
       },
       {
+        "source_id": "tech:java",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=17",
+        "target_version_range": null,
+        "conditions": "JVM services are routinely packaged as container images for cloud deployment.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:jenkins",
         "target_id": "tech:docker",
         "relation": "works_with",
@@ -5212,6 +6015,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:openhands",
+        "target_id": "tech:docker",
+        "relation": "requires",
+        "source_version_range": ">=1.53.0",
+        "target_version_range": null,
+        "conditions": "The sandboxed route runs the pinned ghcr.io/openhands/agent-canvas image under Docker, mounts your projects at /projects, and persists state in a Docker volume.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -5347,6 +6162,18 @@
         ]
       },
       {
+        "source_id": "tech:swift",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=6.0",
+        "target_version_range": null,
+        "conditions": "Official Swift container images run Swift-on-Linux servers and CI builds.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:tidb",
         "target_id": "tech:docker",
         "relation": "works_with",
@@ -5440,6 +6267,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:zig",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Zig cross-compiles static binaries that drop into minimal scratch/distroless images.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ]
@@ -5755,6 +6594,44 @@
         ]
       }
     ]
+  },
+  "tech:dspy": {
+    "outgoing": [
+      {
+        "target_id": "tech:llama-index",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "DSPy modules can sit atop LlamaIndex retrievers for RAG signatures.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:langgraph",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LangGraph models stateful agent graphs; DSPy models programs as signatures plus optimizers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Local HF models can back DSPy LMs for fine-tuned/compiled programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:duckdb": {
     "outgoing": [
@@ -6366,6 +7243,18 @@
         ]
       },
       {
+        "source_id": "tech:pydantic",
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "FastAPI request/response models are Pydantic models with generated OpenAPI schemas.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:pydantic-ai",
         "target_id": "tech:fastapi",
         "relation": "works_with",
@@ -6438,6 +7327,44 @@
         ]
       }
     ]
+  },
+  "tech:fastify": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": ">=20",
+        "target_version_range": null,
+        "conditions": "Fastify runs on Node.js LTS runtimes as an npm library.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:hono",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hono targets multi-runtime/edge; Fastify targets Node servers with schema throughput.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Generic route schemas pipe into typed handlers and client types.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:firecracker": {
     "outgoing": [
@@ -6662,6 +7589,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:swift",
+        "target_id": "tech:flutter",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Native Apple-platform development versus Dart cross-platform UI from one codebase.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -6695,6 +7634,44 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "The Vercel AI SDK provides a Google provider for calling Gemini models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:gemma": {
+    "outgoing": [
+      {
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Production serving for the 26B-A4B MoE and 31B dense Gemma 4 checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ollama",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Local developer runtime for small Gemma 4 checkpoints on laptops and phones-class hardware.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:qwen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same Apache-2.0 open-weight class; Qwen covers a wider 0.6B-to-MoE ladder with coding variants.",
         "status": "verified",
         "evidence_ids": [
           "ev-001"
@@ -6897,6 +7874,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:zig",
+        "target_id": "tech:ghostty",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ghostty terminal is built in Zig, showing production systems workloads on the language.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -7578,6 +8567,18 @@
         ]
       },
       {
+        "source_id": "tech:java",
+        "target_id": "tech:go",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Go is the alternative for fast-compiling statically deployed network services and CLIs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:nats",
         "target_id": "tech:go",
         "relation": "works_with",
@@ -7663,6 +8664,93 @@
         ]
       }
     ]
+  },
+  "tech:goose": {
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Goose connects tools and data through the Model Context Protocol as extensions, shared between the desktop app and CLI configurations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are coding-capable agents, but Goose is open-source/model-agnostic with desktop and CLI surfaces and local-model support, while Claude Code is Anthropic's proprietary terminal product.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:aider",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source terminal coding agents; Aider focuses on Git-aware pair-programming edits and auto-commits, Goose on a general-purpose desktop/CLI agent with MCP extensions and ACP embedding.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pi-coding-agent",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source extensible coding-agent harnesses; Pi is a minimal terminal harness you shape with TypeScript extensions, Goose is a batteries-included Rust desktop/CLI agent with MCP extensions and its own oi-kit framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:gpt-oss": {
+    "outgoing": [
+      {
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tagged vllm on the Hugging Face card for production OpenAI-compatible serving.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:ollama",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Local developer runs of gpt-oss:20b and gpt-oss:120b via Ollama library tags.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:qwen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Apache-2.0 alternative adding multimodal and coding-specialized checkpoints Qwen ships.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:grpc": {
     "outgoing": [
@@ -7937,6 +9025,55 @@
       }
     ]
   },
+  "tech:hermes-agent": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": ">=1.0.0",
+        "target_version_range": null,
+        "conditions": "Hermes Agent is a Python project (pyproject requires-python >=3.11,<3.15) installed via the official installer or Docker.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are terminal coding/task agents; Hermes is open-source, self-hostable, model-agnostic, and memory-persistent, while Claude Code is Anthropic-proprietary and session-scoped.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "mcp:oraios-serena",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hermes connects external MCP servers as tools and steers them from one MCP management screen (v1.0.0 notes).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hermes acts as an MCP client for external servers alongside its 60+ built-in tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:hono": {
     "outgoing": [
       {
@@ -8029,6 +9166,30 @@
         "source_version_range": ">=0.110",
         "target_version_range": ">=4.0",
         "conditions": "FastAPI is the primary typed async API framework for Python/AI stacks; Hono targets TypeScript and edge runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:fastify",
+        "target_id": "tech:hono",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hono targets multi-runtime/edge; Fastify targets Node servers with schema throughput.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:zod",
+        "target_id": "tech:hono",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": null,
+        "conditions": "Hono validators commonly parse requests with Zod schemas (e.g. @hono/zod-validator).",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -8324,6 +9485,44 @@
     ],
     "incoming": []
   },
+  "tech:java": {
+    "outgoing": [
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "source_version_range": ">=17",
+        "target_version_range": null,
+        "conditions": "Spring Boot runs on Java SE; Java 27 is the current GA baseline for new projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:go",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Go is the alternative for fast-compiling statically deployed network services and CLIs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=17",
+        "target_version_range": null,
+        "conditions": "JVM services are routinely packaged as container images for cloud deployment.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:jenkins": {
     "outgoing": [
       {
@@ -8573,6 +9772,44 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:kimi": {
+    "outgoing": [
+      {
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Multi-GPU production serving for Kimi K2 checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:deepseek",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MIT-licensed MoE alternative with a similar total-parameter scale and agent tuning.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Checkpoint configs declare transformers/KimiK25 architectures for local loading.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ],
@@ -8871,6 +10108,44 @@
     ],
     "incoming": []
   },
+  "tech:langchain": {
+    "outgoing": [
+      {
+        "target_id": "tech:langgraph",
+        "relation": "integrates_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "LangChain agents run on LangGraph's stateful graph runtime with checkpointing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:llama-index",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LlamaIndex leads data/RAG workflows; LangChain leads general agent/tool composition.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pydantic-ai",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PydanticAI offers a smaller typed Python agent surface without LangChain abstractions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:langfuse": {
     "outgoing": [
       {
@@ -9044,6 +10319,18 @@
         ]
       },
       {
+        "source_id": "tech:dspy",
+        "target_id": "tech:langgraph",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LangGraph models stateful agent graphs; DSPy models programs as signatures plus optimizers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:e2b",
         "target_id": "tech:langgraph",
         "relation": "works_with",
@@ -9053,6 +10340,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:langchain",
+        "target_id": "tech:langgraph",
+        "relation": "integrates_with",
+        "source_version_range": ">=1.0",
+        "target_version_range": null,
+        "conditions": "LangChain agents run on LangGraph's stateful graph runtime with checkpointing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -9155,6 +10454,44 @@
     ],
     "incoming": []
   },
+  "tech:llama": {
+    "outgoing": [
+      {
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Production OpenAI-compatible serving for Llama 4 Scout and Maverick checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:qwen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Apache-2.0 alternative family with a full 0.6B-to-MoE size ladder and no licence thresholds.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hugging Face model cards declare transformers as the library_name for Llama 4 checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:llama-cpp": {
     "outgoing": [
       {
@@ -9219,6 +10556,30 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:dspy",
+        "target_id": "tech:llama-index",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "DSPy modules can sit atop LlamaIndex retrievers for RAG signatures.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:langchain",
+        "target_id": "tech:llama-index",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LlamaIndex leads data/RAG workflows; LangChain leads general agent/tool composition.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:ragflow",
         "target_id": "tech:llama-index",
@@ -10621,6 +11982,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:filesystem",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": ">=24",
+        "target_version_range": null,
+        "conditions": "Package engines require Node >=24 and runs via npx stdio.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "mcp:firecrawl-mcp-server",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -10717,6 +12090,18 @@
         ]
       },
       {
+        "source_id": "tech:fastify",
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": ">=20",
+        "target_version_range": null,
+        "conditions": "Fastify runs on Node.js LTS runtimes as an npm library.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:jest",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -10765,6 +12150,19 @@
         ]
       },
       {
+        "source_id": "tech:openhands",
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": ">=1.53.0",
+        "target_version_range": ">=24.0.0",
+        "conditions": "The npm route (@openhands/agent-canvas) requires Node.js 24 or later (package.json engines) and uv, and runs the agent server directly on the host without a sandbox.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003",
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:opentelemetry",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -10774,6 +12172,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pi-coding-agent",
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": ">=1.9.1",
+        "target_version_range": ">=22.19.0",
+        "conditions": "Pi requires Node.js 22.19 or newer; the standalone installers can install it if missing, and no dependency lifecycle scripts are needed for a normal npm install.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -11153,6 +12563,30 @@
         ]
       },
       {
+        "source_id": "tech:gemma",
+        "target_id": "tech:ollama",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Local developer runtime for small Gemma 4 checkpoints on laptops and phones-class hardware.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:gpt-oss",
+        "target_id": "tech:ollama",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Local developer runs of gpt-oss:20b and gpt-oss:120b via Ollama library tags.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:llama-cpp",
         "target_id": "tech:ollama",
         "relation": "alternative_to",
@@ -11495,6 +12929,56 @@
         ]
       }
     ]
+  },
+  "tech:openhands": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": ">=1.53.0",
+        "target_version_range": ">=24.0.0",
+        "conditions": "The npm route (@openhands/agent-canvas) requires Node.js 24 or later (package.json engines) and uv, and runs the agent server directly on the host without a sandbox.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003",
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "requires",
+        "source_version_range": ">=1.53.0",
+        "target_version_range": null,
+        "conditions": "The sandboxed route runs the pinned ghcr.io/openhands/agent-canvas image under Docker, mounts your projects at /projects, and persists state in a Docker volume.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run coding agents, but OpenHands Agent Canvas is a self-hosted multi-backend control center that can also drive Claude Code (and other ACP agents) as a backend agent, while Claude Code is Anthropic's terminal product.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:codex",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source coding-agent harnesses; Codex is a terminal agent with sandbox modes, OpenHands is a self-hosted web control center that can run Codex as an ACP backend agent among others.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:opensearch": {
     "outgoing": [
@@ -12146,6 +13630,68 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Qdrant is a dedicated vector database alternative to storing vectors in PostgreSQL with pgvector.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:pi-coding-agent": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": ">=1.9.1",
+        "target_version_range": ">=22.19.0",
+        "conditions": "Pi requires Node.js 22.19 or newer; the standalone installers can install it if missing, and no dependency lifecycle scripts are needed for a normal npm install.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are terminal coding agents; Pi is an open-source minimal harness you extend yourself, while Claude Code is a batteries-included proprietary Anthropic product.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:aider",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source terminal coding agents; Aider focuses on Git-aware pair-programming commits and repo maps, Pi on a minimal extensible harness with SDK/RPC modes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pi connects MCP servers as agent tools; the v1.9.1 release notes fix stdio MCP-server shutdown hangs on exit/reload/disable.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:goose",
+        "target_id": "tech:pi-coding-agent",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source extensible coding-agent harnesses; Pi is a minimal terminal harness you shape with TypeScript extensions, Goose is a batteries-included Rust desktop/CLI agent with MCP extensions and its own oi-kit framework.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -13360,6 +14906,44 @@
       }
     ]
   },
+  "tech:pydantic": {
+    "outgoing": [
+      {
+        "target_id": "tech:pydantic-ai",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "PydanticAI builds its typed agent inputs/outputs on Pydantic v2 models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:fastapi",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "FastAPI request/response models are Pydantic models with generated OpenAPI schemas.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:sqlalchemy",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Pydantic schemas validate API payloads while SQLAlchemy models persist rows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:pydantic-ai": {
     "outgoing": [
       {
@@ -13409,6 +14993,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:langchain",
+        "target_id": "tech:pydantic-ai",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PydanticAI offers a smaller typed Python agent surface without LangChain abstractions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:langgraph",
         "target_id": "tech:pydantic-ai",
         "relation": "alternative_to",
@@ -13427,6 +15023,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "PydanticAI is the alternative when typed dependency injection and validation-first design matter more.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pydantic",
+        "target_id": "tech:pydantic-ai",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "PydanticAI builds its typed agent inputs/outputs on Pydantic v2 models.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -13714,6 +15322,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hermes-agent",
+        "target_id": "tech:python",
+        "relation": "requires",
+        "source_version_range": ">=1.0.0",
+        "target_version_range": null,
+        "conditions": "Hermes Agent is a Python project (pyproject requires-python >=3.11,<3.15) installed via the official installer or Docker.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -14276,6 +15896,18 @@
         ]
       },
       {
+        "source_id": "tech:gemma",
+        "target_id": "tech:qwen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Same Apache-2.0 open-weight class; Qwen covers a wider 0.6B-to-MoE ladder with coding variants.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:glm",
         "target_id": "tech:qwen",
         "relation": "alternative_to",
@@ -14285,6 +15917,30 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:gpt-oss",
+        "target_id": "tech:qwen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Apache-2.0 alternative adding multimodal and coding-specialized checkpoints Qwen ships.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:llama",
+        "target_id": "tech:qwen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Apache-2.0 alternative family with a full 0.6B-to-MoE size ladder and no licence thresholds.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -15390,6 +17046,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:storytold-craft-anything",
+        "target_id": "tech:rust",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": ">=1.97.0",
+        "conditions": "Source builds require Rust 1.97 or newer (a dependency needs it); release assets avoid the toolchain.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:firecracker",
         "target_id": "tech:rust",
         "relation": "works_with",
@@ -15472,6 +17140,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:zig",
+        "target_id": "tech:rust",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Zig trades Rust borrow-checked safety for a smaller language, comptime, and C interop ergonomics.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       }
     ]
@@ -15940,6 +17620,30 @@
         ]
       },
       {
+        "source_id": "skill:addyosmani-agent-skills",
+        "target_id": "tech:skills-cli",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fastest path installs all 26 skills with npx skills add addyosmani/agent-skills.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "skill:mattpocock-skills",
+        "target_id": "tech:skills-cli",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "skills.sh route installs via npx skills add mattpocock/skills for non-plugin harnesses.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "skill:vercel-agent-skills",
         "target_id": "tech:skills-cli",
         "relation": "works_with",
@@ -16255,6 +17959,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:java",
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "source_version_range": ">=17",
+        "target_version_range": null,
+        "conditions": "Spring Boot runs on Java SE; Java 27 is the current GA baseline for new projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -16294,7 +18010,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:pydantic",
+        "target_id": "tech:sqlalchemy",
+        "relation": "works_with",
+        "source_version_range": ">=2.0",
+        "target_version_range": null,
+        "conditions": "Pydantic schemas validate API payloads while SQLAlchemy models persist rows.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:sqlite": {
     "outgoing": [
@@ -16689,6 +18418,44 @@
         ]
       }
     ]
+  },
+  "tech:swift": {
+    "outgoing": [
+      {
+        "target_id": "tech:flutter",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Native Apple-platform development versus Dart cross-platform UI from one codebase.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": ">=6.0",
+        "target_version_range": null,
+        "conditions": "Official Swift container images run Swift-on-Linux servers and CI builds.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:vscode",
+        "relation": "works_with",
+        "source_version_range": ">=6.0",
+        "target_version_range": null,
+        "conditions": "SourceKit-LSP provides editor intelligence for Swift packages outside Xcode.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:syft": {
     "outgoing": [
@@ -17464,6 +19231,42 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:dspy",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": ">=3.0",
+        "target_version_range": null,
+        "conditions": "Local HF models can back DSPy LMs for fine-tuned/compiled programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:kimi",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Checkpoint configs declare transformers/KimiK25 architectures for local loading.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:llama",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hugging Face model cards declare transformers as the library_name for Llama 4 checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:peft",
         "target_id": "tech:transformers",
         "relation": "works_with",
@@ -18093,6 +19896,18 @@
         ]
       },
       {
+        "source_id": "tech:fastify",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=5.0",
+        "target_version_range": ">=5.0",
+        "conditions": "Generic route schemas pipe into typed handlers and client types.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:flow",
         "target_id": "tech:typescript",
         "relation": "alternative_to",
@@ -18342,6 +20157,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:zod",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=5.5",
+        "conditions": "Bundled types infer static TS types from schemas via z.infer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -18815,6 +20642,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:zod",
+        "target_id": "tech:vercel-ai-sdk",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": null,
+        "conditions": "AI SDK structured outputs accept Zod schemas as the output schema definition.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -19358,6 +21197,18 @@
         ]
       },
       {
+        "source_id": "tech:gemma",
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Production serving for the 26B-A4B MoE and 31B dense Gemma 4 checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:glm",
         "target_id": "tech:vllm",
         "relation": "integrates_with",
@@ -19367,6 +21218,42 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:gpt-oss",
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tagged vllm on the Hugging Face card for production OpenAI-compatible serving.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:kimi",
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Multi-GPU production serving for Kimi K2 checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:llama",
+        "target_id": "tech:vllm",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Production OpenAI-compatible serving for Llama 4 Scout and Maverick checkpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -19571,6 +21458,18 @@
         "source_version_range": ">=0.11",
         "target_version_range": ">=1.150",
         "conditions": "VS Code provides GUI/plugin-marketplace editing; Neovim provides terminal-first modal editing with the same LSP servers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:swift",
+        "target_id": "tech:vscode",
+        "relation": "works_with",
+        "source_version_range": ">=6.0",
+        "target_version_range": null,
+        "conditions": "SourceKit-LSP provides editor intelligence for Swift packages outside Xcode.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -20005,6 +21904,82 @@
         ]
       }
     ]
+  },
+  "tech:zig": {
+    "outgoing": [
+      {
+        "target_id": "tech:rust",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Zig trades Rust borrow-checked safety for a smaller language, comptime, and C interop ergonomics.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:ghostty",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ghostty terminal is built in Zig, showing production systems workloads on the language.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Zig cross-compiles static binaries that drop into minimal scratch/distroless images.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:zod": {
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": ">=5.5",
+        "conditions": "Bundled types infer static TS types from schemas via z.infer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:hono",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": null,
+        "conditions": "Hono validators commonly parse requests with Zod schemas (e.g. @hono/zod-validator).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vercel-ai-sdk",
+        "relation": "works_with",
+        "source_version_range": ">=4.0",
+        "target_version_range": null,
+        "conditions": "AI SDK structured outputs accept Zod schemas as the output schema definition.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:zustand": {
     "outgoing": [

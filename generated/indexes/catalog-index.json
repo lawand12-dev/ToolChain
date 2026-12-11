@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T08:10:16.000Z",
+  "generated_at": "2026-12-11T10:25:59.000Z",
   "schema_version": "2.0.0",
-  "total_resources": 263,
+  "total_resources": 288,
   "items": [
     {
       "id": "mcp:chrome-devtools-mcp",
@@ -19,6 +19,47 @@
       ],
       "summary": "Official Chrome DevTools MCP server letting coding agents drive a live Chrome browser for debugging, performance traces, network and console inspection.",
       "latest_stable": "1.16.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:cloudflare",
+      "name": "Cloudflare MCP Servers",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/cloudflare.md",
+      "tags": [
+        "mcp",
+        "managed-saas",
+        "api-first",
+        "serverless",
+        "documentation"
+      ],
+      "summary": "Cloudflare's managed remote MCP servers (API, docs, Browser Run, containers, observability) over streamable HTTP with OAuth.",
+      "latest_stable": "0.2.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:filesystem",
+      "name": "Filesystem MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/filesystem.md",
+      "tags": [
+        "mcp",
+        "open-source",
+        "local-first",
+        "cli-first"
+      ],
+      "summary": "Reference MCP server confined to explicitly allowed directories for agent file read/write, search, and metadata over stdio.",
+      "latest_stable": "2.4.3",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
@@ -124,6 +165,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "mcp:notion",
+      "name": "Notion MCP Server",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/notion.md",
+      "tags": [
+        "mcp",
+        "managed-saas",
+        "api-first",
+        "documentation"
+      ],
+      "summary": "Official Notion MCP: hosted remote server (OAuth, semantic search, Markdown pages) plus the self-hosted local server at npm 2.6.2.",
+      "latest_stable": "2.6.2",
+      "license_spdx": "MIT",
+      "software_status": "maintenance",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "mcp:oraios-serena",
       "name": "Serena MCP",
       "kind": "mcp_server",
@@ -162,6 +223,29 @@
       "summary": "Official Sentry MCP server giving agents OAuth-authenticated access to issues, errors, traces, and Seer root-cause analysis, hosted remotely or self-hosted over stdio.",
       "latest_stable": "4.8.0",
       "license_spdx": "FSL-1.1-ALv2",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:storytold-craft-anything",
+      "name": "Craft Anything MCP",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/storytold-craft-anything.md",
+      "tags": [
+        "mcp",
+        "rust",
+        "open-source",
+        "debugging",
+        "evidence-first",
+        "cross-platform",
+        "security"
+      ],
+      "summary": "Pure-Rust reverse-engineering workbench (desktop app, CLI, and stdio MCP server) that studies websites, apps, and games with evidence-backed tools, then has your coding agent rebuild them clean-room.",
+      "latest_stable": "0.7.0",
+      "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -293,6 +377,49 @@
       ],
       "summary": "MIT-licensed agentic coding extension for VS Code (forked from Roo Code, itself a Cline fork) that edits files, runs commands, and loads skills, workflows, and MCP servers inside the editor.",
       "latest_stable": "7.8.40",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "plugin:oh-my-claudecode",
+      "name": "Oh My Claudecode",
+      "kind": "plugin_extension",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-plugins",
+      "path": "knowledge/resources/agent-ecosystem/agent-plugins/oh-my-claudecode.md",
+      "tags": [
+        "agent-plugin",
+        "agent-skill",
+        "multi-agent",
+        "coding-agent",
+        "open-source"
+      ],
+      "summary": "Multi-agent orchestration plugin for Claude Code bundling autopilot/team skills, agent teams, and worker spawning across Codex, Gemini, Cursor, and other CLIs.",
+      "latest_stable": "5.8.10",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "plugin:wshobson-agents",
+      "name": "Wshobson Agents (Claude Code Plugin Marketplace)",
+      "kind": "plugin_extension",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-plugins",
+      "path": "knowledge/resources/agent-ecosystem/agent-plugins/wshobson-agents.md",
+      "tags": [
+        "agent-plugin",
+        "agent-skill",
+        "mcp",
+        "extensible",
+        "open-source",
+        "multi-agent"
+      ],
+      "summary": "Multi-harness Claude Code plugin marketplace with 93 installable plugins bundling specialized agents, SKILL.md skills, commands, hooks, and MCP config.",
+      "latest_stable": null,
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
@@ -776,6 +903,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "skill:addyosmani-agent-skills",
+      "name": "Addy Osmani Agent Skills",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/addyosmani-agent-skills.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "coding-agent",
+        "open-source",
+        "code-review"
+      ],
+      "summary": "Production-grade development lifecycle skills (spec-driven, code review, TDD, shipping) covering 26 skills plus agent personas and checklists.",
+      "latest_stable": "0.6.19",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "skill:anthropic-skills",
       "name": "Anthropic Agent Skills",
       "kind": "agent_skill",
@@ -792,6 +940,47 @@
       "summary": "Anthropic's public Agent Skills repository: reference SKILL.md packs (including document skills) demonstrating the agentskills.io format for Claude and compatible agents.",
       "latest_stable": null,
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:mattpocock-skills",
+      "name": "Matt Pocock Skills",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/mattpocock-skills.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "coding-agent",
+        "open-source"
+      ],
+      "summary": "Matt Pocock's engineering and productivity SKILL.md packs (TDD, architecture, debugging) distributed as auto-updating agent plugins or copied skills.",
+      "latest_stable": "1.3.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "skill:obra-superpowers",
+      "name": "Superpowers",
+      "kind": "agent_skill",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-skills",
+      "path": "knowledge/resources/agent-ecosystem/agent-skills/obra-superpowers.md",
+      "tags": [
+        "agent-skill",
+        "agentskills-io",
+        "coding-agent",
+        "open-source",
+        "multi-agent"
+      ],
+      "summary": "Agentic skills framework of composable development workflows (brainstorming, planning, subagent execution, TDD, debugging) for many coding harnesses.",
+      "latest_stable": "7.0.2",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -1844,6 +2033,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:dspy",
+      "name": "DSPy",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/dspy.md",
+      "tags": [
+        "open-source",
+        "python",
+        "llm-sdk",
+        "agent-framework",
+        "evaluation"
+      ],
+      "summary": "Stanford Python framework programming LLMs with typed signatures and optimizers that compile prompts/weights against metrics.",
+      "latest_stable": "3.5.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:duckdb",
       "name": "DuckDB",
       "kind": "database_engine",
@@ -2026,6 +2236,28 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:fastify",
+      "name": "Fastify",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/fastify.md",
+      "tags": [
+        "open-source",
+        "nodejs",
+        "typescript",
+        "javascript",
+        "http-framework",
+        "api-first"
+      ],
+      "summary": "High-throughput Node.js HTTP framework with schema-driven validation/serialization, plugin encapsulation, and hooks; v5 current.",
+      "latest_stable": "5.12.8",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:firecracker",
       "name": "Firecracker",
       "kind": "developer_tool",
@@ -2130,6 +2362,27 @@
       ],
       "summary": "Google's native multimodal AI platform offering long-context (1M+ token) text, image, audio, video, and code models through the unified google-genai SDK.",
       "latest_stable": "3.6.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:gemma",
+      "name": "Gemma (Gemma 4 Open-Weight Family)",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/gemma.md",
+      "tags": [
+        "open-source",
+        "open-weights",
+        "llm",
+        "local-inference",
+        "gpu-inference"
+      ],
+      "summary": "Google DeepMind Apache-2.0 multimodal family from on-device E2B/E4B to 26B-A4B MoE and 31B dense models with up to 256K context.",
+      "latest_stable": "gemma-4-31B-it",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
@@ -2326,6 +2579,53 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:goose",
+      "name": "Goose",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/goose.md",
+      "tags": [
+        "coding-agent",
+        "cli-first",
+        "terminal",
+        "open-source",
+        "rust",
+        "mcp",
+        "extensible",
+        "desktop",
+        "local-inference"
+      ],
+      "summary": "Apache-2.0 open-source general-purpose AI agent with desktop app and CLI, MCP extensions, 85+ model providers or in-process local models, and an ACP backend mode built on the Rust oi-kit runtime.",
+      "latest_stable": "1.63.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:gpt-oss",
+      "name": "GPT-OSS (120B & 20B Open-Weight Models)",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/gpt-oss.md",
+      "tags": [
+        "open-source",
+        "open-weights",
+        "llm",
+        "local-inference",
+        "gpu-inference",
+        "coding-agent"
+      ],
+      "summary": "OpenAI Apache-2.0 text reasoning models (120B for one 80GB GPU, 20B for consumer hardware) with 128K context and native tool calling.",
+      "latest_stable": "gpt-oss-120b",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:grpc",
       "name": "gRPC",
       "kind": "library",
@@ -2411,6 +2711,31 @@
       "summary": "Open-source Python AI orchestration framework by deepset for building production RAG and agent pipelines from composable components (loaders, retrievers, LLM generators, routers).",
       "latest_stable": "3.6.0",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:hermes-agent",
+      "name": "Hermes Agent",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/hermes-agent.md",
+      "tags": [
+        "coding-agent",
+        "cli-first",
+        "terminal",
+        "open-source",
+        "mcp",
+        "multi-agent",
+        "self-hosted",
+        "extensible",
+        "python"
+      ],
+      "summary": "Open-source self-improving terminal agent by Nous Research with persistent cross-session memory, agent-created skills, subagents, and a multi-platform messaging gateway.",
+      "latest_stable": "1.0.2",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -2569,6 +2894,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:java",
+      "name": "Java",
+      "kind": "language",
+      "primary_category": "foundations",
+      "subcategory": "languages",
+      "path": "knowledge/resources/foundations/languages/java.md",
+      "tags": [
+        "open-source",
+        "java",
+        "typed",
+        "cross-platform",
+        "gpl"
+      ],
+      "summary": "Statically typed JVM language and platform with six-month feature releases (Java 27 GA Sep 2026, LTS every two years) and vast enterprise/Android reach.",
+      "latest_stable": "27",
+      "license_spdx": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:jenkins",
       "name": "Jenkins",
       "kind": "developer_tool",
@@ -2695,6 +3041,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:kimi",
+      "name": "Kimi (Kimi K2 Open-Weight Family)",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/kimi.md",
+      "tags": [
+        "source-available",
+        "open-weights",
+        "llm",
+        "coding-agent",
+        "gpu-inference"
+      ],
+      "summary": "Moonshot AI 1T-parameter MoE coding family (384 routed experts, 256K context) for long-horizon tool-using agents, under a Modified MIT license.",
+      "latest_stable": "Kimi-K2.6",
+      "license_spdx": "LicenseRef-Kimi-K2-Modified-MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:kubernetes",
       "name": "Kubernetes",
       "kind": "developer_tool",
@@ -2729,6 +3096,28 @@
       ],
       "summary": "Type-safe TypeScript SQL query builder and database client (inspired by Knex) with autocompletion-friendly APIs across Postgres, MySQL, SQLite, and MSSQL dialects.",
       "latest_stable": "0.29.9",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:langchain",
+      "name": "LangChain",
+      "kind": "framework",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/langchain.md",
+      "tags": [
+        "open-source",
+        "python",
+        "typescript",
+        "agent-framework",
+        "llm-sdk",
+        "rag"
+      ],
+      "summary": "Most widely deployed open-source agent framework: composable models, tools, middleware, and create_agent over LangGraph's runtime.",
+      "latest_stable": "1.6.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
@@ -2796,6 +3185,27 @@
       "summary": "Monorepo tool for versioning and publishing independent/versioned packages, running scripts across package graphs, and automating changelogs and releases.",
       "latest_stable": "10.1.3",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:llama",
+      "name": "Llama (Llama 4 Scout & Maverick Open-Weight Family)",
+      "kind": "ai_model",
+      "primary_category": "ai-ml",
+      "subcategory": "open-weight-models",
+      "path": "knowledge/resources/ai-ml/open-weight-models/llama.md",
+      "tags": [
+        "source-available",
+        "open-weights",
+        "llm",
+        "gpu-inference",
+        "coding-agent"
+      ],
+      "summary": "Meta multimodal MoE family with 10M-token Scout context and 17B active parameters per token, released under the Llama 4 Community License.",
+      "latest_stable": "Llama-4-Scout-17B-16E-Instruct",
+      "license_spdx": "LicenseRef-Llama-4-Community",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -3525,6 +3935,30 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:openhands",
+      "name": "OpenHands",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/openhands.md",
+      "tags": [
+        "coding-agent",
+        "open-source",
+        "self-hosted",
+        "sandbox",
+        "containers",
+        "typescript",
+        "nodejs",
+        "extensible"
+      ],
+      "summary": "MIT open-source self-hosted developer control center (Agent Canvas) that runs OpenHands or ACP-compatible coding agents in local, Docker-sandbox, remote, or cloud backends with scheduled/webhook automations.",
+      "latest_stable": "1.53.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:opensearch",
       "name": "OpenSearch",
       "kind": "database_engine",
@@ -3696,6 +4130,30 @@
       "summary": "Open-source PostgreSQL extension adding vector data types and HNSW/IVFFlat approximate nearest-neighbor indexes inside ACID SQL transactions.",
       "latest_stable": "0.8.7",
       "license_spdx": "PostgreSQL",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pi-coding-agent",
+      "name": "Pi coding agent",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/pi-coding-agent.md",
+      "tags": [
+        "coding-agent",
+        "cli-first",
+        "terminal",
+        "open-source",
+        "typescript",
+        "nodejs",
+        "mcp",
+        "extensible"
+      ],
+      "summary": "Minimal, extensible open-source terminal coding-agent harness with four default tools, TypeScript extensions/skills/packages, and interactive, print, JSON, RPC, and SDK modes.",
+      "latest_stable": "1.9.1",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
@@ -3980,6 +4438,25 @@
       ],
       "summary": "Sampling profiler for Python programs that shows live stacks, top functions, and flame graphs without restarting or modifying the target.",
       "latest_stable": "0.4.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pydantic",
+      "name": "Pydantic",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/pydantic.md",
+      "tags": [
+        "open-source",
+        "python",
+        "typed"
+      ],
+      "summary": "Python data validation using type hints: define models once and get runtime parsing, coercion, and JSON Schema generation.",
+      "latest_stable": "2.14.4",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
@@ -4874,6 +5351,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:swift",
+      "name": "Swift",
+      "kind": "language",
+      "primary_category": "foundations",
+      "subcategory": "languages",
+      "path": "knowledge/resources/foundations/languages/swift.md",
+      "tags": [
+        "open-source",
+        "typed",
+        "mobile",
+        "cross-platform"
+      ],
+      "summary": "Apple-originated open-source language for iOS, macOS, and server-side apps with memory safety via ARC, value semantics, and strict concurrency.",
+      "latest_stable": "6.4.3",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:syft",
       "name": "Syft",
       "kind": "developer_tool",
@@ -5647,6 +6144,47 @@
       "summary": "GPU-accelerated open-source code editor written in Rust with native LSP, tree-sitter syntax, multiplayer editing, and MCP/agent integration.",
       "latest_stable": "1.30.2",
       "license_spdx": "GPL-3.0-only",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:zig",
+      "name": "Zig",
+      "kind": "language",
+      "primary_category": "foundations",
+      "subcategory": "languages",
+      "path": "knowledge/resources/foundations/languages/zig.md",
+      "tags": [
+        "open-source",
+        "systems-programming",
+        "compiler",
+        "cross-platform",
+        "webassembly"
+      ],
+      "summary": "Systems language with manual memory management, comptime metaprogramming, and a C/C++ cross-compiler replacement, now on stable 0.17.x releases.",
+      "latest_stable": "0.17.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:zod",
+      "name": "Zod",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/zod.md",
+      "tags": [
+        "open-source",
+        "typescript",
+        "typed",
+        "javascript"
+      ],
+      "summary": "TypeScript-first schema declaration and validation library deriving static types from runtime schemas, now on the v4 line.",
+      "latest_stable": "4.6.7",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"

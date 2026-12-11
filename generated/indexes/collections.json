@@ -109,6 +109,286 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "agent-harness-and-mcp-stack",
+    "title": "Agent Harness & MCP Stack: Terminal Agents, Serena, Docs, Browser QA",
+    "collection_type": "use_case",
+    "summary": "Curated harness-plus-MCP stack for AI coding agents: seven agent harnesses, Serena/Context7/Context.dev/Craft Anything MCPs, browser-QA tools, and lean-output skills.",
+    "problem_statement": "Agents hallucinate stale APIs, brute-force read whole files into context, drive browsers blindly, and over-engineer small edits when the harness, MCP servers, and skills are picked ad hoc per machine.",
+    "architecture_notes": "Scenario stacks on one shared MCP layer. Terminal-native: Pi or Claude Code/Codex with Serena LSP tools and Context7 docs. Mobile-first solo: Hermes Agent (VPS/serverless, persistent memory, chat gateway). Browser-QA: Playwright MCP plus Chrome DevTools MCP, Craft Anything for rebuild checks. Offline-private: Aider/Pi with local models, Serena, Craft Anything clean-room inspection. Multi-backend: OpenHands Agent Canvas (Docker-sandboxed agents). Desktop: Goose for coding/research. GitHub MCP everywhere; Caveman/Ponytail keep output lean.",
+    "setup_order": [
+      "Pick one harness first (Claude Code, Codex, Hermes Agent, Pi, Aider, OpenHands, or Goose) and pin its version; add a second only for a distinct scenario.",
+      "Attach Serena MCP for LSP symbol navigation and Context7 MCP for version-scoped library docs.",
+      "Add Context.dev for live web research and GitHub MCP for repository/PR work, scoped per workspace.",
+      "Add Playwright MCP and/or Chrome DevTools MCP only for browser-QA tasks; keep their tool definitions out of non-browser sessions.",
+      "Install Craft Anything (pinned release, checksum-verified) when a task needs evidence-backed study or clean-room rebuild of an existing surface.",
+      "Layer Caveman, Ponytail, and Anthropic skills packs for terse output, minimal diffs, and portable SKILL.md workflows."
+    ],
+    "tradeoffs": [
+      "Every enabled MCP server injects tool definitions into model context; keep the active server set curated per workspace and scenario.",
+      "Self-hosted harnesses (Hermes, Pi, Aider, OpenHands, Goose) shift cost and trust to you: provider keys, gateway tokens, and extension code all execute with your credentials.",
+      "Browser and reverse-engineering MCPs widen the blast radius (live pages, target internals); gate them behind approvals and rights-cleared targets only."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:claude-code",
+        "role": "Batteries-included proprietary terminal agent; first-party Anthropic/MCP/plugin host for day-to-day coding."
+      },
+      {
+        "id": "tech:codex",
+        "role": "Open-source Apache-2.0 terminal coding agent with sandbox modes and headless exec for scripted runs."
+      },
+      {
+        "id": "tech:hermes-agent",
+        "role": "Mobile-first solo harness: self-hosted, persistent-memory agent with messaging gateway on VPS/serverless backends."
+      },
+      {
+        "id": "tech:pi-coding-agent",
+        "role": "Terminal-native minimal harness: four default tools, extended by your own TypeScript extensions, skills, and MCPs."
+      },
+      {
+        "id": "tech:aider",
+        "role": "Offline/private-leaning pair programmer: Git-aware terminal edits, repo map, and auto-commits on local or hosted models."
+      },
+      {
+        "id": "tech:openhands",
+        "role": "Self-hosted Agent Canvas control center: Docker-sandboxed or remote coding agents with scheduled/webhook automations."
+      },
+      {
+        "id": "tech:goose",
+        "role": "Open-source desktop+CLI general-purpose agent with MCP extensions, 85+ providers, and in-process local models."
+      },
+      {
+        "id": "mcp:oraios-serena",
+        "role": "Local LSP symbol navigation and surgical edits over MCP; replaces brute-force file reads in large repos."
+      },
+      {
+        "id": "mcp:upstash-context7",
+        "role": "Version-scoped library documentation lookups so agents stop hallucinating stale APIs."
+      },
+      {
+        "id": "tech:context-dev",
+        "role": "Hosted web search/scrape context API for live external research beyond package docs."
+      },
+      {
+        "id": "mcp:storytold-craft-anything",
+        "role": "Evidence-backed study and clean-room rebuild of websites/apps/games via desktop, CLI, and stdio MCP tools."
+      },
+      {
+        "id": "mcp:microsoft-playwright",
+        "role": "Browser-QA automation over MCP: scripted, deterministic page flows and assertions for E2E checks."
+      },
+      {
+        "id": "mcp:chrome-devtools-mcp",
+        "role": "Browser-QA inspection over MCP: live DOM, console, network, and performance debugging in a real browser."
+      },
+      {
+        "id": "mcp:github-mcp-server",
+        "role": "Repository, issue, and pull-request operations over MCP across every scenario stack."
+      },
+      {
+        "id": "skill:samber-caveman",
+        "role": "Terse output compression skill for lower token usage in agent replies and status text."
+      },
+      {
+        "id": "skill:samber-ponytail",
+        "role": "Minimal-diff implementation and plain-English review skill that fights over-engineering."
+      },
+      {
+        "id": "skill:anthropic-skills",
+        "role": "Portable SKILL.md packs (documents and workflows) shared across Claude Code, Pi, and other harnesses."
+      },
+      {
+        "id": "skill:toolchain-catalog-research",
+        "role": "Teaches any harness agent the 4-layer progressive ToolChain catalog lookup before choosing tools."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:claude-code",
+        "role": "Batteries-included proprietary terminal agent; first-party Anthropic/MCP/plugin host for day-to-day coding.",
+        "name": "Claude Code",
+        "kind": "developer_tool",
+        "summary": "Anthropic's agentic coding tool in the terminal that reads and edits codebases, runs shell commands and tools, and handles Git workflows through natural-language sessions.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/claude-code.md",
+        "icon_url": "https://media.brand.dev/ee68c878-daa8-462a-b01f-27caee35efa7.svg",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:codex",
+        "role": "Open-source Apache-2.0 terminal coding agent with sandbox modes and headless exec for scripted runs.",
+        "name": "Muse",
+        "kind": "developer_tool",
+        "summary": "OpenAI's open-source lightweight coding agent that runs in the terminal, reads and edits code, executes sandboxed shell commands, and automates software tasks.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/codex.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:hermes-agent",
+        "role": "Mobile-first solo harness: self-hosted, persistent-memory agent with messaging gateway on VPS/serverless backends.",
+        "name": "Hermes Agent",
+        "kind": "developer_tool",
+        "summary": "Open-source self-improving terminal agent by Nous Research with persistent cross-session memory, agent-created skills, subagents, and a multi-platform messaging gateway.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/hermes-agent.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:pi-coding-agent",
+        "role": "Terminal-native minimal harness: four default tools, extended by your own TypeScript extensions, skills, and MCPs.",
+        "name": "Pi coding agent",
+        "kind": "developer_tool",
+        "summary": "Minimal, extensible open-source terminal coding-agent harness with four default tools, TypeScript extensions/skills/packages, and interactive, print, JSON, RPC, and SDK modes.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/pi-coding-agent.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:aider",
+        "role": "Offline/private-leaning pair programmer: Git-aware terminal edits, repo map, and auto-commits on local or hosted models.",
+        "name": "Aider",
+        "kind": "developer_tool",
+        "summary": "Open-source AI pair-programming tool in the terminal that edits files in Git-aware workflows, builds a repo map for context, and commits changes with your message.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/aider.md",
+        "icon_url": "https://media.brand.dev/f8e7b770-a81d-4960-b869-afe505097f21.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:openhands",
+        "role": "Self-hosted Agent Canvas control center: Docker-sandboxed or remote coding agents with scheduled/webhook automations.",
+        "name": "OpenHands",
+        "kind": "developer_tool",
+        "summary": "MIT open-source self-hosted developer control center (Agent Canvas) that runs OpenHands or ACP-compatible coding agents in local, Docker-sandbox, remote, or cloud backends with scheduled/webhook automations.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/openhands.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:goose",
+        "role": "Open-source desktop+CLI general-purpose agent with MCP extensions, 85+ providers, and in-process local models.",
+        "name": "Goose",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 open-source general-purpose AI agent with desktop app and CLI, MCP extensions, 85+ model providers or in-process local models, and an ACP backend mode built on the Rust oi-kit runtime.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/goose.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:oraios-serena",
+        "role": "Local LSP symbol navigation and surgical edits over MCP; replaces brute-force file reads in large repos.",
+        "name": "Serena MCP",
+        "kind": "mcp_server",
+        "summary": "Open-source MCP server giving coding agents IDE-grade semantic code navigation and symbol-level editing via Language Server Protocol backends.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/oraios-serena.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:upstash-context7",
+        "role": "Version-scoped library documentation lookups so agents stop hallucinating stale APIs.",
+        "name": "Context7 MCP",
+        "kind": "mcp_server",
+        "summary": "Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/upstash-context7.md",
+        "icon_url": "https://media.brand.dev/360fdfdf-f906-4d9e-903d-cb0e8f1f0e8d.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:context-dev",
+        "role": "Hosted web search/scrape context API for live external research beyond package docs.",
+        "name": "context.dev",
+        "kind": "cloud_service",
+        "summary": "Unified hosted web context API for AI agents and LLMs providing scraping, crawling, web search, brand intelligence, and structured Markdown/JSON output.",
+        "path": "knowledge/resources/ai-ml/rag-retrieval/context-dev.md",
+        "icon_url": "https://media.brand.dev/a733464d-8b28-4af2-8d18-e82741ff2d8d.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "mcp:storytold-craft-anything",
+        "role": "Evidence-backed study and clean-room rebuild of websites/apps/games via desktop, CLI, and stdio MCP tools.",
+        "name": "Craft Anything MCP",
+        "kind": "mcp_server",
+        "summary": "Pure-Rust reverse-engineering workbench (desktop app, CLI, and stdio MCP server) that studies websites, apps, and games with evidence-backed tools, then has your coding agent rebuild them clean-room.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/storytold-craft-anything.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "mcp:microsoft-playwright",
+        "role": "Browser-QA automation over MCP: scripted, deterministic page flows and assertions for E2E checks.",
+        "name": "Playwright MCP",
+        "kind": "mcp_server",
+        "summary": "Official Microsoft MCP server enabling coding agents to automate Chromium, Firefox, and WebKit via structured accessibility snapshots.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/microsoft-playwright.md",
+        "icon_url": "https://media.brand.dev/928b4f64-c8a2-4f9b-90d6-61852bdd9998.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "mcp:chrome-devtools-mcp",
+        "role": "Browser-QA inspection over MCP: live DOM, console, network, and performance debugging in a real browser.",
+        "name": "Chrome DevTools MCP",
+        "kind": "mcp_server",
+        "summary": "Official Chrome DevTools MCP server letting coding agents drive a live Chrome browser for debugging, performance traces, network and console inspection.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/chrome-devtools-mcp.md",
+        "icon_url": "https://media.brand.dev/4e2471e1-3396-4ccc-901d-9e9a9a105216.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "mcp:github-mcp-server",
+        "role": "Repository, issue, and pull-request operations over MCP across every scenario stack.",
+        "name": "GitHub MCP Server",
+        "kind": "mcp_server",
+        "summary": "Official GitHub Model Context Protocol server giving coding agents structured access to repositories, issues, pull requests, code search, and Actions workflows.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/github-mcp-server.md",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "skill:samber-caveman",
+        "role": "Terse output compression skill for lower token usage in agent replies and status text.",
+        "name": "Caveman",
+        "kind": "agent_skill",
+        "summary": "Terse output-compression Agent Skill keeping every technical fact while stripping prose filler to reduce token usage.",
+        "path": "knowledge/resources/agent-ecosystem/agent-skills/samber-caveman.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "skill:samber-ponytail",
+        "role": "Minimal-diff implementation and plain-English review skill that fights over-engineering.",
+        "name": "Ponytail",
+        "kind": "agent_skill",
+        "summary": "Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking.",
+        "path": "knowledge/resources/agent-ecosystem/agent-skills/samber-ponytail.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "skill:anthropic-skills",
+        "role": "Portable SKILL.md packs (documents and workflows) shared across Claude Code, Pi, and other harnesses.",
+        "name": "Anthropic Agent Skills",
+        "kind": "agent_skill",
+        "summary": "Anthropic's public Agent Skills repository: reference SKILL.md packs (including document skills) demonstrating the agentskills.io format for Claude and compatible agents.",
+        "path": "knowledge/resources/agent-ecosystem/agent-skills/anthropic-skills.md",
+        "icon_url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "skill:toolchain-catalog-research",
+        "role": "Teaches any harness agent the 4-layer progressive ToolChain catalog lookup before choosing tools.",
+        "name": "ToolChain Catalog Research Skill",
+        "kind": "agent_skill",
+        "summary": "Portable SKILL.md instruction pack teaching coding agents to query the ToolChain MCP server progressively while honoring evidence and unknowns.",
+        "path": "knowledge/resources/agent-ecosystem/agent-skills/toolchain-catalog-research.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "analytics-and-search-data-stack",
     "title": "Analytics, Search & Caching Data Stack",
     "collection_type": "use_case",
