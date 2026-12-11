@@ -8,7 +8,7 @@ aliases: ["trl", "Transformer Reinforcement Learning"]
 summary: "TRL is Hugging Face's library for training transformer language models with SFT, DPO, GRPO, and other post-training methods on top of Transformers."
 primary_category: "ai-ml"
 subcategory: "fine-tuning-training"
-tags: ["open-source", "python", "llm-training", "fine-tuning", "rlhf", "dpo", "hugging-face"]
+tags: ["open-source", "python", "fine-tuning"]
 maintainer:
   name: "Hugging Face"
   type: "company"
@@ -16,9 +16,11 @@ maintainer:
 external_ids:
   github_repo: "huggingface/trl"
   purl: "pkg:pypi/trl"
+  pypi_package: "trl"
+  context7_id: "/huggingface/trl"
 links:
   official_site: "https://huggingface.co/docs/trl"
-  documentation: "https://huggingface.co/docs/trl"
+  documentation: "https://huggingface.co/docs/trl/index"
   repository: "https://github.com/huggingface/trl"
   changelog: "https://github.com/huggingface/trl/releases"
   security_advisories: "https://github.com/huggingface/trl/security/advisories"

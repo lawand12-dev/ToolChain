@@ -8,7 +8,7 @@ aliases: ["transformers", "HF Transformers"]
 summary: "Apache-2.0 Python library providing pretrained transformer models for text, vision, and audio tasks behind unified pipeline and Trainer APIs."
 primary_category: "ai-ml"
 subcategory: "ai-sdks-frameworks"
-tags: ["open-source", "llm-sdk", "python", "deep-learning", "nlp", "fine-tuning"]
+tags: ["open-source", "llm-sdk", "python", "llm", "fine-tuning"]
 maintainer:
   name: "Hugging Face"
   type: "company"
@@ -16,6 +16,8 @@ maintainer:
 external_ids:
   github_repo: "huggingface/transformers"
   purl: "pkg:pypi/transformers"
+  pypi_package: "transformers"
+  context7_id: "/huggingface/transformers"
 links:
   official_site: "https://huggingface.co/docs/transformers"
   documentation: "https://huggingface.co/docs/transformers/index"

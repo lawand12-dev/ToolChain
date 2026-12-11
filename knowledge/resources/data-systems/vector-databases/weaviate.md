@@ -16,7 +16,6 @@ tags:
 - hybrid-search
 - rag
 - self-hosted
-- filtered-search
 maintainer:
   name: Weaviate
   type: company

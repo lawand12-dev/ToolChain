@@ -26,6 +26,7 @@ external_ids:
   npm_package: "ai"
   purl: "pkg:npm/ai"
   github_repo: "vercel/ai"
+  context7_id: "/vercel/ai"
 links:
   official_site: "https://sdk.vercel.ai"
   documentation: "https://vercel.com/docs/ai-sdk"

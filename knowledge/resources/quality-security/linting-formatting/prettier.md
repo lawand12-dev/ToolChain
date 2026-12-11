@@ -8,7 +8,7 @@ aliases: ["prettier"]
 summary: "Prettier is an opinionated code formatter for JavaScript, TypeScript, JSON, CSS, HTML, Markdown, and YAML that enforces a consistent style automatically."
 primary_category: "quality-security"
 subcategory: "linting-formatting"
-tags: ["open-source", "code-formatter", "javascript", "typescript", "json", "markdown", "cli-first", "opinionated"]
+tags: ["open-source", "formatting", "javascript", "typescript", "markdown", "cli-first"]
 maintainer:
   name: "Prettier Team"
   type: "community"
@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "prettier/prettier"
   purl: "pkg:npm/prettier"
+  npm_package: "prettier"
 links:
   official_site: "https://prettier.io"
   documentation: "https://prettier.io/docs/"

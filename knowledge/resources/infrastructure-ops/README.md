@@ -13,25 +13,34 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | [Cloudflare R2](./cloud-hosting/cloudflare-r2.md) | `tech:cloudflare-r2` | `cloud_service` | `GA` | `Proprietary` | active (verified) | S3-compatible distributed object storage with zero egress bandwidth fees, integrated natively with Cloudflare Workers and global CDN caching. |
 | [Cloudflare Workers](./cloud-hosting/cloudflare-workers.md) | `tech:cloudflare-workers` | `cloud_service` | `rolling` | `Apache-2.0` | active (verified) | Globally distributed V8 isolate serverless compute platform running TypeScript, JavaScript, Python, and WebAssembly across Cloudflare's edge network. |
 | [Supabase](./cloud-hosting/supabase.md) | `tech:supabase` | `cloud_service` | `2.x` | `Apache-2.0` | active (verified) | Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object storage, realtime, and Deno edge functions. |
+| [Vercel](./cloud-hosting/vercel.md) | `tech:vercel` | `cloud_service` | `58.4.4` | `Apache-2.0` | active (verified) | Frontend cloud hosting platform with Git-connected deployments, preview URLs per commit, edge network delivery, and the Vercel CLI and build system for Next.js and static sites. |
 
 ## Containers & Orchestration (`containers-orchestration/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [containerd](./containers-orchestration/containerd.md) | `tech:containerd` | `developer_tool` | `2.4.3` | `Apache-2.0` | active (verified) | CNCF-graduated container runtime daemon providing image management, container lifecycle, and OCI runtime integration used under Docker, Kubernetes, and nerdctl. |
 | [Docker Engine (Moby)](./containers-orchestration/docker.md) | `tech:docker` | `developer_tool` | `29.10.1` | `Apache-2.0` | active (verified) | Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment. |
 | [Kubernetes](./containers-orchestration/kubernetes.md) | `tech:kubernetes` | `developer_tool` | `1.37.2` | `Apache-2.0` | active (verified) | Open-source container orchestration platform for declarative workload scheduling, service discovery, rolling deployments, autoscaling, and multi-node resilience. |
+| [Podman](./containers-orchestration/podman.md) | `tech:podman` | `developer_tool` | `6.2.1` | `Apache-2.0` | active (verified) | Podman is a daemonless, rootless-capable OCI container engine for managing containers, pods, images, and Kubernetes-style workloads on Linux. |
 
 ## IaC & GitOps Provisioning (`iac-provisioning/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Ansible](./iac-provisioning/ansible.md) | `tech:ansible` | `developer_tool` | `2.22.1` | `GPL-3.0` | active (verified) | Agentless infrastructure configuration-management and provisioning tool (Python) that applies declarative YAML playbooks over SSH/WinRM to servers, networks, and cloud resources. |
 | [OpenTofu](./iac-provisioning/opentofu.md) | `tech:opentofu` | `developer_tool` | `1.13.11` | `MPL-2.0` | active (verified) | Linux Foundation open-source Infrastructure as Code CLI forked from Terraform with HCL compatibility, native state encryption, and community provider registry. |
+| [Pulumi](./iac-provisioning/pulumi.md) | `tech:pulumi` | `developer_tool` | `3.280.0` | `Apache-2.0` | active (verified) | Infrastructure as Code platform for provisioning cloud resources written in TypeScript, Python, Go, or C# programs instead of HCL. |
+| [Terraform](./iac-provisioning/terraform.md) | `tech:terraform` | `developer_tool` | `1.17.3` | `BUSL-1.1` | active (verified) | HashiCorp declarative Infrastructure as Code CLI for provisioning cloud and on-prem resources with HCL, providers, and remote state. |
 
 ## CI/CD & Release Automation (`ci-cd/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Buildkite Agent](./ci-cd/buildkite-agent.md) | `tech:buildkite-agent` | `developer_tool` | `4.19.0` | `MIT` | active (verified) | MIT-licensed lightweight CI runner agent that executes Buildkite pipelines on your own machines or cloud instances via a single static binary. |
 | [GitHub Actions](./ci-cd/github-actions.md) | `tech:github-actions` | `cloud_service` | `rolling` | `MIT` | active (verified) | Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners. |
+| [Jenkins](./ci-cd/jenkins.md) | `tech:jenkins` | `developer_tool` | `2.594` | `MIT` | active (verified) | Self-hosted open-source CI/CD automation server (Java) built around executors, nodes, and declarative/scripted Pipelines defined in Jenkinsfiles. |
+| [Woodpecker CI](./ci-cd/woodpecker-ci.md) | `tech:woodpecker-ci` | `cloud_service` | `3.21.0` | `Apache-2.0` | active (verified) | Apache-2.0 open-source CI/CD server with lightweight agents, YAML pipelines in-repo, and pluggable forges (GitHub, GitLab, Gitea) for self-hosted automation. |
 
 ## Observability & Telemetry (`observability-telemetry/`)
 
@@ -47,6 +56,8 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Caddy](./networking-edge/caddy.md) | `tech:caddy` | `developer_tool` | `2.11.9` | `Apache-2.0` | active (verified) | Memory-safe Go web server and reverse proxy with automatic HTTPS via ACME, HTTP/3 support, concise Caddyfile syntax, and zero-downtime JSON admin API. |
+| [Envoy](./networking-edge/envoy.md) | `tech:envoy` | `developer_tool` | `1.40.2` | `Apache-2.0` | active (verified) | CNCF cloud-native L3/L4 and L7 proxy and API gateway written in C++ with xDS control-plane APIs, used as edge proxy, ingress, and service-mesh data plane. |
+| [NGINX](./networking-edge/nginx.md) | `tech:nginx` | `developer_tool` | `1.31.11` | `BSD-2-Clause` | active (verified) | High-performance HTTP server, reverse proxy, and load balancer (BSD-2-Clause) known for its event-driven architecture, upstream routing, and TLS termination. |
 | [Traefik Proxy](./networking-edge/traefik.md) | `tech:traefik` | `developer_tool` | `3.8.0` | `MIT` | active (verified) | Cloud-native Go reverse proxy, ingress controller, and edge router with dynamic Docker/Kubernetes service discovery, automatic ACME TLS, and HTTP/3. |
 
 ## Secrets & Feature Flags (`secrets-config/`)
@@ -55,4 +66,6 @@ Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secre
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [HashiCorp Vault](./secrets-config/hashicorp-vault.md) | `tech:hashicorp-vault` | `developer_tool` | `2.2.2` | `BSL-1.1` | active (verified) | Enterprise secrets management, dynamic database credentials, encryption-as-a-service (Transit), and PKI engine with multi-cloud IAM integration. |
 | [Infisical](./secrets-config/infisical.md) | `tech:infisical` | `developer_tool` | `0.167.18` | `MIT` | active (verified) | Open-source secrets management, internal PKI, and KMS platform that syncs encrypted environment variables across local dev, CI/CD, Kubernetes, and cloud providers. |
+| [OpenBao](./secrets-config/openbao.md) | `tech:openbao` | `developer_tool` | `2.7.3` | `MPL-2.0` | active (verified) | Linux Foundation community fork of HashiCorp Vault (MPL-2.0) for secrets management, dynamic credentials, PKI, and encryption as a service, with Vault-compatible CLI/API. |
+| [SOPS](./secrets-config/sops.md) | `tech:sops` | `developer_tool` | `3.13.3` | `MPL-2.0` | active (verified) | CLI for encrypting secret files (YAML/JSON/ENV/INI/XML and binary) with KMS, age, GCP/Azure KMS and other backends, preserving file structure so secrets can live in Git. |
 

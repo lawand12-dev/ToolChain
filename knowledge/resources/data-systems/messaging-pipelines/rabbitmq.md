@@ -8,7 +8,7 @@ aliases: ["rabbitmq-server"]
 summary: "Mature multi-protocol message broker (AMQP 0-9-1, AMQP 1.0, MQTT, STOMP, Stream) with quorum queues and exchange-based routing."
 primary_category: "data-systems"
 subcategory: "messaging-pipelines"
-tags: ["open-source", "messaging", "amqp", "queue", "erlang", "clustering"]
+tags: ["open-source", "messaging", "distributed-systems"]
 maintainer:
   name: "VMware / Broadcom RabbitMQ team"
   type: "company"

@@ -26,6 +26,7 @@ external_ids:
   purl: "pkg:pypi/pydantic-ai"
   github_repo: "pydantic/pydantic-ai"
   pypi_package: "pydantic-ai"
+  context7_id: "/pydantic/pydantic-ai"
 links:
   official_site: "https://ai.pydantic.dev"
   documentation: null

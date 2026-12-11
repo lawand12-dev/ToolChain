@@ -14,7 +14,6 @@ subcategory: agent-frameworks
 tags:
 - coding-agent
 - cli-first
-- agentic-coding
 - open-source
 - terminal
 maintainer:

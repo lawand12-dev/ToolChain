@@ -13,10 +13,7 @@ primary_category: data-systems
 subcategory: nosql-databases
 tags:
 - nosql
-- document-database
-- mongodb
-- sharding
-- replication
+- distributed-systems
 - sspl
 - self-hosted
 maintainer:

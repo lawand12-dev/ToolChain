@@ -8,7 +8,7 @@ aliases: ["crewai", "CrewAI framework"]
 summary: "Python multi-agent framework by CrewAI Inc. for orchestrating role-playing autonomous agents as crews and flows with tool calling and task delegation."
 primary_category: "agent-ecosystem"
 subcategory: "agent-frameworks"
-tags: ["open-source", "python", "multi-agent", "llm-orchestration", "ai-agents", "cli-first"]
+tags: ["open-source", "python", "multi-agent", "agent-framework", "cli-first"]
 maintainer:
   name: "CrewAI Inc."
   type: "company"
@@ -16,6 +16,8 @@ maintainer:
 external_ids:
   github_repo: "crewAIInc/crewAI"
   purl: "pkg:pypi/crewai"
+  pypi_package: "crewai"
+  context7_id: "/crewaiinc/crewai"
 links:
   official_site: "https://crewai.com"
   documentation: "https://docs.crewai.com/"

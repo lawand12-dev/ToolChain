@@ -23,6 +23,7 @@ external_ids:
   github_repo: huggingface/peft
   pypi_package: peft
   purl: pkg:pypi/peft@0.22.0
+  context7_id: /huggingface/peft
 links:
   official_site: https://huggingface.co/docs/peft
   documentation: https://huggingface.co/docs/peft/quicktour

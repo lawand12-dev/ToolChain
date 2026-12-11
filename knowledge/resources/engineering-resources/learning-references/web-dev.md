@@ -8,7 +8,7 @@ aliases: ["webdev", "Chrome web.dev"]
 summary: "Google Chrome team's learning site for web performance, Core Web Vitals, accessibility, PWA, and modern platform best practices."
 primary_category: "engineering-resources"
 subcategory: "learning-references"
-tags: ["reference", "documentation", "performance", "web-vitals", "accessibility", "pwa"]
+tags: ["reference", "documentation", "performance", "accessibility", "mobile"]
 maintainer:
   name: "Google Chrome team"
   type: "company"

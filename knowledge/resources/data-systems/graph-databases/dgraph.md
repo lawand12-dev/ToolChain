@@ -8,7 +8,7 @@ aliases: ["dgraph", "Dgraph GraphQL Database"]
 summary: "Dgraph is a distributed, horizontally scalable graph database with a native GraphQL API layer, DQL queries, ACID transactions, and real-time analytics."
 primary_category: "data-systems"
 subcategory: "graph-databases"
-tags: ["open-source", "graph-database", "distributed", "graphql", "acid", "self-hosted", "dql"]
+tags: ["open-source", "graph-database", "distributed-systems", "graphql", "acid", "self-hosted"]
 maintainer:
   name: "Hypermode / Dgraph Community"
   type: "company"

@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:npm/vitepress"
   github_repo: "vuejs/vitepress"
+  npm_package: "vitepress"
 links:
   official_site: "https://vitepress.dev"
   documentation: "https://vitepress.dev/guide/getting-started"

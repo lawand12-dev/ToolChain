@@ -26,6 +26,7 @@ external_ids:
   purl: "pkg:npm/react"
   github_repo: "facebook/react"
   wikidata_qid: "Q19399674"
+  context7_id: "/facebook/react"
 links:
   official_site: "https://react.dev"
   documentation: "https://react.dev/reference/react"

@@ -13,7 +13,6 @@ tags:
 - open-source
 - rag
 - llm
-- document-parsing
 - hybrid-search
 - self-hosted
 maintainer:
@@ -24,7 +23,7 @@ external_ids:
   github_repo: infiniflow/ragflow
 links:
   official_site: https://ragflow.io
-  documentation: https://ragflow.io
+  documentation: https://ragflow.io/docs/dev/
   repository: https://github.com/infiniflow/ragflow
   changelog: https://github.com/infiniflow/ragflow/releases
 license:

@@ -16,8 +16,9 @@ maintainer:
 external_ids:
   purl: "pkg:npm/create-next-app"
   github_repo: "vercel/next.js"
+  npm_package: "create-next-app"
 links:
-  official_site: "https://nextjs.org/docs/app/api-reference/cli/create-next-app"
+  official_site: "https://nextjs.org/"
   documentation: "https://nextjs.org/docs/app/api-reference/cli/create-next-app"
   repository: "https://github.com/vercel/next.js"
   changelog: "https://github.com/vercel/next.js/releases"

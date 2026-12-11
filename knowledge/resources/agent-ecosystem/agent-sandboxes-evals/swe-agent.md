@@ -8,7 +8,7 @@ aliases: ["SWE-agent framework", "sweagent"]
 summary: "MIT-licensed open-source framework for running autonomous software-engineering agents on benchmark tasks, with configurable agent-computer interfaces and containerized evaluation."
 primary_category: "agent-ecosystem"
 subcategory: "agent-sandboxes-evals"
-tags: ["open-source", "benchmark", "autonomous-agent", "evaluation", "python", "containers"]
+tags: ["open-source", "benchmark", "coding-agent", "evaluation", "python", "containers"]
 maintainer:
   name: "SWE-agent Contributors (Princeton NLP et al.)"
   type: "community"
@@ -17,8 +17,8 @@ external_ids:
   github_repo: "SWE-agent/SWE-agent"
   purl: "pkg:pypi/sweagent"
 links:
-  official_site: "https://github.com/SWE-agent/SWE-agent"
-  documentation: "https://github.com/SWE-agent/SWE-agent"
+  official_site: "https://swe-agent.com/latest/"
+  documentation: null
   repository: "https://github.com/SWE-agent/SWE-agent"
   changelog: "https://github.com/SWE-agent/SWE-agent/releases"
   security_advisories: "https://github.com/SWE-agent/SWE-agent/security/advisories"

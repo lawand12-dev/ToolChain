@@ -12,8 +12,7 @@ primary_category: quality-security
 subcategory: static-analysis-typing
 tags:
 - open-source
-- type-checker
-- static-analysis
+- typed
 - python
 - lsp
 - cli-first
@@ -27,7 +26,7 @@ external_ids:
   github_repo: microsoft/pyright
 links:
   official_site: https://microsoft.github.io/pyright/
-  documentation: https://microsoft.github.io/pyright/#/getting-started
+  documentation: null
   repository: https://github.com/microsoft/pyright
   changelog: https://github.com/microsoft/pyright/releases
   security_advisories: https://github.com/microsoft/pyright/security/advisories

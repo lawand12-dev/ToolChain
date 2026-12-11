@@ -8,7 +8,7 @@ aliases: ["@docusaurus/core"]
 summary: "React-based static documentation site generator by Meta with MDX content, docs versioning, i18n, and a plugin/theme ecosystem."
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
-tags: ["open-source", "documentation", "static-site", "react", "mdx", "typescript"]
+tags: ["open-source", "documentation", "static-site", "react", "markdown", "typescript"]
 maintainer:
   name: "Meta"
   type: "company"
@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:npm/%40docusaurus/core"
   github_repo: "meta/docusaurus"
+  npm_package: "@docusaurus/core"
 links:
   official_site: "https://docusaurus.io"
   documentation: "https://docusaurus.io/docs"

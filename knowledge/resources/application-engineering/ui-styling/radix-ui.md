@@ -8,7 +8,7 @@ aliases: ["radix-ui/primitives", "@radix-ui/react-*"]
 summary: "Headless, accessible React primitive components (@radix-ui/react-*) providing behaviour and ARIA patterns without preset styling."
 primary_category: "application-engineering"
 subcategory: "ui-styling"
-tags: ["open-source", "react", "accessibility", "components", "headless", "typescript"]
+tags: ["open-source", "react", "accessibility", "components", "typescript"]
 maintainer:
   name: "Radix UI (WorkOS)"
   type: "company"
@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:npm/%40radix-ui/react-dialog"
   github_repo: "radix-ui/primitives"
+  npm_package: "@radix-ui/react-dialog"
 links:
   official_site: "https://www.radix-ui.com"
   documentation: "https://www.radix-ui.com/primitives/docs/overview/introduction"

@@ -15,8 +15,6 @@ tags:
 - javascript
 - frontend
 - components
-- spa
-- google
 maintainer:
   name: Google
   type: company
@@ -25,6 +23,7 @@ external_ids:
   npm_package: '@angular/core'
   purl: pkg:npm/%40angular/core
   github_repo: angular/angular
+  context7_id: /angular/angular
 links:
   official_site: https://angular.dev
   documentation: https://angular.dev/tutorials

@@ -15,9 +15,8 @@ tags:
 - rag
 - llm
 - python
-- pipelines
-- agents
-- retrieval
+- workflows
+- agent-framework
 maintainer:
   name: deepset
   type: company
@@ -26,6 +25,7 @@ external_ids:
   pypi_package: haystack-ai
   purl: pkg:pypi/haystack-ai
   github_repo: deepset-ai/haystack
+  context7_id: /deepset-ai/haystack
 links:
   official_site: https://haystack.deepset.ai
   documentation: https://docs.haystack.deepset.ai

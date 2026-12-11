@@ -8,7 +8,7 @@ aliases: ["Phoenix", "arize-phoenix"]
 summary: "Elastic-licensed open-source AI observability and evaluation platform for tracing LLM and agent runs, with OpenTelemetry/OpenInference instrumentation, datasets, and embedding drift analysis."
 primary_category: "ai-ml"
 subcategory: "ai-evaluation-observability"
-tags: ["open-source", "observability", "evaluation", "tracing", "python", "typescript"]
+tags: ["open-source", "observability", "evaluation", "python", "typescript"]
 maintainer:
   name: "Arize AI"
   type: "company"
@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "Arize-ai/phoenix"
   purl: "pkg:pypi/arize-phoenix"
+  pypi_package: "arize-phoenix"
 links:
   official_site: "https://arize.com/phoenix"
   documentation: "https://arize.com/docs/phoenix"

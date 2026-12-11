@@ -12,9 +12,8 @@ subcategory: orms-query-builders
 tags:
 - open-source
 - sql
-- query-builder
+- orm
 - typescript
-- database-client
 maintainer:
   name: Kysely Community
   type: community
@@ -23,6 +22,7 @@ external_ids:
   npm_package: kysely
   purl: pkg:npm/kysely
   github_repo: kysely-org/kysely
+  context7_id: /kysely-org/kysely
 links:
   official_site: https://kysely.dev
   documentation: https://kysely.dev/docs/getting-started

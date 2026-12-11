@@ -13,7 +13,6 @@ subcategory: agent-skills
 tags:
 - agent-skill
 - agentskills-io
-- vercel
 - react
 - nextjs
 maintainer:
@@ -24,7 +23,7 @@ external_ids:
   github_repo: vercel-labs/agent-skills
 links:
   official_site: https://skills.sh/vercel-labs/agent-skills
-  documentation: https://github.com/vercel-labs/agent-skills
+  documentation: https://github.com/vercel-labs/agent-skills/blob/main/README.md
   repository: https://github.com/vercel-labs/agent-skills
   changelog: https://github.com/vercel-labs/agent-skills/releases
   security_advisories: null

@@ -8,7 +8,7 @@ aliases: ["sigstore-cosign"]
 summary: "Sigstore CLI for signing and verifying container images and artifacts with keyless OIDC identity, transparency logs, and SBOM attestations."
 primary_category: "quality-security"
 subcategory: "supply-chain-security"
-tags: ["open-source", "security", "containers", "signing", "sbom", "sigstore", "cli-first"]
+tags: ["open-source", "security", "containers", "vulnerability-scanning", "cli-first"]
 maintainer:
   name: "Sigstore project (Linux Foundation)"
   type: "foundation"

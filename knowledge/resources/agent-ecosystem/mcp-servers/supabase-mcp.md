@@ -12,8 +12,8 @@ primary_category: agent-ecosystem
 subcategory: mcp-servers
 tags:
 - mcp
-- postgres
-- database
+- postgresql
+- sql
 - open-source
 - typescript
 maintainer:

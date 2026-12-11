@@ -12,11 +12,9 @@ primary_category: infrastructure-ops
 subcategory: networking-edge
 tags:
 - open-source
-- proxy
-- api-gateway
-- service-mesh
-- edge
-- cloud-native
+- reverse-proxy
+- edge-compatible
+- kubernetes
 - observability
 maintainer:
   name: Cloud Native Computing Foundation

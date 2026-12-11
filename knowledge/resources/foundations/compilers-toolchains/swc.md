@@ -8,7 +8,7 @@ aliases: ["swc", "@swc/core"]
 summary: "SWC is a Rust-based superfast JavaScript/TypeScript compiler and transpiler platform used for transpilation, minification, and bundling-adjacent transforms."
 primary_category: "foundations"
 subcategory: "compilers-toolchains"
-tags: ["open-source", "rust", "javascript", "typescript", "transpiler", "compiler", "minification"]
+tags: ["open-source", "rust", "javascript", "typescript", "compiler", "bundler"]
 maintainer:
   name: "SWC Project"
   type: "community"
@@ -16,6 +16,8 @@ maintainer:
 external_ids:
   github_repo: "swc-project/swc"
   purl: "pkg:npm/%40swc/core"
+  npm_package: "@swc/core"
+  crates_crate: "swc"
 links:
   official_site: "https://swc.rs"
   documentation: "https://swc.rs/docs/installation"

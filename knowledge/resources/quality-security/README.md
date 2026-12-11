@@ -11,19 +11,25 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Jest](./testing-frameworks/jest.md) | `tech:jest` | `developer_tool` | `30.5.2` | `MIT` | active (verified) | OpenJS Foundation JavaScript and TypeScript testing framework with isolated test sandboxes, built-in mocking, snapshot testing, and coverage reporting. |
+| [JUnit Jupiter](./testing-frameworks/junit.md) | `tech:junit` | `developer_tool` | `6.1.3` | `EPL-2.0` | active (verified) | JVM test programming model on the JUnit Platform with annotations, assertions, parameterized tests, and extensions for Java and Kotlin. |
+| [Mocha](./testing-frameworks/mocha.md) | `tech:mocha` | `developer_tool` | `12.0.3` | `MIT` | active (verified) | Flexible JavaScript test framework for Node.js and browsers with suites, hooks, async support, and bring-your-own assertion libraries. |
+| [Pytest](./testing-frameworks/pytest.md) | `tech:pytest` | `developer_tool` | `9.2.0` | `MIT` | active (verified) | Python's dominant test framework: assertion rewriting, fixture system with dependency injection, rich plugin ecosystem (asyncio, cov, xdist), and parametrized tests over plain functions. |
 | [Vitest](./testing-frameworks/vitest.md) | `tech:vitest` | `developer_tool` | `5.1.2` | `MIT` | active (verified) | Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API. |
 
 ## Browser, E2E & Load Testing (`browser-e2e-testing/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Cypress](./browser-e2e-testing/cypress.md) | `tech:cypress` | `framework` | `16.5.1` | `MIT` | active (verified) | MIT-licensed JavaScript end-to-end testing framework that runs tests in a real browser with automatic waiting, time-travel debugging, and component testing. |
 | [Playwright](./browser-e2e-testing/playwright.md) | `tech:playwright` | `framework` | `1.65.1` | `Apache-2.0` | active (verified) | Cross-browser end-to-end testing and browser automation framework by Microsoft supporting Chromium, Firefox, and WebKit with auto-waiting and Trace Viewer. |
+| [Puppeteer](./browser-e2e-testing/puppeteer.md) | `tech:puppeteer` | `framework` | `26.1.0` | `Apache-2.0` | active (verified) | Apache-2.0 Node.js library by Google controlling headless Chrome/Chromium over the DevTools Protocol for browser automation, testing, screenshots, and scraping. |
 
 ## Linting & Formatting (`linting-formatting/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Biome](./linting-formatting/biome.md) | `tech:biome` | `developer_tool` | `2.6.9` | `MIT OR Apache-2.0` | active (verified) | Fast Rust-based formatter and linter for JavaScript, TypeScript, JSX, JSON, and CSS replacing Prettier and ESLint in one binary. |
+| [Prettier](./linting-formatting/prettier.md) | `tech:prettier` | `developer_tool` | `3.10.2` | `MIT` | active (verified) | Prettier is an opinionated code formatter for JavaScript, TypeScript, JSON, CSS, HTML, Markdown, and YAML that enforces a consistent style automatically. |
 | [Ruff](./linting-formatting/ruff.md) | `tech:ruff` | `developer_tool` | `0.17.3` | `MIT` | active (verified) | Extremely fast Rust-implemented Python linter and code formatter replacing Flake8, Black, isort, pyupgrade, and dozens of plugins in a single binary. |
 
 ## Static Analysis & Typing (`static-analysis-typing/`)
@@ -31,6 +37,7 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [mypy](./static-analysis-typing/mypy.md) | `tech:mypy` | `developer_tool` | `2.4.1` | `MIT` | active (verified) | Reference static type checker for Python implementing PEP 484+ gradual typing, strict mode checks, and plugin hooks for Pydantic and SQLAlchemy. |
+| [Pyright](./static-analysis-typing/pyright.md) | `tech:pyright` | `developer_tool` | `1.1.414` | `MIT` | active (verified) | Microsoft's fast static type checker for Python (written in TypeScript) with full language-server support, used by VS Code Pylance's open core and runnable as a CLI in CI. |
 | [Semgrep](./static-analysis-typing/semgrep.md) | `tech:semgrep` | `developer_tool` | `1.187.0` | `LGPL-2.1-only` | active (verified) | Fast polyglot static analysis (SAST) engine supporting lightweight YAML code-pattern rules across 30+ languages for security bug hunting and CI guardrails. |
 
 ## AppSec & Vulnerability Scanning (`appsec-scanning/`)
@@ -38,11 +45,14 @@ Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and s
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Gitleaks](./appsec-scanning/gitleaks.md) | `tech:gitleaks` | `developer_tool` | `8.30.1` | `MIT` | active (verified) | Fast MIT-licensed secret scanner written in Go for detecting API keys, tokens, and private keys in staged commits, directories, and full Git history. |
+| [OWASP ZAP](./appsec-scanning/owasp-zap.md) | `tech:owasp-zap` | `developer_tool` | `2.17.1` | `Apache-2.0` | active (verified) | OWASP ZAP is a free, open-source web application security scanner (DAST) for finding vulnerabilities in running web apps via proxy, spidering, and active scans. |
 | [Trivy](./appsec-scanning/trivy.md) | `tech:trivy` | `developer_tool` | `0.77.0` | `Apache-2.0` | active (verified) | All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation. |
 
 ## Supply-Chain Security (`supply-chain-security/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [cosign](./supply-chain-security/cosign.md) | `tech:cosign` | `developer_tool` | `3.1.6` | `Apache-2.0` | active (verified) | Sigstore CLI for signing and verifying container images and artifacts with keyless OIDC identity, transparency logs, and SBOM attestations. |
 | [OSV-Scanner](./supply-chain-security/osv-scanner.md) | `tech:osv-scanner` | `developer_tool` | `2.6.0` | `Apache-2.0` | active (verified) | Google's open-source vulnerability scanner matching lockfiles, SBOMs, Git commits, and container images against the distributed OSV.dev advisory database. |
+| [Snyk CLI](./supply-chain-security/snyk-cli.md) | `tech:snyk-cli` | `developer_tool` | `1.1309.1` | `Apache-2.0` | active (verified) | Commercial developer security CLI (open-source client) scanning code, dependencies, containers, and IaC across Snyk's vulnerability intelligence. |
 

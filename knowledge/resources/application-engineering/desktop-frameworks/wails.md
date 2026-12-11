@@ -8,7 +8,7 @@ aliases: ["wails", "Wails v3"]
 summary: "Wails is an open-source framework for building desktop applications using Go for the backend and web technologies (HTML/CSS/JS) for the frontend."
 primary_category: "application-engineering"
 subcategory: "desktop-frameworks"
-tags: ["open-source", "go", "desktop", "webview", "cross-platform", "frontend"]
+tags: ["open-source", "go", "desktop", "cross-platform", "frontend"]
 maintainer:
   name: "Wails Project"
   type: "community"
@@ -18,7 +18,7 @@ external_ids:
   purl: "pkg:github/wailsapp/wails"
 links:
   official_site: "https://wails.io"
-  documentation: "https://wails.io"
+  documentation: "https://wails.io/quick-start/installation/"
   repository: "https://github.com/wailsapp/wails"
   changelog: "https://github.com/wailsapp/wails/releases"
   security_advisories: "https://github.com/wailsapp/wails/security/advisories"

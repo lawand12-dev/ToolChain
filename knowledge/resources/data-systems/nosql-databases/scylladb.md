@@ -12,10 +12,7 @@ subcategory: nosql-databases
 tags:
 - source-available
 - nosql
-- wide-column
-- distributed
-- cassandra-compatible
-- high-performance
+- distributed-systems
 maintainer:
   name: ScyllaDB
   type: company

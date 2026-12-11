@@ -13,10 +13,8 @@ subcategory: backend-frameworks
 tags:
 - open-source
 - java
-- jvm
 - http-framework
 - api-first
-- enterprise
 maintainer:
   name: Spring Projects (Broadcom)
   type: company
@@ -24,6 +22,7 @@ maintainer:
 external_ids:
   purl: pkg:maven/org.springframework.boot/spring-boot-starter-parent
   github_repo: spring-projects/spring-boot
+  context7_id: /spring-projects/spring-boot
 links:
   official_site: https://spring.io/projects/spring-boot
   documentation: https://spring.io/guides/gs/spring-boot/

@@ -14,9 +14,8 @@ tags:
 - open-source
 - testing
 - python
-- fixtures
 - cli-first
-- ci
+- ci-cd
 maintainer:
   name: pytest-dev
   type: community
@@ -25,6 +24,7 @@ external_ids:
   pypi_package: pytest
   purl: pkg:pypi/pytest
   github_repo: pytest-dev/pytest
+  context7_id: /pytest-dev/pytest
 links:
   official_site: https://pytest.org
   documentation: https://docs.pytest.org/en/stable/

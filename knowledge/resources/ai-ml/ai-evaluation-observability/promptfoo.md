@@ -8,13 +8,14 @@ aliases: ["promptfoo eval", "promptfoo redteam"]
 summary: "MIT-licensed CLI and library for evaluating and red-teaming LLM applications with declarative YAML test suites, assertions, LLM-as-judge graders, and vulnerability scans."
 primary_category: "ai-ml"
 subcategory: "ai-evaluation-observability"
-tags: ["open-source", "evaluation", "red-teaming", "cli-first", "typescript", "security"]
+tags: ["open-source", "evaluation", "security", "cli-first", "typescript"]
 maintainer:
   name: "Promptfoo, Inc."
   type: "company"
   url: "https://www.promptfoo.dev"
 external_ids:
   github_repo: "promptfoo/promptfoo"
+  context7_id: "/promptfoo/promptfoo"
 links:
   official_site: "https://www.promptfoo.dev"
   documentation: "https://www.promptfoo.dev/docs/intro"

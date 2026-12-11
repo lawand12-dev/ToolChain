@@ -12,12 +12,10 @@ primary_category: data-systems
 subcategory: search-engines
 tags:
 - open-source
-- search
-- full-text
+- full-text-search
 - analytics
 - vector-search
-- distributed
-- lucene
+- distributed-systems
 maintainer:
   name: OpenSearch Software Foundation
   type: foundation

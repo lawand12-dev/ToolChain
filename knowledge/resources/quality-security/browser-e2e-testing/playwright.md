@@ -17,6 +17,7 @@ external_ids:
   npm_package: "@playwright/test"
   purl: "pkg:npm/%40playwright/test"
   github_repo: "microsoft/playwright"
+  context7_id: "/microsoft/playwright"
 links:
   official_site: "https://playwright.dev"
   documentation: "https://playwright.dev/docs/intro"

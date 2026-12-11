@@ -8,7 +8,7 @@ aliases: ["llama-cpp", "llama.cpp"]
 summary: "llama.cpp is a lightweight C/C++ LLM inference engine running GGUF-quantized models locally on CPU, Apple Silicon, and GPUs via multiple backends."
 primary_category: "ai-ml"
 subcategory: "inference-engines"
-tags: ["open-source", "cpp", "llm-inference", "gguf", "local-ai", "quantization", "cpu-gpu"]
+tags: ["open-source", "systems-programming", "local-inference", "quantization"]
 maintainer:
   name: "llama.cpp Contributors (ggml-org)"
   type: "community"
@@ -17,8 +17,8 @@ external_ids:
   github_repo: "ggml-org/llama.cpp"
   purl: "pkg:github/ggml-org/llama.cpp"
 links:
-  official_site: "https://github.com/ggml-org/llama.cpp"
-  documentation: "https://github.com/ggml-org/llama.cpp"
+  official_site: null
+  documentation: null
   repository: "https://github.com/ggml-org/llama.cpp"
   changelog: "https://github.com/ggml-org/llama.cpp/releases"
   security_advisories: "https://github.com/ggml-org/llama.cpp/security/advisories"

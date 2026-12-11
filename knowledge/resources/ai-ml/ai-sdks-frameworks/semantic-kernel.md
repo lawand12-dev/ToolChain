@@ -13,9 +13,7 @@ tags:
 - open-source
 - llm-sdk
 - python
-- agents
-- semantic-kernel
-- microsoft
+- agent-framework
 maintainer:
   name: Microsoft
   type: company
@@ -24,9 +22,10 @@ external_ids:
   pypi_package: semantic-kernel
   purl: pkg:pypi/semantic-kernel
   github_repo: microsoft/semantic-kernel
+  context7_id: /microsoft/semantic-kernel
 links:
-  official_site: https://microsoft.github.io/semantic-kernel
-  documentation: https://microsoft.github.io/semantic-kernel
+  official_site: https://learn.microsoft.com/en-us/semantic-kernel/
+  documentation: https://learn.microsoft.com/en-us/semantic-kernel/overview/
   repository: https://github.com/microsoft/semantic-kernel
   changelog: https://github.com/microsoft/semantic-kernel/releases
 license:

@@ -8,7 +8,7 @@ aliases: ["k8s-examples", "kubernetes/examples"]
 summary: "Official Kubernetes community repository of example manifests for pods, deployments, services, guestbook, and controllers."
 primary_category: "engineering-resources"
 subcategory: "reference-implementations"
-tags: ["open-source", "reference", "kubernetes", "containers", "yaml", "devops"]
+tags: ["open-source", "reference", "kubernetes", "containers", "yaml", "ci-cd"]
 maintainer:
   name: "Kubernetes contributors"
   type: "community"
@@ -16,7 +16,7 @@ maintainer:
 external_ids:
   github_repo: "kubernetes/examples"
 links:
-  official_site: "https://kubernetes.io/docs/concepts/"
+  official_site: "https://kubernetes.io/"
   documentation: "https://kubernetes.io/docs/concepts/"
   repository: "https://github.com/kubernetes/examples"
   changelog: null

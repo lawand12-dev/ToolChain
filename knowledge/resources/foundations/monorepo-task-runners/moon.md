@@ -13,11 +13,9 @@ subcategory: monorepo-task-runners
 tags:
 - open-source
 - monorepo
-- task-runner
 - caching
 - rust
 - cli-first
-- polyglot
 maintainer:
   name: moonrepo
   type: community

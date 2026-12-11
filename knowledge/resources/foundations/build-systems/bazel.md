@@ -8,7 +8,7 @@ aliases: ["bazelbuild", "Bazel build system"]
 summary: "Apache-2.0 reproducible build system from Google that builds and tests multi-language monorepos using hermetic, cached, content-addressed actions."
 primary_category: "foundations"
 subcategory: "build-systems"
-tags: ["open-source", "build-system", "monorepo", "caching", "cli-first", "hermetic"]
+tags: ["open-source", "monorepo", "caching", "cli-first"]
 maintainer:
   name: "Google (Bazel Contributors)"
   type: "company"

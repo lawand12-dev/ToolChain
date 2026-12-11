@@ -12,9 +12,7 @@ primary_category: agent-ecosystem
 subcategory: mcp-servers
 tags:
 - mcp
-- issue-tracking
-- project-management
-- remote
+- workflows
 maintainer:
   name: Linear
   type: company

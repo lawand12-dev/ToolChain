@@ -26,6 +26,7 @@ external_ids:
   npm_package: vitest
   purl: pkg:npm/vitest
   github_repo: vitest-dev/vitest
+  context7_id: /vitest-dev/vitest
 links:
   official_site: https://vitest.dev
   documentation: https://vitest.dev/guide/

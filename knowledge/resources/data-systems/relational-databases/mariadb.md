@@ -13,8 +13,7 @@ subcategory: relational-databases
 tags:
 - open-source
 - sql
-- relational
-- mysql-compatible
+- mysql
 - gpl
 - self-hosted
 maintainer:

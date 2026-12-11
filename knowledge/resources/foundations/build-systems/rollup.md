@@ -8,7 +8,7 @@ aliases: ["rollup.js", "@rollup/plugin-node-resolve"]
 summary: "MIT-licensed JavaScript module bundler that compiles ES modules into a single output with tree-shaking, powering libraries and Vite's production builds."
 primary_category: "foundations"
 subcategory: "build-systems"
-tags: ["open-source", "bundler", "javascript", "typescript", "tree-shaking", "cli-first"]
+tags: ["open-source", "bundler", "javascript", "typescript", "cli-first"]
 maintainer:
   name: "Rollup Contributors (JS Foundation)"
   type: "community"
@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:npm/rollup"
   github_repo: "rollup/rollup"
+  npm_package: "rollup"
 links:
   official_site: "https://rollupjs.org"
   documentation: "https://rollupjs.org/configuration-options/"

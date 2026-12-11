@@ -8,7 +8,7 @@ aliases: ["svelte", "svelte@5"]
 summary: "Svelte is a compiler-based web framework that turns components into efficient vanilla JavaScript with runes-based reactivity and no large runtime."
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
-tags: ["open-source", "javascript", "typescript", "frontend", "compiler", "reactivity", "ui-components"]
+tags: ["open-source", "javascript", "typescript", "frontend", "compiler", "state-management", "components"]
 maintainer:
   name: "Svelte Team"
   type: "community"
@@ -16,6 +16,8 @@ maintainer:
 external_ids:
   github_repo: "sveltejs/svelte"
   purl: "pkg:npm/svelte"
+  npm_package: "svelte"
+  context7_id: "/sveltejs/svelte"
 links:
   official_site: "https://svelte.dev"
   documentation: "https://svelte.dev/docs"

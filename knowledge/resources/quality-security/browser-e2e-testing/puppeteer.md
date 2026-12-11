@@ -8,7 +8,7 @@ aliases: ["puppeteer-core", "Chrome DevTools Protocol automation"]
 summary: "Apache-2.0 Node.js library by Google controlling headless Chrome/Chromium over the DevTools Protocol for browser automation, testing, screenshots, and scraping."
 primary_category: "quality-security"
 subcategory: "browser-e2e-testing"
-tags: ["open-source", "browser-automation", "testing", "javascript", "typescript", "scraping", "cli-first"]
+tags: ["open-source", "browser-automation", "testing", "javascript", "typescript", "cli-first"]
 maintainer:
   name: "Google (Puppeteer Contributors)"
   type: "company"
@@ -16,9 +16,10 @@ maintainer:
 external_ids:
   purl: "pkg:npm/puppeteer"
   github_repo: "puppeteer/puppeteer"
+  npm_package: "puppeteer"
 links:
   official_site: "https://pptr.dev"
-  documentation: "https://pptr.dev"
+  documentation: "https://pptr.dev/api"
   repository: "https://github.com/puppeteer/puppeteer"
   changelog: "https://github.com/puppeteer/puppeteer/releases"
   security_advisories: "https://github.com/puppeteer/puppeteer/security/advisories"

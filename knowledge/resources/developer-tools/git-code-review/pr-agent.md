@@ -8,7 +8,7 @@ aliases: ["pr-agent", "The PR Agent"]
 summary: "PR-Agent is an open-source AI code-review agent that reviews pull requests, describes changelists, suggests improvements, and answers questions in GitHub and GitLab."
 primary_category: "developer-tools"
 subcategory: "git-code-review"
-tags: ["open-source", "code-review", "ai-agent", "github", "gitlab", "cli-first", "ci-integration"]
+tags: ["open-source", "code-review", "coding-agent", "cli-first", "ci-cd"]
 maintainer:
   name: "The PR-Agent Community (formerly Qodo)"
   type: "community"
@@ -16,9 +16,10 @@ maintainer:
 external_ids:
   github_repo: "The-PR-Agent/pr-agent"
   purl: "pkg:pypi/pr-agent"
+  pypi_package: "pr-agent"
 links:
   official_site: "https://www.pr-agent.ai"
-  documentation: "https://www.pr-agent.ai"
+  documentation: "https://docs.pr-agent.ai/"
   repository: "https://github.com/The-PR-Agent/pr-agent"
   changelog: "https://github.com/The-PR-Agent/pr-agent/releases"
   security_advisories: "https://github.com/The-PR-Agent/pr-agent/security/advisories"

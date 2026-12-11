@@ -8,7 +8,7 @@ aliases: ["Continue Dev", "continue extension"]
 summary: "Apache-2.0 open-source AI code assistant extension for VS Code and JetBrains IDEs providing chat, autocomplete, and edit workflows configurable via YAML config files."
 primary_category: "agent-ecosystem"
 subcategory: "agent-plugins"
-tags: ["open-source", "agent-plugin", "vscode", "jetbrains", "autocomplete", "mcp", "cli-first"]
+tags: ["open-source", "agent-plugin", "vscode", "editor", "coding-agent", "mcp", "cli-first"]
 maintainer:
   name: "Continue Dev, Inc."
   type: "company"

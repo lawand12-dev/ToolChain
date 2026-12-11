@@ -16,7 +16,6 @@ tags:
 - http-framework
 - api-first
 - routing
-- middleware
 maintainer:
   name: Gin Contributors
   type: community

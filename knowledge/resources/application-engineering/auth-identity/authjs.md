@@ -8,7 +8,7 @@ aliases: ["Auth.js", "NextAuth.js", "next-auth"]
 summary: "Auth.js (formerly NextAuth.js) is an open-source TypeScript authentication library for web apps with OAuth, email magic links, credentials, and session handling."
 primary_category: "application-engineering"
 subcategory: "auth-identity"
-tags: ["open-source", "typescript", "auth", "oauth", "nextjs", "sessions", "self-hosted"]
+tags: ["open-source", "typescript", "auth", "nextjs", "self-hosted"]
 maintainer:
   name: "Auth.js Team"
   type: "community"
@@ -16,6 +16,8 @@ maintainer:
 external_ids:
   github_repo: "nextauthjs/next-auth"
   purl: "pkg:npm/next-auth"
+  npm_package: "next-auth"
+  context7_id: "/nextauthjs/next-auth"
 links:
   official_site: "https://authjs.dev"
   documentation: "https://authjs.dev/getting-started"

@@ -27,6 +27,7 @@ external_ids:
   github_repo: tauri-apps/tauri
   npm_package: "@tauri-apps/cli"
   purl: pkg:npm/%40tauri-apps/cli
+  context7_id: "/tauri-apps/tauri"
 links:
   official_site: https://tauri.app
   documentation: https://v2.tauri.app

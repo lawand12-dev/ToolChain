@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:npm/shadcn"
   github_repo: "shadcn-ui/ui"
+  npm_package: "shadcn"
 links:
   official_site: "https://ui.shadcn.com"
   documentation: "https://ui.shadcn.com/docs"

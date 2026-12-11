@@ -8,7 +8,7 @@ aliases: ["react-native", "RN"]
 summary: "React Native is Meta's open-source framework for building native iOS and Android apps with React and TypeScript, using native UI components and APIs."
 primary_category: "application-engineering"
 subcategory: "mobile-frameworks"
-tags: ["open-source", "react", "typescript", "ios", "android", "mobile", "native-modules", "cross-platform"]
+tags: ["open-source", "react", "typescript", "mobile", "cross-platform"]
 maintainer:
   name: "Meta Open Source"
   type: "company"
@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "react/react-native"
   purl: "pkg:npm/react-native"
+  npm_package: "react-native"
 links:
   official_site: "https://reactnative.dev"
   documentation: "https://reactnative.dev/docs/getting-started"

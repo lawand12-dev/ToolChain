@@ -8,7 +8,7 @@ aliases: ["realworld-spec", "Conduit"]
 summary: "Medium.com clone specification with 20+ framework implementations serving as a canonical full-stack CRUD/auth reference application."
 primary_category: "engineering-resources"
 subcategory: "reference-implementations"
-tags: ["open-source", "reference", "specification", "fullstack", "rest-api", "auth"]
+tags: ["open-source", "reference", "open-standard", "fullstack", "http-framework", "auth"]
 maintainer:
   name: "Thinkster / RealWorld contributors"
   type: "community"

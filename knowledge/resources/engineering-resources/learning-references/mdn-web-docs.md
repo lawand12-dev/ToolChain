@@ -8,7 +8,7 @@ aliases: ["mdn", "MDN Content"]
 summary: "Authoritative Mozilla-maintained web platform reference for HTML, CSS, JavaScript, Web APIs, and browser compatibility data."
 primary_category: "engineering-resources"
 subcategory: "learning-references"
-tags: ["reference", "documentation", "web-platform", "javascript", "css", "html"]
+tags: ["reference", "documentation", "frontend", "javascript", "css"]
 maintainer:
   name: "Mozilla / MDN contributors"
   type: "foundation"

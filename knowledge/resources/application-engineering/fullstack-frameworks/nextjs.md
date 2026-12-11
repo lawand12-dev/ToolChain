@@ -25,6 +25,7 @@ external_ids:
   purl: pkg:npm/next
   github_repo: vercel/next.js
   wikidata_qid: Q56062435
+  context7_id: /vercel/next.js
 links:
   official_site: https://nextjs.org
   documentation: https://nextjs.org/docs

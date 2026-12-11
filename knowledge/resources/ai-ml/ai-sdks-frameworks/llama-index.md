@@ -8,7 +8,7 @@ aliases: ["llama_index", "LlamaIndex framework"]
 summary: "MIT-licensed Python framework for building RAG and LLM applications over private data, with data connectors, index/query abstractions, agents, and workflows."
 primary_category: "ai-ml"
 subcategory: "ai-sdks-frameworks"
-tags: ["open-source", "llm-sdk", "rag", "python", "agents", "vector-search"]
+tags: ["open-source", "llm-sdk", "rag", "python", "agent-framework", "vector-search"]
 maintainer:
   name: "LlamaIndex (Run) team"
   type: "company"
@@ -16,6 +16,8 @@ maintainer:
 external_ids:
   github_repo: "run-llama/llama_index"
   purl: "pkg:pypi/llama-index"
+  pypi_package: "llama-index"
+  context7_id: "/run-llama/llama_index"
 links:
   official_site: "https://www.llamaindex.ai"
   documentation: "https://docs.llamaindex.ai/en/stable/"

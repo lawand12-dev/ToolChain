@@ -8,7 +8,7 @@ aliases: ["spec-kit", "specify-cli", "Specify CLI"]
 summary: "MIT-licensed GitHub toolkit that scaffolds spec-driven development workflows — constitution, specs, plans, and tasks — plus per-agent instruction files for AI coding assistants."
 primary_category: "agent-ecosystem"
 subcategory: "agent-rules-configs"
-tags: ["open-source", "spec-driven", "cli-first", "python", "documentation", "evidence-first"]
+tags: ["open-source", "documentation", "cli-first", "python", "evidence-first"]
 maintainer:
   name: "GitHub"
   type: "company"
@@ -16,8 +16,9 @@ maintainer:
 external_ids:
   github_repo: "github/spec-kit"
   purl: "pkg:pypi/specify-cli"
+  pypi_package: "specify-cli"
 links:
-  official_site: "https://github.com/github/spec-kit"
+  official_site: null
   documentation: "https://github.github.com/spec-kit/"
   repository: "https://github.com/github/spec-kit"
   changelog: "https://github.com/github/spec-kit/releases"

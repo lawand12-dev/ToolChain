@@ -13,7 +13,6 @@ subcategory: mcp-servers
 tags:
 - mcp
 - web-scraping
-- search
 - open-source
 - typescript
 maintainer:

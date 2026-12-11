@@ -8,7 +8,7 @@ aliases: ["DragonflyDB", "dragonflydb/dragonfly"]
 summary: "Dragonfly is a high-performance in-memory key-value and document store compatible with Redis and Memcached wire protocols, built for multi-core throughput."
 primary_category: "data-systems"
 subcategory: "caching-kv"
-tags: ["source-available", "in-memory", "key-value", "redis-compatible", "caching", "self-hosted"]
+tags: ["source-available", "caching", "self-hosted"]
 maintainer:
   name: "DragonflyDB Ltd."
   type: "company"

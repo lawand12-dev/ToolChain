@@ -8,13 +8,14 @@ aliases: ["Cline VS Code Extension", "claude-dev"]
 summary: "Apache-2.0 autonomous coding agent extension for VS Code that plans and executes multi-step file edits, terminal commands, and browser actions with human approval checkpoints."
 primary_category: "agent-ecosystem"
 subcategory: "agent-plugins"
-tags: ["open-source", "agent-plugin", "vscode", "autonomous-agent", "mcp", "cli-first"]
+tags: ["open-source", "agent-plugin", "vscode", "coding-agent", "mcp", "cli-first"]
 maintainer:
   name: "Cline Bot, Inc."
   type: "company"
   url: "https://cline.bot"
 external_ids:
   github_repo: "cline/cline"
+  npm_package: "claude-dev"
 links:
   official_site: "https://cline.bot"
   documentation: "https://docs.cline.bot"

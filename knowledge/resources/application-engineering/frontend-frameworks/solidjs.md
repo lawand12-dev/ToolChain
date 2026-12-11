@@ -15,8 +15,7 @@ tags:
 - javascript
 - typescript
 - frontend
-- reactivity
-- signals
+- state-management
 - compiler
 maintainer:
   name: SolidJS Community

@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:npm/cypress"
   github_repo: "cypress-io/cypress"
+  npm_package: "cypress"
 links:
   official_site: "https://www.cypress.io"
   documentation: "https://docs.cypress.io"

@@ -16,7 +16,7 @@ tags:
 - javascript
 - ssr
 - fullstack
-- filesystem-routing
+- routing
 maintainer:
   name: Svelte Team
   type: community
@@ -25,9 +25,10 @@ external_ids:
   npm_package: '@sveltejs/kit'
   purl: pkg:npm/%40sveltejs/kit
   github_repo: sveltejs/kit
+  context7_id: /sveltejs/kit
 links:
   official_site: https://svelte.dev/docs/kit
-  documentation: https://svelte.dev/docs/kit
+  documentation: https://svelte.dev/docs/kit/introduction
   repository: https://github.com/sveltejs/kit
   changelog: https://github.com/sveltejs/kit/releases
   security_advisories: https://github.com/sveltejs/kit/security/advisories

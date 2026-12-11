@@ -11,11 +11,8 @@ primary_category: agent-ecosystem
 subcategory: agent-frameworks
 tags:
 - open-source
-- agents
+- agent-framework
 - python
-- llm-orchestration
-- tools
-- openai
 maintainer:
   name: OpenAI
   type: company
@@ -24,6 +21,7 @@ external_ids:
   pypi_package: openai-agents
   purl: pkg:pypi/openai-agents
   github_repo: openai/openai-agents-python
+  context7_id: /openai/openai-agents-python
 links:
   official_site: https://openai.github.io/openai-agents-python
   documentation: https://openai.github.io/openai-agents-python/quickstart/

@@ -15,9 +15,7 @@ tags:
 - open-source
 - testing
 - java
-- jvm
 - unit-testing
-- tdd
 maintainer:
   name: JUnit Team
   type: community
@@ -27,7 +25,7 @@ external_ids:
   github_repo: junit-team/junit5
 links:
   official_site: https://junit.org
-  documentation: https://junit.org
+  documentation: https://junit.org/junit5/docs/current/user-guide/
   repository: https://github.com/junit-team/junit5
   changelog: https://github.com/junit-team/junit5/releases
   security_advisories: https://github.com/junit-team/junit5/security/advisories

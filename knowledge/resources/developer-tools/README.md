@@ -10,6 +10,10 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Cursor](./ides-editors/cursor.md) | `tech:cursor` | `developer_tool` | `unknown` | `Proprietary` | active (verified) | Anysphere's commercial AI-first code editor (VS Code-based) combining agent mode, codebase chat, tab completion, and MCP tool support in a GUI IDE. |
+| [GitHub Copilot](./ides-editors/github-copilot.md) | `tech:github-copilot` | `developer_tool` | `unknown` | `Proprietary` | active (verified) | GitHub's commercial AI assistant providing autocomplete, chat, coding agents, and code review across major IDEs, GitHub.com, and the CLI, sold in metered plans. |
+| [Neovim](./ides-editors/neovim.md) | `tech:neovim` | `developer_tool` | `0.13.0` | `Apache-2.0` | active (verified) | Extensible modal terminal editor forked from Vim with a Lua-native configuration API, built-in LSP client, tree-sitter, and terminal access. |
+| [Visual Studio Code](./ides-editors/vscode.md) | `tech:vscode` | `developer_tool` | `1.150.0` | `MIT` | active (verified) | Microsoft's extensible cross-platform code editor with built-in Git, debugging, integrated terminal, and a large extension marketplace. |
 | [Zed](./ides-editors/zed.md) | `tech:zed` | `developer_tool` | `1.30.2` | `GPL-3.0-only` | active (verified) | GPU-accelerated open-source code editor written in Rust with native LSP, tree-sitter syntax, multiplayer editing, and MCP/agent integration. |
 
 ## Terminals & CLI Utilities (`terminal-shells/`)
@@ -17,6 +21,7 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Ghostty](./terminal-shells/ghostty.md) | `tech:ghostty` | `developer_tool` | `1.4.0` | `MIT` | active (verified) | GPU-accelerated, native-UI cross-platform terminal emulator written in Zig with standards-compliant VT handling, Kitty graphics protocol, and zero-config defaults. |
+| [Nushell](./terminal-shells/nushell.md) | `tech:nushell` | `developer_tool` | `0.117.0` | `MIT` | active (verified) | Structured-data shell by the Nushell community: pipelines carry typed tables/records instead of text, with a built-in query language, plugins, and cross-platform binaries. |
 | [ripgrep](./terminal-shells/ripgrep.md) | `tech:ripgrep` | `developer_tool` | `16.0.0` | `MIT` | active (verified) | Line-oriented Rust regex search CLI (rg) that recursively searches repositories while respecting .gitignore rules and skipping binary or hidden files by default. |
 
 ## Git & Code Review (`git-code-review/`)
@@ -25,22 +30,29 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [GitHub CLI (gh)](./git-code-review/gh-cli.md) | `tech:gh-cli` | `developer_tool` | `2.106.0` | `MIT` | active (verified) | Official MIT-licensed command-line client for GitHub enabling pull request reviews, Actions workflow inspection, releases, and API scripting directly from the terminal. |
 | [Jujutsu (jj)](./git-code-review/jujutsu.md) | `tech:jujutsu` | `developer_tool` | `0.47.1` | `Apache-2.0` | active (verified) | Git-compatible next-generation version control system written in Rust featuring automatic working-copy snapshots, first-class conflicts, stacked diffs, and full operation undo. |
+| [PR-Agent](./git-code-review/pr-agent.md) | `tech:pr-agent` | `developer_tool` | `0.51.0` | `MIT` | active (verified) | PR-Agent is an open-source AI code-review agent that reviews pull requests, describes changelists, suggests improvements, and answers questions in GitHub and GitLab. |
 
 ## Debugging & Profiling (`debugging-profiling/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Chrome DevTools & DevTools Protocol (CDP)](./debugging-profiling/chrome-devtools.md) | `tech:chrome-devtools` | `developer_tool` | `evergreen` | `BSD-3-Clause` | active (verified) | Built-in Chromium browser inspection, network waterfall, memory heap profiling, Core Web Vitals performance tracing, and programmatic DevTools Protocol suite. |
+| [Delve](./debugging-profiling/delve.md) | `tech:delve` | `developer_tool` | `1.27.2` | `MIT` | active (verified) | Debugger for Go programs with a terminal CLI, headless DAP server, and full goroutine, variable, and stack inspection. |
+| [py-spy](./debugging-profiling/py-spy.md) | `tech:py-spy` | `developer_tool` | `0.4.4` | `MIT` | active (verified) | Sampling profiler for Python programs that shows live stacks, top functions, and flame graphs without restarting or modifying the target. |
 
 ## Documentation Authoring (`docs-authoring/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Astro Starlight](./docs-authoring/astro-starlight.md) | `tech:astro-starlight` | `framework` | `0.43.2` | `MIT` | active (verified) | Documentation site framework built on Astro shipping zero client JavaScript by default with built-in Pagefind static search. |
+| [Docusaurus](./docs-authoring/docusaurus.md) | `tech:docusaurus` | `framework` | `3.10.2` | `MIT` | active (verified) | React-based static documentation site generator by Meta with MDX content, docs versioning, i18n, and a plugin/theme ecosystem. |
+| [VitePress](./docs-authoring/vitepress.md) | `tech:vitepress` | `framework` | `1.6.3` | `MIT` | maintenance (verified) | Vite-powered static documentation generator by the Vue team combining Markdown with Vue components and instant HMR. |
 
 ## API Dev & Mocking Clients (`api-dev-clients/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Bruno](./api-dev-clients/bruno.md) | `tech:bruno` | `developer_tool` | `4.4.0` | `MIT` | active (verified) | Open-source, offline-first API client storing HTTP, GraphQL, and gRPC collections as plain-text .bru files directly inside Git repositories. |
+| [Hoppscotch](./api-dev-clients/hoppscotch.md) | `tech:hoppscotch` | `developer_tool` | `2026.11.1` | `MIT` | active (verified) | MIT-licensed open-source API development client for REST, GraphQL, and realtime protocols in the browser or self-hosted, with environments, collections, and team sync. |
+| [Insomnia](./api-dev-clients/insomnia.md) | `tech:insomnia` | `developer_tool` | `13.5.0` | `Apache-2.0` | active (verified) | Apache-2.0 open-source API development client by Kong for designing, debugging, and testing REST, GraphQL, gRPC, and WebSocket APIs with Git-syncable projects. |
 

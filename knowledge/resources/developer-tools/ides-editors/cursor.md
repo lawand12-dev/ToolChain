@@ -11,11 +11,9 @@ summary: Anysphere's commercial AI-first code editor (VS Code-based) combining a
 primary_category: developer-tools
 subcategory: ides-editors
 tags:
-- ide
-- ai-editor
+- editor
 - coding-agent
-- autocomplete
-- gui
+- desktop
 maintainer:
   name: Anysphere
   type: company

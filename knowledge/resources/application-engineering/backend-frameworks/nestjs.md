@@ -8,7 +8,7 @@ aliases: ["nest", "@nestjs/core"]
 summary: "NestJS is a progressive TypeScript framework for Node.js backends using Angular-inspired modular architecture with dependency injection over Express or Fastify."
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
-tags: ["open-source", "typescript", "nodejs", "backend", "rest-api", "dependency-injection", "express", "fastify"]
+tags: ["open-source", "typescript", "nodejs", "http-framework"]
 maintainer:
   name: "NestJS Team"
   type: "community"
@@ -16,6 +16,8 @@ maintainer:
 external_ids:
   github_repo: "nestjs/nest"
   purl: "pkg:npm/%40nestjs/core"
+  npm_package: "@nestjs/core"
+  context7_id: "/nestjs/nest"
 links:
   official_site: "https://nestjs.com"
   documentation: "https://docs.nestjs.com/"

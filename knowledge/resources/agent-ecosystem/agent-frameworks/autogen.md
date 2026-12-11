@@ -13,10 +13,8 @@ subcategory: agent-frameworks
 tags:
 - open-source
 - multi-agent
-- agents
+- agent-framework
 - python
-- llm-orchestration
-- microsoft
 maintainer:
   name: Microsoft
   type: company
@@ -27,7 +25,7 @@ external_ids:
   github_repo: microsoft/autogen
 links:
   official_site: https://microsoft.github.io/autogen
-  documentation: https://microsoft.github.io/autogen
+  documentation: https://microsoft.github.io/autogen/stable/
   repository: https://github.com/microsoft/autogen
   changelog: https://github.com/microsoft/autogen/releases
 license:

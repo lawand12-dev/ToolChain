@@ -17,7 +17,6 @@ tags:
 - postgresql
 - mysql
 - sqlite
-- migrations
 maintainer:
   name: MikroORM Contributors
   type: community

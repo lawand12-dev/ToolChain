@@ -15,9 +15,9 @@ tags:
 - runtime
 - typescript
 - javascript
-- wasm
+- webassembly
 - cli-first
-- secure-defaults
+- security
 maintainer:
   name: Deno Team (denoland)
   type: community

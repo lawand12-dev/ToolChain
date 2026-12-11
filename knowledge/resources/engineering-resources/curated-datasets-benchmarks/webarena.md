@@ -8,7 +8,7 @@ aliases: ["WebArena benchmark"]
 summary: "Apache-2.0 open benchmark of long-horizon web tasks on self-hosted replica sites (shopping, forums, CMS, maps, email) for evaluating autonomous web agents end-to-end."
 primary_category: "engineering-resources"
 subcategory: "curated-datasets-benchmarks"
-tags: ["open-source", "benchmark", "web-agents", "evaluation", "python", "evidence-first"]
+tags: ["open-source", "benchmark", "browser-automation", "evaluation", "python", "evidence-first"]
 maintainer:
   name: "WebArena Contributors (CMU et al.)"
   type: "community"
@@ -16,8 +16,8 @@ maintainer:
 external_ids:
   github_repo: "web-arena-x/webarena"
 links:
-  official_site: "https://github.com/web-arena-x/webarena"
-  documentation: "https://github.com/web-arena-x/webarena"
+  official_site: null
+  documentation: null
   repository: "https://github.com/web-arena-x/webarena"
   changelog: "https://github.com/web-arena-x/webarena/releases"
   security_advisories: null

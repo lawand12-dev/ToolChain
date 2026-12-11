@@ -11,6 +11,7 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Anthropic Claude API](./model-providers/anthropic-api.md) | `tech:anthropic-api` | `cloud_service` | `2.16.0` | `MIT` | active (verified) | Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration. |
+| [Cohere API](./model-providers/cohere-api.md) | `tech:cohere-api` | `cloud_service` | `7.3.3` | `MIT` | active (verified) | Managed API for Cohere's Command family and enterprise RAG/search models (embed, rerank, chat) with a Python SDK (ClientV2) and REST API. |
 | [Google Gemini API](./model-providers/gemini-api.md) | `tech:gemini-api` | `cloud_service` | `3.6.1` | `Apache-2.0` | active (verified) | Google's native multimodal AI platform offering long-context (1M+ token) text, image, audio, video, and code models through the unified google-genai SDK. |
 | [OpenAI API](./model-providers/openai-api.md) | `tech:openai-api` | `cloud_service` | `3.61.0` | `Apache-2.0` | active (verified) | Hosted multimodal LLM and reasoning model platform offering the Responses API, Structured Outputs, embeddings, audio, and official TypeScript/Python SDKs. |
 
@@ -19,19 +20,27 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [DeepSeek (V3 & R1 Open-Weight Family)](./open-weight-models/deepseek.md) | `tech:deepseek` | `ai_model` | `DeepSeek-V3.2` | `MIT` | active (verified) | MIT-licensed open-weight Mixture-of-Experts (MoE) and reasoning model family offering frontier coding and math performance for self-hosted GPU clusters or API serving. |
+| [GLM (GLM-4.5 & GLM-4.6 Open-Weight Family)](./open-weight-models/glm.md) | `tech:glm` | `ai_model` | `GLM-4.6` | `MIT` | active (verified) | Z.ai's open-weight MoE LLM family (GLM-4.5/4.6, 355B total / 32B active) for reasoning, coding, and agentic tool use, released under MIT for the weights. |
+| [Mistral (Open-Weight Models)](./open-weight-models/mistral.md) | `tech:mistral` | `ai_model` | `Mistral-Small-3.1-24B-Instruct-2503` | `Apache-2.0` | active (verified) | Family of Apache-2.0 open-weight Mistral AI models (Mistral 7B through Mistral Small 3.1 multimodal) for self-hosted inference via vLLM or local runtimes. |
 | [Qwen (Qwen3 & Qwen3-Coder Open-Weight Family)](./open-weight-models/qwen.md) | `tech:qwen` | `ai_model` | `Qwen3` | `Apache-2.0` | active (verified) | Apache-2.0 open-weight dense and MoE model family spanning 0.6B laptop models to 256K-context coding-agent and multimodal checkpoints. |
 
 ## Inference Engines (`inference-engines/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [llama.cpp](./inference-engines/llama-cpp.md) | `tech:llama-cpp` | `runtime_toolchain` | `1.1.1` | `MIT` | active (verified) | llama.cpp is a lightweight C/C++ LLM inference engine running GGUF-quantized models locally on CPU, Apple Silicon, and GPUs via multiple backends. |
 | [Ollama](./inference-engines/ollama.md) | `tech:ollama` | `developer_tool` | `0.40.19` | `MIT` | active (verified) | Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs. |
+| [SGLang](./inference-engines/sglang.md) | `tech:sglang` | `runtime_toolchain` | `1.0.0` | `Apache-2.0` | active (verified) | High-performance LLM serving framework with RadixAttention prefix caching, structured generation, and an OpenAI-compatible server for open-weight models. |
 | [vLLM](./inference-engines/vllm.md) | `tech:vllm` | `runtime_toolchain` | `0.33.0` | `Apache-2.0` | active (verified) | High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API. |
 
 ## AI SDKs & ML Frameworks (`ai-sdks-frameworks/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Hugging Face Transformers](./ai-sdks-frameworks/transformers.md) | `tech:transformers` | `library` | `5.27.0` | `Apache-2.0` | active (verified) | Apache-2.0 Python library providing pretrained transformer models for text, vision, and audio tasks behind unified pipeline and Trainer APIs. |
+| [LlamaIndex](./ai-sdks-frameworks/llama-index.md) | `tech:llama-index` | `library` | `0.14.26` | `MIT` | active (verified) | MIT-licensed Python framework for building RAG and LLM applications over private data, with data connectors, index/query abstractions, agents, and workflows. |
+| [Semantic Kernel](./ai-sdks-frameworks/semantic-kernel.md) | `tech:semantic-kernel` | `library` | `1.48.0` | `MIT` | active (verified) | Microsoft's enterprise SDK for integrating LLM services, plugins, and planning into .NET and Python applications via a kernel abstraction. |
+| [smolagents](./ai-sdks-frameworks/smolagents.md) | `tech:smolagents` | `library` | `1.26.0` | `Apache-2.0` | active (verified) | Hugging Face's minimal Python agent framework where agents act by writing and executing code with tools, built-in or remote sandboxes, and traceable steps. |
 | [Vercel AI SDK](./ai-sdks-frameworks/vercel-ai-sdk.md) | `tech:vercel-ai-sdk` | `library` | `7.0.0` | `Apache-2.0` | active (verified) | Open-source TypeScript toolkit providing a unified provider API for LLM text generation, structured outputs, tool calling, and streaming UI hooks. |
 
 ## RAG & Web Context Retrieval (`rag-retrieval/`)
@@ -40,17 +49,25 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [context.dev](./rag-retrieval/context-dev.md) | `tech:context-dev` | `cloud_service` | `v1 API / v2 SDKs` | `Apache-2.0` | active (verified) | Unified hosted web context API for AI agents and LLMs providing scraping, crawling, web search, brand intelligence, and structured Markdown/JSON output. |
 | [Firecrawl](./rag-retrieval/firecrawl.md) | `tech:firecrawl` | `cloud_service` | `v1/v2 API` | `AGPL-3.0` | active (verified) | Web scraping and crawling API that converts websites into clean LLM-ready Markdown and schema-validated JSON. |
+| [Haystack](./rag-retrieval/haystack.md) | `tech:haystack` | `library` | `3.6.0` | `Apache-2.0` | active (verified) | Open-source Python AI orchestration framework by deepset for building production RAG and agent pipelines from composable components (loaders, retrievers, LLM generators, routers). |
+| [RAGFlow](./rag-retrieval/ragflow.md) | `tech:ragflow` | `framework` | `1.1.0` | `Apache-2.0` | active (verified) | Open-source RAG engine that deep-parses PDFs and office documents, indexes chunks with hybrid search, and serves chat/API retrieval applications. |
+| [txtai](./rag-retrieval/txtai.md) | `tech:txtai` | `library` | `9.15.0` | `Apache-2.0` | active (verified) | Python library for semantic search, embeddings pipelines, and LLM workflows with scalable indexing, databases, and API building blocks. |
 
 ## Fine-Tuning & Training (`fine-tuning-training/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Axolotl](./fine-tuning-training/axolotl.md) | `tech:axolotl` | `developer_tool` | `0.21.1` | `Apache-2.0` | active (verified) | Declarative YAML-driven open-source LLM post-training toolkit supporting multi-GPU FSDP, DeepSpeed, LoRA/QLoRA, DPO, and GRPO pipelines. |
+| [PEFT](./fine-tuning-training/peft.md) | `tech:peft` | `library` | `0.22.0` | `Apache-2.0` | active (verified) | Hugging Face library for parameter-efficient fine-tuning (LoRA, QLoRA and adapters) of pre-trained models with minimal trainable parameters. |
+| [TRL](./fine-tuning-training/trl.md) | `tech:trl` | `library` | `1.20.0` | `Apache-2.0` | active (verified) | TRL is Hugging Face's library for training transformer language models with SFT, DPO, GRPO, and other post-training methods on top of Transformers. |
 | [Unsloth](./fine-tuning-training/unsloth.md) | `tech:unsloth` | `library` | `2026.11.13` | `Apache-2.0` | active (verified) | Python fine-tuning library with hand-written Triton GPU kernels that accelerates LoRA, QLoRA, and GRPO training while cutting VRAM usage on open-weight LLMs. |
 
 ## AI Evaluation & Observability (`ai-evaluation-observability/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Arize Phoenix](./ai-evaluation-observability/arize-phoenix.md) | `tech:arize-phoenix` | `developer_tool` | `22.3.0` | `Elastic-2.0` | active (verified) | Elastic-licensed open-source AI observability and evaluation platform for tracing LLM and agent runs, with OpenTelemetry/OpenInference instrumentation, datasets, and embedding drift analysis. |
 | [Langfuse](./ai-evaluation-observability/langfuse.md) | `tech:langfuse` | `developer_tool` | `3.x` | `MIT` | active (verified) | Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost. |
+| [MLflow](./ai-evaluation-observability/mlflow.md) | `tech:mlflow` | `developer_tool` | `3.18.1` | `Apache-2.0` | active (verified) | Open-source AI/ML platform for experiment tracking, model registry, deployment, and LLM evaluation/provenance across frameworks and providers. |
+| [Promptfoo](./ai-evaluation-observability/promptfoo.md) | `tech:promptfoo` | `developer_tool` | `0.127.0` | `MIT` | active (verified) | MIT-licensed CLI and library for evaluating and red-teaming LLM applications with declarative YAML test suites, assertions, LLM-as-judge graders, and vulnerability scans. |
 

@@ -16,9 +16,10 @@ maintainer:
 external_ids:
   github_repo: "stanford-crfm/helm"
   purl: "pkg:pypi/crfm-helm"
+  pypi_package: "crfm-helm"
 links:
   official_site: "https://crfm.stanford.edu/helm/"
-  documentation: "https://crfm.stanford.edu/helm/"
+  documentation: null
   repository: "https://github.com/stanford-crfm/helm"
   changelog: "https://github.com/stanford-crfm/helm/releases"
   security_advisories: null

@@ -15,8 +15,6 @@ tags:
 - typescript
 - components
 - accessibility
-- forms
-- hooks
 maintainer:
   name: Mantine Contributors
   type: community

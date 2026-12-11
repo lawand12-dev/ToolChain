@@ -325,3 +325,98 @@ tags:
   - slug: agent-plugin
     group: agent
     description: Bundled coding-agent plugin packaging skills, hooks, and MCP manifests.
+
+  # Search facets added during pre-publish hardening
+  - slug: coding-agent
+    group: agent
+    description: Autonomous or assistive AI agent that edits, executes, or reviews code in a repository.
+  - slug: llm
+    group: agent
+    description: Large language model or LLM-based application capability.
+  - slug: embeddings
+    group: capability
+    description: Vector embeddings for semantic representation and retrieval.
+  - slug: evaluation
+    group: capability
+    description: Evaluation, benchmarking, or scoring of models, agents, or systems.
+  - slug: accessibility
+    group: capability
+    description: Accessible user interfaces meeting WCAG/ARIA practices.
+  - slug: frontend
+    group: capability
+    description: Browser-side user interface or frontend application development.
+  - slug: components
+    group: capability
+    description: Reusable UI component library or component-based interface building blocks.
+  - slug: nosql
+    group: capability
+    description: Non-relational NoSQL database using document, wide-column, key-value, or graph models.
+  - slug: distributed-systems
+    group: capability
+    description: Distributed system designed for replication, sharding, or high availability across nodes.
+  - slug: nextjs
+    group: ecosystem
+    description: Next.js React framework ecosystem.
+  - slug: svelte
+    group: ecosystem
+    description: Svelte UI framework ecosystem.
+  - slug: fastapi
+    group: ecosystem
+    description: FastAPI Python API framework ecosystem.
+  - slug: nodejs
+    group: ecosystem
+    description: Node.js JavaScript runtime ecosystem.
+  - slug: java
+    group: ecosystem
+    description: Java/JVM ecosystem tool or library.
+  - slug: graphql
+    group: capability
+    description: GraphQL API query language or GraphQL-compatible data layer.
+  - slug: orm
+    group: capability
+    description: Object-relational mapping or typed database query builder.
+  - slug: lsp
+    group: capability
+    description: Language Server Protocol server, client, or integration.
+  - slug: messaging
+    group: capability
+    description: Message brokering, queuing, or publish/subscribe messaging system.
+  - slug: hybrid-search
+    group: capability
+    description: Hybrid lexical and vector/semantic search combining multiple retrieval signals.
+  - slug: markdown
+    group: capability
+    description: Markdown authoring, rendering, or processing.
+  - slug: performance
+    group: capability
+    description: Web or runtime performance optimization, including Core Web Vitals.
+  - slug: yaml
+    group: capability
+    description: YAML configuration, pipeline, or manifest authoring.
+  - slug: vscode
+    group: ecosystem
+    description: Visual Studio Code editor or extension ecosystem.
+  - slug: tailwindcss
+    group: ecosystem
+    description: Tailwind CSS utility-first styling ecosystem.
+  - slug: multi-agent
+    group: agent
+    description: Multi-agent system with cooperating or orchestrated specialist agents.
+  - slug: source-available
+    group: distribution
+    description: Source-available licensing without full OSI open-source approval.
+  - slug: sspl
+    group: distribution
+    description: Server Side Public License (SSPL) licensed software.
+  - slug: gpl
+    group: distribution
+    description: GNU General Public License (GPL) licensed software.
+  - slug: cross-platform
+    group: capability
+    description: Runs across multiple operating systems or platforms from a single codebase.
+  - slug: unit-testing
+    group: capability
+    description: Unit testing framework or unit-test tooling.
+  - slug: quantization
+    group: agent
+    description: Model weight quantization for reduced precision local or efficient inference.

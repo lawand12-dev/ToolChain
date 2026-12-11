@@ -8,7 +8,7 @@ aliases: ["dlv", "go-delve"]
 summary: "Debugger for Go programs with a terminal CLI, headless DAP server, and full goroutine, variable, and stack inspection."
 primary_category: "developer-tools"
 subcategory: "debugging-profiling"
-tags: ["open-source", "debugging", "go", "cli-first", "dap"]
+tags: ["open-source", "debugging", "go", "cli-first"]
 maintainer:
   name: "Go Delve contributors"
   type: "community"
@@ -17,7 +17,7 @@ external_ids:
   purl: "pkg:golang/github.com/go-delve/delve/cmd/dlv"
   github_repo: "go-delve/delve"
 links:
-  official_site: "https://github.com/go-delve/delve"
+  official_site: null
   documentation: "https://github.com/go-delve/delve/blob/master/Documentation/cli/README.md"
   repository: "https://github.com/go-delve/delve"
   changelog: "https://github.com/go-delve/delve/releases"

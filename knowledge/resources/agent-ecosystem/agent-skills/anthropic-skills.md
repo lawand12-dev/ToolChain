@@ -14,7 +14,7 @@ subcategory: agent-skills
 tags:
 - agent-skill
 - agentskills-io
-- reference-implementation
+- reference
 - open-source
 - markdown
 maintainer:

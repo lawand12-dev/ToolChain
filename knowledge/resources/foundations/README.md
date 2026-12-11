@@ -19,33 +19,44 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [.NET Runtime](./runtimes/dotnet-runtime.md) | `tech:dotnet-runtime` | `runtime_toolchain` | `10.0.16` | `MIT` | active (verified) | Cross-platform open-source runtime (CoreCLR) executing C#/F#/VB applications on Linux, macOS, and Windows with the .NET base class libraries. |
 | [Bun](./runtimes/bun.md) | `tech:bun` | `runtime_toolchain` | `1.4.5` | `MIT` | active (verified) | All-in-one JavaScript and TypeScript runtime built on JavaScriptCore and Zig, bundling a package manager, bundler, and test runner. |
+| [Deno](./runtimes/deno.md) | `tech:deno` | `runtime_toolchain` | `2.9.9` | `MIT` | active (verified) | Secure-by-default JavaScript/TypeScript/WebAssembly runtime by the Node.js creator, built on V8, Rust, and Tokio with native TypeScript, npm compatibility, and permission-gated APIs. |
 | [Node.js](./runtimes/nodejs.md) | `tech:nodejs` | `runtime_toolchain` | `26.7.0` | `MIT` | active (verified) | Cross-platform JavaScript runtime built on Chrome's V8 engine and libuv, providing event-driven non-blocking I/O, built-in test runner, and predictable LTS release lines. |
 
 ## Compilers & Toolchains (`compilers-toolchains/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Babel](./compilers-toolchains/babel.md) | `tech:babel` | `runtime_toolchain` | `8.1.6` | `MIT` | active (verified) | JavaScript compiler toolkit transforming modern syntax (and TypeScript/JSX) to broadly compatible output through configurable presets and plugins. |
 | [esbuild](./compilers-toolchains/esbuild.md) | `tech:esbuild` | `runtime_toolchain` | `0.28.2` | `MIT` | active (verified) | Go-based JavaScript and TypeScript bundler and minifier designed for millisecond cold builds, CLI/serverless bundling, and zero-config transpilation. |
 | [Oxc](./compilers-toolchains/oxc.md) | `tech:oxc` | `runtime_toolchain` | `1.96.0` | `MIT` | active (verified) | Rust-based JavaScript and TypeScript compiler toolchain providing a high-speed parser, linter (oxlint), transformer, resolver, and minifier. |
+| [SWC](./compilers-toolchains/swc.md) | `tech:swc` | `runtime_toolchain` | `1.16.30` | `Apache-2.0` | active (verified) | SWC is a Rust-based superfast JavaScript/TypeScript compiler and transpiler platform used for transpilation, minification, and bundling-adjacent transforms. |
 
 ## Package Managers (`package-managers/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [npm](./package-managers/npm.md) | `tech:npm` | `runtime_toolchain` | `11.21.3` | `Artistic-2.0` | active (verified) | Default package manager for Node.js: CLI and registry client that installs, versions, and publishes JavaScript packages with lockfile-backed reproducible installs. |
 | [pnpm](./package-managers/pnpm.md) | `tech:pnpm` | `runtime_toolchain` | `12.23.0` | `MIT` | active (verified) | Disk-efficient Node.js package manager using a global content-addressable store, hard links, strict non-flat node_modules isolation, and native monorepo workspaces. |
 | [uv](./package-managers/uv.md) | `tech:uv` | `runtime_toolchain` | `0.13.6` | `MIT OR Apache-2.0` | active (verified) | Fast Rust-based Python package and project manager replacing pip, pip-tools, pipx, pyenv, and virtualenv with universal cross-platform lockfiles and managed Python installs. |
+| [Yarn (Berry)](./package-managers/yarn.md) | `tech:yarn` | `runtime_toolchain` | `4.19.0` | `BSD-2-Clause` | active (verified) | Yarn 2+ (Berry) JavaScript package manager with Plug'n'Play linking, zero-installs via committed cache, constraints enforcement, and a plugin-based resolver/linker architecture. |
 
 ## Build Systems & Bundlers (`build-systems/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Bazel](./build-systems/bazel.md) | `tech:bazel` | `developer_tool` | `9.3.3` | `Apache-2.0` | active (verified) | Apache-2.0 reproducible build system from Google that builds and tests multi-language monorepos using hermetic, cached, content-addressed actions. |
+| [Rollup](./build-systems/rollup.md) | `tech:rollup` | `runtime_toolchain` | `4.70.2` | `MIT` | active (verified) | MIT-licensed JavaScript module bundler that compiles ES modules into a single output with tree-shaking, powering libraries and Vite's production builds. |
 | [Vite](./build-systems/vite.md) | `tech:vite` | `runtime_toolchain` | `8.4.0` | `MIT` | active (verified) | Frontend build tool and dev server offering instant native ESM Hot Module Replacement and optimized production bundling. |
+| [webpack](./build-systems/webpack.md) | `tech:webpack` | `runtime_toolchain` | `5.113.0` | `MIT` | active (verified) | Static module bundler for JavaScript applications that composes entry graphs through loaders and plugins into optimized output bundles. |
 
 ## Monorepo & Task Runners (`monorepo-task-runners/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Lerna](./monorepo-task-runners/lerna.md) | `tech:lerna` | `runtime_toolchain` | `10.1.3` | `MIT` | active (verified) | Monorepo tool for versioning and publishing independent/versioned packages, running scripts across package graphs, and automating changelogs and releases. |
+| [Moon](./monorepo-task-runners/moon.md) | `tech:moon` | `runtime_toolchain` | `2.6.9` | `MIT` | active (verified) | Rust-based polyglot monorepo task runner and build orchestrator by moonrepo with project graph inference, caching, and deterministic toolchain management for web ecosystems. |
 | [Nx](./monorepo-task-runners/nx.md) | `tech:nx` | `runtime_toolchain` | `24.1.0` | `MIT` | active (verified) | Extensible monorepo build system and task orchestrator with affected-graph analysis, content-hashed caching, code generators, and polyglot plugin support. |
 | [Turborepo](./monorepo-task-runners/turborepo.md) | `tech:turborepo` | `runtime_toolchain` | `2.11.9` | `MIT` | active (verified) | High-performance Rust build system and task orchestrator for JavaScript and TypeScript monorepos with content-hashed local and remote caching. |
 

@@ -26,8 +26,8 @@ external_ids:
   purl: pkg:npm/%40tanstack/react-start
   github_repo: TanStack/router
 links:
-  official_site: https://tanstack.com/router
-  documentation: https://tanstack.com/router
+  official_site: https://tanstack.com/start/latest
+  documentation: https://tanstack.com/start/latest/docs/framework/react/overview
   repository: https://github.com/TanStack/router
   changelog: https://github.com/TanStack/router/releases
   security_advisories: https://github.com/TanStack/router/security/advisories

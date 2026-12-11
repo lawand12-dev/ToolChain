@@ -8,7 +8,7 @@ aliases: ["Firecracker VMM", "firecracker-microvm"]
 summary: "Apache-2.0 lightweight virtual machine monitor from AWS that boots hardware-isolated microVMs in ~125ms for running untrusted code and multi-tenant workloads."
 primary_category: "agent-ecosystem"
 subcategory: "agent-sandboxes-evals"
-tags: ["open-source", "sandbox", "virtualization", "security", "rust", "containers"]
+tags: ["open-source", "sandbox", "security", "rust", "containers"]
 maintainer:
   name: "Amazon Web Services (Firecracker Contributors)"
   type: "company"
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "firecracker-microvm/firecracker"
 links:
   official_site: "https://firecracker-microvm.github.io"
-  documentation: "https://firecracker-microvm.github.io"
+  documentation: null
   repository: "https://github.com/firecracker-microvm/firecracker"
   changelog: "https://github.com/firecracker-microvm/firecracker/releases"
   security_advisories: "https://github.com/firecracker-microvm/firecracker/security/advisories"

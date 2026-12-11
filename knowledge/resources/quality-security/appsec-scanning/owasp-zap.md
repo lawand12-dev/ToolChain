@@ -8,7 +8,7 @@ aliases: ["zap", "ZAP", "OWASP Zed Attack Proxy"]
 summary: "OWASP ZAP is a free, open-source web application security scanner (DAST) for finding vulnerabilities in running web apps via proxy, spidering, and active scans."
 primary_category: "quality-security"
 subcategory: "appsec-scanning"
-tags: ["open-source", "dast", "web-security", "vulnerability-scanning", "owasp", "ci-integration"]
+tags: ["open-source", "security", "vulnerability-scanning", "ci-cd"]
 maintainer:
   name: "ZAP Core Team"
   type: "community"

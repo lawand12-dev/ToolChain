@@ -17,7 +17,6 @@ tags:
 - open-weights
 - self-hosted
 - llm
-- multimodal
 - gpu-inference
 maintainer:
   name: Mistral AI

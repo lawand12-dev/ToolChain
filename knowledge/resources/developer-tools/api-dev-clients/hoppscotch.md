@@ -8,7 +8,7 @@ aliases: ["Hoppscotch API client"]
 summary: "MIT-licensed open-source API development client for REST, GraphQL, and realtime protocols in the browser or self-hosted, with environments, collections, and team sync."
 primary_category: "developer-tools"
 subcategory: "api-dev-clients"
-tags: ["open-source", "api-first", "browser", "self-hosted", "typescript", "free-tier"]
+tags: ["open-source", "api-first", "api-client", "self-hosted", "typescript", "free-tier"]
 maintainer:
   name: "Hoppscotch Contributors"
   type: "community"

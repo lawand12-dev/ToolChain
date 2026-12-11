@@ -12,10 +12,9 @@ primary_category: developer-tools
 subcategory: terminal-shells
 tags:
 - open-source
-- shell
-- cli
-- structured-data
-- automation
+- terminal
+- cli-first
+- workflows
 - rust
 maintainer:
   name: Nushell Community
@@ -24,6 +23,7 @@ maintainer:
 external_ids:
   purl: pkg:cargo/nu
   github_repo: nushell/nushell
+  crates_crate: nu
 links:
   official_site: https://www.nushell.sh
   documentation: https://www.nushell.sh/book/

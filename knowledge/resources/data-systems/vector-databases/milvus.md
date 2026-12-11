@@ -12,10 +12,9 @@ primary_category: data-systems
 subcategory: vector-databases
 tags:
 - open-source
-- vector-database
-- ann-search
+- vector-search
 - hybrid-search
-- distributed
+- distributed-systems
 - rag
 maintainer:
   name: Zilliz / LF AI & Data Foundation

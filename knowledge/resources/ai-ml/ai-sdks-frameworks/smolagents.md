@@ -13,9 +13,8 @@ tags:
 - open-source
 - llm-sdk
 - python
-- agents
-- code-agents
-- hugging-face
+- agent-framework
+- coding-agent
 maintainer:
   name: Hugging Face
   type: company
@@ -24,9 +23,10 @@ external_ids:
   pypi_package: smolagents
   purl: pkg:pypi/smolagents
   github_repo: huggingface/smolagents
+  context7_id: /huggingface/smolagents
 links:
   official_site: https://huggingface.co/docs/smolagents
-  documentation: https://huggingface.co/docs/smolagents
+  documentation: https://huggingface.co/docs/smolagents/index
   repository: https://github.com/huggingface/smolagents
   changelog: https://github.com/huggingface/smolagents/releases
 license:

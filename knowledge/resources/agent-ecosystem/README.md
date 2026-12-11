@@ -10,30 +10,46 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Chrome DevTools MCP](./mcp-servers/chrome-devtools-mcp.md) | `mcp:chrome-devtools-mcp` | `mcp_server` | `1.16.0` | `Apache-2.0` | active (verified) | Official Chrome DevTools MCP server letting coding agents drive a live Chrome browser for debugging, performance traces, network and console inspection. |
 | [Context7 MCP](./mcp-servers/upstash-context7.md) | `mcp:upstash-context7` | `mcp_server` | `4.0.3` | `MIT` | active (verified) | Read-only MCP server that resolves software library identifiers and retrieves current, version-scoped documentation snippets for coding agents. |
+| [Firecrawl MCP Server](./mcp-servers/firecrawl-mcp-server.md) | `mcp:firecrawl-mcp-server` | `mcp_server` | `3.43.1` | `MIT` | active (verified) | Official Firecrawl MCP server giving agents web search, scrape-to-Markdown, crawl, map, and browser interaction tools over local stdio or hosted remote endpoints. |
 | [GitHub MCP Server](./mcp-servers/github-mcp-server.md) | `mcp:github-mcp-server` | `mcp_server` | `2.0.2` | `MIT` | active (verified) | Official GitHub Model Context Protocol server giving coding agents structured access to repositories, issues, pull requests, code search, and Actions workflows. |
+| [GitLab MCP Server](./mcp-servers/gitlab-mcp.md) | `mcp:gitlab-mcp` | `mcp_server` | `unknown` | `unknown` | active (verified) | GitLab's platform-native MCP server endpoint letting agents access projects, issues, merge requests, pipelines, and wikis on a GitLab instance over HTTP with OAuth. |
+| [Linear MCP Server](./mcp-servers/linear-mcp.md) | `mcp:linear-mcp` | `mcp_server` | `unknown` | `Proprietary` | active (verified) | Linear's hosted remote MCP server letting agents read and update issues, projects, cycles, and documents over Streamable HTTP with OAuth 2.1 or bearer tokens. |
 | [Playwright MCP](./mcp-servers/microsoft-playwright.md) | `mcp:microsoft-playwright` | `mcp_server` | `0.0.86` | `Apache-2.0` | active (verified) | Official Microsoft MCP server enabling coding agents to automate Chromium, Firefox, and WebKit via structured accessibility snapshots. |
+| [Sentry MCP Server](./mcp-servers/sentry-mcp.md) | `mcp:sentry-mcp` | `mcp_server` | `4.8.0` | `FSL-1.1-ALv2` | active (verified) | Official Sentry MCP server giving agents OAuth-authenticated access to issues, errors, traces, and Seer root-cause analysis, hosted remotely or self-hosted over stdio. |
 | [Serena MCP](./mcp-servers/oraios-serena.md) | `mcp:oraios-serena` | `mcp_server` | `2.1.0` | `GPL-3.0-or-later` | active (verified) | Open-source MCP server giving coding agents IDE-grade semantic code navigation and symbol-level editing via Language Server Protocol backends. |
+| [Supabase MCP Server](./mcp-servers/supabase-mcp.md) | `mcp:supabase-mcp` | `mcp_server` | `0.21.0` | `Apache-2.0` | active (verified) | Official Supabase MCP server connecting agents to Supabase projects for SQL queries, schema and migration inspection, docs lookup, and project management tools. |
 
 ## Agent Skills (`agent-skills/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Anthropic Agent Skills](./agent-skills/anthropic-skills.md) | `skill:anthropic-skills` | `agent_skill` | `unknown` | `Apache-2.0` | active (verified) | Anthropic's public Agent Skills repository: reference SKILL.md packs (including document skills) demonstrating the agentskills.io format for Claude and compatible agents. |
 | [Caveman](./agent-skills/samber-caveman.md) | `skill:samber-caveman` | `agent_skill` | `1.x` | `MIT` | active (verified) | Terse output-compression Agent Skill keeping every technical fact while stripping prose filler to reduce token usage. |
 | [Ponytail](./agent-skills/samber-ponytail.md) | `skill:samber-ponytail` | `agent_skill` | `1.x` | `MIT` | active (verified) | Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking. |
 | [ToolChain Catalog Research Skill](./agent-skills/toolchain-catalog-research.md) | `skill:toolchain-catalog-research` | `agent_skill` | `2.0.0` | `MIT` | active (verified) | Portable SKILL.md instruction pack teaching coding agents to query the ToolChain MCP server progressively while honoring evidence and unknowns. |
+| [Vercel Agent Skills](./agent-skills/vercel-agent-skills.md) | `skill:vercel-agent-skills` | `agent_skill` | `unknown` | `unknown` | active (verified) | Vercel's official collection of agentskills.io-format skills for coding agents, covering React/Next.js best practices, deployment optimisation, and web design reviews. |
 
 ## Agent Plugins & Extensions (`agent-plugins/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Claude Code Plugin Architecture](./agent-plugins/claude-code-plugins.md) | `plugin:claude-code-plugins` | `plugin_extension` | `1.0` | `Proprietary` | active (verified) | Structured extension packaging format for Claude Code bundling slash commands, agent skills, lifecycle hooks, subagents, and MCP server manifests into one shareable repository. |
+| [Cline](./agent-plugins/cline.md) | `plugin:cline` | `plugin_extension` | `4.1.28` | `Apache-2.0` | active (verified) | Apache-2.0 autonomous coding agent extension for VS Code that plans and executes multi-step file edits, terminal commands, and browser actions with human approval checkpoints. |
+| [Continue](./agent-plugins/continue.md) | `plugin:continue` | `plugin_extension` | `2.0.0` | `Apache-2.0` | active (verified) | Apache-2.0 open-source AI code assistant extension for VS Code and JetBrains IDEs providing chat, autocomplete, and edit workflows configurable via YAML config files. |
 
 ## Agent Frameworks (`agent-frameworks/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Aider](./agent-frameworks/aider.md) | `tech:aider` | `developer_tool` | `0.86.2` | `Apache-2.0` | active (verified) | Open-source AI pair-programming tool in the terminal that edits files in Git-aware workflows, builds a repo map for context, and commits changes with your message. |
+| [AutoGen](./agent-frameworks/autogen.md) | `tech:autogen` | `framework` | `0.7.5` | `MIT` | archived (verified) | Microsoft multi-agent framework for conversational agent systems, with message-passing agents, tools, and model clients in Python and .NET. |
+| [Claude Code](./agent-frameworks/claude-code.md) | `tech:claude-code` | `developer_tool` | `2.1.345` | `Proprietary` | active (verified) | Anthropic's agentic coding tool in the terminal that reads and edits codebases, runs shell commands and tools, and handles Git workflows through natural-language sessions. |
+| [CrewAI](./agent-frameworks/crewai.md) | `tech:crewai` | `framework` | `1.15.51` | `MIT` | active (verified) | Python multi-agent framework by CrewAI Inc. for orchestrating role-playing autonomous agents as crews and flows with tool calling and task delegation. |
 | [LangGraph](./agent-frameworks/langgraph.md) | `tech:langgraph` | `framework` | `1.2.22` | `MIT` | active (verified) | MIT-licensed low-level orchestration framework for building stateful, cyclic, multi-actor AI agents with durable checkpointing and human-in-the-loop interrupts. |
+| [Muse](./agent-frameworks/codex.md) | `tech:codex` | `developer_tool` | `0.177.1` | `Apache-2.0` | active (verified) | OpenAI's open-source lightweight coding agent that runs in the terminal, reads and edits code, executes sandboxed shell commands, and automates software tasks. |
+| [OpenAI Agents SDK](./agent-frameworks/openai-agents-sdk.md) | `tech:openai-agents-sdk` | `framework` | `0.27.0` | `MIT` | active (verified) | OpenAI's lightweight Python framework for building agentic workflows with agents, tools, handoffs, guardrails, sessions, and tracing. |
 | [PydanticAI](./agent-frameworks/pydantic-ai.md) | `tech:pydantic-ai` | `framework` | `2.66.0` | `MIT` | active (verified) | MIT-licensed Python agent framework from the Pydantic team bringing strict type safety, validated structured outputs, dependency injection, and OpenTelemetry tracing. |
 
 ## Agent Rules & Config Harnesses (`agent-rules-configs/`)
@@ -41,10 +57,14 @@ MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [AGENTS.md Open Specification](./agent-rules-configs/agents-md.md) | `resource:agents-md` | `engineering_resource` | `1.0` | `MIT` | active (verified) | Open cross-tool Markdown convention for placing machine-readable build, test, commit, and architectural guidelines at repository roots for AI coding agents. |
+| [GitHub Spec Kit](./agent-rules-configs/spec-kit.md) | `tech:spec-kit` | `developer_tool` | `1.5.0` | `MIT` | active (verified) | MIT-licensed GitHub toolkit that scaffolds spec-driven development workflows — constitution, specs, plans, and tasks — plus per-agent instruction files for AI coding assistants. |
+| [Skills CLI](./agent-rules-configs/skills-cli.md) | `tech:skills-cli` | `developer_tool` | `1.10.1` | `MIT` | active (verified) | MIT-licensed CLI from Vercel Labs for discovering, installing, and managing portable SKILL.md agent-skill packages across coding-agent harnesses. |
 
 ## Agent Sandboxes & Evals (`agent-sandboxes-evals/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [E2B](./agent-sandboxes-evals/e2b.md) | `tech:e2b` | `cloud_service` | `1.0.0` | `Apache-2.0` | active (verified) | Open-source Firecracker microVM cloud sandbox platform and SDK for safely executing untrusted AI-generated code, shell commands, and filesystem workflows. |
+| [Firecracker](./agent-sandboxes-evals/firecracker.md) | `tech:firecracker` | `developer_tool` | `1.18.0` | `Apache-2.0` | active (verified) | Apache-2.0 lightweight virtual machine monitor from AWS that boots hardware-isolated microVMs in ~125ms for running untrusted code and multi-tenant workloads. |
+| [SWE-agent](./agent-sandboxes-evals/swe-agent.md) | `tech:swe-agent` | `developer_tool` | `1.1.0` | `MIT` | active (verified) | MIT-licensed open-source framework for running autonomous software-engineering agents on benchmark tasks, with configurable agent-computer interfaces and containerized evaluation. |
 

@@ -13,11 +13,9 @@ subcategory: relational-databases
 tags:
 - open-source
 - sql
-- relational
-- distributed
-- mysql-compatible
+- distributed-systems
+- mysql
 - acid
-- htap
 maintainer:
   name: PingCAP
   type: company

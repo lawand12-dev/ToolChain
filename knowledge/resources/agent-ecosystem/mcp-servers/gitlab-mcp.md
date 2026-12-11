@@ -13,9 +13,7 @@ subcategory: mcp-servers
 tags:
 - mcp
 - git
-- merge-requests
 - ci-cd
-- remote
 maintainer:
   name: GitLab
   type: company

@@ -15,9 +15,10 @@ maintainer:
   url: "https://vercel.com"
 external_ids:
   github_repo: "vercel-labs/skills"
+  npm_package: "skills"
 links:
   official_site: "https://skills.sh"
-  documentation: "https://skills.sh"
+  documentation: "https://skills.sh/docs"
   repository: "https://github.com/vercel-labs/skills"
   changelog: "https://github.com/vercel-labs/skills/releases"
   security_advisories: "https://github.com/vercel-labs/skills/security/advisories"

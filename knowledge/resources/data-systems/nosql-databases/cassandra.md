@@ -13,10 +13,7 @@ subcategory: nosql-databases
 tags:
 - open-source
 - nosql
-- wide-column
-- distributed
-- apache
-- high-availability
+- distributed-systems
 maintainer:
   name: Apache Software Foundation
   type: foundation
@@ -26,7 +23,7 @@ external_ids:
   github_repo: apache/cassandra
 links:
   official_site: https://cassandra.apache.org
-  documentation: https://cassandra.apache.org/
+  documentation: https://cassandra.apache.org/doc/latest/
   repository: https://github.com/apache/cassandra
   changelog: https://cassandra.apache.org/releases.html
   security_advisories: https://github.com/apache/cassandra/security/advisories

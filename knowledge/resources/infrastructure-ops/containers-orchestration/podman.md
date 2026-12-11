@@ -8,7 +8,7 @@ aliases: ["podman", "Podman Engine"]
 summary: "Podman is a daemonless, rootless-capable OCI container engine for managing containers, pods, images, and Kubernetes-style workloads on Linux."
 primary_category: "infrastructure-ops"
 subcategory: "containers-orchestration"
-tags: ["open-source", "containers", "oci", "rootless", "daemonless", "linux", "kubernetes"]
+tags: ["open-source", "containers", "kubernetes"]
 maintainer:
   name: "Podman Community (Red Hat and contributors)"
   type: "community"

@@ -13,7 +13,7 @@ tags:
 - open-source
 - rag
 - embeddings
-- semantic-search
+- vector-search
 - python
 - llm
 maintainer:
@@ -26,7 +26,7 @@ external_ids:
   github_repo: neuml/txtai
 links:
   official_site: https://neuml.github.io/txtai
-  documentation: https://neuml.github.io/txtai
+  documentation: https://neuml.github.io/txtai/api/
   repository: https://github.com/neuml/txtai
   changelog: https://github.com/neuml/txtai/releases
 license:

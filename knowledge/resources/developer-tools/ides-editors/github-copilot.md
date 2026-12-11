@@ -12,11 +12,9 @@ summary: GitHub's commercial AI assistant providing autocomplete, chat, coding a
 primary_category: developer-tools
 subcategory: ides-editors
 tags:
-- ai-assistant
-- autocomplete
 - coding-agent
-- ide
-- commercial
+- editor
+- managed-saas
 maintainer:
   name: GitHub
   type: company

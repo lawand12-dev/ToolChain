@@ -17,6 +17,7 @@ external_ids:
   npm_package: "prisma"
   purl: "pkg:npm/prisma"
   github_repo: "prisma/prisma"
+  context7_id: "/prisma/prisma"
 links:
   official_site: "https://www.prisma.io"
   documentation: "https://www.prisma.io/docs"

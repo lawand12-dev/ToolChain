@@ -8,7 +8,7 @@ aliases: ["nats-server", "nats-io"]
 summary: "Lightweight high-performance messaging server by Synadia providing pub/sub, request-reply, queues, and JetStream durable streaming."
 primary_category: "data-systems"
 subcategory: "messaging-pipelines"
-tags: ["open-source", "messaging", "pubsub", "streaming", "go", "distributed"]
+tags: ["open-source", "messaging", "go", "distributed-systems"]
 maintainer:
   name: "Synadia / NATS contributors"
   type: "company"

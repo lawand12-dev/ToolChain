@@ -12,10 +12,8 @@ primary_category: infrastructure-ops
 subcategory: secrets-config
 tags:
 - open-source
-- secrets-management
-- pki
-- encryption
-- vault-compatible
+- secrets
+- security
 - self-hosted
 maintainer:
   name: OpenBao Community (Linux Foundation)

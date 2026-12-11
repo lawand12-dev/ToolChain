@@ -23,6 +23,7 @@ external_ids:
   npm_package: "zustand"
   purl: "pkg:npm/zustand"
   github_repo: "pmndrs/zustand"
+  context7_id: "/pmndrs/zustand"
 links:
   official_site: "https://zustand.docs.pmnd.rs"
   documentation: "https://zustand.docs.pmnd.rs/getting-started/introduction"

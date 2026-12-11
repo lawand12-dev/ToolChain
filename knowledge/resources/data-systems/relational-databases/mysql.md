@@ -13,7 +13,6 @@ subcategory: relational-databases
 tags:
 - open-source
 - sql
-- relational
 - acid
 - gpl
 - self-hosted

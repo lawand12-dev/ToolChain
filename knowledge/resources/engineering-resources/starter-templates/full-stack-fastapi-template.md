@@ -8,7 +8,7 @@ aliases: ["full-stack-fastapi-template", "fsa-template"]
 summary: "Tiangolo's maintained full-stack starter wiring a FastAPI/PostgreSQL backend with a React/TypeScript frontend via Docker Compose."
 primary_category: "engineering-resources"
 subcategory: "starter-templates"
-tags: ["open-source", "starter-template", "fastapi", "python", "react", "postgresql", "docker"]
+tags: ["open-source", "starter-template", "fastapi", "python", "react", "postgresql", "containers"]
 maintainer:
   name: "Sebastián Ramírez (FastAPI team)"
   type: "individual"
@@ -16,7 +16,7 @@ maintainer:
 external_ids:
   github_repo: "fastapi/full-stack-fastapi-template"
 links:
-  official_site: "https://github.com/fastapi/full-stack-fastapi-template"
+  official_site: null
   documentation: "https://github.com/fastapi/full-stack-fastapi-template/blob/master/README.md"
   repository: "https://github.com/fastapi/full-stack-fastapi-template"
   changelog: "https://github.com/fastapi/full-stack-fastapi-template/releases"

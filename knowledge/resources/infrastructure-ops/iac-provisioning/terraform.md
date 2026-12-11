@@ -8,7 +8,7 @@ aliases: ["terraform-cli", "tf"]
 summary: "HashiCorp declarative Infrastructure as Code CLI for provisioning cloud and on-prem resources with HCL, providers, and remote state."
 primary_category: "infrastructure-ops"
 subcategory: "iac-provisioning"
-tags: ["iac", "hcl", "cli-first", "cloud", "devops"]
+tags: ["iac", "cli-first", "ci-cd"]
 maintainer:
   name: "HashiCorp (IBM)"
   type: "company"

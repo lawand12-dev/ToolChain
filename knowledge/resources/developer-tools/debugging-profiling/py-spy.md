@@ -8,7 +8,7 @@ aliases: ["pyspy"]
 summary: "Sampling profiler for Python programs that shows live stacks, top functions, and flame graphs without restarting or modifying the target."
 primary_category: "developer-tools"
 subcategory: "debugging-profiling"
-tags: ["open-source", "profiling", "python", "cli-first", "observability"]
+tags: ["open-source", "observability", "python", "cli-first"]
 maintainer:
   name: "Ben Frederickson"
   type: "individual"
@@ -16,9 +16,10 @@ maintainer:
 external_ids:
   purl: "pkg:pypi/py-spy"
   github_repo: "benfred/py-spy"
+  pypi_package: "py-spy"
 links:
-  official_site: "https://github.com/benfred/py-spy"
-  documentation: "https://github.com/benfred/py-spy#usage"
+  official_site: null
+  documentation: null
   repository: "https://github.com/benfred/py-spy"
   changelog: "https://github.com/benfred/py-spy/releases"
   security_advisories: "https://github.com/benfred/py-spy/security/advisories"

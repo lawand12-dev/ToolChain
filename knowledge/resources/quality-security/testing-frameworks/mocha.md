@@ -15,7 +15,6 @@ tags:
 - javascript
 - nodejs
 - unit-testing
-- tdd
 maintainer:
   name: Mocha Contributors
   type: community
@@ -26,7 +25,7 @@ external_ids:
   github_repo: mochajs/mocha
 links:
   official_site: https://mochajs.org
-  documentation: https://mochajs.org/
+  documentation: https://mochajs.org/api/
   repository: https://github.com/mochajs/mocha
   changelog: https://github.com/mochajs/mocha/releases
   security_advisories: https://github.com/mochajs/mocha/security/advisories

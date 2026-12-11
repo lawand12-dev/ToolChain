@@ -27,7 +27,7 @@ external_ids:
   context7_id: /ChromeDevTools/chrome-devtools-mcp
 links:
   official_site: https://developer.chrome.com/docs/devtools/agents
-  documentation: https://developer.chrome.com/docs/devtools/agents
+  documentation: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/README.md
   repository: https://github.com/ChromeDevTools/chrome-devtools-mcp
   changelog: https://github.com/ChromeDevTools/chrome-devtools-mcp/releases
   security_advisories: https://github.com/ChromeDevTools/chrome-devtools-mcp/security/advisories

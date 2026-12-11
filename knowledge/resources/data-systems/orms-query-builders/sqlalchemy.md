@@ -25,6 +25,7 @@ external_ids:
   pypi_package: sqlalchemy
   purl: pkg:pypi/sqlalchemy
   github_repo: sqlalchemy/sqlalchemy
+  context7_id: /sqlalchemy/sqlalchemy
 links:
   official_site: https://www.sqlalchemy.org
   documentation: https://docs.sqlalchemy.org/en/latest/orm/quickstart.html

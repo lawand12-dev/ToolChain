@@ -25,6 +25,7 @@ external_ids:
   github_repo: grpc/grpc
   pypi_package: grpcio
   purl: pkg:pypi/grpcio@1.86.0
+  context7_id: /grpc/grpc
 links:
   official_site: https://grpc.io
   documentation: https://grpc.io/docs/languages/python/quickstart/

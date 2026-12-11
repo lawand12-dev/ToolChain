@@ -15,7 +15,6 @@ tags:
 - typescript
 - components
 - accessibility
-- design-system
 maintainer:
   name: Chakra UI Contributors
   type: community

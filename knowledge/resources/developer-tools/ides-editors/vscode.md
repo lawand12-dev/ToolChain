@@ -8,7 +8,7 @@ aliases: ["vscode", "vs-code", "code"]
 summary: "Microsoft's extensible cross-platform code editor with built-in Git, debugging, integrated terminal, and a large extension marketplace."
 primary_category: "developer-tools"
 subcategory: "ides-editors"
-tags: ["editor", "ide", "typescript", "extensions", "debugging", "lsp"]
+tags: ["editor", "typescript", "extensible", "debugging", "lsp"]
 maintainer:
   name: "Microsoft"
   type: "company"

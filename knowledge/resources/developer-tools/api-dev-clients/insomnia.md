@@ -8,7 +8,7 @@ aliases: ["Insomnia REST client", "Kong Insomnia"]
 summary: "Apache-2.0 open-source API development client by Kong for designing, debugging, and testing REST, GraphQL, gRPC, and WebSocket APIs with Git-syncable projects."
 primary_category: "developer-tools"
 subcategory: "api-dev-clients"
-tags: ["open-source", "api-first", "gui", "graphql", "grpc", "typescript"]
+tags: ["open-source", "api-first", "desktop", "graphql", "rpc", "typescript"]
 maintainer:
   name: "Kong, Inc."
   type: "company"

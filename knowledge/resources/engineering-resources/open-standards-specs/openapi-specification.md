@@ -14,10 +14,8 @@ subcategory: open-standards-specs
 tags:
 - open-source
 - open-standard
-- api
-- rest
+- http-framework
 - documentation
-- specification
 maintainer:
   name: OpenAPI Initiative
   type: foundation

@@ -24,8 +24,8 @@ external_ids:
   github_repo: getsops/sops
   purl: pkg:github/getsops/sops@v3.13.3
 links:
-  official_site: https://github.com/getsops/sops
-  documentation: https://github.com/getsops/sops
+  official_site: https://getsops.io/
+  documentation: null
   repository: https://github.com/getsops/sops
   changelog: https://github.com/getsops/sops/releases
   security_advisories: https://github.com/getsops/sops/security/advisories

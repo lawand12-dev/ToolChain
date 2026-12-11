@@ -8,7 +8,7 @@ aliases: ["nvim", "neovim-editor"]
 summary: "Extensible modal terminal editor forked from Vim with a Lua-native configuration API, built-in LSP client, tree-sitter, and terminal access."
 primary_category: "developer-tools"
 subcategory: "ides-editors"
-tags: ["open-source", "editor", "vim", "lua", "terminal", "local-first", "lsp"]
+tags: ["open-source", "editor", "terminal", "local-first", "lsp"]
 maintainer:
   name: "Neovim contributors"
   type: "community"

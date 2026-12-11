@@ -13,7 +13,6 @@ subcategory: agent-frameworks
 tags:
 - coding-agent
 - cli-first
-- pair-programming
 - open-source
 - git
 maintainer:

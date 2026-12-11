@@ -8,7 +8,7 @@ aliases: ["nuxt", "Nuxt 4"]
 summary: "Nuxt is the full-stack Vue framework providing file-system routing, SSR/SSG/hybrid rendering, server routes, and auto-imports on top of Vue and Vite/Nitro."
 primary_category: "application-engineering"
 subcategory: "fullstack-frameworks"
-tags: ["open-source", "vue", "typescript", "ssr", "ssg", "fullstack", "vite", "nitro"]
+tags: ["open-source", "vue", "typescript", "ssr", "static-site", "fullstack", "vite", "runtime"]
 maintainer:
   name: "Nuxt Team"
   type: "community"
@@ -16,6 +16,8 @@ maintainer:
 external_ids:
   github_repo: "nuxt/nuxt"
   purl: "pkg:npm/nuxt"
+  npm_package: "nuxt"
+  context7_id: "/nuxt/nuxt"
 links:
   official_site: "https://nuxt.com"
   documentation: "https://nuxt.com/docs/getting-started/introduction"
