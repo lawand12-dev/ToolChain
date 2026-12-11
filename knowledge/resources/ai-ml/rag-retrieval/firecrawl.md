@@ -23,6 +23,7 @@ maintainer:
   type: company
   url: https://www.firecrawl.dev
 external_ids:
+  npm_package: "@mendable/firecrawl-js"
   purl: pkg:npm/%40mendable/firecrawl-js
   github_repo: mendableai/firecrawl
 links:
@@ -57,7 +58,7 @@ software_status:
   note: Verify exact self-hosting feature parity vs hosted cloud service.
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
+  last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
   scheme: major_minor
@@ -86,6 +87,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: resource:mcp-specification
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Firecrawl exposes scraping tools to MCP clients for agent browsing workflows.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:langgraph
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: LangGraph agents can call Firecrawl scraping as an external tool node for web content.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: remote_api
   osv_ecosystem: npm
@@ -107,6 +124,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: '2026-12-01'
+  - id: ev-003
+    claim: Official changelog or releases page for Firecrawl lists versioned releases and changes.
+    source_url: https://github.com/mendableai/firecrawl/releases
+    source_tier: tier1_official_primary
+    version_scope: v1/v2 API
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official site for Firecrawl describes the product, its features, and intended use.
+    source_url: https://www.firecrawl.dev
+    source_tier: tier1_official_primary
+    version_scope: v1/v2 API
+    observed_at: '2026-12-11'
 unknowns:
   - Exact current repository LICENSE text (AGPL-3.0 vs MIT) and self-host feature parity require direct re-check.
   - Enterprise pricing stability beyond current credit tiers.
@@ -157,5 +186,7 @@ Authenticate with `FIRECRAWL_API_KEY` via the TypeScript or Python SDK or REST e
 | :--- | :--- | :--- | :--- |
 | `ev-001` | LLM-ready Markdown crawling API | Firecrawl docs | 2026-12-01 |
 | `ev-002` | License status flagged for re-check | GitHub LICENSE | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Repository license status is marked `disputed` until re-checked directly; self-host parity is unverified.

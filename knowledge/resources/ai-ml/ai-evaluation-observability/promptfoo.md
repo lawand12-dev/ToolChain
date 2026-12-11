@@ -1,0 +1,205 @@
+---
+schema_version: "2.0.0"
+id: "tech:promptfoo"
+record_revision: 1
+kind: "developer_tool"
+name: "Promptfoo"
+aliases: ["promptfoo eval", "promptfoo redteam"]
+summary: "MIT-licensed CLI and library for evaluating and red-teaming LLM applications with declarative YAML test suites, assertions, LLM-as-judge graders, and vulnerability scans."
+primary_category: "ai-ml"
+subcategory: "ai-evaluation-observability"
+tags: ["open-source", "evaluation", "red-teaming", "cli-first", "typescript", "security"]
+maintainer:
+  name: "Promptfoo, Inc."
+  type: "company"
+  url: "https://www.promptfoo.dev"
+external_ids:
+  github_repo: "promptfoo/promptfoo"
+links:
+  official_site: "https://www.promptfoo.dev"
+  documentation: "https://www.promptfoo.dev/docs/intro"
+  repository: "https://github.com/promptfoo/promptfoo"
+  changelog: "https://github.com/promptfoo/promptfoo/releases"
+  security_advisories: "https://github.com/promptfoo/promptfoo/security/advisories"
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "MIT-licensed CLI/library is free and local-first; model provider API usage for eval runs is billed separately, and optional hosted features are paid."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows"]
+languages: ["TypeScript", "YAML", "JavaScript", "Python"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Actively maintained with frequent minor releases; 0.127.0 verified on 2026-12-11 via GitHub releases."
+verification:
+  status: "verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 90
+versions:
+  scheme: "semver"
+  latest_stable: "0.127.0"
+  lts: null
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
+      eol_at: null
+      snapshot_path: null
+      migration_url: null
+fit:
+  use_when:
+    - statement: "You need repeatable, CI-runnable LLM evaluations defined as YAML tests with deterministic assertions and optional LLM-as-judge grading."
+      evidence_ids: ["ev-002"]
+    - statement: "You want to red-team an exposed LLM app (prompt injection, data leakage, jailbreak probes) before launch and track regressions per release."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "You only need production trace inspection; promptfoo evaluates offline test cases rather than live traffic (pair with a tracing tool)."
+      evidence_ids: ["ev-002"]
+    - statement: "Your team cannot run grader/provider API calls from CI due to data-residency constraints on test payloads."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Local-first YAML evals keep test data in your repo, but 0.x release cadence means config/assertion APIs can shift between minors — pin the version."
+      evidence_ids: ["ev-001", "ev-002"]
+relationships:
+  - target_id: "tech:langfuse"
+    relation: "works_with"
+    source_version_range: ">=0.127.0"
+    target_version_range: ">=3.0"
+    conditions: "Promptfoo covers pre-deploy evals/red-teaming while Langfuse traces production runs; eval datasets can be sourced from traced production examples."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: ">=0.127.0"
+    target_version_range: null
+    conditions: "Runs as a CLI gate in GitHub Actions pull-request checks, failing on assertion regressions."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:arize-phoenix"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both evaluate LLM applications, with Promptfoo emphasizing scripted evals and Phoenix emphasizing tracing and observability."
+    status: "verified"
+    evidence_ids: ["ev-004"]
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["outbound_https", "llm_provider_api_keys", "filesystem_read_write"]
+  trust_notes: "Eval configs can execute provider scripts and send vars to model APIs; keep secrets in CI env vars, pin promptfoo in lockfiles, and treat red-team targets as hostile-input generators."
+evidence:
+  - id: "ev-001"
+    claim: "Promptfoo 0.127.0 is published on GitHub under MIT."
+    source_url: "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.127.0"
+    observed_at: "2026-12-11"
+  - id: "ev-002"
+    claim: "Official Promptfoo documentation covers YAML eval configs, assertions, LLM-as-judge grading, red-teaming scans, and CI integration."
+    source_url: "https://www.promptfoo.dev/docs/intro"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.127.x"
+    observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Promptfoo lists versioned releases and changes."
+    source_url: "https://github.com/promptfoo/promptfoo/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.127.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for Promptfoo describes the product, its features, and intended use."
+    source_url: "https://www.promptfoo.dev"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.127.x"
+    observed_at: "2026-12-11"
+unknowns:
+  - "Assertion types, red-team plugins, and provider config fields evolve quickly in 0.x; verify exact keys against the pinned 0.127.0 docs before wiring CI gates."
+spec:
+  interface: "cli"
+  install_methods: ["npm", "npx", "homebrew", "docker"]
+  primary_workflows: ["llm_evaluation", "red_teaming", "regression_testing", "model_comparison"]
+  config_files: ["promptfooconfig.yaml"]
+  ci_integration: true
+  offline_capable: false
+  lsp_or_ide_support: false
+---
+
+# Promptfoo
+
+## Overview
+Promptfoo is an MIT-licensed CLI (and TypeScript/Python library) for testing LLM applications. Tests are declared in YAML: prompts, providers (model APIs, local servers, or your own HTTP endpoint / Python/JS script), and test cases with assertions — deterministic checks like `contains`, `regex`, and JSON-schema validation, plus LLM-as-judge graders for semantic criteria. The same tool runs adversarial red-team scans (prompt injection, PII leakage, jailbreaks) and works as a pull-request quality gate, comparing prompts/models on cost, latency, and pass rate.
+
+## When to use
+- Gating prompt/model changes in CI with scored test suites and regression thresholds.
+- Pre-launch red-teaming of a chat/RAG app: generate attack cases, score defenses, iterate.
+- Side-by-side provider/model selection on your own dataset (quality vs cost/latency).
+
+## When to avoid
+- Live production tracing and debugging; use an observability platform for in-flight runs.
+- Suites whose test payloads may never leave your VPC unless you self-host providers/graders accordingly.
+
+## Installation and setup
+Install the pinned CLI globally (or run via `npx promptfoo@0.127.0`):
+
+```bash
+npm install -g promptfoo@0.127.0
+export OPENAI_API_KEY="sk-..."   # provider/grader keys via environment only
+```
+
+## Configuration and usage
+Define prompts, providers, and assertions in `promptfooconfig.yaml`:
+
+```yaml
+prompts:
+  - "Summarize the ticket in one sentence: {{ticket}}"
+providers:
+  - id: openai:gpt-4.1-mini
+tests:
+  - description: "Handles a password-reset ticket"
+    vars:
+      ticket: "Customer cannot reset SSO password, locked out before board meeting"
+    assert:
+      - type: contains
+        value: "password"
+      - type: llm-rubric
+        value: "Mentions the password reset problem and a next step"
+```
+
+Run the suite and inspect failures in the local viewer:
+
+```bash
+promptfoo eval
+promptfoo view
+```
+
+For red-teaming, `promptfoo redteam run` generates adversarial probes against your target config and reports vulnerabilities by category.
+
+## Limitations and trade-offs
+- 0.x API churn: assertion/plugin names change between minors, so pin `promptfoo@0.127.0` in CI and lockfiles.
+- LLM-as-judge graders add API cost and grader variance; anchor critical gates with deterministic assertions.
+- Evals sample behavior; passing suites do not prove production safety — pair with tracing and monitoring.
+
+## Security and trust
+- Keep provider API keys in CI secrets/environment, never in `promptfooconfig.yaml`.
+- Custom provider scripts execute locally; review them like build scripts, especially in CI.
+- Red-team runs intentionally produce hostile prompts — run them only against systems you own/are authorized to test.
+
+## Version notes
+- `0.127.0` is the latest verified stable release as of 2026-12-11 (GitHub `releases/latest`, MIT).
+- Pre-1.0 versioning: treat minor bumps as potentially breaking for configs; re-run suites after upgrading.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Release `0.127.0` and `MIT` license | GitHub release + license | 2026-12-11 |
+| `ev-002` | YAML evals, assertions, graders, red-teaming, CI | promptfoo.dev/docs | 2026-12-11 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
+
+**Unknowns:** Exact assertion/plugin keys for 0.127.0 should be checked against that version's docs before wiring gates.

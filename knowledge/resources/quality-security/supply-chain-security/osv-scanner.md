@@ -39,7 +39,7 @@ software_status:
   note: "v2.x architecture powered by OSV-SCALIBR extractors for lockfiles, containers, and guided remediation; v2.6.0 verified on 2026-12-01."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -114,6 +114,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official repository for OSV-Scanner contains source code, README, and project documentation."
+    source_url: "https://github.com/google/osv-scanner"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official security page for OSV-Scanner provides the project vulnerability reporting and advisory channel."
+    source_url: "https://github.com/google/osv-scanner/security/advisories"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact language coverage for experimental call-graph reachability and automated fix subcommands evolves across 2.x minor releases."
 spec:
@@ -194,5 +206,7 @@ For air-gapped environments, download OSV ecosystem databases once and run with 
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v2.6.0` and `Apache-2.0` license | GitHub releases | 2026-12-01 |
 | `ev-002` | Lockfile/SBOM/image scanning, config, offline mode | google.github.io/osv-scanner | 2026-12-01 |
+| `ev-003` | Official repository | GitHub repository | 2026-12-11 |
+| `ev-004` | Security advisories | Security advisories | 2026-12-11 |
 
 **Unknowns:** Language-by-language availability of call-graph reachability and guided remediation flags continues to expand across `2.x` minors.

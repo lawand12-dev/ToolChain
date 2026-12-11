@@ -51,8 +51,8 @@ software_status:
   note: "Maintains RESP2/RESP3 wire compatibility with Redis 7.2 clients while advancing multithreaded I/O, hash table efficiency, and clustering."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
-  review_interval_days: 90
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "9.2.0"
@@ -104,6 +104,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: "tech:redis"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Valkey is the Linux Foundation fork and drop-in alternative to Redis."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -125,6 +133,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "9.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Valkey lists versioned releases and changes."
+    source_url: "https://github.com/valkey-io/valkey/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for Valkey describes the product, its features, and intended use."
+    source_url: "https://valkey.io"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Client-specific feature divergence for post-7.2 Redis commands vs Valkey 9.x enhancements (such as hash field expiration and cluster slot migration) should be verified per SDK."
 spec:
@@ -229,5 +249,7 @@ await client.close();
 | :--- | :--- | :--- | :--- |
 | `ev-001` | BSD-3-Clause license and `9.2.0` release | Valkey GitHub | 2026-12-01 |
 | `ev-002` | RESP compatibility, persistence, Cluster/Sentinel docs | Valkey official docs | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact command parity for newer proprietary Redis 8+ features versus Valkey 9.x additions should be checked per client SDK before migration.

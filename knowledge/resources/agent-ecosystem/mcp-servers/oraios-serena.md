@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://github.com/oraios"
 external_ids:
+  context7_id: "/oraios/serena"
   github_repo: "oraios/serena"
 links:
   official_site: null
@@ -38,7 +39,7 @@ software_status:
   note: "Actively maintained LSP-backed coding agent toolkit; v2.1.0 adds broader language server integration and mode controls."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -80,6 +81,14 @@ relationships:
     conditions: "Recommended launcher via uvx to run Serena in an isolated Python environment without global installs."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Serena is implemented in Python and launched in an isolated Python environment with uvx."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -99,6 +108,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Serena documentation feature overview describes LSP-backed symbol tools, project memories, and supported language servers."
+    source_url: "https://oraios.github.io/serena/01-about/025_features.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Serena client-usage documentation describes connecting MCP clients such as coding agents to Serena."
+    source_url: "https://oraios.github.io/serena/02-usage/030_clients.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact LSP feature parity varies by language server backend (for example Pyright vs rust-analyzer vs gopls) and should be tested per repository."
 spec:
@@ -194,5 +215,7 @@ In a typical agent workflow, call `get_symbols_overview` on a module, inspect ex
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v2.1.0` and `GPL-3.0-or-later` license | GitHub releases | 2026-12-01 |
 | `ev-002` | LSP symbol tools, memories, and `uvx` MCP setup | GitHub README | 2026-12-01 |
+| `ev-003` | Official feature overview | Serena docs features | 2026-12-11 |
+| `ev-004` | MCP client connection docs | Serena docs clients | 2026-12-11 |
 
 **Unknowns:** Exact LSP feature parity across every supported language server backend varies by upstream server version and workspace setup.

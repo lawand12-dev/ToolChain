@@ -23,6 +23,7 @@ maintainer:
   type: company
   url: https://www.context.dev
 external_ids:
+  npm_package: context.dev
   purl: pkg:npm/context.dev
 links:
   official_site: https://www.context.dev
@@ -59,7 +60,7 @@ software_status:
   note: Hosted-only API; open-source Apache-2.0 client SDKs.
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
+  last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
   scheme: major_minor
@@ -85,6 +86,22 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: Both turn live websites into LLM-ready Markdown and structured JSON.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: resource:mcp-specification
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Context.dev exposes its search and scraping tools to agents over MCP.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:langgraph
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: LangGraph agents can call Context.dev web search as an external retrieval tool node.
     status: verified
     evidence_ids:
       - ev-001
@@ -115,6 +132,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: v2
     observed_at: '2026-12-01'
+  - id: ev-004
+    claim: Official changelog or releases page for context.dev lists versioned releases and changes.
+    source_url: https://docs.context.dev/changelog.md
+    source_tier: tier1_official_primary
+    version_scope: v1 API / v2 SDKs
+    observed_at: '2026-12-11'
 unknowns:
   - Long-term pricing stability and self-hosted edition roadmap are unknown.
 spec:
@@ -169,5 +192,6 @@ const client = new ContextDev({ apiKey: process.env.CONTEXT_DEV_API_KEY });
 | `ev-001` | Unified scraping, crawling, search API | context.dev docs | 2026-12-01 |
 | `ev-002` | SOC 2 Type 2 trust center | trust.context.dev | 2026-12-01 |
 | `ev-003` | Apache-2.0 SDK license | GitHub LICENSE | 2026-12-01 |
+| `ev-004` | Releases and changelog | Official changelog | 2026-12-11 |
 
 **Unknowns:** Self-hosted roadmap and long-term pricing tiers are unknown.

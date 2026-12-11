@@ -53,8 +53,8 @@ software_status:
   note: 6-week release train with backward-compatible editions (2021, 2024).
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
-  review_interval_days: 365
+  last_verified_at: '2026-12-11'
+  review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 1.100.1
@@ -73,7 +73,32 @@ fit:
     - statement: Longer release build compile times and steeper initial learning curve around lifetimes and async traits.
       evidence_ids:
         - ev-002
-relationships: []
+relationships:
+  - target_id: tech:go
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: Rust and Go are both compiled native languages used for systems and infrastructure software.
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: tech:tauri
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Tauri desktop applications are written in Rust for the native backend.
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: tech:zed
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: The Zed editor is implemented in Rust.
+    status: verified
+    evidence_ids:
+      - ev-002
+
 security:
   execution_model: local_code
   osv_ecosystem: crates.io
@@ -94,6 +119,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 1.x
     observed_at: '2026-12-01'
+  - id: ev-003
+    claim: Official Rust site documents installing the Rust toolchain with rustup for the host platform.
+    source_url: https://www.rust-lang.org/tools/install
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official Cargo documentation describes Cargo as Rust build system and package manager for dependencies and workspaces.
+    source_url: https://doc.rust-lang.org/cargo/
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: '2026-12-11'
 unknowns:
   - Specific latest minor release number beyond the 1.x rolling release train is updated dynamically.
 spec:
@@ -156,5 +193,7 @@ fn main() {
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT OR Apache-2.0 dual license | Rust COPYRIGHT | 2026-12-01 |
 | `ev-002` | Ownership safety, Cargo, Wasm | The Rust Book | 2026-12-01 |
+| `ev-003` | rustup installation instructions | rust-lang.org install | 2026-12-11 |
+| `ev-004` | Cargo build and package manager | Cargo book | 2026-12-11 |
 
 **Unknowns:** Exact latest `1.xx.x` minor version number rolls every 6 weeks.

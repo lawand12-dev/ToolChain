@@ -25,6 +25,7 @@ maintainer:
 external_ids:
   purl: "pkg:pypi/vllm"
   github_repo: "vllm-project/vllm"
+  pypi_package: "vllm"
 links:
   official_site: "https://vllm.ai"
   documentation: "https://docs.vllm.ai/"
@@ -55,7 +56,7 @@ software_status:
   note: "Pre-1.0 rapid release cadence supporting CUDA, ROCm, TPU, and structured decoding across major open-weight model families."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -131,6 +132,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for vLLM lists versioned releases and changes."
+    source_url: "https://github.com/vllm-project/vllm/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.33.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for vLLM describes the product, its features, and intended use."
+    source_url: "https://vllm.ai"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.33.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact GPU throughput and quantization accuracy vary strongly by model architecture, CUDA toolkit version, and hardware generation (H100, B200, L40S, MI300X) and must be benchmarked per workload."
 spec:
@@ -244,5 +257,7 @@ print(resp.choices[0].message.content)
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 license and `0.33.0` release | vLLM GitHub | 2026-12-01 |
 | `ev-002` | PagedAttention, continuous batching, OpenAI API | vLLM official docs | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Hardware-specific tokens-per-second throughput and quantization degradation depend on target GPU generation and model weights and must be benchmarked locally.

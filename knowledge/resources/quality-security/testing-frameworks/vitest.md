@@ -23,6 +23,7 @@ maintainer:
   type: community
   url: https://vitest.dev
 external_ids:
+  npm_package: vitest
   purl: pkg:npm/vitest
   github_repo: vitest-dev/vitest
 links:
@@ -56,8 +57,8 @@ software_status:
   note: Actively maintained alongside Vite.
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
-  review_interval_days: 180
+  last_verified_at: '2026-12-11'
+  review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 5.1.2
@@ -85,6 +86,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:vite
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Vitest is built on Vite and reuses Vite config, plugins, and transforms for tests.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:react
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Vitest tests React components in jsdom or browser mode with React Testing Library.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -105,6 +122,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: '2026-12-01'
+  - id: ev-003
+    claim: Official Vitest features guide documents the Vite-native test experience, watch mode, mocking, and coverage.
+    source_url: https://vitest.dev/guide/features.html
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official Vitest configuration reference documents config options for test inclusion, environment, and reporters.
+    source_url: https://vitest.dev/config/
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: '2026-12-11'
 unknowns:
   - Long-term browser-mode stabilization details across all CI providers require re-verification per minor release.
 spec:
@@ -163,5 +192,7 @@ npx vitest run --coverage
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Vite-native, TypeScript, Jest API | Vitest Guide | 2026-12-01 |
 | `ev-002` | MIT license | Vitest GitHub LICENSE | 2026-12-01 |
+| `ev-003` | Vite-native testing features | Vitest features guide | 2026-12-11 |
+| `ev-004` | Test configuration reference | Vitest config docs | 2026-12-11 |
 
 **Unknowns:** Browser-mode CI stability across non-Chromium drivers requires per-release verification.

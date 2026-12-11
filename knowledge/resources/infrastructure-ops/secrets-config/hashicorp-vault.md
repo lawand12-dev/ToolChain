@@ -23,6 +23,7 @@ maintainer:
   type: company
   url: https://www.hashicorp.com
 external_ids:
+  context7_id: /hashicorp/vault
   github_repo: hashicorp/vault
 links:
   official_site: https://www.vaultproject.io
@@ -56,7 +57,7 @@ software_status:
   note: Widely deployed enterprise secrets and dynamic-credentials standard; OpenBao exists as a Linux Foundation MPL-2.0 community fork.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -99,6 +100,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:github-actions
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: GitHub Actions authenticates to Vault with OIDC JWT exchange for short-lived secrets.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: network_service
   osv_ecosystem: Go
@@ -120,6 +129,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official documentation for HashiCorp Vault describes setup, features, and usage workflows.
+    source_url: https://developer.hashicorp.com/vault/docs
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for HashiCorp Vault describes the product, its features, and intended use.
+    source_url: https://www.vaultproject.io
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact HCP Vault hourly cluster pricing and Enterprise namespace licensing require current HashiCorp quotes.
 spec:
@@ -183,5 +204,7 @@ vault kv get -mount=secret payments/stripe
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Vault v2.2.2 secrets, dynamic creds, PKI, BSL-1.1 | GitHub Releases / docs | 2026-12-01 |
 | `ev-002` | Community vs Enterprise and HCP Vault tiers | HashiCorp pricing | 2026-12-01 |
+| `ev-003` | Official documentation | Official docs | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact HCP Vault hourly cluster pricing and Enterprise namespace licensing require current HashiCorp quotes.

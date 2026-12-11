@@ -20,8 +20,11 @@ maintainer:
   type: "company"
   url: "https://astral.sh"
 external_ids:
+  context7_id: "/astral-sh/uv"
+  crates_crate: "uv"
   purl: "pkg:pypi/uv"
   github_repo: "astral-sh/uv"
+  pypi_package: "uv"
 links:
   official_site: null
   documentation: "https://docs.astral.sh/uv/"
@@ -53,7 +56,7 @@ software_status:
   note: "Pre-1.0 SemVer with rapid release cadence and broad production adoption across Python projects."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -134,6 +137,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official uv feature guide lists package installation, resolving, running, and tool management capabilities."
+    source_url: "https://docs.astral.sh/uv/getting-started/features/"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact timeline for a 1.0.0 stability milestone has not been announced in this revision."
 spec:
@@ -247,5 +256,6 @@ CMD ["uv", "run", "--no-sync", "uvicorn", "src.main:app", "--host", "0.0.0.0", "
 | `ev-001` | MIT OR Apache-2.0 dual license | astral-sh/uv LICENSE-MIT | 2026-12-01 |
 | `ev-002` | Universal lockfile, Python manager, workspaces | docs.astral.sh/uv | 2026-12-01 |
 | `ev-003` | Isolated CLI tool execution (`uvx`) | Astral uv tools guide | 2026-12-01 |
+| `ev-004` | Installer and tool features list | uv features guide | 2026-12-11 |
 
 **Unknowns:** Exact timeline for a 1.0.0 stability milestone has not been announced in this revision.

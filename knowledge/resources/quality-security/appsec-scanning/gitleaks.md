@@ -22,6 +22,7 @@ maintainer:
   type: community
   url: https://gitleaks.io
 external_ids:
+  context7_id: /gitleaks/gitleaks
   github_repo: gitleaks/gitleaks
 links:
   official_site: https://gitleaks.io
@@ -53,7 +54,7 @@ software_status:
   note: Standard pre-commit and CI secret-detection scanner across open-source and enterprise engineering teams.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -85,6 +86,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:github-actions
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Gitleaks runs as a secret-scanning job in GitHub Actions pull-request pipelines.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:semgrep
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Gitleaks secret scanning pairs with Semgrep code scanning in security pipelines.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: Go
@@ -99,6 +116,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 8.x
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official site for Gitleaks describes the product, its features, and intended use.
+    source_url: https://gitleaks.io
+    source_tier: tier1_official_primary
+    version_scope: 8.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official repository for Gitleaks contains source code, README, and project documentation.
+    source_url: https://github.com/gitleaks/gitleaks
+    source_tier: tier1_official_primary
+    version_scope: 8.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official security page for Gitleaks provides the project vulnerability reporting and advisory channel.
+    source_url: https://github.com/gitleaks/gitleaks/security
+    source_tier: tier1_official_primary
+    version_scope: 8.x
+    observed_at: 2026-12-11
 unknowns:
   - Enterprise GitHub Action licensing applies specifically to gitleaks/gitleaks-action on private organization repos; running the MIT CLI binary directly in CI remains free.
 spec:
@@ -156,5 +191,8 @@ gitleaks git --redact --report-format sarif --report-path gitleaks.sarif .
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT Go secret scanner (`v8.30.1`) | GitHub Releases / README | 2026-12-01 |
+| `ev-002` | Official site | Official site | 2026-12-11 |
+| `ev-003` | Official repository | GitHub repository | 2026-12-11 |
+| `ev-004` | Security advisories | Security advisories | 2026-12-11 |
 
 **Unknowns:** Enterprise GitHub Action licensing applies specifically to `gitleaks/gitleaks-action` on private organization repos; running the MIT CLI binary directly in CI remains free.

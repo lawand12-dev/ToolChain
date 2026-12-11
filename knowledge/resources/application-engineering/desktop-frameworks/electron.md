@@ -20,7 +20,9 @@ maintainer:
   type: foundation
   url: https://www.electronjs.org
 external_ids:
+  context7_id: /electron/electron
   github_repo: electron/electron
+  npm_package: electron
   purl: pkg:npm/electron
 links:
   official_site: https://www.electronjs.org
@@ -53,7 +55,7 @@ software_status:
   note: Ships rapid Chromium-aligned major releases every 8 weeks with 3 active supported branches.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 90
 versions:
   scheme: semver
@@ -85,6 +87,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: tech:react
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Electron desktop UIs are commonly built with React in the renderer process.
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: tech:vite
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Vite dev servers and electron-vite tooling provide fast Electron development reloads.
+    status: verified
+    evidence_ids:
+      - ev-002
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -107,6 +125,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 45.x
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official site for Electron describes the product, its features, and intended use.
+    source_url: https://www.electronjs.org
+    source_tier: tier1_official_primary
+    version_scope: 45.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for Electron contains source code, README, and project documentation.
+    source_url: https://github.com/electron/electron
+    source_tier: tier1_official_primary
+    version_scope: 45.x
+    observed_at: 2026-12-11
 unknowns:
   - Code-signing and notarization costs depend on Apple Developer and Windows EV certificate providers.
 spec:
@@ -175,5 +205,7 @@ const win = new BrowserWindow({
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license and `v45.5.0` release | GitHub Releases | 2026-12-01 |
 | `ev-002` | Multi-process architecture and security checklist | Official Electron docs | 2026-12-01 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Code-signing and notarization costs depend on Apple Developer and Windows EV certificate providers.

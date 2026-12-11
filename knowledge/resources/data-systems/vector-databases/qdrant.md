@@ -39,8 +39,8 @@ software_status:
   note: "Actively maintained single-binary Rust vector database."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
-  review_interval_days: 90
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.20.2"
@@ -70,6 +70,22 @@ relationships:
     conditions: "Commonly paired with PostgreSQL as the primary source of truth for metadata and transactional state."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:pgvector"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Qdrant is a dedicated vector database alternative to storing vectors in PostgreSQL with pgvector."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Qdrant publishes a Docker image for local deployment of the vector database."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "network_service"
   osv_ecosystem: "crates.io"
@@ -89,6 +105,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Qdrant lists versioned releases and changes."
+    source_url: "https://github.com/qdrant/qdrant/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for Qdrant describes the product, its features, and intended use."
+    source_url: "https://qdrant.tech"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact RAM/disk footprint depends heavily on embedding dimensionality and scalar/binary quantization settings."
 spec:
@@ -136,5 +164,7 @@ Connect via REST (`:6333`) or gRPC (`:6334`) using `@qdrant/js-client-rest` or `
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v1.20.2` & Apache-2.0 | GitHub release | 2026-12-01 |
 | `ev-002` | Vector search & cloud/self-host overview | qdrant.tech/documentation | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Hardware sizing depends on embedding count, dimensions, and quantization mode.

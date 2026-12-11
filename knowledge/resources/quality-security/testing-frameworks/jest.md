@@ -21,6 +21,8 @@ maintainer:
   type: foundation
   url: https://jestjs.io
 external_ids:
+  context7_id: /jestjs/jest
+  npm_package: jest
   purl: pkg:npm/jest
   github_repo: jestjs/jest
 links:
@@ -53,8 +55,8 @@ software_status:
   note: Jest 30.x is the active stable line hosted by the OpenJS Foundation.
 verification:
   status: verified
-  last_verified_at: '2026-12-02'
-  review_interval_days: 180
+  last_verified_at: '2026-12-11'
+  review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 30.5.2
@@ -96,6 +98,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:nodejs
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Jest runs on Node.js and uses Node-based transforms for JavaScript and TypeScript tests.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -116,6 +126,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: '2026-12-02'
+  - id: ev-003
+    claim: Official Jest getting-started documentation explains installing Jest and writing a first test.
+    source_url: https://jestjs.io/docs/getting-started
+    source_tier: tier1_official_primary
+    version_scope: 30.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official Jest configuration documentation catalogs configuration options for test discovery and execution.
+    source_url: https://jestjs.io/docs/configuration
+    source_tier: tier1_official_primary
+    version_scope: 30.x
+    observed_at: '2026-12-11'
 unknowns:
   - Native Node ESM support (`--experimental-vm-modules`) remains experimental in Node.js and requires verification per target runtime.
 spec:
@@ -166,3 +188,8 @@ Jest 30 (`30.5.2`) drops older Node.js releases, tightens default glob/matcher b
 
 ## sources-and-unknowns
 Primary sources: `https://jestjs.io/versions`, `https://jestjs.io/docs/getting-started`, and `https://github.com/jestjs/jest`. Unknowns: ESM VM module flag ergonomics across upcoming Node.js major releases.
+
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-003` | Installing Jest and first test | Jest getting started | 2026-12-11 |
+| `ev-004` | Configuration options catalog | Jest configuration docs | 2026-12-11 |

@@ -76,6 +76,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: resource:agentskills-spec
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Caveman is packaged as a SKILL.md following the agentskills.io specification.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: resource:agents-md
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: AGENTS.md always-on instructions can direct agents to use Caveman terse-response mode.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: prompt_instructions
   osv_ecosystem: null

@@ -47,7 +47,7 @@ software_status:
   note: Conforms to agentskills.io progressive disclosure format.
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
+  last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -76,6 +76,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: resource:agentskills-spec
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: The skill follows agentskills.io progressive-disclosure specification for Level 1 and Level 2 loading.
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: resource:mcp-specification
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: The skill teaches querying an MCP server that implements the Model Context Protocol specification.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: prompt_instructions
   osv_ecosystem: null
@@ -96,6 +112,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: current
     observed_at: '2026-12-01'
+  - id: ev-003
+    claim: Official ToolChain website presents the catalog and MCP server that this skill teaches users to query.
+    source_url: https://toolchain.run
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: '2026-12-11'
 unknowns:
   - Empirical trigger recall across smaller open-weight coding models has not yet been benchmarked.
 spec:
@@ -154,5 +176,6 @@ Level 1 loads only `name` and `description`. On activation, the <150-line body g
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Local skill definition | ToolChain repo | 2026-12-01 |
 | `ev-002` | Progressive disclosure spec | agentskills.io | 2026-12-01 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Cross-host trigger precision on small local coding models needs benchmarking.

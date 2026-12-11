@@ -22,6 +22,7 @@ maintainer:
   type: foundation
   url: https://opentelemetry.io/docs/demo/
 external_ids:
+  context7_id: /open-telemetry/opentelemetry-demo
   github_repo: open-telemetry/opentelemetry-demo
 links:
   official_site: https://opentelemetry.io/docs/demo/
@@ -58,7 +59,7 @@ software_status:
   note: Canonical multi-service observability blueprint maintained directly by the OpenTelemetry community (v3.1.0).
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 180
 versions:
   scheme: semver
@@ -98,6 +99,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:docker
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: The OpenTelemetry demo stack is launched locally with Docker Compose services.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -112,6 +121,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 3.x
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official documentation for OpenTelemetry Astronomy Shop Demo describes setup, features, and usage workflows.
+    source_url: https://opentelemetry.io/docs/demo/architecture/
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official site for OpenTelemetry Astronomy Shop Demo describes the product, its features, and intended use.
+    source_url: https://opentelemetry.io/docs/demo/
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for OpenTelemetry Astronomy Shop Demo contains source code, README, and project documentation.
+    source_url: https://github.com/open-telemetry/opentelemetry-demo
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: 2026-12-11
 unknowns:
   - Individual microservice SDK versions inside the polyglot demo update asynchronously across sub-releases.
 spec:
@@ -156,5 +183,8 @@ Inspect `src/otel-collector/otelcol-config.yml` for canonical receiver/processor
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 CNCF OpenTelemetry reference implementation (`3.1.0`) | GitHub Releases / OTel docs | 2026-12-01 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Individual microservice SDK versions inside the polyglot demo update asynchronously across sub-releases.

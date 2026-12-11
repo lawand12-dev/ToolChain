@@ -22,8 +22,10 @@ maintainer:
   type: community
   url: https://axolotl.ai
 external_ids:
+  context7_id: /axolotl-ai-cloud/axolotl
   github_repo: axolotl-ai-cloud/axolotl
   purl: pkg:pypi/axolotl
+  pypi_package: axolotl
 links:
   official_site: https://axolotl.ai
   documentation: https://docs.axolotl.ai
@@ -53,8 +55,8 @@ software_status:
   note: Standard reproducible YAML trainer for multi-GPU open-weight post-training on PyTorch, DeepSpeed, and FSDP.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
-  review_interval_days: 120
+  last_verified_at: 2026-12-11
+  review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 0.21.1
@@ -85,6 +87,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:python
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Axolotl is a Python fine-tuning framework installed and configured from Python tooling.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:qwen
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Axolotl provides training recipes for fine-tuning Qwen open-weight models.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -101,6 +119,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.21.x
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official documentation for Axolotl describes setup, features, and usage workflows.
+    source_url: https://docs.axolotl.ai
+    source_tier: tier1_official_primary
+    version_scope: 0.21.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official site for Axolotl describes the product, its features, and intended use.
+    source_url: https://axolotl.ai
+    source_tier: tier1_official_primary
+    version_scope: 0.21.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for Axolotl contains source code, README, and project documentation.
+    source_url: https://github.com/axolotl-ai-cloud/axolotl
+    source_tier: tier1_official_primary
+    version_scope: 0.21.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact GPU VRAM scaling depends on FlashAttention version, DeepSpeed ZeRO stage, and sample packing length.
 spec:
@@ -168,5 +204,8 @@ axolotl train config.yaml
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 YAML fine-tuning CLI (`v0.21.1`) | GitHub Releases / docs | 2026-12-01 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Exact GPU VRAM scaling depends on FlashAttention version, DeepSpeed ZeRO stage, and sample packing length.

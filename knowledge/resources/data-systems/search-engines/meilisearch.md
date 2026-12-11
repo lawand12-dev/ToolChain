@@ -55,8 +55,8 @@ software_status:
   note: "v1.x maintains REST API compatibility with continuous performance, hybrid semantic search, and federated search improvements."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
-  review_interval_days: 90
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.56.1"
@@ -107,6 +107,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: "tech:typesense"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Meilisearch and Typesense are alternative self-hosted search engines for typo-tolerant retrieval."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "network_service"
   osv_ecosystem: "crates.io"
@@ -128,6 +136,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Meilisearch lists versioned releases and changes."
+    source_url: "https://github.com/meilisearch/meilisearch/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for Meilisearch describes the product, its features, and intended use."
+    source_url: "https://www.meilisearch.com"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact Meilisearch Cloud document and search-operation pricing tiers should be confirmed on meilisearch.com/pricing."
 spec:
@@ -238,5 +258,7 @@ const results = await index.search("typsafe rpc", {
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license and `1.56.1` release | Meilisearch GitHub | 2026-12-01 |
 | `ev-002` | Typo-tolerant search, LMDB engine, hybrid vectors | Meilisearch official docs | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Current Meilisearch Cloud pricing tiers and storage limits should be checked on `https://www.meilisearch.com/pricing`.

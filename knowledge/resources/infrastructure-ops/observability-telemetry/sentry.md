@@ -24,6 +24,7 @@ maintainer:
   url: https://sentry.io
 external_ids:
   github_repo: getsentry/sentry
+  npm_package: "@sentry/node"
   purl: pkg:npm/%40sentry/node
 links:
   official_site: https://sentry.io
@@ -64,7 +65,7 @@ software_status:
   note: Server uses calendar releases (26.11.0); JavaScript SDKs are on v11 (@sentry/node 11.21.0) with OpenTelemetry compatibility.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: calver
@@ -107,6 +108,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:nextjs
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Sentry provides a Next.js SDK for error and performance instrumentation.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: remote_api
   osv_ecosystem: npm
@@ -127,6 +136,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Sentry lists versioned releases and changes.
+    source_url: https://github.com/getsentry/sentry/releases
+    source_tier: tier1_official_primary
+    version_scope: 26.11.0
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for Sentry describes the product, its features, and intended use.
+    source_url: https://sentry.io
+    source_tier: tier1_official_primary
+    version_scope: 26.11.0
+    observed_at: 2026-12-11
 unknowns:
   - Exact self-hosted hardware sizing requirements vary significantly with span ingestion volume and retention days.
 spec:
@@ -189,5 +210,7 @@ Sentry.init({
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Error tracking, tracing, FSL-1.1-ALv2 server 26.11.0, SDK 11.21.0 | Sentry docs / GitHub / npm | 2026-12-01 |
 | `ev-002` | Free Developer plan and event-quota SaaS pricing | Sentry pricing | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact self-hosted hardware sizing requirements vary significantly with span ingestion volume and retention days.

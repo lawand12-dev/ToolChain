@@ -19,6 +19,7 @@ maintainer:
   type: "company"
   url: "https://github.com"
 external_ids:
+  context7_id: "/actions/runner"
   github_repo: "actions/runner"
 links:
   official_site: "https://github.com/features/actions"
@@ -51,7 +52,7 @@ software_status:
   note: "Hosted service continuously updated; open-source runner agent maintained in actions/runner."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "rolling"
@@ -91,6 +92,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-001"
+  - target_id: "tech:gh-cli"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The gh CLI manages GitHub Actions workflows and runs through the GitHub API."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -112,6 +121,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official GitHub Actions documentation explains workflows, events, jobs, steps, and runners."
+    source_url: "https://docs.github.com/en/actions/using-workflows/about-workflows"
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official GitHub Actions security documentation covers hardening workflows, permissions, and OIDC security practices."
+    source_url: "https://docs.github.com/en/actions/security-for-github-actions"
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact per-minute pricing for larger GPU/ARM hosted runners changes periodically; verify on GitHub billing docs."
 spec:
@@ -181,5 +202,7 @@ jobs:
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Actions workflows, runner MIT license, security hardening | docs.github.com/en/actions | 2026-12-01 |
 | `ev-002` | Public-repo free runners and private-repo billing | GitHub Actions Billing Docs | 2026-12-01 |
+| `ev-003` | Workflows, events, jobs, and runners | Actions about workflows | 2026-12-11 |
+| `ev-004` | Workflow hardening and OIDC | Actions security docs | 2026-12-11 |
 
 **Unknowns:** Per-minute surcharges for larger ARM/GPU runners vary; verify in GitHub billing documentation.

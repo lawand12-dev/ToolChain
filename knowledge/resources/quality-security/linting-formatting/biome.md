@@ -14,6 +14,8 @@ maintainer:
   type: "community"
   url: "https://biomejs.dev"
 external_ids:
+  context7_id: "/biomejs/biome"
+  npm_package: "@biomejs/biome"
   purl: "pkg:npm/%40biomejs/biome"
   github_repo: "biomejs/biome"
 links:
@@ -39,7 +41,7 @@ software_status:
   note: "Used directly by the ToolChain repository itself."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -62,7 +64,32 @@ fit:
   tradeoffs:
     - statement: "Dramatically faster CI and simpler config than ESLint+Prettier, with a smaller third-party plugin ecosystem; exclude frontmatter Markdown files from Biome formatting."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Biome formats and lints TypeScript and JavaScript codebases with one binary."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+  - target_id: "tech:oxc"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Biome and Oxc are both Rust-based JavaScript toolchain projects covering lint and format workflows."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+  - target_id: "tech:github-actions"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Biome checks run as a CI step in GitHub Actions pull-request pipelines."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -82,6 +109,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Biome CLI reference documents biome commands and flags for check, format, lint, and init."
+    source_url: "https://biomejs.dev/reference/cli/"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Biome linter documentation describes lint rules and how Biome analyzes JavaScript and TypeScript code."
+    source_url: "https://biomejs.dev/linter/"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Markdown YAML-frontmatter formatting support should remain excluded via biome.jsonc overrides until stabilized."
 spec:
@@ -131,5 +170,7 @@ npx biome check --write .
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `2.6.9` & MIT/Apache-2.0 | GitHub release | 2026-12-01 |
 | `ev-002` | Formatter, linter, import sorting | biomejs.dev | 2026-12-01 |
+| `ev-003` | CLI commands and flags reference | Biome CLI reference | 2026-12-11 |
+| `ev-004` | Lint rules documentation | Biome linter docs | 2026-12-11 |
 
 **Unknowns:** Future Markdown frontmatter formatting behavior in upcoming 2.x minors.

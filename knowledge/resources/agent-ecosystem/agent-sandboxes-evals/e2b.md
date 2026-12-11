@@ -25,8 +25,10 @@ maintainer:
   type: "company"
   url: "https://e2b.dev"
 external_ids:
+  context7_id: "/e2b-dev/code-interpreter"
   purl: "pkg:pypi/e2b-code-interpreter"
   github_repo: "e2b-dev/code-interpreter"
+  pypi_package: "e2b-code-interpreter"
 links:
   official_site: "https://e2b.dev"
   documentation: "https://docs.e2b.dev/"
@@ -61,7 +63,7 @@ software_status:
   note: "v1.0.0 stable Code Interpreter SDK and managed Firecracker microVM sandbox API."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -144,6 +146,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for E2B lists versioned releases and changes."
+    source_url: "https://github.com/e2b-dev/code-interpreter/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for E2B describes the product, its features, and intended use."
+    source_url: "https://e2b.dev"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact E2B Cloud per-second vCPU/RAM pricing, maximum session durations, and enterprise SOC 2 / BYOC terms should be verified on e2b.dev/pricing."
 spec:
@@ -248,5 +262,7 @@ try {
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 license and `1.0.0` SDK release | E2B Code Interpreter GitHub | 2026-12-01 |
 | `ev-002` | Firecracker microVMs, templates, SDKs, self-hosting | E2B official docs | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Live E2B Cloud vCPU/RAM per-second rates, concurrency quotas, and compliance certifications should be verified on `https://e2b.dev/pricing`.

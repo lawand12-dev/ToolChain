@@ -20,6 +20,7 @@ maintainer:
   type: "company"
   url: "https://tailwindcss.com"
 external_ids:
+  npm_package: "tailwindcss"
   purl: "pkg:npm/tailwindcss"
   github_repo: "tailwindlabs/tailwindcss"
   wikidata_qid: "Q102348288"
@@ -56,7 +57,7 @@ software_status:
   note: "Tailwind CSS v4 uses the Rust Oxide scanner, CSS-native @theme configuration, and first-party Vite and PostCSS plugins."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -152,6 +153,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official Tailwind CSS documentation explains styling with utility classes in markup templates."
+    source_url: "https://tailwindcss.com/docs/styling-with-utility-classes"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Migration effort from custom v3 JavaScript plugins to v4 CSS-first @utility/@plugin syntax depends on legacy plugin complexity."
 spec:
@@ -245,5 +252,6 @@ export function StatusBadge({ label }: { label: string }) {
 | `ev-001` | MIT license | tailwindlabs/tailwindcss LICENSE | 2026-12-01 |
 | `ev-002` | CSS-first `@theme`, Oxide engine, browser baseline | tailwindcss.com/docs | 2026-12-01 |
 | `ev-003` | Vite and Next.js plugin integration | Tailwind Vite install docs | 2026-12-01 |
+| `ev-004` | Styling with utility classes | Tailwind utility docs | 2026-12-11 |
 
 **Unknowns:** Migration effort from custom v3 JavaScript plugins to v4 CSS-first `@utility`/`@plugin` syntax depends on legacy plugin complexity.

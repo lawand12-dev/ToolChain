@@ -19,6 +19,7 @@ maintainer:
   type: "foundation"
   url: "https://kubernetes.io"
 external_ids:
+  context7_id: "/kubernetes/kubernetes"
   github_repo: "kubernetes/kubernetes"
   wikidata_qid: "Q22661306"
 links:
@@ -49,7 +50,7 @@ software_status:
   note: "Maintains three recent minor release streams with security patches (1.37, 1.36, 1.35)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -133,6 +134,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.37.2"
     observed_at: "2026-12-01"
+  - id: "ev-002"
+    claim: "Official documentation for Kubernetes describes setup, features, and usage workflows."
+    source_url: "https://kubernetes.io/docs/home/"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official site for Kubernetes describes the product, its features, and intended use."
+    source_url: "https://kubernetes.io"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official repository for Kubernetes contains source code, README, and project documentation."
+    source_url: "https://github.com/kubernetes/kubernetes"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Managed control-plane pricing and extended-support fees vary across AWS EKS, Google GKE, and Azure AKS."
 spec:
@@ -191,5 +210,8 @@ Define explicit CPU/memory requests and limits, readiness probes, non-root `secu
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 license and v1.37.2 / v1.36.6 / v1.35.10 releases | kubernetes/kubernetes Releases | 2026-12-01 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Managed control-plane fees and extended-support surcharges differ across cloud providers and were not audited here.

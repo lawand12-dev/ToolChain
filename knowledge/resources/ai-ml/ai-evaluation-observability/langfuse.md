@@ -24,6 +24,7 @@ maintainer:
   url: "https://langfuse.com"
 external_ids:
   github_repo: "langfuse/langfuse"
+  pypi_package: "langfuse"
 links:
   official_site: "https://langfuse.com"
   documentation: "https://langfuse.com/docs"
@@ -42,6 +43,7 @@ pricing:
   status: "verified"
   evidence_ids:
     - "ev-001"
+    - "ev-004"
 platforms:
   - "linux"
   - "macos"
@@ -58,7 +60,7 @@ software_status:
   note: "Langfuse v3 architecture pairs PostgreSQL metadata with ClickHouse analytical trace storage and async worker ingestion."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "major_minor"
@@ -155,6 +157,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official Langfuse pricing page documents open-source self-hosting and paid cloud plans and usage limits."
+    source_url: "https://langfuse.com/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact Langfuse Cloud monthly observation quotas and enterprise licensing terms should be verified on langfuse.com/pricing."
 spec:
@@ -259,5 +267,6 @@ export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic $(printf '%s:%s' "$LANGFU
 | `ev-001` | MIT license and `3.x` release line | Langfuse GitHub | 2026-12-01 |
 | `ev-002` | Tracing, prompts, evals, OTLP, SDK integrations | Langfuse official docs | 2026-12-01 |
 | `ev-003` | v3 ClickHouse, Postgres, queue, S3 self-hosted stack | Langfuse self-hosting docs | 2026-12-01 |
+| `ev-004` | Self-hosting and cloud plans | Langfuse pricing page | 2026-12-11 |
 
 **Unknowns:** Current Langfuse Cloud free-tier observation caps and paid tier overage rates should be checked on `https://langfuse.com/pricing`.

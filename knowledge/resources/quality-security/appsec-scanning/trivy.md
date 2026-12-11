@@ -54,7 +54,7 @@ software_status:
   note: De facto CI/CD open-source container, lockfile, IaC, and CycloneDX/SPDX SBOM scanner.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -94,6 +94,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:github-actions
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Trivy runs as a GitHub Actions security-scanning step for images and repositories.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: Go
@@ -109,6 +117,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.77.x
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official documentation for Trivy describes setup, features, and usage workflows.
+    source_url: https://trivy.dev/latest/docs/
+    source_tier: tier1_official_primary
+    version_scope: 0.77.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official site for Trivy describes the product, its features, and intended use.
+    source_url: https://trivy.dev
+    source_tier: tier1_official_primary
+    version_scope: 0.77.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for Trivy contains source code, README, and project documentation.
+    source_url: https://github.com/aquasecurity/trivy
+    source_tier: tier1_official_primary
+    version_scope: 0.77.x
+    observed_at: 2026-12-11
 unknowns:
   - Reachability analysis for transitive vulnerabilities requires additional tooling or commercial Aqua Enterprise tiers.
 spec:
@@ -169,5 +195,8 @@ trivy image --format cyclonedx --output sbom.json my-app:latest
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 container/fs/IaC/SBOM scanner (`v0.77.0`) | GitHub Releases / Trivy docs | 2026-12-01 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Reachability analysis for transitive vulnerabilities requires additional tooling or commercial Aqua Enterprise tiers.

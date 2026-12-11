@@ -21,6 +21,7 @@ maintainer:
   type: "community"
   url: "https://go.dev"
 external_ids:
+  context7_id: "/golang/go"
   github_repo: "golang/go"
   wikidata_qid: "Q37227"
 links:
@@ -55,7 +56,7 @@ software_status:
   note: "Semi-annual major release cadence with Go 1 compatibility guarantee and two active release branches."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -101,6 +102,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-003"
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Kubernetes clusters are built and operated with Go-based control-plane software."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -127,6 +136,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official Go tutorial introduces writing, building, and testing a first Go module."
+    source_url: "https://go.dev/doc/tutorial/"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact support end dates for upcoming 1.28+ release branches depend on the semi-annual release schedule."
 spec:
@@ -243,5 +258,6 @@ func main() {
 | `ev-001` | BSD-3-Clause license | golang/go LICENSE | 2026-12-01 |
 | `ev-002` | Language spec, goroutines, GC, Go 1 compatibility | Official Go documentation | 2026-12-01 |
 | `ev-003` | Static cross-compilation for containers | Go installation/source docs | 2026-12-01 |
+| `ev-004` | First Go module tutorial | go.dev tutorial | 2026-12-11 |
 
 **Unknowns:** Exact support end dates for upcoming 1.28+ release branches depend on the semi-annual release schedule.

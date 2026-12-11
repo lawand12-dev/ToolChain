@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://modelcontextprotocol.io"
 external_ids:
+  context7_id: "/modelcontextprotocol/modelcontextprotocol"
   github_repo: "modelcontextprotocol/modelcontextprotocol"
 links:
   official_site: "https://modelcontextprotocol.io"
@@ -38,7 +39,7 @@ software_status:
   note: "Date-versioned protocol revisions (2025-11-25, 2026-07-28)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
   scheme: "date_based"
@@ -75,6 +76,22 @@ relationships:
     conditions: "Reference production MCP server supporting stdio and streamable-http."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "mcp:github-mcp-server"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The GitHub MCP Server implements the Model Context Protocol specification for its tools."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+  - target_id: "mcp:microsoft-playwright"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Playwright MCP implements the Model Context Protocol specification over stdio transport."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
@@ -94,6 +111,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2026-07-28"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Model Context Protocol (MCP) Specification lists versioned releases and changes."
+    source_url: "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026-07-28"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for Model Context Protocol (MCP) Specification describes the product, its features, and intended use."
+    source_url: "https://modelcontextprotocol.io"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026-07-28"
+    observed_at: "2026-12-11"
 unknowns:
   - "Client adoption lag for newest 2026-07-28 features varies across IDE hosts."
 spec:
@@ -139,5 +168,7 @@ Declare `readOnlyHint: true` on read-only tools, emit typed `structuredContent` 
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Stable `2026-07-28` release | GitHub release | 2026-12-01 |
 | `ev-002` | Tools, resources, annotations spec | modelcontextprotocol.io | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact host client feature-flag rollout schedules across third-party IDEs.

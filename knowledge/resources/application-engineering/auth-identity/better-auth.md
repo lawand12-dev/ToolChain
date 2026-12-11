@@ -14,6 +14,8 @@ maintainer:
   type: "company"
   url: "https://www.better-auth.com"
 external_ids:
+  context7_id: "/better-auth/better-auth"
+  npm_package: "better-auth"
   purl: "pkg:npm/better-auth"
   github_repo: "better-auth/better-auth"
 links:
@@ -39,7 +41,7 @@ software_status:
   note: "Frequent patch releases with active plugin ecosystem (2FA, passkeys, organizations, OAuth)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -103,6 +105,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Better Auth documentation explains session creation, cookies, caching, and session management concepts."
+    source_url: "https://www.better-auth.com/docs/concepts/session-management"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Better Auth basic-usage documentation shows wiring authentication into an application with the client and server."
+    source_url: "https://www.better-auth.com/docs/basic-usage"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Enterprise SSO plugin pricing and SLA terms require direct inquiry."
 spec:
@@ -149,5 +163,7 @@ Configure `betterAuth({ database, emailAndPassword: { enabled: true } })`, mount
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v1.7.29`, adapters, plugins | GitHub release | 2026-12-01 |
 | `ev-002` | Framework-agnostic TS auth docs | better-auth.com/docs | 2026-12-01 |
+| `ev-003` | Session management concepts | Better Auth sessions | 2026-12-11 |
+| `ev-004` | Basic client and server wiring | Better Auth basic usage | 2026-12-11 |
 
 **Unknowns:** Commercial enterprise support pricing is not publicly fixed.

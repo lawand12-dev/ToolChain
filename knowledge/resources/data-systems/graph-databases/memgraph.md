@@ -54,8 +54,8 @@ software_status:
   note: Actively developed C++ in-memory graph engine with native Kafka/Redpanda stream ingestion and MAGE graph algorithms.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
-  review_interval_days: 120
+  last_verified_at: 2026-12-11
+  review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 3.14.0
@@ -89,6 +89,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:python
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Memgraph provides a Python client driver for applications querying the graph database.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:docker
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Memgraph publishes a Docker image for local deployment of the database.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -110,6 +126,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Memgraph lists versioned releases and changes.
+    source_url: https://memgraph.com/docs/release-notes
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official documentation for Memgraph describes setup, features, and usage workflows.
+    source_url: https://memgraph.com/docs
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact memory-per-node ratios vary significantly depending on property cardinality and enabled indexes.
 spec:
@@ -166,5 +194,7 @@ RETURN path;
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Memgraph v3.14.0 C++ engine, Cypher/Bolt, BSL-1.1 | GitHub Releases / docs | 2026-12-01 |
 | `ev-002` | Community, Enterprise, and Cloud tiers | Memgraph pricing | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official documentation | Official docs | 2026-12-11 |
 
 **Unknowns:** Exact memory-per-node ratios vary significantly depending on property cardinality and enabled indexes.

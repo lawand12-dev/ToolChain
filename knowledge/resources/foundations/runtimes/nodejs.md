@@ -55,7 +55,7 @@ software_status:
   note: "Even-numbered major versions enter 30-month LTS lines; odd-numbered majors are short-lived current releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -136,6 +136,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: ">=20"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official Node.js releases page documents release lines, LTS schedule, and end-of-life dates."
+    source_url: "https://nodejs.org/en/about/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact EOL date for the 26.x release line depends on the Node.js Release Working Group LTS promotion schedule."
 spec:
@@ -255,5 +261,6 @@ server.listen(3000);
 | `ev-001` | MIT license | nodejs/node LICENSE | 2026-12-01 |
 | `ev-002` | V8/libuv APIs, permission model, TS stripping | Official Node.js API docs | 2026-12-01 |
 | `ev-003` | Package manager standards & workspace interop | Node.js Packages docs | 2026-12-01 |
+| `ev-004` | Release lines and LTS schedule | Node.js releases page | 2026-12-11 |
 
 **Unknowns:** Exact EOL date for the 26.x release line depends on the Node.js Release Working Group LTS promotion schedule.

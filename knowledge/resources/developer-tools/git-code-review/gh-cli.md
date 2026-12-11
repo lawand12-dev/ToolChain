@@ -22,6 +22,7 @@ maintainer:
   type: company
   url: https://cli.github.com
 external_ids:
+  context7_id: /cli/cli
   github_repo: cli/cli
 links:
   official_site: https://cli.github.com
@@ -53,7 +54,7 @@ software_status:
   note: Standard terminal interface for GitHub PR reviews, issue triage, Actions logs, and gh api automation.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -85,6 +86,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:github-actions
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: gh manages GitHub Actions workflows and runs through the GitHub API.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:zed
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Zed GitHub integration can use the gh CLI for pull-request and repository features.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: Go
@@ -100,6 +117,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2.x
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official documentation for GitHub CLI (gh) describes setup, features, and usage workflows.
+    source_url: https://cli.github.com/manual/
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official site for GitHub CLI (gh) describes the product, its features, and intended use.
+    source_url: https://cli.github.com
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for GitHub CLI (gh) contains source code, README, and project documentation.
+    source_url: https://github.com/cli/cli
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-11
 unknowns:
   - Specific GitHub Enterprise Server feature parity depends on the self-hosted GHES server version.
 spec:
@@ -156,5 +191,8 @@ gh release create v2.1.0 --generate-notes
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT GitHub CLI `v2.106.0` for PRs, Actions, releases, and API | GitHub Releases / manual | 2026-12-01 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Specific GitHub Enterprise Server feature parity depends on the self-hosted GHES server version.

@@ -14,6 +14,8 @@ maintainer:
   type: "company"
   url: "https://workers.cloudflare.com"
 external_ids:
+  context7_id: "/cloudflare/workers-sdk"
+  npm_package: "wrangler"
   purl: "pkg:npm/wrangler"
   github_repo: "cloudflare/workers-sdk"
 links:
@@ -40,7 +42,7 @@ software_status:
   note: "Rolling edge platform backed by open-source workerd runtime and Wrangler CLI; compatibility dates pin runtime behavior."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "rolling"
@@ -102,6 +104,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Cloudflare Workers lists versioned releases and changes."
+    source_url: "https://developers.cloudflare.com/workers/platform/changelog/"
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for Cloudflare Workers describes the product, its features, and intended use."
+    source_url: "https://workers.cloudflare.com"
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact per-million request and CPU-ms overage prices or Enterprise SLA terms should be re-checked on the live pricing page before budgeting."
 spec:
@@ -200,5 +214,7 @@ Deploy with `npx wrangler deploy` and upload production secrets via `npx wrangle
 | :--- | :--- | :--- | :--- |
 | `ev-001` | `workers-sdk` repository and Apache-2.0 license | GitHub repository | 2026-12-01 |
 | `ev-002` | V8 isolate runtime, `compatibility_date`, pricing tiers | Cloudflare Workers docs | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Live regional pricing overages and Enterprise SLA custom terms should be confirmed directly on Cloudflare's pricing documentation before budgeting.

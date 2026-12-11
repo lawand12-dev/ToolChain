@@ -61,7 +61,7 @@ software_status:
   note: "Temporal Server 1.29.x is the verified stable series with official multi-language SDKs and local CLI dev server."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "major_minor"
@@ -151,6 +151,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.29.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official changelog or releases page for Temporal lists versioned releases and changes."
+    source_url: "https://github.com/temporalio/temporal/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.29.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact Temporal Cloud action pricing tiers and per-region availability should be checked on temporal.io/pricing."
 spec:
@@ -282,5 +288,6 @@ asyncio.run(main())
 | `ev-001` | MIT license and `1.29.x` server series | Temporal GitHub | 2026-12-01 |
 | `ev-002` | Durable execution, replay, SDKs | Temporal official docs | 2026-12-01 |
 | `ev-003` | PostgreSQL persistence backend support | Temporal self-hosted guide | 2026-12-01 |
+| `ev-004` | Releases and changelog | GitHub releases | 2026-12-11 |
 
 **Unknowns:** Temporal Cloud action pricing and region-specific compliance availability should be verified on `https://temporal.io/pricing`.

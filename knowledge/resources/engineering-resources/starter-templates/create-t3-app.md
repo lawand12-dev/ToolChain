@@ -23,7 +23,9 @@ maintainer:
   type: community
   url: https://create.t3.gg
 external_ids:
+  context7_id: /t3-oss/create-t3-app
   github_repo: t3-oss/create-t3-app
+  npm_package: create-t3-app
   purl: pkg:npm/create-t3-app
 links:
   official_site: https://create.t3.gg
@@ -55,7 +57,7 @@ software_status:
   note: Reference modular TypeScript full-stack starter template (v7.40.0) advocating strict type safety and opt-in pieces.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -117,6 +119,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 7.x
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official changelog or releases page for Create T3 App lists versioned releases and changes.
+    source_url: https://github.com/t3-oss/create-t3-app/releases
+    source_tier: tier1_official_primary
+    version_scope: 7.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official site for Create T3 App describes the product, its features, and intended use.
+    source_url: https://create.t3.gg
+    source_tier: tier1_official_primary
+    version_scope: 7.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for Create T3 App contains source code, README, and project documentation.
+    source_url: https://github.com/t3-oss/create-t3-app
+    source_tier: tier1_official_primary
+    version_scope: 7.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact default auth provider and Next.js minor version pinned in generated templates update incrementally with each 7.x release.
 spec:
@@ -160,5 +180,8 @@ Select only the layers your project needs in the CLI prompt (for example: TypeSc
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT modular full-stack Next.js starter (`7.40.0`) | create.t3.gg / npm | 2026-12-01 |
+| `ev-002` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Exact default auth provider and Next.js minor version pinned in generated templates update incrementally with each 7.x release.

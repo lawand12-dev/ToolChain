@@ -22,8 +22,10 @@ maintainer:
   type: "company"
   url: "https://www.langchain.com"
 external_ids:
+  context7_id: "/langchain-ai/langgraph"
   purl: "pkg:pypi/langgraph"
   github_repo: "langchain-ai/langgraph"
+  pypi_package: "langgraph"
 links:
   official_site: "https://www.langchain.com/langgraph"
   documentation: "https://langchain-ai.github.io/langgraph/"
@@ -55,7 +57,7 @@ software_status:
   note: "v1.x stable major series with explicit StateGraph API, Functional API, checkpointer adapters, and LangGraph.js parity."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -143,6 +145,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official LangGraph tutorial introduction walks through building a stateful agent workflow with graph nodes."
+    source_url: "https://langchain-ai.github.io/langgraph/tutorials/introduction/"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Managed LangGraph Platform pricing and enterprise deployment licensing are separate from the MIT open-source library and should be verified directly with LangChain."
 spec:
@@ -258,5 +266,6 @@ Replace `InMemorySaver()` with `PostgresSaver` in production so paused threads s
 | `ev-001` | MIT license and `1.2.22` release | LangGraph GitHub | 2026-12-01 |
 | `ev-002` | StateGraph, checkpointers, interrupts, streaming | LangGraph official docs | 2026-12-01 |
 | `ev-003` | Langfuse LangGraph trace integration | Langfuse docs | 2026-12-01 |
+| `ev-004` | Stateful agent workflow tutorial | LangGraph tutorial | 2026-12-11 |
 
 **Unknowns:** Commercial LangGraph Platform hosted pricing and enterprise licensing terms are separate from the MIT library and should be verified directly with LangChain.

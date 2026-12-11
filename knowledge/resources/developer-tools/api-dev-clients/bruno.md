@@ -14,6 +14,8 @@ maintainer:
   type: "company"
   url: "https://www.usebruno.com"
 external_ids:
+  context7_id: "/usebruno/bruno"
+  npm_package: "@usebruno/cli"
   purl: "pkg:npm/%40usebruno/cli"
   github_repo: "usebruno/bruno"
 links:
@@ -39,7 +41,7 @@ software_status:
   note: "Actively maintained local-first Postman alternative with headless @usebruno/cli runner; v4.4.0 verified on 2026-12-01."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -81,6 +83,14 @@ relationships:
     conditions: "Imports FastAPI OpenAPI specs into local .bru collections for interactive endpoint testing and regression assertions."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Bruno CLI collections run as API test jobs in GitHub Actions pipelines."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -100,6 +110,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official site for Bruno describes the product, its features, and intended use."
+    source_url: "https://www.usebruno.com"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official repository for Bruno contains source code, README, and project documentation."
+    source_url: "https://github.com/usebruno/bruno"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact feature boundary between the open-source MIT build and commercial Golden/Pro/Enterprise tiers can shift across major releases and should be checked on usebruno.com."
 spec:
@@ -189,5 +211,7 @@ Keep real credentials in a gitignored `.env` file at the collection root and ref
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v4.4.0` and `MIT` license | GitHub releases | 2026-12-01 |
 | `ev-002` | Plain-text `.bru` format, offline design, `@usebruno/cli` | docs.usebruno.com | 2026-12-01 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Commercial vs MIT-core feature boundaries for newer `4.x` GUI additions should be verified against Bruno's current pricing and release notes.

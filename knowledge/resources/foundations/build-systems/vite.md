@@ -14,6 +14,8 @@ maintainer:
   type: "community"
   url: "https://vite.dev"
 external_ids:
+  context7_id: "/vitejs/vite"
+  npm_package: "vite"
   purl: "pkg:npm/vite"
   github_repo: "vitejs/vite"
 links:
@@ -39,7 +41,7 @@ software_status:
   note: "De facto standard bundler foundation for Vue, Svelte, Astro, Solid, and Vitest."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -77,6 +79,14 @@ relationships:
     conditions: "Astro and Starlight run on Vite under the hood."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vite provides the official React plugin and templates for React development."
+    status: "verified"
+    evidence_ids:
+      - "ev-004"
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -96,6 +106,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "8.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Vite configuration reference documents config file options, plugins, and environment variables."
+    source_url: "https://vite.dev/config/"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Vite features guide documents the dev server, HMR, CSS handling, and production build features."
+    source_url: "https://vite.dev/guide/features.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Plugin compatibility with legacy Webpack-only loaders requires migration."
 spec:
@@ -143,5 +165,7 @@ npm run build
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v8.4.0` & MIT license | GitHub release | 2026-12-01 |
 | `ev-002` | Native ESM dev server & bundling | vite.dev/guide | 2026-12-01 |
+| `ev-003` | Configuration reference | Vite config docs | 2026-12-11 |
+| `ev-004` | Dev server and build features | Vite features guide | 2026-12-11 |
 
 **Unknowns:** Legacy Webpack plugin migration effort varies by project.

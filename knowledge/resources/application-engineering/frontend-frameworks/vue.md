@@ -22,6 +22,8 @@ maintainer:
   type: "community"
   url: "https://vuejs.org"
 external_ids:
+  context7_id: "/vuejs/core"
+  npm_package: "vue"
   purl: "pkg:npm/vue"
   github_repo: "vuejs/core"
   wikidata_qid: "Q24589705"
@@ -56,7 +58,7 @@ software_status:
   note: "Vue 3 (vuejs/core) is the active major line; Vue 2 (2.7.16) has reached End of Life."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -110,6 +112,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vue 3 single-file components and tooling are TypeScript-first."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -130,6 +140,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x / 3.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Vue quick-start guide documents creating a Vue application with create-vue and loading it in the browser."
+    source_url: "https://vuejs.org/guide/quick-start.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Vue introduction explains the progressive framework, reactivity system, and component model of Vue 3."
+    source_url: "https://vuejs.org/guide/introduction.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Vue 3.6 Vapor Mode stable release timeline was not verified in this revision."
 spec:
@@ -197,5 +219,7 @@ const count = ref(0);
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license and v3.5.46 release | vuejs/core package.json | 2026-12-01 |
 | `ev-002` | Vue 2 EOL (2.7.16) and Vue 3 recommendation | vuejs/vue repository | 2026-12-01 |
+| `ev-003` | create-vue quick start | Vue quick start | 2026-12-11 |
+| `ev-004` | Vue 3 introduction and reactivity | Vue introduction | 2026-12-11 |
 
 **Unknowns:** Vue 3.6 Vapor Mode stable release timeline was not verified in this revision.

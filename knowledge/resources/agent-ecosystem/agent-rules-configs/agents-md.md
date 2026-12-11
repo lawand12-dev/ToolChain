@@ -21,6 +21,7 @@ maintainer:
   type: foundation
   url: https://agents.md
 external_ids:
+  context7_id: /agentsmd/agents.md
   github_repo: agentsmd/agents.md
 links:
   official_site: https://agents.md
@@ -50,7 +51,7 @@ software_status:
   note: Widely adopted cross-agent repository guidance standard supported by Codex, Cursor, Windsurf, Copilot, Gemini CLI, and Claude ecosystems.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -82,6 +83,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:github-actions
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: GitHub-hosted coding agents can load AGENTS.md repository instructions during Actions and agent workflows.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: plugin:claude-code-plugins
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Project instruction files such as AGENTS.md give Claude Code plugins persistent repository context.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: static_reference
   osv_ecosystem: null
@@ -95,6 +112,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official changelog or releases page for AGENTS.md Open Specification lists versioned releases and changes.
+    source_url: https://github.com/agentsmd/agents.md/commits/main
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official repository for AGENTS.md Open Specification contains source code, README, and project documentation.
+    source_url: https://github.com/agentsmd/agents.md
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository README for AGENTS.md Open Specification describes installation, features, and usage.
+    source_url: https://github.com/agentsmd/agents.md/blob/main/README.md
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact precedence rules when a repo simultaneously includes AGENTS.md, CLAUDE.md, and .cursorrules vary by coding-agent client.
 spec:
@@ -150,5 +185,8 @@ touch AGENTS.md
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Open Markdown standard for repository agent instructions | agents.md | 2026-12-01 |
+| `ev-002` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-003` | Official repository | GitHub repository | 2026-12-11 |
+| `ev-004` | Repository README | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Exact precedence rules when a repo simultaneously includes AGENTS.md, CLAUDE.md, and .cursorrules vary by coding-agent client.

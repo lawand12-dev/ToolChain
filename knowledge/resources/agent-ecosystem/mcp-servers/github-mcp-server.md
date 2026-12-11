@@ -20,6 +20,7 @@ maintainer:
   type: "company"
   url: "https://github.com"
 external_ids:
+  context7_id: "/github/github-mcp-server"
   github_repo: "github/github-mcp-server"
   mcp_registry_name: "io.github.github/github-mcp-server"
 links:
@@ -52,7 +53,7 @@ software_status:
   note: "Official GitHub-maintained MCP server supporting configurable toolsets and read-only mode."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -98,6 +99,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-001"
+  - target_id: "tech:gh-cli"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "gh CLI and the GitHub MCP Server both manage GitHub repositories through authenticated GitHub APIs."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "mixed"
   osv_ecosystem: "Go"
@@ -113,6 +122,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.0.2"
     observed_at: "2026-12-01"
+  - id: "ev-002"
+    claim: "Official README documents local and remote server modes, supported toolsets, and Docker deployment for the GitHub MCP Server."
+    source_url: "https://github.com/github/github-mcp-server/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official remote-server documentation describes the hosted GitHub MCP endpoint and its toolsets."
+    source_url: "https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official server.json manifest registers the GitHub MCP Server name, Docker image, and remote configuration."
+    source_url: "https://github.com/github/github-mcp-server/blob/main/server.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Enterprise Server (GHES) compatibility flags vary by GHES release version and were not tested here."
 spec:
@@ -189,5 +216,8 @@ Restrict enabled toolsets (such as `repos,issues,pull_requests`) rather than exp
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license and GitHub MCP Server 2.0.2 release | github/github-mcp-server Releases | 2026-12-01 |
+| `ev-002` | README toolsets and deployment modes | GitHub MCP README | 2026-12-11 |
+| `ev-003` | Hosted remote server endpoint | GitHub MCP remote-server docs | 2026-12-11 |
+| `ev-004` | server.json registry manifest | GitHub MCP server.json | 2026-12-11 |
 
 **Unknowns:** GitHub Enterprise Server (GHES) feature parity varies by GHES release and was not individually tested.

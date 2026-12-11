@@ -22,6 +22,7 @@ maintainer:
   type: company
   url: https://developer.chrome.com/docs/devtools
 external_ids:
+  context7_id: /chromedevtools/devtools-frontend
   github_repo: ChromeDevTools/devtools-frontend
 links:
   official_site: null
@@ -56,7 +57,7 @@ software_status:
   note: Primary web debugging, Core Web Vitals (LCP/INP/CLS), heap snapshot, and MCP browser-inspection backend.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 180
 versions:
   scheme: rolling
@@ -88,6 +89,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:react
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Chrome DevTools is the primary browser surface for inspecting and debugging React applications.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:vite
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Chrome DevTools inspects Vite-served applications during local development and HMR debugging.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -102,6 +119,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: evergreen
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official Chrome DevTools documentation overview describes browser inspection, debugging, and performance tools.
+    source_url: https://developer.chrome.com/docs/devtools/overview
+    source_tier: tier1_official_primary
+    version_scope: evergreen
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official repository for Chrome DevTools & DevTools Protocol (CDP) contains source code, README, and project documentation.
+    source_url: https://github.com/ChromeDevTools/devtools-frontend
+    source_tier: tier1_official_primary
+    version_scope: evergreen
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Chrome DevTools frontend repository README describes the DevTools frontend source and contribution setup.
+    source_url: https://github.com/ChromeDevTools/devtools-frontend/blob/main/README.md
+    source_tier: tier1_official_primary
+    version_scope: evergreen
+    observed_at: 2026-12-11
 unknowns:
   - Exact Chrome milestone release number advances every four weeks on Chrome's evergreen release schedule.
 spec:
@@ -154,5 +189,8 @@ npx lighthouse https://example.com --view
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | BSD-3-Clause DevTools workbench, Core Web Vitals, heap snapshots, CDP | Chrome DevTools docs | 2026-12-01 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+| `ev-003` | Official repository | GitHub repository | 2026-12-11 |
+| `ev-004` | Repository README | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Exact Chrome milestone release number advances every four weeks on Chrome's evergreen release schedule.

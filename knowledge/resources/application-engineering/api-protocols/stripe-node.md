@@ -22,6 +22,7 @@ maintainer:
   type: "company"
   url: "https://stripe.com"
 external_ids:
+  npm_package: "stripe"
   purl: "pkg:npm/stripe"
   github_repo: "stripe/stripe-node"
 links:
@@ -58,7 +59,7 @@ software_status:
   note: "SDK major versions track dated Stripe API releases; supports Node.js and Web Fetch edge runtimes."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -134,6 +135,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "all"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Stripe Node SDK lists versioned releases and changes."
+    source_url: "https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official documentation for Stripe Node SDK describes setup, features, and usage workflows."
+    source_url: "https://docs.stripe.com/api"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Regional card processing fees, Stripe Tax rates, and Billing add-on percentages vary by country and contract; verify on stripe.com/pricing."
 spec:
@@ -198,5 +211,7 @@ export async function verifyWebhook(rawBody: string, sig: string) {
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license and v23.0.1 release | stripe/stripe-node GitHub | 2026-12-01 |
 | `ev-002` | Transaction-based payment and billing fees | stripe.com/pricing | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official documentation | Official docs | 2026-12-11 |
 
 **Unknowns:** Country-specific card processing and Stripe Billing add-on fees vary by region and contract; check `https://stripe.com/pricing`.

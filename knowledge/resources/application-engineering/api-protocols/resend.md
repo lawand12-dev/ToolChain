@@ -23,6 +23,7 @@ maintainer:
   url: https://resend.com
 external_ids:
   github_repo: resend/resend-node
+  npm_package: resend
   purl: pkg:npm/resend
 links:
   official_site: https://resend.com
@@ -60,7 +61,7 @@ software_status:
   note: Actively maintained developer email API with native fetch SDKs compatible with edge runtimes.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -95,6 +96,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:nodejs
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Resend provides an official Node.js SDK for sending email from server applications.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:cloudflare-workers
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Resend HTTP API can be called with fetch from Cloudflare Workers edge applications.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: remote_api
   osv_ecosystem: npm
@@ -116,6 +133,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Resend lists versioned releases and changes.
+    source_url: https://resend.com/changelog
+    source_tier: tier1_official_primary
+    version_scope: 6.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for Resend describes the product, its features, and intended use.
+    source_url: https://resend.com
+    source_tier: tier1_official_primary
+    version_scope: 6.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact free-tier daily rate caps and dedicated IP minimum volume thresholds are subject to pricing updates.
 spec:
@@ -179,5 +208,7 @@ await resend.emails.send({
 | :--- | :--- | :--- | :--- |
 | `ev-001` | REST email API and `resend 6.41.0` MIT SDK | Resend docs / npm | 2026-12-01 |
 | `ev-002` | Freemium monthly send quota and paid tiers | Resend pricing | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact free-tier daily rate caps and dedicated IP minimum volume thresholds are subject to pricing updates.

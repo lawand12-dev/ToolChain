@@ -57,7 +57,7 @@ software_status:
   note: Annual major release cadence; each major version receives 5 years of community support.
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
+  last_verified_at: '2026-12-11'
   review_interval_days: 180
 versions:
   scheme: major_minor
@@ -118,6 +118,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: tech:prisma
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Prisma ORM targets PostgreSQL databases through its PostgreSQL connector.
+    status: verified
+    evidence_ids:
+      - ev-002
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -145,6 +153,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: '>=13'
     observed_at: '2026-12-01'
+  - id: ev-004
+    claim: Official PostgreSQL tutorial introduces SQL queries, tables, and database access in PostgreSQL.
+    source_url: https://www.postgresql.org/docs/current/tutorial.html
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: '2026-12-11'
 unknowns:
   - Managed cloud provider GA rollout timelines for PostgreSQL 19.x vary by vendor and are not tracked in this record.
 spec:
@@ -216,5 +230,6 @@ CREATE TABLE projects (
 | `ev-001` | PostgreSQL License | Official license page | 2026-12-01 |
 | `ev-002` | MVCC, ACID, JSONB, extensions | Official docs | 2026-12-01 |
 | `ev-003` | Drizzle ORM compatibility | Drizzle PostgreSQL docs | 2026-12-01 |
+| `ev-004` | SQL tutorial for beginners | PostgreSQL tutorial | 2026-12-11 |
 
 **Unknowns:** Managed cloud provider GA rollout timelines for PostgreSQL 19.x vary by vendor and are not tracked in this record.

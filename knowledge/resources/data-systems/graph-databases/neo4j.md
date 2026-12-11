@@ -56,8 +56,8 @@ software_status:
   note: Industry-standard native property graph database using calendar versioning (2026.x) alongside Cypher and GQL alignment.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
-  review_interval_days: 120
+  last_verified_at: 2026-12-11
+  review_interval_days: 180
 versions:
   scheme: calver
   latest_stable: 2026.10.2
@@ -99,6 +99,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:python
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Neo4j provides an official Python driver for querying graph databases from Python.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -120,6 +128,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Neo4j lists versioned releases and changes.
+    source_url: https://neo4j.com/release-notes
+    source_tier: tier1_official_primary
+    version_scope: 2026.10.2
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for Neo4j describes the product, its features, and intended use.
+    source_url: https://neo4j.com
+    source_tier: tier1_official_primary
+    version_scope: 2026.10.2
+    observed_at: 2026-12-11
 unknowns:
   - Exact Enterprise clustering license pricing and AuraDB memory/storage unit rates require vendor quote or current pricing lookup.
 spec:
@@ -180,5 +200,7 @@ LIMIT 25;
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Native property graph, Cypher, ACID, 2026.10.2 | Neo4j docs / GitHub | 2026-12-01 |
 | `ev-002` | Open-core Community vs Enterprise / AuraDB | Neo4j pricing | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact Enterprise clustering license pricing and AuraDB memory/storage unit rates require vendor quote or current pricing lookup.

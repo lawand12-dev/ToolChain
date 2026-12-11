@@ -14,6 +14,8 @@ maintainer:
   type: "company"
   url: "https://astro.build"
 external_ids:
+  context7_id: "/withastro/starlight"
+  npm_package: "@astrojs/starlight"
   purl: "pkg:npm/%40astrojs/starlight"
   github_repo: "withastro/starlight"
 links:
@@ -39,7 +41,7 @@ software_status:
   note: "Pre-1.0 SemVer with frequent releases and wide open-source docs adoption."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -64,6 +66,22 @@ relationships:
     conditions: "Astro compiles Starlight sites on top of Vite."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:astro"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Starlight is a documentation framework built on Astro projects and Astro routing."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+  - target_id: "tech:tailwindcss"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Starlight sites can apply Tailwind CSS styling through the Astro integration."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -83,6 +101,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Astro Starlight lists versioned releases and changes."
+    source_url: "https://github.com/withastro/starlight/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.43.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for Astro Starlight describes the product, its features, and intended use."
+    source_url: "https://starlight.astro.build"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.43.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact 1.0.0 stable release timeline is not pinned."
 spec:
@@ -128,5 +158,7 @@ Place `.md` or `.mdx` files under `src/content/docs/` and configure navigation i
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `0.43.2` & MIT license | GitHub release | 2026-12-01 |
 | `ev-002` | Pagefind search & Astro Islands | starlight.astro.build | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact 1.0.0 GA milestone date.

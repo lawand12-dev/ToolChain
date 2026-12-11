@@ -21,6 +21,7 @@ maintainer:
   type: company
   url: https://nx.dev
 external_ids:
+  npm_package: nx
   purl: pkg:npm/nx
   github_repo: nrwl/nx
 links:
@@ -55,7 +56,7 @@ software_status:
   note: Actively maintained with Rust-accelerated project graph computation and polyglot plugins.
 verification:
   status: verified
-  last_verified_at: '2026-12-02'
+  last_verified_at: '2026-12-11'
   review_interval_days: 120
 versions:
   scheme: semver
@@ -92,6 +93,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:typescript
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Nx workspaces organize TypeScript applications and libraries in monorepos.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -113,6 +122,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: '2026-12-02'
+  - id: ev-003
+    claim: Official changelog or releases page for Nx lists versioned releases and changes.
+    source_url: https://github.com/nrwl/nx/releases
+    source_tier: tier1_official_primary
+    version_scope: 24.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official site for Nx describes the product, its features, and intended use.
+    source_url: https://nx.dev
+    source_tier: tier1_official_primary
+    version_scope: 24.x
+    observed_at: '2026-12-11'
 unknowns:
   - Exact self-hosted Nx Cloud enterprise licensing terms vary by contract and must be verified with the vendor.
 spec:
@@ -162,3 +183,8 @@ Nx `24.1.0` continues the inferred-plugin architecture (`nx.json` plugins) with 
 
 ## sources-and-unknowns
 Primary sources: `https://nx.dev/docs`, `https://github.com/nrwl/nx`, and `https://nx.dev/pricing`. Unknowns: custom self-hosted Nx Cloud licensing tiers.
+
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |

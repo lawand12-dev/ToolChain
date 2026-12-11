@@ -14,6 +14,8 @@ maintainer:
   type: "community"
   url: "https://hono.dev"
 external_ids:
+  context7_id: "/honojs/hono"
+  npm_package: "hono"
   purl: "pkg:npm/hono"
   github_repo: "honojs/hono"
 links:
@@ -39,7 +41,7 @@ software_status:
   note: "Zero runtime dependencies; built directly on Web Standards Fetch API."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -77,6 +79,14 @@ relationships:
     conditions: "Better Auth mounts directly on Hono route handlers using Fetch Request/Response."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:cloudflare-workers"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hono runs on Cloudflare Workers and other edge runtimes without a Node server."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -96,6 +106,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Hono basic getting-started guide documents creating a first Hono application and returning responses."
+    source_url: "https://hono.dev/docs/getting-started/basic"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Hono middleware concepts page explains composing middleware functions in Hono applications."
+    source_url: "https://hono.dev/docs/concepts/middleware"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Throughput differences across routers (RegExpRouter vs TrieRouter) depend on exact route table size."
 spec:
@@ -146,5 +168,7 @@ export default app;
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v4.13.23` & security notes | GitHub release | 2026-12-01 |
 | `ev-002` | Multi-runtime Web Standards support | hono.dev/docs | 2026-12-01 |
+| `ev-003` | First Hono application guide | Hono basic guide | 2026-12-11 |
+| `ev-004` | Middleware composition concepts | Hono middleware docs | 2026-12-11 |
 
 **Unknowns:** Router performance depends on route count and middleware composition.

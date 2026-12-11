@@ -38,7 +38,7 @@ software_status:
   note: "Long-term backward file format stability guaranteed through 2050."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,6 +78,14 @@ relationships:
     conditions: "Supports node:sqlite, better-sqlite3, bun:sqlite, and libSQL drivers."
     status: "verified"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Python standard library sqlite3 module embeds SQLite for local databases."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -97,6 +105,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "all"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official SQLite guidance describes appropriate uses for the embedded file-format database versus client-server databases."
+    source_url: "https://www.sqlite.org/whentouse.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official SQLite documentation hub for the SQL language used to create, query, and modify SQLite databases."
+    source_url: "https://www.sqlite.org/lang.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Replication tooling (Litestream, Turso/libSQL) is maintained outside core SQLite."
 spec:
@@ -148,5 +168,7 @@ PRAGMA foreign_keys = ON;
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `3.54.1` & core features | sqlite.org/releaselog | 2026-12-01 |
 | `ev-002` | Public domain dedication | sqlite.org/copyright.html | 2026-12-01 |
+| `ev-003` | When to use SQLite guidance | sqlite.org whentouse | 2026-12-11 |
+| `ev-004` | SQLite SQL language hub | sqlite.org lang | 2026-12-11 |
 
 **Unknowns:** Multi-node replication depends on third-party tools outside core SQLite.

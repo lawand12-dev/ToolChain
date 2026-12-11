@@ -23,6 +23,7 @@ maintainer:
   type: "company"
   url: "https://vercel.com"
 external_ids:
+  npm_package: "ai"
   purl: "pkg:npm/ai"
   github_repo: "vercel/ai"
 links:
@@ -58,7 +59,7 @@ software_status:
   note: "v7.0.0 is the verified stable major release with modular provider packages and framework-specific UI hooks."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -153,6 +154,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "7.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official AI SDK documentation introduction explains building AI-powered features with providers, models, and UI hooks."
+    source_url: "https://ai-sdk.dev/docs/introduction"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact breaking changes introduced between AI SDK v6 and v7 should be checked against the official v7 migration guide before upgrading existing apps."
 spec:
@@ -260,5 +267,6 @@ const { text } = await generateText({
 | `ev-001` | Apache-2.0 license and `7.0.0` release | Vercel AI GitHub | 2026-12-01 |
 | `ev-002` | Core streaming, tools, Zod schemas, React/Next.js hooks | Vercel AI SDK docs | 2026-12-01 |
 | `ev-003` | OpenAI-compatible local provider support | sdk.vercel.ai | 2026-12-01 |
+| `ev-004` | AI SDK introduction | AI SDK docs introduction | 2026-12-11 |
 
 **Unknowns:** Exact v6-to-v7 breaking API diffs should be verified against the official v7 migration guide prior to upgrading production services.

@@ -20,6 +20,8 @@ maintainer:
   type: "company"
   url: "https://www.typescriptlang.org"
 external_ids:
+  context7_id: "/microsoft/typescript"
+  npm_package: "typescript"
   purl: "pkg:npm/typescript"
   github_repo: "microsoft/TypeScript"
   wikidata_qid: "Q978185"
@@ -57,8 +59,8 @@ software_status:
   note: "Actively maintained by Microsoft; compiles to ECMAScript targets and ships with a native language server."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
-  review_interval_days: 90
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "7.0.2"
@@ -163,6 +165,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: ">=5.0"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Microsoft TypeScript blog announcement describes TypeScript 7.0 with the native Go compiler port and parallel type-checking."
+    source_url: "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Third-party DefinitelyTyped (@types/*) coverage quality varies by upstream npm package."
 spec:
@@ -269,5 +277,6 @@ export function unwrapOrThrow<T>(result: ApiResult<T>): T {
 | `ev-001` | Apache-2.0 license | Microsoft TypeScript LICENSE.txt | 2026-12-01 |
 | `ev-002` | Structural typing, type erasure, tsconfig | Official TypeScript docs | 2026-12-01 |
 | `ev-003` | Integration with Vite, Vitest, Biome, Next.js | TypeScript build tools docs | 2026-12-01 |
+| `ev-004` | TypeScript 7.0 native compiler announcement | TypeScript DevBlog | 2026-12-11 |
 
 **Unknowns:** Third-party DefinitelyTyped (`@types/*`) coverage quality varies by upstream npm package.

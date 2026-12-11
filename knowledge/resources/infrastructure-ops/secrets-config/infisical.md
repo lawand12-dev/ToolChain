@@ -23,6 +23,7 @@ maintainer:
   type: company
   url: https://infisical.com
 external_ids:
+  context7_id: /infisical/infisical
   github_repo: Infisical/infisical
 links:
   official_site: https://infisical.com
@@ -57,7 +58,7 @@ software_status:
   note: Modern developer-friendly alternative to HashiCorp Vault and Doppler with native Kubernetes Operator and GitHub Actions sync.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -97,6 +98,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:github-actions
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Infisical GitHub Action injects secrets into CI jobs from the Infisical platform.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -118,6 +127,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official documentation for Infisical describes setup, features, and usage workflows.
+    source_url: https://infisical.com/docs
+    source_tier: tier1_official_primary
+    version_scope: 0.167.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for Infisical describes the product, its features, and intended use.
+    source_url: https://infisical.com
+    source_tier: tier1_official_primary
+    version_scope: 0.167.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact boundary between MIT core and enterprise-licensed features in self-hosted builds should be verified in the repository LICENSE files per release.
 spec:
@@ -176,5 +197,7 @@ infisical run --env=dev -- npm run dev
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Secrets manager, CLI, Kubernetes operator, `v0.167.18` | GitHub Releases / docs | 2026-12-01 |
 | `ev-002` | Open-core free tier and commercial enterprise tiers | Infisical pricing | 2026-12-01 |
+| `ev-003` | Official documentation | Official docs | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact boundary between MIT core and enterprise-licensed features in self-hosted builds should be verified in the repository LICENSE files per release.

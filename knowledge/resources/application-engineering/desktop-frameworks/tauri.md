@@ -23,7 +23,9 @@ maintainer:
   type: foundation
   url: https://tauri.app
 external_ids:
+  crates_crate: tauri
   github_repo: tauri-apps/tauri
+  npm_package: "@tauri-apps/cli"
   purl: pkg:npm/%40tauri-apps/cli
 links:
   official_site: https://tauri.app
@@ -59,7 +61,7 @@ software_status:
   note: Tauri v2 adds fine-grained capability permissions and iOS/Android mobile targets.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -135,6 +137,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2.x
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Tauri lists versioned releases and changes.
+    source_url: https://github.com/tauri-apps/tauri/releases
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for Tauri describes the product, its features, and intended use.
+    source_url: https://tauri.app
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-11
 unknowns:
   - WebKitGTK Linux rendering performance on older distributions varies with system library versions.
 spec:
@@ -200,5 +214,7 @@ fn greet(name: &str) -> String {
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 OR MIT license and v2.13.0 CLI | GitHub / npm | 2026-12-01 |
 | `ev-002` | Native WebView, Rust IPC, and capability ACLs | Official Tauri v2 docs | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** WebKitGTK Linux rendering performance on older distributions varies with system library versions.

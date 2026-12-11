@@ -53,7 +53,7 @@ software_status:
   note: Production S3-compatible object store with zero egress fees, presigned URLs, and Workers bindings.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: rolling
@@ -88,6 +88,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:nextjs
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Next.js applications can store uploads in R2 through its S3-compatible API.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:github-actions
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: GitHub Actions jobs can deploy artifacts and assets to R2 with S3-compatible tooling.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -109,6 +125,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Cloudflare R2 lists versioned releases and changes.
+    source_url: https://developers.cloudflare.com/r2/platform/changelog/
+    source_tier: tier1_official_primary
+    version_scope: GA
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for Cloudflare R2 describes the product, its features, and intended use.
+    source_url: https://www.cloudflare.com/developer-platform/products/r2/
+    source_tier: tier1_official_primary
+    version_scope: GA
+    observed_at: 2026-12-11
 unknowns:
   - Exact Infrequent Access storage minimums and Class A/B operation rates are subject to pricing page updates.
 spec:
@@ -172,5 +200,7 @@ const r2 = new S3Client({
 | :--- | :--- | :--- | :--- |
 | `ev-001` | S3-compatible API, presigned URLs, Workers bindings | Cloudflare R2 docs | 2026-12-01 |
 | `ev-002` | Zero egress fees and 10 GB monthly free tier | Cloudflare R2 pricing | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact Infrequent Access storage minimums and Class A/B operation rates are subject to pricing page updates.

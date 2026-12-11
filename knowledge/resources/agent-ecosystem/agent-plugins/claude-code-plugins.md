@@ -22,6 +22,7 @@ maintainer:
   type: company
   url: https://docs.anthropic.com
 external_ids:
+  context7_id: /anthropics/claude-code
   github_repo: anthropics/claude-code
 links:
   official_site: null
@@ -56,7 +57,7 @@ software_status:
   note: Distributes reusable teams workflows via .claude-plugin/plugin.json and marketplace catalogs.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: unversioned
@@ -96,6 +97,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:anthropic-api
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Claude Code plugins run inside Claude Code sessions backed by Anthropic models and APIs.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -112,6 +121,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official changelog or releases page for Claude Code Plugin Architecture lists versioned releases and changes.
+    source_url: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official repository for Claude Code Plugin Architecture contains source code, README, and project documentation.
+    source_url: https://github.com/anthropics/claude-code
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official security page for Claude Code Plugin Architecture provides the project vulnerability reporting and advisory channel.
+    source_url: https://trust.anthropic.com
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
 unknowns:
   - Cross-vendor convergence between Claude Code plugin manifests and other coding-agent extension registries is still evolving.
 spec:
@@ -178,5 +205,8 @@ Claude Code plugins package reusable coding-agent extensions into a single versi
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | `.claude-plugin/plugin.json` manifest packaging commands, hooks, skills, and MCP | Anthropic Claude Code docs | 2026-12-01 |
+| `ev-002` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-003` | Official repository | GitHub repository | 2026-12-11 |
+| `ev-004` | Security advisories | Security advisories | 2026-12-11 |
 
 **Unknowns:** Cross-vendor convergence between Claude Code plugin manifests and other coding-agent extension registries is still evolving.

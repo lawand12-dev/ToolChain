@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   github_repo: unslothai/unsloth
   purl: pkg:pypi/unsloth
+  pypi_package: unsloth
 links:
   official_site: https://unsloth.ai
   documentation: https://docs.unsloth.ai
@@ -52,8 +53,8 @@ software_status:
   note: Widely used for fast single-GPU LoRA/QLoRA SFT and RL fine-tuning with direct GGUF and vLLM export.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
-  review_interval_days: 120
+  last_verified_at: 2026-12-11
+  review_interval_days: 90
 versions:
   scheme: calver
   latest_stable: 2026.11.13
@@ -95,6 +96,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:python
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Unsloth is a Python library for fine-tuning language models.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -110,6 +119,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2026.x
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official changelog or releases page for Unsloth lists versioned releases and changes.
+    source_url: https://github.com/unslothai/unsloth/releases
+    source_tier: tier1_official_primary
+    version_scope: 2026.11.13
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official repository for Unsloth contains source code, README, and project documentation.
+    source_url: https://github.com/unslothai/unsloth
+    source_tier: tier1_official_primary
+    version_scope: 2026.11.13
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official security page for Unsloth provides the project vulnerability reporting and advisory channel.
+    source_url: https://github.com/unslothai/unsloth/security
+    source_tier: tier1_official_primary
+    version_scope: 2026.11.13
+    observed_at: 2026-12-11
 unknowns:
   - Exact speedup and VRAM savings depend on model architecture, sequence length, and CUDA/PyTorch driver pairings.
 spec:
@@ -166,5 +193,8 @@ model = FastLanguageModel.get_peft_model(model, r=16, lora_alpha=16)
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 Triton fine-tuning library (`unsloth 2026.11.13`) | Unsloth docs / PyPI | 2026-12-01 |
+| `ev-002` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-003` | Official repository | GitHub repository | 2026-12-11 |
+| `ev-004` | Security advisories | Security advisories | 2026-12-11 |
 
 **Unknowns:** Exact speedup and VRAM savings depend on model architecture, sequence length, and CUDA/PyTorch driver pairings.

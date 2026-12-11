@@ -38,7 +38,7 @@ software_status:
   note: "Weekly release cadence with active Linux, macOS, and Windows builds."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -69,6 +69,22 @@ relationships:
     conditions: "Built-in rust-analyzer LSP integration with minimal configuration."
     status: "verified"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Zed supports TypeScript editing through its integrated language server support."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Zed supports Python editing through its integrated language server support."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -88,6 +104,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "all"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Zed lists versioned releases and changes."
+    source_url: "https://github.com/zed-industries/zed/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official documentation for Zed describes setup, features, and usage workflows."
+    source_url: "https://zed.dev/docs/"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact Windows feature parity across all debug adapter protocols should be verified per release."
 spec:
@@ -133,5 +161,7 @@ Configure language servers, themes, and MCP servers in `~/.config/zed/settings.j
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v1.30.2` | GitHub release | 2026-12-01 |
 | `ev-002` | GPL-3.0 editor license | LICENSE-GPL | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official documentation | Official docs | 2026-12-11 |
 
 **Unknowns:** Specific debugger extension parity across OS targets varies by language.

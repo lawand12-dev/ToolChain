@@ -21,8 +21,10 @@ maintainer:
   type: community
   url: https://mypy-lang.org
 external_ids:
+  context7_id: /python/mypy
   github_repo: python/mypy
   purl: pkg:pypi/mypy
+  pypi_package: mypy
 links:
   official_site: https://mypy-lang.org
   documentation: https://mypy.readthedocs.io
@@ -53,7 +55,7 @@ software_status:
   note: Reference Python static type checker with v2.x releases and wide plugin ecosystem.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -93,6 +95,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:python
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Mypy statically type-checks Python codebases and packages.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -108,6 +118,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2.x
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official changelog or releases page for mypy lists versioned releases and changes.
+    source_url: https://mypy-lang.blogspot.com
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official site for mypy describes the product, its features, and intended use.
+    source_url: https://mypy-lang.org
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for mypy contains source code, README, and project documentation.
+    source_url: https://github.com/python/mypy
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: 2026-12-11
 unknowns:
   - Long-term adoption balance between mypy, Pyright, and newer Rust-based Python type checkers (ty, Pyrefly) continues to evolve.
 spec:
@@ -164,5 +192,8 @@ plugins = ["pydantic.mypy"]
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT static type checker (`mypy 2.4.1`) and plugin ecosystem | mypy docs / PyPI | 2026-12-01 |
+| `ev-002` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Long-term adoption balance between mypy, Pyright, and newer Rust-based Python type checkers (ty, Pyrefly) continues to evolve.

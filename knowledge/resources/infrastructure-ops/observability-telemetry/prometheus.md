@@ -52,7 +52,7 @@ software_status:
   note: "Prometheus 3.x is the active major release line with native OTLP ingestion and UTF-8 metric support."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -98,6 +98,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-001"
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Prometheus publishes an official Docker image for local deployment of the server."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "network_service"
   osv_ecosystem: "Go"
@@ -112,6 +120,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.16.0"
     observed_at: "2026-12-01"
+  - id: "ev-002"
+    claim: "Official documentation for Prometheus describes setup, features, and usage workflows."
+    source_url: "https://prometheus.io/docs/introduction/overview/"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official site for Prometheus describes the product, its features, and intended use."
+    source_url: "https://prometheus.io"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official repository for Prometheus contains source code, README, and project documentation."
+    source_url: "https://github.com/prometheus/prometheus"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Long-term object-storage cost depends on chosen remote-write backend (Thanos, Grafana Mimir, or managed Prometheus)."
 spec:
@@ -166,5 +192,8 @@ Define scrape targets in `prometheus.yml` and pair with Alertmanager and Grafana
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 license and v3.16.0 release (2026-11-04) | prometheus/prometheus Releases | 2026-12-01 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Long-term storage costs depend on the external remote-write store selected.

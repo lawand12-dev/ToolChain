@@ -25,6 +25,7 @@ maintainer:
 external_ids:
   purl: "pkg:pypi/pydantic-ai"
   github_repo: "pydantic/pydantic-ai"
+  pypi_package: "pydantic-ai"
 links:
   official_site: "https://ai.pydantic.dev"
   documentation: null
@@ -55,7 +56,7 @@ software_status:
   note: "v2.66.0 is the verified stable release with broad model provider adapters, MCP client toolsets, and OpenTelemetry GenAI instrumentation."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -144,6 +145,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Pydantic AI agent documentation explains Agent objects, model requests, and tool registration."
+    source_url: "https://ai.pydantic.dev/agent"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Pydantic AI usage documentation explains retrieving token usage reported by agent runs."
+    source_url: "https://ai.pydantic.dev/usage"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact minor API additions across the rapid v2.x release cadence should be checked against the changelog before bumping minor versions."
 spec:
@@ -259,5 +272,7 @@ Agent.instrument_all()
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license and `2.66.0` release | PydanticAI GitHub | 2026-12-01 |
 | `ev-002` | Typed Agent API, Pydantic v2 validation, DI, OTel, MCP | PydanticAI official docs | 2026-12-01 |
+| `ev-003` | Agent objects and tool registration | Pydantic AI agent docs | 2026-12-11 |
+| `ev-004` | Token usage from agent runs | Pydantic AI usage docs | 2026-12-11 |
 
 **Unknowns:** Breaking or additive changes between individual v2.x minor releases should be checked in the GitHub changelog prior to upgrading.

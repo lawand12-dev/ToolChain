@@ -27,6 +27,7 @@ maintainer:
   url: https://posthog.com
 external_ids:
   github_repo: PostHog/posthog
+  npm_package: posthog-js
   purl: pkg:npm/posthog-js
 links:
   official_site: https://posthog.com
@@ -65,7 +66,7 @@ software_status:
   note: Unified product engineering platform consolidating analytics, feature flags, experiments, surveys, and session replay.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -108,6 +109,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:nextjs
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: PostHog JavaScript SDK instruments Next.js applications for product analytics.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: remote_api
   osv_ecosystem: npm
@@ -128,6 +137,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for PostHog lists versioned releases and changes.
+    source_url: https://posthog.com/changelog
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for PostHog describes the product, its features, and intended use.
+    source_url: https://posthog.com
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact free monthly event/replay quotas and add-on module prices are subject to pricing updates.
 spec:
@@ -188,5 +209,7 @@ posthog.init(import.meta.env.VITE_POSTHOG_KEY, {
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT product analytics, feature flags, replay, `posthog-js 1.456.4` | PostHog docs / npm | 2026-12-01 |
 | `ev-002` | Monthly free tiers and usage-based cloud pricing | PostHog pricing | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact free monthly event/replay quotas and add-on module prices are subject to pricing updates.

@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://agentskills.io"
 external_ids:
+  context7_id: "/agentskills/agentskills"
   github_repo: "agentskills/agentskills"
 links:
   official_site: "https://agentskills.io"
@@ -38,7 +39,7 @@ software_status:
   note: "Open standard v1.0 adopted across major coding agents (Claude Code, Codex, Cursor, OpenCode, Antigravity) for progressive-disclosure skills."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
   scheme: "major_minor"
@@ -80,6 +81,14 @@ relationships:
     conditions: "ToolChain's own catalog research skill conforms directly to the agentskills.io SKILL.md layout."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "skill:samber-caveman"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Caveman conforms to the agentskills specification as a packaged SKILL.md skill."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
@@ -99,6 +108,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.0"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Agent Skills Specification lists versioned releases and changes."
+    source_url: "https://github.com/agentskills/agentskills/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for Agent Skills Specification describes the product, its features, and intended use."
+    source_url: "https://agentskills.io"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Host-specific extensions to SKILL.md frontmatter (such as allowed-tools or custom trigger hints) vary across individual coding agent clients."
 spec:
@@ -180,5 +201,7 @@ Keep `SKILL.md` concise (typically under 500 lines) and push large lookup tables
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Spec `v1.0` and `CC-BY-4.0` license | GitHub repository | 2026-12-01 |
 | `ev-002` | `SKILL.md` schema, folder layout, progressive disclosure | agentskills.io/specification | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Cross-client enforcement consistency for optional frontmatter fields (`allowed-tools`, `compatibility`) varies across individual agent harnesses.

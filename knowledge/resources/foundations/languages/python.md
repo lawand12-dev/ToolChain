@@ -19,6 +19,7 @@ maintainer:
   type: "foundation"
   url: "https://www.python.org/psf-landing/"
 external_ids:
+  context7_id: "/python/cpython"
   github_repo: "python/cpython"
   wikidata_qid: "Q28865"
 links:
@@ -54,7 +55,7 @@ software_status:
   note: "Annual feature release cadence; each Python 3.x minor receives 5 years of maintenance and security fixes."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -134,6 +135,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Python 3 standard library reference documents bundled modules available without third-party installation."
+    source_url: "https://docs.python.org/3/library/index.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Third-party C-extension wheel availability for newly released 3.15.x builds lags initial interpreter release by package."
 spec:
@@ -244,5 +251,6 @@ if __name__ == "__main__":
 | `ev-001` | Python-2.0 (PSF) license | python/cpython LICENSE | 2026-12-01 |
 | `ev-002` | Language semantics, typing, asyncio, C API | Official Python 3 docs | 2026-12-01 |
 | `ev-003` | pyproject.toml and packaging standards | Python Packaging User Guide | 2026-12-01 |
+| `ev-004` | Standard library reference | Python docs library | 2026-12-11 |
 
 **Unknowns:** Third-party C-extension wheel availability for newly released 3.15.x builds lags initial interpreter release by package.

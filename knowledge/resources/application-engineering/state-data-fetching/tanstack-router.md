@@ -23,6 +23,7 @@ maintainer:
   type: "community"
   url: "https://tanstack.com"
 external_ids:
+  npm_package: "@tanstack/react-router"
   purl: "pkg:npm/@tanstack/react-router"
   github_repo: "TanStack/router"
 links:
@@ -58,7 +59,7 @@ software_status:
   note: "TanStack Router v1.x and TanStack Start 1.x are both stable; router plugin requires Vite 6+ and Node 20.19+ or 22.12+."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -151,6 +152,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official documentation for TanStack Router describes setup, features, and usage workflows."
+    source_url: "https://tanstack.com/router/latest/docs/framework/react/overview"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official repository for TanStack Router contains source code, README, and project documentation."
+    source_url: "https://github.com/TanStack/router"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Long-term TypeScript compiler memory overhead on repositories with 1,000+ generated route definitions was not benchmarked here."
 spec:
@@ -224,5 +237,7 @@ function CatalogView() {
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license, v1.169+, Node & Vite peer ranges | TanStack/router Releases | 2026-12-01 |
 | `ev-002` | Typed routes, search-param state, TanStack Start | tanstack.com/router/latest | 2026-12-01 |
+| `ev-003` | Official documentation | Official docs | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** TypeScript compiler memory usage on very large route trees (1,000+ routes) was not benchmarked here.

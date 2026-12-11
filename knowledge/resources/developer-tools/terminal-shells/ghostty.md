@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://ghostty.org"
 external_ids:
+  context7_id: "/ghostty-org/ghostty"
   github_repo: "ghostty-org/ghostty"
 links:
   official_site: "https://ghostty.org"
@@ -38,7 +39,7 @@ software_status:
   note: "Actively maintained native terminal emulator for macOS (AppKit/Metal) and Linux (GTK4/OpenGL); v1.4.0 verified on 2026-12-01."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -80,6 +81,14 @@ relationships:
     conditions: "Renders large ripgrep search outputs and clickable OSC 8 terminal hyperlinks smoothly at high throughput."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:gh-cli"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ghostty is a terminal surface for interactive CLI tools such as the GitHub CLI."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -99,6 +108,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official site for Ghostty describes the product, its features, and intended use."
+    source_url: "https://ghostty.org"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official repository for Ghostty contains source code, README, and project documentation."
+    source_url: "https://github.com/ghostty-org/ghostty"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact timeline for an official native Windows release should be verified on ghostty.org/docs."
 spec:
@@ -187,5 +208,7 @@ infocmp -x xterm-ghostty | ssh user@remote-host -- tic -x -
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v1.4.0` and `MIT` license | GitHub releases | 2026-12-01 |
 | `ev-002` | Native macOS/Linux UI, Zig core, config and terminfo docs | ghostty.org/docs | 2026-12-01 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Official native Windows release schedule and public `libghostty` ABI freeze milestone should be re-checked on `ghostty.org/docs`.

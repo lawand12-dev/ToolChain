@@ -54,8 +54,8 @@ software_status:
   note: Actively maintained with Raft high-availability clustering and hybrid vector/lexical search.
 verification:
   status: verified
-  last_verified_at: '2026-12-02'
-  review_interval_days: 120
+  last_verified_at: '2026-12-11'
+  review_interval_days: 180
 versions:
   scheme: major_minor
   latest_stable: '30.2'
@@ -92,6 +92,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:docker
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Typesense publishes a Docker image for local deployment of the search server.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -112,6 +120,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: '2026-12-02'
+  - id: ev-003
+    claim: Official changelog or releases page for Typesense lists versioned releases and changes.
+    source_url: https://github.com/typesense/typesense/releases
+    source_tier: tier1_official_primary
+    version_scope: 30.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official site for Typesense describes the product, its features, and intended use.
+    source_url: https://typesense.org
+    source_tier: tier1_official_primary
+    version_scope: 30.x
+    observed_at: '2026-12-11'
 unknowns:
   - Exact memory multiplier depends heavily on field faceting, infix indexing, and vector embedding dimensions and must be benchmarked on real documents.
 spec:
@@ -161,3 +181,8 @@ Typesense `30.2` (released April 2026) expands synonym, curation, analytics rule
 
 ## sources-and-unknowns
 Primary sources: `https://typesense.org/docs/30.2/`, `https://github.com/typesense/typesense`, and `https://cloud.typesense.org/pricing`. Unknowns: dataset-specific RAM footprint before benchmarking.
+
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |

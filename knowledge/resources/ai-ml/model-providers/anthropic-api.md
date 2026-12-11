@@ -23,8 +23,10 @@ maintainer:
   type: company
   url: https://www.anthropic.com
 external_ids:
+  context7_id: /anthropics/anthropic-sdk-python
   github_repo: anthropics/anthropic-sdk-python
   purl: pkg:pypi/anthropic
+  pypi_package: anthropic
 links:
   official_site: https://www.anthropic.com/api
   documentation: https://docs.anthropic.com
@@ -61,7 +63,7 @@ software_status:
   note: Actively maintained API available directly from Anthropic as well as via AWS Bedrock and Google Cloud Vertex AI.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 90
 versions:
   scheme: semver
@@ -104,6 +106,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:vercel-ai-sdk
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: The Vercel AI SDK provides an Anthropic provider for calling Claude models.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: remote_api
   osv_ecosystem: PyPI
@@ -125,6 +135,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official Anthropic API release notes document API features, model updates, and changes by release.
+    source_url: https://docs.anthropic.com/en/release-notes/api
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official Anthropic documentation catalogs Claude models and their capabilities available through the API.
+    source_url: https://docs.anthropic.com/en/docs/about-claude/models
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: 2026-12-11
 unknowns:
   - Exact per-million-token rates and regional Bedrock/Vertex availability vary over time per model release.
 spec:
@@ -189,5 +211,7 @@ print(message.content[0].text)
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Messages API, prompt caching, `anthropic 2.16.0` MIT SDK | Anthropic docs / PyPI | 2026-12-01 |
 | `ev-002` | Usage-based per-token pricing and caching discounts | Anthropic pricing | 2026-12-01 |
+| `ev-003` | API release notes by version | Anthropic API release notes | 2026-12-11 |
+| `ev-004` | Claude models catalog | Anthropic models docs | 2026-12-11 |
 
 **Unknowns:** Exact per-million-token rates and regional Bedrock/Vertex availability vary over time per model release.

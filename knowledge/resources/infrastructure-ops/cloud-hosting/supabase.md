@@ -23,6 +23,8 @@ maintainer:
   type: company
   url: https://supabase.com
 external_ids:
+  context7_id: /supabase/supabase
+  npm_package: "@supabase/supabase-js"
   purl: pkg:npm/%40supabase/supabase-js
   github_repo: supabase/supabase
 links:
@@ -43,6 +45,7 @@ pricing:
   status: verified
   evidence_ids:
     - ev-001
+    - ev-004
 platforms:
   - linux
   - macos
@@ -63,7 +66,7 @@ software_status:
   note: Both managed cloud and Docker self-hosted stack supported.
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
+  last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -104,6 +107,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:nextjs
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Supabase JavaScript client is commonly used for data and auth in Next.js applications.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: mixed
   osv_ecosystem: npm
@@ -131,6 +142,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: '2026-12-01'
+  - id: ev-004
+    claim: Official Supabase pricing page documents free and paid project plans, usage limits, and add-on pricing.
+    source_url: https://supabase.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: '2026-12-11'
 unknowns:
   - Exact current compute add-on pricing tiers should be re-checked directly on supabase.com/pricing before budgeting.
 spec:
@@ -193,5 +210,6 @@ const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_AN
 | `ev-001` | PostgreSQL foundation | Supabase database docs | 2026-12-01 |
 | `ev-002` | GoTrue auth & RLS | Supabase auth docs | 2026-12-01 |
 | `ev-003` | Open-source license & self-hosting | Supabase GitHub LICENSE | 2026-12-01 |
+| `ev-004` | Project plans and usage pricing | Supabase pricing page | 2026-12-11 |
 
 **Unknowns:** Current per-tier compute pricing rates should be confirmed on the live pricing page.

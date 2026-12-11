@@ -54,8 +54,8 @@ software_status:
   note: Actively maintained by Google and community with Impeller rendering across iOS and Android.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
-  review_interval_days: 120
+  last_verified_at: 2026-12-11
+  review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 3.x
@@ -89,6 +89,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: tech:tauri
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: Flutter desktop apps and Tauri desktop apps are alternative cross-platform desktop choices.
+    status: verified
+    evidence_ids:
+      - ev-002
+  - target_id: tech:github-actions
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Flutter apps are built and tested in GitHub Actions CI workflows.
+    status: verified
+    evidence_ids:
+      - ev-002
 security:
   execution_model: local_code
   osv_ecosystem: Pub
@@ -110,6 +126,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 3.x
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Flutter lists versioned releases and changes.
+    source_url: https://docs.flutter.dev/release/release-notes
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for Flutter describes the product, its features, and intended use.
+    source_url: https://flutter.dev
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact latest stable patch number on the stable channel should be checked via `flutter --version` or release notes.
 spec:
@@ -176,5 +204,7 @@ void main() => runApp(const MaterialApp(home: Scaffold(body: Center(child: Text(
 | :--- | :--- | :--- | :--- |
 | `ev-001` | BSD-3-Clause license | Flutter GitHub | 2026-12-01 |
 | `ev-002` | AOT compilation and Impeller renderer | Official Flutter docs | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact latest stable patch number on the stable channel should be checked via `flutter --version` or release notes.

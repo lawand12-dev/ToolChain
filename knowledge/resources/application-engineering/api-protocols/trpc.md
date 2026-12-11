@@ -23,6 +23,8 @@ maintainer:
   type: "community"
   url: "https://trpc.io"
 external_ids:
+  context7_id: "/trpc/trpc"
+  npm_package: "@trpc/server"
   purl: "pkg:npm/%40trpc/server"
   github_repo: "trpc/trpc"
 links:
@@ -58,7 +60,7 @@ software_status:
   note: "v11 is the current stable major series with TanStack React Query v5 integration and Fetch adapter support."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -152,6 +154,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "11.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official tRPC quickstart documents creating a tRPC server with procedures and a type-safe client."
+    source_url: "https://trpc.io/docs/quickstart"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "TypeScript compiler memory and latency impact scales with router depth and should be benchmarked on repositories exceeding 300 procedures."
 spec:
@@ -271,5 +279,6 @@ export const trpc = createTRPCClient<AppRouter>({
 | `ev-001` | MIT license and `11.32.2` release | tRPC GitHub | 2026-12-01 |
 | `ev-002` | Zero-codegen RPC, validation, batching | tRPC official docs | 2026-12-01 |
 | `ev-003` | TanStack Query v5 and Next.js integration | tRPC TanStack setup docs | 2026-12-01 |
+| `ev-004` | Server and client quickstart | tRPC quickstart | 2026-12-11 |
 
 **Unknowns:** TypeScript compiler latency impact on very large monorepos (300+ procedures) depends on ORM return type complexity and should be measured locally.

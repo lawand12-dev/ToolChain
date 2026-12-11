@@ -24,8 +24,11 @@ maintainer:
   type: company
   url: https://oxc.rs
 external_ids:
+  crates_crate: oxc
   github_repo: oxc-project/oxc
+  npm_package: oxlint
   purl: pkg:npm/oxlint
+  pypi_package: oxlint
 links:
   official_site: https://oxc.rs
   documentation: https://oxc.rs/docs/guide/introduction.html
@@ -59,7 +62,7 @@ software_status:
   note: Powers Rolldown inside Vite and ships standalone oxlint and Rust parser crates.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 180
 versions:
   scheme: semver
@@ -99,6 +102,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: tech:typescript
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Oxc parsers and linters analyze TypeScript and JavaScript source files.
+    status: verified
+    evidence_ids:
+      - ev-002
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -119,6 +130,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 1.x
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official site for Oxc describes the product, its features, and intended use.
+    source_url: https://oxc.rs
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for Oxc contains source code, README, and project documentation.
+    source_url: https://github.com/oxc-project/oxc
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
 unknowns:
   - Full formatter stabilization timelines across CSS and Markdown are still evolving upstream.
 spec:
@@ -173,5 +196,7 @@ npx oxlint --deny warnings src/
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license and `oxlint 1.96.0` | GitHub Releases | 2026-12-01 |
 | `ev-002` | Oxc architecture and tool modules | Official Oxc docs | 2026-12-01 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Full formatter stabilization timelines across CSS and Markdown are still evolving upstream.

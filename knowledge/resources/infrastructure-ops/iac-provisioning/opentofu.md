@@ -39,7 +39,7 @@ software_status:
   note: "CNCF/Linux Foundation governed IaC engine; v1.13.11 is the verified latest stable release."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -81,6 +81,14 @@ relationships:
     conditions: "Provisions Cloudflare DNS, Workers routes, KV namespaces, R2 buckets, and Access policies via the official Cloudflare provider."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OpenTofu provisions Kubernetes clusters and their supporting cloud infrastructure."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -100,6 +108,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official site for OpenTofu describes the product, its features, and intended use."
+    source_url: "https://opentofu.org"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official repository for OpenTofu contains source code, README, and project documentation."
+    source_url: "https://github.com/opentofu/opentofu"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Long-term HCL feature divergence between newer OpenTofu 1.x minors and upstream BSL Terraform releases should be reviewed when publishing shared modules."
 spec:
@@ -202,5 +222,7 @@ tofu apply tfplan
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v1.13.11` and `MPL-2.0` license | GitHub releases | 2026-12-01 |
 | `ev-002` | HCL compatibility, state encryption, and migration docs | opentofu.org/docs | 2026-12-01 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Future syntax divergence between OpenTofu and upstream BSL Terraform releases must be checked when authoring dual-compatible community modules.

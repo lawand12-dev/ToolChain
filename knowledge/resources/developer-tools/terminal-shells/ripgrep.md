@@ -14,8 +14,10 @@ maintainer:
   type: "individual"
   url: "https://github.com/BurntSushi"
 external_ids:
+  crates_crate: "ripgrep"
   purl: "pkg:cargo/ripgrep"
   github_repo: "BurntSushi/ripgrep"
+  pypi_package: "ripgrep"
 links:
   official_site: null
   documentation: "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md"
@@ -39,7 +41,7 @@ software_status:
   note: "Mature, widely embedded code search engine powering VS Code, Zed, and coding agent tools; v16.0.0 verified on 2026-12-01."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -107,6 +109,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "16.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official repository for ripgrep contains source code, README, and project documentation."
+    source_url: "https://github.com/BurntSushi/ripgrep"
+    source_tier: "tier1_official_primary"
+    version_scope: "16.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official security page for ripgrep provides the project vulnerability reporting and advisory channel."
+    source_url: "https://github.com/BurntSushi/ripgrep/security/advisories"
+    source_tier: "tier1_official_primary"
+    version_scope: "16.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Whether prebuilt OS distro packages include optional PCRE2 compilation support varies by Linux distribution."
 spec:
@@ -193,5 +207,7 @@ Use `-u`, `-uu`, or `-uuu` when you explicitly want to bypass `.gitignore`, hidd
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v16.0.0` and `MIT` license | GitHub releases | 2026-12-01 |
 | `ev-002` | Ignore rules, regex engine, PCRE2, JSON output | ripgrep GUIDE.md | 2026-12-01 |
+| `ev-003` | Official repository | GitHub repository | 2026-12-11 |
+| `ev-004` | Security advisories | Security advisories | 2026-12-11 |
 
 **Unknowns:** Optional PCRE2 linkage in distribution-packaged binaries differs across Linux distros and Homebrew builds.

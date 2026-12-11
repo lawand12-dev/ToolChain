@@ -27,6 +27,7 @@ maintainer:
 external_ids:
   github_repo: semgrep/semgrep
   purl: pkg:pypi/semgrep
+  pypi_package: semgrep
 links:
   official_site: https://semgrep.dev
   documentation: https://semgrep.dev/docs
@@ -60,7 +61,7 @@ software_status:
   note: Widely adopted lightweight SAST and custom guardrail linter for CI pull request checks.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -103,6 +104,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:github-actions
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Semgrep scans run as CI jobs in GitHub Actions security pipelines.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -123,6 +132,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Semgrep lists versioned releases and changes.
+    source_url: https://github.com/semgrep/semgrep/releases
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for Semgrep describes the product, its features, and intended use.
+    source_url: https://semgrep.dev
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact Pro per-contributor pricing and Semgrep Registry rule license terms vary by plan.
 spec:
@@ -189,5 +210,7 @@ semgrep scan --config .semgrep.yml --error --metrics=off
 | :--- | :--- | :--- | :--- |
 | `ev-001` | LGPL-2.1 SAST CLI (`semgrep 1.187.0`) and YAML rules | Semgrep docs / PyPI | 2026-12-01 |
 | `ev-002` | Community Edition vs Pro cross-file pricing | Semgrep pricing | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact Pro per-contributor pricing and Semgrep Registry rule license terms vary by plan.

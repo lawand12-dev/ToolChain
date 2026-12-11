@@ -14,7 +14,9 @@ maintainer:
   type: "company"
   url: "https://bun.sh"
 external_ids:
+  context7_id: "/oven-sh/bun"
   github_repo: "oven-sh/bun"
+  npm_package: "bun"
 links:
   official_site: "https://bun.sh"
   documentation: "https://bun.sh/docs"
@@ -38,7 +40,7 @@ software_status:
   note: "Actively developed with frequent minor and patch releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -69,6 +71,22 @@ relationships:
     conditions: "Hono runs natively on Bun.serve using Web Standards Request/Response."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Bun runs TypeScript natively without a separate transpilation step."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+  - target_id: "tech:pnpm"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Bun and pnpm are alternative JavaScript package managers and script runners."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -88,6 +106,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Bun runtime documentation describes Bun JavaScript and TypeScript runtime APIs and Node.js compatibility."
+    source_url: "https://bun.sh/docs/runtime"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Bun bundler documentation explains bundling TypeScript and JavaScript for browsers and runtimes."
+    source_url: "https://bun.sh/docs/bundler"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Compatibility with every third-party Node.js native C++ addon should be verified per dependency."
 spec:
@@ -135,5 +165,7 @@ bun run src/index.ts
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `bun-v1.4.5` & MIT license | GitHub release | 2026-12-01 |
 | `ev-002` | Runtime, bundler, package manager docs | bun.sh/docs | 2026-12-01 |
+| `ev-003` | Runtime APIs and compatibility | Bun runtime docs | 2026-12-11 |
+| `ev-004` | Bundling for browsers and runtimes | Bun bundler docs | 2026-12-11 |
 
 **Unknowns:** Per-addon Node N-API parity must be tested for native dependencies.

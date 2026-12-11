@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://ollama.com"
 external_ids:
+  context7_id: "/ollama/ollama"
   github_repo: "ollama/ollama"
 links:
   official_site: "https://ollama.com"
@@ -38,7 +39,7 @@ software_status:
   note: "Frequent release cadence supporting Apple Silicon, CUDA, and ROCm acceleration."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -55,7 +56,32 @@ fit:
   tradeoffs:
     - statement: "Prioritizes developer ergonomics over high-concurrency multi-tenant serving throughput."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ollama exposes a local HTTP API with official Python client support for model calls."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ollama publishes official container images for running models in Docker."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+  - target_id: "tech:vllm"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Local single-user model serving in Ollama contrasts with high-throughput production serving in vLLM."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
+
 security:
   execution_model: "network_service"
   osv_ecosystem: "Go"
@@ -75,6 +101,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for Ollama lists versioned releases and changes."
+    source_url: "https://github.com/ollama/ollama/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.40.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official documentation for Ollama describes setup, features, and usage workflows."
+    source_url: "https://github.com/ollama/ollama/tree/main/docs"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.40.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact model weight licenses vary per downloaded model family and are separate from Ollama's MIT runtime license."
 spec:
@@ -123,5 +161,7 @@ ollama run qwen2.5-coder
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v0.40.19` & MIT license | GitHub release | 2026-12-01 |
 | `ev-002` | Local runner & API docs | Ollama GitHub | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official documentation | Official docs | 2026-12-11 |
 
 **Unknowns:** Third-party model weights carry their own upstream licenses.

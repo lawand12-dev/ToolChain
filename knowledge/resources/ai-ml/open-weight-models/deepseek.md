@@ -23,6 +23,7 @@ maintainer:
   type: company
   url: https://www.deepseek.com
 external_ids:
+  context7_id: /deepseek-ai/deepseek-v3
   github_repo: deepseek-ai/DeepSeek-V3
 links:
   official_site: https://www.deepseek.com
@@ -53,7 +54,7 @@ software_status:
   note: Includes DeepSeek-V3.2 general MoE models and DeepSeek-R1 reasoning models plus distilled dense variants.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -96,6 +97,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: tech:ollama
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Quantized DeepSeek models can be run locally through Ollama model serving.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -117,6 +126,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official documentation for DeepSeek (V3 & R1 Open-Weight Family) describes setup, features, and usage workflows.
+    source_url: https://api-docs.deepseek.com
+    source_tier: tier1_official_primary
+    version_scope: DeepSeek-V3.2
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for DeepSeek (V3 & R1 Open-Weight Family) describes the product, its features, and intended use.
+    source_url: https://www.deepseek.com
+    source_tier: tier1_official_primary
+    version_scope: DeepSeek-V3.2
+    observed_at: 2026-12-11
 unknowns:
   - Exact FP8/INT4 quantization quality degradation varies by calibration dataset and serving engine.
 spec:
@@ -182,5 +203,7 @@ curl http://localhost:8000/v1/chat/completions \
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license and 128K context window on DeepSeek-V3 | Hugging Face deepseek-ai | 2026-12-01 |
 | `ev-002` | Active DeepSeek-V3.2 and DeepSeek-R1 checkpoints | Hugging Face deepseek-ai | 2026-12-01 |
+| `ev-003` | Official documentation | Official docs | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact FP8/INT4 quantization quality degradation varies by calibration dataset and serving engine.

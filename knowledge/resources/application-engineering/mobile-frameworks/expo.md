@@ -22,7 +22,9 @@ maintainer:
   type: company
   url: https://expo.dev
 external_ids:
+  context7_id: /expo/expo
   github_repo: expo/expo
+  npm_package: expo
   purl: pkg:npm/expo
 links:
   official_site: https://expo.dev
@@ -60,8 +62,8 @@ software_status:
   note: Official recommended React Native framework with Continuous Native Generation (CNG).
 verification:
   status: verified
-  last_verified_at: 2026-12-01
-  review_interval_days: 120
+  last_verified_at: 2026-12-11
+  review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 58.1.0
@@ -103,6 +105,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:typescript
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Expo projects are scaffolded with TypeScript templates and typed navigation tooling.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -124,6 +134,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Expo lists versioned releases and changes.
+    source_url: https://expo.dev/changelog
+    source_tier: tier1_official_primary
+    version_scope: 58.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for Expo describes the product, its features, and intended use.
+    source_url: https://expo.dev
+    source_tier: tier1_official_primary
+    version_scope: 58.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact EAS cloud build concurrency quotas and per-update pricing vary by plan tier.
 spec:
@@ -194,5 +216,7 @@ npx expo start
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license, SDK 58.1.0, Expo Router, CNG | Official Expo docs | 2026-12-01 |
 | `ev-002` | Free open-source SDK and paid EAS plans | Expo pricing page | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact EAS cloud build concurrency quotas and per-update pricing vary by plan tier.

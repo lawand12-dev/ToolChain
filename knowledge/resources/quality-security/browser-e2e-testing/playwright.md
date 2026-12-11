@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://playwright.dev"
 external_ids:
+  npm_package: "@playwright/test"
   purl: "pkg:npm/%40playwright/test"
   github_repo: "microsoft/playwright"
 links:
@@ -39,7 +40,7 @@ software_status:
   note: "Actively maintained with monthly minor releases across Chromium, Firefox, and WebKit; v1.65.1 verified on 2026-12-01."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -107,6 +108,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Playwright tests documentation explains writing tests with locators, actions, and assertions."
+    source_url: "https://playwright.dev/docs/writing-tests"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Playwright API testing documentation covers issuing HTTP requests and testing APIs without a browser UI."
+    source_url: "https://playwright.dev/docs/api-testing"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Pinned browser engine milestones bundled with v1.65.1 should be checked in the exact release notes when matching specific upstream Chromium/WebKit features."
 spec:
@@ -207,5 +220,7 @@ npx playwright show-trace test-results/catalog-chromium/trace.zip
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v1.65.1` and `Apache-2.0` license | GitHub releases | 2026-12-01 |
 | `ev-002` | Cross-browser engine support, locators, Trace Viewer | playwright.dev/docs/intro | 2026-12-01 |
+| `ev-003` | Writing tests with locators | Playwright writing tests | 2026-12-11 |
+| `ev-004` | HTTP API testing without browser UI | Playwright API testing | 2026-12-11 |
 
 **Unknowns:** Exact bundled Chromium, Firefox, and WebKit build revisions in `v1.65.1` should be checked in the release tag notes if testing bleeding-edge browser APIs.

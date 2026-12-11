@@ -22,6 +22,7 @@ maintainer:
   type: "company"
   url: "https://react.dev"
 external_ids:
+  npm_package: "react"
   purl: "pkg:npm/react"
   github_repo: "facebook/react"
   wikidata_qid: "Q19399674"
@@ -59,7 +60,7 @@ software_status:
   note: "React 19 series is the active stable line featuring Actions, use(), ref-as-prop, and Server Components."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -159,6 +160,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "19.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "React Learn section teaches thinking in React, describing UI, and adding interactivity with components, state, and effects."
+    source_url: "https://react.dev/learn"
+    source_tier: "tier1_official_primary"
+    version_scope: "19.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Adoption of the optional React Compiler varies by bundler and plugin setup across third-party frameworks."
 spec:
@@ -261,5 +268,6 @@ export function SettingsForm({ inputRef }: { inputRef?: Ref<HTMLInputElement> })
 | `ev-001` | MIT license | facebook/react LICENSE | 2026-12-01 |
 | `ev-002` | Hooks, Actions, Suspense, RSC reference | react.dev/reference/react | 2026-12-01 |
 | `ev-003` | Integration with Vite, styling, data libs | React create-app docs | 2026-12-01 |
+| `ev-004` | Learn React tutorial pathway | react.dev Learn | 2026-12-11 |
 
 **Unknowns:** Adoption of the optional React Compiler varies by bundler and plugin setup across third-party frameworks.

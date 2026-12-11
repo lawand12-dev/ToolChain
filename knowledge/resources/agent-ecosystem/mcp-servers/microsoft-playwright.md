@@ -14,6 +14,8 @@ maintainer:
   type: "company"
   url: "https://playwright.dev"
 external_ids:
+  context7_id: "/microsoft/playwright-mcp"
+  npm_package: "@playwright/mcp"
   purl: "pkg:npm/%40playwright/mcp"
   github_repo: "microsoft/playwright-mcp"
 links:
@@ -39,7 +41,7 @@ software_status:
   note: "Requires Node.js 20+ as of v0.0.86; supports Linux ARM64 Chrome installer."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -64,6 +66,22 @@ relationships:
     conditions: "Runs over standard MCP stdio or HTTP transports."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:playwright"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The MCP server drives the same Chromium, Firefox, and WebKit browsers as the Playwright framework."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+  - target_id: "tech:nodejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Playwright MCP runs as a Node.js server and recent releases require Node.js 20 or newer."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -83,6 +101,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.0.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official repository README documents browser backends, headless and isolated options, and MCP client configuration for Playwright MCP."
+    source_url: "https://github.com/microsoft/playwright-mcp/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Microsoft Playwright official site documents cross-browser automation for Chromium, Firefox, and WebKit used by the MCP server."
+    source_url: "https://playwright.dev/"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Pre-1.0 CLI flags and extension capabilities may change between 0.0.x releases."
 spec:
@@ -139,5 +169,7 @@ Use `browser_navigate`, `browser_snapshot`, `browser_click`, and `browser_consol
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v0.0.86`, Node 20+, ARM64 | GitHub release | 2026-12-01 |
 | `ev-002` | Accessibility-snapshot MCP design | GitHub repository | 2026-12-01 |
+| `ev-003` | Browser backends and client config | Playwright MCP README | 2026-12-11 |
+| `ev-004` | Microsoft Playwright official site | playwright.dev | 2026-12-11 |
 
 **Unknowns:** Pre-1.0 flag stability across upcoming 0.0.x releases.

@@ -24,6 +24,8 @@ maintainer:
   type: "company"
   url: "https://reactrouter.com"
 external_ids:
+  context7_id: "/remix-run/react-router"
+  npm_package: "react-router"
   purl: "pkg:npm/react-router"
   github_repo: "remix-run/react-router"
 links:
@@ -59,7 +61,7 @@ software_status:
   note: "React Router v8 is the current major release; v7 receives security updates; v6 and Remix v2 are End of Life."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -164,6 +166,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "8.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official documentation for React Router describes setup, features, and usage workflows."
+    source_url: "https://reactrouter.com/home"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact future EOL date for the React Router v7 security maintenance line has not been published."
 spec:
@@ -246,5 +254,6 @@ export function App() {
 | `ev-001` | MIT license, v8.5.3 latest, v7.18.7 supported | remix-run/react-router Releases | 2026-12-01 |
 | `ev-002` | Changelog, bundled docs, react-router-dom removal | reactrouter.com/changelog | 2026-12-01 |
 | `ev-003` | v8 runtime baselines and v6/Remix v2 EOL | remix.run/blog/react-router-v8 | 2026-12-01 |
+| `ev-004` | Official documentation | Official docs | 2026-12-11 |
 
 **Unknowns:** Exact future EOL date for the React Router v7 security maintenance line has not been published.

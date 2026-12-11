@@ -55,7 +55,7 @@ software_status:
   note: Offers dense sizes (0.6B to 32B) for laptops and single GPUs alongside MoE and 256K-context Qwen3-Coder models.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -124,6 +124,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: Qwen3-Coder
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Qwen (Qwen3 & Qwen3-Coder Open-Weight Family) lists versioned releases and changes.
+    source_url: https://huggingface.co/Qwen
+    source_tier: tier1_official_primary
+    version_scope: Qwen3
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official documentation for Qwen (Qwen3 & Qwen3-Coder Open-Weight Family) describes setup, features, and usage workflows.
+    source_url: https://qwen.readthedocs.io
+    source_tier: tier1_official_primary
+    version_scope: Qwen3
+    observed_at: 2026-12-11
 unknowns:
   - Specific token throughput and quantization accuracy vary by GGUF/AWQ/FP8 recipe and GPU architecture.
 spec:
@@ -189,5 +201,7 @@ curl http://localhost:11434/v1/chat/completions \
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Qwen3 dense/MoE Apache-2.0 open weights | Hugging Face Qwen3-14B | 2026-12-01 |
 | `ev-002` | Qwen3-Coder native 256K coding context | Hugging Face Qwen3-Coder | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official documentation | Official docs | 2026-12-11 |
 
 **Unknowns:** Specific token throughput and quantization accuracy vary by GGUF/AWQ/FP8 recipe and GPU architecture.

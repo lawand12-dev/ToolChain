@@ -21,6 +21,7 @@ maintainer:
   type: "company"
   url: "https://clickhouse.com"
 external_ids:
+  context7_id: "/clickhouse/clickhouse"
   github_repo: "ClickHouse/ClickHouse"
 links:
   official_site: "https://clickhouse.com"
@@ -53,8 +54,8 @@ software_status:
   note: "Monthly CalVer releases with designated LTS branches receiving one year of security and bug fixes."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
-  review_interval_days: 90
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
 versions:
   scheme: "calver"
   latest_stable: "26.11.6.4"
@@ -99,6 +100,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ClickHouse publishes an official Docker image for local deployment of the server."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -120,6 +129,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "26.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for ClickHouse lists versioned releases and changes."
+    source_url: "https://github.com/ClickHouse/ClickHouse/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.11.6.4"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for ClickHouse describes the product, its features, and intended use."
+    source_url: "https://clickhouse.com"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.11.6.4"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact ClickHouse Cloud compute pricing and current 2026 LTS branch designation should be checked against official ClickHouse release policy pages before production standardization."
 spec:
@@ -220,5 +241,7 @@ GROUP BY service;
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 license and `26.11.6.4` release | ClickHouse GitHub | 2026-12-01 |
 | `ev-002` | Columnar MergeTree engine, replication, SQL analytics | ClickHouse official docs | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Specific 2026 LTS branch designation and ClickHouse Cloud tier pricing should be verified on the live vendor docs prior to long-term commitment.

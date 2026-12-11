@@ -55,8 +55,8 @@ software_status:
   note: Actively maintained with support for PostgreSQL 15 through 19 (dropped PostgreSQL 13 and 14 in late 2026).
 verification:
   status: verified
-  last_verified_at: '2026-12-02'
-  review_interval_days: 120
+  last_verified_at: '2026-12-11'
+  review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 0.8.7
@@ -120,6 +120,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: '2026-12-02'
+  - id: ev-003
+    claim: Official changelog or releases page for pgvector lists versioned releases and changes.
+    source_url: https://github.com/pgvector/pgvector/releases
+    source_tier: tier1_official_primary
+    version_scope: 0.8.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official security page for pgvector provides the project vulnerability reporting and advisory channel.
+    source_url: https://github.com/pgvector/pgvector/security/advisories
+    source_tier: tier1_official_primary
+    version_scope: 0.8.x
+    observed_at: '2026-12-11'
 unknowns:
   - Recall-vs-latency crossover against dedicated vector databases depends on filter selectivity, vector dimensionality, and iterative scan tuning (`hnsw.iterative_scan`).
 spec:
@@ -168,3 +180,8 @@ pgvector `0.8.7` (October 2026) adds PostgreSQL 19 support, iterative index scan
 
 ## sources-and-unknowns
 Primary source: `https://github.com/pgvector/pgvector` and `https://github.com/pgvector/pgvector/releases`. Unknowns: workload-specific recall/latency ceiling without benchmarking your selectivity distribution.
+
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Security advisories | Security advisories | 2026-12-11 |

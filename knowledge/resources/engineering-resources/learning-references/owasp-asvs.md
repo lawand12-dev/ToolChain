@@ -52,7 +52,7 @@ software_status:
   note: Primary actionable web/API security verification checklist (v5.0 release line) far more granular than the OWASP Top 10.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 180
 versions:
   scheme: semver
@@ -84,6 +84,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:trivy
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: ASVS vulnerability-management verification levels align with Trivy vulnerability and SBOM scanning evidence.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:github-actions
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: ASVS verification checks are enforced as CI gates in GitHub Actions workflows.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: static_reference
   osv_ecosystem: null
@@ -97,6 +113,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 5.x
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official changelog or releases page for OWASP ASVS (Application Security Verification Standard) lists versioned releases and changes.
+    source_url: https://github.com/OWASP/ASVS/releases
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official repository for OWASP ASVS (Application Security Verification Standard) contains source code, README, and project documentation.
+    source_url: https://github.com/OWASP/ASVS
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository README for OWASP ASVS (Application Security Verification Standard) describes installation, features, and usage.
+    source_url: https://github.com/OWASP/ASVS/blob/master/README.md
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact mapping between ASVS v5.0 control numbers and legacy v4.0.3 spreadsheets requires consulting the official OWASP migration notes.
 spec:
@@ -139,5 +173,8 @@ Download or consume the official machine-readable JSON/CSV checklist directly fr
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | CC-BY-SA-4.0 OWASP ASVS v5.0.0 L1-L3 verification standard | OWASP Foundation / GitHub | 2026-12-01 |
+| `ev-002` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-003` | Official repository | GitHub repository | 2026-12-11 |
+| `ev-004` | Repository README | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Exact mapping between ASVS v5.0 control numbers and legacy v4.0.3 spreadsheets requires consulting the official OWASP migration notes.

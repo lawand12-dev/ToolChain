@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   purl: "pkg:pypi/fastapi"
   github_repo: "fastapi/fastapi"
+  pypi_package: "fastapi"
   wikidata_qid: "Q98070261"
 links:
   official_site: "https://fastapi.tiangolo.com"
@@ -54,7 +55,7 @@ software_status:
   note: "Pre-1.0 SemVer (0.11x) with wide production adoption; built on Starlette and Pydantic v2."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -142,6 +143,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.11x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official FastAPI API reference documents the FastAPI application and routing classes used to build APIs."
+    source_url: "https://fastapi.tiangolo.com/reference/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact 1.0.0 stable release timing remains unannounced despite long-standing production usage of 0.11x versions."
 spec:
@@ -265,5 +272,6 @@ async def health() -> dict[str, bool]:
 | `ev-001` | MIT license | fastapi/fastapi LICENSE | 2026-12-01 |
 | `ev-002` | ASGI routing, Pydantic v2, Depends, OpenAPI | fastapi.tiangolo.com/tutorial | 2026-12-01 |
 | `ev-003` | SQL database & PostgreSQL session patterns | FastAPI SQL tutorial | 2026-12-01 |
+| `ev-004` | Application API reference | FastAPI reference | 2026-12-11 |
 
 **Unknowns:** Exact 1.0.0 stable release timing remains unannounced despite long-standing production usage of 0.11x versions.

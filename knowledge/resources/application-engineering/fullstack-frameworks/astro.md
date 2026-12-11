@@ -22,6 +22,8 @@ maintainer:
   type: "company"
   url: "https://astro.build"
 external_ids:
+  context7_id: "/withastro/astro"
+  npm_package: "astro"
   purl: "pkg:npm/astro"
   github_repo: "withastro/astro"
   wikidata_qid: "Q115940100"
@@ -59,7 +61,7 @@ software_status:
   note: "Actively maintained; supports Content Layer collections, Server Islands, Actions, and official Starlight docs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -147,6 +149,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: ">=5.0"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official Astro installation guide documents creating a new Astro project and running it locally."
+    source_url: "https://docs.astro.build/en/install-and-setup/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-11"
 unknowns:
   - "Adapter-specific edge runtime feature parity (such as streaming Server Islands) varies slightly across Cloudflare, Vercel, Netlify, and Node adapters."
 spec:
@@ -259,5 +267,6 @@ const posts = await getCollection("blog");
 | `ev-001` | MIT license | withastro/astro LICENSE | 2026-12-01 |
 | `ev-002` | Islands Architecture, Vite, Content Layer, Actions | docs.astro.build | 2026-12-01 |
 | `ev-003` | Starlight and Tailwind CSS Vite integration | Astro styling docs | 2026-12-01 |
+| `ev-004` | Project creation and local run | Astro install docs | 2026-12-11 |
 
 **Unknowns:** Adapter-specific edge runtime feature parity (such as streaming Server Islands) varies slightly across Cloudflare, Vercel, Netlify, and Node adapters.

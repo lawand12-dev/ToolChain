@@ -14,8 +14,10 @@ maintainer:
   type: "company"
   url: "https://astral.sh"
 external_ids:
+  crates_crate: "ruff"
   purl: "pkg:pypi/ruff"
   github_repo: "astral-sh/ruff"
+  pypi_package: "ruff"
 links:
   official_site: null
   documentation: "https://docs.astral.sh/ruff/"
@@ -39,7 +41,7 @@ software_status:
   note: "Pre-1.0 SemVer with rapid releases and broad rule coverage (800+ rules); v0.17.3 verified on 2026-12-01."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -101,6 +103,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.17.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official repository for Ruff contains source code, README, and project documentation."
+    source_url: "https://github.com/astral-sh/ruff"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official security page for Ruff provides the project vulnerability reporting and advisory channel."
+    source_url: "https://github.com/astral-sh/ruff/security/advisories"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact timeline for a 1.0.0 stabilization release and future custom rule plugin support remains unconfirmed."
 spec:
@@ -188,5 +202,7 @@ ruff format .
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `v0.17.3` and `MIT` license | GitHub releases | 2026-12-01 |
 | `ev-002` | Rule sets, formatter, `ruff server` LSP, config | docs.astral.sh/ruff | 2026-12-01 |
+| `ev-003` | Official repository | GitHub repository | 2026-12-11 |
+| `ev-004` | Security advisories | Security advisories | 2026-12-11 |
 
 **Unknowns:** Whether and when Astral will release Ruff `1.0.0` or add an official custom lint plugin API remains unverified.

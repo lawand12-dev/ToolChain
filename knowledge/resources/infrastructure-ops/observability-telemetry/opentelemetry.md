@@ -14,6 +14,8 @@ maintainer:
   type: "foundation"
   url: "https://opentelemetry.io"
 external_ids:
+  context7_id: "/open-telemetry/opentelemetry-specification"
+  npm_package: "@opentelemetry/sdk-node"
   purl: "pkg:npm/%40opentelemetry/sdk-node"
   github_repo: "open-telemetry/opentelemetry-specification"
 links:
@@ -39,7 +41,7 @@ software_status:
   note: "CNCF standard for distributed tracing, metrics, and structured logs; SDK versions vary per language ecosystem on the 1.x specification."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -114,6 +116,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official changelog or releases page for OpenTelemetry lists versioned releases and changes."
+    source_url: "https://github.com/open-telemetry/opentelemetry-specification/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official site for OpenTelemetry describes the product, its features, and intended use."
+    source_url: "https://opentelemetry.io"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Signal maturity (especially profiling and newer GenAI semantic conventions) evolves independently across individual language SDK repositories."
 spec:
@@ -206,5 +220,7 @@ node --import ./dist/instrumentation.js ./dist/server.js
 | :--- | :--- | :--- | :--- |
 | `ev-001` | CNCF `1.x` specification and Apache-2.0 license | GitHub repository | 2026-12-01 |
 | `ev-002` | Multi-language SDKs, OTLP, Collector, and signals | opentelemetry.io/docs | 2026-12-01 |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Individual language SDK patch versions and experimental signal stability (such as profiling and GenAI attributes) vary per repository and should be verified against each SDK changelog.

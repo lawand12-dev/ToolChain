@@ -22,6 +22,7 @@ maintainer:
   type: "company"
   url: "https://vercel.com"
 external_ids:
+  npm_package: "turbo"
   purl: "pkg:npm/turbo"
   github_repo: "vercel/turborepo"
 links:
@@ -56,7 +57,7 @@ software_status:
   note: "Maintained by Vercel with v2 turbo.json tasks schema, interactive TUI, watch mode, and pruned Docker builds."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -137,6 +138,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official changelog or releases page for Turborepo lists versioned releases and changes."
+    source_url: "https://github.com/vercel/turborepo/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Self-hosted remote cache server performance depends on the chosen third-party implementation and object storage backend."
 spec:
@@ -248,5 +255,6 @@ pnpm turbo prune @acme/web --docker
 | `ev-001` | MIT license | vercel/turborepo LICENSE | 2026-12-01 |
 | `ev-002` | `turbo.json` tasks, caching, strict env, `prune` | turborepo.dev/docs | 2026-12-01 |
 | `ev-003` | pnpm/npm/Yarn/Bun workspace support | Turborepo repo structure docs | 2026-12-01 |
+| `ev-004` | Releases and changelog | GitHub releases | 2026-12-11 |
 
 **Unknowns:** Self-hosted remote cache server performance depends on the chosen third-party implementation and object storage backend.

@@ -25,6 +25,7 @@ maintainer:
 external_ids:
   github_repo: openai/openai-python
   purl: pkg:pypi/openai
+  pypi_package: openai
 links:
   official_site: https://platform.openai.com
   documentation: https://platform.openai.com/docs
@@ -61,7 +62,7 @@ software_status:
   note: Proprietary frontier model API whose OpenAI-compatible wire schema is also widely emulated by self-hosted gateways.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 90
 versions:
   scheme: semver
@@ -104,6 +105,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:python
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: OpenAI publishes an official Python SDK for calling the OpenAI API.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: remote_api
   osv_ecosystem: PyPI
@@ -125,6 +134,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official OpenAI API changelog documents API model, endpoint, and platform changes over time.
+    source_url: https://platform.openai.com/docs/changelog
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official OpenAI models documentation catalogs available models and their capabilities and context limits.
+    source_url: https://platform.openai.com/docs/models
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: 2026-12-11
 unknowns:
   - Specific model token prices, context limits, and deprecation schedules change frequently and must be checked per model snapshot.
 spec:
@@ -188,5 +209,7 @@ print(response.output_text)
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Responses API, Structured Outputs, `openai 3.61.0` SDK | OpenAI Platform docs / PyPI | 2026-12-01 |
 | `ev-002` | Usage-based token pricing and batch/cache discounts | OpenAI API pricing | 2026-12-01 |
+| `ev-003` | API changelog history | OpenAI API changelog | 2026-12-11 |
+| `ev-004` | Available models catalog | OpenAI models docs | 2026-12-11 |
 
 **Unknowns:** Specific model token prices, context limits, and deprecation schedules change frequently and must be checked per model snapshot.

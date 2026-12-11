@@ -24,8 +24,10 @@ maintainer:
   type: company
   url: https://ai.google.dev
 external_ids:
+  context7_id: /googleapis/python-genai
   github_repo: googleapis/python-genai
   purl: pkg:pypi/google-genai
+  pypi_package: google-genai
 links:
   official_site: https://ai.google.dev
   documentation: https://ai.google.dev/gemini-api/docs
@@ -62,7 +64,7 @@ software_status:
   note: Unified google-genai SDK replaces legacy google-generativeai packages and targets both Gemini Developer API and Vertex AI.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 90
 versions:
   scheme: semver
@@ -105,6 +107,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:vercel-ai-sdk
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: The Vercel AI SDK provides a Google provider for calling Gemini models.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: remote_api
   osv_ecosystem: PyPI
@@ -126,6 +136,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official Gemini API changelog documents model, SDK, and API updates over time.
+    source_url: https://ai.google.dev/gemini-api/docs/changelog
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official Gemini API models documentation lists available Gemini models and their features.
+    source_url: https://ai.google.dev/gemini-api/docs/models
+    source_tier: tier1_official_primary
+    version_scope: current
+    observed_at: 2026-12-11
 unknowns:
   - Exact free-tier RPM/RPD quotas and paid per-token prices vary by Gemini Flash/Pro model version.
 spec:
@@ -191,5 +213,7 @@ print(response.text)
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Multimodal long-context Gemini API and `google-genai 3.6.1` | ai.google.dev / PyPI | 2026-12-01 |
 | `ev-002` | Free tier vs Paid and Vertex AI pricing/terms | Gemini API pricing | 2026-12-01 |
+| `ev-003` | Gemini API changelog | Gemini API changelog | 2026-12-11 |
+| `ev-004` | Available Gemini models | Gemini models docs | 2026-12-11 |
 
 **Unknowns:** Exact free-tier RPM/RPD quotas and paid per-token prices vary by Gemini Flash/Pro model version.

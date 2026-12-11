@@ -22,6 +22,8 @@ maintainer:
   type: company
   url: https://orm.drizzle.team
 external_ids:
+  context7_id: /drizzle-team/drizzle-orm
+  npm_package: drizzle-orm
   purl: pkg:npm/drizzle-orm
   github_repo: drizzle-team/drizzle-orm
 links:
@@ -56,7 +58,7 @@ software_status:
   note: Pre-1.0 SemVer (0.x) with frequent releases; verify minor release notes before upgrading.
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
+  last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -99,6 +101,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: tech:sqlite
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Drizzle ORM supports SQLite dialects alongside PostgreSQL and MySQL.
+    status: verified
+    evidence_ids:
+      - ev-002
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -119,6 +129,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.x
     observed_at: '2026-12-01'
+  - id: ev-003
+    claim: Official Drizzle documentation explains declaring SQL schemas in TypeScript for supported dialects.
+    source_url: https://orm.drizzle.team/docs/sql-schema-declaration
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official Drizzle PostgreSQL guide documents connecting Drizzle ORM and Drizzle Kit to a PostgreSQL database.
+    source_url: https://orm.drizzle.team/docs/get-started-postgresql
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: '2026-12-11'
 unknowns:
   - Exact stable 1.0.0 GA release date is unverified in this revision.
 spec:
@@ -179,5 +201,7 @@ export const users = pgTable("users", {
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 license | GitHub LICENSE | 2026-12-01 |
 | `ev-002` | Supported dialects and runtimes | Drizzle docs overview | 2026-12-01 |
+| `ev-003` | TypeScript schema declaration | Drizzle schema docs | 2026-12-11 |
+| `ev-004` | PostgreSQL connection setup | Drizzle PostgreSQL guide | 2026-12-11 |
 
 **Unknowns:** Exact 1.0.0 GA release date is unverified.

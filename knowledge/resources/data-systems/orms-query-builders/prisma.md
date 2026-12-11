@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.prisma.io"
 external_ids:
+  npm_package: "prisma"
   purl: "pkg:npm/prisma"
   github_repo: "prisma/prisma"
 links:
@@ -39,7 +40,7 @@ software_status:
   note: "Major v7 series active with driver adapters and TypeScript client improvements."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -83,6 +84,14 @@ relationships:
     conditions: "First-class PostgreSQL provider and driver adapters."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:sqlite"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Prisma ORM supports SQLite as a database provider alongside PostgreSQL."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -102,6 +111,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "7.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Prisma getting-started documentation walks through setting up Prisma ORM and querying a database."
+    source_url: "https://www.prisma.io/docs/getting-started"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Prisma release history documents versioned releases and changes for the prisma/prisma repository."
+    source_url: "https://github.com/prisma/prisma/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact cold-start delta between Prisma v7 driver adapters and Drizzle ORM depends on target runtime and schema size."
 spec:
@@ -152,5 +173,7 @@ npx prisma generate
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `7.10.1` fixes & Apache-2.0 | GitHub release | 2026-12-01 |
 | `ev-002` | Schema, client, Migrate docs | prisma.io/docs | 2026-12-01 |
+| `ev-003` | Prisma getting started setup | Prisma getting started | 2026-12-11 |
+| `ev-004` | prisma/prisma release history | Prisma releases | 2026-12-11 |
 
 **Unknowns:** Cold-start benchmarks vary across runtimes and adapter configurations.

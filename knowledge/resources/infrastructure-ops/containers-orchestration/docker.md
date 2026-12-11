@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.docker.com"
 external_ids:
+  context7_id: "/moby/moby"
   github_repo: "moby/moby"
 links:
   official_site: "https://www.docker.com"
@@ -30,7 +31,7 @@ pricing:
   model: "freemium"
   summary: "Docker Engine (Linux/Moby) is Apache-2.0 open source; Docker Desktop requires a paid subscription for larger commercial organizations."
   status: "verified"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002", "ev-003"]
 platforms: ["linux", "macos", "windows"]
 languages: ["Go"]
 software_status:
@@ -39,7 +40,7 @@ software_status:
   note: "Distinguish open-source Docker Engine (Moby) from commercially licensed Docker Desktop."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -70,6 +71,22 @@ relationships:
     conditions: "Standard local development runner for pinned PostgreSQL container images."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GitHub Actions builds and publishes Docker images in CI pipelines."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Docker images are deployed as the container workload format on Kubernetes."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -89,6 +106,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "29.x"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Docker pricing page documents Docker Desktop subscription plans for personal and commercial use."
+    source_url: "https://www.docker.com/pricing/"
+    source_tier: "tier1_official_primary"
+    version_scope: "29.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Docker getting-started guide introduces containers, images, Compose, and building a first application."
+    source_url: "https://docs.docker.com/get-started/"
+    source_tier: "tier1_official_primary"
+    version_scope: "29.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Exact commercial employee/revenue threshold for Docker Desktop subscriptions should be confirmed on docker.com/pricing."
 spec:
@@ -135,5 +164,7 @@ Pin explicit base image tags and run container processes as a non-root `USER` in
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Release `docker-v29.10.1` & CVE fixes | GitHub release | 2026-12-01 |
 | `ev-002` | Docker Engine vs Desktop terms | docs.docker.com | 2026-12-01 |
+| `ev-003` | Docker Desktop subscription plans | Docker pricing page | 2026-12-11 |
+| `ev-004` | Containers and Compose introduction | Docker get started | 2026-12-11 |
 
 **Unknowns:** Current Docker Desktop commercial threshold tiers should be checked on docker.com/pricing.

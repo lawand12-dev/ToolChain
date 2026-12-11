@@ -22,6 +22,8 @@ maintainer:
   type: company
   url: https://upstash.com
 external_ids:
+  context7_id: /upstash/context7
+  npm_package: "@upstash/context7-mcp"
   purl: pkg:npm/%40upstash/context7-mcp
   mcp_registry_name: io.github.upstash/context7
   github_repo: upstash/context7
@@ -43,6 +45,7 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-003
 platforms:
   - linux
   - macos
@@ -56,7 +59,7 @@ software_status:
   note: Published on Official MCP Registry as io.github.upstash/context7.
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
+  last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -97,6 +100,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: resource:mcp-specification
+    relation: requires
+    source_version_range: null
+    target_version_range: null
+    conditions: Context7 MCP implements the Model Context Protocol over stdio and streamable HTTP transports.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:nodejs
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: The published context7-mcp package runs on Node.js via npx.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: remote_api
   osv_ecosystem: npm
@@ -117,6 +136,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 4.x
     observed_at: '2026-12-01'
+  - id: ev-003
+    claim: Official Context7 plans page documents free and paid tiers, quotas, and API-key access for the hosted documentation service.
+    source_url: https://context7.com/plans
+    source_tier: tier1_official_primary
+    version_scope: 4.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official repository README documents context7-mcp installation, stdio and streamable-HTTP transports, and API-key configuration.
+    source_url: https://github.com/upstash/context7/blob/master/README.md
+    source_tier: tier1_official_primary
+    version_scope: 4.x
+    observed_at: '2026-12-11'
 unknowns:
   - Exact unauthenticated free-tier daily quota is dynamic and not pinned here.
 spec:
@@ -187,5 +218,7 @@ Call `resolve-library-id` first to obtain a `/org/project` ID, then call `query-
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Registry ID, v4.0.3, transports | `upstash/context7/server.json` | 2026-12-01 |
 | `ev-002` | Version-aware doc retrieval | Context7 docs | 2026-12-01 |
+| `ev-003` | Free and paid plans and quotas | Context7 plans page | 2026-12-11 |
+| `ev-004` | Install and transport configuration | Context7 README | 2026-12-11 |
 
 **Unknowns:** Unauthenticated free-tier quotas vary dynamically.

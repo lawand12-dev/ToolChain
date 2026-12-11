@@ -21,6 +21,7 @@ maintainer:
   type: company
   url: https://vercel.com
 external_ids:
+  npm_package: next
   purl: pkg:npm/next
   github_repo: vercel/next.js
   wikidata_qid: Q56062435
@@ -56,7 +57,7 @@ software_status:
   note: App Router is the primary architecture; Pages Router remains supported.
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
+  last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -116,6 +117,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: tech:react
+    relation: requires
+    source_version_range: null
+    target_version_range: null
+    conditions: Next.js applications are built with React components and React Server Components.
+    status: verified
+    evidence_ids:
+      - ev-002
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -142,6 +151,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 16.x
     observed_at: '2026-12-01'
+  - id: ev-004
+    claim: Official Next.js installation guide documents creating an app with create-next-app and starting the development server.
+    source_url: https://nextjs.org/docs/app/getting-started/installation
+    source_tier: tier1_official_primary
+    version_scope: 16.x
+    observed_at: '2026-12-11'
 unknowns:
   - Self-hosted multi-region ISR cache consistency behavior varies across third-party cache adapters and was not benchmarked here.
 spec:
@@ -212,5 +227,6 @@ export default async function ProjectPage({
 | `ev-001` | MIT license | Next.js GitHub license | 2026-12-01 |
 | `ev-002` | App Router, RSC, SSR | Next.js official docs | 2026-12-01 |
 | `ev-003` | v15 async request APIs | Next.js v15 upgrade guide | 2026-12-01 |
+| `ev-004` | App installation with create-next-app | Next.js installation docs | 2026-12-11 |
 
 **Unknowns:** Next.js 16 stabilization timelines were not verified in this revision.

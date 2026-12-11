@@ -23,7 +23,9 @@ maintainer:
   type: individual
   url: https://esbuild.github.io
 external_ids:
+  context7_id: /evanw/esbuild
   github_repo: evanw/esbuild
+  npm_package: esbuild
   purl: pkg:npm/esbuild
 links:
   official_site: https://esbuild.github.io
@@ -59,7 +61,7 @@ software_status:
   note: Pre-1.0 semver series with stable production CLI and JS/Go APIs.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 180
 versions:
   scheme: semver
@@ -102,6 +104,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-002
+  - target_id: tech:nodejs
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: The esbuild JavaScript API runs inside Node.js build scripts.
+    status: verified
+    evidence_ids:
+      - ev-002
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -123,6 +133,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.28.x
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official site for esbuild describes the product, its features, and intended use.
+    source_url: https://esbuild.github.io
+    source_tier: tier1_official_primary
+    version_scope: 0.28.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for esbuild contains source code, README, and project documentation.
+    source_url: https://github.com/evanw/esbuild
+    source_tier: tier1_official_primary
+    version_scope: 0.28.x
+    observed_at: 2026-12-11
 unknowns:
   - Long-term 1.0 stabilization timeline is not announced by the maintainer.
 spec:
@@ -181,5 +203,7 @@ npx esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 -
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license and `0.28.2` release | GitHub Releases | 2026-12-01 |
 | `ev-002` | API, bundling, and TS type-stripping scope | Official esbuild docs | 2026-12-01 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Long-term 1.0 stabilization timeline is not announced by the maintainer.

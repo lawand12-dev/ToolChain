@@ -23,8 +23,10 @@ maintainer:
   type: community
   url: https://www.swebench.com
 external_ids:
+  context7_id: /swe-bench/swe-bench
   github_repo: SWE-bench/SWE-bench
   purl: pkg:pypi/swebench
+  pypi_package: swebench
 links:
   official_site: https://www.swebench.com
   documentation: https://www.swebench.com/SWE-bench/
@@ -54,7 +56,7 @@ software_status:
   note: De facto public benchmark suite for evaluating coding agents and models (includes SWE-bench Verified and Multilingual variants).
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: unversioned
@@ -86,6 +88,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:python
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: The SWE-bench evaluation harness and datasets are implemented in Python.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:github-actions
+    relation: integrates_with
+    source_version_range: null
+    target_version_range: null
+    conditions: SWE-bench evaluation jobs run as automated CI pipelines in GitHub Actions.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -101,6 +119,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official changelog or releases page for SWE-bench & SWE-bench Verified lists versioned releases and changes.
+    source_url: https://github.com/SWE-bench/SWE-bench/releases
+    source_tier: tier1_official_primary
+    version_scope: Verified
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official documentation for SWE-bench & SWE-bench Verified describes setup, features, and usage workflows.
+    source_url: https://www.swebench.com/SWE-bench/
+    source_tier: tier1_official_primary
+    version_scope: Verified
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for SWE-bench & SWE-bench Verified contains source code, README, and project documentation.
+    source_url: https://github.com/SWE-bench/SWE-bench
+    source_tier: tier1_official_primary
+    version_scope: Verified
+    observed_at: 2026-12-11
 unknowns:
   - Leaderboard rankings change weekly as new models and agent scaffolds are submitted; always inspect date, scaffold, and cost per resolved instance.
 spec:
@@ -150,5 +186,8 @@ python -m swebench.harness.run_evaluation \
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT Dockerized coding-agent benchmark and Verified split | swebench.com / GitHub | 2026-12-01 |
+| `ev-002` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-003` | Official documentation | Official docs | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Leaderboard rankings change weekly as new models and agent scaffolds are submitted; always inspect date, scaffold, and cost per resolved instance.

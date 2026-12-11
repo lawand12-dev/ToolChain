@@ -21,7 +21,9 @@ maintainer:
   type: company
   url: https://clerk.com
 external_ids:
+  context7_id: /clerk/javascript
   github_repo: clerk/javascript
+  npm_package: "@clerk/nextjs"
   purl: pkg:npm/%40clerk/nextjs
 links:
   official_site: https://clerk.com
@@ -56,7 +58,7 @@ software_status:
   note: Actively maintained managed identity service with first-class Next.js, React, and Expo SDKs.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -99,6 +101,14 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:react
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Clerk provides React components and hooks for authentication UI in React applications.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: remote_api
   osv_ecosystem: npm
@@ -120,6 +130,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: 2026-12-01
+  - id: ev-003
+    claim: Official changelog or releases page for Clerk lists versioned releases and changes.
+    source_url: https://clerk.com/changelog
+    source_tier: tier1_official_primary
+    version_scope: 7.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official site for Clerk describes the product, its features, and intended use.
+    source_url: https://clerk.com
+    source_tier: tier1_official_primary
+    version_scope: 7.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact MAU pricing thresholds and enterprise SAML add-on rates are subject to vendor plan updates.
 spec:
@@ -177,5 +199,7 @@ export default clerkMiddleware();
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Managed auth platform and `@clerk/nextjs 7.10.11` | Clerk docs / npm | 2026-12-01 |
 | `ev-002` | Freemium MAU pricing model | Clerk pricing | 2026-12-01 |
+| `ev-003` | Releases and changelog | Official changelog | 2026-12-11 |
+| `ev-004` | Official site | Official site | 2026-12-11 |
 
 **Unknowns:** Exact MAU pricing thresholds and enterprise SAML add-on rates are subject to vendor plan updates.

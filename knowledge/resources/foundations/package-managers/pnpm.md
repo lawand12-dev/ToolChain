@@ -21,6 +21,7 @@ maintainer:
   type: "community"
   url: "https://pnpm.io"
 external_ids:
+  npm_package: "pnpm"
   purl: "pkg:npm/pnpm"
   github_repo: "pnpm/pnpm"
   wikidata_qid: "Q109680970"
@@ -55,7 +56,7 @@ software_status:
   note: "Actively developed; supports catalogs, workspaces, patched dependencies, and strict lifecycle-script approval."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -136,6 +137,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: ">=9.0"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official changelog or releases page for pnpm lists versioned releases and changes."
+    source_url: "https://github.com/pnpm/pnpm/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Lockfile schema minor revisions across pnpm major releases require pinning packageManager in package.json for deterministic CI."
 spec:
@@ -240,5 +247,6 @@ Reference internal workspace packages and catalog versions in `apps/web/package.
 | `ev-001` | MIT license | pnpm/pnpm LICENSE | 2026-12-01 |
 | `ev-002` | Content-addressable store, strict node_modules, script safety | pnpm.io/motivation | 2026-12-01 |
 | `ev-003` | Workspaces and monorepo conventions | pnpm.io/workspaces | 2026-12-01 |
+| `ev-004` | Releases and changelog | GitHub releases | 2026-12-11 |
 
 **Unknowns:** Lockfile schema minor revisions across pnpm major releases require pinning `packageManager` in `package.json` for deterministic CI.

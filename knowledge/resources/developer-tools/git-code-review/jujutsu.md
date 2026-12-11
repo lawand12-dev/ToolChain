@@ -22,6 +22,7 @@ maintainer:
   type: community
   url: https://jj-vcs.github.io/jj/
 external_ids:
+  crates_crate: jj-cli
   github_repo: jj-vcs/jj
   purl: pkg:cargo/jj-cli
 links:
@@ -54,7 +55,7 @@ software_status:
   note: Pre-1.0 (v0.47.1) Git-compatible VCS gaining rapid adoption for stacked PRs and safe rebase workflows.
 verification:
   status: verified
-  last_verified_at: 2026-12-01
+  last_verified_at: 2026-12-11
   review_interval_days: 120
 versions:
   scheme: semver
@@ -86,6 +87,22 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
+  - target_id: tech:rust
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: Jujutsu is implemented in Rust and distributed as the jj-cli Cargo crate.
+    status: verified
+    evidence_ids:
+      - ev-001
+  - target_id: tech:github-actions
+    relation: works_with
+    source_version_range: null
+    target_version_range: null
+    conditions: jj colocated repos push bookmarks to GitHub where GitHub Actions runs CI on the pushed refs.
+    status: verified
+    evidence_ids:
+      - ev-001
 security:
   execution_model: local_code
   osv_ecosystem: crates.io
@@ -102,6 +119,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.47.x
     observed_at: 2026-12-01
+  - id: ev-002
+    claim: Official documentation for Jujutsu (jj) describes setup, features, and usage workflows.
+    source_url: https://jj-vcs.github.io/jj/latest/
+    source_tier: tier1_official_primary
+    version_scope: 0.47.x
+    observed_at: 2026-12-11
+  - id: ev-003
+    claim: Official site for Jujutsu (jj) describes the product, its features, and intended use.
+    source_url: https://jj-vcs.github.io/jj/
+    source_tier: tier1_official_primary
+    version_scope: 0.47.x
+    observed_at: 2026-12-11
+  - id: ev-004
+    claim: Official repository for Jujutsu (jj) contains source code, README, and project documentation.
+    source_url: https://github.com/jj-vcs/jj
+    source_tier: tier1_official_primary
+    version_scope: 0.47.x
+    observed_at: 2026-12-11
 unknowns:
   - Exact timeline to 1.0 stability and full Git submodule/LFS feature parity remains under active development.
 spec:
@@ -159,5 +194,8 @@ jj git push --bookmark feat/pagination
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Apache-2.0 Rust Git-compatible VCS (`v0.47.1`) | GitHub Releases / jj docs | 2026-12-01 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+| `ev-003` | Official site | Official site | 2026-12-11 |
+| `ev-004` | Official repository | GitHub repository | 2026-12-11 |
 
 **Unknowns:** Exact timeline to 1.0 stability and full Git submodule/LFS feature parity remains under active development.

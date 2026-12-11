@@ -54,7 +54,7 @@ software_status:
   note: Traefik v3.8 (released Nov 2026) is the active line; v3.7 receives security support and v2.11 reached EOL in Sept 2026.
 verification:
   status: verified
-  last_verified_at: '2026-12-02'
+  last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -132,6 +132,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: all
     observed_at: '2026-12-02'
+  - id: ev-003
+    claim: Official changelog or releases page for Traefik Proxy lists versioned releases and changes.
+    source_url: https://github.com/traefik/traefik/releases
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: '2026-12-11'
+  - id: ev-004
+    claim: Official documentation for Traefik Proxy describes setup, features, and usage workflows.
+    source_url: https://doc.traefik.io/traefik/
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: '2026-12-11'
 unknowns:
   - Commercial Traefik Hub API gateway / MCP governance tier pricing requires direct vendor confirmation.
 spec:
@@ -181,3 +193,8 @@ Traefik `3.8` (released November 23, 2026) is the active line; `3.7` remains on 
 
 ## sources-and-unknowns
 Primary sources: `https://doc.traefik.io/traefik/deprecation/releases/`, `https://doc.traefik.io/traefik/`, and `https://github.com/traefik/traefik`. Unknowns: commercial Traefik Hub pricing.
+
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-003` | Releases and changelog | GitHub releases | 2026-12-11 |
+| `ev-004` | Official documentation | Official docs | 2026-12-11 |

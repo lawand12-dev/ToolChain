@@ -20,6 +20,7 @@ maintainer:
   type: "community"
   url: "https://zustand.docs.pmnd.rs"
 external_ids:
+  npm_package: "zustand"
   purl: "pkg:npm/zustand"
   github_repo: "pmndrs/zustand"
 links:
@@ -53,7 +54,7 @@ software_status:
   note: "Zustand v5 uses React's native useSyncExternalStore and drops legacy React <18 compatibility."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -105,6 +106,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-001"
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Zustand stores are written in TypeScript with typed state and middleware."
+    status: "verified"
+    evidence_ids:
+      - "ev-001"
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -119,6 +128,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "5.1.0"
     observed_at: "2026-12-01"
+  - id: "ev-002"
+    claim: "Official site for Zustand describes the product, its features, and intended use."
+    source_url: "https://zustand.docs.pmnd.rs"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official repository for Zustand contains source code, README, and project documentation."
+    source_url: "https://github.com/pmndrs/zustand"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official security page for Zustand provides the project vulnerability reporting and advisory channel."
+    source_url: "https://github.com/pmndrs/zustand/security/advisories"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Server-side rendering per-request store isolation requires explicit React Context factories in SSR frameworks like Next.js."
 spec:
@@ -188,5 +215,8 @@ export const usePanelStore = create<PanelStore>()((set) => ({
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | MIT license and v5.1.0 stable release | pmndrs/zustand Releases | 2026-12-01 |
+| `ev-002` | Official site | Official site | 2026-12-11 |
+| `ev-003` | Official repository | GitHub repository | 2026-12-11 |
+| `ev-004` | Security advisories | Security advisories | 2026-12-11 |
 
 **Unknowns:** SSR per-request store patterns vary across Next.js App Router and TanStack Start and require explicit Context wiring.

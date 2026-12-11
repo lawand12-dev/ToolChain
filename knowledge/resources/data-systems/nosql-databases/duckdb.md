@@ -25,8 +25,10 @@ maintainer:
   type: "foundation"
   url: "https://duckdb.org/foundation/"
 external_ids:
+  context7_id: "/duckdb/duckdb"
   purl: "pkg:pypi/duckdb"
   github_repo: "duckdb/duckdb"
+  pypi_package: "duckdb"
 links:
   official_site: "https://duckdb.org"
   documentation: "https://duckdb.org/docs/"
@@ -64,8 +66,8 @@ software_status:
   note: "v2.0.0 stable release with backward-compatible storage format guarantees and vectorized parallel execution."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
-  review_interval_days: 90
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.0.0"
@@ -151,6 +153,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official changelog or releases page for DuckDB lists versioned releases and changes."
+    source_url: "https://github.com/duckdb/duckdb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Storage file compatibility across future 2.x minor versions should be verified against DuckDB release notes before upgrading shared persistent files."
 spec:
@@ -260,5 +268,6 @@ with duckdb.connect("analytics.duckdb") as con:
 | `ev-001` | MIT license and `2.0.0` release | DuckDB GitHub | 2026-12-01 |
 | `ev-002` | Columnar OLAP engine, ACID, Parquet/CSV support | DuckDB official docs | 2026-12-01 |
 | `ev-003` | Python zero-copy Arrow/Polars/pandas API | DuckDB Python API docs | 2026-12-01 |
+| `ev-004` | Releases and changelog | GitHub releases | 2026-12-11 |
 
 **Unknowns:** Future storage format changes across subsequent 2.x releases should be confirmed in release notes before upgrading shared persistent database files.

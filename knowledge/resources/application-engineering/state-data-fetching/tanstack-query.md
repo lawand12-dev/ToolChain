@@ -21,6 +21,8 @@ maintainer:
   type: "community"
   url: "https://tanstack.com"
 external_ids:
+  context7_id: "/tanstack/query"
+  npm_package: "@tanstack/react-query"
   purl: "pkg:npm/%40tanstack/react-query"
   github_repo: "TanStack/query"
 links:
@@ -54,7 +56,7 @@ software_status:
   note: "v5 is the active major release with unified object-argument APIs, queryOptions(), and first-class Suspense hooks."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
+  last_verified_at: "2026-12-11"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -134,6 +136,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "5.x"
     observed_at: "2026-12-01"
+  - id: "ev-004"
+    claim: "Official changelog or releases page for TanStack Query lists versioned releases and changes."
+    source_url: "https://github.com/TanStack/query/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Optimal staleTime and gcTime defaults depend on each endpoint's volatility and freshness requirements."
 spec:
@@ -259,5 +267,6 @@ export function ProjectHeader({ id }: { id: string }) {
 | `ev-001` | MIT license | TanStack/query LICENSE | 2026-12-01 |
 | `ev-002` | v5 caching, mutations, SSR hydration, TS | TanStack Query React overview | 2026-12-01 |
 | `ev-003` | TypeScript and typed RPC integration | TanStack Query TypeScript docs | 2026-12-01 |
+| `ev-004` | Releases and changelog | GitHub releases | 2026-12-11 |
 
 **Unknowns:** Optimal `staleTime` and `gcTime` defaults depend on each endpoint's volatility and freshness requirements.

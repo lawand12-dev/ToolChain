@@ -40,6 +40,7 @@ pricing:
   status: "verified"
   evidence_ids:
     - "ev-001"
+    - "ev-003"
 platforms:
   - "linux"
   - "macos"
@@ -52,8 +53,8 @@ software_status:
   note: "Redis 8 (May 2025+) added OSI-approved AGPLv3 alongside RSALv2 and SSPLv1; releases <=7.2 were BSD-3-Clause."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-01"
-  review_interval_days: 90
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "8.8.1"
@@ -109,6 +110,14 @@ relationships:
     status: "verified"
     evidence_ids:
       - "ev-002"
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Redis publishes an official Docker image for local deployment of the server."
+    status: "verified"
+    evidence_ids:
+      - "ev-002"
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -130,6 +139,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "8.8.1"
     observed_at: "2026-12-01"
+  - id: "ev-003"
+    claim: "Official Redis pricing page documents self-managed options and Redis Cloud plans, tiers, and usage-based pricing."
+    source_url: "https://redis.io/pricing/"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-11"
+  - id: "ev-004"
+    claim: "Official Redis developer documentation covers data structures, commands, clients, and application development patterns."
+    source_url: "https://redis.io/docs/latest/develop/"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-11"
 unknowns:
   - "Enterprise Redis Cloud pricing tiers and regional SLA commitments were not individually audited in this revision."
 spec:
@@ -192,5 +213,7 @@ Bind to localhost or a private VPC interface, enable TLS, and configure named AC
 | :--- | :--- | :--- | :--- |
 | `ev-001` | Version-by-version licensing (BSD-3 <=7.2, AGPLv3 in 8+) | redis.io/legal/licenses | 2026-12-01 |
 | `ev-002` | Stable 8.8.1 release | redis/redis Releases | 2026-12-01 |
+| `ev-003` | Cloud plans and pricing tiers | Redis pricing page | 2026-12-11 |
+| `ev-004` | Developer docs for data structures | Redis developer docs | 2026-12-11 |
 
 **Unknowns:** Enterprise Redis Cloud contract pricing and regional SLA details were not individually audited in this revision.
