@@ -42,6 +42,7 @@ import { alertsFor, loadChoices, removeChoice, resolveChoiceResource, saveChoice
 import { summarizeCollection, summarizePlaybook } from "./commands";
 import { buildCompletion, type CompletionShell } from "./completion";
 import { type AgentTarget, agentInstall } from "./init";
+import { fetchLatestVersion, PACKAGE_NAME } from "./update-check";
 
 function cacheDbPath(): string {
   const base = process.env["XDG_DATA_HOME"] ?? join(homedir(), ".local", "share");
@@ -912,6 +913,26 @@ program
       return;
     }
     out(buildCompletion(program, shell as CompletionShell));
+  });
+
+program
+  .command("update")
+  .description("Check whether a newer @toolchain/catalog-cli is published on npm")
+  .option("--format <fmt>", "Output format: human | json", "human")
+  .action(async (opts: { format: string }) => {
+    const result = await fetchLatestVersion(PACKAGE_NAME, undefined, {
+      currentVersion: CLI_VERSION,
+    });
+    if (opts.format === "json") {
+      out(json({ package: PACKAGE_NAME, current: CLI_VERSION, ...result }));
+      return;
+    }
+    if (result.error) {
+      process.stderr.write(`update check failed: ${result.error}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    out(result.message);
   });
 
 program.parseAsync(process.argv).catch((e) => {

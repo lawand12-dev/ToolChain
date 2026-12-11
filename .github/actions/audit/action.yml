@@ -1,0 +1,120 @@
+name: ToolChain Manifest Audit
+description: >-
+  ToolChain manifest audit for PRs (EOL, licenses, conflicts, SBOM).
+  Runs `catalog audit` against a manifest and reports problems.
+
+inputs:
+  manifest:
+    description: "Manifest file or directory to audit"
+    required: false
+    default: "package.json"
+  format:
+    description: "Audit output format: md | json | cyclonedx"
+    required: false
+    default: "md"
+  fail-on-problems:
+    description: >-
+      When "true", fail the job if the audit reports problems
+      (summary eol_count + license_alert_count + conflict_count > 0)
+    required: false
+    default: "false"
+  toolchain-version:
+    description: "Version of @toolchain/catalog-cli to run; empty = latest from npm"
+    required: false
+    default: ""
+  working-directory:
+    description: "Directory (relative to the caller workspace) to run the audit in"
+    required: false
+    default: "."
+
+outputs:
+  summary:
+    description: "Audit output in the requested format (Markdown when format=md)"
+    value: ${{ steps.audit.outputs.summary }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Run ToolChain audit
+      id: audit
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        MANIFEST: ${{ inputs.manifest }}
+        FORMAT: ${{ inputs.format }}
+        FAIL_ON_PROBLEMS: ${{ inputs.fail-on-problems }}
+        TOOLCHAIN_VERSION: ${{ inputs.toolchain-version }}
+      run: |
+        case "$FORMAT" in
+          md|json|cyclonedx) ;;
+          *) echo "::error::Invalid format '$FORMAT' (expected md|json|cyclonedx)"; exit 1 ;;
+        esac
+
+        if [ -n "$TOOLCHAIN_VERSION" ]; then
+          PKG="@toolchain/catalog-cli@$TOOLCHAIN_VERSION"
+        else
+          PKG="@toolchain/catalog-cli"
+        fi
+
+        OUT_FILE="$(mktemp)"
+        ERR_FILE="$(mktemp)"
+        trap 'rm -f "$OUT_FILE" "$ERR_FILE"' EXIT
+
+        # CLI: `catalog audit [target] --format <fmt>` (target defaults to ".").
+        status=0
+        npx -y "$PKG" audit "$MANIFEST" --format "$FORMAT" >"$OUT_FILE" 2>"$ERR_FILE" || status=$?
+        cat "$OUT_FILE"
+        cat "$ERR_FILE" >&2
+        if [ "$status" -ne 0 ]; then
+          echo "::error::ToolChain audit failed with exit code $status"
+          exit "$status"
+        fi
+
+        if [ "$FORMAT" = "md" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          cat "$OUT_FILE" >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+        if [ -n "${GITHUB_OUTPUT:-}" ]; then
+          {
+            echo "summary<<TOOLCHAIN_AUDIT_EOF"
+            cat "$OUT_FILE"
+            echo "TOOLCHAIN_AUDIT_EOF"
+          } >> "$GITHUB_OUTPUT"
+        fi
+
+        if [ "$FAIL_ON_PROBLEMS" = "true" ]; then
+          JSON_FILE="$OUT_FILE"
+          if [ "$FORMAT" != "json" ]; then
+            JSON_FILE="$(mktemp)"
+            trap 'rm -f "$OUT_FILE" "$ERR_FILE" "$JSON_FILE"' EXIT
+            json_status=0
+            npx -y "$PKG" audit "$MANIFEST" --format json >"$JSON_FILE" 2>"$ERR_FILE" || json_status=$?
+            cat "$ERR_FILE" >&2
+            if [ "$json_status" -ne 0 ]; then
+              echo "::error::ToolChain audit (json) failed with exit code $json_status"
+              exit "$json_status"
+            fi
+          fi
+
+          # JSON report shape: { summary: { eol_count, maintenance_count,
+          #   conflict_count, license_alert_count, ... } }
+          # Problems = EOL + license alerts + stack conflicts. Maintenance
+          # and unresolved (outside-catalog) packages do not fail the job.
+          problems="$(node -e '
+            const fs = require("node:fs");
+            const report = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            const s = report.summary || {};
+            const total = (s.eol_count || 0) + (s.license_alert_count || 0) + (s.conflict_count || 0);
+            process.stdout.write(String(total));
+          ' "$JSON_FILE")"
+
+          if [ "$problems" -gt 0 ] 2>/dev/null; then
+            echo "::error::ToolChain audit found $problems problem(s) (EOL, license alerts, conflicts). See the audit summary for details."
+            exit 1
+          fi
+        fi
