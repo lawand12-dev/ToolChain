@@ -5,9 +5,32 @@
  * reuse them without pulling the SQLite driver into the serverless function.
  */
 import type { CatalogSearchResult, ScoredRecord } from "@toolchain/catalog-core";
+import { encodeCursorV2 } from "./payload";
 
-/** Shape one ranked record into a compact Layer 1 discovery card. */
-export function toDiscoveryCard(s: ScoredRecord) {
+export type DiscoveryCardDetail = "card" | "full";
+
+/**
+ * Shape one ranked record into a Layer 1 discovery card. Default "card" is
+ * the slim token-light shape; "full" restores every field for callers that
+ * render cards for humans.
+ */
+export function toDiscoveryCard(s: ScoredRecord, detail: DiscoveryCardDetail = "card") {
+  if (detail === "card") {
+    // Undefined fields serialize away, keeping the slim wire shape.
+    return {
+      id: s.record.id,
+      kind: s.record.kind,
+      name: s.record.name,
+      summary: s.record.summary,
+      primary_category: s.record.primary_category ?? undefined,
+      latest_stable: s.record.versions?.latest_stable ?? undefined,
+      license_spdx: s.record.license?.spdx ?? undefined,
+      pricing_model: s.record.pricing?.model ?? "unknown",
+      lifecycle_status: s.record.lifecycle.status,
+      match_reasons: s.fit.matched,
+      evidence_count: (s.record.evidence ?? []).length,
+    };
+  }
   return {
     id: s.record.id,
     kind: s.record.kind,
@@ -34,7 +57,13 @@ export function toDiscoveryCard(s: ScoredRecord) {
   };
 }
 
-export type SearchPage = { offset?: number; limit?: number };
+export type SearchPage = {
+  offset?: number;
+  limit?: number;
+  detail?: DiscoveryCardDetail;
+  cursorFilterHash?: string;
+  catalogVersion?: string;
+};
 
 /**
  * Build the search payload (items + pagination metadata) shared by all transports.
@@ -45,7 +74,9 @@ export type SearchPage = { offset?: number; limit?: number };
 export function buildSearchPayload(result: CatalogSearchResult, page: SearchPage = {}) {
   const offset = Math.max(0, page.offset ?? 0);
   const limit = page.limit ?? result.items.length;
-  const items = result.items.slice(offset, offset + limit).map(toDiscoveryCard);
+  const items = result.items
+    .slice(offset, offset + limit)
+    .map((s) => toDiscoveryCard(s, page.detail ?? "card"));
   const nextOffset = offset + items.length;
   const hasMore = result.total > nextOffset;
   return {
@@ -55,10 +86,17 @@ export function buildSearchPayload(result: CatalogSearchResult, page: SearchPage
       returned: items.length,
       offset,
       has_more: hasMore,
-      next_cursor: hasMore ? Buffer.from(String(nextOffset), "utf8").toString("base64url") : null,
+      next_cursor: hasMore
+        ? page.cursorFilterHash && page.catalogVersion
+          ? encodeCursorV2(nextOffset, page.cursorFilterHash, page.catalogVersion)
+          : Buffer.from(String(nextOffset), "utf8").toString("base64url")
+        : null,
       query: result.query,
       ...(result.total === 0
-        ? { hint: "No records matched. Try broader terms or call list_taxonomy first." }
+        ? {
+            hint: "No records matched. Try broader terms or call list_taxonomy first.",
+            ...(result.diagnostics ? { diagnostics: result.diagnostics } : {}),
+          }
         : {}),
     },
   };

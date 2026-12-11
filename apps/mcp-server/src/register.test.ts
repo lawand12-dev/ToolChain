@@ -39,18 +39,21 @@ const emptySource = jsonSource({
 });
 
 describe("tool profile registration", () => {
-  it("resolves TOOLCHAIN_PROFILE=core and defaults to full", () => {
+  it("resolves TOOLCHAIN_PROFILE=full opt-in and defaults to core", () => {
+    expect(resolveToolProfile({ TOOLCHAIN_PROFILE: "full" })).toBe("full");
+    expect(resolveToolProfile({})).toBe("core");
     expect(resolveToolProfile({ TOOLCHAIN_PROFILE: "core" })).toBe("core");
-    expect(resolveToolProfile({})).toBe("full");
-    expect(resolveToolProfile({ TOOLCHAIN_PROFILE: "everything" })).toBe("full");
+    expect(resolveToolProfile({ TOOLCHAIN_PROFILE: "everything" })).toBe("core");
+    expect(resolveToolProfile({}, "full")).toBe("full");
+    expect(resolveToolProfile({ TOOLCHAIN_PROFILE: "core" }, "full")).toBe("core");
     expect(toolNamesForProfile("core")).toEqual([...CORE_TOOL_NAMES]);
-    expect(toolNamesForProfile("full")).toHaveLength(15);
+    expect(toolNamesForProfile("full")).toHaveLength(16);
   });
 
-  it("registers all 15 tools by default, including check_compatibility", () => {
+  it("registers all 16 tools under TOOLCHAIN_PROFILE=full, including check_compatibility", () => {
     const { server, tools, resources, prompts } = capturingServer();
-    registerTools(server, emptySource);
-    expect(tools).toHaveLength(15);
+    registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
+    expect(tools).toHaveLength(16);
     expect(tools).toContain("check_compatibility");
     expect(resources).toHaveLength(7);
     expect(prompts).toHaveLength(3);
@@ -58,8 +61,8 @@ describe("tool profile registration", () => {
 
   it("annotates every tool read-only/idempotent/closed-world", () => {
     const { server, tools, configs } = capturingServer();
-    registerTools(server, emptySource);
-    expect(tools).toHaveLength(15);
+    registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
+    expect(tools).toHaveLength(16);
     for (const name of tools) {
       expect(configs.get(name)?.["annotations"]).toEqual({
         readOnlyHint: true,
@@ -72,7 +75,7 @@ describe("tool profile registration", () => {
 
   it("declares outputSchema only on the six main tools", () => {
     const { server, configs } = capturingServer();
-    registerTools(server, emptySource);
+    registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
     for (const name of [
       "search_resources",
       "get_resource",
@@ -90,7 +93,7 @@ describe("tool profile registration", () => {
 
   it("accepts ruby and maven ecosystems on audit_project_manifest", () => {
     const { server, configs } = capturingServer();
-    registerTools(server, emptySource);
+    registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
     const inputSchema = configs.get("audit_project_manifest")?.["inputSchema"] as
       | Record<string, { parse: (value: unknown) => unknown }>
       | undefined;

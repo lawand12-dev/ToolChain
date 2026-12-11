@@ -189,7 +189,10 @@ describe("mcp tools v2", () => {
     expect(out.meta.has_more).toBe(false);
     expect(out.items[0]?.id).toBe("tech:alpha");
     expect(Array.isArray(out.items[0]?.match_reasons)).toBe(true);
-    expect(out.items[0]?.evidence_ids.length).toBeGreaterThan(0);
+    expect(out.items[0]?.evidence_count).toBeGreaterThan(0);
+    const full = searchResources(source, { query: "alpha", limit: 5, detail: "full" });
+    expect(full.items[0]?.evidence_ids?.length ?? 0).toBeGreaterThan(0);
+    expect(full.items[0]?.matched_fields?.length ?? 0).toBeGreaterThan(0);
   });
 
   it("search_resources reports empty results and a hint for no matches", () => {

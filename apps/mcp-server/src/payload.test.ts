@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_MAX_TOKENS,
   decodeCursor,
+  decodeCursorEnvelope,
   encodeCursor,
+  encodeCursorV2,
   enforceBudget,
   projectFields,
+  resolveCursor,
   resolveOffset,
   UnknownProjectionFieldError,
   withTokenEstimate,
@@ -18,6 +21,23 @@ describe("payload contract", () => {
     expect(resolveOffset(3)).toBe(3);
     expect(resolveOffset(-2)).toBe(0);
     expect(resolveOffset(undefined, "garbage")).toBe(0);
+  });
+
+  it("binds v2 cursors to filters and catalog snapshot, accepts legacy", () => {
+    const v2 = encodeCursorV2(10, "abc123", "sha256:v1");
+    expect(decodeCursorEnvelope(v2)).toEqual({
+      offset: 10,
+      filterHash: "abc123",
+      catalogVersion: "sha256:v1",
+    });
+    expect(
+      resolveCursor(undefined, v2, { filterHash: "abc123", catalogVersion: "sha256:v1" }).stale,
+    ).toBe(false);
+    expect(resolveCursor(undefined, v2, { filterHash: "other" }).stale).toBe(true);
+    expect(resolveCursor(undefined, v2, { catalogVersion: "sha256:v2" }).stale).toBe(true);
+    expect(decodeCursorEnvelope(encodeCursor(4))).toEqual({ offset: 4 });
+    expect(resolveCursor(undefined, encodeCursor(4), { filterHash: "x" }).stale).toBe(false);
+    expect(resolveCursor(undefined, "!!!not-a-cursor", {}).stale).toBe(true);
   });
 
   it("projects dotted paths, keeps catalog identity, and rejects unknown fields", () => {

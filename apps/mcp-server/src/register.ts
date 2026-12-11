@@ -17,6 +17,7 @@ import { renderErrorPayload, renderPayload } from "./format";
 import {
   enforceBudget,
   projectFields,
+  resolveCursor,
   resolveOffset,
   UnknownProjectionFieldError,
   withTokenEstimate,
@@ -33,9 +34,11 @@ import {
   getPlaybookTool,
   getResource,
   getResources,
+  getVersionDeltaTool,
   listTaxonomyTool,
   prepareProjectBlueprintTool,
   resolveEntityTool,
+  searchFilterHash,
   searchResources,
   selectStackTool,
   upgradePlanTool,
@@ -43,6 +46,19 @@ import {
 } from "./tools";
 
 export { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES };
+
+/** Card fields only present when search runs with `detail: "full"`. */
+const FULL_CARD_ONLY_FIELDS = new Set([
+  "categories",
+  "subcategory",
+  "matched_fields",
+  "license_status",
+  "software_status",
+  "verification_status",
+  "freshness",
+  "evidence_ids",
+  "links",
+]);
 
 /** Tools kept in the slim `TOOLCHAIN_PROFILE=core` registration. */
 export const CORE_TOOL_NAMES = [
@@ -64,11 +80,19 @@ export const ALL_TOOL_NAMES: readonly string[] = [
 
 export type ToolchainProfile = "core" | "full";
 
-/** Resolve the tool profile from the environment; anything but `core` is full. */
+/**
+ * Resolve the tool profile from the environment. `TOOLCHAIN_PROFILE=full|core`
+ * always wins. Without env, the transport decides: stdio defaults to the slim
+ * core profile (~half the tools/list schema bytes), remote HTTP to full
+ * (remote clients cannot set env).
+ */
 export function resolveToolProfile(
   env: Record<string, string | undefined> = process.env,
+  transportDefault: ToolchainProfile = "core",
 ): ToolchainProfile {
-  return env["TOOLCHAIN_PROFILE"]?.trim().toLowerCase() === "core" ? "core" : "full";
+  const value = env["TOOLCHAIN_PROFILE"]?.trim().toLowerCase();
+  if (value === "full" || value === "core") return value;
+  return transportDefault;
 }
 
 /** Tool names registered for a profile. Resources and prompts are unaffected. */
@@ -147,6 +171,12 @@ const GET_RESOURCE_OUT = z.looseObject({
   body: z.string().optional(),
   available_sections: z.array(z.string()).optional(),
   resource: z.unknown().optional(),
+  spec: z.unknown().optional(),
+  external_ids: z.unknown().optional(),
+  context7_id: z.string().optional(),
+  changed_sections: z.array(z.unknown()).optional(),
+  unchanged_sections: z.array(z.string()).optional(),
+  section_hashes: z.record(z.string(), z.string()).optional(),
   evidence: z.record(z.string(), z.unknown()).optional(),
   links: z.unknown().optional(),
   error_code: z.string().optional(),
@@ -210,6 +240,7 @@ const AUDIT_OUT = z.looseObject({
   unresolved_packages: z.array(z.unknown()).optional(),
   eol_or_outdated: z.array(z.unknown()).optional(),
   license_alerts: z.array(z.unknown()).optional(),
+  advisory_findings: z.array(z.unknown()).optional(),
   stack_conflicts: z.array(z.unknown()).optional(),
   recommended_playbooks: z.array(z.unknown()).optional(),
   cyclonedx_bom: z.unknown().optional(),
@@ -305,13 +336,14 @@ export function registerTools(
       inputSchema: {
         category: z.string().optional(),
         detail: z.enum(["compact", "full"]).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
       const out = listTaxonomyTool(source, args.category, args.detail);
       return {
-        ...renderPayload(withTokenEstimate(decorate(out))),
+        ...finish(out, catalog, args.max_tokens),
       };
     },
   );
@@ -319,8 +351,7 @@ export function registerTools(
   registerTool(
     "search_resources",
     {
-      description:
-        "Ranked discovery cards with hard filters. Page with cursor; trim with fields. queries=[...] runs one grouped batch (max 5) sharing filters and limit.",
+      description: "Ranked discovery cards with hard filters. Page with cursor; trim with fields.",
       inputSchema: {
         query: z.string().optional(),
         queries: z.array(z.string().min(1)).min(1).max(5).optional(),
@@ -331,12 +362,26 @@ export function registerTools(
         tags: z.array(z.string()).optional(),
         license_spdx: z.string().optional(),
         compatible_with: z.string().optional(),
+        not_compatible_with: z.string().optional(),
+        exclude_kinds: z.array(z.string()).optional(),
+        exclude_tags: z.array(z.string()).optional(),
+        exclude_license_spdx: z.array(z.string()).optional(),
+        exclude_pricing_models: z.array(z.string()).optional(),
+        exclude_ids: z.array(z.string()).optional(),
+        version_status_in: z
+          .array(z.enum(["current", "supported", "maintenance", "eol"]))
+          .optional(),
+        spec_equals: z.record(z.string(), z.unknown()).optional(),
+        exclude_advisory_severity: z
+          .array(z.enum(["critical", "high", "medium", "low"]))
+          .optional(),
         language: z.string().optional(),
         platform: z.string().optional(),
         pricing_model: z.string().optional(),
         open_source: z.boolean().optional(),
         self_hostable: z.boolean().optional(),
         lifecycle: z.array(z.string()).optional(),
+        detail: z.enum(["card", "full"]).optional(),
         limit: z.number().int().min(1).max(20).optional(),
         cursor: z.string().optional(),
         offset: z.number().int().min(0).optional(),
@@ -356,15 +401,50 @@ export function registerTools(
         tags: args.tags,
         licenseSpdx: args.license_spdx,
         compatibleWith: args.compatible_with,
+        notCompatibleWith: args.not_compatible_with,
+        excludeKinds: args.exclude_kinds,
+        excludeTags: args.exclude_tags,
+        excludeLicenseSpdx: args.exclude_license_spdx,
+        excludePricingModels: args.exclude_pricing_models,
+        excludeIds: args.exclude_ids,
+        versionStatusIn: args.version_status_in,
+        specEquals: args.spec_equals,
+        excludeAdvisorySeverity: args.exclude_advisory_severity,
         language: args.language,
         platform: args.platform,
         pricingModel: args.pricing_model,
         openSource: args.open_source,
         selfHostable: args.self_hostable,
         lifecycle: args.lifecycle,
+        // A projection naming a full-card-only field forces full cards, so
+        // projectFields never rejects a legitimate request on slim cards.
+        detail:
+          args.detail ??
+          (args.fields?.some((f) => FULL_CARD_ONLY_FIELDS.has(f.split(".")[0] ?? ""))
+            ? "full"
+            : undefined),
         limit: args.limit,
         offset: resolveOffset(args.offset, args.cursor),
       };
+      if (!args.queries?.length && args.cursor) {
+        const resolved = resolveCursor(args.offset, args.cursor, {
+          filterHash: searchFilterHash({ ...searchArgs, query: args.query }),
+          catalogVersion: catalog.version,
+        });
+        if (resolved.stale) {
+          return {
+            ...renderErrorPayload({
+              error_code: "CURSOR_STALE",
+              error: resolved.reason ?? "stale cursor",
+              hint: "Restart pagination without cursor.",
+              next_actions: [
+                { tool: "search_resources", args: { query: args.query, limit: args.limit ?? 5 } },
+              ],
+            }),
+          };
+        }
+        searchArgs.offset = resolved.offset;
+      }
       let projected: Record<string, unknown>;
       try {
         if (args.queries?.length) {
@@ -390,11 +470,12 @@ export function registerTools(
     "get_resource",
     {
       description:
-        "One resource. detail='summary' (default), 'sections', 'section', or 'full'; optional installed_version.",
+        "One resource by id. detail: summary (default), sections, section, spec, delta, full.",
       inputSchema: {
         id: z.string(),
-        detail: z.enum(["summary", "sections", "section", "full"]).optional(),
+        detail: z.enum(["summary", "sections", "section", "spec", "delta", "full"]).optional(),
         section: z.string().optional(),
+        known_section_hashes: z.record(z.string(), z.string()).optional(),
         software_version: z.string().optional(),
         installed_version: z.string().optional(),
         fields: z.array(z.string()).optional(),
@@ -409,6 +490,7 @@ export function registerTools(
       const out = getResource(source, args.id, {
         detail: args.section ? "section" : (args.detail ?? "summary"),
         section: args.section,
+        knownSectionHashes: args.known_section_hashes,
         softwareVersion: args.software_version,
         installedVersion: args.installed_version,
       });
@@ -438,7 +520,8 @@ export function registerTools(
       description: "Up to 10 resource summaries in one call; unknown IDs land in missing_ids.",
       inputSchema: {
         ids: z.array(z.string()).min(1).max(10),
-        detail: z.enum(["summary", "sections", "section", "full"]).optional(),
+        detail: z.enum(["summary", "sections", "section", "spec", "delta", "full"]).optional(),
+        known_section_hashes: z.record(z.string(), z.string()).optional(),
         section: z.string().optional(),
         fields: z.array(z.string()).optional(),
         include_evidence: z.boolean().optional(),
@@ -451,6 +534,7 @@ export function registerTools(
       const out = getResources(source, args.ids, {
         detail: args.section ? "section" : (args.detail ?? "summary"),
         section: args.section,
+        knownSectionHashes: args.known_section_hashes,
         includeEvidence: args.include_evidence,
         state: args.state,
       });
@@ -514,6 +598,7 @@ export function registerTools(
             summary: z.string().optional(),
           })
           .optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
@@ -526,9 +611,7 @@ export function registerTools(
         impactEvent: args.impact_event,
       });
       return {
-        ...(out.found === false
-          ? renderErrorPayload(out)
-          : renderPayload(withTokenEstimate(decorate(out)))),
+        ...(out.found === false ? renderErrorPayload(out) : finish(out, catalog, args.max_tokens)),
       };
     },
   );
@@ -543,6 +626,7 @@ export function registerTools(
         b_id: z.string(),
         a_version: z.string().optional(),
         b_version: z.string().optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       outputSchema: CHECK_COMPATIBILITY_OUT,
       annotations: READ_ONLY_ANNOTATIONS,
@@ -553,9 +637,7 @@ export function registerTools(
         bVersion: args.b_version,
       });
       return {
-        ...(out.found === false
-          ? renderErrorPayload(out)
-          : renderPayload(withTokenEstimate(decorate(out)))),
+        ...(out.found === false ? renderErrorPayload(out) : finish(out, catalog, args.max_tokens)),
       };
     },
   );
@@ -603,15 +685,34 @@ export function registerTools(
         id: z.string(),
         from: z.string(),
         to: z.string().optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
       const out = upgradePlanTool(source, args.id, { from: args.from, to: args.to });
       return {
-        ...(out.found === false
-          ? renderErrorPayload(out)
-          : renderPayload(withTokenEstimate(decorate(out)))),
+        ...(out.found === false ? renderErrorPayload(out) : finish(out, catalog, args.max_tokens)),
+      };
+    },
+  );
+
+  registerTool(
+    "get_version_delta",
+    {
+      description: "Majors crossed between two versions, with migration links and delta excerpts.",
+      inputSchema: {
+        id: z.string(),
+        from: z.string(),
+        to: z.string().optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = getVersionDeltaTool(source, args.id, { from: args.from, to: args.to });
+      return {
+        ...(out.found === false ? renderErrorPayload(out) : finish(out, catalog, args.max_tokens)),
       };
     },
   );
@@ -622,6 +723,7 @@ export function registerTools(
       description: "Curated collections, or one collection with hydrated members.",
       inputSchema: {
         slug: z.string().optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
@@ -630,7 +732,7 @@ export function registerTools(
       return {
         ...("found" in out && out.found === false
           ? renderErrorPayload(out)
-          : renderPayload(withTokenEstimate(decorate(out)))),
+          : finish(out, catalog, args.max_tokens)),
       };
     },
   );
@@ -650,13 +752,14 @@ export function registerTools(
         include_skills: z.boolean().optional(),
         include_mcp: z.boolean().optional(),
         max_candidates_per_layer: z.number().int().min(1).max(5).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
       const out = prepareProjectBlueprintTool(source, args);
       return {
-        ...renderPayload(withTokenEstimate(decorate(out))),
+        ...finish(out, catalog, args.max_tokens),
       };
     },
   );
@@ -669,6 +772,7 @@ export function registerTools(
         slug: z.string().optional(),
         query: z.string().optional(),
         detail: z.enum(["summary", "steps", "full"]).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
@@ -681,7 +785,7 @@ export function registerTools(
       return {
         ...("found" in out && out.found === false
           ? renderErrorPayload(out)
-          : renderPayload(withTokenEstimate(decorate(out)))),
+          : finish(out, catalog, args.max_tokens)),
       };
     },
   );
@@ -692,6 +796,7 @@ export function registerTools(
       description: "Resolve a name, alias, domain, PURL, repo, or legacy ID to a canonical ID.",
       inputSchema: {
         query: z.string().min(1),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       outputSchema: RESOLVE_ENTITY_OUT,
       annotations: READ_ONLY_ANNOTATIONS,
@@ -699,7 +804,7 @@ export function registerTools(
     async (args) => {
       const out = resolveEntityTool(source, args.query);
       return {
-        ...renderPayload(withTokenEstimate(decorate(out))),
+        ...finish(out, catalog, args.max_tokens),
       };
     },
   );
@@ -711,6 +816,7 @@ export function registerTools(
       inputSchema: {
         since: z.string().min(1),
         known_revisions: z.record(z.string(), z.number().int()).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
@@ -719,7 +825,7 @@ export function registerTools(
         since: args.since,
         knownRevisions: args.known_revisions,
       });
-      return finish(out, catalog);
+      return finish(out, catalog, args.max_tokens);
     },
   );
 
@@ -736,6 +842,7 @@ export function registerTools(
           .enum(["npm", "pypi", "cargo", "golang", "ruby", "maven", "unknown"])
           .optional(),
         only: z.enum(["all", "problems"]).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       outputSchema: AUDIT_OUT,
       annotations: READ_ONLY_ANNOTATIONS,
@@ -754,7 +861,7 @@ export function registerTools(
         { only: args.only },
       );
       return {
-        ...renderPayload(withTokenEstimate(decorate(out))),
+        ...finish(out, catalog, args.max_tokens),
       };
     },
   );
