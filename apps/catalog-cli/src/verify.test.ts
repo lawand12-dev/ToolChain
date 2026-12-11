@@ -1,9 +1,9 @@
-import { createHash } from "node:crypto";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createHash, generateKeyPairSync, sign } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { allOk, parseSha256Sums, verifyDirectory } from "./verify";
+import { allOk, parseSha256Sums, verifyDirectory, verifySignature } from "./verify";
 
 let dir: string;
 beforeEach(() => {
@@ -50,5 +50,37 @@ describe("catalog verify", () => {
     expect(result.source.endsWith("manifest.json")).toBe(true);
     expect(result.files.find((f) => f.file === "gone.json")?.actual).toBeNull();
     expect(allOk(result.files)).toBe(false);
+  });
+
+  it("verifies an Ed25519 signature over SHA256SUMS and rejects tampered sums", () => {
+    const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+    const pubPem = publicKey.export({ type: "spki", format: "pem" }).toString();
+    const sumsPath = join(dir, "SHA256SUMS");
+    const sigPath = join(dir, "SHA256SUMS.sig");
+    writeFileSync(sumsPath, `${sha("snapshot-bytes")}  catalog.sqlite\n`);
+    const sig = sign(null, readFileSync(sumsPath), privateKey);
+    writeFileSync(sigPath, `${sig.toString("base64")}\n`);
+    expect(verifySignature(sumsPath, sigPath, pubPem)).toBe(true);
+
+    writeFileSync(sumsPath, `${sha("tampered")}  catalog.sqlite\n`);
+    expect(verifySignature(sumsPath, sigPath, pubPem)).toBe(false);
+  });
+
+  it("accepts a public key PEM supplied as a file path and fails on a wrong key", () => {
+    const signer = generateKeyPairSync("ed25519");
+    const other = generateKeyPairSync("ed25519");
+    const sumsPath = join(dir, "SHA256SUMS");
+    const sigPath = join(dir, "SHA256SUMS.sig");
+    const pubPath = join(dir, "pubkey.pem");
+    writeFileSync(sumsPath, `${sha("snapshot-bytes")}  catalog.sqlite\n`);
+    writeFileSync(
+      sigPath,
+      `${sign(null, readFileSync(sumsPath), signer.privateKey).toString("base64")}\n`,
+    );
+    writeFileSync(pubPath, signer.publicKey.export({ type: "spki", format: "pem" }));
+    expect(verifySignature(sumsPath, sigPath, pubPath)).toBe(true);
+    const wrongPem = other.publicKey.export({ type: "spki", format: "pem" }).toString();
+    expect(verifySignature(sumsPath, sigPath, wrongPem)).toBe(false);
+    expect(verifySignature(sumsPath, join(dir, "missing.sig"), wrongPem)).toBe(false);
   });
 });

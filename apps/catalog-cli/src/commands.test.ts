@@ -1,9 +1,11 @@
 import type { CatalogRecord } from "@toolchain/catalog-schema";
 import { describe, expect, it } from "vitest";
 import {
+  collectRepeatable,
   getResource,
   getSection,
   listSections,
+  parseSpecEquals,
   summarize,
   summarizeCollection,
   summarizePlaybook,
@@ -94,5 +96,42 @@ describe("list-level summaries", () => {
     } as never);
     expect(playbook.pitfall_count).toBe(1);
     expect("pitfalls" in playbook).toBe(false);
+  });
+});
+
+describe("search flag helpers", () => {
+  it("collectRepeatable appends without mutating previous", () => {
+    const once = collectRepeatable("mcp_server", []);
+    const twice = collectRepeatable("library", once);
+    expect(once).toEqual(["mcp_server"]);
+    expect(twice).toEqual(["mcp_server", "library"]);
+  });
+
+  it("parseSpecEquals parses boolean, number, and string values", () => {
+    expect(
+      parseSpecEquals([
+        "spec.read_only=true",
+        "spec.enabled=false",
+        "spec.port=5432",
+        "spec.ratio=1.5",
+        "spec.offset=-3",
+        "spec.transport=stdio",
+        "spec.expr=a=b",
+      ]),
+    ).toEqual({
+      "spec.read_only": true,
+      "spec.enabled": false,
+      "spec.port": 5432,
+      "spec.ratio": 1.5,
+      "spec.offset": -3,
+      "spec.transport": "stdio",
+      "spec.expr": "a=b",
+    });
+    expect(parseSpecEquals([])).toEqual({});
+  });
+
+  it("parseSpecEquals rejects entries without key=value", () => {
+    expect(() => parseSpecEquals(["no-equals"])).toThrow(/key=value/);
+    expect(() => parseSpecEquals(["=value"])).toThrow(/key=value/);
   });
 });

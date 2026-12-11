@@ -24,6 +24,30 @@ export function searchCatalog(records: CatalogRecord[], filters: SearchFilters) 
   return searchResources(records, filters);
 }
 
+/** Commander repeatable-option collector: appends without mutating the previous value. */
+export function collectRepeatable(value: string, previous: string[] = []): string[] {
+  return [...previous, value];
+}
+
+/** Parse a --spec-equals value: "true"/"false" to boolean, numeric to number, else string. */
+export function parseSpecEqualsValue(raw: string): unknown {
+  if (raw === "true") return true;
+  if (raw === "false") return false;
+  if (/^-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(raw)) return Number(raw);
+  return raw;
+}
+
+/** Parse repeatable `--spec-equals key=value` entries into a dotted-path equality map. */
+export function parseSpecEquals(values: string[]): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const entry of values) {
+    const eq = entry.indexOf("=");
+    if (eq <= 0) throw new Error(`invalid --spec-equals "${entry}": expected key=value`);
+    out[entry.slice(0, eq)] = parseSpecEqualsValue(entry.slice(eq + 1));
+  }
+  return out;
+}
+
 /** Minimal summary for CLI output. No unexplained score. */
 export function summarize(r: CatalogRecord) {
   return {

@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, isAbsolute, join } from "node:path";
 import type { ChangeEventKind, ManifestInput } from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
@@ -39,11 +39,16 @@ import { Command } from "commander";
 import pkg from "../package.json";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, loadChoices, removeChoice, resolveChoiceResource, saveChoice } from "./choices";
-import { summarizeCollection, summarizePlaybook } from "./commands";
+import {
+  collectRepeatable,
+  parseSpecEquals,
+  summarizeCollection,
+  summarizePlaybook,
+} from "./commands";
 import { buildCompletion, type CompletionShell } from "./completion";
 import { type AgentTarget, agentInstall } from "./init";
 import { fetchLatestVersion, PACKAGE_NAME } from "./update-check";
-import { allOk, verifyDirectory } from "./verify";
+import { allOk, verifyDirectory, verifySignature } from "./verify";
 
 function cacheDbPath(): string {
   const base = process.env["XDG_DATA_HOME"] ?? join(homedir(), ".local", "share");
@@ -111,6 +116,44 @@ program
   .option("--open-source", "Only verified open-source licenses")
   .option("--self-hostable", "Only self-hostable resources")
   .option("--lifecycle <status...>", "Filter by lifecycle status")
+  .option(
+    "--exclude-kind <kind...>",
+    "Exclude resource kind(s) (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option("--exclude-tag <tag...>", "Exclude tag(s) (repeatable)", collectRepeatable, [])
+  .option(
+    "--exclude-license <spdx...>",
+    "Exclude SPDX license identifier(s) (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option(
+    "--exclude-pricing-model <model...>",
+    "Exclude pricing model(s) (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option("--exclude-id <id...>", "Exclude resource ID(s) (repeatable)", collectRepeatable, [])
+  .option(
+    "--version-status <status...>",
+    "Filter by tracked-major status: current | supported | maintenance | eol (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option(
+    "--spec-equals <key=value...>",
+    "Dotted-path equality filter, e.g. spec.read_only=true (repeatable)",
+    collectRepeatable,
+    [],
+  )
+  .option(
+    "--exclude-advisory-severity <level...>",
+    "Exclude resources whose highest advisory severity reaches level: critical | high | medium | low (repeatable)",
+    collectRepeatable,
+    [],
+  )
   .option("-n, --limit <n>", "Max results (1-20)", "8")
   .option("--format <fmt>", "Output format: json | human", "json")
   .action(
@@ -130,10 +173,26 @@ program
         openSource?: boolean;
         selfHostable?: boolean;
         lifecycle?: string[];
+        excludeKind: string[];
+        excludeTag: string[];
+        excludeLicense: string[];
+        excludePricingModel: string[];
+        excludeId: string[];
+        versionStatus: string[];
+        specEquals: string[];
+        excludeAdvisorySeverity: string[];
         limit: string;
         format: string;
       },
     ) => {
+      let specEquals: Record<string, unknown> | undefined;
+      try {
+        specEquals = opts.specEquals?.length ? parseSpecEquals(opts.specEquals) : undefined;
+      } catch (e) {
+        process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
+        process.exitCode = 1;
+        return;
+      }
       const c = db();
       const results = searchCatalog(c, {
         query: query.join(" "),
@@ -150,6 +209,14 @@ program
         openSource: opts.openSource,
         selfHostable: opts.selfHostable,
         lifecycle: opts.lifecycle as never,
+        excludeKinds: opts.excludeKind as never,
+        excludeTags: opts.excludeTag,
+        excludeLicenseSpdx: opts.excludeLicense,
+        excludePricingModels: opts.excludePricingModel,
+        excludeIds: opts.excludeId,
+        versionStatusIn: opts.versionStatus as never,
+        specEquals,
+        excludeAdvisorySeverity: opts.excludeAdvisorySeverity as never,
         limit: Math.min(20, Math.max(1, Number(opts.limit) || 8)),
       });
       if (opts.format === "human") {
@@ -630,18 +697,51 @@ program
     "Directory holding SHA256SUMS or manifest.json (default: catalog DB directory)",
   )
   .option("--format <fmt>", "Output format: json | human", "human")
-  .action((dirArg: string | undefined, opts: { format: string }) => {
+  .option("--sig <path>", "Path to SHA256SUMS.sig (Ed25519 signature of SHA256SUMS)")
+  .option("--pubkey <pem-or-path>", "Ed25519 public key as PEM string or path to a PEM file")
+  .action((dirArg: string | undefined, opts: { format: string; sig?: string; pubkey?: string }) => {
     const dir = dirArg ?? dirname(DB);
     const { source, files } = verifyDirectory(dir);
-    const ok = allOk(files);
+    const checksumOk = allOk(files);
+    let signatureOk: boolean | undefined;
+    if (opts.sig && opts.pubkey) {
+      const sigPath = isAbsolute(opts.sig) || existsSync(opts.sig) ? opts.sig : join(dir, opts.sig);
+      const pubkey =
+        !opts.pubkey.includes("BEGIN") && !isAbsolute(opts.pubkey) && !existsSync(opts.pubkey)
+          ? join(dir, opts.pubkey)
+          : opts.pubkey;
+      signatureOk = verifySignature(join(dir, "SHA256SUMS"), sigPath, pubkey);
+    } else if (opts.sig || opts.pubkey) {
+      signatureOk = false;
+    }
+    const ok = checksumOk && signatureOk !== false;
     if (opts.format === "json") {
-      out(JSON.stringify({ ok, dir, source, files }, null, 2));
+      out(
+        JSON.stringify(
+          {
+            ok,
+            dir,
+            source,
+            files,
+            ...(signatureOk !== undefined ? { signature_ok: signatureOk } : {}),
+          },
+          null,
+          2,
+        ),
+      );
     } else {
       for (const f of files) {
         out(`${f.ok ? "ok  " : "FAIL"} ${f.file} sha256:${(f.actual ?? "missing").slice(0, 16)}`);
       }
+      if (signatureOk !== undefined) out(`signature_ok: ${signatureOk}`);
       out(
-        `${ok ? "all checksums verified" : "CHECKSUM MISMATCH"} (${files.length} files, source: ${source})`,
+        `${
+          !checksumOk
+            ? "CHECKSUM MISMATCH"
+            : signatureOk === false
+              ? "SIGNATURE MISMATCH"
+              : "all checksums verified"
+        } (${files.length} files, source: ${source})`,
       );
     }
     if (!ok) process.exitCode = 1;

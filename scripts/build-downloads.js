@@ -25,7 +25,7 @@ for (const s of sources) {
   }
 }
 
-const { createHash } = require("node:crypto");
+const { createHash, createPrivateKey, sign } = require("node:crypto");
 const checksums = Object.fromEntries(
   copied.map((file) => [
     file,
@@ -36,9 +36,18 @@ const checksums = Object.fromEntries(
 );
 const manifest = { version, files: copied, checksums, total_note: "See catalog.json for records." };
 fs.writeFileSync(path.join(OUT, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-fs.writeFileSync(
-  path.join(OUT, "SHA256SUMS"),
-  copied.map((file) => `${checksums[file]}  ${file}`).join("\n") + "\n",
-);
+const sumsPath = path.join(OUT, "SHA256SUMS");
+fs.writeFileSync(sumsPath, copied.map((file) => `${checksums[file]}  ${file}`).join("\n") + "\n");
+
+const signingKeyPem = process.env["TOOLCHAIN_SIGNING_PRIVATE_KEY"];
+if (signingKeyPem) {
+  const pem =
+    signingKeyPem.includes("\\n") && !signingKeyPem.includes("\n")
+      ? signingKeyPem.replace(/\\n/g, "\n")
+      : signingKeyPem;
+  const sig = sign(null, fs.readFileSync(sumsPath), createPrivateKey(pem));
+  fs.writeFileSync(path.join(OUT, "SHA256SUMS.sig"), `${sig.toString("base64")}\n`);
+  console.log(`Signed ${sumsPath} -> SHA256SUMS.sig (Ed25519)`);
+}
 
 console.log(`Wrote ${OUT}: ${copied.join(", ")} + manifest.json + SHA256SUMS`);
