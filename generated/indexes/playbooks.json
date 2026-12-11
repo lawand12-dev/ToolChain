@@ -1041,6 +1041,278 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "gpu-capacity-planning",
+    "title": "GPU Capacity Planning for Inference",
+    "domain": "ai-infrastructure",
+    "summary": "Size GPU fleets from measured tokens/sec per dollar on your models: raw clouds (Lambda, CoreWeave, RunPod), managed endpoints (Baseten, Together), and serverless bursts (Modal).",
+    "symptoms": [
+      "Spot GPUs vanish mid-week and serving degrades to a queue.",
+      "A flagship GPU runs at 12% utilization burning budget around the clock.",
+      "The cheapest $/hour instance is the most expensive per token.",
+      "One long-context tenant starves every other request."
+    ],
+    "pitfalls": [
+      {
+        "title": "Pricing by GPU-hour",
+        "detail": "What matters is cost per successful request at your latency SLO. A slower cheap GPU with idle gaps costs more than a fast managed endpoint."
+      },
+      {
+        "title": "No burst story",
+        "detail": "Steady-state sizing plus a serverless/managed overflow beats owning peak capacity. Decide the overflow trigger before the launch spike."
+      },
+      {
+        "title": "Ignoring preemption",
+        "detail": "Spot and interruptible GPUs need checkpointing, fast requeue, and multi-provider fallback, or deploys become outages."
+      },
+      {
+        "title": "Unbounded context per tenant",
+        "detail": "KV cache consumption grows with context and concurrency. Cap per-request and per-tenant memory budgets."
+      }
+    ],
+    "recommended_patterns": [
+      "Benchmark tokens/sec and cost/request per model on each candidate GPU class.",
+      "Run steady state on owned/reserved capacity; burst to managed endpoints or Modal workers.",
+      "Provision across at least two providers or pools for spot interruption resilience.",
+      "Alert on utilization bands: sustained low utilization shrinks the fleet, saturation adds overflow."
+    ],
+    "related_resource_ids": [
+      "tech:lambda-labs",
+      "tech:coreweave",
+      "tech:runpod",
+      "tech:baseten",
+      "tech:together-ai",
+      "tech:modal",
+      "tech:vllm",
+      "tech:ollama"
+    ],
+    "verification_checklist": [
+      "Cost-per-request measured per provider on production-like traffic.",
+      "Spot interruption drill: kill a node, confirm requeue and failover within SLO.",
+      "Burst trigger tested end-to-end against managed/serverless overflow.",
+      "Per-tenant context/token budgets enforced in the serving layer."
+    ],
+    "sources": [
+      {
+        "label": "vLLM documentation",
+        "url": "https://docs.vllm.ai/"
+      },
+      {
+        "label": "Baseten documentation",
+        "url": "https://docs.baseten.co/"
+      },
+      {
+        "label": "Modal documentation",
+        "url": "https://modal.com/docs"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# GPU Capacity Planning for Inference\n\n## Price the request, not the hour\n\nCost per token at your concurrency and latency target is the only comparison that matters. Measure it per GPU class and provider with your models, your prompt lengths, and your idle gaps included. The cheapest hourly instance routinely loses.\n\n## Steady state plus overflow\n\nSize owned or reserved capacity for the steady-state band, and pre-wire an overflow path — managed endpoints (Baseten, Together, Fireworks) or serverless workers (Modal) — with an automatic trigger. Owning peak capacity means paying for idle GPUs 95% of the time.\n\n## Design for interruption\n\nSpot capacity disappears. Checkpoint long jobs, make requests idempotent and requeueable, and spread across at least two pools. Test the kill drill before you need it in anger.\n\n## Budget memory like money\n\nKV cache is the scarce resource. Cap context per route and tokens per tenant; a single unbounded-context tenant can evict everyone else's cache and turn a pricing win into an outage.\n\n## Review questions\n\n- What is our measured cost per successful request per provider?\n- What utilization band justifies shrinking or growing the fleet?\n- When did we last drill a spot-node kill?\n- Which tenant could consume unbounded cache today?",
+    "path": "knowledge/problems/gpu-capacity-planning.md",
+    "resolved_resources": [
+      {
+        "id": "tech:lambda-labs",
+        "name": "Lambda Labs",
+        "kind": "cloud_service",
+        "summary": "GPU cloud provider offering on-demand and reserved cloud GPUs and workstations for AI training and inference workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:coreweave",
+        "name": "CoreWeave",
+        "kind": "cloud_service",
+        "summary": "Specialized GPU cloud offering high-performance GPU instances and Kubernetes-native AI infrastructure at scale.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:runpod",
+        "name": "RunPod",
+        "kind": "cloud_service",
+        "summary": "On-demand GPU cloud renting consumer and datacenter GPUs by the hour for training, inference, and ephemeral pods.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:baseten",
+        "name": "Baseten",
+        "kind": "cloud_service",
+        "summary": "Baseten hosted model inference platform for deploying custom and open-weight models behind production APIs.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:together-ai",
+        "name": "Together AI",
+        "kind": "cloud_service",
+        "summary": "Hosted inference, fine-tuning, and dedicated-endpoint platform for open-weight models with an OpenAI-compatible API and usage-based pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:modal",
+        "name": "Modal",
+        "kind": "cloud_service",
+        "summary": "Serverless cloud platform and Python SDK for running containers, GPUs, endpoints, and isolated Modal Sandboxes for untrusted agent-generated code.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vllm",
+        "name": "vLLM",
+        "kind": "runtime_toolchain",
+        "summary": "High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API.",
+        "icon_url": "https://media.brand.dev/2fc1b86b-4336-4d11-93e4-96749fcb0575.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:ollama",
+        "name": "Ollama",
+        "kind": "developer_tool",
+        "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
+        "icon_url": "https://media.brand.dev/a317d1c6-497b-4764-887a-81adabe91f3a.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "legacy-frontend-modernization",
+    "title": "Migrating Legacy Frontends Without a Rewrite Cliff",
+    "domain": "application-engineering",
+    "summary": "Characterize behavior, convert the shell (Cordova to Capacitor), then strangle AngularJS/Backbone/Knockout/Dojo/Polymer modules into modern components behind flags.",
+    "symptoms": [
+      "The app builds only on an ancient Node and breaks on current browsers.",
+      "Nobody under five years of tenure knows the framework.",
+      "Security patches stopped but the app handles payments or PII.",
+      "A rewrite was estimated at six weeks and is in month nine."
+    ],
+    "pitfalls": [
+      {
+        "title": "Big-bang rewrite",
+        "detail": "Rewriting working business logic from scratch loses undocumented behavior and stalls features for quarters. Incremental strangler migrations keep shipping."
+      },
+      {
+        "title": "Touching everything at once",
+        "detail": "Framework, build tooling, state management, and UI kit changed simultaneously produce unreviewable diffs. Change one axis at a time."
+      },
+      {
+        "title": "No characterization tests",
+        "detail": "Without tests pinning current behavior, refactoring is indistinguishable from breaking. Capture golden flows before migration."
+      },
+      {
+        "title": "Forgetting the hybrid shell",
+        "detail": "Cordova-era apps often need the Capacitor conversion first; it is days of work and unlocks store compliance for the whole migration."
+      }
+    ],
+    "recommended_patterns": [
+      "Inventory end-of-life dates and load-bearing plugins; schedule by security and browser risk.",
+      "Characterize critical flows with automated tests before refactoring.",
+      "Strangle modules behind flags: modern React/Vue islands inside the legacy shell, one route at a time.",
+      "Convert Cordova shells to Capacitor early; migrate data contracts before component frameworks."
+    ],
+    "related_resource_ids": [
+      "tech:angularjs",
+      "tech:backbone",
+      "tech:knockout",
+      "tech:polymer",
+      "tech:dojo",
+      "tech:cordova",
+      "tech:react",
+      "tech:capacitor"
+    ],
+    "verification_checklist": [
+      "Characterization suite passes before and after each migrated module.",
+      "Legacy bundle size shrinks per migration step; no route regresses performance budgets.",
+      "Hybrid shell runs on current store policies via Capacitor.",
+      "Each retired legacy module is deleted, not left as dead code."
+    ],
+    "sources": [
+      {
+        "label": "AngularJS end-of-life",
+        "url": "https://blog.angular.io/a-message-to-angularjs-users"
+      },
+      {
+        "label": "Capacitor documentation",
+        "url": "https://capacitorjs.com/docs"
+      },
+      {
+        "label": "React documentation",
+        "url": "https://react.dev/learn"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Migrating Legacy Frontends Without a Rewrite Cliff\n\n## Inventory the liability\n\nList framework versions, plugin ages, browser targets, and who owns each module. End-of-life dates (AngularJS, Polymer, Cordova) plus security exposure decide sequencing; aesthetic dislike decides nothing. Apps handling payments or PII get scheduled first regardless of how well they still run.\n\n## Characterize before you change\n\nGolden-path tests written against the legacy UI become the migration's safety net. They will feel slow to write — they are still cheaper than rediscovering undocumented business rules in production.\n\n## Convert the shell, then strangle modules\n\nFor hybrid apps, Cordova to Capacitor is a bounded first step that restores store compliance. Then migrate leaf routes into modern components behind feature flags, keeping API contracts stable. Each retired module gets deleted; strangler patterns that never finish become permanent architecture.\n\n## One axis at a time\n\nFramework, build chain, state, and styling each migrate in separate steps with the characterization suite green throughout. Simultaneous changes are how migrations become rewrites.\n\n## Review questions\n\n- Which legacy module carries the most security risk today?\n- Would characterization tests catch a behavior change in the payment flow?\n- What percentage of routes still render in the legacy framework?\n- Is any migrated code still dual-maintained past its flag expiry?",
+    "path": "knowledge/problems/legacy-frontend-modernization.md",
+    "resolved_resources": [
+      {
+        "id": "tech:angularjs",
+        "name": "AngularJS",
+        "kind": "library",
+        "summary": "Legacy JavaScript MVW framework that extended HTML with data binding, directives, scopes, and dependency injection for single-page applications before support ended.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:backbone",
+        "name": "Backbone.js",
+        "kind": "library",
+        "summary": "Lightweight JavaScript MV* library providing Models, Views, Collections, events, and a Router synced to REST endpoints for single-page applications.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:knockout",
+        "name": "Knockout.js",
+        "kind": "library",
+        "summary": "Client-side JavaScript library for building rich interfaces with declarative bindings, observables, and computed values on a view model.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:polymer",
+        "name": "Polymer",
+        "kind": "library",
+        "summary": "Google-originated JavaScript library for building web components with custom elements, property systems, and data binding, now superseded in practice by Lit and modern web standards.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:dojo",
+        "name": "Dojo Toolkit",
+        "kind": "library",
+        "summary": "Legacy JavaScript toolkit and widget library providing AMD modules, Dijit widgets, Ajax utilities, and cross-browser DOM, event, and data tooling.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cordova",
+        "name": "Apache Cordova",
+        "kind": "framework",
+        "summary": "Apache Cordova is a mobile framework that wraps HTML/CSS/JavaScript apps in native iOS/Android shells with plugins for device APIs; its parts are deprecated/archived and Capacitor is the successor for new apps.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:react",
+        "name": "React",
+        "kind": "library",
+        "summary": "Declarative component library for building user interfaces with hooks, concurrent rendering, Actions, and React Server Components across web and native targets.",
+        "icon_url": "https://media.brand.dev/7717169b-edae-4a88-b390-81b9617ecc91.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:capacitor",
+        "name": "Capacitor",
+        "kind": "framework",
+        "summary": "Ionic cross-platform native runtime for running web apps as native iOS and Android apps with a TypeScript plugin bridge.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "llm-provider-routing",
     "title": "LLM Provider Routing Without Outage Roulette",
     "domain": "ai-engineering",

@@ -1,0 +1,128 @@
+---
+schema_version: "2.0.0"
+id: "tech:standard"
+record_revision: 1
+kind: "library"
+name: "standard"
+aliases: ["javascript-standard-style", "standardjs"]
+summary: "standard is a JavaScript code style engine and linter/formatter that enforces a zero-configuration StandardJS style with no config files, plugins, or rule tuning."
+primary_category: "quality-security"
+subcategory: "linting-formatting"
+tags: ["open-source", "javascript", "linting", "formatting", "cli-first", "ci-cd", "local-first"]
+maintainer: {"name": "standard contributors", "type": "community", "url": "https://standardjs.com"}
+external_ids:
+  github_repo: "standard/standard"
+links:
+  official_site: "https://standardjs.com"
+  documentation: null
+  repository: "https://github.com/standard/standard"
+  changelog: null
+  pricing: null
+  security_advisories: "https://github.com/standard/standard/security/advisories"
+license: {"spdx": "MIT", "status": "verified", "evidence_ids": ["ev-001"]}
+pricing: {"model": "open_source_free", "summary": "MIT-licensed open-source JavaScript style engine distributed via npm.", "status": "verified", "evidence_ids": ["ev-001", "ev-002"]}
+platforms: ["linux", "macos", "windows"]
+languages: ["JavaScript", "TypeScript"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Zero-config by design: no .eslintrc, no rule options, no plugins; the style is the product, enforced by the standard CLI and --fix."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: "JavaScript projects wanting ESLint+Prettier-style hygiene with literally no configuration to maintain or argue over."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "Codebases needing custom rules, framework-specific lint plugins, or non-default indentation/quote styles; use ESLint config instead."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Zero setup and universal agreement on style, at the cost of taking StandardJS opinions (2-space, no semicolons required style, specific spacing) wholesale."
+      evidence_ids: ["ev-002"]
+relationships:
+  - {"target_id": "tech:eslint", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare standard's fixed zero-config ruleset with ESLint's configurable rule/plugin system for JavaScript linting.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:biome", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare standard's JavaScript-only fixed style with Biome's configurable lint/format toolchain across web languages.", "status": "conditional", "evidence_ids": ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["workspace_read"]
+  trust_notes: "standard lints and auto-fixes JavaScript locally; pin the devDependency, review --fix diffs like code changes, and treat package.json scripts as the gate definition."
+evidence:
+  - {"id": "ev-001", "claim": "standard is released on GitHub under the MIT license.", "source_url": "https://github.com/standard/standard", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - {"id": "ev-002", "claim": "Official standard (StandardJS) site describes the zero-configuration style, CLI usage, and editor integration.", "source_url": "https://standardjs.com", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+unknowns:
+  - "Exact latest stable standard version was not pinned in this entry; check npm/GitHub releases before pinning."
+  - "TypeScript support relies on optional parsers/settings in the pinned version; verify coverage for your TS files."
+spec:
+  package_ecosystem: "npm"
+  package_name: "standard"
+  install_command: "npm install --save-dev standard"
+  module_formats: ["cjs"]
+---
+
+# standard
+
+## Overview
+standard (JavaScript Standard Style) is both a style guide and a tool: it bundles an ESLint configuration and formatter rules into one command with no configuration files, plugins, or per-rule tuning. Code either follows StandardJS style or the CLI tells you where it does not, and `standard --fix` applies the mechanically fixable corrections.
+
+## When to use
+- JavaScript projects wanting ESLint+Prettier-style hygiene with literally no configuration to maintain or argue over.
+- Small-to-mid JavaScript/TypeScript projects that want lint/format agreement with zero setup files to maintain.
+
+## When to avoid
+- Codebases needing custom rules, framework-specific lint plugins, or non-default indentation/quote styles; use ESLint config instead.
+- Teams needing custom accessibility/framework lint rules, bespoke indentation, or per-directory style variation; standard cannot be tuned by design.
+
+## Installation and setup
+Install standard as a dev dependency and add it to your lint script:
+
+```bash
+npm install --save-dev standard
+npx standard --version
+npx standard          # lint check
+npx standard --fix    # auto-fix what standard can fix
+```
+
+There is no config file to commit; the standard version in package.json/package-lock.json is the entire style definition, so pin it in CI.
+
+## Configuration and usage
+No configuration: wire the command into package.json scripts and editors:
+
+```json
+{
+  "scripts": {
+    "lint": "standard",
+    "lint:fix": "standard --fix"
+  }
+}
+```
+
+Use inline standard-disable comments sparingly with justification; if disables accumulate, the project probably needs configurable ESLint instead.
+
+## Limitations and trade-offs
+- Zero setup and universal agreement on style, at the cost of taking StandardJS opinions (2-space, no semicolons required style, specific spacing) wholesale.
+- Fixed opinions are the point and the limitation: projects with entrenched semicolon/indentation conventions face a large one-time reformat.
+
+## Security and trust
+- standard lints and auto-fixes JavaScript locally; pin the devDependency, review --fix diffs like code changes, and treat package.json scripts as the gate definition.
+- standard runs locally on project files; pin the npm package and audit lockfile changes like any dev tool that can rewrite source with --fix.
+
+## Version notes
+- standard majors occasionally change bundled rules/parsers; upgrades can reformat or newly flag code, so diff a full run before merging a bump.
+- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | standard is released on GitHub under the MIT license. | https://github.com/standard/standard | 2026-12-11 |
+| `ev-002` | Official standard (StandardJS) site describes the zero-configuration style, CLI usage, and editor integration. | https://standardjs.com | 2026-12-11 |
+
+**Unknowns:** Exact latest stable standard version was not pinned in this entry; check npm/GitHub releases before pinning. TypeScript support relies on optional parsers/settings in the pinned version; verify coverage for your TS files.

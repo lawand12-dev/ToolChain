@@ -1,0 +1,119 @@
+---
+schema_version: "2.0.0"
+id: "tech:dbgate"
+record_revision: 1
+kind: "developer_tool"
+name: "DbGate"
+aliases: ["DbGate database tool"]
+summary: "Cross-platform database manager running as a web or desktop app for SQL and NoSQL engines, with a query editor, schema browser, data grids, and import/export."
+primary_category: "developer-tools"
+subcategory: "database-dev-tools"
+tags: ["sql", "mysql", "postgresql", "sqlite", "nosql", "desktop", "cross-platform"]
+maintainer:
+  name: "DbGate contributors"
+  type: "community"
+  url: "https://dbgate.io/"
+external_ids:
+  github_repo: "dbgate/dbgate"
+links:
+  official_site: "https://dbgate.io/"
+  documentation: null
+  repository: "https://github.com/dbgate/dbgate"
+license:
+  spdx: "GPL-3.0-only"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "unknown"
+  summary: "GPL-3.0 core with commercial premium editions; exact edition boundaries were not pinned here."
+  status: "unknown"
+platforms: ["linux", "macos", "windows", "browser"]
+languages: ["TypeScript", "JavaScript"]
+software_status:
+  state: "active"
+  note: "Actively developed cross-platform database tool deployable as a Docker web app or desktop application, covering many SQL and NoSQL engines."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You juggle several database engines and want one web or desktop console with query editor, grids, and schema tools.", evidence_ids: ["ev-002"]}
+    - {statement: "You want to self-host a browser-based database console in Docker for a small team instead of desktop-only clients.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You need a single native desktop client with the deepest modelling features; DBeaver or DataGrip go further there.", evidence_ids: ["ev-002"]}
+    - {statement: "You require one unrestricted open-source licence for every edition; DbGate premium editions are commercial.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Broad multi-engine console deployable in browser or desktop, traded against GPL core plus commercial premium edition boundaries.", evidence_ids: ["ev-001", "ev-002"]}
+relationships:
+  - {target_id: "tech:dbeaver", relation: "alternative_to", conditions: "Both are multi-engine database GUIs; DBeaver is a Java desktop client, DbGate runs as a web app or desktop app with a Node/TypeScript stack.", status: "verified", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "mixed"
+  permissions_required: ["filesystem_read", "filesystem_write", "local_process", "outbound_network"]
+  trust_notes: "A network-exposed DbGate server holds database credentials for every connection; run it behind authentication/TLS on trusted networks and never expose a default deployment publicly."
+evidence:
+  - {id: "ev-001", claim: "The official dbgate/dbgate repository publishes DbGate's core under the GNU General Public License version 3 in its LICENSE file.", source_url: "https://github.com/dbgate/dbgate", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official DbGate site documents its cross-platform web and desktop database management features across SQL and NoSQL engines.", source_url: "https://dbgate.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable release number was not pinned for this record on 2026-12-11; check dbgate.io before citing one."
+  - "Premium edition feature boundaries were not pinned here; check dbgate.io licensing before standardising on paid features."
+spec:
+  interface: "browser"
+  install_methods: ["docker", "installer"]
+  primary_workflows: ["multi_engine_query_editing", "schema_browsing_and_data_editing", "database_import_export", "web_database_console"]
+  config_files: []
+  ci_integration: false
+  offline_capable: true
+  lsp_or_ide_support: false
+---
+
+# DbGate
+
+## Overview
+DbGate is a cross-platform database manager that runs as a web application (commonly via Docker) or a desktop app. One console covers many SQL engines such as MySQL, PostgreSQL, and SQLite plus NoSQL stores, with a query editor, object browser, editable data grids, charts, and import/export tooling. Its core is GPL-3.0 licensed open-source software, with commercial premium editions adding team and enterprise features beyond the community core.
+
+## When to use
+- You juggle several database engines and want one web or desktop console with query editor, grids, and schema tools.
+- You want to self-host a browser-based database console in Docker for a small team instead of desktop-only clients.
+
+## When to avoid
+- You need a single native desktop client with the deepest modelling features; DBeaver or DataGrip go further there.
+- You require one unrestricted open-source licence for every edition; DbGate premium editions are commercial.
+
+## Installation and setup
+Run DbGate with Docker or install the desktop build for your platform:
+```bash
+docker run -d -p 3000:3000 dbgate/dbgate
+docker logs dbgate | head -20   # open http://localhost:3000 and add a connection
+```
+
+## Configuration and usage
+Connections are created in the UI and stored by the server-side app; production access should use least-privilege database accounts:
+```bash
+psql -h localhost -U readonly -c "SELECT 1" 2>/dev/null || mysql -h localhost -u readonly -e "SELECT 1" 2>/dev/null || echo "# then add the matching connection in DbGate"
+```
+
+## Limitations and trade-offs
+- A browser-deployed DbGate server concentrates credentials for every reachable database; its host is high-value infrastructure.
+- Edition split: community GPL core versus premium features means some capabilities are paid, unlike fully free DBeaver Community.
+- Breadth across engines trades against per-engine depth in modelling, debugging, and admin tooling versus native specialists.
+
+## Security and trust
+- Never expose a default DbGate web deployment to the internet; require authentication, TLS, and network restrictions.
+- The query editor runs arbitrary SQL with stored credentials; confirm host and database before production writes.
+
+## Version notes
+- Exact latest stable release was not pinned for this record; check dbgate.io downloads or GitHub releases of dbgate/dbgate.
+- DbGate core is GPL-3.0-only licensed; premium editions are proprietary, so check edition terms before standardising.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | DbGate repository and GPL-3.0 licence | github.com | 2026-12-11 |
+| `ev-002` | Official DbGate site | dbgate.io | 2026-12-11 |
+
+**Unknowns:** Exact latest stable release number was not pinned for this record on 2026-12-11; check dbgate.io before citing one. Premium edition feature boundaries were not pinned here; check dbgate.io licensing before standardising on paid features.

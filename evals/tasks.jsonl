@@ -14,5 +14,5 @@
 {"id":"t-014","task":"Pick an LLM gateway with provider fallbacks","constraints":["kind=cloud_service"],"expected_ids":["tech:openrouter"],"required_paths":["fit.use_when","fit.avoid_when","security"]}
 {"id":"t-015","task":"Pick a throwaway local Kubernetes for CI","constraints":["kind=developer_tool"],"expected_ids":["tech:kind"],"required_paths":["fit.use_when","fit.tradeoffs"]}
 {"id":"t-016","task":"Pick a fast Rust bundler for a Vite app","constraints":["kind=runtime_toolchain"],"expected_ids":["tech:rolldown"],"required_paths":["fit.use_when","fit.avoid_when"]}
-{"id":"t-017","task":"Pick a cloud sandbox to run agent code","constraints":["kind=cloud_service"],"expected_ids":["tech:daytona"],"required_paths":["fit.use_when","security"]}
+{"id":"t-017","task":"Pick a cloud sandbox to run agent code","constraints":["kind=cloud_service"],"expected_ids":["tech:daytona","tech:e2b"],"required_paths":["fit.use_when","security"]}
 {"id":"t-018","task":"Pick keyless signing for container images","constraints":[],"expected_ids":["tech:sigstore"],"required_paths":["fit.use_when","fit.tradeoffs","pricing.model"]}

@@ -1,0 +1,124 @@
+---
+schema_version: "2.0.0"
+id: "tech:codenameone"
+record_revision: 1
+kind: "framework"
+name: "Codename One"
+aliases: []
+summary: "Java framework for building native iOS and Android applications from one Java codebase with a WYSIWYG designer, native widgets, and cloud build services."
+primary_category: "application-engineering"
+subcategory: "mobile-frameworks"
+tags: ["java", "mobile", "cross-platform", "frontend"]
+maintainer: {name: "Codename One", type: "company", url: "https://www.codenameone.com"}
+external_ids: {github_repo: "codenameone/CodenameOne"}
+links: {official_site: "https://www.codenameone.com", documentation: "https://www.codenameone.com/manual/", repository: "https://github.com/codenameone/CodenameOne", changelog: null, pricing: "https://www.codenameone.com/pricing.html", security_advisories: null}
+license:
+  spdx: "GPL-2.0-only WITH Classpath-exception-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "Open-source framework under GPLv2 with classpath exception; paid plans add build and support features, with current prices not verified here."
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+platforms: ["ios", "android", "linux", "macos", "windows"]
+languages: ["Java"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Codename One continues to release; cloud build features sit behind paid plans."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You write Java and want native iOS/Android apps from one codebase and designer workflow.", evidence_ids: ["ev-002"]}
+    - {statement: "Your team wants native widgets and cloud builds without maintaining Xcode or Android Studio setups.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your stack is TypeScript/Dart; sharing code with a web app matters more than Java reuse.", evidence_ids: ["ev-002"]}
+    - {statement: "You cannot accept GPLv2-with-classpath-exception distribution terms for your app.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Codename One gives native Java mobile apps with designer tooling, traded against licence constraints and a niche ecosystem.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:java", relation: "requires", status: "verified", conditions: "Codename One applications are written in Java.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:flutter", relation: "alternative_to", status: "conditional", conditions: "Flutter builds native mobile UI from Dart; Codename One builds native mobile UI from Java.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["device_capabilities_via_native_widgets"]
+  trust_notes: "Codename One apps are native binaries: follow the GPL classpath-exception terms, keep signing keys out of source control, and review designer-generated code."
+evidence:
+  - {id: "ev-001", claim: "The codenameone/CodenameOne repository distributes Codename One under GPL version 2 with the Classpath Exception.", source_url: "https://github.com/codenameone/CodenameOne", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "The official Codename One site presents native iOS and Android development in Java with a designer and cloud builds.", source_url: "https://www.codenameone.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable Codename One version was not verified in this revision; check official Codename One releases."
+  - "Exact Codename One plan limits and pricing tiers were not verified in this revision; check codenameone.com pricing."
+spec:
+  domain: "mobile_framework"
+  primary_languages: ["Java"]
+  rendering_or_execution_model: "Java compiled and translated to native iOS and Android applications with platform widgets"
+  install_command: "mvn install -DskipTests"
+  routing_model: "codename_one_forms"
+  deployment_targets: ["ios", "android", "windows", "macos", "linux"]
+  built_in_capabilities: ["wysiwyg_designer", "native_widgets", "cloud_builds", "device_access"]
+  starter_cli: null
+---
+# Codename One
+## Overview
+Codename One targets native iOS and Android apps written in Java.
+The WYSIWYG designer lays out forms visually and generates UI code.
+Widgets map to native platform controls where available.
+Cloud build services compile and package apps for store submission.
+The framework is GPLv2 with the Classpath Exception.
+## When to use
+- You write Java and want native iOS/Android apps from one codebase and designer workflow.
+- Your team wants native widgets and cloud builds without maintaining Xcode or Android Studio setups.
+- See the fit evidence IDs in the frontmatter for the documented basis.
+## When to avoid
+- Your stack is TypeScript/Dart; sharing code with a web app matters more than Java reuse.
+- You cannot accept GPLv2-with-classpath-exception distribution terms for your app.
+## Installation and setup
+Clone the framework or add Codename One dependencies through Maven, then build with the Codename One tooling:
+```bash
+git clone https://github.com/codenameone/CodenameOne.git
+mvn install -DskipTests
+```
+## Configuration and usage
+A minimal Codename One form shown at startup:
+```java
+import com.codenameone.ui.Form;
+import com.codenameone.ui.Label;
+public class HelloApp {
+  public void start() {
+    Form hi = new Form("Hello");
+    hi.add(new Label("Hello Codename One"));
+    hi.show();
+  }
+}
+```
+The generated project wires `start()` into the platform entry points.
+## Limitations and trade-offs
+- GPL distribution terms must be honoured for shipped applications.
+- Cloud build limits sit behind paid plans.
+- The Java mobile ecosystem is smaller than Flutter or React Native.
+- Designer-generated code needs review like any other source.
+## Security and trust
+- Codename One apps are native binaries: follow the GPL classpath-exception terms, keep signing keys out of source control, and review designer-generated code.
+- License and pricing claims are evidenced by ev-001; product claims by ev-002.
+## Version notes
+- Pin Codename One, JDK, and platform SDK versions together.
+- Store submission tooling changes often; re-test builds per release.
+- Exact latest-stable versions are not pinned where unverified; see Unknowns.
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | The codenameone/CodenameOne repository distributes Codename One under GPL version 2 with the Classpath Exception. | https://github.com/codenameone/CodenameOne | 2026-12-11 |
+| `ev-002` | The official Codename One site presents native iOS and Android development in Java with a designer and cloud builds. | https://www.codenameone.com | 2026-12-11 |
+**Unknowns:** Exact latest stable Codename One version was not verified in this revision; check official Codename One releases. Exact Codename One plan limits and pricing tiers were not verified in this revision; check codenameone.com pricing.

@@ -1,0 +1,118 @@
+---
+schema_version: "2.0.0"
+id: "tech:preline"
+record_revision: 1
+kind: "library"
+name: "Preline UI"
+aliases: []
+summary: "Open-source Tailwind CSS UI component and template library with JavaScript interactions, dark mode, and framework integrations for React, Vue, and Angular projects."
+primary_category: "application-engineering"
+subcategory: "ui-styling"
+tags: ["open-source", "css", "tailwindcss", "frontend", "components", "accessibility", "javascript"]
+maintainer: {name: "Preline contributors", type: "community", url: "https://preline.co"}
+external_ids: {npm_package: "preline", purl: "pkg:npm/preline", github_repo: "htmlstreamofficial/preline"}
+links: {official_site: "https://preline.co", documentation: "https://preline.co/docs", repository: "https://github.com/htmlstreamofficial/preline", changelog: null, pricing: "https://preline.co/pricing", security_advisories: null}
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "freemium"
+  summary: "MIT-licensed open-source core components; Pro blocks, templates, and plugins are paid under a separate licence."
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+platforms: ["browser"]
+languages: ["JavaScript", "TypeScript"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Preline core is open source under MIT; Pro products use the Preline UI Fair Use licence."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You build with Tailwind CSS and want Preline components with hs-* JavaScript behaviours.", evidence_ids: ["ev-002"]}
+    - {statement: "Your app needs accordions, selects, overlays, or data tables assembled from Preline blocks.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You do not use Tailwind CSS; Preline markup assumes its utilities.", evidence_ids: ["ev-002"]}
+    - {statement: "You rely on Pro blocks but cannot accept the Fair Use licence terms for them.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Preline provides a large Tailwind component set with framework guides, traded against HTML behaviour wiring and a paid Pro tier.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:tailwindcss", relation: "works_with", status: "verified", conditions: "Preline components are styled with Tailwind CSS utility classes.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: ["browser_dom_access"]
+  trust_notes: "Preline runs in the browser: sanitize user HTML before injection, pin the preline package, and keep Pro assets under their licence terms."
+evidence:
+  - {id: "ev-001", claim: "The htmlstreamofficial/preline repository distributes Preline core under the MIT License.", source_url: "https://github.com/htmlstreamofficial/preline", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "The official Preline site presents a free Tailwind CSS component library with Pro blocks, templates, and framework guides.", source_url: "https://preline.co", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable Preline UI version was not verified in this revision; check official Preline UI releases."
+  - "Exact Preline Pro pricing and Fair Use licence limits were not verified in this revision."
+spec:
+  package_ecosystem: "npm"
+  package_name: "preline"
+  install_command: "npm install preline"
+  module_formats: ["esm"]
+  runtime_requirements: "Browser with Tailwind CSS configured; Preline JS initialises hs-* components"
+  typescript_types: "bundled"
+  zero_dependencies: false
+---
+# Preline UI
+## Overview
+Preline UI is a Tailwind CSS component library.
+Components use `hs-*` data attributes for JavaScript behaviours.
+The library covers accordions, selects, overlays, and tables.
+Open-source core components sit under an MIT licence.
+Pro blocks and templates use a separate Fair Use licence.
+## When to use
+- You build with Tailwind CSS and want Preline components with hs-* JavaScript behaviours.
+- Your app needs accordions, selects, overlays, or data tables assembled from Preline blocks.
+- See the fit evidence IDs in the frontmatter for the documented basis.
+## When to avoid
+- You do not use Tailwind CSS; Preline markup assumes its utilities.
+- You rely on Pro blocks but cannot accept the Fair Use licence terms for them.
+## Installation and setup
+Install Preline alongside Tailwind CSS:
+```bash
+npm install preline
+```
+## Configuration and usage
+An accordion controlled by Preline's data attributes:
+```html
+<div class="hs-accordion-group">
+  <div class="hs-accordion" id="hs-accordion-1">
+    <button class="hs-accordion-toggle flex justify-between w-full py-3">Section 1</button>
+    <div class="hs-accordion-content hidden"><p>Panel content</p></div>
+  </div>
+</div>
+```
+Initialise Preline once on page load; re-initialise after dynamic DOM changes.
+## Limitations and trade-offs
+- Behaviour wiring lives in HTML attributes across many components.
+- Pro content is not MIT-licensed; check Fair Use terms before shipping.
+- Framework wrappers publish separately from the core package.
+- Dynamic content must be re-initialised after render.
+## Security and trust
+- Preline runs in the browser: sanitize user HTML before injection, pin the preline package, and keep Pro assets under their licence terms.
+- License and pricing claims are evidenced by ev-001; product claims by ev-002.
+## Version notes
+- Pin preline with your Tailwind CSS major version.
+- Pin framework wrappers with the core package version.
+- Exact latest-stable versions are not pinned where unverified; see Unknowns.
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | The htmlstreamofficial/preline repository distributes Preline core under the MIT License. | https://github.com/htmlstreamofficial/preline | 2026-12-11 |
+| `ev-002` | The official Preline site presents a free Tailwind CSS component library with Pro blocks, templates, and framework guides. | https://preline.co | 2026-12-11 |
+**Unknowns:** Exact latest stable Preline UI version was not verified in this revision; check official Preline UI releases. Exact Preline Pro pricing and Fair Use licence limits were not verified in this revision.

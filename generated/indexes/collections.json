@@ -1142,6 +1142,143 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "gpu-cloud-inference-stack",
+    "title": "GPU Cloud Inference Stack",
+    "collection_type": "use_case",
+    "summary": "GPU capacity options for inference without buying hardware: Lambda, CoreWeave, and RunPod raw GPU clouds, plus Baseten, Together AI, Fireworks, and Modal managed serving.",
+    "problem_statement": "GPU prices and availability swing weekly; teams need a capacity strategy spanning raw instances, managed endpoints, and serverless workers without rewriting serving code per vendor.",
+    "architecture_notes": "Standardize on OpenAI-compatible serving (vLLM) so workloads move between raw GPU clouds (Lambda, CoreWeave, RunPod) and managed platforms (Baseten, Together, Fireworks, Modal). Keep model artifacts in portable formats (HF repos, GGUF) and infrastructure as code per provider.",
+    "setup_order": [
+      "Pick the primary serving layer (vLLM) and expose one internal OpenAI-compatible API.",
+      "Provision raw GPU capacity on Lambda/CoreWeave/RunPod via IaC with spot/interrupt handling.",
+      "Add a managed endpoint (Baseten/Together/Fireworks) as overflow and baseline.",
+      "Load-test failover between providers; measure tokens/sec/$ on your models, not list prices."
+    ],
+    "tradeoffs": [
+      "Raw GPUs are cheapest per token at steady utilization and most expensive in idle time and ops labor.",
+      "Managed endpoints cost more per token but absorb spikes and remove driver/kernel toil."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:lambda-labs",
+        "role": "Raw GPU cloud instances for self-managed serving."
+      },
+      {
+        "id": "tech:coreweave",
+        "role": "Kubernetes-native GPU cloud for large training and inference fleets."
+      },
+      {
+        "id": "tech:runpod",
+        "role": "Flexible GPU cloud with pod and serverless workers."
+      },
+      {
+        "id": "tech:baseten",
+        "role": "Managed model serving platform with autoscaling endpoints."
+      },
+      {
+        "id": "tech:together-ai",
+        "role": "Managed open-weight inference with broad model catalog."
+      },
+      {
+        "id": "tech:fireworks",
+        "role": "Managed fine-tuning and inference platform."
+      },
+      {
+        "id": "tech:modal",
+        "role": "Serverless compute for bursty inference and batch jobs."
+      },
+      {
+        "id": "tech:vllm",
+        "role": "Portable high-throughput serving engine across GPU vendors."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:lambda-labs",
+        "role": "Raw GPU cloud instances for self-managed serving.",
+        "name": "Lambda Labs",
+        "kind": "cloud_service",
+        "summary": "GPU cloud provider offering on-demand and reserved cloud GPUs and workstations for AI training and inference workloads.",
+        "path": "knowledge/resources/ai-ml/model-providers/lambda-labs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:coreweave",
+        "role": "Kubernetes-native GPU cloud for large training and inference fleets.",
+        "name": "CoreWeave",
+        "kind": "cloud_service",
+        "summary": "Specialized GPU cloud offering high-performance GPU instances and Kubernetes-native AI infrastructure at scale.",
+        "path": "knowledge/resources/ai-ml/model-providers/coreweave.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:runpod",
+        "role": "Flexible GPU cloud with pod and serverless workers.",
+        "name": "RunPod",
+        "kind": "cloud_service",
+        "summary": "On-demand GPU cloud renting consumer and datacenter GPUs by the hour for training, inference, and ephemeral pods.",
+        "path": "knowledge/resources/ai-ml/model-providers/runpod.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:baseten",
+        "role": "Managed model serving platform with autoscaling endpoints.",
+        "name": "Baseten",
+        "kind": "cloud_service",
+        "summary": "Baseten hosted model inference platform for deploying custom and open-weight models behind production APIs.",
+        "path": "knowledge/resources/ai-ml/model-providers/baseten.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:together-ai",
+        "role": "Managed open-weight inference with broad model catalog.",
+        "name": "Together AI",
+        "kind": "cloud_service",
+        "summary": "Hosted inference, fine-tuning, and dedicated-endpoint platform for open-weight models with an OpenAI-compatible API and usage-based pricing.",
+        "path": "knowledge/resources/ai-ml/model-providers/together-ai.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:fireworks",
+        "role": "Managed fine-tuning and inference platform.",
+        "name": "Fireworks AI",
+        "kind": "cloud_service",
+        "summary": "Hosted inference platform for open-weight LLMs and multimodal models with an OpenAI-compatible API, fine-tuning, and usage-based pricing.",
+        "path": "knowledge/resources/ai-ml/model-providers/fireworks.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:modal",
+        "role": "Serverless compute for bursty inference and batch jobs.",
+        "name": "Modal",
+        "kind": "cloud_service",
+        "summary": "Serverless cloud platform and Python SDK for running containers, GPUs, endpoints, and isolated Modal Sandboxes for untrusted agent-generated code.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/modal.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vllm",
+        "role": "Portable high-throughput serving engine across GPU vendors.",
+        "name": "vLLM",
+        "kind": "runtime_toolchain",
+        "summary": "High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API.",
+        "path": "knowledge/resources/ai-ml/inference-engines/vllm.md",
+        "icon_url": "https://media.brand.dev/2fc1b86b-4336-4d11-93e4-96749fcb0575.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "lakehouse-streaming-stack",
     "title": "Lakehouse and Streaming SQL Stack",
     "collection_type": "reference_stack",
@@ -1274,6 +1411,143 @@
         "path": "knowledge/resources/data-systems/nosql-databases/duckdb.md",
         "icon_url": "https://media.brand.dev/f9cbb59e-f4e9-47aa-9ac0-187b3800b6b1.png",
         "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "legacy-frontend-modernization-kit",
+    "title": "Legacy Frontend Modernization Kit",
+    "collection_type": "use_case",
+    "summary": "Inventory and migration path for legacy web stacks: AngularJS, Backbone, Knockout, Dojo, Polymer, Ext JS, and Cordova hybrid apps moving to React/Vue/Capacitor.",
+    "problem_statement": "Long-lived frontends on AngularJS, Backbone, Knockout, Dojo, Polymer, or Ext JS accumulate unmaintained dependencies while business logic is too valuable to rewrite blindly.",
+    "architecture_notes": "Freeze features, characterize behavior with tests, then migrate incrementally: strangler-fig shells embed modern islands (React/Vue) behind the legacy router, data layers move first (REST contracts unchanged), and Cordova shells convert to Capacitor before any UI rewrite.",
+    "setup_order": [
+      "Inventory framework versions, plugins, and browser targets; record end-of-life dates.",
+      "Add characterization tests around critical user flows before touching code.",
+      "Convert hybrid shells from Cordova to Capacitor to stabilize the container.",
+      "Migrate leaf modules to modern components behind flags; retire legacy modules as islands prove out."
+    ],
+    "tradeoffs": [
+      "Strangler migration prolongs the legacy tail but de-risks revenue flows; big-bang rewrites are faster only when the app is small.",
+      "Legacy frameworks still run fine until browser or dependency rot forces the issue — schedule by risk, not fashion."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:angularjs",
+        "role": "Archived legacy framework whose apps this kit migrates away from."
+      },
+      {
+        "id": "tech:backbone",
+        "role": "Legacy MVC library commonly found in older dashboards."
+      },
+      {
+        "id": "tech:knockout",
+        "role": "MVVM library still present in enterprise line-of-business apps."
+      },
+      {
+        "id": "tech:dojo",
+        "role": "Legacy enterprise toolkit requiring staged replacement."
+      },
+      {
+        "id": "tech:polymer",
+        "role": "Archived web-components predecessor to Lit."
+      },
+      {
+        "id": "tech:extjs",
+        "role": "Commercial enterprise grid/UI suite in long-lived admin apps."
+      },
+      {
+        "id": "tech:cordova",
+        "role": "Archived hybrid-app shell converted to Capacitor during migration."
+      },
+      {
+        "id": "tech:capacitor",
+        "role": "Modern native bridge replacing Cordova shells."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:angularjs",
+        "role": "Archived legacy framework whose apps this kit migrates away from.",
+        "name": "AngularJS",
+        "kind": "library",
+        "summary": "Legacy JavaScript MVW framework that extended HTML with data binding, directives, scopes, and dependency injection for single-page applications before support ended.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/angularjs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:backbone",
+        "role": "Legacy MVC library commonly found in older dashboards.",
+        "name": "Backbone.js",
+        "kind": "library",
+        "summary": "Lightweight JavaScript MV* library providing Models, Views, Collections, events, and a Router synced to REST endpoints for single-page applications.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/backbone.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:knockout",
+        "role": "MVVM library still present in enterprise line-of-business apps.",
+        "name": "Knockout.js",
+        "kind": "library",
+        "summary": "Client-side JavaScript library for building rich interfaces with declarative bindings, observables, and computed values on a view model.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/knockout.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:dojo",
+        "role": "Legacy enterprise toolkit requiring staged replacement.",
+        "name": "Dojo Toolkit",
+        "kind": "library",
+        "summary": "Legacy JavaScript toolkit and widget library providing AMD modules, Dijit widgets, Ajax utilities, and cross-browser DOM, event, and data tooling.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/dojo.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:polymer",
+        "role": "Archived web-components predecessor to Lit.",
+        "name": "Polymer",
+        "kind": "library",
+        "summary": "Google-originated JavaScript library for building web components with custom elements, property systems, and data binding, now superseded in practice by Lit and modern web standards.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/polymer.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:extjs",
+        "role": "Commercial enterprise grid/UI suite in long-lived admin apps.",
+        "name": "Ext JS",
+        "kind": "library",
+        "summary": "Commercial JavaScript widget framework from Sencha providing a component model, data package, charts, and enterprise grid and form widgets for web applications.",
+        "path": "knowledge/resources/application-engineering/frontend-frameworks/extjs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cordova",
+        "role": "Archived hybrid-app shell converted to Capacitor during migration.",
+        "name": "Apache Cordova",
+        "kind": "framework",
+        "summary": "Apache Cordova is a mobile framework that wraps HTML/CSS/JavaScript apps in native iOS/Android shells with plugins for device APIs; its parts are deprecated/archived and Capacitor is the successor for new apps.",
+        "path": "knowledge/resources/application-engineering/mobile-frameworks/cordova.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:capacitor",
+        "role": "Modern native bridge replacing Cordova shells.",
+        "name": "Capacitor",
+        "kind": "framework",
+        "summary": "Ionic cross-platform native runtime for running web apps as native iOS and Android apps with a TypeScript plugin bridge.",
+        "path": "knowledge/resources/application-engineering/mobile-frameworks/capacitor.md",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },
