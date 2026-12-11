@@ -209,10 +209,40 @@ writeRoute(
     canonicalPath: "/docs",
     jsonLd: null,
     bodyHtml:
-      "<h1>ToolChain Docs, CLI & MCP API</h1><p>Remote read-only MCP endpoint: https://toolchain.run/api/mcp with 17 tools including get_playbook, prepare_project_blueprint, resolve_entity, and audit_project_manifest.</p>",
+      "<h1>ToolChain Docs, CLI & MCP API</h1><p>Remote read-only MCP endpoint: https://toolchain.run/api/mcp with 18 tools including get_playbook, prepare_project_blueprint, resolve_entity, audit_project_manifest, and check_dependencies.</p>",
   }),
 );
 sitemapUrls.push({ loc: `${SITE}/docs`, lastmod: today, priority: "0.8" });
+
+// 5b. /compare & /choices (SPA routes without snapshots returned 404 in
+// production: the catch-all rewrite does not fire for non-prerendered paths)
+writeRoute(
+  "compare/index.html",
+  renderPage({
+    title: "Compare Resources - ToolChain",
+    description:
+      "Side-by-side comparison of up to five verified engineering resources across versions, licenses, pricing, compatibility, and lock-in.",
+    canonicalPath: "/compare",
+    jsonLd: null,
+    bodyHtml:
+      "<h1>Compare Resources</h1><p>Compare up to five verified catalog records side by side; no winner is declared.</p>",
+  }),
+);
+sitemapUrls.push({ loc: `${SITE}/compare`, lastmod: today, priority: "0.8" });
+
+writeRoute(
+  "choices/index.html",
+  renderPage({
+    title: "Local Project Choices - ToolChain",
+    description:
+      "Local, browser-stored project choices recording why a catalog record was picked for a project.",
+    canonicalPath: "/choices",
+    jsonLd: null,
+    bodyHtml:
+      "<h1>Local Project Choices</h1><p>Project choices are stored locally in your browser and never leave your device.</p>",
+  }),
+);
+sitemapUrls.push({ loc: `${SITE}/choices`, lastmod: today, priority: "0.8" });
 
 // 6. All /resources/:id static SEO snapshots
 let prerenderedResources = 0;
