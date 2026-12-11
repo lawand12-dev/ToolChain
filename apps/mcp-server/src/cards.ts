@@ -98,6 +98,7 @@ export function buildSearchPayload(result: CatalogSearchResult, page: SearchPage
             ...(result.diagnostics ? { diagnostics: result.diagnostics } : {}),
           }
         : {}),
+      ...(result.facets ? { facets: result.facets } : {}),
     },
   };
 }

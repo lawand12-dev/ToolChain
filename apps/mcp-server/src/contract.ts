@@ -12,7 +12,7 @@ Answer from payloads only. Never invent versions, licenses, or prices.
 Cite links and keep \`unknowns\` visible.
 
 Profiles: stdio defaults to the 5-tool core profile (search/get/compare/select/audit);
-set TOOLCHAIN_PROFILE=full for all 16 tools. Remote HTTP serves the full profile.
+set TOOLCHAIN_PROFILE=full for all 17 tools. Remote HTTP serves the full profile.
 
 ## Route first
 
@@ -27,6 +27,8 @@ set TOOLCHAIN_PROFILE=full for all 16 tools. Remote HTTP serves the full profile
 | What works with what | \`get_compatibility\` |
 | Compatible? yes/no/unknown | \`check_compatibility\` (null = no direct edge) |
 | Migration/upgrade steps | \`upgrade_plan\` |
+| Version deltas between majors | \`get_version_delta\` |
+| Docs lookup handoff (Context7) | \`get_docs_handoff\` |
 | Stack under constraints | \`select_stack\` |
 | Existing manifest risk | \`audit_project_manifest\` |
 | What changed since last call | \`changes_since\` |

@@ -14,6 +14,7 @@ import {
   recordEdges,
   recordFreshness,
   resolveEntity,
+  revisitTriggersFor,
   selectStack,
   traverseCompatibilityGraph,
 } from "@toolchain/catalog-core";
@@ -43,6 +44,7 @@ export type SearchArgs = {
   versionStatusIn?: Array<"current" | "supported" | "maintenance" | "eol">;
   specEquals?: Record<string, unknown>;
   excludeAdvisorySeverity?: Array<"critical" | "high" | "medium" | "low">;
+  facets?: boolean;
   language?: string;
   platform?: string;
   pricingModel?: string;
@@ -320,6 +322,7 @@ export function searchResources(source: CatalogSource, args: SearchArgs) {
     versionStatusIn: args.versionStatusIn,
     specEquals: args.specEquals,
     excludeAdvisorySeverity: args.excludeAdvisorySeverity,
+    facets: args.facets,
     language: args.language,
     platform: args.platform,
     pricingModel: args.pricingModel,
@@ -335,6 +338,40 @@ export function searchResources(source: CatalogSource, args: SearchArgs) {
     cursorFilterHash: searchFilterHash(args),
     catalogVersion: catalogMeta(source).version,
   });
+}
+
+/**
+ * Context7 handoff bundle: everything needed for a follow-up version-scoped
+ * docs lookup per record, in one call. Missing ids land in missing_ids;
+ * records without a context7_id get an explicit null (docs URL fallback).
+ */
+export function getDocsHandoffTool(source: CatalogSource, ids: string[]) {
+  const requested = ids.slice(0, 10);
+  const items = requested.map((raw) => {
+    const { canonicalId, redirectedFrom } = source.resolveId(raw);
+    const rec = source.records.find((r) => r.id === canonicalId) ?? null;
+    if (!rec) return { id: raw, found: false as const };
+    const latestMajor = rec.versions?.latest_stable
+      ? rec.versions.latest_stable.replace(/^v/i, "").split(".")[0]
+      : null;
+    const tracked = rec.versions?.tracked_majors ?? [];
+    const latestStatus = tracked.find((m) => m.major === latestMajor)?.status ?? null;
+    return {
+      id: rec.id,
+      found: true as const,
+      resolved_from: redirectedFrom,
+      context7_id: rec.external_ids?.context7_id ?? null,
+      documentation_url: rec.links.documentation ?? null,
+      latest_stable: rec.versions?.latest_stable ?? null,
+      recommended_version: rec.versions?.recommended_version ?? null,
+      latest_major_status: latestStatus,
+    };
+  });
+  return {
+    count: items.length,
+    missing_ids: items.filter((i) => !i.found).map((i) => i.id),
+    items,
+  };
 }
 
 /** Layer 2 / 3 / 4: Progressive resource retrieval with redirect and major-version support. */
@@ -595,6 +632,20 @@ export function compareResourcesTool(source: CatalogSource, ids: string[], dimen
   const thin = result.records
     .map((record) => ({ id: record.id, ...coverageFor(source, record.id) }))
     .filter((item) => !item.comparable);
+  // Known-price summary only: tier prices verbatim, never estimated.
+  const costLines = result.records.flatMap((record) =>
+    (record.pricing?.tiers ?? []).map((tier) => ({
+      id: record.id,
+      tier: tier.name,
+      price_usd_month: tier.price_usd_month ?? null,
+    })),
+  );
+  const knownMonthlyMin = result.records.reduce((sum, record) => {
+    const prices = (record.pricing?.tiers ?? [])
+      .map((t) => t.price_usd_month)
+      .filter((v): v is number => typeof v === "number");
+    return prices.length > 0 ? sum + Math.min(...prices) : sum;
+  }, 0);
   return {
     ids: result.ids,
     identity: result.records.map((record) => ({
@@ -605,6 +656,15 @@ export function compareResourcesTool(source: CatalogSource, ids: string[], dimen
     dimensions: result.dimensions,
     matrix,
     missing_ids: missing,
+    cost_summary: {
+      lines: costLines,
+      known_monthly_min_usd: costLines.length > 0 ? knownMonthlyMin : null,
+      unknown_cost_ids: result.records
+        .filter((r) => !(r.pricing?.tiers && r.pricing.tiers.length > 0))
+        .map((r) => r.id),
+      note: "Known tier prices only; unpriced and usage-based records stay unknown, never estimated.",
+    },
+    revisit_triggers: revisitTriggersFor(result.records),
     ...(thin.length > 0 ? { thin_coverage: thin } : {}),
     note: "No winner is declared; the caller decides. Values are aligned with `ids`.",
   };
