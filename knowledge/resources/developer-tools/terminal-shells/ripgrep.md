@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ripgrep"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "ripgrep"
 aliases: ["rg", "burntsushi-ripgrep"]
@@ -94,7 +94,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "crates.io"
-  openssf_scorecard: null
+  openssf_scorecard: 5.4
   permissions_required: ["workspace_read"]
   trust_notes: "Default Rust regex engine guarantees linear-time matching immune to catastrophic backtracking (ReDoS); be cautious with untrusted regexes if enabling --pcre2 or --pre preprocessors."
 evidence:

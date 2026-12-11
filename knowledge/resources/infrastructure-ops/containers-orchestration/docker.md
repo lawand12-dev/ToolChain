@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:docker"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Docker Engine (Moby)"
 aliases: ["docker", "moby"]
@@ -100,7 +100,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
-  openssf_scorecard: null
+  openssf_scorecard: 9.1
   permissions_required: ["container_daemon_socket"]
   trust_notes: "Access to /var/run/docker.sock is root-equivalent on Linux; keep Engine patched (v29.10.1 fixed CVE-2026-135844 and CVE-2026-135124)."
 evidence:

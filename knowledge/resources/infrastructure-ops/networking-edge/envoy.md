@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:envoy
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Envoy
 aliases:
@@ -110,7 +110,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 8.5
   permissions_required:
   - network_listener
   - outbound_network

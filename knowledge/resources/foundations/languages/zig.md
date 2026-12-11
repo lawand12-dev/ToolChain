@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zig"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Zig"
 aliases:
@@ -113,7 +113,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 4.1
   permissions_required:
     - "native_compiler_toolchain"
   trust_notes: "Unsafe pointer code is on the author; enable ReleaseSafe checks in CI and fuzz parsers handling untrusted bytes."

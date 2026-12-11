@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-router"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "React Router"
 aliases:
@@ -142,7 +142,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 5.9
   permissions_required:
     - "browser_dom"
     - "node_runtime"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pulumi"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Pulumi"
 aliases: ["pulumi-cli"]
@@ -106,7 +106,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 8
   permissions_required: ["cloud_provider_credentials", "pulumi_state_backend", "outbound_network"]
   trust_notes: "Pulumi programs are executable code with cloud credentials; review code like production software, encrypt stack secrets (KMS/passphrase), and lock backend state access."
 evidence:

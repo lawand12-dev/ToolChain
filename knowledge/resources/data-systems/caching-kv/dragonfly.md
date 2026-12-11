@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dragonfly"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "Dragonfly"
 aliases: ["DragonflyDB", "dragonflydb/dragonfly"]
@@ -95,7 +95,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 5.3
   permissions_required: ["network_bind", "outbound_network", "persistent_storage"]
   trust_notes: "Set requirepass/TLS and network-gating before exposure; the DSAL production limit is aggregate vCPUs across instances, so count fleet usage for license compliance."
 evidence:

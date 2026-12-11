@@ -3,7 +3,9 @@
  * Automated weekly upstream release, OSV advisory, OpenSSF Scorecard, and link-health checker.
  * Queries npm, PyPI, crates.io, Go proxy, GitHub Releases, and OSV.dev for canonical catalog
  * resources, computes downstream blast radius via analyzeChangeImpact, and writes UNVERIFIED
- * SourceObservations into staging/weekly-freshness/ for human review.
+ * SourceObservations into staging/weekly-freshness/ for human review. With --scorecard it also
+ * stages staging/weekly-freshness/scorecard.json, and it writes unverified version-delta
+ * drafts for snapshot-less majors into staging/version-drafts/.
  * Never mutates knowledge/resources/.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -20,6 +22,7 @@ import {
   parsePurl,
   toStaging,
 } from "@toolchain/source-adapters";
+import { cvssBaseScore } from "./cvss-score";
 
 const CATALOG_FILE =
   process.argv.find((a, idx) => idx >= 2 && !a.startsWith("--")) ?? "generated/catalog.json";
@@ -89,10 +92,22 @@ function getGithubCoords(rec: CatalogRecord): { owner: string; repo: string } | 
   return parseGithubUrl(rec.links.repository);
 }
 
+type ReleaseInfo = {
+  name: string | null;
+  tag: string | null;
+  published_at: string | null;
+  html_url: string | null;
+  body: string | null;
+};
+
 async function checkSingleResource(
   rec: CatalogRecord,
   ghHeaders: Record<string, string>,
-): Promise<{ diff: FreshnessDiff | null; observation: SourceObservation | null }> {
+): Promise<{
+  diff: FreshnessDiff | null;
+  observation: SourceObservation | null;
+  releaseInfo: ReleaseInfo | null;
+}> {
   const observedAt = new Date().toISOString().slice(0, 10);
   const recorded = rec.versions?.latest_stable ?? null;
   const purl = parsePurl(rec.external_ids?.purl);
@@ -100,6 +115,7 @@ async function checkSingleResource(
   let source: FreshnessDiff["source"] | null = null;
   let sourceUrl = "";
   let observedVersion: string | null = null;
+  let releaseInfo: ReleaseInfo | null = null;
 
   if (purl) {
     const ep = buildRegistryEndpoint(purl);
@@ -127,12 +143,27 @@ async function checkSingleResource(
     if (gh?.owner && gh.repo) {
       source = "github";
       sourceUrl = `https://api.github.com/repos/${gh.owner}/${gh.repo}/releases/latest`;
-      const data = await fetchJson<{ tag_name?: string }>(sourceUrl, { headers: ghHeaders });
+      const data = await fetchJson<{
+        tag_name?: string;
+        name?: string;
+        published_at?: string;
+        html_url?: string;
+        body?: string;
+      }>(sourceUrl, { headers: ghHeaders });
       observedVersion = normalizeVersionTag(data?.tag_name);
+      if (data) {
+        releaseInfo = {
+          name: data.name ?? null,
+          tag: data.tag_name ?? null,
+          published_at: data.published_at ?? null,
+          html_url: data.html_url ?? null,
+          body: data.body ?? null,
+        };
+      }
     }
   }
 
-  if (!source || !observedVersion) return { diff: null, observation: null };
+  if (!source || !observedVersion) return { diff: null, observation: null, releaseInfo: null };
 
   const changeKind = classifyReleaseDiff(recorded, observedVersion);
   const significant =
@@ -141,7 +172,7 @@ async function checkSingleResource(
     changeKind === "changed" ||
     (INCLUDE_PATCH && changeKind === "patch");
 
-  if (!significant) return { diff: null, observation: null };
+  if (!significant) return { diff: null, observation: null, releaseInfo: null };
 
   const diff: FreshnessDiff = {
     resource_id: rec.id,
@@ -161,15 +192,27 @@ async function checkSingleResource(
     verification: "unknown",
     confidence: "low",
   };
-  return { diff, observation };
+  return { diff, observation, releaseInfo };
 }
+
+type ScorecardEntry = {
+  resource_id: string;
+  github_repo: string;
+  score: number;
+  checked_at: string;
+};
 
 async function checkScorecards(
   records: CatalogRecord[],
   observedAt: string,
-): Promise<{ diffs: FreshnessDiff[]; observations: SourceObservation[] }> {
+): Promise<{
+  diffs: FreshnessDiff[];
+  observations: SourceObservation[];
+  entries: ScorecardEntry[];
+}> {
   const diffs: FreshnessDiff[] = [];
   const observations: SourceObservation[] = [];
+  const entries: ScorecardEntry[] = [];
   for (let i = 0; i < records.length; i += MAX_CONCURRENCY) {
     const batch = records.slice(i, i + MAX_CONCURRENCY);
     const resList = await Promise.all(
@@ -179,8 +222,16 @@ async function checkScorecards(
         const url = `https://api.securityscorecards.dev/projects/github.com/${gh.owner}/${gh.repo}`;
         const data = await fetchJson<{ score?: number }>(url);
         if (typeof data?.score !== "number") return null;
+        const entry: ScorecardEntry = {
+          resource_id: rec.id,
+          github_repo: `${gh.owner}/${gh.repo}`,
+          score: data.score,
+          checked_at: observedAt,
+        };
         const recordedScore = rec.security?.openssf_scorecard ?? null;
-        if (recordedScore !== null && Math.abs(recordedScore - data.score) < 0.5) return null;
+        if (recordedScore !== null && Math.abs(recordedScore - data.score) < 0.5) {
+          return { entry, diff: null, observation: null };
+        }
         const diff: FreshnessDiff = {
           resource_id: rec.id,
           name: rec.name,
@@ -193,6 +244,7 @@ async function checkScorecards(
           scorecard_score: data.score,
         };
         return {
+          entry,
           diff,
           observation: {
             source_url: url,
@@ -207,12 +259,15 @@ async function checkScorecards(
     );
     for (const item of resList) {
       if (item) {
-        diffs.push(item.diff);
-        observations.push(item.observation);
+        entries.push(item.entry);
+        if (item.diff && item.observation) {
+          diffs.push(item.diff);
+          observations.push(item.observation);
+        }
       }
     }
   }
-  return { diffs, observations };
+  return { diffs, observations, entries };
 }
 
 async function checkLinkHealth(
@@ -264,6 +319,7 @@ type AdvisoryDetail = {
   id: string;
   severity: "critical" | "high" | "medium" | "low" | null;
   cvss_vector: string | null;
+  cvss_score: number | null;
   fixed_in: string | null;
   url: string;
 };
@@ -298,6 +354,7 @@ function osvSeverity(vuln: OsvVuln): AdvisoryDetail {
     id: vuln.id ?? "",
     severity: mapped[raw] ?? null,
     cvss_vector: vector,
+    cvss_score: cvssBaseScore(vector),
     fixed_in: fixedIn,
     url: vuln.id ? `https://osv.dev/vulnerability/${vuln.id}` : "",
   };
@@ -365,6 +422,122 @@ async function checkOsvAdvisories(
   return { ids, details };
 }
 
+const VERSION_DRAFTS_DIR = join("staging", "version-drafts");
+
+function resourceSlug(id: string): string {
+  return id.replace(/:/g, "-");
+}
+
+function majorOfVersion(version: string | null): string | null {
+  if (!version) return null;
+  const major = version.trim().replace(/^v/i, "").split(".")[0]?.split("-")[0]?.split("+")[0];
+  return major && major.length > 0 ? major : null;
+}
+
+function hasVersionSnapshot(rec: CatalogRecord, major: string): boolean {
+  if ((rec._version_snapshots ?? []).some((s) => String(s.applies_to_major) === major)) {
+    return true;
+  }
+  if (existsSync(join("knowledge", "versions", resourceSlug(rec.id), `${major}.md`))) {
+    return true;
+  }
+  const tracked = rec.versions?.tracked_majors?.find((m) => String(m.major) === major);
+  return Boolean(tracked?.snapshot_path && existsSync(tracked.snapshot_path));
+}
+
+function writeVersionDrafts(
+  diffs: FreshnessDiff[],
+  records: CatalogRecord[],
+  releaseInfoById: Map<string, ReleaseInfo>,
+  observedAt: string,
+): string[] {
+  const byId = new Map(records.map((r) => [r.id, r]));
+  const seen = new Set<string>();
+  const written: string[] = [];
+  for (const diff of diffs) {
+    if (diff.change_kind !== "major") continue;
+    if (!["npm", "pypi", "cargo", "golang", "github"].includes(diff.source)) continue;
+    const major = majorOfVersion(diff.observed_version);
+    if (!major) continue;
+    const key = `${diff.resource_id}:${major}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const rec = byId.get(diff.resource_id);
+    if (!rec || hasVersionSnapshot(rec, major)) continue;
+
+    const tracked = rec.versions?.tracked_majors?.find((m) => String(m.major) === major);
+    const statusGuess = tracked?.status ?? "current";
+    const release = releaseInfoById.get(diff.resource_id) ?? null;
+    const migrationUrl =
+      tracked?.migration_url ?? release?.html_url ?? rec.links.changelog ?? diff.source_url;
+    const draftDir = join(VERSION_DRAFTS_DIR, resourceSlug(rec.id));
+    const draftPath = join(draftDir, `${major}.md`);
+    if (existsSync(draftPath)) continue;
+
+    const rawBody = (release?.body ?? "").replace(/\r\n?/g, "\n").trim();
+    const excerpt =
+      rawBody.length > 0
+        ? rawBody.slice(0, 2000) +
+          (rawBody.length > 2000 ? "\n\n... (truncated; see source URL)" : "")
+        : "_No upstream release body was available from this observation (registry sources do not return release notes). Reviewer must consult the official changelog/release notes._";
+    const observedName = release?.name ?? release?.tag ?? diff.observed_version ?? "unknown";
+    const lines = [
+      "---",
+      `resource_id: ${JSON.stringify(rec.id)}`,
+      `applies_to_major: ${JSON.stringify(major)}`,
+      `status: ${JSON.stringify(statusGuess)}`,
+      `migration_url: ${JSON.stringify(migrationUrl)}`,
+      "---",
+      "",
+      `# ${rec.name} ${major} version delta (DRAFT - unverified)`,
+      "",
+      "> AUTO-GENERATED DRAFT from the weekly upstream freshness check. This file is",
+      "> unverified and must not be copied into `knowledge/versions/` as a verified",
+      "> snapshot until a reviewer checks every claim against primary sources.",
+      "",
+      "<!--",
+      "TODO(reviewer): Verify `status` against tracked_majors and the upstream EOL/support policy.",
+      "TODO(reviewer): Confirm `applies_to_major` is the correct major for the observed release.",
+      "TODO(reviewer): Replace `migration_url` with the official upgrade/migration guide if it points at a generic release page.",
+      "TODO(reviewer): Summarize breaking changes from the official upgrade guide; do not treat the release-body excerpt below as a verified delta.",
+      "TODO(reviewer): Fill in support status, breaking differences, and the recommended upgrade path below.",
+      "TODO(reviewer): Remove the DRAFT/unverified labeling only after checking primary sources, then promote via the normal record review process.",
+      "-->",
+      "",
+      "## Observed release",
+      `- Resource: \`${rec.id}\` (${rec.name})`,
+      `- Applies to major: \`${major}\` (guessed status: \`${statusGuess}\`)`,
+      `- Observed release: ${observedName}`,
+      `- Observed version: \`${diff.observed_version ?? "unknown"}\` (recorded: \`${diff.recorded_version ?? "unknown"}\`, change: \`${diff.change_kind}\`)`,
+      `- Published at: ${release?.published_at ?? "unknown"}`,
+      `- Source: ${diff.source_url}`,
+      `- Migration URL (unverified): ${migrationUrl}`,
+      `- Draft generated at: ${observedAt}`,
+      "",
+      "## Upstream release notes (excerpt, unverified)",
+      "",
+      excerpt,
+      "",
+      "## Support status",
+      "",
+      "TODO(reviewer): State whether this major is current, supported, maintenance, or EOL, with a primary source.",
+      "",
+      "## Breaking differences vs the recorded major",
+      "",
+      "TODO(reviewer): List verified breaking changes only; cite the official upgrade guide.",
+      "",
+      "## Recommended upgrade path",
+      "",
+      "TODO(reviewer): Describe the verified step-by-step upgrade path.",
+      "",
+    ];
+    mkdirSync(draftDir, { recursive: true });
+    writeFileSync(draftPath, lines.join("\n"), "utf8");
+    written.push(draftPath);
+  }
+  return written;
+}
+
 function summarizeImpact(
   records: CatalogRecord[],
   collections: CollectionManifest[],
@@ -416,6 +589,7 @@ async function main(): Promise<void> {
 
   const diffs: FreshnessDiff[] = [];
   const observations: SourceObservation[] = [];
+  const releaseInfoById = new Map<string, ReleaseInfo>();
 
   for (let i = 0; i < records.length; i += MAX_CONCURRENCY) {
     const batch = records.slice(i, i + MAX_CONCURRENCY);
@@ -424,6 +598,7 @@ async function main(): Promise<void> {
       if (r.diff && r.observation) {
         diffs.push(r.diff);
         observations.push(r.observation);
+        if (r.releaseInfo) releaseInfoById.set(r.diff.resource_id, r.releaseInfo);
       }
     }
   }
@@ -459,10 +634,12 @@ async function main(): Promise<void> {
     }
   }
 
+  let scorecardEntries: ScorecardEntry[] = [];
   if (CHECK_SCORECARD) {
     const sc = await checkScorecards(records, observedAt);
     diffs.push(...sc.diffs);
     observations.push(...sc.observations);
+    scorecardEntries = sc.entries;
   }
 
   if (CHECK_LINKS) {
@@ -475,18 +652,10 @@ async function main(): Promise<void> {
     diff.impact_summary = summarizeImpact(records, collections, playbooks, diff);
   }
 
-  if (observations.length === 0) {
-    process.stdout.write(
-      `Weekly freshness check OK: 0 new major/minor releases or OSV advisories across ${records.length} resources.\n`,
-    );
-    return;
-  }
+  const draftPaths = writeVersionDrafts(diffs, records, releaseInfoById, observedAt);
 
-  const stagedPath = toStaging(STAGING_ADAPTER, observations);
   const reportDir = join("staging", STAGING_ADAPTER);
   mkdirSync(reportDir, { recursive: true });
-  const reportPath = join(reportDir, "LATEST-REPORT.md");
-  writeFileSync(reportPath, buildStagingMarkdownReport(diffs, observedAt), "utf8");
   if (osvDetails.size > 0) {
     const stagedAdvisories = [...osvDetails.entries()].map(([resource_id, advisories]) => ({
       resource_id,
@@ -499,9 +668,27 @@ async function main(): Promise<void> {
       "utf8",
     );
   }
+  if (CHECK_SCORECARD && scorecardEntries.length > 0) {
+    writeFileSync(
+      join(reportDir, "scorecard.json"),
+      JSON.stringify(scorecardEntries, null, 2),
+      "utf8",
+    );
+  }
+
+  if (observations.length === 0) {
+    process.stdout.write(
+      `Weekly freshness check OK: 0 new major/minor releases or OSV advisories across ${records.length} resources. Wrote ${draftPaths.length} version draft(s).\n`,
+    );
+    return;
+  }
+
+  const stagedPath = toStaging(STAGING_ADAPTER, observations);
+  const reportPath = join(reportDir, "LATEST-REPORT.md");
+  writeFileSync(reportPath, buildStagingMarkdownReport(diffs, observedAt), "utf8");
 
   process.stdout.write(
-    `Staged ${observations.length} unverified observations -> ${stagedPath} and ${reportPath}\n`,
+    `Staged ${observations.length} unverified observations -> ${stagedPath} and ${reportPath}; wrote ${draftPaths.length} version draft(s) to ${VERSION_DRAFTS_DIR}\n`,
   );
 }
 

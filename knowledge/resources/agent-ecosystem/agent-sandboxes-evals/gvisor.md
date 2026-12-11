@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gvisor"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "gVisor"
 aliases: ["runsc", "GKE Sandbox runtime"]
@@ -93,7 +93,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 7.2
   permissions_required: ["host_write", "outbound_network"]
   trust_notes: "runsc is a privileged runtime component; install pinned dated releases, restrict who can register runtimes, and still apply seccomp and resource limits inside the sandbox."
 evidence:

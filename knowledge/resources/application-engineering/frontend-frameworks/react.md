@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "React"
 aliases:
@@ -138,7 +138,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 7.3
   permissions_required:
     - "browser_dom_access"
   trust_notes: "JSX text interpolation escapes HTML by default, but dangerouslySetInnerHTML and unsanitized href/javascript: URLs remain XSS vectors; validate all Server Function arguments."

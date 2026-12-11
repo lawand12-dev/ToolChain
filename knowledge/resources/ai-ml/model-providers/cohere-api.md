@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:cohere-api
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Cohere API
 aliases:
@@ -112,7 +112,7 @@ relationships:
 security:
   execution_model: remote_api
   osv_ecosystem: pypi
-  openssf_scorecard: null
+  openssf_scorecard: 5.2
   permissions_required:
   - outbound_network
   - api_key

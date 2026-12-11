@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:web-dev"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "web.dev"
 aliases: ["webdev", "Chrome web.dev"]
@@ -85,7 +85,7 @@ relationships:
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 4.3
   permissions_required: []
   trust_notes: "Guidance only; validate performance claims with your own field data (CrUX/RUM) before committing to budgets."
 evidence:

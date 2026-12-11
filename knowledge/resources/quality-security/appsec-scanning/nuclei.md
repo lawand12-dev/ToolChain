@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nuclei"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Nuclei"
 aliases: ["ProjectDiscovery Nuclei", "nuclei scanner"]
@@ -98,7 +98,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.4
   permissions_required: ["outbound_network", "filesystem_write"]
   trust_notes: "Only scan systems you own or are authorized to test; templates are executable probes from a community supply chain — pin nuclei and template versions, and rate-limit aggressive scans."
 evidence:

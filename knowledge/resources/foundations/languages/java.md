@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:java"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Java"
 aliases:
@@ -120,7 +120,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "Maven"
-  openssf_scorecard: null
+  openssf_scorecard: 5.4
   permissions_required:
     - "jvm_runtime"
   trust_notes: "Pin JDK vendors and versions (Temurin/GraalVM/Oracle), verify Checksums, and track OpenJDK security advisories per release branch."

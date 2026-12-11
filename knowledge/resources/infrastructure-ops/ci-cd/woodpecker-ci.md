@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:woodpecker-ci"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Woodpecker CI"
 aliases: ["woodpecker", "Woodpecker"]
@@ -91,7 +91,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.1
   permissions_required: ["forge_oauth_app", "agent_registration_token", "container_runtime"]
   trust_notes: "The Woodpecker server holds forge tokens and registry credentials; restrict agent labels for privileged steps, protect the server behind TLS/SSO, and never run fork PR code on unlabeled privileged agents."
 evidence:

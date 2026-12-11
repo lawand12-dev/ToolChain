@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:tidb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: TiDB
 aliases:
@@ -135,7 +135,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 8.2
   permissions_required:
   - outbound_network
   - workspace_read_write

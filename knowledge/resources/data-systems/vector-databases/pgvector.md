@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:pgvector
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: pgvector
 aliases:
@@ -104,7 +104,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 4.4
   permissions_required:
     - postgres_extension_install
   trust_notes: Inherits PostgreSQL roles and Row-Level Security (RLS); keep upgraded to >=0.8.2 to include the February 2026 buffer-overflow fix.

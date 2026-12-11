@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:clickhouse"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "ClickHouse"
 aliases:
@@ -111,7 +111,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 5.4
   permissions_required:
     - "network_socket"
     - "persistent_storage"

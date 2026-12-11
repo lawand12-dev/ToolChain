@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:keycloak
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Keycloak
 aliases:
@@ -113,7 +113,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: maven
-  openssf_scorecard: null
+  openssf_scorecard: 9.3
   permissions_required:
   - network_listen_8443
   - database_access

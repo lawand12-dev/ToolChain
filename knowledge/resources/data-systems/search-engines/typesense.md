@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:typesense
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: Typesense
 aliases:
@@ -104,7 +104,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.8
   permissions_required:
     - api_key_auth
   trust_notes: Issue scoped search-only API keys with embedded tenant filter expressions for browser clients; never expose admin API keys.

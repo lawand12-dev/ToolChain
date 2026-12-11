@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:nginx
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: NGINX
 aliases:
@@ -110,7 +110,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 7.9
   permissions_required:
   - outbound_network
   - filesystem_read_write

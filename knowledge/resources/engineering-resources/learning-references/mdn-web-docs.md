@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:mdn-web-docs"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "MDN Web Docs"
 aliases: ["mdn", "MDN Content"]
@@ -85,7 +85,7 @@ relationships:
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 7.9
   permissions_required: []
   trust_notes: "Reference only; verify security-sensitive API guidance against primary specs and test in browsers before shipping."
 evidence:

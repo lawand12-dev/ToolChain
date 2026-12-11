@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:py-spy"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "py-spy"
 aliases: ["pyspy"]
@@ -94,7 +94,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
-  openssf_scorecard: null
+  openssf_scorecard: 5.5
   permissions_required: ["process_attach_read", "ptrace_scope"]
   trust_notes: "py-spy reads another process's memory and Python interpreter state; restrict it to processes you own and avoid profiling processes that hold secrets on shared hosts."
 evidence:

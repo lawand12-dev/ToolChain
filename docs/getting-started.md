@@ -100,7 +100,7 @@ Runtime configuration is documented in [`.env.example`](../.env.example). The su
 }
 ```
 
-Both endpoints expose the same 16 read-only tools:
+Both endpoints expose the same 17 read-only tools:
 
 - `list_taxonomy`
 - `search_resources`

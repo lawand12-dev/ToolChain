@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rabbitmq"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "RabbitMQ"
 aliases: ["rabbitmq-server"]
@@ -90,7 +90,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6
   permissions_required: ["network_listen_5672_15672", "tls_client_auth", "cluster_cookie_secret"]
   trust_notes: "Disable the default guest user for anything beyond localhost, require TLS for AMQP/MQTT, and protect the Erlang cluster cookie and management API credentials."
 evidence:

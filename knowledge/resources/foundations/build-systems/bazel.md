@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bazel"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Bazel"
 aliases: ["bazelbuild", "Bazel build system"]
@@ -91,7 +91,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 5.4
   permissions_required: ["filesystem_read_write", "outbound_network", "process_execution"]
   trust_notes: "BUILD files and rulesets execute Starlark plus toolchains at build time; vendor/pin external repositories with integrity hashes and audit ruleset updates like dependencies."
 evidence:

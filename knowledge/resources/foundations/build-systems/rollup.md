@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rollup"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Rollup"
 aliases: ["rollup.js", "@rollup/plugin-node-resolve"]
@@ -93,7 +93,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 7.1
   permissions_required: ["filesystem_read_write", "outbound_network"]
   trust_notes: "Rollup plugins are arbitrary Node code executing at build time; pin plugin versions in the lockfile and audit plugins from untrusted registry packages."
 evidence:

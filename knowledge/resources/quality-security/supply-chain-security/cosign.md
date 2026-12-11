@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cosign"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "cosign"
 aliases: ["sigstore-cosign"]
@@ -92,7 +92,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
-  openssf_scorecard: null
+  openssf_scorecard: 8.5
   permissions_required: ["registry_push_pull", "oidc_identity_token", "outbound_network"]
   trust_notes: "Verify by immutable digest with explicit certificate identity/issuer policies; a signature on a mutable tag is not a deployment guarantee."
 evidence:

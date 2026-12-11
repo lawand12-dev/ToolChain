@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: resource:opentelemetry-demo
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: OpenTelemetry Astronomy Shop Demo
 aliases:
@@ -110,7 +110,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 8.3
   permissions_required:
     - docker_daemon
   trust_notes: Intended strictly for local development, staging benchmarks, and education; do not expose the demo's default unauthenticated flagd/Grafana UIs to the public internet.

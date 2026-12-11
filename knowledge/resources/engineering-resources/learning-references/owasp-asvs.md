@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: resource:owasp-asvs
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: OWASP ASVS (Application Security Verification Standard)
 aliases:
@@ -104,7 +104,7 @@ relationships:
 security:
   execution_model: static_reference
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 5.6
   permissions_required: []
   trust_notes: Map ASVS controls directly to automated integration tests (especially access control, tenant isolation, and session invalidation) so controls never regress.
 evidence:

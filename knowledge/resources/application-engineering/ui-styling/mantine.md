@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:mantine
-record_revision: 1
+record_revision: 2
 kind: library
 name: Mantine
 aliases:
@@ -116,7 +116,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 6.8
   permissions_required:
   - browser_process
   - workspace_read_write

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:github-actions"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "GitHub Actions"
 aliases:
@@ -103,7 +103,7 @@ relationships:
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.5
   permissions_required:
     - "explicit_workflow_permissions"
     - "oidc_id_token_optional"

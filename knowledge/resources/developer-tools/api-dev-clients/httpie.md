@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:httpie"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "HTTPie"
 aliases: ["HTTPie CLI", "http command"]
@@ -107,6 +107,7 @@ security:
   - id: PYSEC-2023-242
     severity: null
     cvss_vector: "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    cvss_score: 7.4
     fixed_in: null
     url: https://osv.dev/vulnerability/PYSEC-2023-242
   advisories_checked_at: "2026-12-11"

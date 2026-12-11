@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nestjs"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "NestJS"
 aliases: ["nest", "@nestjs/core"]
@@ -86,7 +86,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 8
   permissions_required: ["outbound_network", "workspace_read_write", "env_secrets"]
   trust_notes: "Validate all inputs with pipes/DTOs, keep secrets in environment config, and review guards/interceptors; framework defaults do not sanitize business logic."
 evidence:

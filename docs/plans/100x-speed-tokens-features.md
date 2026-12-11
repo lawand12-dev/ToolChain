@@ -62,3 +62,19 @@ snapshots 9/288, pricing tiers 45/288, OSV ecosystem 186/288, OpenSSF 0/288.
 8. Subcategory depth ≥6 for `agent_skill` / `mcp_server` / `ai_model`.
 9. Decision cards with revisit triggers as first-class compare output.
 10. Freshness SLA badges per record driven by `last_verified_at` tiers.
+
+## Round 2 — remaining 10 features (done 2026-12-11)
+
+- [x] Auto version-delta drafts from GitHub Releases into `staging/version-drafts/` (major-only, human-reviewed)
+- [x] TCO honesty layer: known-price cost summary in compare, unknowns explicit
+- [x] Lock-in schema (`lock_in.level`) + compare dimensions + staging draft suggester (11 drafts)
+- [x] Security depth: CVSS v3.1 numeric scores, OpenSSF scorecard promotion (163 records), idempotent promote script
+- [x] Search facets over the query-matched set (opt-in)
+- [x] Context7 handoff tool (`get_docs_handoff`, full profile #17)
+- [x] Since-cutoff version currency notes in starter-kit `AGENTS.md`
+- [x] Revisit triggers in compare + select_stack
+- [x] CLI parity for all new search filters
+- [x] Signed catalog: Ed25519 `SHA256SUMS.sig` when signing key present, `catalog verify --sig/--pubkey`
+
+Gates: 342 tests, typecheck, validate, eval recall@5 0.958, clean-room smoke.
+Publish itself still gated on approval.

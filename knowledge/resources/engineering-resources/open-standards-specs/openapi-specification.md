@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: resource:openapi-specification
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: OpenAPI Specification
 aliases:
@@ -120,7 +120,7 @@ relationships:
 security:
   execution_model: static_reference
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 4.3
   permissions_required: []
   trust_notes: 'Treat published OpenAPI documents as public API surface: they disclose endpoints, parameters, and sometimes internal hostnames — scrub examples and internal URLs before publishing.'
 evidence:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tailwindcss"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Tailwind CSS"
 aliases:
@@ -130,7 +130,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 7.3
   permissions_required:
     - "filesystem_read_write"
   trust_notes: "Compiles to static CSS at build time with zero client-side JavaScript execution; avoid interpolating untrusted user input into inline style attributes or arbitrary CSS values."

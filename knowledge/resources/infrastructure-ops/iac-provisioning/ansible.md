@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:ansible
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Ansible
 aliases:
@@ -113,7 +113,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: pypi
-  openssf_scorecard: null
+  openssf_scorecard: 7.1
   permissions_required:
   - outbound_ssh
   - workspace_read_write

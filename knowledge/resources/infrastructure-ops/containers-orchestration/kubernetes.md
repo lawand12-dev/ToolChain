@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kubernetes"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Kubernetes"
 aliases:
@@ -121,7 +121,7 @@ relationships:
 security:
   execution_model: "network_service"
   osv_ecosystem: "Go"
-  openssf_scorecard: null
+  openssf_scorecard: 7.6
   permissions_required:
     - "cluster_rbac"
     - "network_policies"

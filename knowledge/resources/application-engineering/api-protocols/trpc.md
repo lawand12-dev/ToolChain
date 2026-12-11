@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:trpc"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "tRPC"
 aliases:
@@ -131,7 +131,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 5.9
   permissions_required:
     - "http_server_handler"
   trust_notes: "TypeScript types are erased at runtime; validate every procedure input with Zod, Valibot, or ArkType and enforce auth in reusable tRPC middleware."

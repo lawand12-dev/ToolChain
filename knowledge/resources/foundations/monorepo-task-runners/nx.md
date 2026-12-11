@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:nx
-record_revision: 1
+record_revision: 2
 kind: runtime_toolchain
 name: Nx
 aliases:
@@ -113,7 +113,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: npm
-  openssf_scorecard: null
+  openssf_scorecard: 8
   permissions_required:
     - local_workspace_read_write
     - optional_remote_cache_network

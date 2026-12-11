@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:svelte"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Svelte"
 aliases: ["svelte", "svelte@5"]
@@ -92,7 +92,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 7.8
   permissions_required: ["outbound_network", "workspace_read_write"]
   trust_notes: "Svelte compiles expressions efficiently but {@html} blocks inject raw HTML; sanitize any user-provided markup before rendering it, as with React's dangerouslySetInnerHTML."
 evidence:

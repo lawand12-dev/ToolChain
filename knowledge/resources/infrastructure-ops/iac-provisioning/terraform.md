@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:terraform"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Terraform"
 aliases: ["terraform-cli", "tf"]
@@ -91,7 +91,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.6
   permissions_required: ["cloud_provider_credentials", "remote_state_access", "outbound_network"]
   trust_notes: "State files contain secrets and sensitive outputs; encrypt state at rest, restrict backend access, commit .terraform.lock.hcl, and verify provider checksums."
 evidence:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flow"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Flow"
 aliases: ["Flow type checker", "flow-bin"]
@@ -100,7 +100,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 5
   permissions_required: ["filesystem_read", "outbound_network"]
   trust_notes: "flow-bin ships a platform binary via npm; pin flow-bin to the checker version in the lockfile, type-check in CI with the same binary, and review .flowconfig ignores so suppression stays narrow."
 evidence:

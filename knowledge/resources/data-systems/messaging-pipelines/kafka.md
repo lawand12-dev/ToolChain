@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:kafka
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Apache Kafka
 aliases:
@@ -112,7 +112,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: maven
-  openssf_scorecard: null
+  openssf_scorecard: 6
   permissions_required:
   - network_listen_9092
   - filesystem_log_storage

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:memcached
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: Memcached
 aliases:
@@ -109,7 +109,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 3.8
   permissions_required:
   - network_listen_11211
   trust_notes: 'Memcached has no authentication or TLS by itself: bind to private interfaces only, never expose UDP/TCP 11211 publicly (cache-poisoning and amplification abuse), and put it behind your network policy.'

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:webarena"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "WebArena"
 aliases: ["WebArena benchmark"]
@@ -91,7 +91,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 4.2
   permissions_required: ["docker_daemon", "filesystem_write", "outbound_https"]
   trust_notes: "Run replica sites only on isolated evaluation networks: agents exercise real HTTP/state-mutating flows, and site credentials for the benchmark must never be reused elsewhere."
 evidence:

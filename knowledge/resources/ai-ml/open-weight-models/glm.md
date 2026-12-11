@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:glm
-record_revision: 1
+record_revision: 2
 kind: ai_model
 name: GLM (GLM-4.5 & GLM-4.6 Open-Weight Family)
 aliases:
@@ -115,7 +115,7 @@ relationships:
 security:
   execution_model: local_code
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 2.1
   permissions_required:
   - gpu_access
   - outbound_network

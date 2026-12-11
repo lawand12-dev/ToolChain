@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:postgresql
-record_revision: 5
+record_revision: 6
 kind: database_engine
 name: PostgreSQL
 aliases:
@@ -129,7 +129,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 6.1
   permissions_required:
     - network_socket
     - persistent_storage

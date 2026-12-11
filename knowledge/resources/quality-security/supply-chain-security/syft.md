@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:syft"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Syft"
 aliases: ["Anchore Syft", "syft SBOM generator"]
@@ -98,7 +98,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 8.9
   permissions_required: ["filesystem_read", "outbound_network"]
   trust_notes: "SBOM output enumerates your full dependency tree — restrict artifact access, sign SBOMs in provenance pipelines, and pin the syft binary version so catalogers stay reproducible."
 evidence:

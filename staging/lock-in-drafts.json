@@ -1,0 +1,92 @@
+[
+  {
+    "resource_id": "tech:anthropic-api",
+    "suggested_level": "high",
+    "signals": ["kind:cloud_service", "pricing.model:usage_based"],
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:cloudflare-r2",
+    "suggested_level": "high",
+    "signals": ["kind:cloud_service", "pricing.model:usage_based"],
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:cohere-api",
+    "suggested_level": "high",
+    "signals": ["kind:cloud_service", "pricing.model:usage_based"],
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:duckdb",
+    "suggested_level": "low",
+    "signals": [
+      "kind:database_engine",
+      "pricing.model:open_source_free",
+      "spec.data_model:columnar_relational_olap"
+    ],
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mariadb",
+    "suggested_level": "low",
+    "signals": [
+      "kind:database_engine",
+      "pricing.model:open_source_free",
+      "spec.data_model:relational"
+    ],
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:mysql",
+    "suggested_level": "low",
+    "signals": ["kind:database_engine", "tag:open-source", "spec.data_model:relational"],
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:openai-api",
+    "suggested_level": "high",
+    "signals": ["kind:cloud_service", "pricing.model:usage_based"],
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:pgvector",
+    "suggested_level": "low",
+    "signals": [
+      "kind:database_engine",
+      "pricing.model:open_source_free",
+      "spec.data_model:relational_plus_vector_extension"
+    ],
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:postgresql",
+    "suggested_level": "low",
+    "signals": [
+      "kind:database_engine",
+      "pricing.model:open_source_free",
+      "spec.data_model:relational"
+    ],
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:sqlite",
+    "suggested_level": "low",
+    "signals": [
+      "kind:database_engine",
+      "pricing.model:open_source_free",
+      "spec.data_model:relational"
+    ],
+    "checked_at": "2026-12-11"
+  },
+  {
+    "resource_id": "tech:tidb",
+    "suggested_level": "low",
+    "signals": [
+      "kind:database_engine",
+      "tag:open-source",
+      "spec.data_model:distributed_relational_newsql"
+    ],
+    "checked_at": "2026-12-11"
+  }
+]

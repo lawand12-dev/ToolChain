@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vitepress"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "VitePress"
 aliases: ["vitepress"]
@@ -93,7 +93,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 4.6
   permissions_required: ["static_build_pipeline"]
   trust_notes: "Markdown pages may execute Vue components at build time; pin vitepress versions and review custom Vite plugins in config."
 evidence:

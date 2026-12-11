@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:kubernetes-examples"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Kubernetes Examples"
 aliases: ["k8s-examples", "kubernetes/examples"]
@@ -84,7 +84,7 @@ relationships:
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 5.2
   permissions_required: ["kubernetes_cluster_access"]
   trust_notes: "Example manifests often run privileged or unauthenticated workloads; never apply them verbatim to shared/production clusters without hardening."
 evidence:

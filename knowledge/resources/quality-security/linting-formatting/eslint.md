@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eslint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "ESLint"
 aliases: ["ESLint linter", "eslint"]
@@ -100,7 +100,7 @@ relationships:
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
-  openssf_scorecard: null
+  openssf_scorecard: 6.6
   permissions_required: ["filesystem_read", "filesystem_write"]
   trust_notes: "ESLint loads config and plugins as Node code; pin eslint and plugin versions in the lockfile and review config changes like code, since a rogue plugin runs in CI."
 evidence:

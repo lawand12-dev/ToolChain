@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:openbao
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: OpenBao
 aliases:
@@ -119,7 +119,7 @@ relationships:
 security:
   execution_model: network_service
   osv_ecosystem: null
-  openssf_scorecard: null
+  openssf_scorecard: 8.6
   permissions_required:
   - network_listener
   - filesystem_read_write
