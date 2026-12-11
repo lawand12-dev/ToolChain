@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T19:20:45.000Z",
+  "generated_at": "2026-12-11T19:27:18.000Z",
   "schema_version": "2.0.0",
-  "total_resources": 1980,
+  "total_resources": 2002,
   "items": [
     {
       "id": "mcp:airtable-mcp",
@@ -3605,6 +3605,25 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "resource:wikitext",
+      "name": "WikiText",
+      "kind": "engineering_resource",
+      "primary_category": "engineering-resources",
+      "subcategory": "curated-datasets-benchmarks",
+      "path": "knowledge/resources/engineering-resources/curated-datasets-benchmarks/wikitext.md",
+      "tags": [
+        "benchmark",
+        "evaluation",
+        "llm"
+      ],
+      "summary": "Language-modeling benchmark dataset of over 100 million tokens from verified Good/Featured Wikipedia articles in WikiText-2 and WikiText-103 variants (raw and tokenized), used for perplexity and long-context evaluation.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "resource:windsurf-rules",
       "name": "Windsurf Rules",
       "kind": "engineering_resource",
@@ -5274,6 +5293,27 @@
       "summary": "Managed cloud platform from Anyscale for running Ray workloads (training, inference, data processing) at distributed scale.",
       "latest_stable": null,
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:apache-http",
+      "name": "Apache HTTP Server",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "networking-edge",
+      "path": "knowledge/resources/infrastructure-ops/networking-edge/apache-http.md",
+      "tags": [
+        "open-source",
+        "reverse-proxy",
+        "self-hosted",
+        "performance",
+        "security"
+      ],
+      "summary": "Apache-2.0 HTTP server daemon that serves static content and proxies or hosts dynamic applications behind a modular configuration and .htaccess-capable deployment model.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -7381,6 +7421,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:berkeley-db",
+      "name": "Berkeley DB",
+      "kind": "database_engine",
+      "primary_category": "data-systems",
+      "subcategory": "nosql-databases",
+      "path": "knowledge/resources/data-systems/nosql-databases/berkeley-db.md",
+      "tags": [
+        "nosql",
+        "embedded",
+        "acid",
+        "self-hosted"
+      ],
+      "summary": "Embeddable key-value database library (Oracle Berkeley DB) providing BTree, Hash, Queue, and Recno access methods with cursors, secondary indexes, locking, transactions, and replication in-process.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "maintenance",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:better-auth",
       "name": "Better Auth",
       "kind": "library",
@@ -9459,6 +9519,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:civetweb",
+      "name": "CivetWeb",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/civetweb.md",
+      "tags": [
+        "embedded",
+        "open-source",
+        "systems-programming",
+        "cross-platform"
+      ],
+      "summary": "Embeddable C/C++ web server library for adding HTTP serving in-process to native applications, with optional CGI, SSL, and Lua support and no separate server daemon to operate.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:clang",
       "name": "Clang",
       "kind": "runtime_toolchain",
@@ -11436,6 +11516,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:curl",
+      "name": "curl",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/curl.md",
+      "tags": [
+        "open-source",
+        "terminal",
+        "cli-first",
+        "api-client",
+        "local-first"
+      ],
+      "summary": "curl command-line URL transfer tool for HTTP and other protocols, used to probe APIs, download files, and script web requests from shell pipelines.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:cursor",
       "name": "Cursor",
       "kind": "developer_tool",
@@ -12738,6 +12839,28 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:docker-compose",
+      "name": "Docker Compose",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "containers-orchestration",
+      "path": "knowledge/resources/infrastructure-ops/containers-orchestration/docker-compose.md",
+      "tags": [
+        "open-source",
+        "containers",
+        "cli-first",
+        "yaml",
+        "local-first",
+        "ci-cd"
+      ],
+      "summary": "Apache-2.0 Compose plugin defining multi-container Docker applications in compose.yaml and managing their lifecycle with docker compose up/down/logs.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -14812,6 +14935,27 @@
       "summary": "FeathersJS is a realtime TypeScript/Node.js application framework for building REST and Socket.io services with hooks, channels, and pluggable database adapters.",
       "latest_stable": null,
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:ffmpeg",
+      "name": "FFmpeg",
+      "kind": "developer_tool",
+      "primary_category": "ai-ml",
+      "subcategory": "multimodal-generation",
+      "path": "knowledge/resources/ai-ml/multimodal-generation/ffmpeg.md",
+      "tags": [
+        "open-source",
+        "cli-first",
+        "terminal",
+        "cross-platform",
+        "local-first"
+      ],
+      "summary": "FFmpeg multimedia framework and CLI for decoding, transcoding, filtering, and streaming audio/video; placed in multimodal-generation by media theme.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -19193,6 +19337,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:imagemagick",
+      "name": "ImageMagick",
+      "kind": "developer_tool",
+      "primary_category": "ai-ml",
+      "subcategory": "computer-vision",
+      "path": "knowledge/resources/ai-ml/computer-vision/imagemagick.md",
+      "tags": [
+        "open-source",
+        "cli-first",
+        "terminal",
+        "cross-platform",
+        "local-first"
+      ],
+      "summary": "ImageMagick suite of command-line image tools (magick/convert/identify) for creating, converting, compositing, and inspecting raster and vector images.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:imgui",
       "name": "Dear ImGui",
       "kind": "library",
@@ -19336,6 +19501,25 @@
         "nosql"
       ],
       "summary": "Time-series database for metrics, events, and IoT telemetry, storing timestamped data with query support for analytical access patterns.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:informix",
+      "name": "IBM Informix",
+      "kind": "database_engine",
+      "primary_category": "data-systems",
+      "subcategory": "relational-databases",
+      "path": "knowledge/resources/data-systems/relational-databases/informix.md",
+      "tags": [
+        "sql",
+        "acid",
+        "self-hosted"
+      ],
+      "summary": "IBM proprietary relational database engine for long-lived OLTP estates needing ACID SQL, mature administration tooling, and supported releases for existing Informix applications.",
       "latest_stable": null,
       "license_spdx": null,
       "software_status": "active",
@@ -19917,6 +20101,28 @@
       "summary": "AndroidX declarative UI toolkit for native Android apps, building interfaces from Kotlin composable functions with state, theming, and previews.",
       "latest_stable": null,
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:jetty",
+      "name": "Eclipse Jetty",
+      "kind": "developer_tool",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/jetty.md",
+      "tags": [
+        "open-source",
+        "java",
+        "http-framework",
+        "self-hosted",
+        "runtime",
+        "performance"
+      ],
+      "summary": "Dual-licensed Eclipse Jetty web server and servlet container daemon for embedding scalable HTTP, WebSocket, and servlet handling directly in JVM applications.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0 OR EPL-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -21146,6 +21352,28 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:kubectl",
+      "name": "kubectl",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "containers-orchestration",
+      "path": "knowledge/resources/infrastructure-ops/containers-orchestration/kubectl.md",
+      "tags": [
+        "open-source",
+        "kubernetes",
+        "containers",
+        "cli-first",
+        "ci-cd",
+        "yaml"
+      ],
+      "summary": "Apache-2.0 official Kubernetes command-line client for applying manifests, inspecting workloads, exec-ing into pods, and streaming logs from a terminal.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:kubeflow",
       "name": "Kubeflow",
       "kind": "cloud_service",
@@ -21904,6 +22132,26 @@
       "summary": "Apache-2.0 PyTorch framework structuring training, validation, and hardware scaling with minimal boilerplate and built-in logging.",
       "latest_stable": null,
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:lighttpd",
+      "name": "lighttpd",
+      "kind": "developer_tool",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "networking-edge",
+      "path": "knowledge/resources/infrastructure-ops/networking-edge/lighttpd.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "performance",
+        "reverse-proxy"
+      ],
+      "summary": "Lightweight BSD-licensed web server daemon optimised for high-performance environments, serving static content and FastCGI/CGI backends with auth, compression, and URL rewriting at low memory and CPU cost.",
+      "latest_stable": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -24499,6 +24747,26 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:mongoose-c",
+      "name": "Mongoose (C embedded web server)",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/mongoose-c.md",
+      "tags": [
+        "embedded",
+        "systems-programming",
+        "cross-platform",
+        "http-framework"
+      ],
+      "summary": "C/C++ embedded networking library (mongoose.c/mongoose.h) providing an in-process HTTP/WebSocket server and client, TLS, MQTT, and TCP/IP for devices — distinct from the JavaScript Mongoose MongoDB ODM.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:mono",
       "name": "Mono",
       "kind": "runtime_toolchain",
@@ -27080,6 +27348,48 @@
         "cli-first"
       ],
       "summary": "OpenSSF Scorecard analyses open-source repositories against security best-practice checks (branch protection, pinned deps, code review, fuzzing, and more) and emits scores for CI and public dashboards.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:openssh",
+      "name": "OpenSSH",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/openssh.md",
+      "tags": [
+        "open-source",
+        "terminal",
+        "cli-first",
+        "security",
+        "local-first"
+      ],
+      "summary": "OpenSSH secure remote login and file transfer suite providing the ssh, scp, sftp, and sshd programs for encrypted administration of Unix-like systems.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:openssl",
+      "name": "OpenSSL",
+      "kind": "library",
+      "primary_category": "quality-security",
+      "subcategory": "appsec-scanning",
+      "path": "knowledge/resources/quality-security/appsec-scanning/openssl.md",
+      "tags": [
+        "open-source",
+        "security",
+        "secrets",
+        "cli-first",
+        "cross-platform"
+      ],
+      "summary": "OpenSSL 3.x cryptography library and openssl CLI providing TLS, X.509 certificates, hashing, and signing primitives for applications and operators.",
       "latest_stable": null,
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -30208,6 +30518,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:putty",
+      "name": "PuTTY",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/putty.md",
+      "tags": [
+        "open-source",
+        "terminal",
+        "desktop",
+        "security",
+        "local-first"
+      ],
+      "summary": "Free SSH and Telnet client for Windows and Unix with an xterm terminal emulator, serial console support, and bundled Plink, PSCP, PSFTP, Pageant, and PuTTYgen tools.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:py-spy",
       "name": "py-spy",
       "kind": "developer_tool",
@@ -32260,6 +32591,27 @@
       "summary": "Posit's integrated development environment for R and Python data work, combining editing, execution panes, plots, and publishing tools for Shiny and Quarto.",
       "latest_stable": null,
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:rsync",
+      "name": "rsync",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/rsync.md",
+      "tags": [
+        "open-source",
+        "terminal",
+        "cli-first",
+        "local-first",
+        "gpl"
+      ],
+      "summary": "rsync fast incremental file synchronisation tool that copies and updates files locally and over SSH or rsync daemon with delta transfer and resume support.",
+      "latest_stable": null,
+      "license_spdx": "GPL-3.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -37875,6 +38227,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:tomcat",
+      "name": "Apache Tomcat",
+      "kind": "developer_tool",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/tomcat.md",
+      "tags": [
+        "open-source",
+        "java",
+        "http-framework",
+        "self-hosted",
+        "runtime"
+      ],
+      "summary": "Apache-2.0 Jakarta servlet container and web server daemon that runs WAR-deployed Java web applications, JSP, and WebSocket endpoints on the JVM.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:torchaudio",
       "name": "torchaudio",
       "kind": "library",
@@ -38728,6 +39101,28 @@
       "summary": "JavaScript utility library providing functional helpers for collections, objects, functions, and chaining, based on a small Underscore wrapper API.",
       "latest_stable": null,
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:undertow",
+      "name": "Undertow",
+      "kind": "developer_tool",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/undertow.md",
+      "tags": [
+        "open-source",
+        "java",
+        "http-framework",
+        "self-hosted",
+        "runtime",
+        "performance"
+      ],
+      "summary": "Apache-2.0 modular non-blocking HTTP server and servlet container for the JVM, composed from handler chains and best known as the web server inside WildFly.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -40383,6 +40778,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:wget",
+      "name": "Wget",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/wget.md",
+      "tags": [
+        "open-source",
+        "terminal",
+        "cli-first",
+        "local-first",
+        "gpl"
+      ],
+      "summary": "GNU Wget non-interactive network retriever for downloading web content, mirroring sites, and resuming interrupted transfers with recursive retrieval support.",
+      "latest_stable": null,
+      "license_spdx": "GPL-3.0-or-later",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:whatweb",
       "name": "WhatWeb",
       "kind": "developer_tool",
@@ -40507,6 +40923,27 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:wildfly",
+      "name": "WildFly",
+      "kind": "developer_tool",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/wildfly.md",
+      "tags": [
+        "open-source",
+        "java",
+        "http-framework",
+        "self-hosted",
+        "runtime"
+      ],
+      "summary": "Jakarta EE application server daemon for the JVM, built on a modular service container and serving web applications through its Undertow web subsystem.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
       "id": "tech:windbg",
       "name": "WinDbg",
       "kind": "developer_tool",
@@ -40562,6 +40999,27 @@
       "summary": "Microsoft Windows package manager installing applications from winget repositories through YAML manifests and a simple CLI.",
       "latest_stable": null,
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:winscp",
+      "name": "WinSCP",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/winscp.md",
+      "tags": [
+        "open-source",
+        "gpl",
+        "desktop",
+        "security",
+        "local-first"
+      ],
+      "summary": "Free SFTP, SCP, and FTP client for Windows with a graphical file-manager interface, integrated text editor, directory synchronization, and scripting and task automation for secure file transfers.",
+      "latest_stable": null,
+      "license_spdx": "GPL-3.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"

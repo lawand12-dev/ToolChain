@@ -1595,6 +1595,157 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "flagship-developer-tools",
+    "title": "Flagship Developer Tools",
+    "collection_type": "use_case",
+    "summary": "The durable Unix-era toolchain every engineer reaches for: Docker Compose, kubectl, curl, Wget, OpenSSH, rsync, OpenSSL, FFmpeg, and ImageMagick.",
+    "problem_statement": "Modern stacks reinvent what curl, ssh, rsync, openssl, and ffmpeg already do reliably; knowing the flagship tools — and their modern flags — prevents bespoke reinvention.",
+    "architecture_notes": "Compose defines local multi-service stacks; kubectl operates clusters; curl/wget fetch and probe; OpenSSH moves files and tunnels; rsync synchronizes trees efficiently; OpenSSL underpins TLS debugging; FFmpeg and ImageMagick process media in pipelines.",
+    "setup_order": [
+      "Standardize local stacks in Compose files committed to the repo.",
+      "Script probes and fetches with curl (JSON output, fail flags) instead of ad-hoc clients.",
+      "Use rsync/OpenSSH for artifact and tree movement; pin host keys via SSH config.",
+      "Keep OpenSSL/ffmpeg/imagemagick tasks in CI images with pinned versions."
+    ],
+    "tradeoffs": [
+      "Flagship tools reward mastery but hide options behind man pages; wrap common flows in documented scripts.",
+      "Compose mirrors production topology imperfectly; validate against real orchestrators before release."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:docker-compose",
+        "role": "Multi-service local container composition."
+      },
+      {
+        "id": "tech:kubectl",
+        "role": "Kubernetes command-line operations."
+      },
+      {
+        "id": "tech:curl",
+        "role": "HTTP transfer and API probing from the terminal."
+      },
+      {
+        "id": "tech:wget",
+        "role": "Non-interactive recursive downloading."
+      },
+      {
+        "id": "tech:openssh",
+        "role": "Secure shell, tunneling, and file transfer."
+      },
+      {
+        "id": "tech:rsync",
+        "role": "Efficient incremental tree synchronization."
+      },
+      {
+        "id": "tech:openssl",
+        "role": "TLS certificates, keys, and cryptographic operations."
+      },
+      {
+        "id": "tech:ffmpeg",
+        "role": "Media conversion and stream processing."
+      },
+      {
+        "id": "tech:imagemagick",
+        "role": "Image manipulation scripting."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:docker-compose",
+        "role": "Multi-service local container composition.",
+        "name": "Docker Compose",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 Compose plugin defining multi-container Docker applications in compose.yaml and managing their lifecycle with docker compose up/down/logs.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/docker-compose.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kubectl",
+        "role": "Kubernetes command-line operations.",
+        "name": "kubectl",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 official Kubernetes command-line client for applying manifests, inspecting workloads, exec-ing into pods, and streaming logs from a terminal.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/kubectl.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:curl",
+        "role": "HTTP transfer and API probing from the terminal.",
+        "name": "curl",
+        "kind": "developer_tool",
+        "summary": "curl command-line URL transfer tool for HTTP and other protocols, used to probe APIs, download files, and script web requests from shell pipelines.",
+        "path": "knowledge/resources/developer-tools/terminal-shells/curl.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:wget",
+        "role": "Non-interactive recursive downloading.",
+        "name": "Wget",
+        "kind": "developer_tool",
+        "summary": "GNU Wget non-interactive network retriever for downloading web content, mirroring sites, and resuming interrupted transfers with recursive retrieval support.",
+        "path": "knowledge/resources/developer-tools/terminal-shells/wget.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openssh",
+        "role": "Secure shell, tunneling, and file transfer.",
+        "name": "OpenSSH",
+        "kind": "developer_tool",
+        "summary": "OpenSSH secure remote login and file transfer suite providing the ssh, scp, sftp, and sshd programs for encrypted administration of Unix-like systems.",
+        "path": "knowledge/resources/developer-tools/terminal-shells/openssh.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:rsync",
+        "role": "Efficient incremental tree synchronization.",
+        "name": "rsync",
+        "kind": "developer_tool",
+        "summary": "rsync fast incremental file synchronisation tool that copies and updates files locally and over SSH or rsync daemon with delta transfer and resume support.",
+        "path": "knowledge/resources/developer-tools/terminal-shells/rsync.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openssl",
+        "role": "TLS certificates, keys, and cryptographic operations.",
+        "name": "OpenSSL",
+        "kind": "library",
+        "summary": "OpenSSL 3.x cryptography library and openssl CLI providing TLS, X.509 certificates, hashing, and signing primitives for applications and operators.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/openssl.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ffmpeg",
+        "role": "Media conversion and stream processing.",
+        "name": "FFmpeg",
+        "kind": "developer_tool",
+        "summary": "FFmpeg multimedia framework and CLI for decoding, transcoding, filtering, and streaming audio/video; placed in multimodal-generation by media theme.",
+        "path": "knowledge/resources/ai-ml/multimodal-generation/ffmpeg.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:imagemagick",
+        "role": "Image manipulation scripting.",
+        "name": "ImageMagick",
+        "kind": "developer_tool",
+        "summary": "ImageMagick suite of command-line image tools (magick/convert/identify) for creating, converting, compositing, and inspecting raster and vector images.",
+        "path": "knowledge/resources/ai-ml/computer-vision/imagemagick.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "frontend-visualization-and-editors",
     "title": "Frontend Visualization and Editors Kit",
     "collection_type": "use_case",

@@ -6210,6 +6210,29 @@
     "outgoing": [],
     "incoming": []
   },
+  "resource:wikitext": {
+    "outgoing": [
+      {
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PyTorch language-model training/evaluation consumes the WikiText text splits with your own tokenizer and perplexity harness.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:huggingface",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Hugging Face hosts Salesforce/wikitext with dataset-card splits/variants loadable via the datasets library.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "resource:windsurf-rules": {
     "outgoing": [
       {
@@ -9135,6 +9158,29 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:apache-http": {
+    "outgoing": [
+      {
+        "target_id": "tech:nginx",
+        "relation": "alternative_to",
+        "conditions": "Both are general HTTP servers and reverse proxies; httpd leans on Apache modules/.htaccess hosting while nginx leans on event-driven proxying and simpler static serving.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:caddy",
+        "relation": "alternative_to",
+        "conditions": "Both front web backends over HTTPS; httpd is the mature module-hosting server while Caddy centres automatic HTTPS and a concise Caddyfile/JSON admin model.",
+        "status": "conditional",
+        "evidence_ids": [
           "ev-002"
         ]
       }
@@ -13321,6 +13367,38 @@
       }
     ]
   },
+  "tech:berkeley-db": {
+    "outgoing": [
+      {
+        "target_id": "tech:rocksdb",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both embed key-value storage in-process; RocksDB is an actively developed LSM engine while Berkeley DB offers BTree/Hash/Queue/Recno access methods.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:lmdb",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both embed key-value storage in-process; LMDB uses memory-mapped B-tree pages while Berkeley DB uses file-based access methods with locking/transactions.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:sqlite",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both embed storage in applications; SQLite provides a relational SQL database file while Berkeley DB provides key-value access methods.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:better-auth": {
     "outgoing": [
       {
@@ -15419,6 +15497,16 @@
         ]
       },
       {
+        "source_id": "tech:civetweb",
+        "target_id": "tech:c",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "CivetWeb is a C/C++ library compiled into the host application.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:clang",
         "target_id": "tech:c",
         "relation": "works_with",
@@ -15508,6 +15596,16 @@
         "target_version_range": null,
         "conditions": "Guile embeds in C programs and C code can call into Guile facilities through its API.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mongoose-c",
+        "target_id": "tech:c",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Mongoose is a C/C++ library compiled into the host application with a C toolchain.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -15649,6 +15747,16 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:apache-http",
+        "target_id": "tech:caddy",
+        "relation": "alternative_to",
+        "conditions": "Both front web backends over HTTPS; httpd is the mature module-hosting server while Caddy centres automatic HTTPS and a concise Caddyfile/JSON admin model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:cloudflared",
         "target_id": "tech:caddy",
@@ -17432,6 +17540,38 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both scale relational SQL horizontally; Citus distributes PostgreSQL tables while Vitess shards MySQL transparently.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:civetweb": {
+    "outgoing": [
+      {
+        "target_id": "tech:c",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "CivetWeb is a C/C++ library compiled into the host application.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:cpp",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "The repository presents CivetWeb as a C (C/C++) embeddable web server.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:nginx",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "nginx is a standalone server daemon; CivetWeb embeds HTTP serving inside a native application instead.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -21257,6 +21397,16 @@
         ]
       },
       {
+        "source_id": "tech:civetweb",
+        "target_id": "tech:cpp",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "The repository presents CivetWeb as a C (C/C++) embeddable web server.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:gcc",
         "target_id": "tech:cpp",
         "relation": "works_with",
@@ -21284,6 +21434,16 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "Dear ImGui is a C++ library vendored into the host application.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mongoose-c",
+        "target_id": "tech:cpp",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Official site presents Mongoose as a library for C and C++ applications.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -21870,6 +22030,22 @@
         "target_version_range": null,
         "conditions": "CUE definitions can emit JSON configuration consumed by Terraform and other IaC tools as their input/config layer.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:curl": {
+    "outgoing": [
+      {
+        "target_id": "tech:jq",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl fetches JSON APIs and jq reshapes the responses inside shell pipelines.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -24909,6 +25085,18 @@
         ]
       },
       {
+        "source_id": "tech:docker-compose",
+        "target_id": "tech:docker",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compose drives the Docker Engine API to build and run the containers it declares.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:dokku",
         "target_id": "tech:docker",
         "relation": "requires",
@@ -25736,6 +25924,33 @@
         ]
       }
     ]
+  },
+  "tech:docker-compose": {
+    "outgoing": [
+      {
+        "target_id": "tech:docker",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compose drives the Docker Engine API to build and run the containers it declares.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Single-host Compose stacks versus clustered Kubernetes deployments, chosen by scale and HA needs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:docling": {
     "outgoing": [
@@ -30668,6 +30883,22 @@
     ],
     "incoming": []
   },
+  "tech:ffmpeg": {
+    "outgoing": [
+      {
+        "target_id": "tech:opencv",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenCV video capture/decode commonly delegates to FFmpeg backends for container and codec support.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:ffuf": {
     "outgoing": [
       {
@@ -34127,6 +34358,18 @@
         "relation": "works_with",
         "conditions": "onefetch reads a local Git repository's history, working tree status, and files to compose its report; Git is the required substrate.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:openssh",
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Git remotes commonly authenticate and transport over SSH using OpenSSH keys and config.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -40106,6 +40349,16 @@
     ],
     "incoming": [
       {
+        "source_id": "resource:wikitext",
+        "target_id": "tech:huggingface",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Hugging Face hosts Salesforce/wikitext with dataset-card splits/variants loadable via the datasets library.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:gradio",
         "target_id": "tech:huggingface",
         "relation": "works_with",
@@ -40606,6 +40859,22 @@
     ],
     "incoming": []
   },
+  "tech:imagemagick": {
+    "outgoing": [
+      {
+        "target_id": "tech:opencv",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Shell image conversion/inspection versus OpenCV programmatic image IO and classical CV algorithms.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:imgui": {
     "outgoing": [
       {
@@ -40828,6 +41097,31 @@
         "status": "conditional",
         "conditions": "Both store time-series and analytical data; InfluxDB is purpose-built for metrics ingestion while ClickHouse is general columnar OLAP.",
         "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:informix": {
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "alternative_to",
+        "conditions": "Both are ACID relational SQL engines; Informix is IBM proprietary software for existing estates while PostgreSQL is the open-source engine commonly chosen for migrations.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mssql",
+        "relation": "alternative_to",
+        "conditions": "Both are proprietary enterprise relational SQL engines; Informix centres continuity of Informix estates while SQL Server centres the Microsoft/T-SQL platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
           "ev-002"
         ]
       }
@@ -41706,6 +42000,16 @@
         ]
       },
       {
+        "source_id": "tech:jetty",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "conditions": "Jetty is a JVM web server and servlet container; applications using it run on a supported JDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:jvm",
         "target_id": "tech:java",
         "relation": "works_with",
@@ -41860,6 +42164,26 @@
         ]
       },
       {
+        "source_id": "tech:tomcat",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "conditions": "Tomcat is a JVM servlet container; applications and Tomcat itself run on a supported JDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:undertow",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "conditions": "Undertow is a JVM HTTP server/servlet container; applications using it run on a supported JDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:vaadin",
         "target_id": "tech:java",
         "relation": "works_with",
@@ -41875,6 +42199,16 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "Vert.x applications are JVM applications using Vert.x libraries.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:wildfly",
+        "target_id": "tech:java",
+        "relation": "requires",
+        "conditions": "WildFly is a JVM Jakarta EE application server; deployments and applications run on a supported JDK.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -42227,6 +42561,29 @@
     ],
     "incoming": []
   },
+  "tech:jetty": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "conditions": "Jetty is a JVM web server and servlet container; applications using it run on a supported JDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "conditions": "Spring Boot can embed Jetty instead of its default server; the same application-server choice also ships as a standalone Jetty distribution.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:joi": {
     "outgoing": [
       {
@@ -42417,7 +42774,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:curl",
+        "target_id": "tech:jq",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "curl fetches JSON APIs and jq reshapes the responses inside shell pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:jruby": {
     "outgoing": [
@@ -44734,6 +45104,33 @@
       }
     ]
   },
+  "tech:kubectl": {
+    "outgoing": [
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "kubectl is the official CLI client for the Kubernetes API server reached via kubeconfig.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:lens",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Terminal kubectl workflows versus the Lens graphical Kubernetes IDE over the same kubeconfigs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:kubeflow": {
     "outgoing": [
       {
@@ -45213,6 +45610,18 @@
         ]
       },
       {
+        "source_id": "tech:docker-compose",
+        "target_id": "tech:kubernetes",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Single-host Compose stacks versus clustered Kubernetes deployments, chosen by scale and HA needs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:drone",
         "target_id": "tech:kubernetes",
         "relation": "works_with",
@@ -45568,6 +45977,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:kubectl",
+        "target_id": "tech:kubernetes",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "kubectl is the official CLI client for the Kubernetes API server reached via kubeconfig.",
+        "status": "verified",
+        "evidence_ids": [
           "ev-002"
         ]
       },
@@ -47471,6 +47892,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:kubectl",
+        "target_id": "tech:lens",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Terminal kubectl workflows versus the Lens graphical Kubernetes IDE over the same kubeconfigs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -47846,6 +48279,29 @@
         "target_version_range": null,
         "conditions": "Lightning loggers can stream metrics to MLflow tracking for experiment comparison.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:lighttpd": {
+    "outgoing": [
+      {
+        "target_id": "tech:nginx",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are self-hosted web servers/reverse proxies; lighttpd favours a small-footprint daemon while nginx covers broader gateway and ecosystem roles.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:varnish",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Varnish is a dedicated HTTP cache in front of origins; lighttpd is a general web server that can serve and proxy content directly.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -49057,6 +49513,16 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:berkeley-db",
+        "target_id": "tech:lmdb",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both embed key-value storage in-process; LMDB uses memory-mapped B-tree pages while Berkeley DB uses file-based access methods with locking/transactions.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:leveldb",
         "target_id": "tech:lmdb",
@@ -52989,6 +53455,29 @@
     ],
     "incoming": []
   },
+  "tech:mongoose-c": {
+    "outgoing": [
+      {
+        "target_id": "tech:c",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Mongoose is a C/C++ library compiled into the host application with a C toolchain.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:cpp",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Official site presents Mongoose as a library for C and C++ applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:mono": {
     "outgoing": [
       {
@@ -53330,7 +53819,19 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:informix",
+        "target_id": "tech:mssql",
+        "relation": "alternative_to",
+        "conditions": "Both are proprietary enterprise relational SQL engines; Informix centres continuity of Informix estates while SQL Server centres the Microsoft/T-SQL platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:mstest": {
     "outgoing": [
@@ -55628,6 +56129,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:apache-http",
+        "target_id": "tech:nginx",
+        "relation": "alternative_to",
+        "conditions": "Both are general HTTP servers and reverse proxies; httpd leans on Apache modules/.htaccess hosting while nginx leans on event-driven proxying and simpler static serving.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:apisix",
         "target_id": "tech:nginx",
         "relation": "works_with",
@@ -55635,6 +56146,16 @@
         "target_version_range": null,
         "conditions": "APISIX runs on NGINX/OpenResty internally; its data plane inherits NGINX request handling and balancer behaviour.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:civetweb",
+        "target_id": "tech:nginx",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "nginx is a standalone server daemon; CivetWeb embeds HTTP serving inside a native application instead.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -55676,6 +56197,16 @@
         ]
       },
       {
+        "source_id": "tech:lighttpd",
+        "target_id": "tech:nginx",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are self-hosted web servers/reverse proxies; lighttpd favours a small-footprint daemon while nginx covers broader gateway and ecosystem roles.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:lua",
         "target_id": "tech:nginx",
         "relation": "works_with",
@@ -55683,6 +56214,18 @@
         "target_version_range": null,
         "conditions": "Nginx embeds Lua via OpenResty/lua-nginx-module to run request-phase scripts inside the web server.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:openssl",
+        "target_id": "tech:nginx",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "nginx terminates TLS using OpenSSL (or a compatible fork) for certificate and cipher handling.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -59651,6 +60194,18 @@
         ]
       },
       {
+        "source_id": "tech:ffmpeg",
+        "target_id": "tech:opencv",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenCV video capture/decode commonly delegates to FFmpeg backends for container and codec support.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:fiftyone",
         "target_id": "tech:opencv",
         "relation": "works_with",
@@ -59660,6 +60215,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:imagemagick",
+        "target_id": "tech:opencv",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Shell image conversion/inspection versus OpenCV programmatic image IO and classical CV algorithms.",
+        "status": "conditional",
+        "evidence_ids": [
           "ev-002"
         ]
       },
@@ -60291,6 +60858,38 @@
   },
   "tech:openssf-scorecard": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:openssh": {
+    "outgoing": [
+      {
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Git remotes commonly authenticate and transport over SSH using OpenSSH keys and config.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:openssl": {
+    "outgoing": [
+      {
+        "target_id": "tech:nginx",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "nginx terminates TLS using OpenSSL (or a compatible fork) for certificate and cipher handling.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:openstack": {
@@ -65861,6 +66460,17 @@
         ]
       },
       {
+        "source_id": "tech:informix",
+        "target_id": "tech:postgresql",
+        "relation": "alternative_to",
+        "conditions": "Both are ACID relational SQL engines; Informix is IBM proprietary software for existing estates while PostgreSQL is the open-source engine commonly chosen for migrations.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:jooq",
         "target_id": "tech:postgresql",
         "relation": "works_with",
@@ -68348,6 +68958,10 @@
       }
     ]
   },
+  "tech:putty": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:py-spy": {
     "outgoing": [
       {
@@ -70520,6 +71134,16 @@
         ]
       },
       {
+        "source_id": "resource:wikitext",
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "PyTorch language-model training/evaluation consumes the WikiText text splits with your own tokenizer and perplexity harness.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "resource:wmt",
         "target_id": "tech:pytorch",
         "relation": "works_with",
@@ -71343,6 +71967,16 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Quarkus is a framework built for cloud-native Java using Vert.x under the hood; Vert.x alone is the lower-level toolkit.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:wildfly",
+        "target_id": "tech:quarkus",
+        "relation": "alternative_to",
+        "conditions": "Both target Jakarta/JVM workloads from the same ecosystem lineage; WildFly is a full application server for WAR/Jakarta EE deployments while Quarkus builds container-native applications.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -75511,6 +76145,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:berkeley-db",
+        "target_id": "tech:rocksdb",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both embed key-value storage in-process; RocksDB is an actively developed LSM engine while Berkeley DB offers BTree/Hash/Queue/Recno access methods.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:leveldb",
         "target_id": "tech:rocksdb",
         "relation": "alternative_to",
@@ -75830,6 +76474,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:rsync": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:rt-thread": {
@@ -81773,6 +82421,16 @@
         ]
       },
       {
+        "source_id": "tech:jetty",
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "conditions": "Spring Boot can embed Jetty instead of its default server; the same application-server choice also ships as a standalone Jetty distribution.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:micronaut",
         "target_id": "tech:spring-boot",
         "relation": "alternative_to",
@@ -81818,6 +82476,26 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Spring Boot is the actively developed modern Java web framework; Struts is a maintenance-mode legacy MVC framework.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tomcat",
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "conditions": "Spring Boot commonly embeds Tomcat as its default web server; the same servlet application can also deploy to standalone Tomcat as a WAR.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:undertow",
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "conditions": "Spring Boot can embed Undertow as its web server instead of the default; standalone Undertow remains a handler-level server library.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -82167,6 +82845,16 @@
         "relation": "works_with",
         "conditions": "Beekeeper Studio opens SQLite databases for local table browsing and SQL queries.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:berkeley-db",
+        "target_id": "tech:sqlite",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both embed storage in applications; SQLite provides a relational SQL database file while Berkeley DB provides key-value access methods.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -88201,6 +88889,29 @@
       }
     ]
   },
+  "tech:tomcat": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "conditions": "Tomcat is a JVM servlet container; applications and Tomcat itself run on a supported JDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "conditions": "Spring Boot commonly embeds Tomcat as its default web server; the same servlet application can also deploy to standalone Tomcat as a WAR.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:torchaudio": {
     "outgoing": [
       {
@@ -91523,6 +92234,29 @@
     ],
     "incoming": []
   },
+  "tech:undertow": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "conditions": "Undertow is a JVM HTTP server/servlet container; applications using it run on a supported JDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:spring-boot",
+        "relation": "works_with",
+        "conditions": "Spring Boot can embed Undertow as its web server instead of the default; standalone Undertow remains a handler-level server library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:undici": {
     "outgoing": [
       {
@@ -92483,7 +93217,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:lighttpd",
+        "target_id": "tech:varnish",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Varnish is a dedicated HTTP cache in front of origins; lighttpd is a general web server that can serve and proxy content directly.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:vcpkg": {
     "outgoing": [
@@ -96268,6 +97013,10 @@
       }
     ]
   },
+  "tech:wget": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:whatweb": {
     "outgoing": [
       {
@@ -96600,6 +97349,29 @@
       }
     ]
   },
+  "tech:wildfly": {
+    "outgoing": [
+      {
+        "target_id": "tech:java",
+        "relation": "requires",
+        "conditions": "WildFly is a JVM Jakarta EE application server; deployments and applications run on a supported JDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:quarkus",
+        "relation": "alternative_to",
+        "conditions": "Both target Jakarta/JVM workloads from the same ecosystem lineage; WildFly is a full application server for WAR/Jakarta EE deployments while Quarkus builds container-native applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:windbg": {
     "outgoing": [
       {
@@ -96671,6 +97443,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:winscp": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:winston": {

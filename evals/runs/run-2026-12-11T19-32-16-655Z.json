@@ -1,12 +1,12 @@
 {
   "summary": {
-    "run_id": "run-2026-12-11T19-27-08-018Z",
-    "queries": 184,
-    "with_expectations": 184,
+    "run_id": "run-2026-12-11T19-32-16-655Z",
+    "queries": 190,
+    "with_expectations": 190,
     "judged": 3,
-    "recall_at_5": 0.962,
-    "mrr": 0.875,
-    "tokens_per_query_avg": 1183,
+    "recall_at_5": 0.963,
+    "mrr": 0.879,
+    "tokens_per_query_avg": 1178,
     "tokens_per_query_p95": 1846,
     "note": "Honest baseline. Not a claim of improvement. expected_tools may reference records not in this small catalog."
   },
@@ -622,7 +622,7 @@
         "tech:clickhouse"
       ],
       "rank": 5,
-      "tokens_est": 1532,
+      "tokens_est": 1533,
       "unknowns_exposed": true,
       "judgment": null
     },
@@ -2024,8 +2024,8 @@
         "tech:elevenlabs",
         "tech:faster-whisper",
         "tech:speechbrain",
-        "tech:piper",
-        "tech:kokoro"
+        "resource:wikitext",
+        "tech:piper"
       ],
       "expected": [
         "faster-whisper",
@@ -2036,7 +2036,7 @@
         "tech:elevenlabs"
       ],
       "rank": 1,
-      "tokens_est": 811,
+      "tokens_est": 822,
       "unknowns_exposed": false,
       "judgment": null
     },
@@ -2068,8 +2068,8 @@
         "tech:freertos",
         "tech:zephyr",
         "tech:esp-idf",
-        "tech:ecos",
-        "tech:chibios"
+        "tech:mongoose-c",
+        "tech:ecos"
       ],
       "expected": [
         "zephyr",
@@ -2082,7 +2082,7 @@
         "tech:esp-idf"
       ],
       "rank": 1,
-      "tokens_est": 847,
+      "tokens_est": 860,
       "unknowns_exposed": false,
       "judgment": null
     },
@@ -2522,8 +2522,8 @@
         "tech:rocksdb",
         "tech:lmdb",
         "tech:leveldb",
-        "tech:valkey",
-        "tech:realm"
+        "tech:berkeley-db",
+        "tech:valkey"
       ],
       "expected": [
         "rocksdb",
@@ -2536,7 +2536,7 @@
         "tech:lmdb"
       ],
       "rank": 1,
-      "tokens_est": 973,
+      "tokens_est": 1013,
       "unknowns_exposed": false,
       "judgment": null
     },
@@ -4087,6 +4087,144 @@
       ],
       "rank": 1,
       "tokens_est": 1001,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-185",
+      "returned": [
+        "tech:docker-compose",
+        "tech:docker",
+        "tech:containerd",
+        "tech:kubectl",
+        "tech:k3d"
+      ],
+      "expected": [
+        "docker-compose",
+        "kubectl"
+      ],
+      "expected_ids": [
+        "tech:docker-compose",
+        "tech:kubectl"
+      ],
+      "rank": 1,
+      "tokens_est": 1224,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-186",
+      "returned": [
+        "tech:rsync",
+        "tech:curl",
+        "tech:wget",
+        "tech:grpcurl",
+        "tech:openssh"
+      ],
+      "expected": [
+        "curl",
+        "wget",
+        "rsync",
+        "openssh"
+      ],
+      "expected_ids": [
+        "tech:curl",
+        "tech:wget",
+        "tech:rsync",
+        "tech:openssh"
+      ],
+      "rank": 1,
+      "tokens_est": 988,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-187",
+      "returned": [
+        "tech:ffmpeg",
+        "tech:imagemagick",
+        "tech:processing",
+        "tech:chrome-devtools",
+        "tech:gperftools"
+      ],
+      "expected": [
+        "ffmpeg",
+        "imagemagick"
+      ],
+      "expected_ids": [
+        "tech:ffmpeg",
+        "tech:imagemagick"
+      ],
+      "rank": 1,
+      "tokens_est": 891,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-188",
+      "returned": [
+        "tech:jetty",
+        "tech:tomcat",
+        "tech:apache-http",
+        "tech:undertow",
+        "tech:whatweb"
+      ],
+      "expected": [
+        "apache-http",
+        "tomcat",
+        "jetty"
+      ],
+      "expected_ids": [
+        "tech:apache-http",
+        "tech:tomcat",
+        "tech:jetty"
+      ],
+      "rank": 1,
+      "tokens_est": 1084,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-189",
+      "returned": [
+        "tech:openssl",
+        "tech:dojo",
+        "tech:redux-toolkit",
+        "tech:oslo",
+        "tech:mongoose-c"
+      ],
+      "expected": [
+        "openssl"
+      ],
+      "expected_ids": [
+        "tech:openssl"
+      ],
+      "rank": 1,
+      "tokens_est": 865,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-190",
+      "returned": [
+        "tech:civetweb",
+        "tech:mongoose-c",
+        "tech:lighttpd",
+        "tech:bandit-server",
+        "tech:ws"
+      ],
+      "expected": [
+        "mongoose-c",
+        "civetweb",
+        "lighttpd"
+      ],
+      "expected_ids": [
+        "tech:mongoose-c",
+        "tech:civetweb",
+        "tech:lighttpd"
+      ],
+      "rank": 1,
+      "tokens_est": 1131,
       "unknowns_exposed": false,
       "judgment": null
     }

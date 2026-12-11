@@ -1993,6 +1993,120 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "local-container-development",
+    "title": "Local Container Development Without Drift",
+    "domain": "infrastructure",
+    "summary": "Define local stacks in Docker Compose, operate clusters with kubectl, and keep environments reproducible: pinned images, healthchecks, seeded data, and one-command resets.",
+    "symptoms": [
+      "Works on my machine because local images were built months ago from a dirty tree.",
+      "Every developer hand-starts services in a different order.",
+      "The Compose stack diverges from production topology until deploy day.",
+      "A stale volume resurrects last sprint's database schema."
+    ],
+    "pitfalls": [
+      {
+        "title": "Floating image tags",
+        "detail": "'latest' changes under you. Pin images by digest or version and commit the lockfile-equivalent."
+      },
+      {
+        "title": "Host-network hacks",
+        "detail": "host.docker.internal shortcuts and port collisions on shared laptops create 'works here' mysteries. Declare networks and ports in Compose."
+      },
+      {
+        "title": "Stateful volumes without reset paths",
+        "detail": "Named volumes outlive code changes. Provide one-command teardown and reseed, and test it."
+      },
+      {
+        "title": "Compose as production shadow",
+        "detail": "Compose approximates production but cannot model scaling, probes, or rolling deploys. Promote topology lessons to Kubernetes manifests early."
+      }
+    ],
+    "recommended_patterns": [
+      "One Compose file (plus documented overrides) defines the whole local stack with healthchecks and depends_on conditions.",
+      "Pin every image; commit lockfiles and seed scripts.",
+      "Gate startup on healthchecks, not sleeps.",
+      "Validate the same service definitions through kubectl/Kubernetes manifests before release."
+    ],
+    "related_resource_ids": [
+      "tech:docker-compose",
+      "tech:kubectl",
+      "tech:docker",
+      "tech:podman",
+      "tech:kubernetes",
+      "tech:kind"
+    ],
+    "verification_checklist": [
+      "Fresh clone: one command reaches a healthy stack with seeded data.",
+      "Teardown and restart reproduces identical state.",
+      "Pinned digests verified; no 'latest' in committed files.",
+      "Kubernetes manifests render the same services for staging."
+    ],
+    "sources": [
+      {
+        "label": "Docker Compose documentation",
+        "url": "https://docs.docker.com/compose/"
+      },
+      {
+        "label": "kubectl documentation",
+        "url": "https://kubernetes.io/docs/reference/kubectl/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Local Container Development Without Drift\n\n## One file defines the stack\n\nCompose with healthchecks and depends_on conditions replaces README rituals. A new hire runs one command and gets the same services, order, and seed data as everyone else. Overrides belong in documented files, not in terminal history.\n\n## Pin images, seed data, and ports\n\nFloating tags and mystery volumes are the two great local-drift sources. Pin digests, declare networks and ports, and make teardown-plus-reseed a tested, boring operation.\n\n## Compose locally, Kubernetes for truth\n\nCompose approximates production topology but cannot express probes, rolling updates, or scaling. Keep service definitions portable: generate or mirror Kubernetes manifests from the same source so staging validates what laptops run.\n\n## Operate with kubectl discipline\n\nWhen the stack graduates to clusters, kubectl habits — labels, dry-run diffs, server-side apply — carry over. Local Compose convenience must not teach operations that break declarative workflows.\n\n## Review questions\n\n- Can a fresh clone reach healthy state with one command?\n- Which images float on latest today?\n- How do you reset state, and when did someone last test it?\n- Does staging run the same definitions laptops use?",
+    "path": "knowledge/problems/local-container-development.md",
+    "resolved_resources": [
+      {
+        "id": "tech:docker-compose",
+        "name": "Docker Compose",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 Compose plugin defining multi-container Docker applications in compose.yaml and managing their lifecycle with docker compose up/down/logs.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kubectl",
+        "name": "kubectl",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 official Kubernetes command-line client for applying manifests, inspecting workloads, exec-ing into pods, and streaming logs from a terminal.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:docker",
+        "name": "Docker Engine (Moby)",
+        "kind": "developer_tool",
+        "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
+        "icon_url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:podman",
+        "name": "Podman",
+        "kind": "developer_tool",
+        "summary": "Podman is a daemonless, rootless-capable OCI container engine for managing containers, pods, images, and Kubernetes-style workloads on Linux.",
+        "icon_url": "https://media.brand.dev/8b9685fb-c1e0-4b8e-b361-9fb360bd2c13.webp",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:kubernetes",
+        "name": "Kubernetes",
+        "kind": "developer_tool",
+        "summary": "Open-source container orchestration platform for declarative workload scheduling, service discovery, rolling deployments, autoscaling, and multi-node resilience.",
+        "icon_url": "https://media.brand.dev/a6452c31-62d6-448f-95c5-b717c59d2f7f.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:kind",
+        "name": "kind",
+        "kind": "developer_tool",
+        "summary": "Tool running local Kubernetes clusters inside Docker containers for fast, reproducible developer and CI testing of cluster-native workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "local-kubernetes-gitops",
     "title": "Local Kubernetes That Matches Production",
     "domain": "infrastructure",

@@ -77,17 +77,17 @@ npm run catalog -- compare tech:drizzle-orm tech:prisma
 
 | Area                        | State                                                                                                                                                                                          |
 | :-------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Canonical records           | **1980** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/) with **236** verified `context.dev` brand logos                                                          |
+| Canonical records           | **2002** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/) with **236** verified `context.dev` brand logos                                                          |
 | Controlled taxonomy         | **9** top-level categories, **81** subcategories ([`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml))                                                                  |
-| Curated reference stacks    | **31** hydrated reference stacks and workflow kits ([`knowledge/collections/`](knowledge/collections/))                                                                                        |
-| Engineering playbooks       | **30** problem playbooks ([`knowledge/problems/`](knowledge/problems/)) with pitfalls, patterns, and verification checklists                                                                   |
+| Curated reference stacks    | **32** hydrated reference stacks and workflow kits ([`knowledge/collections/`](knowledge/collections/))                                                                                        |
+| Engineering playbooks       | **31** problem playbooks ([`knowledge/problems/`](knowledge/problems/)) with pitfalls, patterns, and verification checklists                                                                   |
 | Tracked version snapshots   | **11** major-version delta files ([`knowledge/versions/`](knowledge/versions/)) covering React 18, Prisma 6, TypeScript 5, React Router 6/7, Next.js 14/15, Tailwind 3, PostgreSQL 18, Redis 7 |
 | Resource schemas            | **12** schema-differentiated kinds ([`knowledge/schemas/kinds/`](knowledge/schemas/kinds/)) validated with JSON Schema Draft 2020-12 + Ajv                                                     |
 | MCP surface                 | **18** read-only tools, **3** reusable prompts, argument completions, and **7** URI templates (including Skills-over-MCP) over Streamable HTTP + stdio                                         |
 | Project preparation & audit | Deterministic zero-LLM blueprint + starter kit (`AGENTS.md`, `.mcp.json`, ADR) & repo manifest auditor across Web (`/prepare`), MCP, and CLI                                                   |
 | Compiled artifacts          | `generated/catalog.sqlite` (SQLite + FTS5 + normalized graph + brand assets), `generated/catalog.json`, 8 JSON indexes, `llms.txt`, `llms-full.txt`, SVG badges                                |
 
-See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 1980 records.
+See [`CATALOG.md`](CATALOG.md) for the generated master directory of all 2002 records.
 
 ## Serving surfaces, one compiled catalog
 
@@ -252,8 +252,8 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 │   ├── catalog-ui/            Shared Base UI primitives, monochrome tokens, repository seam
 │   └── source-adapters/       Read-only upstream parsers and staging seam
 ├── knowledge/
-│   ├── resources/             1980 canonical Markdown profiles across 9 categories
-│   ├── collections/           31 curated reference stacks and workflow kits (YAML)
+│   ├── resources/             2002 canonical Markdown profiles across 9 categories
+│   ├── collections/           32 curated reference stacks and workflow kits (YAML)
 │   ├── taxonomy/              Controlled 9-category / 81-subcategory & tag registries
 │   ├── schemas/               JSON Schema Draft 2020-12 base + 12 kind contracts
 │   ├── versions/              11 tracked major-version delta snapshots
