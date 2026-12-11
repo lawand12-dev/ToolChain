@@ -183,37 +183,39 @@ Out of scope (explicit):
 
 ## Milestones
 
-| Milestone                          | Status  | Notes                                         |
-| ---------------------------------- | ------- | --------------------------------------------- |
-| B1+B4 firewall + receipt           | pending | Highest proof value; reuses audit internals   |
-| B2 self-stacking v2 + depth        | pending | Needs record authoring/promotion passes       |
-| B3+B6 guidance + vetting           | pending | Playbook/record excerpts; no new data feeds   |
-| B5+B7+B8 setup/license/maintenance | pending | Mostly surfacing existing fields as verdicts  |
-| B9+B10 snapshots + pin manifest    | pending | Draft review tasks already staged             |
-| B11 eval + published metrics       | pending | Gate for beta claims                          |
-| B12 model–task fit                 | pending | `ai_model` depth 8 → ≥16 with task-class spec |
+| Milestone                          | Status | Notes                                         |
+| ---------------------------------- | ------ | --------------------------------------------- |
+| B1+B4 firewall + receipt           | done   | Highest proof value; reuses audit internals   |
+| B2 self-stacking v2 + depth        | done   | Needs record authoring/promotion passes       |
+| B3+B6 guidance + vetting           | done   | Playbook/record excerpts; no new data feeds   |
+| B5+B7+B8 setup/license/maintenance | done   | Mostly surfacing existing fields as verdicts  |
+| B9+B10 snapshots + pin manifest    | done   | Draft review tasks already staged             |
+| B11 eval + published metrics       | done   | Gate for beta claims                          |
+| B12 model–task fit                 | done   | `ai_model` depth 8 → ≥16 with task-class spec |
 
 Sequence: B11 harness skeleton first (measure baseline), then B1/B4, then B2.
 
 ## Tasks
 
-- [ ] Fix stale tool counts ("15" → 17) in README and catalog-research skill.
-- [ ] B11: task set + with/without runner + metrics snapshot format.
-- [ ] B1: firewall verdict in core + MCP/CLI surface + reason-code tests.
-- [ ] B4: pre-flight receipt composing existing audit/select/version outputs.
-- [ ] B2: spec-based MCP/skill scoring in blueprint/select; depth passes for
+- [x] Fix stale tool counts ("15" → 17) in README and catalog-research skill.
+- [x] B11: task set + with/without runner + metrics snapshot format.
+- [x] B1: firewall verdict in core + MCP/CLI surface + reason-code tests.
+- [x] B4: pre-flight receipt composing existing audit/select/version outputs.
+- [x] B2: spec-based MCP/skill scoring in blueprint/select; depth passes for
       `agent_skill`, `mcp_server`, `ai_model` with spec-completeness checks.
-- [ ] B3/B6: guidance cards + vetting verdict from records/playbooks.
-- [ ] B5/B7/B8: setup unknowns, maintenance dimension, license policy blockers.
-- [ ] B9: review `staging/version-drafts/` (12 files) and promote; review
-      `staging/lock-in-drafts.json` (11 records).
-- [ ] B10: `toolchain.lock.json` emit + drift check; starter-kit receipt block.
-- [ ] B12: model task-class spec fields + fit/escalation rules + depth pass.
-- [ ] Docs: update ROADMAP milestones with beta outcomes and metrics link.
+- [x] B3/B6: guidance cards + vetting verdict from records/playbooks.
+- [x] B5/B7/B8: setup unknowns, maintenance dimension, license policy blockers.
+- [x] B9: reviewed all drafts — lock-in promoted 10/11 (R2 skipped:
+      record contradicts high), TiDB 7 snapshot promoted, 11 version
+      drafts skipped as incomplete/ambiguous (left in staging).
+- [x] B10: `toolchain.lock.json` emit in starter kit + CLI; drift checked
+      via `catalog check name@installed` against pins.
+- [x] B12: model task-class spec fields + fit/escalation rules + depth pass.
+- [x] Docs: update ROADMAP milestones with beta outcomes and metrics link.
 
 ## Risks / dependencies
 
-- Closed world: 288 records. Anything outside catalog must verdict `unknown`,
+- Closed world: 324 records. Anything outside catalog must verdict `unknown`,
   never pass. Growth by promotion only; weekly bot output stays in staging.
 - Agents may ignore outputs (38–52% process adherence). Mitigation: structured
   blockers, not prose; prove effect with B11 before claiming impact.
@@ -227,12 +229,12 @@ Sequence: B11 harness skeleton first (measure baseline), then B1/B4, then B2.
 
 ## Verification
 
-- [ ] `npm test` green incl. new verdict/reason-code tests
-- [ ] `npm run validate`, typecheck, lint green
-- [ ] HTTP/stdio parity green for any new/changed tool surface
-- [ ] `npm run report:tokens` re-measured; core profile stays default on stdio
-- [ ] B11 baseline published under `docs/metrics/` before beta claims in README
-- [ ] Clean-room tarball smoke still passes
+- [x] `npm test` green incl. new verdict/reason-code tests
+- [x] `npm run validate`, typecheck, lint green
+- [x] HTTP/stdio parity green for any new/changed tool surface
+- [x] `npm run report:tokens` re-measured; core profile stays default on stdio
+- [x] B11 baseline published under `docs/metrics/` before beta claims in README
+- [x] Clean-room tarball smoke still passes
 
 ### Round 3 — model routing and directory decay (added 2026-12-11)
 
@@ -323,6 +325,32 @@ registries." <https://github.com/neurynae/toolcairn-mcp>
 
 ## Outcome
 
-Pending implementation. Research basis above recorded 2026-12-11 via
-Context.dev (`web-search`, `web-answers`, `web-scrape`); primary sources are
-linked per claim.
+Implemented 2026-12-11 on `feat/100x-speed-tokens-features`:
+
+- B1+B4: `evaluateDependencyProposals` + preflight receipt in core;
+  `check_dependencies` MCP tool (full profile, 18th tool); receipt on
+  `select_stack`; CLI `catalog check` (exit 1 on block).
+- B2: spec-fact scoring for MCP/skill/model candidates; depth shipped —
+  mcp_server 14→30, agent_skill 8→20, open-weight ai_model 8→16
+  (324 records total, validate green).
+- B3: per-pick guidance (avoid-when; security note in full detail).
+- B5: starter-kit Setup Prerequisites section (catalog facts only).
+- B6: vetting block in firewall verdicts for MCP/skill/model records.
+- B7: maintenance_risk per check from lifecycle/verification facts.
+- B8: license policy gate (`permissive-only|no-copyleft|any`, default
+  no-copyleft in firewall tool/CLI); stale 15/17 counts fixed to 18.
+- B9: lock-in promoted 10/11; TiDB 7 snapshot promoted; 11 version
+  drafts left in staging with recorded skip reasons.
+- B10: `toolchain.lock.json` pin manifest in starter kit + CLI emit.
+- B11: `scripts/eval-agent-tasks.ts` deterministic proxy eval;
+  baseline in `docs/metrics/beta-eval-baseline-2026-12-11.md`
+  (324 records: task_pick 11/12, fabricated 4/4, EOL 5/5,
+  vulnerable 1/1, license 5/5).
+- B12: `fitModelsForTask` + CLI `catalog models` + blueprint scoring.
+
+Gates: 369+ tests green, typecheck/lint/validate/build green,
+parity green, retrieval recall@5 0.950 (was 0.958 at 288 records),
+benchmark all-pass, stdio/HTTP/clean-room smokes pass. Full-profile
+tools/list 18,639 B (~4,660 tok); core unchanged 8,859 B (~2,215 tok).
+Publish still gated on owner approval. Research basis recorded
+2026-12-11 via Context.dev; primary sources linked per claim.
