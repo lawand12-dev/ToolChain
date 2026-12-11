@@ -1,0 +1,123 @@
+---
+schema_version: "2.0.0"
+id: tech:cockroachdb
+record_revision: 1
+kind: database_engine
+name: "CockroachDB"
+aliases: ["Cockroach"]
+summary: "Distributed SQL database built for resilience and horizontal scale, exposing PostgreSQL-style SQL with serializable transactions across clusters."
+primary_category: data-systems
+subcategory: relational-databases
+tags: ["sql", "acid", "distributed-systems", "source-available", "self-hosted"]
+maintainer:
+  name: "Cockroach Labs"
+  type: company
+  url: "https://www.cockroachlabs.com"
+external_ids:
+  github_repo: cockroachdb/cockroach
+links:
+  official_site: "https://www.cockroachlabs.com"
+  documentation: "https://www.cockroachlabs.com/docs/stable/"
+  repository: "https://github.com/cockroachdb/cockroach"
+license:
+  spdx: null
+  status: unknown
+  evidence_ids: ["ev-001"]
+pricing:
+  model: freemium
+  summary: "Source-available engine can be self-hosted; enterprise features and CockroachDB cloud offerings are commercially licensed (exact terms unverified)."
+  status: unknown
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["SQL", "Go"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: partially_verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need a globally distributed relational store that survives node and region failures while keeping SQL transactions.", evidence_ids: ["ev-002"]}
+    - {statement: "Your application cannot tolerate a single primary database as a scaling or availability bottleneck.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You want a permissively licensed OSS database with no source-available or enterprise licensing constraints to review.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Multi-region strong consistency adds latency and operational cost versus a single-region primary database.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:postgresql, relation: alternative_to, status: conditional, conditions: "PostgreSQL-style SQL for workloads needing multi-region resilience and horizontal scale.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:tidb, relation: alternative_to, status: conditional, conditions: "Both target distributed SQL; compare licensing and operational models before choosing.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Run production clusters with authentication and certificates; the quick-start insecure mode is for local development only."
+lock_in:
+  level: medium
+  notes: "PostgreSQL-compatible SQL eases migration; topology and licensing differ from single-node PostgreSQL."
+evidence:
+  - {id: ev-001, claim: "CockroachDB GitHub repository is the primary source for the distributed SQL database under source-available licensing.", source_url: "https://github.com/cockroachdb/cockroach", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official CockroachDB documentation describes distributed SQL, serializable transactions, and multi-region deployment.", source_url: "https://www.cockroachlabs.com/docs/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Exact licensing terms for community versus enterprise features were not verified in this record."
+spec:
+  data_model: "relational"
+  query_languages: ["SQL"]
+  acid_support: true
+  deployment_modes: ["self_hosted", "managed", "distributed"]
+  wire_protocol: "postgresql (compatible)"
+---
+
+# CockroachDB
+
+## Overview
+CockroachDB is a distributed SQL database that replicates data across nodes and regions while presenting a relational model. It targets applications that need strong consistency and availability without giving up SQL.
+
+## When to use
+- You need a globally distributed relational store that survives node and region failures while keeping SQL transactions.
+- Your application cannot tolerate a single primary database as a scaling or availability bottleneck.
+
+## When to avoid
+- You want a permissively licensed OSS database with no source-available or enterprise licensing constraints to review.
+
+## Installation and setup
+```bash
+docker run --name cockroachdb -p 26257:26257 -p 8080:8080 -d cockroachdb/cockroach start-single-node --insecure
+```
+
+## Configuration and usage
+```sql
+CREATE DATABASE app;
+CREATE TABLE users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email TEXT UNIQUE
+ );
+```
+
+## Limitations and trade-offs
+- Multi-region strong consistency adds latency and operational cost versus a single-region primary database.
+- Schema changes and topology design for a distributed cluster differ from single-node PostgreSQL operations.
+
+## Security and trust
+- Run production clusters with authentication and certificates; the quick-start insecure mode is for local development only.
+- Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository | Official source | 2026-12-11 |
+| `ev-002` | Official docs | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Exact licensing terms for community versus enterprise features were not verified in this record.

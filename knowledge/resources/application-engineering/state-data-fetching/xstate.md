@@ -1,0 +1,138 @@
+---
+schema_version: "2.0.0"
+id: "tech:xstate"
+record_revision: 1
+kind: "library"
+name: "XState"
+aliases: ["XState Machines"]
+summary: "State machine and actor-model library for modelling predictable application workflows, async flows, and UI state as declarative machines."
+primary_category: "application-engineering"
+subcategory: "state-data-fetching"
+tags: ["open-source", "typescript", "javascript", "state-management", "workflows"]
+maintainer:
+  name: "Stately"
+  type: "company"
+  url: "https://xstate.js.org"
+external_ids:
+  npm_package: "xstate"
+  purl: "pkg:npm/xstate"
+  github_repo: "statelyai/xstate"
+links:
+  official_site: "https://xstate.js.org"
+  documentation: "https://stately.ai/docs/xstate"
+  repository: "https://github.com/statelyai/xstate"
+  changelog: null
+  pricing: null
+  security_advisories: null
+license:
+  spdx: "MIT"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "MIT-licensed open-source project."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["browser", "linux", "macos", "windows", "cross-platform"]
+languages: ["JavaScript", "TypeScript"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: null
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "Your UI or backend workflow has explicit states and transitions, such as checkout, media players, or request lifecycles.", evidence_ids: ["ev-002"]}
+    - {statement: "You need testable, visualizable state logic with actors for async work, timers, and child processes.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your state is simple flags and derived values where a small store or atom library communicates intent faster.", evidence_ids: ["ev-002"]}
+    - {statement: "Your team will not invest in modelling transitions explicitly and would treat the machine as ceremony.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Explicit machines make impossible states unrepresentable but require upfront modelling effort.", evidence_ids: ["ev-002"]}
+    - {statement: "Actor hierarchies scale to complex workflows at the cost of a steeper API learning curve.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "XState integrates with React through @xstate/react bindings.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: "Machine inputs are events; validate payloads from user input before using them in guards or actions."
+evidence:
+  - {id: "ev-001", claim: "XState is distributed under the MIT License in the statelyai/xstate repository on GitHub.", source_url: "https://github.com/statelyai/xstate/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official documentation for XState describes its purpose, installation, and core APIs at the official site.", source_url: "https://stately.ai/docs/xstate", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
+spec:
+  package_ecosystem: "npm"
+  package_name: "xstate"
+  install_command: "npm install xstate"
+  module_formats: ["esm", "cjs"]
+  typescript_types: "bundled"
+---
+
+# XState
+
+## Overview
+XState is a state machine library implementing the actor model: machines describe states and transitions, and actors execute them while handling events. It integrates with React, Vue, and other frameworks through adapters.
+
+## When to use
+- Your UI or backend workflow has explicit states and transitions, such as checkout, media players, or request lifecycles.
+- You need testable, visualizable state logic with actors for async work, timers, and child processes.
+- See the fit evidence IDs in the frontmatter for the documented basis of these conditions.
+
+## When to avoid
+- Your state is simple flags and derived values where a small store or atom library communicates intent faster.
+- Your team will not invest in modelling transitions explicitly and would treat the machine as ceremony.
+
+## Installation and setup
+```bash
+npm install xstate
+```
+
+## Configuration and usage
+```typescript
+import { createActor, createMachine } from "xstate";
+
+const machine = createMachine({
+  initial: "idle",
+  states: {
+    idle: { on: { START: "running" } },
+    running: {},
+  },
+});
+
+const actor = createActor(machine).start();
+actor.send({ type: "START" });
+```
+
+## Limitations and trade-offs
+- Explicit machines make impossible states unrepresentable but require upfront modelling effort.
+- Actor hierarchies scale to complex workflows at the cost of a steeper API learning curve.
+- Modelling overhead pays off only when workflows genuinely have discrete states and transitions.
+- Large actor systems need ownership conventions to remain readable across teams.
+
+## Security and trust
+- Machine inputs are events; validate payloads from user input before using them in guards or actions.
+- Keep xstate patched; machines running in browsers inherit your app's normal dependency risk.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official documentation).
+
+## Version notes
+- Latest stable patch was not pinned in this record; XState v5 is the current major documented at xstate.js.org.
+- Exact latest-stable patch versions are not pinned in this record where they were not confidently verified; see Unknowns.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | MIT license in official repository | statelyai/xstate LICENSE | 2026-12-11 |
+| `ev-002` | Official documentation and core API description | https://stately.ai/docs/xstate | 2026-12-11 |
+
+**Unknowns:** Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time.

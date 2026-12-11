@@ -1,0 +1,118 @@
+---
+schema_version: "2.0.0"
+id: tech:vespa
+record_revision: 1
+kind: database_engine
+name: "Vespa"
+summary: "Open-source search and ranking engine combining vector, text, and structured search with machine-learned ranking at large scale."
+primary_category: data-systems
+subcategory: vector-databases
+tags: ["vector-search", "full-text-search", "hybrid-search", "open-source", "distributed-systems"]
+maintainer:
+  name: "Vespa.ai"
+  type: company
+  url: "https://vespa.ai"
+external_ids:
+  github_repo: vespa-engine/vespa
+links:
+  official_site: "https://vespa.ai"
+  documentation: "https://docs.vespa.ai"
+  repository: "https://github.com/vespa-engine/vespa"
+license:
+  spdx: "Apache-2.0"
+  status: verified
+  evidence_ids: ["ev-001"]
+pricing:
+  model: freemium
+  summary: "The Vespa engine is Apache-2.0 open source; Vespa Cloud and enterprise support are commercial offerings."
+  status: verified
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "cloud"]
+languages: ["Java", "C++"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You need hybrid lexical, vector, and structured retrieval with custom ranking over one corpus.", evidence_ids: ["ev-002"]}
+    - {statement: "You operate large-scale search where ranking quality matters as much as raw retrieval.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You want a lightweight embedded search library or a simple hosted search API with minimal configuration.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Vespa's schema, document processing, and ranking configuration are powerful but operationally complex.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:qdrant, relation: alternative_to, status: conditional, conditions: "Both do vector retrieval; Vespa additionally combines text and structured search with learned ranking.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:meilisearch, relation: alternative_to, status: conditional, conditions: "Vespa targets large-scale ranked search, while Meilisearch emphasizes simple typo-tolerant search APIs.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: network_service
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Secure config-server and query endpoints with authentication and TLS in production; application packages can execute Java components."
+lock_in:
+  level: low
+  notes: "Apache-2.0 engine is self-hostable; application packages and ranking logic are portable source."
+evidence:
+  - {id: ev-001, claim: "Vespa engine repository on GitHub publishes the Vespa search engine under the Apache License 2.0.", source_url: "https://github.com/vespa-engine/vespa", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Vespa documentation describes YQL queries, document types, ranking, and vector search.", source_url: "https://docs.vespa.ai", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Vespa Cloud pricing and enterprise support terms were not verified in this record."
+spec:
+  data_model: "document_search_and_vector_ranking"
+  query_languages: ["YQL", "REST API"]
+  acid_support: false
+  deployment_modes: ["self_hosted", "managed", "distributed"]
+---
+
+# Vespa
+
+## Overview
+Vespa is an open-source engine for search, recommendation, and ranking at large scale. It combines vector search, full-text search, and structured data with ranking models in a distributed architecture.
+
+## When to use
+- You need hybrid lexical, vector, and structured retrieval with custom ranking over one corpus.
+- You operate large-scale search where ranking quality matters as much as raw retrieval.
+
+## When to avoid
+- You want a lightweight embedded search library or a simple hosted search API with minimal configuration.
+
+## Installation and setup
+```bash
+docker run -d -p 8080:8080 -p 19071:19071 --hostname vespa-container vespaengine/vespa:latest
+```
+
+## Configuration and usage
+```bash
+# With the Vespa CLI installed, deploy an application package:
+vespa deploy ./myapp
+```
+
+## Limitations and trade-offs
+- Vespa's schema, document processing, and ranking configuration are powerful but operationally complex.
+- Self-hosting a distributed Vespa cluster demands capacity planning; cloud pricing is separate.
+
+## Security and trust
+- Secure config-server and query endpoints with authentication and TLS in production; application packages can execute Java components.
+- Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | GitHub repository | Official source | 2026-12-11 |
+| `ev-002` | Official docs | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Vespa Cloud pricing and enterprise support terms were not verified in this record.

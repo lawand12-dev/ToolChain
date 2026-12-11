@@ -1,0 +1,129 @@
+---
+schema_version: "2.0.0"
+id: "tech:pytorch"
+record_revision: 1
+kind: "library"
+name: "PyTorch"
+aliases: ["torch"]
+summary: "Open-source deep-learning framework with tensor computation, autograd, and GPU acceleration used to train and run neural networks in Python."
+primary_category: "ai-ml"
+subcategory: "ai-sdks-frameworks"
+tags: ["open-source", "python", "gpu-inference", "runtime", "llm", "embeddings"]
+maintainer:
+  name: "PyTorch Foundation (Linux Foundation)"
+  type: "foundation"
+  url: "https://pytorch.org"
+external_ids:
+  github_repo: "pytorch/pytorch"
+  pypi_package: "torch"
+  purl: "pkg:pypi/torch"
+links:
+  official_site: "https://pytorch.org"
+  documentation: "https://pytorch.org/docs/stable/"
+  repository: "https://github.com/pytorch/pytorch"
+  changelog: "https://github.com/pytorch/pytorch/releases"
+  pricing: null
+  security_advisories: null
+license:
+  spdx: "BSD-3-Clause"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "BSD-3-Clause open-source framework; GPU infrastructure costs are separate."
+  status: "verified"
+  evidence_ids: ["ev-002"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["Python", "C++"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "PyTorch 2.x line with torch.compile and eager-mode execution; exact latest version not asserted here."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {"statement": "You are training or fine-tuning neural networks in Python and want autograd, GPU kernels, and the ecosystem most ML libraries build on.", "evidence_ids": ["ev-001", "ev-002"]}
+  avoid_when:
+    - {"statement": "You only need classic tabular ML (trees, linear models) where scikit-learn is simpler, or a non-Python runtime.", "evidence_ids": ["ev-002"]}
+  tradeoffs:
+    - {"statement": "CUDA wheel/driver matching and large install sizes make environment setup heavier than pure-Python libraries.", "evidence_ids": ["ev-001"]}
+relationships:
+  - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Hugging Face Transformers models are implemented and run as PyTorch modules.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - {"target_id": "tech:axolotl", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Axolotl fine-tuning runs on PyTorch with DeepSpeed/FSDP distributed training.", "status": "conditional", "evidence_ids": ["ev-001"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "PyPI"
+  openssf_scorecard: null
+  permissions_required: ["gpu_compute", "filesystem_read", "network_access"]
+  trust_notes: "Pin wheels from the official PyTorch index for your CUDA version; loading untrusted pickle checkpoints can execute code — prefer safetensors where possible."
+evidence:
+  - {"id": "ev-001", "claim": "PyTorch is BSD-3-Clause licensed on GitHub (pytorch/pytorch) as the open-source tensor/autograd framework.", "source_url": "https://github.com/pytorch/pytorch/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-002", "claim": "Official PyTorch documentation covers tensors, autograd, torch.compile, distributed training, and deployment paths.", "source_url": "https://pytorch.org/docs/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+unknowns: ["No exact latest-stable version is asserted here; pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform.", "Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture."]
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "torch"
+  install_command: "pip install torch"
+  module_formats: ["wheel"]
+  runtime_requirements: "Python >=3.9; CUDA wheel variant matched to GPU driver"
+  tree_shakeable: false
+  typescript_types: "none"
+  zero_dependencies: false
+---
+
+# PyTorch
+
+## Overview
+PyTorch is the dominant open-source deep-learning framework: a tensor library with automatic differentiation, GPU acceleration, and a large ecosystem (Transformers, PEFT, Accelerate, Lightning, ONNX export). Its eager execution model plus `torch.compile` makes it the default substrate for LLM training, fine-tuning, embeddings, and custom model code.
+
+## When to use
+- Training, fine-tuning, and prototyping neural networks in Python, especially LLM/VLM work.
+- Building custom models where autograd and GPU kernels are required.
+
+## When to avoid
+- Tabular/classical ML problems handled well by scikit-learn without tensors or GPUs.
+- Non-Python production runtimes where exporting to ONNX/TensorRT is the deployment path.
+
+## Installation and setup
+```bash
+pip install torch
+# CUDA build (pick the wheel for your CUDA version from pytorch.org):
+# pip install torch --index-url https://download.pytorch.org/whl/cu124
+```
+
+## Configuration and usage
+```python
+import torch
+
+x = torch.randn(3, 3, requires_grad=True)
+y = (x ** 2).sum()
+y.backward()
+print(x.grad)  # gradient of sum(x^2)
+```
+
+## Limitations and trade-offs
+- Wheel size and CUDA/driver matching are the main setup friction; always pin the index URL per environment.
+- Pickle-based checkpoints are code-execution risk; prefer safetensors for sharing weights.
+
+## Security and trust
+- Install from the official PyTorch index, not random mirrors, and record exact wheel versions in lockfiles.
+- Never load untrusted `.pt` checkpoints with `weights_only=False` on production data paths.
+
+## Version notes
+- No exact latest-stable version is asserted here. BSD-3-Clause licence per the official LICENSE file; pin your wheel from the official index.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | LICENSE file | https://github.com/pytorch/pytorch/blob/main/LICENSE | 2026-12-11 |
+| `ev-002` | Official documentation | https://pytorch.org/docs/stable/ | 2026-12-11 |
+
+**Unknowns:** No exact latest-stable version is asserted here; pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform. Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture.

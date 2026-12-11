@@ -35,8 +35,8 @@
 {"id":"q-035","task":"secret scanning in git history","constraints":["kind=developer_tool"],"expected_tools":["gitleaks"],"expected_ids":["tech:gitleaks"]}
 {"id":"q-036","task":"container and dependency vulnerability scanner","constraints":["kind=developer_tool"],"expected_tools":["trivy","osv-scanner"],"expected_ids":["tech:trivy","tech:osv-scanner"]}
 {"id":"q-037","task":"static analysis security patterns in source code","constraints":["kind=developer_tool"],"expected_tools":["semgrep"],"expected_ids":["tech:semgrep"]}
-{"id":"q-038","task":"desktop app framework with web UI and small binaries","constraints":["kind=framework"],"expected_tools":["tauri","electron"],"expected_ids":["tech:tauri","tech:electron"]}
-{"id":"q-039","task":"cross platform mobile app framework TypeScript","constraints":["kind=framework"],"expected_tools":["expo","flutter"],"expected_ids":["tech:expo","tech:flutter"]}
+{"id":"q-038","task":"desktop app framework with web UI and small binaries","constraints":["kind=framework"],"expected_tools":["tauri","electron","wails","qt"],"expected_ids":["tech:tauri","tech:electron","tech:wails","tech:qt"]}
+{"id":"q-039","task":"cross platform mobile app framework TypeScript","constraints":["kind=framework"],"expected_tools":["expo","flutter","compose-multiplatform"],"expected_ids":["tech:expo","tech:flutter","tech:compose-multiplatform"]}
 {"id":"q-040","task":"LLM model provider API for Claude models","constraints":[],"expected_tools":["anthropic-api"],"expected_ids":["tech:anthropic-api"]}
 {"id":"q-041","task":"TypeScript SDK for LLM streaming and tool calls","constraints":["kind=library"],"expected_tools":["vercel-ai-sdk"],"expected_ids":["tech:vercel-ai-sdk"]}
 {"id":"q-042","task":"agent framework for stateful LLM workflows in Python","constraints":["kind=framework"],"expected_tools":["langgraph","pydantic-ai"],"expected_ids":["tech:langgraph","tech:pydantic-ai"]}
@@ -45,7 +45,7 @@
 {"id":"q-045","task":"type safe API layer without REST schemas","constraints":["kind=library"],"expected_tools":["trpc"],"expected_ids":["tech:trpc"]}
 {"id":"q-046","task":"utility first CSS framework for responsive UI","constraints":["kind=library"],"expected_tools":["tailwindcss"],"expected_ids":["tech:tailwindcss"]}
 {"id":"q-047","task":"minimal React state management store","constraints":["kind=library"],"expected_tools":["zustand"],"expected_ids":["tech:zustand"]}
-{"id":"q-048","task":"drop in authentication UI and user management","constraints":[],"expected_tools":["clerk","better-auth"],"expected_ids":["tech:clerk","tech:better-auth"]}
+{"id":"q-048","task":"drop in authentication and user management for SaaS apps","constraints":[],"expected_tools":["clerk","better-auth"],"expected_ids":["tech:clerk","tech:better-auth"]}
 {"id":"q-049","task":"MCP server for semantic code navigation and symbols","constraints":["kind=mcp_server"],"expected_tools":["oraios-serena"],"expected_ids":["mcp:oraios-serena"]}
 {"id":"q-050","task":"MCP server for versioned library documentation","constraints":["kind=mcp_server"],"expected_tools":["upstash-context7"],"expected_ids":["mcp:upstash-context7"]}
 {"id":"q-051","task":"sandbox for running agent generated code safely","constraints":["kind=cloud_service"],"expected_tools":["e2b"],"expected_ids":["tech:e2b"]}
@@ -58,3 +58,20 @@
 {"id":"q-058","task":"AGENTS.md convention for coding agent instructions","constraints":[],"expected_tools":["agents-md"],"expected_ids":["resource:agents-md"]}
 {"id":"q-059","task":"code review conventions and pull request workflow CLI","constraints":["kind=developer_tool"],"expected_tools":["gh-cli"],"expected_ids":["tech:gh-cli"]}
 {"id":"q-060","task":"open weight coding model self hosted","constraints":[],"expected_tools":["qwen","deepseek"],"expected_ids":["tech:qwen","tech:deepseek"]}
+{"id":"q-061","task":"Rust package manager and build tool Cargo crates","constraints":["kind=runtime_toolchain"],"expected_tools":["cargo"],"expected_ids":["tech:cargo"]}
+{"id":"q-062","task":"fast Rust JavaScript bundler for Vite Rolldown","constraints":["kind=runtime_toolchain"],"expected_tools":["rolldown"],"expected_ids":["tech:rolldown"]}
+{"id":"q-063","task":"minimal React alternative Preact lightweight UI library","constraints":["kind=library"],"expected_tools":["preact"],"expected_ids":["tech:preact"]}
+{"id":"q-064","task":"state machine library XState actors state management","constraints":["kind=library"],"expected_tools":["xstate"],"expected_ids":["tech:xstate"]}
+{"id":"q-065","task":"minimal Node web framework Koa middleware Express alternative","constraints":["kind=framework"],"expected_tools":["koa"],"expected_ids":["tech:koa"]}
+{"id":"q-066","task":"Python web framework Django batteries included backend","constraints":["kind=framework"],"expected_tools":["django"],"expected_ids":["tech:django"]}
+{"id":"q-067","task":"serverless Postgres Neon branching database","constraints":["kind=database_engine"],"expected_tools":["neon"],"expected_ids":["tech:neon"]}
+{"id":"q-068","task":"LLM gateway routing OpenRouter provider fallback models","constraints":["kind=cloud_service"],"expected_tools":["openrouter"],"expected_ids":["tech:openrouter"]}
+{"id":"q-069","task":"TypeScript AI agent framework Mastra agents workflows tools","constraints":["kind=framework"],"expected_tools":["mastra"],"expected_ids":["tech:mastra"]}
+{"id":"q-070","task":"cloud sandbox for AI agents Daytona code execution","constraints":["kind=cloud_service"],"expected_tools":["daytona"],"expected_ids":["tech:daytona"]}
+{"id":"q-071","task":"local Kubernetes cluster kind throwaway test cluster","constraints":["kind=developer_tool"],"expected_tools":["kind"],"expected_ids":["tech:kind"]}
+{"id":"q-072","task":"GitOps continuous delivery Argo CD Kubernetes reconciliation","constraints":["kind=cloud_service"],"expected_tools":["argo-cd"],"expected_ids":["tech:argo-cd"]}
+{"id":"q-073","task":"load testing k6 performance scripts","constraints":["kind=developer_tool"],"expected_tools":["k6"],"expected_ids":["tech:k6"]}
+{"id":"q-074","task":"keyless container signing Sigstore Cosign SBOM supply chain","constraints":[],"expected_tools":["sigstore","cosign"],"expected_ids":["tech:sigstore","tech:cosign"]}
+{"id":"q-075","task":"terminal fuzzy finder fzf command line search","constraints":["kind=developer_tool"],"expected_tools":["fzf"],"expected_ids":["tech:fzf"]}
+{"id":"q-076","task":"PyTorch deep learning framework training","constraints":["kind=library"],"expected_tools":["pytorch"],"expected_ids":["tech:pytorch"]}
+{"id":"q-077","task":"GraphQL server Apollo Server API","constraints":["kind=library"],"expected_tools":["apollo-server"],"expected_ids":["tech:apollo-server"]}

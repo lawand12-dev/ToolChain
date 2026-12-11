@@ -105,6 +105,151 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "fine-tuning-pipeline",
+    "title": "Fine-Tuning Pipelines That Reproduce",
+    "domain": "ai-engineering",
+    "summary": "Pin dataset, base model, and training config; train with PEFT/LoRA via TRL or Axolotl on PyTorch; and gate promotion with held-out evals, not vibes from a few samples.",
+    "symptoms": [
+      "A fine-tune looks great on three examples and regresses silently on real traffic.",
+      "Nobody can rebuild last month's checkpoint because the dataset changed in place.",
+      "Training runs OOM or crawl because batch, context, and precision were guessed.",
+      "The adapter and tokenizer versions in production no longer match."
+    ],
+    "pitfalls": [
+      {
+        "title": "Evaluating on training data",
+        "detail": "Held-in examples measure memorization. Keep a frozen held-out set the training job never sees, and score every candidate on it."
+      },
+      {
+        "title": "Unpinned data and base model",
+        "detail": "Datasets edited in place and floating model tags make runs irreproducible. Hash the dataset file and pin the base revision."
+      },
+      {
+        "title": "Full fine-tune by default",
+        "detail": "Most style/behavior adaptations fit PEFT/LoRA adapters at a fraction of memory and storage. Reserve full fine-tuning for capability gaps adapters cannot close."
+      },
+      {
+        "title": "No tokenizer/config parity check",
+        "detail": "Serving an adapter with a different tokenizer or chat template than training produces confident garbage that unit tests miss."
+      }
+    ],
+    "recommended_patterns": [
+      "Version the dataset as an immutable file with a content hash recorded in the run config.",
+      "Start with LoRA/QLoRA via PEFT with TRL, Axolotl, or LLaMA Factory and only escalate if evals demand it.",
+      "Log base revision, adapter config, seed, and hardware; checkpoint adapters, not just final merges.",
+      "Promote only when held-out evals beat the current production model by the agreed margin."
+    ],
+    "related_resource_ids": [
+      "tech:pytorch",
+      "tech:transformers",
+      "tech:peft",
+      "tech:trl",
+      "tech:axolotl",
+      "tech:unsloth",
+      "tech:llamafactory",
+      "tech:deepspeed",
+      "tech:accelerate"
+    ],
+    "verification_checklist": [
+      "Rebuilding from the recorded config and dataset hash reproduces the eval scores within tolerance.",
+      "Held-out eval set is disjoint from training data and unchanged between candidates.",
+      "Adapter loads in the serving engine with the pinned tokenizer and chat template.",
+      "Rollback to the previous production checkpoint is one config change."
+    ],
+    "sources": [
+      {
+        "label": "Hugging Face PEFT documentation",
+        "url": "https://huggingface.co/docs/peft/"
+      },
+      {
+        "label": "Hugging Face TRL documentation",
+        "url": "https://huggingface.co/docs/trl/"
+      },
+      {
+        "label": "PyTorch documentation",
+        "url": "https://pytorch.org/docs/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Fine-Tuning Pipelines That Reproduce\n\n## Pin the inputs\n\nA training run is defined by three immutable inputs: the base model revision, the dataset file (hash it), and the training configuration. Record all three plus the seed in the run metadata. If any input can change silently, the run cannot be audited or reproduced.\n\n## Start with adapters\n\nPEFT methods such as LoRA adapt behavior while training a small fraction of parameters, cutting memory, checkpoint size, and forgetting risk. TRL, Axolotl, Unsloth, and LLaMA Factory all drive this loop on PyTorch; escalate to full fine-tuning (with DeepSpeed/Accelerate for sharding) only when held-out evals show adapters cannot close the gap.\n\n## Evaluate held-out, promote on evidence\n\nKeep a frozen eval set out of training. Score every candidate checkpoint on it and compare against the production baseline before promotion. Three cherry-picked samples are marketing, not evidence; the eval delta is the promote/rollback signal.\n\n## Match serving to training\n\nShip the adapter with its exact tokenizer, chat template, and generation defaults from training. Most \"the fine-tune broke in prod\" incidents are template or tokenizer mismatches, detectable by a load-and-smoke test in the serving engine before rollout.\n\n## Review questions\n\n- Can last month's production checkpoint be rebuilt bit-for-bit from recorded inputs?\n- What is the eval delta between the candidate and production, on data neither trained on?\n- Which parameters actually changed, and how large is the shipped artifact?\n- How fast is rollback if post-deploy evals regress?",
+    "path": "knowledge/problems/fine-tuning-pipeline.md",
+    "resolved_resources": [
+      {
+        "id": "tech:pytorch",
+        "name": "PyTorch",
+        "kind": "library",
+        "summary": "Open-source deep-learning framework with tensor computation, autograd, and GPU acceleration used to train and run neural networks in Python.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:transformers",
+        "name": "Hugging Face Transformers",
+        "kind": "library",
+        "summary": "Apache-2.0 Python library providing pretrained transformer models for text, vision, and audio tasks behind unified pipeline and Trainer APIs.",
+        "icon_url": "https://media.brand.dev/130c0296-23a4-4935-8d98-052318bf1914.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:peft",
+        "name": "PEFT",
+        "kind": "library",
+        "summary": "Hugging Face library for parameter-efficient fine-tuning (LoRA, QLoRA and adapters) of pre-trained models with minimal trainable parameters.",
+        "icon_url": "https://media.brand.dev/130c0296-23a4-4935-8d98-052318bf1914.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:trl",
+        "name": "TRL",
+        "kind": "library",
+        "summary": "TRL is Hugging Face's library for training transformer language models with SFT, DPO, GRPO, and other post-training methods on top of Transformers.",
+        "icon_url": "https://media.brand.dev/130c0296-23a4-4935-8d98-052318bf1914.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:axolotl",
+        "name": "Axolotl",
+        "kind": "developer_tool",
+        "summary": "Declarative YAML-driven open-source LLM post-training toolkit supporting multi-GPU FSDP, DeepSpeed, LoRA/QLoRA, DPO, and GRPO pipelines.",
+        "icon_url": "https://media.brand.dev/677d62d1-b154-4e93-83b2-7873e993f6b4.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:unsloth",
+        "name": "Unsloth",
+        "kind": "library",
+        "summary": "Python fine-tuning library with hand-written Triton GPU kernels that accelerates LoRA, QLoRA, and GRPO training while cutting VRAM usage on open-weight LLMs.",
+        "icon_url": "https://media.brand.dev/1bae2ce6-d529-4311-bdb1-5ae7b3c1ea0a.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:llamafactory",
+        "name": "LLaMA Factory",
+        "kind": "library",
+        "summary": "Apache-2.0 open-source framework unifying efficient fine-tuning of 100+ LLMs/VLMs (LoRA, QLoRA, full FT, DPO) with CLI and Web UI.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:deepspeed",
+        "name": "DeepSpeed",
+        "kind": "library",
+        "summary": "Microsoft MIT-licensed deep-learning optimisation library providing ZeRO memory partitioning, pipeline/model parallelism, and mixed precision for large-model training.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:accelerate",
+        "name": "Accelerate (HF)",
+        "kind": "library",
+        "summary": "Hugging Face Apache-2.0 library that launches PyTorch training/inference across devices and distributed setups with mixed precision and minimal code changes.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "frontend-bundle-budget",
     "title": "Frontend Bundle Budgets That Hold",
     "domain": "web-performance",
@@ -210,6 +355,296 @@
         "kind": "library",
         "summary": "Utility-first CSS framework and Rust-accelerated Oxide compiler generating minimal static stylesheets directly from template class usage with CSS-first @theme tokens.",
         "icon_url": "https://media.brand.dev/ee1d6eee-cf2c-435f-bfe9-05e9b0f87a5e.png",
+        "icon_mode": "opaque"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "llm-provider-routing",
+    "title": "LLM Provider Routing Without Outage Roulette",
+    "domain": "ai-engineering",
+    "summary": "Route LLM traffic through a gateway with ordered fallbacks, per-provider budgets, and eval-gated model swaps so one provider outage or price change cannot take the product down.",
+    "symptoms": [
+      "A single provider's 5xx errors or rate-limit window turns into user-visible failures.",
+      "A quiet model price or context change doubles the monthly inference bill.",
+      "Swapping the default model ships untested prompt behavior to production.",
+      "Nobody can say which model, provider, or prompt version produced a bad answer."
+    ],
+    "pitfalls": [
+      {
+        "title": "Hard-coding one provider SDK everywhere",
+        "detail": "Provider-specific request shapes, retries, and error codes leak through the codebase, making failover a rewrite instead of a config change."
+      },
+      {
+        "title": "Unordered or invisible fallbacks",
+        "detail": "When a fallback model silently answers, quality drops without alarms. Fallbacks need logging, metrics, and eval coverage like the primary path."
+      },
+      {
+        "title": "Client-side API keys",
+        "detail": "Gateway keys embedded in shipped clients can be extracted and abused; provider credentials belong server-side behind the gateway."
+      },
+      {
+        "title": "No per-route budget",
+        "detail": "A retry loop or runaway agent turns a provider hiccup into unbounded spend. Cap attempts, tokens, and cost per request."
+      }
+    ],
+    "recommended_patterns": [
+      "Put one gateway (OpenRouter or a self-hosted router) between the app and providers with an ordered fallback list.",
+      "Log provider, model, prompt version, tokens, and cost on every call and alert on fallback rate.",
+      "Gate model and prompt changes with a golden-set eval (Ragas for retrieval, experiment tracking for chat) before promotion.",
+      "Cap retries with backoff and a per-request cost ceiling; treat fallback responses as a degraded-mode signal."
+    ],
+    "related_resource_ids": [
+      "tech:openrouter",
+      "tech:groq",
+      "tech:together-ai",
+      "tech:amazon-bedrock",
+      "tech:vertex-ai",
+      "tech:openai-api",
+      "tech:anthropic-api",
+      "tech:helicone",
+      "tech:langfuse",
+      "tech:braintrust",
+      "tech:ragas"
+    ],
+    "verification_checklist": [
+      "Kill the primary provider in staging and confirm the fallback answers with alerts firing.",
+      "Confirm every prod response is traceable to provider, model, and prompt version.",
+      "Confirm a deliberate bad prompt change fails the eval gate before deploy.",
+      "Confirm per-request token and cost caps stop a retry storm."
+    ],
+    "sources": [
+      {
+        "label": "OpenRouter provider routing docs",
+        "url": "https://openrouter.ai/docs/guides/routing/provider-selection"
+      },
+      {
+        "label": "OpenRouter uptime optimization guide",
+        "url": "https://openrouter.ai/docs/guides/best-practices/uptime-optimization"
+      },
+      {
+        "label": "Helicone documentation",
+        "url": "https://docs.helicone.ai/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# LLM Provider Routing Without Outage Roulette\n\n## Put a gateway between the app and providers\n\nOne routing layer owns provider selection, ordered fallbacks, and credential custody. The application calls a single OpenAI-compatible interface with a primary model plus named fallbacks, chosen per route by latency, cost, and quality requirements. Direct SDK calls stay available for providers whose data-residency or IAM story requires first-party paths (Bedrock, Vertex AI), behind the same internal interface.\n\n## Route explicitly, fall back loudly\n\nFallback is a product decision, not an accident. Declare the order, cap attempts per provider, and emit a metric every time a non-primary model answers. A rising fallback rate is an incident signal even while users see successful responses, because the answering model is not the one the evals covered.\n\n## Budget every request\n\nRate limits and bills both come from request volume. Enforce per-request token ceilings, a maximum number of provider attempts, and exponential backoff with jitter. Agent loops need an additional total-cost ceiling per run; without one, a broken tool poisons spend multiplicatively.\n\n## Gate model swaps with evals\n\nSwapping the default model or routing policy is a behavior change. Run the golden set against the candidate configuration (retrieval metrics via Ragas, end-answer experiments via Braintrust or Langfuse datasets) and promote only on a measured win or a documented cost saving with no quality regression beyond an agreed margin.\n\n## Review questions\n\n- Which provider outage would users notice first, and what answers instead?\n- Can support look up the exact model and prompt version behind any reported answer?\n- What stops a retry loop from spending unbounded budget?\n- When did a fallback last fire in production, and why?",
+    "path": "knowledge/problems/llm-provider-routing.md",
+    "resolved_resources": [
+      {
+        "id": "tech:openrouter",
+        "name": "OpenRouter",
+        "kind": "cloud_service",
+        "summary": "Hosted multi-provider LLM gateway exposing models from many vendors through one OpenAI-compatible API with usage-based per-token billing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:groq",
+        "name": "Groq",
+        "kind": "cloud_service",
+        "summary": "Hosted LLM inference API on Groq LPU hardware, offering OpenAI-compatible chat completions focused on very low latency and usage-based billing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:together-ai",
+        "name": "Together AI",
+        "kind": "cloud_service",
+        "summary": "Hosted inference, fine-tuning, and dedicated-endpoint platform for open-weight models with an OpenAI-compatible API and usage-based pricing.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:amazon-bedrock",
+        "name": "Amazon Bedrock",
+        "kind": "cloud_service",
+        "summary": "AWS managed service providing access to foundation models from AWS and third parties via Converse and InvokeModel APIs with IAM-based authentication.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vertex-ai",
+        "name": "Google Vertex AI",
+        "kind": "cloud_service",
+        "summary": "Google Cloud managed ML platform giving API access to Gemini and partner/open models via Model Garden with Google-account IAM authentication.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openai-api",
+        "name": "OpenAI API",
+        "kind": "cloud_service",
+        "summary": "Hosted multimodal LLM and reasoning model platform offering the Responses API, Structured Outputs, embeddings, audio, and official TypeScript/Python SDKs.",
+        "icon_url": "https://media.brand.dev/f8259c33-850d-47d0-8bcd-6106143f96af.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:anthropic-api",
+        "name": "Anthropic Claude API",
+        "kind": "cloud_service",
+        "summary": "Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration.",
+        "icon_url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:helicone",
+        "name": "Helicone",
+        "kind": "cloud_service",
+        "summary": "Hosted LLM observability and AI gateway that logs requests, cost, and latency through a proxy header or base-URL change, with caching and rate-limit features.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:langfuse",
+        "name": "Langfuse",
+        "kind": "developer_tool",
+        "summary": "Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost.",
+        "icon_url": "https://media.brand.dev/8808845b-dfb8-445b-9dd9-bc4a3092220f.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:braintrust",
+        "name": "Braintrust",
+        "kind": "cloud_service",
+        "summary": "Hosted AI evaluation and observability platform for scoring LLM outputs, running eval datasets in CI, and tracing production AI applications.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ragas",
+        "name": "Ragas",
+        "kind": "library",
+        "summary": "Apache-2.0 Python library for evaluating RAG pipelines with metrics such as faithfulness, answer relevancy, and context recall precision.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "local-kubernetes-gitops",
+    "title": "Local Kubernetes That Matches Production",
+    "domain": "infrastructure",
+    "summary": "Use kind or K3s locally, Helm for packaging, and Argo CD or Flux GitOps reconciliation so local clusters reproduce the probes, RBAC, and drift behavior production will show.",
+    "symptoms": [
+      "The app works on Docker Compose locally and fails in Kubernetes on probes, DNS, or RBAC.",
+      "Every laptop has a hand-built cluster that nobody can reproduce for a new hire.",
+      "Manual kubectl edits in the cluster vanish or, worse, persist unnoticed.",
+      "Helm releases drift from Git because someone hot-fixed with kubectl apply."
+    ],
+    "pitfalls": [
+      {
+        "title": "Compose-only local development",
+        "detail": "Compose cannot surface service discovery, rollout, probe, or policy failures. The first real cluster test becomes the production deploy."
+      },
+      {
+        "title": "Two GitOps controllers",
+        "detail": "Running Argo CD and Flux on one cluster creates competing reconcilers fighting over the same resources. Pick one per cluster."
+      },
+      {
+        "title": "Ephemeral cluster, precious state",
+        "detail": "kind clusters are disposable; data seeded by hand inside them cannot be recreated. Seed from Git or scripts, never by hand."
+      },
+      {
+        "title": "Chart values scattered",
+        "detail": "Environment differences buried in chart defaults make local-vs-prod diffs unreviewable. Keep per-environment values in Git."
+      }
+    ],
+    "recommended_patterns": [
+      "Use kind for fast, disposable CI-grade clusters and K3s when a persistent local cluster is worth the weight.",
+      "Package the workload once as a Helm chart; keep environment values in versioned files.",
+      "Reconcile with exactly one controller (Argo CD or Flux) from Git, locally and in production alike.",
+      "Forbid manual edits: drift is corrected by Git, and a denylist of unmanaged resources is reviewed monthly."
+    ],
+    "related_resource_ids": [
+      "tech:kind",
+      "tech:k3s",
+      "tech:kubernetes",
+      "tech:helm",
+      "tech:argo-cd",
+      "tech:fluxcd",
+      "tech:docker"
+    ],
+    "verification_checklist": [
+      "A new machine reaches a reconciled cluster from the repo alone, following the README.",
+      "Editing a value in Git rolls the change; hand-editing the cluster is reverted by the controller.",
+      "Deleting the namespace and re-syncing restores the workload with no manual steps.",
+      "CI spins a kind cluster and runs the same Helm install used locally."
+    ],
+    "sources": [
+      {
+        "label": "kind documentation",
+        "url": "https://kind.sigs.k8s.io/"
+      },
+      {
+        "label": "Argo CD local setup docs",
+        "url": "https://argo-cd.readthedocs.io/en/latest/try_argo_cd_locally/"
+      },
+      {
+        "label": "Flux documentation",
+        "url": "https://fluxcd.io/flux/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Local Kubernetes That Matches Production\n\n## Match the semantics, not the logo\n\nThe point of a local cluster is reproducing production behavior: probes gating readiness, CoreDNS-based discovery, RBAC denying default-deny mistakes, and rollouts pacing traffic. kind gives conformance-tested throwaway clusters for that; K3s gives a persistent lightweight distribution when reinstalling add-ons every session costs more than its footprint.\n\n## One chart, Git-held values\n\nHelm packages the workload once. Environments differ only in values files stored in Git, so a reviewer can diff local against production completely. Chart defaults must never be the only place a production setting lives.\n\n## One reconciler, Git as truth\n\nArgo CD or Flux reconciles the cluster from Git with the same loop used in production. Manual changes are drift and get reverted; that friction is the feature. Pick one controller per cluster — two reconcilers owning the same resources will fight.\n\n## Throwaway by design\n\nTreat the cluster as reproducible output of the repo: chart, values, and a bootstrap script. If losing the cluster loses information, that information belongs in Git or a fixtures script, not in etcd.\n\n## Review questions\n\n- Can a new hire bootstrap a working cluster from the repo alone?\n- What currently lives in the cluster that is not in Git?\n- Which controller owns each namespace, and is there exactly one?\n- Does CI test the same chart install developers run locally?",
+    "path": "knowledge/problems/local-kubernetes-gitops.md",
+    "resolved_resources": [
+      {
+        "id": "tech:kind",
+        "name": "kind",
+        "kind": "developer_tool",
+        "summary": "Tool running local Kubernetes clusters inside Docker containers for fast, reproducible developer and CI testing of cluster-native workloads.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:k3s",
+        "name": "K3s",
+        "kind": "runtime_toolchain",
+        "summary": "Lightweight certified Kubernetes distribution packaging a production-grade cluster into a single small binary with containerd and embedded storage options.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kubernetes",
+        "name": "Kubernetes",
+        "kind": "developer_tool",
+        "summary": "Open-source container orchestration platform for declarative workload scheduling, service discovery, rolling deployments, autoscaling, and multi-node resilience.",
+        "icon_url": "https://media.brand.dev/a6452c31-62d6-448f-95c5-b717c59d2f7f.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:helm",
+        "name": "Helm",
+        "kind": "runtime_toolchain",
+        "summary": "Kubernetes package manager templating YAML manifests into versioned charts with dependency management, values overrides, and release rollback.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:argo-cd",
+        "name": "Argo CD",
+        "kind": "cloud_service",
+        "summary": "Declarative GitOps continuous-delivery controller syncing Kubernetes cluster state from Git with application health, diffs, rollbacks, and a UI.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:fluxcd",
+        "name": "Flux CD",
+        "kind": "developer_tool",
+        "summary": "CNCF GitOps toolkit reconciling Kubernetes clusters from Git using a CLI, source/image automation controllers, and declarative Flux resources.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:docker",
+        "name": "Docker Engine (Moby)",
+        "kind": "developer_tool",
+        "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
+        "icon_url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
         "icon_mode": "opaque"
       }
     ]
@@ -755,6 +1190,152 @@
         "kind": "cloud_service",
         "summary": "Developer-focused transactional and broadcast email delivery API with TypeScript/React Email templates, webhooks, and domain DKIM/SPF verification.",
         "icon_url": "https://media.brand.dev/000a34d4-2bb5-4ee0-944f-66a4ecef05b1.png",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "supply-chain-signing-sbom",
+    "title": "Signed Artifacts and SBOMs That Verify",
+    "domain": "security-engineering",
+    "summary": "Generate a CycloneDX SBOM per artifact, sign keylessly with Sigstore/Cosign, attach SLSA provenance, and verify all three at deploy time so shipped bits trace to source.",
+    "symptoms": [
+      "An incident asks 'what is in this image?' and nobody can answer without rebuilding.",
+      "Artifacts in the registry cannot be tied to a commit or a CI run.",
+      "A vulnerable base image is discovered weeks after it shipped everywhere.",
+      "Long-lived signing keys live in CI secrets and rotate rarely, if ever."
+    ],
+    "pitfalls": [
+      {
+        "title": "Signing without provenance",
+        "detail": "A signature proves a key signed the artifact, not how it was built. Without SLSA provenance, a compromised builder can sign clean-looking malware."
+      },
+      {
+        "title": "SBOM generated once, out of band",
+        "detail": "An SBOM produced by hand on a laptop drifts from the shipped artifact. It must be generated in the same CI job, from the same inputs."
+      },
+      {
+        "title": "Verify only in CI",
+        "detail": "If deploy-time admission does not verify signatures and provenance, a manually pushed image bypasses the whole pipeline."
+      },
+      {
+        "title": "Scanning without a gate",
+        "detail": "Advisory reports nobody acts on accumulate. The gate fails the build on fixable criticals; exceptions are time-boxed and recorded."
+      }
+    ],
+    "recommended_patterns": [
+      "Emit a CycloneDX SBOM with Syft in the build job and store it beside the artifact.",
+      "Sign keylessly with Cosign via the CI OIDC identity; record the transparency-log entry.",
+      "Attach SLSA provenance binding artifact digest to workflow, commit, and builder.",
+      "Fail the pipeline on OSV-Scanner/Trivy findings that are fixable; track the rest with expiry dates.",
+      "Verify signature, provenance, and SBOM presence at admission before rollout."
+    ],
+    "related_resource_ids": [
+      "tech:sigstore",
+      "tech:cosign",
+      "tech:slsa",
+      "tech:syft",
+      "resource:cyclonedx-specification",
+      "tech:osv-scanner",
+      "tech:trivy",
+      "tech:openssf-scorecard",
+      "tech:github-actions"
+    ],
+    "verification_checklist": [
+      "Build once and confirm the SBOM lists the actual packages in the shipped artifact.",
+      "Verify a signature and its Rekor entry from a clean machine with only the public identity.",
+      "Confirm an unsigned or tampered image is rejected at deploy time.",
+      "Confirm the gate fails on a deliberately vulnerable dependency and passes after the fix."
+    ],
+    "sources": [
+      {
+        "label": "Sigstore documentation",
+        "url": "https://docs.sigstore.dev/"
+      },
+      {
+        "label": "SLSA specification",
+        "url": "https://slsa.dev/"
+      },
+      {
+        "label": "CycloneDX specification",
+        "url": "https://cyclonedx.org/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Signed Artifacts and SBOMs That Verify\n\n## Inventory first\n\nAn SBOM is the evidence list for an artifact. Generate it in CI with Syft from the built image or layer tree, in CycloneDX so scanners, registries, and customers can consume the same document. Store it by digest next to the artifact; a floating tag is not an identity.\n\n## Bind artifact to builder\n\nCosign keyless signing ties the artifact to the CI OIDC identity that ran the job, with the Rekor transparency log as public witness. SLSA provenance adds the how: workflow definition, commit SHA, and builder identity. Together they let a verifier answer \"built by this workflow from this commit\" without trusting the registry's word.\n\n## Gate on advisories with teeth\n\nScan the SBOM and the image with OSV-Scanner and Trivy. Fail on fixable critical and high findings; allow-list the rest with owner and expiry. Score key upstream repositories with OpenSSF Scorecard when choosing dependencies whose compromise would become your incident.\n\n## Verify where it matters\n\nThe check that protects production runs at admission: signature valid, provenance matches the expected builder and source repo, SBOM present for the digest being deployed. CI-only verification fails the moment someone pushes by hand.\n\n## Review questions\n\n- Can any shipped digest be traced to commit, workflow, and builder in one lookup?\n- Does the deploy path reject an unsigned image pulled from the same registry?\n- How old is the oldest waived advisory, and who owns it?\n- Could a stolen CI secret mint a signature that verifies? What limits that blast radius?",
+    "path": "knowledge/problems/supply-chain-signing-sbom.md",
+    "resolved_resources": [
+      {
+        "id": "tech:sigstore",
+        "name": "Sigstore",
+        "kind": "developer_tool",
+        "summary": "Open-source signing ecosystem (Fulcio CA, Rekor transparency log, and Cosign CLI) for keyless signing and verification of containers, blobs, and attestations.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cosign",
+        "name": "cosign",
+        "kind": "developer_tool",
+        "summary": "Sigstore CLI for signing and verifying container images and artifacts with keyless OIDC identity, transparency logs, and SBOM attestations.",
+        "icon_url": "https://media.brand.dev/526b998e-53d9-4261-ab2e-bf1c71cdd97b.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:slsa",
+        "name": "SLSA",
+        "kind": "engineering_resource",
+        "summary": "SLSA (Supply-chain Levels for Software Artifacts) is an OpenSSF security framework defining build levels and provenance requirements to prevent tampering with software artifacts.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:syft",
+        "name": "Syft",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 CLI tool and Go library by Anchore that generates a Software Bill of Materials (SBOM) from container images, filesystems, and archives across dozens of packaging ecosystems.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "resource:cyclonedx-specification",
+        "name": "CycloneDX Specification",
+        "kind": "engineering_resource",
+        "summary": "Open standard (OWASP) for Software Bills of Materials describing components, dependencies, vulnerabilities, and supplier data in JSON/XML documents.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:osv-scanner",
+        "name": "OSV-Scanner",
+        "kind": "developer_tool",
+        "summary": "Google's open-source vulnerability scanner matching lockfiles, SBOMs, Git commits, and container images against the distributed OSV.dev advisory database.",
+        "icon_url": "https://media.brand.dev/3f68d258-d64c-443e-9c3f-e447e0689318.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:trivy",
+        "name": "Trivy",
+        "kind": "developer_tool",
+        "summary": "All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation.",
+        "icon_url": "https://media.brand.dev/e78c0a33-171c-4c2a-a246-f9624ce2e82e.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:openssf-scorecard",
+        "name": "OpenSSF Scorecard",
+        "kind": "developer_tool",
+        "summary": "OpenSSF Scorecard analyses open-source repositories against security best-practice checks (branch protection, pinned deps, code review, fuzzing, and more) and emits scores for CI and public dashboards.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:github-actions",
+        "name": "GitHub Actions",
+        "kind": "cloud_service",
+        "summary": "Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners.",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
         "icon_mode": "dark"
       }
     ]

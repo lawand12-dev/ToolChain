@@ -10,48 +10,63 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [CockroachDB](./relational-databases/cockroachdb.md) | `tech:cockroachdb` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Distributed SQL database built for resilience and horizontal scale, exposing PostgreSQL-style SQL with serializable transactions across clusters. |
 | [MariaDB](./relational-databases/mariadb.md) | `tech:mariadb` | `database_engine` | `13.1.2` | `GPL-2.0-only` | active (verified) | Community-developed fork of MySQL with drop-in wire/client compatibility, multiple storage engines (InnoDB/Aria/MyRocks/ColumnStore), and GPLv2 server licensing. |
 | [MySQL](./relational-databases/mysql.md) | `tech:mysql` | `database_engine` | `26.10.0` | `GPL-2.0-only` | active (verified) | Oracle's GPL-licensed relational database server with InnoDB transactions, MySQL-dialect SQL, replication, and broad driver and tooling support. |
+| [Neon](./relational-databases/neon.md) | `tech:neon` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Serverless hosted PostgreSQL platform separating storage and compute, with autoscaling, database branching, and instant restore for modern applications. |
 | [PostgreSQL](./relational-databases/postgresql.md) | `tech:postgresql` | `database_engine` | `19.x` | `PostgreSQL` | active (verified) | Open-source ACID-compliant object-relational database with MVCC concurrency, extensible indexing, JSONB, and a mature extension ecosystem. |
 | [SQLite](./relational-databases/sqlite.md) | `tech:sqlite` | `database_engine` | `3.54.1` | `blessing` | active (verified) | Self-contained, serverless, public-domain embedded ACID SQL database engine with built-in FTS5 full-text search and single-file storage. |
 | [TiDB](./relational-databases/tidb.md) | `tech:tidb` | `database_engine` | `8.5.8` | `Apache-2.0` | active (verified) | PingCAP's distributed MySQL-compatible SQL database with TiKV transactional storage, PD scheduling, horizontal scaling, and optional TiFlash HTAP. |
+| [Turso (libSQL)](./relational-databases/turso.md) | `tech:turso` | `database_engine` | `unknown` | `MIT` | active (verified) | SQLite-compatible database built on libSQL, usable embedded locally or as a replicated distributed database with HTTP access. |
 
 ## NoSQL & Analytical Databases (`nosql-databases/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Amazon DynamoDB](./nosql-databases/dynamodb.md) | `tech:dynamodb` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | AWS-managed serverless NoSQL database using key-value and document items, with single-digit-millisecond access at virtually any scale. |
 | [Apache Cassandra](./nosql-databases/cassandra.md) | `tech:cassandra` | `database_engine` | `5.0.9` | `Apache-2.0` | active (verified) | Apache distributed wide-column database with peer-to-peer replication, tunable consistency, and linear write scaling for high-availability workloads. |
 | [ClickHouse](./nosql-databases/clickhouse.md) | `tech:clickhouse` | `database_engine` | `26.11.6.4` | `Apache-2.0` | active (verified) | Open-source distributed columnar OLAP database engineered for real-time analytical queries, observability telemetry, and high-throughput append-only ingestion. |
 | [DuckDB](./nosql-databases/duckdb.md) | `tech:duckdb` | `database_engine` | `2.0.0` | `MIT` | active (verified) | In-process columnar analytical SQL database engine for fast local OLAP queries over Parquet, CSV, JSON, Arrow, and remote object storage. |
+| [Firebase](./nosql-databases/firebase.md) | `tech:firebase` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | Google backend platform bundling Firestore document database, authentication, storage, and hosting APIs for web and mobile applications. |
+| [InfluxDB](./nosql-databases/influxdb.md) | `tech:influxdb` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Time-series database for metrics, events, and IoT telemetry, storing timestamped data with query support for analytical access patterns. |
 | [MongoDB](./nosql-databases/mongodb.md) | `tech:mongodb` | `database_engine` | `9.0.9` | `SSPL-1.0` | active (verified) | Document-oriented NoSQL database storing JSON-like BSON documents with flexible schemas, horizontal sharding, and replica-set high availability, licensed source-available under SSPL-1.0. |
+| [QuestDB](./nosql-databases/questdb.md) | `tech:questdb` | `database_engine` | `unknown` | `Apache-2.0` | active (verified) | High-performance time-series database using a columnar engine and SQL with fast ingestion, designed for high-throughput analytical workloads. |
 | [ScyllaDB](./nosql-databases/scylladb.md) | `tech:scylladb` | `database_engine` | `2026.4.1` | `LicenseRef-ScyllaDB-Source-Available` | active (verified) | Cassandra-compatible wide-column database rewritten in C++ for high throughput and low latency, distributed under a source-available license. |
 
 ## Graph Databases (`graph-databases/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [ArangoDB](./graph-databases/arangodb.md) | `tech:arangodb` | `database_engine` | `unknown` | `Apache-2.0` | active (verified) | Multi-model database combining documents, key-value, and graph storage with the AQL query language in a single engine. |
 | [Dgraph](./graph-databases/dgraph.md) | `tech:dgraph` | `database_engine` | `25.5.1` | `Apache-2.0` | active (verified) | Dgraph is a distributed, horizontally scalable graph database with a native GraphQL API layer, DQL queries, ACID transactions, and real-time analytics. |
 | [JanusGraph](./graph-databases/janusgraph.md) | `tech:janusgraph` | `database_engine` | `1.2.0` | `Apache-2.0` | active (verified) | Distributed graph database over pluggable storage backends (Cassandra, HBase, ScyllaDB) and index backends (Elasticsearch, Solr, Lucene) queried with Gremlin/TinkerPop. |
 | [Memgraph](./graph-databases/memgraph.md) | `tech:memgraph` | `database_engine` | `3.14.0` | `BSL-1.1` | active (verified) | In-memory C++ property graph database compatible with Cypher and the Bolt protocol, built for low-latency real-time streaming analytics and GraphRAG. |
 | [Neo4j](./graph-databases/neo4j.md) | `tech:neo4j` | `database_engine` | `2026.10.2` | `GPL-3.0-only` | active (verified) | Native property graph database using the Cypher query language for multi-hop traversals, knowledge graphs, fraud rings, and dependency analysis. |
+| [SurrealDB](./graph-databases/surrealdb.md) | `tech:surrealdb` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Multi-model database combining documents, graph relations, and real-time queries in one engine queryable with SurrealQL. |
 
 ## Vector Databases (`vector-databases/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Chroma](./vector-databases/chroma.md) | `tech:chroma` | `database_engine` | `1.5.9` | `Apache-2.0` | active (verified) | Open-source embedding database for storing embeddings, documents, and metadata with similarity search, built for AI application data layers. |
+| [LanceDB](./vector-databases/lancedb.md) | `tech:lancedb` | `database_engine` | `unknown` | `Apache-2.0` | active (verified) | Embedded open-source database for storing, indexing, and querying vectors and multimodal data built on the Lance format. |
 | [Milvus](./vector-databases/milvus.md) | `tech:milvus` | `database_engine` | `3.0.7` | `Apache-2.0` | active (verified) | Cloud-native distributed vector database by Zilliz/LF AI & Data for scalable billion-scale ANN search, hybrid retrieval, and multi-tenancy, Apache-2.0 licensed. |
 | [pgvector](./vector-databases/pgvector.md) | `tech:pgvector` | `database_engine` | `0.8.7` | `PostgreSQL` | active (verified) | Open-source PostgreSQL extension adding vector data types and HNSW/IVFFlat approximate nearest-neighbor indexes inside ACID SQL transactions. |
+| [Pinecone](./vector-databases/pinecone.md) | `tech:pinecone` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Fully managed vector database service for storing embeddings and serving low-latency similarity search at application scale. |
 | [Qdrant](./vector-databases/qdrant.md) | `tech:qdrant` | `database_engine` | `1.20.2` | `Apache-2.0` | active (verified) | Open-source Rust vector database and similarity search engine for embedding retrieval, supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval. |
+| [Vespa](./vector-databases/vespa.md) | `tech:vespa` | `database_engine` | `unknown` | `Apache-2.0` | active (verified) | Open-source search and ranking engine combining vector, text, and structured search with machine-learned ranking at large scale. |
 | [Weaviate](./vector-databases/weaviate.md) | `tech:weaviate` | `database_engine` | `1.41.3` | `BSD-3-Clause` | active (verified) | Open-source vector database with hybrid (vector+keyword) search, rich filtering, and pluggable vectorizer modules; enterprise features under a separate license. |
 
 ## Search Engines (`search-engines/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Algolia](./search-engines/algolia.md) | `tech:algolia` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Hosted search-as-a-service platform providing typo-tolerant full-text and hybrid search APIs with merchandising and relevance controls. |
 | [Apache Solr](./search-engines/solr.md) | `tech:solr` | `database_engine` | `10.1.0` | `Apache-2.0` | active (verified) | Enterprise search platform built on Apache Lucene offering full-text search, faceting, clustering, and distributed indexing over a REST/XML/JSON API. |
+| [Elasticsearch](./search-engines/elasticsearch.md) | `tech:elasticsearch` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Distributed search and analytics engine storing JSON documents with Lucene indexing, powering full-text search, observability, and vector retrieval. |
 | [Meilisearch](./search-engines/meilisearch.md) | `tech:meilisearch` | `database_engine` | `1.56.1` | `MIT` | active (verified) | MIT-licensed Rust full-text and hybrid vector search engine delivering typo-tolerant, faceted, search-as-you-type queries out of the box. |
 | [OpenSearch](./search-engines/opensearch.md) | `tech:opensearch` | `database_engine` | `3.10.1` | `Apache-2.0` | active (verified) | Apache-2.0 distributed search and analytics engine (fork of Elasticsearch 7.10) with Lucene-based full-text/vector search, Dashboards, and a plugin ecosystem under the OpenSearch Software Foundation. |
+| [Pagefind](./search-engines/pagefind.md) | `tech:pagefind` | `database_engine` | `unknown` | `MIT` | active (verified) | Static search library that builds a small full-text index from HTML at build time and runs entirely in the visitor's browser. |
 | [Typesense](./search-engines/typesense.md) | `tech:typesense` | `database_engine` | `30.2` | `GPL-3.0-only` | active (verified) | Open-source C++ in-memory search engine delivering typo-tolerant instant search, faceting, geo-search, and hybrid vector search with Raft clustering. |
 
 ## Caching & Key-Value (`caching-kv/`)
@@ -59,8 +74,10 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Dragonfly](./caching-kv/dragonfly.md) | `tech:dragonfly` | `database_engine` | `2.2.0` | `LicenseRef-Dragonfly-Source-Available` | active (verified) | Dragonfly is a high-performance in-memory key-value and document store compatible with Redis and Memcached wire protocols, built for multi-core throughput. |
+| [etcd](./caching-kv/etcd.md) | `tech:etcd` | `database_engine` | `unknown` | `Apache-2.0` | active (verified) | Distributed reliable key-value store providing strongly consistent configuration, service discovery, and leader election via Raft consensus. |
 | [Memcached](./caching-kv/memcached.md) | `tech:memcached` | `database_engine` | `1.6.46` | `BSD-3-Clause` | active (verified) | Mature BSD-licensed distributed memory object cache with a simple key-value protocol, slab allocation, and sub-millisecond reads for ephemeral hot data. |
 | [Redis](./caching-kv/redis.md) | `tech:redis` | `database_engine` | `8.8.1` | `AGPL-3.0-only` | active (verified) | In-memory data structure store for caching, rate limiting, pub/sub, streams, JSON, and vector sets; Redis 8+ is tri-licensed under AGPLv3, RSALv2, or SSPLv1. |
+| [Upstash](./caching-kv/upstash.md) | `tech:upstash` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Serverless managed data platform offering Redis-compatible databases and messaging over HTTP and RESP with usage-based pricing. |
 | [Valkey](./caching-kv/valkey.md) | `tech:valkey` | `database_engine` | `9.2.0` | `BSD-3-Clause` | active (verified) | Linux Foundation BSD-3-Clause in-memory key-value data store forked from Redis 7.2.4, providing sub-millisecond caching, pub/sub, streams, and cluster sharding. |
 
 ## ORMs & Query Builders (`orms-query-builders/`)
@@ -68,17 +85,24 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Drizzle ORM](./orms-query-builders/drizzle-orm.md) | `tech:drizzle-orm` | `library` | `0.45.4` | `Apache-2.0` | active (verified) | Headless TypeScript SQL ORM and query builder mirroring SQL syntax with zero native query engine binary and edge-runtime compatibility. |
+| [Knex.js](./orms-query-builders/knex.md) | `tech:knex` | `library` | `unknown` | `MIT` | active (verified) | Flexible SQL query builder for Node.js with schema builder, migrations, and transactions across major relational databases. |
 | [Kysely](./orms-query-builders/kysely.md) | `tech:kysely` | `library` | `0.29.9` | `MIT` | active (verified) | Type-safe TypeScript SQL query builder and database client (inspired by Knex) with autocompletion-friendly APIs across Postgres, MySQL, SQLite, and MSSQL dialects. |
 | [MikroORM](./orms-query-builders/mikro-orm.md) | `tech:mikro-orm` | `library` | `7.2.13` | `MIT` | active (verified) | TypeScript ORM for SQL and MongoDB with Unit of Work, identity map, data mappers, migrations, and support for PostgreSQL, MySQL, MariaDB, and SQLite. |
 | [Prisma ORM](./orms-query-builders/prisma.md) | `tech:prisma` | `library` | `7.10.1` | `Apache-2.0` | active (verified) | Schema-first TypeScript ORM featuring declarative Prisma Schema Language, generated type-safe client queries, and automated SQL migrations. |
+| [Sequelize](./orms-query-builders/sequelize.md) | `tech:sequelize` | `library` | `unknown` | `MIT` | active (verified) | Promise-based SQL ORM for Node.js supporting PostgreSQL, MySQL, MariaDB, SQLite, and MSSQL with models, associations, and migrations. |
 | [SQLAlchemy](./orms-query-builders/sqlalchemy.md) | `tech:sqlalchemy` | `library` | `2.1.10` | `MIT` | active (verified) | Python SQL toolkit and ORM with Core expression language, declarative ORM mappings, connection pooling, and migrations via Alembic. |
+| [sqlc](./orms-query-builders/sqlc.md) | `tech:sqlc` | `library` | `unknown` | `MIT` | active (verified) | CLI that compiles SQL queries and schemas into type-safe application code for Go, Kotlin, Python, and TypeScript targets. |
+| [TypeORM](./orms-query-builders/typeorm.md) | `tech:typeorm` | `library` | `unknown` | `MIT` | active (verified) | TypeScript and JavaScript ORM supporting DataMapper and Active Record patterns across SQL and MongoDB databases. |
 
 ## Messaging & Data Pipelines (`messaging-pipelines/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Apache Airflow](./messaging-pipelines/airflow.md) | `tech:airflow` | `developer_tool` | `unknown` | `Apache-2.0` | active (verified) | Workflow orchestration platform that schedules Python-defined DAGs for data pipelines with retries, monitoring, and a web UI. |
 | [Apache Kafka](./messaging-pipelines/kafka.md) | `tech:kafka` | `framework` | `4.4.0` | `Apache-2.0` | active (verified) | Distributed event-streaming platform organizing durable, partitioned, replicated log records into topics consumed by stream processors and services at scale. |
+| [dbt](./messaging-pipelines/dbt.md) | `tech:dbt` | `library` | `unknown` | `Apache-2.0` | active (verified) | SQL-based transformation framework that builds, tests, and documents analytics models in the warehouse with versioned project code. |
 | [NATS](./messaging-pipelines/nats.md) | `tech:nats` | `framework` | `2.15.3` | `Apache-2.0` | active (verified) | Lightweight high-performance messaging server by Synadia providing pub/sub, request-reply, queues, and JetStream durable streaming. |
 | [RabbitMQ](./messaging-pipelines/rabbitmq.md) | `tech:rabbitmq` | `framework` | `4.4.1` | `MPL-2.0` | active (verified) | Mature multi-protocol message broker (AMQP 0-9-1, AMQP 1.0, MQTT, STOMP, Stream) with quorum queues and exchange-based routing. |
+| [Redpanda](./messaging-pipelines/redpanda.md) | `tech:redpanda` | `database_engine` | `unknown` | `Apache-2.0` | active (verified) | Kafka-compatible event streaming platform with a distributed replicated log, tiered storage, and the rpk CLI for topics and clusters. |
 | [Temporal](./messaging-pipelines/temporal.md) | `tech:temporal` | `framework` | `1.29.x` | `MIT` | active (verified) | Open-source durable execution platform and workflow framework that preserves long-running application state across crashes, retries, and deployments. |
 

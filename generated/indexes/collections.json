@@ -579,6 +579,186 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "llm-gateway-routing-and-eval-stack",
+    "title": "LLM Gateway Routing and Evaluation Stack",
+    "collection_type": "use_case",
+    "summary": "Multi-provider LLM access through OpenRouter, Groq, Together AI, Bedrock, and Vertex AI, with Braintrust, Helicone, Ragas, and Langfuse for tracing and evaluation.",
+    "problem_statement": "Applications hard-wired to one model provider break on outages, price changes, and rate limits, and ship prompt changes without evals that catch retrieval or answer-quality regressions.",
+    "architecture_notes": "Route requests through a gateway (OpenRouter by default) with ordered model fallbacks and per-provider keys kept server-side; send traces to Helicone or Langfuse; gate prompt and retrieval changes with Ragas metrics and Braintrust experiments before promotion.",
+    "setup_order": [
+      "Create provider accounts and store API keys in the secret manager, never in client code.",
+      "Point the app at OpenRouter with an ordered fallback model list matching your latency and cost budget.",
+      "Add Helicone or Langfuse tracing on the gateway client to capture model, tokens, cost, and latency.",
+      "Build a small golden dataset and run Ragas retrieval/answer metrics in CI for prompt changes.",
+      "Promote prompt versions only after Braintrust experiments beat the current production baseline."
+    ],
+    "tradeoffs": [
+      "Gateway routing adds a network hop and a vendor between the app and providers; direct SDKs remove that hop at the cost of owning failover logic.",
+      "Fallback models differ in quality and format adherence; treat a fallback as a degraded mode that still needs eval coverage, not an invisible swap."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:openrouter",
+        "role": "Primary gateway with provider routing, model fallbacks, and unified API keys."
+      },
+      {
+        "id": "tech:groq",
+        "role": "Low-latency inference provider used as a speed-optimized fallback target."
+      },
+      {
+        "id": "tech:together-ai",
+        "role": "Open-weight model hosting provider for cost-sensitive fallback chains."
+      },
+      {
+        "id": "tech:amazon-bedrock",
+        "role": "AWS-native model access when data residency or IAM controls require it."
+      },
+      {
+        "id": "tech:vertex-ai",
+        "role": "Google Cloud model access for workloads already standardized on GCP."
+      },
+      {
+        "id": "tech:openai-api",
+        "role": "Direct frontier model access when gateway abstraction is not wanted."
+      },
+      {
+        "id": "tech:anthropic-api",
+        "role": "Direct Anthropic model access as a first-party provider option."
+      },
+      {
+        "id": "tech:helicone",
+        "role": "Gateway-level observability for cost, latency, and cache behavior."
+      },
+      {
+        "id": "tech:langfuse",
+        "role": "Self-hostable LLM tracing and prompt/version management."
+      },
+      {
+        "id": "tech:braintrust",
+        "role": "Experiment tracking and eval-driven promotion of prompt changes."
+      },
+      {
+        "id": "tech:ragas",
+        "role": "RAG quality metrics for retrieval and answer faithfulness in CI."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:openrouter",
+        "role": "Primary gateway with provider routing, model fallbacks, and unified API keys.",
+        "name": "OpenRouter",
+        "kind": "cloud_service",
+        "summary": "Hosted multi-provider LLM gateway exposing models from many vendors through one OpenAI-compatible API with usage-based per-token billing.",
+        "path": "knowledge/resources/ai-ml/model-providers/openrouter.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:groq",
+        "role": "Low-latency inference provider used as a speed-optimized fallback target.",
+        "name": "Groq",
+        "kind": "cloud_service",
+        "summary": "Hosted LLM inference API on Groq LPU hardware, offering OpenAI-compatible chat completions focused on very low latency and usage-based billing.",
+        "path": "knowledge/resources/ai-ml/model-providers/groq.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:together-ai",
+        "role": "Open-weight model hosting provider for cost-sensitive fallback chains.",
+        "name": "Together AI",
+        "kind": "cloud_service",
+        "summary": "Hosted inference, fine-tuning, and dedicated-endpoint platform for open-weight models with an OpenAI-compatible API and usage-based pricing.",
+        "path": "knowledge/resources/ai-ml/model-providers/together-ai.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:amazon-bedrock",
+        "role": "AWS-native model access when data residency or IAM controls require it.",
+        "name": "Amazon Bedrock",
+        "kind": "cloud_service",
+        "summary": "AWS managed service providing access to foundation models from AWS and third parties via Converse and InvokeModel APIs with IAM-based authentication.",
+        "path": "knowledge/resources/ai-ml/model-providers/amazon-bedrock.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vertex-ai",
+        "role": "Google Cloud model access for workloads already standardized on GCP.",
+        "name": "Google Vertex AI",
+        "kind": "cloud_service",
+        "summary": "Google Cloud managed ML platform giving API access to Gemini and partner/open models via Model Garden with Google-account IAM authentication.",
+        "path": "knowledge/resources/ai-ml/model-providers/vertex-ai.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openai-api",
+        "role": "Direct frontier model access when gateway abstraction is not wanted.",
+        "name": "OpenAI API",
+        "kind": "cloud_service",
+        "summary": "Hosted multimodal LLM and reasoning model platform offering the Responses API, Structured Outputs, embeddings, audio, and official TypeScript/Python SDKs.",
+        "path": "knowledge/resources/ai-ml/model-providers/openai-api.md",
+        "icon_url": "https://media.brand.dev/f8259c33-850d-47d0-8bcd-6106143f96af.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:anthropic-api",
+        "role": "Direct Anthropic model access as a first-party provider option.",
+        "name": "Anthropic Claude API",
+        "kind": "cloud_service",
+        "summary": "Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration.",
+        "path": "knowledge/resources/ai-ml/model-providers/anthropic-api.md",
+        "icon_url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:helicone",
+        "role": "Gateway-level observability for cost, latency, and cache behavior.",
+        "name": "Helicone",
+        "kind": "cloud_service",
+        "summary": "Hosted LLM observability and AI gateway that logs requests, cost, and latency through a proxy header or base-URL change, with caching and rate-limit features.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/helicone.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:langfuse",
+        "role": "Self-hostable LLM tracing and prompt/version management.",
+        "name": "Langfuse",
+        "kind": "developer_tool",
+        "summary": "Open-source LLM engineering and observability platform for tracing agent runs, versioning prompts, scoring evaluations, and tracking token latency and cost.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/langfuse.md",
+        "icon_url": "https://media.brand.dev/8808845b-dfb8-445b-9dd9-bc4a3092220f.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:braintrust",
+        "role": "Experiment tracking and eval-driven promotion of prompt changes.",
+        "name": "Braintrust",
+        "kind": "cloud_service",
+        "summary": "Hosted AI evaluation and observability platform for scoring LLM outputs, running eval datasets in CI, and tracing production AI applications.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/braintrust.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ragas",
+        "role": "RAG quality metrics for retrieval and answer faithfulness in CI.",
+        "name": "Ragas",
+        "kind": "library",
+        "summary": "Apache-2.0 Python library for evaluating RAG pipelines with metrics such as faithfulness, answer relevancy, and context recall precision.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/ragas.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "local-first-developer-toolkit",
     "title": "Local-First Fast Developer Toolkit",
     "collection_type": "use_case",
@@ -668,6 +848,129 @@
         "path": "knowledge/resources/ai-ml/inference-engines/ollama.md",
         "icon_url": "https://media.brand.dev/a317d1c6-497b-4764-887a-81adabe91f3a.png",
         "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "local-kubernetes-gitops-stack",
+    "title": "Local Kubernetes and GitOps Stack",
+    "collection_type": "reference_stack",
+    "summary": "Reproducible local clusters with kind or K3s, Helm-packaged workloads, and Argo CD or Flux reconciliation from Git, matching production Kubernetes semantics.",
+    "problem_statement": "Docker-Compose-only local setups hide Kubernetes-specific failures (probes, RBAC, scheduling, ingress) that surface only after deployment, and manual cluster setup drifts between laptops.",
+    "architecture_notes": "kind spins a throwaway conformance cluster in Docker for CI-scale testing; K3s runs a lightweight full distribution locally; Helm templates the workload once; Argo CD or Flux reconciles the cluster from Git so local behavior matches the production GitOps loop.",
+    "setup_order": [
+      "Create the throwaway cluster with kind for tests or K3s for a persistent local cluster.",
+      "Package the workload as a versioned Helm chart with environment values overlays.",
+      "Install Argo CD or Flux and point it at the Git repository holding chart values.",
+      "Confirm reconciliation, drift correction, and rollback work before calling the setup done."
+    ],
+    "tradeoffs": [
+      "kind clusters run Kubernetes-in-Docker and cannot test node-level behavior; K3s is closer to a real node but heavier.",
+      "Running both Argo CD and Flux duplicates controllers; pick one reconciler per cluster."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:kind",
+        "role": "Throwaway Kubernetes-in-Docker clusters for local and CI testing."
+      },
+      {
+        "id": "tech:k3s",
+        "role": "Lightweight certified Kubernetes distribution for local clusters."
+      },
+      {
+        "id": "tech:kubernetes",
+        "role": "Container orchestration platform the local stack mirrors."
+      },
+      {
+        "id": "tech:helm",
+        "role": "Chart packaging and templating for Kubernetes workloads."
+      },
+      {
+        "id": "tech:argo-cd",
+        "role": "Declarative GitOps continuous delivery controller."
+      },
+      {
+        "id": "tech:fluxcd",
+        "role": "GitOps toolkit reconciling clusters and workloads from Git."
+      },
+      {
+        "id": "tech:docker",
+        "role": "Container runtime underpinning kind clusters."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:kind",
+        "role": "Throwaway Kubernetes-in-Docker clusters for local and CI testing.",
+        "name": "kind",
+        "kind": "developer_tool",
+        "summary": "Tool running local Kubernetes clusters inside Docker containers for fast, reproducible developer and CI testing of cluster-native workloads.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/kind.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:k3s",
+        "role": "Lightweight certified Kubernetes distribution for local clusters.",
+        "name": "K3s",
+        "kind": "runtime_toolchain",
+        "summary": "Lightweight certified Kubernetes distribution packaging a production-grade cluster into a single small binary with containerd and embedded storage options.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/k3s.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kubernetes",
+        "role": "Container orchestration platform the local stack mirrors.",
+        "name": "Kubernetes",
+        "kind": "developer_tool",
+        "summary": "Open-source container orchestration platform for declarative workload scheduling, service discovery, rolling deployments, autoscaling, and multi-node resilience.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/kubernetes.md",
+        "icon_url": "https://media.brand.dev/a6452c31-62d6-448f-95c5-b717c59d2f7f.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:helm",
+        "role": "Chart packaging and templating for Kubernetes workloads.",
+        "name": "Helm",
+        "kind": "runtime_toolchain",
+        "summary": "Kubernetes package manager templating YAML manifests into versioned charts with dependency management, values overrides, and release rollback.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/helm.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:argo-cd",
+        "role": "Declarative GitOps continuous delivery controller.",
+        "name": "Argo CD",
+        "kind": "cloud_service",
+        "summary": "Declarative GitOps continuous-delivery controller syncing Kubernetes cluster state from Git with application health, diffs, rollbacks, and a UI.",
+        "path": "knowledge/resources/infrastructure-ops/iac-provisioning/argo-cd.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:fluxcd",
+        "role": "GitOps toolkit reconciling clusters and workloads from Git.",
+        "name": "Flux CD",
+        "kind": "developer_tool",
+        "summary": "CNCF GitOps toolkit reconciling Kubernetes clusters from Git using a CLI, source/image automation controllers, and declarative Flux resources.",
+        "path": "knowledge/resources/infrastructure-ops/iac-provisioning/fluxcd.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:docker",
+        "role": "Container runtime underpinning kind clusters.",
+        "name": "Docker Engine (Moby)",
+        "kind": "developer_tool",
+        "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
+        "path": "knowledge/resources/infrastructure-ops/containers-orchestration/docker.md",
+        "icon_url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
+        "icon_mode": "opaque"
       }
     ]
   },
@@ -1070,6 +1373,115 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "rust-native-toolchain-stack",
+    "title": "Rust Native Toolchain Stack",
+    "collection_type": "reference_stack",
+    "summary": "End-to-end Rust development with Cargo builds, Clippy lints, Cargo Test suites, and Wasmtime sandboxed execution for native binaries and WebAssembly components.",
+    "problem_statement": "Rust teams often assemble build, lint, test, and sandbox tooling ad hoc, losing the guarantees Cargo workspaces, Clippy lints, and capability-based Wasm execution provide by default.",
+    "architecture_notes": "Cargo drives builds, dependency resolution, and workspace tests; Clippy raises lint levels in CI; binaries or Wasm components run under Wasmtime when untrusted code must execute with capability-limited host access.",
+    "setup_order": [
+      "Scaffold the workspace with Cargo and pin the toolchain with rust-toolchain.toml.",
+      "Run Clippy with warnings denied in CI alongside formatting checks.",
+      "Exercise library and binary crates with Cargo Test before release builds.",
+      "Execute untrusted plugin code through Wasmtime components instead of in-process linking."
+    ],
+    "tradeoffs": [
+      "Compile-time guarantees cost iteration speed; keep incremental profiles tuned rather than weakening checks.",
+      "Wasmtime capability restrictions require explicit host-function design for plugins that need I/O."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:rust",
+        "role": "Systems language with compile-time memory and thread safety."
+      },
+      {
+        "id": "tech:cargo",
+        "role": "Build system and package manager for Rust crates and workspaces."
+      },
+      {
+        "id": "tech:clippy",
+        "role": "Official lint suite integrated with Cargo."
+      },
+      {
+        "id": "tech:cargo-test",
+        "role": "Standard test runner for Rust unit and integration suites."
+      },
+      {
+        "id": "tech:wasmtime",
+        "role": "WebAssembly runtime for sandboxed component execution."
+      },
+      {
+        "id": "tech:tauri",
+        "role": "Desktop application backend written in Rust."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:rust",
+        "role": "Systems language with compile-time memory and thread safety.",
+        "name": "Rust",
+        "kind": "language",
+        "summary": "Compiled systems programming language enforcing compile-time memory safety and thread safety via ownership and borrowing without a garbage collector.",
+        "path": "knowledge/resources/foundations/languages/rust.md",
+        "icon_url": "https://media.brand.dev/86035ec8-33d0-4d4a-bdb4-a767f9f63072.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:cargo",
+        "role": "Build system and package manager for Rust crates and workspaces.",
+        "name": "Cargo",
+        "kind": "runtime_toolchain",
+        "summary": "Rust build system and package manager resolving crates.io dependencies, compiling workspaces, and producing reproducible Cargo.lock builds.",
+        "path": "knowledge/resources/foundations/package-managers/cargo.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:clippy",
+        "role": "Official lint suite integrated with Cargo.",
+        "name": "Clippy",
+        "kind": "developer_tool",
+        "summary": "Rust's official linter (Clippy) that catches idiomatic mistakes, perf issues, and style problems beyond rustc warnings, with machine-applicable fix suggestions.",
+        "path": "knowledge/resources/quality-security/linting-formatting/clippy.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cargo-test",
+        "role": "Standard test runner for Rust unit and integration suites.",
+        "name": "Cargo Test",
+        "kind": "developer_tool",
+        "summary": "Cargo's built-in test runner that compiles unit/integration tests and doc tests, runs them in parallel by default, and reports failures with backtraces.",
+        "path": "knowledge/resources/quality-security/testing-frameworks/cargo-test.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:wasmtime",
+        "role": "WebAssembly runtime for sandboxed component execution.",
+        "name": "Wasmtime",
+        "kind": "runtime_toolchain",
+        "summary": "Standalone WebAssembly runtime from the Bytecode Alliance executing Wasm modules and components with WASI system access.",
+        "path": "knowledge/resources/foundations/runtimes/wasmtime.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:tauri",
+        "role": "Desktop application backend written in Rust.",
+        "name": "Tauri",
+        "kind": "framework",
+        "summary": "Rust-backed framework for small, memory-safe cross-platform desktop and mobile apps pairing any web frontend with the OS native WebView.",
+        "path": "knowledge/resources/application-engineering/desktop-frameworks/tauri.md",
+        "icon_url": "https://media.brand.dev/67212827-9722-47b9-bb42-c3e64b4f0711.svg",
+        "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "self-hosted-infra-and-observability",
     "title": "Self-Hosted Infrastructure & Telemetry Stack",
     "collection_type": "reference_stack",
@@ -1160,6 +1572,158 @@
         "path": "knowledge/resources/infrastructure-ops/observability-telemetry/opentelemetry.md",
         "icon_url": "https://media.brand.dev/634b5d83-fe10-4e30-a9ff-ffe3954c55e2.svg",
         "icon_mode": "light"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "supply-chain-signing-and-sbom-gate",
+    "title": "Supply-Chain Signing and SBOM Gate",
+    "collection_type": "use_case",
+    "summary": "Keyless artifact signing with Sigstore and Cosign, SLSA provenance, CycloneDX SBOMs from Syft, and advisory scans with OSV-Scanner and Trivy gating releases.",
+    "problem_statement": "Teams ship container images and packages with no verifiable link between the built artifact, its source commit, and its component inventory, so incident response starts from guesswork.",
+    "architecture_notes": "CI builds the artifact, Syft emits a CycloneDX SBOM, Cosign signs keylessly via Sigstore Fulcio/Rekor, and the SLSA provenance attestation binds artifact to workflow and commit; OSV-Scanner and Trivy fail the gate on known-vulnerable components before deploy-time verification.",
+    "setup_order": [
+      "Generate a CycloneDX SBOM for every build artifact with Syft in CI.",
+      "Sign images and blobs keylessly with Cosign using the CI OIDC identity.",
+      "Attach SLSA provenance so verifiers can check builder, workflow, and source ref.",
+      "Scan the SBOM and image with OSV-Scanner and Trivy; fail on fixable criticals.",
+      "Verify signatures and provenance at deploy time before admitting the artifact."
+    ],
+    "tradeoffs": [
+      "Keyless signing removes key custody but ties trust to the OIDC issuer and transparency log availability.",
+      "SBOM completeness depends on scanner coverage; a green gate means no known advisories, not no vulnerabilities."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:sigstore",
+        "role": "Keyless signing infrastructure: Fulcio CA and Rekor transparency log."
+      },
+      {
+        "id": "tech:cosign",
+        "role": "CLI that signs and verifies containers, blobs, and attestations."
+      },
+      {
+        "id": "tech:slsa",
+        "role": "Provenance framework levels for build integrity claims."
+      },
+      {
+        "id": "tech:syft",
+        "role": "SBOM generation in CycloneDX and SPDX formats from images and filesystems."
+      },
+      {
+        "id": "resource:cyclonedx-specification",
+        "role": "SBOM format specification exchanged with scanners and registries."
+      },
+      {
+        "id": "tech:osv-scanner",
+        "role": "Lockfile and SBOM vulnerability scanning against the OSV database."
+      },
+      {
+        "id": "tech:trivy",
+        "role": "Image, filesystem, and IaC scanning for known vulnerabilities."
+      },
+      {
+        "id": "tech:openssf-scorecard",
+        "role": "Repository supply-chain hygiene scoring for upstream dependencies."
+      },
+      {
+        "id": "tech:github-actions",
+        "role": "CI platform whose OIDC identity anchors keyless signing."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:sigstore",
+        "role": "Keyless signing infrastructure: Fulcio CA and Rekor transparency log.",
+        "name": "Sigstore",
+        "kind": "developer_tool",
+        "summary": "Open-source signing ecosystem (Fulcio CA, Rekor transparency log, and Cosign CLI) for keyless signing and verification of containers, blobs, and attestations.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/sigstore.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cosign",
+        "role": "CLI that signs and verifies containers, blobs, and attestations.",
+        "name": "cosign",
+        "kind": "developer_tool",
+        "summary": "Sigstore CLI for signing and verifying container images and artifacts with keyless OIDC identity, transparency logs, and SBOM attestations.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/cosign.md",
+        "icon_url": "https://media.brand.dev/526b998e-53d9-4261-ab2e-bf1c71cdd97b.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:slsa",
+        "role": "Provenance framework levels for build integrity claims.",
+        "name": "SLSA",
+        "kind": "engineering_resource",
+        "summary": "SLSA (Supply-chain Levels for Software Artifacts) is an OpenSSF security framework defining build levels and provenance requirements to prevent tampering with software artifacts.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/slsa.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:syft",
+        "role": "SBOM generation in CycloneDX and SPDX formats from images and filesystems.",
+        "name": "Syft",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 CLI tool and Go library by Anchore that generates a Software Bill of Materials (SBOM) from container images, filesystems, and archives across dozens of packaging ecosystems.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/syft.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "resource:cyclonedx-specification",
+        "role": "SBOM format specification exchanged with scanners and registries.",
+        "name": "CycloneDX Specification",
+        "kind": "engineering_resource",
+        "summary": "Open standard (OWASP) for Software Bills of Materials describing components, dependencies, vulnerabilities, and supplier data in JSON/XML documents.",
+        "path": "knowledge/resources/engineering-resources/open-standards-specs/cyclonedx-specification.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:osv-scanner",
+        "role": "Lockfile and SBOM vulnerability scanning against the OSV database.",
+        "name": "OSV-Scanner",
+        "kind": "developer_tool",
+        "summary": "Google's open-source vulnerability scanner matching lockfiles, SBOMs, Git commits, and container images against the distributed OSV.dev advisory database.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/osv-scanner.md",
+        "icon_url": "https://media.brand.dev/3f68d258-d64c-443e-9c3f-e447e0689318.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:trivy",
+        "role": "Image, filesystem, and IaC scanning for known vulnerabilities.",
+        "name": "Trivy",
+        "kind": "developer_tool",
+        "summary": "All-in-one Apache-2.0 security scanner for container images, lockfile dependencies, Terraform/Kubernetes IaC misconfigurations, hardcoded secrets, and SBOM generation.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/trivy.md",
+        "icon_url": "https://media.brand.dev/e78c0a33-171c-4c2a-a246-f9624ce2e82e.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:openssf-scorecard",
+        "role": "Repository supply-chain hygiene scoring for upstream dependencies.",
+        "name": "OpenSSF Scorecard",
+        "kind": "developer_tool",
+        "summary": "OpenSSF Scorecard analyses open-source repositories against security best-practice checks (branch protection, pinned deps, code review, fuzzing, and more) and emits scores for CI and public dashboards.",
+        "path": "knowledge/resources/quality-security/supply-chain-security/openssf-scorecard.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:github-actions",
+        "role": "CI platform whose OIDC identity anchors keyless signing.",
+        "name": "GitHub Actions",
+        "kind": "cloud_service",
+        "summary": "Event-driven CI/CD and repository automation platform integrated into GitHub supporting matrix builds, OIDC cloud auth, reusable workflows, and self-hosted runners.",
+        "path": "knowledge/resources/infrastructure-ops/ci-cd/github-actions.md",
+        "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "icon_mode": "dark"
       }
     ]
   },

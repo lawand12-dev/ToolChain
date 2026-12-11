@@ -1,0 +1,130 @@
+---
+schema_version: "2.0.0"
+id: "tech:scikit-learn"
+record_revision: 1
+kind: "library"
+name: "scikit-learn"
+aliases: ["sklearn"]
+summary: "BSD-licensed Python library for classical machine learning — classification, regression, clustering, pipelines, and model evaluation on NumPy/SciPy."
+primary_category: "ai-ml"
+subcategory: "ai-sdks-frameworks"
+tags: ["open-source", "python", "embeddings", "evaluation", "analytics"]
+maintainer:
+  name: "scikit-learn Developers"
+  type: "community"
+  url: "https://scikit-learn.org"
+external_ids:
+  github_repo: "scikit-learn/scikit-learn"
+  pypi_package: "scikit-learn"
+  purl: "pkg:pypi/scikit-learn"
+links:
+  official_site: "https://scikit-learn.org/stable/"
+  documentation: "https://scikit-learn.org/stable/modules/index.html"
+  repository: "https://github.com/scikit-learn/scikit-learn"
+  changelog: "https://github.com/scikit-learn/scikit-learn/releases"
+  pricing: null
+  security_advisories: null
+license:
+  spdx: "BSD-3-Clause"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "BSD-3-Clause open-source library; compute is your own infrastructure."
+  status: "verified"
+  evidence_ids: ["ev-002"]
+platforms: ["linux", "macos", "windows"]
+languages: ["Python"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Reference implementation for classical ML in Python; the 1.x line is the current stable series."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {"statement": "You need classification, regression, clustering, dimensionality reduction, or pipelines on tabular/numeric data in Python.", "evidence_ids": ["ev-001", "ev-002"]}
+  avoid_when:
+    - {"statement": "You are training deep neural networks or LLMs; use PyTorch/JAX/HF instead.", "evidence_ids": ["ev-002"]}
+  tradeoffs:
+    - {"statement": "Optimised for CPU tabular workloads; large-scale GPU/deep-learning training belongs to tensor frameworks.", "evidence_ids": ["ev-001"]}
+relationships:
+  - {"target_id": "tech:mlflow", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "MLflow logs and registers scikit-learn models via its scikit-learn flavor.", "status": "conditional", "evidence_ids": ["ev-001"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "PyPI"
+  openssf_scorecard: null
+  permissions_required: ["filesystem_read", "network_access"]
+  trust_notes: "Pickle-based model persistence executes code on load — load joblib artifacts only from trusted sources and validate untrusted data at ingest."
+evidence:
+  - {"id": "ev-001", "claim": "scikit-learn is distributed under the 3-Clause BSD licence per its GitHub repository and COPYING file.", "source_url": "https://github.com/scikit-learn/scikit-learn/blob/main/COPYING", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-002", "claim": "Official scikit-learn documentation covers supervised/unsupervised learning, pipelines, and model selection utilities.", "source_url": "https://scikit-learn.org/stable/modules/index.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+unknowns: ["No exact latest-stable version is asserted here; pin the scikit-learn wheel matched to your NumPy/SciPy/Python versions.", "Serialized pipelines are pickle-based; cross-version loading is not guaranteed — retrain or version artifacts explicitly."]
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "scikit-learn"
+  install_command: "pip install scikit-learn"
+  module_formats: ["wheel"]
+  runtime_requirements: "Python with NumPy and SciPy"
+  tree_shakeable: false
+  typescript_types: "none"
+  zero_dependencies: false
+---
+
+# scikit-learn
+
+## Overview
+scikit-learn is the reference Python library for classical machine learning, providing consistent estimator APIs for classification, regression, clustering, decomposition, and preprocessing, plus pipelines, cross-validation, and metrics. It builds on NumPy/SciPy and is the default choice for tabular ML, embeddings post-processing, and ML baselines before reaching for deep-learning frameworks.
+
+## When to use
+- Tabular prediction, churn/risk scoring, clustering, and feature engineering in Python services and notebooks.
+- Strong classical baselines and evaluation harnesses (cross-validation, metrics) for any ML project.
+
+## When to avoid
+- Neural-network training, LLM fine-tuning, or GPU-scale unstructured-data modelling (use PyTorch/JAX).
+- Streaming/online learning at very large scale without additional infrastructure.
+
+## Installation and setup
+```bash
+pip install scikit-learn
+```
+
+## Configuration and usage
+```python
+from sklearn.datasets import load_iris
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_iris(return_X_y=True)
+pipe = make_pipeline(StandardScaler(), HistGradientBoostingClassifier())
+scores = cross_val_score(pipe, X, y, cv=5)
+print(f"accuracy: {scores.mean():.3f} ± {scores.std():.3f}")
+```
+
+## Limitations and trade-offs
+- CPU-oriented classical algorithms; no autograd, neural training loops, or GPU kernels.
+- Pickle/joblib artifacts are version-sensitive and unsafe for untrusted files.
+
+## Security and trust
+- Load joblib/pickle models only from trusted sources; version artifacts alongside data and code.
+- Split/select data before fitting to avoid leakage; keep raw PII out of persisted pipelines.
+
+## Version notes
+- No exact latest-stable version is asserted here. BSD-3-Clause licence per the official COPYING file; pin wheels from PyPI.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | COPYING file | https://github.com/scikit-learn/scikit-learn/blob/main/COPYING | 2026-12-11 |
+| `ev-002` | Official documentation | https://scikit-learn.org/stable/modules/index.html | 2026-12-11 |
+
+**Unknowns:** No exact latest-stable version is asserted here; pin the scikit-learn wheel matched to your NumPy/SciPy/Python versions. Serialized pipelines are pickle-based; cross-version loading is not guaranteed — retrain or version artifacts explicitly.

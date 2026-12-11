@@ -1,0 +1,134 @@
+---
+schema_version: "2.0.0"
+id: "tech:lit"
+record_revision: 1
+kind: "library"
+name: "Lit"
+aliases: ["LitElement", "lit-html"]
+summary: "Lightweight library for building fast, standards-based Web Components with reactive properties, scoped styles, and TypeScript-first templates."
+primary_category: "application-engineering"
+subcategory: "frontend-frameworks"
+tags: ["open-source", "javascript", "typescript", "frontend", "components", "webassembly"]
+maintainer:
+  name: "Lit Team"
+  type: "community"
+  url: "https://lit.dev"
+external_ids:
+  npm_package: "lit"
+  purl: "pkg:npm/lit"
+  github_repo: "lit/lit"
+links:
+  official_site: "https://lit.dev"
+  documentation: "https://lit.dev/docs/"
+  repository: "https://github.com/lit/lit"
+  changelog: null
+  pricing: null
+  security_advisories: null
+license:
+  spdx: "BSD-3-Clause"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "BSD-3-Clause-licensed open-source project."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["browser"]
+languages: ["JavaScript", "TypeScript"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: null
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You are building reusable, framework-agnostic custom elements that must work across frameworks or plain HTML pages.", evidence_ids: ["ev-002"]}
+    - {statement: "You want scoped component styles and reactive properties without adopting a full application framework.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You need a complete application framework with built-in routing, server rendering conventions, and data fetching.", evidence_ids: ["ev-002"]}
+    - {statement: "Your team strongly prefers JSX-based component authoring over tagged-template literals.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Web Components encapsulation helps reuse but requires care with form association, styling seams, and focus/ARIA patterns.", evidence_ids: ["ev-002"]}
+    - {statement: "Lit intentionally stays a component library, leaving routing and application architecture to the host framework.", evidence_ids: ["ev-002"]}
+relationships: []
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "npm"
+  openssf_scorecard: null
+  permissions_required: []
+  trust_notes: "Lit escapes template interpolations by default; treat unsafeHTML and similar directives as trusted-content-only escape hatches."
+evidence:
+  - {id: "ev-001", claim: "Lit is distributed under the BSD-3-Clause License in the lit/lit repository on GitHub.", source_url: "https://github.com/lit/lit/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official documentation for Lit describes its purpose, installation, and core APIs at the official site.", source_url: "https://lit.dev/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
+spec:
+  package_ecosystem: "npm"
+  package_name: "lit"
+  install_command: "npm install lit"
+  module_formats: ["esm"]
+  typescript_types: "bundled"
+---
+
+# Lit
+
+## Overview
+Lit is a library for building Web Components using standard custom elements, Shadow DOM, and reactive properties. Templates are written with lit-html tagged templates, and styles are scoped per component.
+
+## When to use
+- You are building reusable, framework-agnostic custom elements that must work across frameworks or plain HTML pages.
+- You want scoped component styles and reactive properties without adopting a full application framework.
+- See the fit evidence IDs in the frontmatter for the documented basis of these conditions.
+
+## When to avoid
+- You need a complete application framework with built-in routing, server rendering conventions, and data fetching.
+- Your team strongly prefers JSX-based component authoring over tagged-template literals.
+
+## Installation and setup
+```bash
+npm install lit
+```
+
+## Configuration and usage
+```typescript
+import { LitElement, html } from "lit";
+
+class HelloWorld extends LitElement {
+  render() {
+    return html`<p>Hello from Lit</p>`;
+  }
+}
+
+customElements.define("hello-world", HelloWorld);
+```
+
+## Limitations and trade-offs
+- Web Components encapsulation helps reuse but requires care with form association, styling seams, and focus/ARIA patterns.
+- Lit intentionally stays a component library, leaving routing and application architecture to the host framework.
+- Shadow DOM styling and theming need deliberate CSS custom property design for host-page integration.
+- Complex application concerns such as routing and server state remain the host application's responsibility.
+
+## Security and trust
+- Lit escapes template interpolations by default; treat unsafeHTML and similar directives as trusted-content-only escape hatches.
+- Validate URLs and attributes set from user input to avoid injecting active content into components.
+- License and pricing claims are evidenced by ev-001; product claims are evidenced by ev-002 (official documentation).
+
+## Version notes
+- Latest stable patch was not pinned in this record; Lit maintains semantic versioning for the lit package documented at lit.dev.
+- Exact latest-stable patch versions are not pinned in this record where they were not confidently verified; see Unknowns.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | BSD-3-Clause license in official repository | lit/lit LICENSE | 2026-12-11 |
+| `ev-002` | Official documentation and core API description | https://lit.dev/docs/ | 2026-12-11 |
+
+**Unknowns:** Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time.

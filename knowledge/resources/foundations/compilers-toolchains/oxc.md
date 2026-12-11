@@ -6,7 +6,6 @@ kind: runtime_toolchain
 name: Oxc
 aliases:
   - Oxidation Compiler
-  - oxlint
 summary: Rust-based JavaScript and TypeScript compiler toolchain providing a high-speed parser, linter (oxlint), transformer, resolver, and minifier.
 primary_category: foundations
 subcategory: compilers-toolchains

@@ -10,7 +10,12 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Alpine.js](./frontend-frameworks/alpinejs.md) | `tech:alpinejs` | `library` | `unknown` | `MIT` | active (partially_verified) | Rugged, minimal JavaScript framework adding declarative reactive behaviour to server-rendered HTML with lightweight x-data directives. |
 | [Angular](./frontend-frameworks/angular.md) | `tech:angular` | `framework` | `22.3.3` | `MIT` | active (verified) | Google's TypeScript framework for large web applications, with component templates, signals-based reactivity, dependency injection, routing, and forms. |
+| [Ember.js](./frontend-frameworks/emberjs.md) | `tech:emberjs` | `library` | `unknown` | `MIT` | active (partially_verified) | Mature, convention-over-configuration JavaScript application framework with tracked reactivity, routing, Ember Data, and a batteries-included CLI. |
+| [Lit](./frontend-frameworks/lit.md) | `tech:lit` | `library` | `unknown` | `BSD-3-Clause` | active (partially_verified) | Lightweight library for building fast, standards-based Web Components with reactive properties, scoped styles, and TypeScript-first templates. |
+| [Preact](./frontend-frameworks/preact.md) | `tech:preact` | `library` | `unknown` | `MIT` | active (partially_verified) | Fast 3 kB alternative to React with the same component model and hooks, using a small virtual DOM core compatible with most React tooling. |
+| [Qwik](./frontend-frameworks/qwik.md) | `tech:qwik` | `library` | `unknown` | `MIT` | active (partially_verified) | Resumable frontend framework built on JSX and signals that streams HTML and lazy-loads component code on interaction for near-zero hydration cost. |
 | [React](./frontend-frameworks/react.md) | `tech:react` | `library` | `19.2.6` | `MIT` | active (verified) | Declarative component library for building user interfaces with hooks, concurrent rendering, Actions, and React Server Components across web and native targets. |
 | [SolidJS](./frontend-frameworks/solidjs.md) | `tech:solidjs` | `framework` | `2.0.5` | `MIT` | active (verified) | Fine-grained reactive UI framework compiling JSX to direct DOM updates with signals and no virtual DOM, aimed at predictable high performance. |
 | [Svelte](./frontend-frameworks/svelte.md) | `tech:svelte` | `framework` | `5.60.2` | `MIT` | active (verified) | Svelte is a compiler-based web framework that turns components into efficient vanilla JavaScript with runes-based reactivity and no large runtime. |
@@ -20,30 +25,51 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Ant Design](./ui-styling/ant-design.md) | `tech:ant-design` | `library` | `unknown` | `MIT` | active (partially_verified) | Enterprise-class React UI library with a complete component set, strong data-display components, and design guidance for back-office applications. |
+| [Bootstrap](./ui-styling/bootstrap.md) | `tech:bootstrap` | `library` | `unknown` | `MIT` | active (partially_verified) | Popular HTML, CSS, and JavaScript toolkit providing a responsive grid, prebuilt components, and utilities for getting consistent layouts quickly. |
 | [Chakra UI](./ui-styling/chakra-ui.md) | `tech:chakra-ui` | `library` | `3.38.0` | `MIT` | active (verified) | Accessible React component library with composition-based APIs, design-token theming, and dark-mode support for building product UIs. |
 | [Mantine](./ui-styling/mantine.md) | `tech:mantine` | `library` | `9.9.1` | `MIT` | active (verified) | Comprehensive React component library with styled components, hooks, forms, dates, charts, and CSS-modules-based theming for product UIs. |
+| [MUI (Material UI)](./ui-styling/mui.md) | `tech:mui` | `library` | `unknown` | `MIT` | active (partially_verified) | Comprehensive React component library implementing Google Material Design with theming, accessibility, and an enterprise-grade design system. |
 | [Radix UI](./ui-styling/radix-ui.md) | `tech:radix-ui` | `library` | `unknown` | `MIT` | active (verified) | Headless, accessible React primitive components (@radix-ui/react-*) providing behaviour and ARIA patterns without preset styling. |
+| [React Aria](./ui-styling/react-aria.md) | `tech:react-aria` | `library` | `unknown` | `Apache-2.0` | active (partially_verified) | Adobe's library of unstyled, accessible React hooks implementing WAI-ARIA behaviour patterns for buttons, dialogs, lists, and complex widgets. |
+| [Sass](./ui-styling/sass.md) | `tech:sass` | `developer_tool` | `unknown` | `MIT` | active (partially_verified) | CSS preprocessor compiler that adds variables, nesting, mixins, modules, and functions to author maintainable stylesheets compiled to standard CSS. |
 | [shadcn/ui](./ui-styling/shadcn-ui.md) | `tech:shadcn-ui` | `library` | `4.24.1` | `MIT` | active (verified) | Copy-in React component distribution built on Radix primitives and Tailwind CSS, installed per-component via the shadcn CLI. |
+| [styled-components](./ui-styling/styled-components.md) | `tech:styled-components` | `library` | `unknown` | `MIT` | maintenance (partially_verified) | CSS-in-JS library for React and React Native that attaches scoped styles to components with tagged templates, theming, and dynamic props. |
 | [Tailwind CSS](./ui-styling/tailwindcss.md) | `tech:tailwindcss` | `library` | `4.3.5` | `MIT` | active (verified) | Utility-first CSS framework and Rust-accelerated Oxide compiler generating minimal static stylesheets directly from template class usage with CSS-first @theme tokens. |
 
 ## State & Data Fetching (`state-data-fetching/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Jotai](./state-data-fetching/jotai.md) | `tech:jotai` | `library` | `unknown` | `MIT` | active (partially_verified) | Primitive and flexible atom-based state management for React, with atoms that compose into derived state without provider boilerplate. |
+| [MobX](./state-data-fetching/mobx.md) | `tech:mobx` | `library` | `unknown` | `MIT` | active (partially_verified) | Observable-based state management that transparently tracks data access and updates React components only when the state they use changes. |
+| [Pinia](./state-data-fetching/pinia.md) | `tech:pinia` | `library` | `unknown` | `MIT` | active (partially_verified) | Official Vue state management library with typed stores, DevTools support, and a simple API built on Vue's reactivity system. |
 | [React Router](./state-data-fetching/react-router.md) | `tech:react-router` | `library` | `8.5.3` | `MIT` | active (verified) | Multi-strategy router and optional Vite full-stack framework for React supporting Declarative, Data, and Framework modes with nested layouts, loaders, and actions. |
+| [Redux Toolkit](./state-data-fetching/redux-toolkit.md) | `tech:redux-toolkit` | `library` | `unknown` | `MIT` | active (partially_verified) | Official Redux team's toolset for Redux state management, bundling createSlice, configureStore, RTK Query, and batteries-included best practices. |
+| [RxJS](./state-data-fetching/rxjs.md) | `tech:rxjs` | `library` | `unknown` | `Apache-2.0` | active (partially_verified) | Reactive programming library for JavaScript and TypeScript based on Observables, with operators for composing asynchronous and event-driven streams. |
 | [TanStack Query](./state-data-fetching/tanstack-query.md) | `tech:tanstack-query` | `library` | `5.62.2` | `MIT` | active (verified) | Asynchronous server-state management library providing request deduplication, stale-while-revalidate caching, pagination, optimistic mutations, and SSR hydration. |
 | [TanStack Router](./state-data-fetching/tanstack-router.md) | `tech:tanstack-router` | `library` | `1.169.0` | `MIT` | active (verified) | End-to-end type-safe React router with validated URL search parameters, built-in data caching, nested route trees, and optional full-stack SSR via TanStack Start. |
+| [XState](./state-data-fetching/xstate.md) | `tech:xstate` | `library` | `unknown` | `MIT` | active (partially_verified) | State machine and actor-model library for modelling predictable application workflows, async flows, and UI state as declarative machines. |
 | [Zustand](./state-data-fetching/zustand.md) | `tech:zustand` | `library` | `5.1.0` | `MIT` | active (verified) | Small, unopinionated React state-management library using hook-based external stores with selector subscriptions, middleware, and zero context providers. |
 
 ## Backend Frameworks (`backend-frameworks/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [AdonisJS](./backend-frameworks/adonisjs.md) | `tech:adonisjs` | `framework` | `unknown` | `MIT` | active (partially_verified) | TypeScript-first Node.js web framework providing routing, controllers, middleware, ORM integration, validation, and auth primitives. |
+| [ASP.NET Core](./backend-frameworks/aspnet-core.md) | `tech:aspnet-core` | `framework` | `unknown` | `MIT` | active (partially_verified) | Cross-platform .NET web framework for HTTP APIs and server-rendered apps with routing, dependency injection, middleware, and OpenAPI support. |
+| [Axum](./backend-frameworks/axum.md) | `tech:axum` | `framework` | `unknown` | `MIT` | active (partially_verified) | Rust web application framework built on Tokio and Tower that brings ergonomic routing, extractors, and composable middleware to HTTP services. |
+| [Django](./backend-frameworks/django.md) | `tech:django` | `framework` | `unknown` | `BSD-3-Clause` | active (partially_verified) | Batteries-included Python web framework providing ORM, routing, templates, auth, and an admin site for server-rendered applications and APIs. |
+| [Express](./backend-frameworks/express.md) | `tech:express` | `framework` | `unknown` | `MIT` | active (partially_verified) | Fast, unopinionated Node.js web framework providing routing and middleware for HTTP servers and APIs with a minimal core API. |
 | [FastAPI](./backend-frameworks/fastapi.md) | `tech:fastapi` | `framework` | `0.117.0` | `MIT` | active (verified) | Modern async Python ASGI web framework built on Starlette and Pydantic that derives request validation, dependency injection, and OpenAPI schemas from Python type hints. |
 | [Fastify](./backend-frameworks/fastify.md) | `tech:fastify` | `framework` | `5.12.8` | `MIT` | active (verified) | High-throughput Node.js HTTP framework with schema-driven validation/serialization, plugin encapsulation, and hooks; v5 current. |
+| [Fiber](./backend-frameworks/fiber.md) | `tech:fiber` | `framework` | `unknown` | `MIT` | active (partially_verified) | Express-inspired Go web framework built on Fasthttp providing routing, middleware, and fast HTTP handlers with a familiar API. |
+| [Flask](./backend-frameworks/flask.md) | `tech:flask` | `framework` | `unknown` | `BSD-3-Clause` | active (partially_verified) | Lightweight Python WSGI web framework providing routing, templating, and request handling with few included components. |
 | [Gin](./backend-frameworks/gin.md) | `tech:gin` | `framework` | `1.12.0` | `MIT` | active (verified) | High-performance Go HTTP web framework with a concise routing API, middleware chain, JSON binding, and template rendering for APIs and services. |
 | [Hono](./backend-frameworks/hono.md) | `tech:hono` | `framework` | `5.0.1` | `MIT` | active (verified) | Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge. |
+| [Koa](./backend-frameworks/koa.md) | `tech:koa` | `framework` | `unknown` | `MIT` | active (partially_verified) | Express-team-authored Node.js web framework providing a small async/await middleware onion built on a compact core with no bundled middleware. |
 | [NestJS](./backend-frameworks/nestjs.md) | `tech:nestjs` | `framework` | `12.6.3` | `MIT` | active (verified) | NestJS is a progressive TypeScript framework for Node.js backends using Angular-inspired modular architecture with dependency injection over Express or Fastify. |
+| [Phoenix](./backend-frameworks/phoenix.md) | `tech:phoenix` | `framework` | `unknown` | `MIT` | active (partially_verified) | Productive Elixir web framework built on the BEAM providing routing, Ecto persistence, realtime channels, and LiveView server-rendered interfaces. |
 | [Spring Boot](./backend-frameworks/spring-boot.md) | `tech:spring-boot` | `framework` | `4.2.0` | `Apache-2.0` | active (verified) | Production-ready Java framework on Spring with auto-configuration, embedded servers, starters, metrics, and health checks for JVM services. |
 
 ## Full-Stack Frameworks (`fullstack-frameworks/`)
@@ -51,8 +77,12 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Astro](./fullstack-frameworks/astro.md) | `tech:astro` | `framework` | `7.4.13` | `MIT` | active (verified) | Content-focused web framework using Islands Architecture to ship zero client JavaScript by default while supporting static generation, on-demand SSR, and multi-UI framework hydration. |
+| [Laravel](./fullstack-frameworks/laravel.md) | `tech:laravel` | `framework` | `unknown` | `MIT` | active (partially_verified) | Elegant PHP full-stack web framework providing routing, Eloquent ORM, Blade templates, queues, mail, and artisan tooling. |
 | [Next.js](./fullstack-frameworks/nextjs.md) | `tech:nextjs` | `framework` | `16.4.6` | `MIT` | active (verified) | React full-stack web framework providing file-based routing, React Server Components, server rendering, static generation, and API route handlers. |
 | [Nuxt](./fullstack-frameworks/nuxt.md) | `tech:nuxt` | `framework` | `4.7.1` | `MIT` | active (verified) | Nuxt is the full-stack Vue framework providing file-system routing, SSR/SSG/hybrid rendering, server routes, and auto-imports on top of Vue and Vite/Nitro. |
+| [Remix](./fullstack-frameworks/remix.md) | `tech:remix` | `framework` | `unknown` | `MIT` | maintenance (partially_verified) | React full-stack framework using nested routes, loaders, actions, and progressive enhancement; current development continues as React Router framework mode. |
+| [Ruby on Rails](./fullstack-frameworks/ruby-on-rails.md) | `tech:ruby-on-rails` | `framework` | `unknown` | `MIT` | active (partially_verified) | Convention-over-configuration Ruby full-stack framework providing Active Record, routing, Action View templates, and built-in testing tools. |
+| [SolidStart](./fullstack-frameworks/solidstart.md) | `tech:solidstart` | `framework` | `unknown` | `MIT` | experimental (partially_verified) | Full-stack SolidJS framework providing file-system routing, server functions, SSR/SSG, and deployment adapters through Vite plugins. |
 | [SvelteKit](./fullstack-frameworks/sveltekit.md) | `tech:sveltekit` | `framework` | `3.5.2` | `MIT` | active (verified) | Full-stack Svelte framework with filesystem routing, universal load functions, form actions, and pluggable adapters for SSR and static deployment. |
 | [TanStack Start](./fullstack-frameworks/tanstack-start.md) | `tech:tanstack-start` | `framework` | `1.170.1` | `MIT` | active (verified) | Full-stack React framework built on TanStack Router and Vite, with type-safe routing, server functions, streaming SSR, and file-based routes. |
 
@@ -60,10 +90,13 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Capacitor](./mobile-frameworks/capacitor.md) | `tech:capacitor` | `framework` | `unknown` | `MIT` | active (partially_verified) | Ionic cross-platform native runtime for running web apps as native iOS and Android apps with a TypeScript plugin bridge. |
+| [Compose Multiplatform](./mobile-frameworks/compose-multiplatform.md) | `tech:compose-multiplatform` | `framework` | `unknown` | `Apache-2.0` | active (partially_verified) | JetBrains declarative Kotlin UI framework sharing Compose-based interfaces across Android, iOS, desktop, and web targets. |
 | [Expo](./mobile-frameworks/expo.md) | `tech:expo` | `framework` | `58.1.0` | `MIT` | active (verified) | Open-source React Native framework and toolchain providing file-based routing, native module APIs, and optional EAS cloud builds and OTA updates. |
 | [Flutter](./mobile-frameworks/flutter.md) | `tech:flutter` | `framework` | `3.x` | `BSD-3-Clause` | active (verified) | Google-backed open-source Dart UI toolkit compiling ahead-of-time to native ARM/x64 code with its own Impeller graphics rendering engine. |
 | [Ionic Framework](./mobile-frameworks/ionic-framework.md) | `tech:ionic-framework` | `framework` | `9.1.0` | `MIT` | active (verified) | Component toolkit for building cross-platform mobile (and PWA/desktop) apps with web technologies, rendering native-feeling UI on iOS/Android from one TypeScript codebase. |
 | [React Native](./mobile-frameworks/react-native.md) | `tech:react-native` | `framework` | `0.89.0` | `MIT` | active (verified) | React Native is Meta's open-source framework for building native iOS and Android apps with React and TypeScript, using native UI components and APIs. |
+| [SwiftUI](./mobile-frameworks/swiftui.md) | `tech:swiftui` | `framework` | `unknown` | `unknown` | active (partially_verified) | Apple declarative UI framework for building iOS, macOS, watchOS, and tvOS interfaces from Swift views and state. |
 
 ## Desktop Frameworks (`desktop-frameworks/`)
 
@@ -71,16 +104,23 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Electron](./desktop-frameworks/electron.md) | `tech:electron` | `framework` | `45.5.0` | `MIT` | active (verified) | OpenJS Foundation framework for building cross-platform desktop apps with JavaScript, HTML, and CSS by bundling Chromium and Node.js. |
 | [Neutralinojs](./desktop-frameworks/neutralinojs.md) | `tech:neutralinojs` | `framework` | `6.11.0` | `MIT` | active (verified) | Lightweight cross-platform desktop framework running web UIs in the OS-native webview (WebKitGTK/WKWebView/WebView2) with a small C++ runtime and IPC extensions. |
+| [Qt](./desktop-frameworks/qt.md) | `tech:qt` | `framework` | `unknown` | `unknown` | active (partially_verified) | Cross-platform C++ application framework providing GUI widgets/QML, networking, threading, and tooling for desktop and embedded/mobile apps. |
 | [Tauri](./desktop-frameworks/tauri.md) | `tech:tauri` | `framework` | `2.13.0` | `Apache-2.0 OR MIT` | active (verified) | Rust-backed framework for small, memory-safe cross-platform desktop and mobile apps pairing any web frontend with the OS native WebView. |
 | [Wails](./desktop-frameworks/wails.md) | `tech:wails` | `framework` | `3.1.0` | `MIT` | active (verified) | Wails is an open-source framework for building desktop applications using Go for the backend and web technologies (HTML/CSS/JS) for the frontend. |
+| [wxWidgets](./desktop-frameworks/wxwidgets.md) | `tech:wxwidgets` | `framework` | `unknown` | `LGPL-2.0-or-later WITH WxWindows-exception-3.1` | active (partially_verified) | Cross-platform C++ GUI library providing native-looking widgets and platform abstractions for desktop applications. |
 
 ## API Protocols & Realtime (`api-protocols/`)
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Apollo Server](./api-protocols/apollo-server.md) | `tech:apollo-server` | `library` | `unknown` | `MIT` | active (partially_verified) | Production-ready GraphQL server for Node.js providing schema/resolver execution, the Apollo Sandbox explorer, and plugin hooks. |
+| [Connect](./api-protocols/connect-rpc.md) | `tech:connect-rpc` | `library` | `unknown` | `Apache-2.0` | active (partially_verified) | Slim Protobuf RPC framework for Go (and other languages) serving Connect, gRPC, and gRPC-Web protocols over plain HTTP handlers. |
+| [GraphQL](./api-protocols/graphql.md) | `tech:graphql` | `engineering_resource` | `unknown` | `unknown` | active (partially_verified) | Open query language and runtime specification letting clients request precisely the data shapes they need from a strongly typed API schema. |
 | [gRPC](./api-protocols/grpc.md) | `tech:grpc` | `library` | `1.86.0` | `Apache-2.0` | active (verified) | High-performance RPC framework (binary HTTP/2 + Protocol Buffers) with code generation for many languages, streaming, deadlines, and pluggable auth. |
+| [MQTT](./api-protocols/mqtt.md) | `tech:mqtt` | `engineering_resource` | `unknown` | `unknown` | active (partially_verified) | Lightweight publish-subscribe messaging protocol for telemetry and commands between constrained devices, brokers, and applications. |
 | [Pydantic](./api-protocols/pydantic.md) | `tech:pydantic` | `library` | `2.14.4` | `MIT` | active (verified) | Python data validation using type hints: define models once and get runtime parsing, coercion, and JSON Schema generation. |
 | [Resend](./api-protocols/resend.md) | `tech:resend` | `cloud_service` | `6.41.0` | `MIT` | active (verified) | Developer-focused transactional and broadcast email delivery API with TypeScript/React Email templates, webhooks, and domain DKIM/SPF verification. |
+| [Socket.IO](./api-protocols/socket-io.md) | `tech:socket-io` | `library` | `unknown` | `MIT` | active (partially_verified) | Node.js realtime library providing bidirectional event-based communication over WebSockets with fallbacks, rooms, and namespaces. |
 | [Stripe Node SDK](./api-protocols/stripe-node.md) | `tech:stripe-node` | `library` | `23.0.1` | `MIT` | active (verified) | Official TypeScript and Node.js SDK for the Stripe payments, subscriptions, Checkout, Billing, Connect, and webhook verification APIs. |
 | [tRPC](./api-protocols/trpc.md) | `tech:trpc` | `library` | `11.32.2` | `MIT` | active (verified) | End-to-end typesafe RPC library for TypeScript monorepos that shares router types directly between server and client without code generation. |
 | [Zod](./api-protocols/zod.md) | `tech:zod` | `library` | `4.6.7` | `MIT` | active (verified) | TypeScript-first schema declaration and validation library deriving static types from runtime schemas, now on the v4 line. |
@@ -90,7 +130,11 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Auth.js](./auth-identity/authjs.md) | `tech:authjs` | `library` | `4.24.15` | `ISC` | active (verified) | Auth.js (formerly NextAuth.js) is an open-source TypeScript authentication library for web apps with OAuth, email magic links, credentials, and session handling. |
+| [Auth0](./auth-identity/auth0.md) | `tech:auth0` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | Okta's managed customer identity platform providing hosted authentication, social/enterprise login, MFA, and authorization for applications. |
 | [Better Auth](./auth-identity/better-auth.md) | `tech:better-auth` | `library` | `1.7.29` | `MIT` | active (verified) | Framework-agnostic TypeScript authentication and authorization library storing users and sessions directly in your own database. |
 | [Clerk](./auth-identity/clerk.md) | `tech:clerk` | `cloud_service` | `7.10.11` | `MIT` | active (verified) | Managed authentication and user-management platform offering drop-in UI components, B2B organizations, MFA, SSO, and Next.js/React/Express SDKs. |
 | [Keycloak](./auth-identity/keycloak.md) | `tech:keycloak` | `cloud_service` | `26.8.2` | `Apache-2.0` | active (verified) | Open-source identity and access management server providing OpenID Connect/OAuth 2.0, SAML, user federation, and admin APIs for application authentication. |
+| [Passport.js](./auth-identity/passportjs.md) | `tech:passportjs` | `library` | `unknown` | `MIT` | maintenance (partially_verified) | Extensible Node.js authentication middleware for Express providing 500+ strategies for passwords, OAuth, and enterprise protocols. |
+| [SuperTokens](./auth-identity/supertokens.md) | `tech:supertokens` | `library` | `unknown` | `Apache-2.0` | active (partially_verified) | Open-source authentication service with SDKs for session, email/password, social login, and third-party identity providers. |
+| [ZITADEL](./auth-identity/zitadel.md) | `tech:zitadel` | `cloud_service` | `unknown` | `AGPL-3.0-only` | active (partially_verified) | API-first identity infrastructure offering the same platform as managed cloud or self-hosted deployment with OIDC, SAML, passkeys, and multi-tenancy. |
 
