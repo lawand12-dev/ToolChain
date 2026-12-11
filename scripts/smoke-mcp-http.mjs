@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Smoke-tests the exact bundled Vercel HTTP MCP handler (api/mcp.mjs) in plain Node.js.
- * Verifies GET is refused, POST tools/list (all 14 tools), and POST tools/call.
+ * Verifies GET is refused, POST tools/list (all 15 tools), and POST tools/call.
  */
 const mod = await import("../api/mcp.mjs");
 
@@ -25,7 +25,8 @@ if (listRes.status !== 200) {
 const listJson = await listRes.json();
 const toolNames = (listJson.result?.tools ?? []).map((t) => t.name);
 if (
-  toolNames.length !== 14 ||
+  toolNames.length !== 15 ||
+  !toolNames.includes("check_compatibility") ||
   !toolNames.includes("get_playbook") ||
   !toolNames.includes("resolve_entity") ||
   !toolNames.includes("select_stack") ||
@@ -34,7 +35,7 @@ if (
   !toolNames.includes("audit_project_manifest")
 ) {
   throw new Error(
-    `Expected 14 tools including resolve_entity & audit_project_manifest from tools/list, got ${toolNames.length}`,
+    `Expected 15 tools including resolve_entity & audit_project_manifest from tools/list, got ${toolNames.length}`,
   );
 }
 

@@ -30,4 +30,4 @@ jobs:
       - run: npm run audit
       - run: npm run lint
       - run: npm run typecheck
-      - run: npx ajv compile -s packages/catalog-schema/resource.schema.json
+      - run: node scripts/compile-schemas.mjs
