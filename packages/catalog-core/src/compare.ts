@@ -10,6 +10,8 @@ const DEFAULT_DIMENSIONS = [
   "license.spdx",
   "pricing.model",
   "lifecycle.status",
+  "verification.status",
+  "verification.last_verified_at",
   "profile.languages",
   "profile.runtime",
   "profile.platforms",
