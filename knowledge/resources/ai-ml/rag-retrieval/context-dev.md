@@ -43,6 +43,23 @@ pricing:
   status: verified
   evidence_ids:
     - ev-001
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: 1,000 credits per month with no overage.
+    - name: Developer
+      price_usd_month: 20
+      summary: 10,000 credits per month, overage $3.00 per 1,000 credits.
+    - name: Pro
+      price_usd_month: 90
+      summary: 100,000 credits per month, overage $2.00 per 1,000 credits.
+    - name: Growth
+      price_usd_month: 300
+      summary: 500,000 credits per month, overage $1.50 per 1,000 credits.
+    - name: Scale
+      price_usd_month: 500
+      summary: 1,000,000 credits per month, overage $1.00 per 1,000 credits.
 platforms:
   - linux
   - macos
@@ -97,11 +114,11 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
-  - target_id: tech:langgraph
-    relation: works_with
+  - target_id: tech:haystack
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: LangGraph agents can call Context.dev web search as an external retrieval tool node.
+    conditions: Haystack is a self-operated Python RAG framework; Context.dev is the hosted web-context API when you do not operate ingestion pipelines.
     status: verified
     evidence_ids:
       - ev-001
@@ -137,6 +154,12 @@ evidence:
     source_url: https://docs.context.dev/changelog.md
     source_tier: tier1_official_primary
     version_scope: v1 API / v2 SDKs
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official Context.dev pricing page lists monthly prices from Free $0 and Developer $20 through Scale $500 with per-tier credit allowances.
+    source_url: https://www.context.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: '2026-12-11'
 unknowns:
   - Long-term pricing stability and self-hosted edition roadmap are unknown.

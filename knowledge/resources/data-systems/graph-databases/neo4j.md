@@ -42,6 +42,20 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: AuraDB Free tier at $0 per month.
+    - name: Professional
+      price_usd_month: null
+      summary: AuraDB Professional starting at $0.09 per GB per hour, usage-based not monthly.
+    - name: Business Critical
+      price_usd_month: null
+      summary: AuraDB Business Critical starting at $0.20 per GB per hour, usage-based not monthly.
+    - name: Virtual Dedicated Cloud
+      price_usd_month: null
+      summary: Virtual Dedicated Cloud via sales contact, hourly instance pricing not monthly.
 platforms:
   - linux
   - macos
@@ -139,6 +153,12 @@ evidence:
     source_url: https://neo4j.com
     source_tier: tier1_official_primary
     version_scope: 2026.10.2
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Neo4j pricing page lists AuraDB Free and hourly Professional and Business Critical rates, with Virtual Dedicated via sales.
+    source_url: https://neo4j.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: 2026-12-11
 unknowns:
   - Exact Enterprise clustering license pricing and AuraDB memory/storage unit rates require vendor quote or current pricing lookup.

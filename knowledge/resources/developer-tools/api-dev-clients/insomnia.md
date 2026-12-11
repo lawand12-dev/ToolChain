@@ -30,7 +30,17 @@ pricing:
   model: "freemium"
   summary: "Apache-2.0 open-source desktop client is free; Kong's hosted sync, team, and enterprise features are sold as paid tiers."
   status: "verified"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001", "ev-005"]
+  tiers:
+    - name: "Essentials"
+      price_usd_month: 0
+      summary: "Free per user per month with Git Sync projects for up to 3 users."
+    - name: "Pro"
+      price_usd_month: 12
+      summary: "$12 per user per month with unlimited users and role-based access control."
+    - name: "Enterprise"
+      price_usd_month: 45
+      summary: "$45 per user per month for many teams, self-serve up to 50 users."
 platforms: ["linux", "macos", "windows"]
 languages: ["TypeScript", "GraphQL", "HTTP/JSON"]
 software_status:
@@ -118,6 +128,12 @@ evidence:
     source_url: "https://insomnia.rest"
     source_tier: "tier1_official_primary"
     version_scope: "13.x"
+    observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Insomnia pricing page lists Essentials free, Pro at $12 per user per month, and Enterprise at $45 per user per month."
+    source_url: "https://insomnia.rest/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
     observed_at: "2026-12-11"
 unknowns:
   - "Exact free-vs-paid feature boundary (cloud sync seats, SSO, enterprise controls) for 13.x should be checked on insomnia.rest/pricing."

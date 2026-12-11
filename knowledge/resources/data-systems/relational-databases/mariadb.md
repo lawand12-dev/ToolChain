@@ -69,6 +69,12 @@ versions:
     eol_at: null
     snapshot_path: null
     migration_url: null
+  - major: '12'
+    status: supported
+    released_at: null
+    eol_at: 2029-06-12
+    snapshot_path: null
+    migration_url: null
 fit:
   use_when:
   - statement: You need a MySQL-compatible relational server with permissive deployment freedom under GPLv2, plus engines like MyRocks/ColumnStore for specific workloads.

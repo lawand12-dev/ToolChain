@@ -38,6 +38,17 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Free tier
+      price_usd_month: 0
+      summary: Free tier includes 10 GB-month storage, 1M Class A and 10M Class B operations monthly, Standard storage only.
+    - name: Standard
+      price_usd_month: null
+      summary: Usage-based at $0.015 per GB-month for existing subscriptions and $0.0185 for new subscriptions from Jan 2027, with free egress.
+    - name: Infrequent Access
+      price_usd_month: null
+      summary: Usage-based at $0.01 per GB-month plus retrieval charges and higher operation rates, no free tier.
 platforms:
   - cloud
   - edge
@@ -88,19 +99,11 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
-  - target_id: tech:nextjs
-    relation: works_with
-    source_version_range: null
-    target_version_range: null
-    conditions: Next.js applications can store uploads in R2 through its S3-compatible API.
-    status: verified
-    evidence_ids:
-      - ev-001
-  - target_id: tech:github-actions
+  - target_id: tech:opentofu
     relation: integrates_with
     source_version_range: null
     target_version_range: null
-    conditions: GitHub Actions jobs can deploy artifacts and assets to R2 with S3-compatible tooling.
+    conditions: OpenTofu's official Cloudflare provider provisions R2 buckets alongside Workers and KV, making R2 bucket infrastructure IaC-managed.
     status: verified
     evidence_ids:
       - ev-001
@@ -136,6 +139,12 @@ evidence:
     source_url: https://www.cloudflare.com/developer-platform/products/r2/
     source_tier: tier1_official_primary
     version_scope: GA
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Cloudflare R2 pricing page lists the free tier allowance and per-GB-month Standard and Infrequent Access rates with free egress.
+    source_url: https://developers.cloudflare.com/r2/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: 2026-12-11
 unknowns:
   - Exact Infrequent Access storage minimums and Class A/B operation rates are subject to pricing page updates.

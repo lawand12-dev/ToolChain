@@ -44,6 +44,20 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: For solo developers with 15 Android and 15 iOS builds and low-priority queue.
+    - name: Starter
+      price_usd_month: 19
+      summary: $19 per month plus usage, $45 build credit, high-priority queue.
+    - name: Production
+      price_usd_month: 199
+      summary: $199 per month plus usage, $225 build credit and 15 included concurrencies.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing with $1,000 build credit and volume pricing.
 platforms:
   - ios
   - android
@@ -145,6 +159,12 @@ evidence:
     source_url: https://expo.dev
     source_tier: tier1_official_primary
     version_scope: 58.x
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Expo pricing page lists Free, Starter at $19 per month, Production at $199 per month, and custom Enterprise.
+    source_url: https://expo.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: 2026-12-11
 unknowns:
   - Exact EAS cloud build concurrency quotas and per-update pricing vary by plan tier.

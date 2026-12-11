@@ -46,6 +46,20 @@ pricing:
   evidence_ids:
     - ev-001
     - ev-004
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free for passion projects, projects paused after 1 week of inactivity.
+    - name: Pro
+      price_usd_month: 25
+      summary: From $25 per month, first project included, 100,000 monthly active users included.
+    - name: Team
+      price_usd_month: 599
+      summary: From $599 per month with SSO, SOC2 and ISO 27001, first project included.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing via sales contact.
 platforms:
   - linux
   - macos
@@ -147,6 +161,12 @@ evidence:
     source_url: https://supabase.com/pricing
     source_tier: tier1_official_primary
     version_scope: 2.x
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official Supabase pricing page lists Free, Pro from $25 per month, Team from $599 per month, and custom Enterprise.
+    source_url: https://supabase.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: '2026-12-11'
 unknowns:
   - Exact current compute add-on pricing tiers should be re-checked directly on supabase.com/pricing before budgeting.

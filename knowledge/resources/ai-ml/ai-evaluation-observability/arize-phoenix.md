@@ -31,7 +31,17 @@ pricing:
   model: "freemium"
   summary: "Self-hosted Phoenix server is source-available under Elastic License 2.0; Arize AI platform offers managed/enterprise tiers beyond the self-hosted server."
   status: "verified"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001", "ev-005"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "AX Free for builders with 1 GB ingestion per month and 15-day retention."
+    - name: "Pro"
+      price_usd_month: 50
+      summary: "AX Pro at $50 per month with 50k spans per month and 25 signal issues."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom plans via demo request for larger volumes and enterprise deployment."
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 languages: ["Python", "TypeScript", "HTTP/JSON"]
 software_status:
@@ -119,6 +129,12 @@ evidence:
     source_url: "https://arize.com/phoenix"
     source_tier: "tier1_official_primary"
     version_scope: "22.x"
+    observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Arize pricing page lists AX Free, AX Pro at $50 per month, and custom Enterprise plans."
+    source_url: "https://arize.com/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
     observed_at: "2026-12-11"
 unknowns:
   - "The monorepo versions server, client, and evals packages separately (e.g. arize-phoenix-client v4.0.0); pin the arize-phoenix server package version independently of client SDKs."

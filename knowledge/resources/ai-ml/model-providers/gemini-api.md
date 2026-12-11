@@ -46,6 +46,14 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Free Tier
+      price_usd_month: 0
+      summary: Free tier for prototyping with rate-limited access per the model pricing tables.
+    - name: Paid (usage-based)
+      price_usd_month: null
+      summary: Pay-per-token pricing per 1M tokens in USD varies by model and mode, no fixed monthly price.
 platforms:
   - cloud
   - edge
@@ -147,6 +155,12 @@ evidence:
     source_url: https://ai.google.dev/gemini-api/docs/models
     source_tier: tier1_official_primary
     version_scope: current
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Gemini API pricing page lists Free Tier and Paid Tier per-1M-token USD pricing by model, with no fixed monthly price.
+    source_url: https://ai.google.dev/gemini-api/docs/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: 2026-12-11
 unknowns:
   - Exact free-tier RPM/RPD quotas and paid per-token prices vary by Gemini Flash/Pro model version.

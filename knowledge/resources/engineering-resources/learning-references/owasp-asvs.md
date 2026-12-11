@@ -84,19 +84,11 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
-  - target_id: tech:trivy
+  - target_id: tech:owasp-zap
     relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: ASVS vulnerability-management verification levels align with Trivy vulnerability and SBOM scanning evidence.
-    status: verified
-    evidence_ids:
-      - ev-001
-  - target_id: tech:github-actions
-    relation: integrates_with
-    source_version_range: null
-    target_version_range: null
-    conditions: ASVS verification checks are enforced as CI gates in GitHub Actions workflows.
+    conditions: OWASP ZAP is OWASP's DAST scanner for running web apps; ASVS L1-L3 defines the testable requirements such scans verify.
     status: verified
     evidence_ids:
       - ev-001

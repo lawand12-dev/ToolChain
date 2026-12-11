@@ -52,6 +52,12 @@ versions:
       eol_at: null
       snapshot_path: null
       migration_url: null
+    - major: "4"
+      status: "eol"
+      released_at: null
+      eol_at: null
+      snapshot_path: null
+      migration_url: "https://svelte.dev/docs/svelte/v5-migration-guide"
 fit:
   use_when:
     - statement: "You want component UIs compiled to small, framework-light JavaScript with fine-grained reactivity (Svelte 5 runes) and minimal bundle weight."

@@ -61,7 +61,13 @@ versions:
   scheme: "semver"
   latest_stable: "26.7.0"
   lts: "24.x (Active LTS) / 22.x (Maintenance LTS)"
-  tracked_majors: []
+  tracked_majors:
+    - major: "25"
+      status: "eol"
+      released_at: "2025-10-15"
+      eol_at: null
+      snapshot_path: null
+      migration_url: "https://nodejs.org/en/about/releases/"
 fit:
   use_when:
     - statement: "You run production backend APIs, SSR web apps, or enterprise CI pipelines requiring formal multi-year LTS security schedules and full npm native addon compatibility."

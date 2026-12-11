@@ -69,14 +69,14 @@ versions:
     - major: "1.36"
       status: "supported"
       released_at: null
-      eol_at: null
+      eol_at: "2027-06-28"
       docs_url: "https://kubernetes.io/docs/home/"
       snapshot_path: null
       migration_url: null
     - major: "1.35"
       status: "maintenance"
       released_at: null
-      eol_at: null
+      eol_at: "2027-02-28"
       docs_url: "https://kubernetes.io/docs/home/"
       snapshot_path: null
       migration_url: null

@@ -30,7 +30,17 @@ pricing:
   model: "freemium"
   summary: "MIT-licensed agent binary is free to run on your infrastructure; the Buildkite coordination service (pipelines, UI, artifacts at scale) is a paid SaaS, with hybrid/self-hosted options on higher tiers."
   status: "verified"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001", "ev-005"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "For solo developers and small teams, up to 10 concurrent jobs and 5 active users."
+    - name: "Pro"
+      price_usd_month: 30
+      summary: "Per active user per month for growing teams, up to 250 concurrent jobs."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom pricing for enterprise-grade security, compliance, and scale."
 platforms: ["linux", "macos", "windows"]
 languages: ["Go", "YAML", "Bash"]
 software_status:
@@ -118,6 +128,12 @@ evidence:
     source_url: "https://buildkite.com"
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
+    observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Buildkite pricing page lists Free, Pro at $30 per active user per month, and custom Enterprise plans."
+    source_url: "https://buildkite.com/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
     observed_at: "2026-12-11"
 unknowns:
   - "Buildkite SaaS pricing/seat and concurrency terms for agent fleets change over time; verify on buildkite.com/pricing before budgeting."

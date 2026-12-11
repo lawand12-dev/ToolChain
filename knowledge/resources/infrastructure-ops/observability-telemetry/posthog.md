@@ -47,6 +47,14 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free tier with included monthly quotas across products such as 1M analytics events.
+    - name: Usage-based Paid
+      price_usd_month: null
+      summary: Pay only for usage beyond free quotas, billed per product unit with no fixed monthly price stated.
 platforms:
   - cloud
   - browser
@@ -148,6 +156,12 @@ evidence:
     source_url: https://posthog.com
     source_tier: tier1_official_primary
     version_scope: 1.x
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official PostHog pricing page lists a free tier with included usage quotas and usage-based paid billing per product.
+    source_url: https://posthog.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: 2026-12-11
 unknowns:
   - Exact free monthly event/replay quotas and add-on module prices are subject to pricing updates.

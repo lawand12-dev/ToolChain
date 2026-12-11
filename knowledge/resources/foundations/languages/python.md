@@ -61,7 +61,13 @@ versions:
   scheme: "semver"
   latest_stable: "3.15.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "3.14"
+      status: "supported"
+      released_at: "2025-10-07"
+      eol_at: null
+      snapshot_path: null
+      migration_url: "https://docs.python.org/3/whatsnew/3.15.html"
 fit:
   use_when:
     - statement: "You are building AI/ML workflows, data pipelines, scientific computing tools, automation scripts, or rapid HTTP APIs leveraging PyPI's library ecosystem."

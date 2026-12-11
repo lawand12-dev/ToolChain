@@ -43,6 +43,20 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Hobby
+      price_usd_month: 0
+      summary: Free with up to 50,000 monthly retained users per app.
+    - name: Pro
+      price_usd_month: 20
+      summary: Per month billed annually with 50,000 MRU included and one SSO connection.
+    - name: Business
+      price_usd_month: 250
+      summary: Per month billed annually with SOC2 report and enhanced dashboard roles.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom billed annually with tailored solutions and guarantees.
 platforms:
   - cloud
   - browser
@@ -141,6 +155,12 @@ evidence:
     source_url: https://clerk.com
     source_tier: tier1_official_primary
     version_scope: 7.x
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Clerk pricing page lists Hobby free, Pro at $20 per month billed annually, Business at $250, and custom Enterprise.
+    source_url: https://clerk.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: 2026-12-11
 unknowns:
   - Exact MAU pricing thresholds and enterprise SAML add-on rates are subject to vendor plan updates.

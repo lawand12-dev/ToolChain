@@ -57,7 +57,7 @@ languages:
 software_status:
   state: active
   replaced_by: null
-  note: MongoDB 9.0 series is the current stable release line with 9.0.9 tarballs published (verified on mongodb.com 2026-12-11); the GitHub repo publishes no GitHub Releases, and its LICENSE-Community.txt is SSPL-1.0 (GitHub license endpoint reports NOASSERTION). Do not record MongoDB Community as Apache/MIT open source.
+  note: MongoDB 9.0 series is the current stable release line with 9.0.9 tarballs published (verified on mongodb.com 2026-12-11); the GitHub repo publishes no GitHub Releases, and its LICENSE-Community.txt is SSPL-1.0 (GitHub license endpoint...
 verification:
   status: verified
   last_verified_at: '2026-12-11'

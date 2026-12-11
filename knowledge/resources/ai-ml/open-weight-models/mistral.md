@@ -51,7 +51,7 @@ languages:
 software_status:
   state: active
   replaced_by: null
-  note: 'Verified 2026-12-11: Hugging Face card for mistralai/Mistral-Small-3.1-24B-Instruct-2503 declares apache-2.0 and a 128k context window; Mistral 7B v0.3 likewise apache-2.0. Official mistral-inference (formerly mistral-src) code is Apache-2.0 (v1.6.0).'
+  note: "Verified 2026-12-11: HF cards declare apache-2.0 (Mistral Small 3.1, 7B v0.3); mistral-inference code is Apache-2.0."
 verification:
   status: verified
   last_verified_at: '2026-12-11'

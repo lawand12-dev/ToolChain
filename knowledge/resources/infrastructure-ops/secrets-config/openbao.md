@@ -51,7 +51,7 @@ languages:
 software_status:
   state: active
   replaced_by: null
-  note: OpenBao v2.7.3 verified on 2026-12-11 from GitHub releases/latest; MPL-2.0 confirmed via GitHub license endpoint; Docker tag openbao/openbao:2.7.3 verified. Recorded because both Vault (BUSL) and Infisical already exist in this subcategory; OpenBao is the MPL-2.0 community successor line.
+  note: OpenBao v2.7.3 verified on 2026-12-11 from GitHub releases/latest; MPL-2.0 confirmed via GitHub license endpoint; Docker tag openbao/openbao:2.7.3 verified. Recorded because both Vault (BUSL) and Infisical already exist in this...
 verification:
   status: verified
   last_verified_at: '2026-12-11'

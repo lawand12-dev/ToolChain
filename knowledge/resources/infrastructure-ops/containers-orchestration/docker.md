@@ -31,7 +31,17 @@ pricing:
   model: "freemium"
   summary: "Docker Engine (Linux/Moby) is Apache-2.0 open source; Docker Desktop requires a paid subscription for larger commercial organizations."
   status: "verified"
-  evidence_ids: ["ev-002", "ev-003"]
+  evidence_ids: ["ev-002", "ev-003", "ev-005"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "Free plan with 1 user, 100 Docker Hub pulls per hour, and 1 private repository as listed on the pricing page."
+    - name: "Teams"
+      price_usd_month: 15
+      summary: "Teams at $15 per user per month with Docker Scout scanning and policy controls."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom enterprise pricing via contact sales."
 platforms: ["linux", "macos", "windows"]
 languages: ["Go"]
 software_status:
@@ -117,6 +127,12 @@ evidence:
     source_url: "https://docs.docker.com/get-started/"
     source_tier: "tier1_official_primary"
     version_scope: "29.x"
+    observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Docker pricing page lists a free plan, Teams at $15 per user per month, and custom Enterprise pricing."
+    source_url: "https://www.docker.com/pricing/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
     observed_at: "2026-12-11"
 unknowns:
   - "Exact commercial employee/revenue threshold for Docker Desktop subscriptions should be confirmed on docker.com/pricing."

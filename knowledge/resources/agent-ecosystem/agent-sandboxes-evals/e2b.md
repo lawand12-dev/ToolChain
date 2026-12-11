@@ -48,6 +48,17 @@ pricing:
   evidence_ids:
     - "ev-001"
     - "ev-002"
+    - "ev-005"
+  tiers:
+    - name: "Hobby"
+      price_usd_month: 0
+      summary: "Free tier with $100 one-time usage credit and 10 concurrent sandboxes, usage billed per second."
+    - name: "Pro"
+      price_usd_month: 150
+      summary: "$150 per month plus usage costs, 100 concurrent sandboxes included."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom deployment and billing via sales contact."
 platforms:
   - "linux"
   - "macos"
@@ -157,6 +168,12 @@ evidence:
     source_url: "https://e2b.dev"
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
+    observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official E2B pricing page lists Hobby free with usage credits, Pro at $150 per month plus usage, and custom Enterprise."
+    source_url: "https://e2b.dev/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
     observed_at: "2026-12-11"
 unknowns:
   - "Exact E2B Cloud per-second vCPU/RAM pricing, maximum session durations, and enterprise SOC 2 / BYOC terms should be verified on e2b.dev/pricing."

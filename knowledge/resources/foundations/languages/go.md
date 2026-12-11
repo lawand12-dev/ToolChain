@@ -62,7 +62,13 @@ versions:
   scheme: "semver"
   latest_stable: "1.27.4"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "1.26"
+      status: "supported"
+      released_at: "2026-02-10"
+      eol_at: null
+      snapshot_path: null
+      migration_url: "https://go.dev/doc/devel/release"
 fit:
   use_when:
     - statement: "You are building network services, API gateways, CLIs, or cloud-native controllers that need fast compile times, low memory overhead, and single-binary deployment."

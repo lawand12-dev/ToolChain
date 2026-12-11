@@ -91,11 +91,11 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
-  - target_id: plugin:claude-code-plugins
+  - target_id: tech:skills-cli
     relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: Project instruction files such as AGENTS.md give Claude Code plugins persistent repository context.
+    conditions: Skills CLI installs on-demand SKILL.md skills per agent, complementing always-on root AGENTS.md instructions.
     status: verified
     evidence_ids:
       - ev-001

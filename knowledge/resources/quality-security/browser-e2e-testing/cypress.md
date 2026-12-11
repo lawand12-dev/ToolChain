@@ -31,7 +31,20 @@ pricing:
   model: "freemium"
   summary: "MIT-licensed open-source test runner is free locally and in CI; Cypress Cloud adds hosted recording, parallelization dashboards, and test analytics as paid tiers."
   status: "verified"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001", "ev-005"]
+  tiers:
+    - name: "Starter"
+      price_usd_month: 0
+      summary: "Free plan with 500 test results per month."
+    - name: "Team"
+      price_usd_month: 67
+      summary: "Starting at $67 per month billed annually at $799 per year with 120k test results per year."
+    - name: "Business"
+      price_usd_month: 267
+      summary: "Starting at $267 per month billed annually at $3,199 per year."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom pricing via contact sales."
 platforms: ["linux", "macos", "windows", "browser"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -119,6 +132,12 @@ evidence:
     source_url: "https://www.cypress.io"
     source_tier: "tier1_official_primary"
     version_scope: "16.x"
+    observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Cypress pricing page lists Starter free, Team starting at $67 per month billed annually, Business at $267, and custom Enterprise."
+    source_url: "https://www.cypress.io/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
     observed_at: "2026-12-11"
 unknowns:
   - "Cypress Cloud free/paid recording and parallelization quotas change over time; verify on cypress.io/pricing before committing CI budgets."

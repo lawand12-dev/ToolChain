@@ -96,11 +96,11 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
-  - target_id: tech:github-actions
-    relation: integrates_with
+  - target_id: tech:swe-agent
+    relation: works_with
     source_version_range: null
     target_version_range: null
-    conditions: SWE-bench evaluation jobs run as automated CI pipelines in GitHub Actions.
+    conditions: SWE-agent is a reference scaffold evaluated on SWE-bench datasets inside per-task Docker containers.
     status: verified
     evidence_ids:
       - ev-001

@@ -144,7 +144,20 @@
         },
         "summary": { "type": ["string", "null"], "maxLength": 240 },
         "status": { "enum": ["verified", "unknown", "stale", "disputed"] },
-        "evidence_ids": { "$ref": "#/$defs/evidenceIdList" }
+        "evidence_ids": { "$ref": "#/$defs/evidenceIdList" },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "price_usd_month", "summary"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+              "price_usd_month": { "type": ["number", "null"], "minimum": 0 },
+              "summary": { "type": "string", "minLength": 1, "maxLength": 240 }
+            }
+          }
+        }
       }
     },
     "platforms": {

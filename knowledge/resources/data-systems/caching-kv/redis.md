@@ -41,6 +41,17 @@ pricing:
   evidence_ids:
     - "ev-001"
     - "ev-003"
+    - "ev-005"
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "Redis Cloud Free shared deployment up to 30 MB single database."
+    - name: "Essentials"
+      price_usd_month: 5
+      summary: "From $5 per month total for shared deployments 250 MB to 100 GB."
+    - name: "Pro"
+      price_usd_month: 200
+      summary: "Minimum $200 per month for dedicated cloud deployments with unlimited RAM."
 platforms:
   - "linux"
   - "macos"
@@ -150,6 +161,12 @@ evidence:
     source_url: "https://redis.io/docs/latest/develop/"
     source_tier: "tier1_official_primary"
     version_scope: "8.x"
+    observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Redis pricing page lists Cloud Free, Essentials from $5 per month total, and Pro at minimum $200 per month."
+    source_url: "https://redis.io/pricing/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
     observed_at: "2026-12-11"
 unknowns:
   - "Enterprise Redis Cloud pricing tiers and regional SLA commitments were not individually audited in this revision."

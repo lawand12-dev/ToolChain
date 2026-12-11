@@ -43,6 +43,20 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: 3,000 emails per month, 3 domains, 30-day data retention.
+    - name: Pro
+      price_usd_month: 20
+      summary: $20 per month with 50,000 emails per month and extra emails $0.90 per 1,000.
+    - name: Scale
+      price_usd_month: 90
+      summary: $90 per month with 100,000 emails per month and dedicated Slack channel.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom limits set in contract for large senders.
 platforms:
   - cloud
   - edge
@@ -144,6 +158,12 @@ evidence:
     source_url: https://resend.com
     source_tier: tier1_official_primary
     version_scope: 6.x
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Resend pricing page lists Free, Pro at $20 per month, Scale at $90 per month, and custom Enterprise limits.
+    source_url: https://resend.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: 2026-12-11
 unknowns:
   - Exact free-tier daily rate caps and dedicated IP minimum volume thresholds are subject to pricing updates.

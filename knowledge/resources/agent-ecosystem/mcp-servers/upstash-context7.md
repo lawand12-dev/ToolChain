@@ -46,6 +46,17 @@ pricing:
   evidence_ids:
     - ev-002
     - ev-003
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Public repos with 1,000 API calls per month.
+    - name: Pro
+      price_usd_month: 10
+      summary: Per seat per month with private repos and 2,000 included API calls per seat.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom per-seat pricing with SSO/SAML and self-hosting options.
 platforms:
   - linux
   - macos
@@ -147,6 +158,12 @@ evidence:
     source_url: https://github.com/upstash/context7/blob/master/README.md
     source_tier: tier1_official_primary
     version_scope: 4.x
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official Context7 plans page lists Free, Pro at $10 per seat per month, and custom Enterprise pricing with included API call quotas.
+    source_url: https://context7.com/plans
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: '2026-12-11'
 unknowns:
   - Exact unauthenticated free-tier daily quota is dynamic and not pinned here.

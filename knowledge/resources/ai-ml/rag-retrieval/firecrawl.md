@@ -44,6 +44,23 @@ pricing:
   status: verified
   evidence_ids:
     - ev-001
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: 1,000 credits per month with 2 concurrent requests.
+    - name: Hobby
+      price_usd_month: 16
+      summary: $16 per month billed yearly with 5,000 credits per month.
+    - name: Standard
+      price_usd_month: 83
+      summary: $83 per month billed yearly with 100,000 credits per month.
+    - name: Growth
+      price_usd_month: 333
+      summary: $333 per month billed yearly with 500,000 credits per month.
+    - name: Scale
+      price_usd_month: 599
+      summary: $599 per month billed yearly with 1,000,000 credits per month.
 platforms:
   - linux
   - macos
@@ -95,11 +112,11 @@ relationships:
     status: verified
     evidence_ids:
       - ev-001
-  - target_id: tech:langgraph
-    relation: works_with
+  - target_id: tech:haystack
+    relation: alternative_to
     source_version_range: null
     target_version_range: null
-    conditions: LangGraph agents can call Firecrawl scraping as an external tool node for web content.
+    conditions: Haystack requires operating loader/retriever pipelines yourself; Firecrawl is the hosted zero-code extraction API for JS-rendered sites.
     status: verified
     evidence_ids:
       - ev-001
@@ -135,6 +152,12 @@ evidence:
     source_url: https://www.firecrawl.dev
     source_tier: tier1_official_primary
     version_scope: v1/v2 API
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official Firecrawl pricing page lists Free, Hobby $16, Standard $83, Growth $333, and Scale $599 per month billed yearly with credit allowances.
+    source_url: https://www.firecrawl.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: '2026-12-11'
 unknowns:
   - Exact current repository LICENSE text (AGPL-3.0 vs MIT) and self-host feature parity require direct re-check.

@@ -42,6 +42,14 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Hobby
+      price_usd_month: 0
+      summary: Free with up to $30 of usage included and 25 concurrent workers on Nx Cloud CI.
+    - name: CI Team
+      price_usd_month: 99
+      summary: CI Team plan starts at $99 per month with pay-as-you-go compute during beta.
 platforms:
   - linux
   - macos
@@ -133,6 +141,12 @@ evidence:
     source_url: https://nx.dev
     source_tier: tier1_official_primary
     version_scope: 24.x
+    observed_at: '2026-12-11'
+  - id: ev-005
+    claim: Official Nx pricing page lists Hobby free with included usage and CI Team starting at $99 per month for Nx Cloud CI.
+    source_url: https://nx.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: '2026-12-11'
 unknowns:
   - Exact self-hosted Nx Cloud enterprise licensing terms vary by contract and must be verified with the vendor.

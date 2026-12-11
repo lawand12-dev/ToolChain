@@ -95,8 +95,11 @@ export type Pricing = {
   source_url?: string | null;
   checked_at?: string | null;
   evidence_ids?: string[];
+  tiers?: Array<{ name: string; price_usd_month?: number | null; summary: string }>;
   status: FactState;
 };
+
+export type PricingInfo = Pricing;
 
 export type LifecycleStatus =
   | "active"

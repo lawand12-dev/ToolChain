@@ -46,6 +46,17 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: No charge for up to 10 contributors and 10 repositories via Semgrep infrastructure.
+    - name: Teams
+      price_usd_month: 30
+      summary: Starting at $30 per month per contributor, with Code $30, Supply Chain $30, Secrets $15 options.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing via contact sales.
 platforms:
   - linux
   - macos
@@ -143,6 +154,12 @@ evidence:
     source_url: https://semgrep.dev
     source_tier: tier1_official_primary
     version_scope: 1.x
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Semgrep pricing page lists Free Edition at no charge up to 10 contributors, Teams starting at $30, and custom Enterprise.
+    source_url: https://semgrep.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: 2026-12-11
 unknowns:
   - Exact Pro per-contributor pricing and Semgrep Registry rule license terms vary by plan.

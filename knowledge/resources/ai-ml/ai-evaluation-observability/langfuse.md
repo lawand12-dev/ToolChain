@@ -44,6 +44,20 @@ pricing:
   evidence_ids:
     - "ev-001"
     - "ev-004"
+    - "ev-005"
+  tiers:
+    - name: "Hobby"
+      price_usd_month: 0
+      summary: "Free with 50k units per month included, 30-day data access, 2 users."
+    - name: "Core"
+      price_usd_month: 29
+      summary: "$29 per month with 100k units per month included and 90-day data access."
+    - name: "Pro"
+      price_usd_month: 199
+      summary: "$199 per month with 100k units per month included, 3-year data access and high rate limits."
+    - name: "Enterprise"
+      price_usd_month: 2499
+      summary: "$2499 per month with audit logs, SCIM API, and custom rate limits."
 platforms:
   - "linux"
   - "macos"
@@ -162,6 +176,12 @@ evidence:
     source_url: "https://langfuse.com/pricing"
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
+    observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Langfuse pricing page lists Hobby free, Core $29, Pro $199, and Enterprise $2499 per month with unit allowances."
+    source_url: "https://langfuse.com/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
     observed_at: "2026-12-11"
 unknowns:
   - "Exact Langfuse Cloud monthly observation quotas and enterprise licensing terms should be verified on langfuse.com/pricing."

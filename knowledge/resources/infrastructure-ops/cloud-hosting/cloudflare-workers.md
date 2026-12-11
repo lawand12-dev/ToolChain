@@ -33,7 +33,14 @@ pricing:
   model: "freemium"
   summary: "Workers Free includes 100,000 requests/day; Workers Paid starts at a flat monthly base plus usage-based request and CPU millisecond billing."
   status: "verified"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002", "ev-005"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "Workers Free includes 100,000 requests per day."
+    - name: "Paid"
+      price_usd_month: 5
+      summary: "Workers Paid plan minimum $5 per month including 10M requests and 30M CPU milliseconds monthly."
 platforms: ["cloud", "edge", "wasm", "linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript", "Rust", "Python", "WebAssembly"]
 software_status:
@@ -115,6 +122,12 @@ evidence:
     source_url: "https://workers.cloudflare.com"
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
+    observed_at: "2026-12-11"
+  - id: "ev-005"
+    claim: "Official Cloudflare Workers pricing page lists Workers Free and the Paid plan minimum $5 USD per month with included requests and CPU time."
+    source_url: "https://developers.cloudflare.com/workers/platform/pricing/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
     observed_at: "2026-12-11"
 unknowns:
   - "Exact per-million request and CPU-ms overage prices or Enterprise SLA terms should be re-checked on the live pricing page before budgeting."

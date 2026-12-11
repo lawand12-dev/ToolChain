@@ -43,6 +43,17 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: For individuals with up to 5 identities and unlimited projects.
+    - name: Pro
+      price_usd_month: 20
+      summary: $20 per identity per month billed annually ($23 monthly) for growing teams.
+    - name: Advanced
+      price_usd_month: 40
+      summary: $40 per identity per month billed annually ($46 monthly) for scaling teams.
 platforms:
   - linux
   - macos
@@ -138,6 +149,12 @@ evidence:
     source_url: https://infisical.com
     source_tier: tier1_official_primary
     version_scope: 0.167.x
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Infisical pricing page lists Free, Pro at $20 per identity per month billed annually, and Advanced at $40.
+    source_url: https://infisical.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: 2026-12-11
 unknowns:
   - Exact boundary between MIT core and enterprise-licensed features in self-hosted builds should be verified in the repository LICENSE files per release.

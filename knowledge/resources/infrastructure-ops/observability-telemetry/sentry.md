@@ -44,6 +44,20 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+    - ev-005
+  tiers:
+    - name: Developer
+      price_usd_month: 0
+      summary: Free plan for one user and one project with 5,000 errors included.
+    - name: Team
+      price_usd_month: 29
+      summary: $29 per month with unlimited users, 50,000 errors and 5M spans included.
+    - name: Business
+      price_usd_month: 89
+      summary: $89 per month with 90-day insights lookback and advanced telemetry quotas.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing for organizations with advanced needs.
 platforms:
   - cloud
   - browser
@@ -147,6 +161,12 @@ evidence:
     source_url: https://sentry.io
     source_tier: tier1_official_primary
     version_scope: 26.11.0
+    observed_at: 2026-12-11
+  - id: ev-005
+    claim: Official Sentry pricing page lists Developer free, Team $29 per month, Business $89 per month, and custom Enterprise.
+    source_url: https://sentry.io/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: 2026-12-11
 unknowns:
   - Exact self-hosted hardware sizing requirements vary significantly with span ingestion volume and retention days.
