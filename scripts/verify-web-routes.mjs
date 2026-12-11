@@ -56,13 +56,45 @@ export function readBase(args = [], env = process.env) {
 }
 
 export function buildRouteChecks({ skipApi = false } = {}) {
-  const apiRoutes = skipApi ? [] : API_ROUTES;
+  // /api/mcp is verified separately with a real POST tools/list below: a GET
+  // check cannot catch handler failures that only surface on POST (the
+  // production 500 that shipped unnoticed behind a GET-only smoke).
+  void skipApi;
+  void API_ROUTES;
   return [
     ...HTML_ROUTES.map((path) => ({ path, method: "GET", expect: "text/html" })),
     ...STATIC_ROUTES.map((path) => ({ path, method: "GET", expect: undefined })),
     ...BINARY_ROUTES.map((path) => ({ path, method: "HEAD", expect: undefined })),
-    ...apiRoutes.map((path) => ({ path, method: "GET", expect: "application/json" })),
   ];
+}
+
+async function checkMcpToolsList(base) {
+  const url = `${base}/api/mcp`;
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok) {
+      return `POST /api/mcp tools/list -> ${response.status} ${response.statusText}`;
+    }
+    const payload = await response.json();
+    const toolNames = (payload.result?.tools ?? []).map((tool) => tool?.name);
+    for (const required of ["search_resources", "check_dependencies"]) {
+      if (!toolNames.includes(required)) {
+        return `POST /api/mcp tools/list missing tool ${required} (got ${toolNames.length})`;
+      }
+    }
+    process.stdout.write(`ok  POST /api/mcp tools/list (${toolNames.length} tools)\n`);
+    return null;
+  } catch (error) {
+    return `POST /api/mcp tools/list -> ${error instanceof Error ? error.message : String(error)}`;
+  }
 }
 
 const isMain =
@@ -105,13 +137,19 @@ if (isMain) {
     await check(routeCheck.path, routeCheck.method, routeCheck.expect);
   }
 
+  if (!skipApi) {
+    const mcpFailure = await checkMcpToolsList(base);
+    if (mcpFailure) failures.push(mcpFailure);
+  }
+
   if (failures.length > 0) {
     process.stderr.write(`\n${failures.length} route check(s) failed against ${base}:\n`);
     for (const failure of failures) process.stderr.write(`- ${failure}\n`);
     process.exit(1);
   }
 
+  const totalChecks = routeChecks.length + (skipApi ? 0 : 1);
   process.stdout.write(
-    `\nAll ${routeChecks.length} route checks passed against ${base}${skipApi ? " (API check skipped)" : ""}.\n`,
+    `\nAll ${totalChecks} route checks passed against ${base}${skipApi ? " (API check skipped)" : ""}.\n`,
   );
 }
