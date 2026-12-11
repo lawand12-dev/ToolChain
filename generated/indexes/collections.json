@@ -100,7 +100,7 @@
         "role": "Minimal-diff implementation and plain-English review skill.",
         "name": "Ponytail",
         "kind": "agent_skill",
-        "summary": "Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking.",
+        "summary": "Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking, keeping diffs and token use minimal.",
         "path": "knowledge/resources/agent-ecosystem/agent-skills/samber-ponytail.md",
         "icon_url": null,
         "icon_mode": null
@@ -360,7 +360,7 @@
         "role": "Minimal-diff implementation and plain-English review skill that fights over-engineering.",
         "name": "Ponytail",
         "kind": "agent_skill",
-        "summary": "Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking.",
+        "summary": "Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking, keeping diffs and token use minimal.",
         "path": "knowledge/resources/agent-ecosystem/agent-skills/samber-ponytail.md",
         "icon_url": null,
         "icon_mode": null

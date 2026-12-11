@@ -501,7 +501,7 @@
         "id": "tech:qdrant",
         "name": "Qdrant",
         "kind": "database_engine",
-        "summary": "Open-source Rust vector similarity search engine supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval.",
+        "summary": "Open-source Rust vector database and similarity search engine for embedding retrieval, supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval.",
         "icon_url": "https://media.brand.dev/fe1fefef-bec3-4d79-b37b-90ef642646e8.png",
         "icon_mode": "opaque"
       },

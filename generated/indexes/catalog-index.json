@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T16:03:43.000Z",
+  "generated_at": "2026-12-11T16:39:20.000Z",
   "schema_version": "2.0.0",
   "total_resources": 324,
   "items": [
@@ -1548,7 +1548,7 @@
         "code-review",
         "cli-first"
       ],
-      "summary": "Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking.",
+      "summary": "Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking, keeping diffs and token use minimal.",
       "latest_stable": "1.x",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -3363,7 +3363,7 @@
         "api-first"
       ],
       "summary": "Lightweight Web Standards TypeScript HTTP framework running identically on Cloudflare Workers, Bun, Deno, Node.js, and Vercel Edge.",
-      "latest_stable": "4.13.23",
+      "latest_stable": "5.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
@@ -4382,7 +4382,7 @@
         "terminal"
       ],
       "summary": "Default package manager for Node.js: CLI and registry client that installs, versions, and publishes JavaScript packages with lockfile-backed reproducible installs.",
-      "latest_stable": "11.21.3",
+      "latest_stable": "12.2.3",
       "license_spdx": "Artistic-2.0",
       "software_status": "active",
       "verification_status": "verified",
@@ -5224,11 +5224,12 @@
         "open-source",
         "rust",
         "vector-search",
+        "embeddings",
         "rag",
         "self-hosted",
         "api-first"
       ],
-      "summary": "Open-source Rust vector similarity search engine supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval.",
+      "summary": "Open-source Rust vector database and similarity search engine for embedding retrieval, supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval.",
       "latest_stable": "1.20.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -6565,7 +6566,7 @@
         "ci-cd"
       ],
       "summary": "Frontend cloud hosting platform with Git-connected deployments, preview URLs per commit, edge network delivery, and the Vercel CLI and build system for Next.js and static sites.",
-      "latest_stable": "58.4.4",
+      "latest_stable": "69.0.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",

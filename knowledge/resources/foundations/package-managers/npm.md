@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:npm
-record_revision: 2
+record_revision: 3
 kind: runtime_toolchain
 name: npm
 aliases:
@@ -57,11 +57,17 @@ verification:
   review_interval_days: 90
 versions:
   scheme: semver
-  latest_stable: 11.21.3
+  latest_stable: 12.2.3
   lts: null
   tracked_majors:
-  - major: '11'
+  - major: '12'
     status: current
+    released_at: '2026-11-18'
+    eol_at: null
+    snapshot_path: knowledge/versions/tech-npm/12.md
+    migration_url: https://github.com/npm/cli/releases/tag/v12.2.3
+  - major: '11'
+    status: maintenance
     released_at: null
     eol_at: null
     snapshot_path: null
@@ -143,6 +149,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 11.x
   observed_at: '2026-12-11'
+- id: ev-005
+  claim: npm registry confirms npm 12.2.3 published 2026-11-18 as dist-tags.latest; GitHub release tag v12.2.3 exists.
+  source_url: https://registry.npmjs.org/npm/latest
+  source_tier: tier2_registry_advisory
+  version_scope: 12.x
+  observed_at: '2026-12-11'
 unknowns:
 - npm registry (registry.npmjs.org) operational terms are separate from the CLI license; private registry mirroring terms should be checked with the vendor.
 spec:
@@ -217,7 +229,7 @@ npm ci
 - Prefer npm provenance/trusted publishing for releases, and treat `--ignore-scripts` failures as a signal to audit the package, not just bypass it.
 
 ## Version notes
-`v11.21.3` (2026-11-19) is the latest verified `^v`-tagged CLI release as of 2026-12-11; sibling `libnpmpack-*` tags in the same monorepo are library releases, not the CLI.
+`v12.2.3` (2026-11-18, npm registry) is the latest verified `^v`-tagged CLI release as of 2026-12-11; sibling `libnpmpack-*` tags in the same monorepo are library releases, not the CLI.
 The npm version bundled with your Node LTS may lag the latest CLI; pin the CLI in CI images explicitly for reproducible behavior.
 
 ## Sources and unknowns

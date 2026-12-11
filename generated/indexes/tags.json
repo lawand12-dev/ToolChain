@@ -1759,6 +1759,7 @@
   ],
   "embeddings": [
     "tech:chroma",
+    "tech:qdrant",
     "tech:txtai"
   ],
   "rag": [

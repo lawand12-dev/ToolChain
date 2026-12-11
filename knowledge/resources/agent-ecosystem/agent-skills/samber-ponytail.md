@@ -1,13 +1,13 @@
 ---
 schema_version: 2.0.0
 id: skill:samber-ponytail
-record_revision: 2
+record_revision: 3
 kind: agent_skill
 name: Ponytail
 aliases:
   - ponytail-dev
   - ponytail skill
-summary: Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking.
+summary: Minimal-change engineering Agent Skill emphasizing smallest complete diffs, plain-English code review, and explicit shortcut debt tracking, keeping diffs and token use minimal.
 primary_category: agent-ecosystem
 subcategory: agent-skills
 tags:

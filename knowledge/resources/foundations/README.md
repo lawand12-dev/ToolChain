@@ -40,7 +40,7 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [npm](./package-managers/npm.md) | `tech:npm` | `runtime_toolchain` | `11.21.3` | `Artistic-2.0` | active (verified) | Default package manager for Node.js: CLI and registry client that installs, versions, and publishes JavaScript packages with lockfile-backed reproducible installs. |
+| [npm](./package-managers/npm.md) | `tech:npm` | `runtime_toolchain` | `12.2.3` | `Artistic-2.0` | active (verified) | Default package manager for Node.js: CLI and registry client that installs, versions, and publishes JavaScript packages with lockfile-backed reproducible installs. |
 | [pnpm](./package-managers/pnpm.md) | `tech:pnpm` | `runtime_toolchain` | `12.23.0` | `MIT` | active (verified) | Disk-efficient Node.js package manager using a global content-addressable store, hard links, strict non-flat node_modules isolation, and native monorepo workspaces. |
 | [uv](./package-managers/uv.md) | `tech:uv` | `runtime_toolchain` | `0.13.6` | `MIT OR Apache-2.0` | active (verified) | Fast Rust-based Python package and project manager replacing pip, pip-tools, pipx, pyenv, and virtualenv with universal cross-platform lockfiles and managed Python installs. |
 | [Yarn (Berry)](./package-managers/yarn.md) | `tech:yarn` | `runtime_toolchain` | `4.19.0` | `BSD-2-Clause` | active (verified) | Yarn 2+ (Berry) JavaScript package manager with Plug'n'Play linking, zero-installs via committed cache, constraints enforcement, and a plugin-based resolver/linker architecture. |

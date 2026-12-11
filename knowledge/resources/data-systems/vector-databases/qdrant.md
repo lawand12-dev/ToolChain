@@ -1,14 +1,14 @@
 ---
 schema_version: "2.0.0"
 id: "tech:qdrant"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "Qdrant"
 aliases: ["qdrant-engine"]
-summary: "Open-source Rust vector similarity search engine supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval."
+summary: "Open-source Rust vector database and similarity search engine for embedding retrieval, supporting HNSW indexing, payload filtering, quantization, and hybrid dense+sparse retrieval."
 primary_category: "data-systems"
 subcategory: "vector-databases"
-tags: ["open-source", "rust", "vector-search", "rag", "self-hosted", "api-first"]
+tags: ["open-source", "rust", "vector-search", "embeddings", "rag", "self-hosted", "api-first"]
 maintainer:
   name: "Qdrant Solutions GmbH"
   type: "company"
