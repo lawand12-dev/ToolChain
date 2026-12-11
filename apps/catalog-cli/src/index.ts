@@ -924,7 +924,7 @@ program
       currentVersion: CLI_VERSION,
     });
     if (opts.format === "json") {
-      out(json({ package: PACKAGE_NAME, current: CLI_VERSION, ...result }));
+      out(json({ ...result, package: PACKAGE_NAME, current: CLI_VERSION }));
       return;
     }
     if (result.error) {
