@@ -11,6 +11,21 @@ export type SearchFilters = {
   categories?: string[]; // OR within categories
   tags?: string[]; // AND within tags
   compatibleWith?: string;
+  notCompatibleWith?: string;
+  excludeKinds?: Kind[];
+  excludeTags?: string[];
+  excludeLicenseSpdx?: string[];
+  excludePricingModels?: string[];
+  excludeIds?: string[];
+  /** Tracked-major status of the record's latest major must be in this set. */
+  versionStatusIn?: Array<"current" | "supported" | "maintenance" | "eol">;
+  /** Dotted-path equality over the record (e.g. "spec.read_only": true). */
+  specEquals?: Record<string, unknown>;
+  /**
+   * Exclude records whose highest known advisory severity reaches any listed
+   * level. Records with no advisory data pass (unknown ≠ clean).
+   */
+  excludeAdvisorySeverity?: Array<"critical" | "high" | "medium" | "low">;
   language?: string;
   platform?: string;
   licenseSpdx?: string;

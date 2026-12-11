@@ -187,6 +187,16 @@ export type Compatibility = {
   evidence_ids: string[];
 };
 
+export type AdvisorySeverity = "critical" | "high" | "medium" | "low";
+
+export type AdvisoryRef = {
+  id: string;
+  severity?: AdvisorySeverity | null;
+  cvss_vector?: string | null;
+  fixed_in?: string | null;
+  url?: string | null;
+};
+
 export type SecurityInfo = {
   execution_model?:
     | "local_code"
@@ -199,6 +209,9 @@ export type SecurityInfo = {
   openssf_scorecard?: number | null;
   permissions_required?: string[];
   trust_notes?: string | null;
+  /** Build-time OSV findings for the recorded version; absent/empty ≠ clean. */
+  advisories?: AdvisoryRef[];
+  advisories_checked_at?: string | null;
 };
 
 export type ExternalIds = {

@@ -62,6 +62,37 @@ export function tokenizeQuery(query: string): string[] {
   });
 }
 
+/**
+ * Curated synonym expansions, applied only as a zero-hit fallback by the
+ * ranker (never silently widening a matching query). Keys/values are
+ * lowercased query tokens; multi-word values split into single tokens.
+ */
+const SYNONYMS: Record<string, string[]> = {
+  db: ["database"],
+  database: ["db"],
+  postgres: ["postgresql"],
+  k8s: ["kubernetes"],
+  kubernetes: ["k8s"],
+  js: ["javascript"],
+  javascript: ["js"],
+  ts: ["typescript"],
+  py: ["python"],
+  gql: ["graphql"],
+  config: ["configuration"],
+  configuration: ["config"],
+  auth: ["authentication"],
+  authentication: ["auth"],
+  orm: ["object", "relational"],
+  ci: ["continuous", "integration"],
+  llm: ["language", "model"],
+  ai: ["artificial", "intelligence"],
+};
+
+/** Synonym tokens for one query token (empty when none are curated). */
+export function synonymsFor(token: string): string[] {
+  return SYNONYMS[token] ?? [];
+}
+
 /** True when a lowercased haystack contains a token as a standalone word. */
 export function containsQueryTerm(haystack: string, token: string): boolean {
   if (token.length !== 1) return haystack.includes(token);

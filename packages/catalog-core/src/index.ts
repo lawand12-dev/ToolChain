@@ -1,4 +1,5 @@
 export type {
+  AdvisoryFinding,
   CycloneDxComponent,
   LicenseAlert,
   ManifestInput,
@@ -38,11 +39,11 @@ export type {
   ProjectBlueprint,
 } from "./blueprint.js";
 export { formatBlueprintMarkdown, prepareProjectBlueprint } from "./blueprint.js";
-export { compareResources } from "./compare.js";
+export { COMPARE_DIMENSION_CATALOG, compareResources } from "./compare.js";
 export type { SelectedStack, StackRejection, UpgradePlan } from "./decide.js";
 export { buildUpgradePlan, selectStack } from "./decide.js";
 export { recordEdges } from "./edges.js";
-export { filterResources } from "./filter.js";
+export { filterResources, maxAdvisorySeverity } from "./filter.js";
 export type { Freshness } from "./freshness.js";
 export { recordFreshness } from "./freshness.js";
 export type { GraphConflict, GraphEdge, GraphHealth } from "./graph-health.js";
@@ -83,14 +84,20 @@ export {
   formatStackAdr,
 } from "./onboarding.js";
 export { applyFiltersAndRank, rankResources } from "./rank.js";
-export type { CatalogSearchResult } from "./search.js";
+export type { CatalogSearchResult, SearchDiagnostics } from "./search.js";
 export {
   candidateRecords,
   searchResources,
   searchResourcesWithMeta,
   toSearchResult,
+  zeroHitDiagnostics,
 } from "./search.js";
-export { containsQueryTerm, tokenizeQuery } from "./tokenize.js";
+export { containsQueryTerm, synonymsFor, tokenizeQuery } from "./tokenize.js";
 export * from "./types.js";
-export type { InstalledMajorStatus, VersionStatusReport } from "./version.js";
-export { checkVersionStatus, extractMajorVersion } from "./version.js";
+export type {
+  InstalledMajorStatus,
+  VersionDeltaEntry,
+  VersionDeltaReport,
+  VersionStatusReport,
+} from "./version.js";
+export { checkVersionStatus, extractMajorVersion, getVersionDelta } from "./version.js";

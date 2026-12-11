@@ -150,3 +150,95 @@ export function checkVersionStatus(
     advisory,
   };
 }
+
+export type VersionDeltaEntry = {
+  major: string;
+  status: string;
+  released_at: string | null;
+  eol_at: string | null;
+  migration_url: string | null;
+  docs_url: string | null;
+  snapshot_status: string | null;
+  snapshot_body: string | null;
+};
+
+export type VersionDeltaReport = {
+  resource_id: string;
+  name: string;
+  from_major: string | null;
+  to_major: string | null;
+  direction: "upgrade" | "downgrade" | "same";
+  latest_stable: string | null;
+  majors: VersionDeltaEntry[];
+  migration_url: string | null;
+  unknowns: string[];
+  note: string;
+};
+
+const MAX_SNAPSHOT_CHARS = 600;
+
+function trackedIndexOf(majors: TrackedMajor[], raw: string | null | undefined): number {
+  if (!raw) return -1;
+  const found = findTrackedMajor(majors, raw);
+  if (found) return majors.indexOf(found);
+  const major = extractMajorVersion(raw);
+  return major ? majors.findIndex((m) => m.major === major) : -1;
+}
+
+/**
+ * Majors crossed between two versions, from tracked_majors (authored in
+ * chronological order) plus any delta snapshots. Missing snapshots stay
+ * explicit unknowns — never invented.
+ */
+export function getVersionDelta(
+  record: CatalogRecord,
+  fromVersion: string,
+  toVersion?: string | null,
+): VersionDeltaReport {
+  const tracked = record.versions?.tracked_majors ?? [];
+  const latestStable = record.versions?.latest_stable ?? null;
+  const unknowns: string[] = [];
+  const toRaw = toVersion?.trim() ? toVersion.trim() : latestStable;
+  const fromIdx = trackedIndexOf(tracked, fromVersion);
+  const toIdx = trackedIndexOf(tracked, toRaw);
+  if (fromIdx < 0) unknowns.push(`from version "${fromVersion}" is not a tracked major`);
+  if (toIdx < 0) unknowns.push(`to version "${toRaw ?? "latest"}" is not a tracked major`);
+  const start = fromIdx < 0 ? -1 : fromIdx;
+  const end = toIdx < 0 ? tracked.length - 1 : toIdx;
+  const direction = end > start ? "upgrade" : end < start ? "downgrade" : "same";
+  const slice =
+    direction === "downgrade"
+      ? tracked.slice(end, start).reverse()
+      : tracked.slice(start + 1, end + 1);
+  const snapshots = record._version_snapshots ?? [];
+  const majors: VersionDeltaEntry[] = slice.map((m) => {
+    const snap = snapshots.find((s) => s.applies_to_major === m.major) ?? null;
+    if (!snap) unknowns.push(`no delta snapshot recorded for major ${m.major}`);
+    return {
+      major: m.major,
+      status: m.status,
+      released_at: m.released_at ?? null,
+      eol_at: m.eol_at ?? null,
+      migration_url: m.migration_url ?? snap?.migration_url ?? null,
+      docs_url: m.docs_url ?? null,
+      snapshot_status: snap?.status ?? null,
+      snapshot_body: snap ? snap.body.slice(0, MAX_SNAPSHOT_CHARS) : null,
+    };
+  });
+  return {
+    resource_id: record.id,
+    name: record.name,
+    from_major: fromIdx >= 0 ? (tracked[fromIdx]?.major ?? null) : extractMajorVersion(fromVersion),
+    to_major: end >= 0 ? (tracked[end]?.major ?? null) : extractMajorVersion(toRaw),
+    direction,
+    latest_stable: latestStable,
+    majors,
+    migration_url:
+      majors.find((m) => m.migration_url)?.migration_url ??
+      tracked.find((m) => m.migration_url)?.migration_url ??
+      record.links.changelog ??
+      null,
+    unknowns,
+    note: "tracked_majors order is the authored chronological order; majors between the two versions are listed in crossing order.",
+  };
+}

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:chroma
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: Chroma
 aliases:
@@ -122,6 +122,28 @@ security:
   - outbound_network
   - workspace_read_write
   trust_notes: Chroma stores your documents/embeddings and downloads default embedding models in embedded mode; pin model assets, keep corpora access-controlled, and do not expose an unauthenticated server publicly.
+  advisories:
+  - id: GHSA-2wm9-hf6c-p5cr
+    severity: high
+    cvss_vector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/GHSA-2wm9-hf6c-p5cr
+  - id: GHSA-f4j7-r4q5-qw2c
+    severity: critical
+    cvss_vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/GHSA-f4j7-r4q5-qw2c
+  - id: GHSA-xph7-9rjv-w5fr
+    severity: high
+    cvss_vector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/GHSA-xph7-9rjv-w5fr
+  - id: PYSEC-2026-311
+    severity: null
+    cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/PYSEC-2026-311
+  advisories_checked_at: "2026-12-11"
 evidence:
 - id: ev-001
   claim: Chroma 1.5.9 is published on GitHub by chroma-core under the Apache-2.0 License.

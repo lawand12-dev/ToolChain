@@ -100,6 +100,21 @@ describe("rankResources", () => {
     expect(scored?.relevance).toBeGreaterThan(0);
   });
 
+  it("rescues zero-hit queries with discounted tagged synonyms only", () => {
+    const record = makeTestRecord({
+      id: "tech:database-thing",
+      name: "Relational Database",
+      summary: "A database engine",
+    });
+    const [scored] = rankResources([record], "db");
+    expect(scored?.fit.matchedFields.length).toBeGreaterThan(0);
+    expect(scored?.fit.matched.join(" ")).toContain("synonym for db");
+    // Primary matches stay untouched: no synonym tag on a direct hit.
+    const [direct] = rankResources([record], "database");
+    expect(direct?.fit.matched.join(" ")).not.toContain("synonym");
+    expect(rankResources([record], "zzzz")?.[0]?.fit.matchedFields).toEqual([]);
+  });
+
   it("breaks ties by record id", () => {
     const a = makeTestRecord({ id: "aa", name: "Same" });
     const b = makeTestRecord({ id: "bb", name: "Same" });

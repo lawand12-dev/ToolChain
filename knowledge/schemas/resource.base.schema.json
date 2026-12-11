@@ -309,7 +309,23 @@
         "osv_ecosystem": { "type": ["string", "null"] },
         "openssf_scorecard": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
         "permissions_required": { "type": "array", "items": { "type": "string" } },
-        "trust_notes": { "type": ["string", "null"], "maxLength": 300 }
+        "trust_notes": { "type": ["string", "null"], "maxLength": 300 },
+        "advisories_checked_at": { "type": ["string", "null"] },
+        "advisories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "severity": { "enum": ["critical", "high", "medium", "low", null] },
+              "cvss_vector": { "type": ["string", "null"] },
+              "fixed_in": { "type": ["string", "null"] },
+              "url": { "type": ["string", "null"] }
+            },
+            "required": ["id"]
+          }
+        }
       }
     },
     "evidence": {

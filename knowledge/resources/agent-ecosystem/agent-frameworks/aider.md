@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:aider
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Aider
 aliases:
@@ -114,6 +114,28 @@ security:
   - git_invocation
   - llm_provider_api_keys
   trust_notes: Aider edits files and can commit with your Git identity; review diffs/keys, keep provider keys in env/config outside VCS, and disable auto-commits where policy requires.
+  advisories:
+  - id: GHSA-7w7m-v5vp-w699
+    severity: low
+    cvss_vector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/GHSA-7w7m-v5vp-w699
+  - id: GHSA-hchg-qm84-cj9p
+    severity: low
+    cvss_vector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/GHSA-hchg-qm84-cj9p
+  - id: PYSEC-2026-2335
+    severity: null
+    cvss_vector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/PYSEC-2026-2335
+  - id: PYSEC-2026-2336
+    severity: null
+    cvss_vector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"
+    fixed_in: null
+    url: https://osv.dev/vulnerability/PYSEC-2026-2336
+  advisories_checked_at: "2026-12-11"
 evidence:
 - id: ev-001
   claim: GitHub repository Aider-AI/aider is Apache-2.0 with latest GitHub release v0.86.0; 50k+ stars at check time.

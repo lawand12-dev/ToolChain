@@ -1,4 +1,4 @@
-import { containsQueryTerm, tokenizeQuery } from "./tokenize.js";
+import { containsQueryTerm, synonymsFor, tokenizeQuery } from "./tokenize.js";
 import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types.js";
 
 /**
@@ -11,26 +11,66 @@ import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types.js";
  * the "use when" intent agents actually query with. Adjacent query
  * bigrams found in summary/fit text earn a phrase bonus.
  */
+export type PreparedRecord = {
+  nameLower: string;
+  summaryLower: string;
+  idLower: string;
+  aliasesLower: string[];
+  catsLower: string[];
+  tagsLower: string[];
+  fitTextLower: string;
+  bodyLower: string;
+  docFreqHaystack: string;
+  candidateWords: Set<string>;
+};
+
+/** Lowercased search fields per record, computed once and reused across queries. */
+const preparedCache = new WeakMap<CatalogRecord, PreparedRecord>();
+
+export function preparedRecord(record: CatalogRecord): PreparedRecord {
+  const cached = preparedCache.get(record);
+  if (cached) return cached;
+  const nameLower = record.name.toLowerCase();
+  const summaryLower = record.summary.toLowerCase();
+  const fitTextLower = (record.fit?.use_when ?? [])
+    .map((u) => u.statement)
+    .join(" ")
+    .toLowerCase();
+  const bodyLower = (record._body ?? "").toLowerCase();
+  const candidateText = [
+    nameLower,
+    summaryLower,
+    bodyLower,
+    record.categories.join(" ").toLowerCase(),
+    (record.aliases ?? []).join(" ").toLowerCase(),
+    (record.tags ?? []).join(" ").toLowerCase(),
+    (record.subcategory ?? "").toLowerCase(),
+    fitTextLower,
+    Object.values(record.external_ids ?? {})
+      .join(" ")
+      .toLowerCase(),
+  ].join(" ");
+  const prepared: PreparedRecord = {
+    nameLower,
+    summaryLower,
+    idLower: record.id.toLowerCase(),
+    aliasesLower: (record.aliases ?? []).map((a) => a.toLowerCase()),
+    catsLower: record.categories.map((c) => c.toLowerCase()),
+    tagsLower: (record.tags ?? []).map((t) => t.toLowerCase()),
+    fitTextLower,
+    bodyLower,
+    docFreqHaystack: [nameLower, summaryLower, fitTextLower, bodyLower].join(" "),
+    candidateWords: new Set(candidateText.match(/[a-z0-9]+/g) ?? []),
+  };
+  preparedCache.set(record, prepared);
+  return prepared;
+}
+
+type TokenSpec = { term: string; display: string; weight: number };
+
 export function rankResources(records: CatalogRecord[], query: string | undefined): ScoredRecord[] {
   const tokens = tokenizeQuery(query ?? "");
   const total = records.length;
-
-  // Document frequency per query token (name+summary+fit+body union).
-  const docFreq = new Map<string, number>();
-  if (tokens.length > 0) {
-    for (const record of records) {
-      const haystack =
-        `${record.name} ${record.summary} ${(record.fit?.use_when ?? []).map((u) => u.statement).join(" ")} ${record._body ?? ""}`.toLowerCase();
-      for (const t of tokens) {
-        if (containsQueryTerm(haystack, t)) docFreq.set(t, (docFreq.get(t) ?? 0) + 1);
-      }
-    }
-  }
-  const rarity = (t: string): number => {
-    if (total <= 1) return 1;
-    const df = docFreq.get(t) ?? 0;
-    return 0.5 + Math.log(1 + total / (1 + df)) / Math.log(1 + total);
-  };
 
   const bigrams: string[] = [];
   for (let i = 0; i + 1 < tokens.length; i++) {
@@ -39,102 +79,135 @@ export function rankResources(records: CatalogRecord[], query: string | undefine
     if (a && b) bigrams.push(`${a} ${b}`);
   }
 
-  const scored: ScoredRecord[] = records.map((record) => {
-    const matched: string[] = [];
-    const matchedFields: string[] = [];
-    let relevance = 0;
-
-    const name = record.name.toLowerCase();
-    const summary = record.summary.toLowerCase();
-    const id = record.id.toLowerCase();
-    const aliases = (record.aliases ?? []).map((a) => a.toLowerCase());
-    const cats = record.categories.map((c) => c.toLowerCase());
-    const tags = (record.tags ?? []).map((t) => t.toLowerCase());
-    const fitText = (record.fit?.use_when ?? [])
-      .map((u) => u.statement)
-      .join(" ")
-      .toLowerCase();
-    const body = (record._body ?? "").toLowerCase();
-
-    if (tokens.length === 0) {
-      // no query: stable alphabetical ordering, relevance neutral
-      return { record, relevance: 0, fit: { matched: [], matchedFields: [] } };
+  const scoreWith = (specs: TokenSpec[], useBigrams: boolean): ScoredRecord[] => {
+    const activeBigrams = useBigrams ? bigrams : [];
+    const terms = [...new Set(specs.map((s) => s.term))];
+    // Document frequency per query token (name+summary+fit+body union).
+    const docFreq = new Map<string, number>();
+    for (const record of records) {
+      const haystack = preparedRecord(record).docFreqHaystack;
+      for (const t of terms) {
+        if (containsQueryTerm(haystack, t)) docFreq.set(t, (docFreq.get(t) ?? 0) + 1);
+      }
     }
+    const rarity = (t: string): number => {
+      if (total <= 1) return 1;
+      const df = docFreq.get(t) ?? 0;
+      return 0.5 + Math.log(1 + total / (1 + df)) / Math.log(1 + total);
+    };
 
-    for (const t of tokens) {
-      const w = rarity(t);
-      if (containsQueryTerm(name, t)) {
-        relevance += 8 * w;
-        matched.push(`name matches "${t}"`);
-        matchedFields.push("name");
+    const scored: ScoredRecord[] = records.map((record) => {
+      const matched: string[] = [];
+      const matchedFields: string[] = [];
+      let relevance = 0;
+
+      const prep = preparedRecord(record);
+      const name = prep.nameLower;
+      const summary = prep.summaryLower;
+      const id = prep.idLower;
+      const aliases = prep.aliasesLower;
+      const cats = prep.catsLower;
+      const tags = prep.tagsLower;
+      const fitText = prep.fitTextLower;
+      const body = prep.bodyLower;
+
+      if (tokens.length === 0) {
+        // no query: stable alphabetical ordering, relevance neutral
+        return { record, relevance: 0, fit: { matched: [], matchedFields: [] } };
       }
-      if (aliases.some((a) => containsQueryTerm(a, t))) {
-        relevance += 5 * w;
-        matched.push(`alias matches "${t}"`);
-        matchedFields.push("aliases");
+
+      for (const spec of specs) {
+        const t = spec.term;
+        const w = rarity(t) * spec.weight;
+        if (containsQueryTerm(name, t)) {
+          relevance += 8 * w;
+          matched.push(`name matches "${spec.display}"`);
+          matchedFields.push("name");
+        }
+        if (aliases.some((a) => containsQueryTerm(a, t))) {
+          relevance += 5 * w;
+          matched.push(`alias matches "${spec.display}"`);
+          matchedFields.push("aliases");
+        }
+        if (containsQueryTerm(id, t)) {
+          relevance += 4 * w;
+          matchedFields.push("id");
+        }
+        if (cats.some((c) => containsQueryTerm(c, t))) {
+          relevance += 3 * w;
+          matched.push(`category "${spec.display}"`);
+          matchedFields.push("categories");
+        }
+        if (tags.some((tag) => containsQueryTerm(tag, t))) {
+          relevance += 2.5 * w;
+          matched.push(`tag "${spec.display}"`);
+          matchedFields.push("tags");
+        }
+        if (containsQueryTerm(summary, t)) {
+          relevance += 2 * w;
+          matched.push(`summary mentions "${spec.display}"`);
+          matchedFields.push("summary");
+        }
+        if (fitText && containsQueryTerm(fitText, t)) {
+          relevance += 3 * w;
+          matched.push(`fit mentions "${spec.display}"`);
+          matchedFields.push("fit");
+        }
+        if (containsQueryTerm(body, t)) {
+          relevance += 1 * w;
+          matched.push(`docs mention "${spec.display}"`);
+          matchedFields.push("body");
+        }
       }
-      if (containsQueryTerm(id, t)) {
-        relevance += 4 * w;
-        matchedFields.push("id");
+
+      // Phrase bonus: adjacent query bigrams appearing verbatim in summary/fit.
+      let phraseHits = 0;
+      for (const phrase of activeBigrams) {
+        if (summary.includes(phrase) || fitText?.includes(phrase)) phraseHits++;
       }
-      if (cats.some((c) => containsQueryTerm(c, t))) {
-        relevance += 3 * w;
-        matched.push(`category "${t}"`);
-        matchedFields.push("categories");
-      }
-      if (tags.some((tag) => containsQueryTerm(tag, t))) {
-        relevance += 2.5 * w;
-        matched.push(`tag "${t}"`);
-        matchedFields.push("tags");
-      }
-      if (containsQueryTerm(summary, t)) {
-        relevance += 2 * w;
-        matched.push(`summary mentions "${t}"`);
+      if (phraseHits > 0) {
+        relevance += 4 * phraseHits;
+        matched.push(`phrase "${activeBigrams[0] ?? ""}"`);
         matchedFields.push("summary");
       }
-      if (fitText && containsQueryTerm(fitText, t)) {
-        relevance += 3 * w;
-        matched.push(`fit mentions "${t}"`);
-        matchedFields.push("fit");
+
+      // freshness tie-breaker only for matching records (never a quality score)
+      if (matchedFields.length > 0) {
+        if (record.lifecycle.status === "active") relevance += 0.5;
+        if (record.lifecycle.status === "deprecated" || record.lifecycle.status === "unavailable")
+          relevance -= 1;
       }
-      if (containsQueryTerm(body, t)) {
-        relevance += 1 * w;
-        matched.push(`docs mention "${t}"`);
-        matchedFields.push("body");
-      }
+
+      // de-dupe reasons
+      const uniqMatched = [...new Set(matched)];
+      const uniqFields = [...new Set(matchedFields)];
+
+      return { record, relevance, fit: { matched: uniqMatched, matchedFields: uniqFields } };
+    });
+
+    scored.sort((a, b) => {
+      if (b.relevance !== a.relevance) return b.relevance - a.relevance;
+      return a.record.id.localeCompare(b.record.id);
+    });
+
+    return scored;
+  };
+
+  const primary: TokenSpec[] = tokens.map((t) => ({ term: t, display: t, weight: 1 }));
+  const scored = scoreWith(primary, true);
+  if (tokens.length === 0 || scored.some((s) => s.fit.matchedFields.length > 0)) return scored;
+
+  // Zero-hit fallback only: curated synonyms at discounted weight, reasons
+  // tagged so agents can see the rescue. Normal queries never see this.
+  const expanded = [...primary];
+  for (const t of tokens) {
+    for (const syn of synonymsFor(t)) {
+      expanded.push({ term: syn, display: `${syn} (synonym for ${t})`, weight: 0.5 });
     }
-
-    // Phrase bonus: adjacent query bigrams appearing verbatim in summary/fit.
-    let phraseHits = 0;
-    for (const phrase of bigrams) {
-      if (summary.includes(phrase) || fitText?.includes(phrase)) phraseHits++;
-    }
-    if (phraseHits > 0) {
-      relevance += 4 * phraseHits;
-      matched.push(`phrase "${bigrams[0] ?? ""}"`);
-      matchedFields.push("summary");
-    }
-
-    // freshness tie-breaker only for matching records (never a quality score)
-    if (matchedFields.length > 0) {
-      if (record.lifecycle.status === "active") relevance += 0.5;
-      if (record.lifecycle.status === "deprecated" || record.lifecycle.status === "unavailable")
-        relevance -= 1;
-    }
-
-    // de-dupe reasons
-    const uniqMatched = [...new Set(matched)];
-    const uniqFields = [...new Set(matchedFields)];
-
-    return { record, relevance, fit: { matched: uniqMatched, matchedFields: uniqFields } };
-  });
-
-  scored.sort((a, b) => {
-    if (b.relevance !== a.relevance) return b.relevance - a.relevance;
-    return a.record.id.localeCompare(b.record.id);
-  });
-
-  return scored;
+  }
+  if (expanded.length === primary.length) return scored;
+  const rescued = scoreWith(expanded, false);
+  return rescued.some((s) => s.fit.matchedFields.length > 0) ? rescued : scored;
 }
 
 export function applyFiltersAndRank(
