@@ -25,6 +25,7 @@ external_ids:
   npm_package: "stripe"
   purl: "pkg:npm/stripe"
   github_repo: "stripe/stripe-node"
+  context7_id: "/stripe/stripe-node"
 links:
   official_site: "https://stripe.com"
   documentation: "https://docs.stripe.com/api"

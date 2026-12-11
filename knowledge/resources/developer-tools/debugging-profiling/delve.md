@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:golang/github.com/go-delve/delve/cmd/dlv"
   github_repo: "go-delve/delve"
+  context7_id: "/go-delve/delve"
 links:
   official_site: null
   documentation: "https://github.com/go-delve/delve/blob/master/Documentation/cli/README.md"

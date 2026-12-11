@@ -24,6 +24,7 @@ external_ids:
   github_repo: cohere-ai/cohere-python
   pypi_package: cohere
   purl: pkg:pypi/cohere@7.3.3
+  context7_id: /cohere-ai/cohere-python
 links:
   official_site: https://cohere.com
   documentation: https://docs.cohere.com/docs/chat-api

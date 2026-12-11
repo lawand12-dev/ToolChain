@@ -24,6 +24,7 @@ external_ids:
   github_repo: ionic-team/ionic-framework
   npm_package: '@ionic/react'
   purl: pkg:npm/%40ionic/react@9.1.0
+  context7_id: /ionic-team/ionic-framework
 links:
   official_site: https://ionicframework.com
   documentation: https://ionicframework.com/docs/react/quick-start

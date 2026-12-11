@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "cline/cline"
   npm_package: "claude-dev"
+  context7_id: "/cline/cline"
 links:
   official_site: "https://cline.bot"
   documentation: "https://docs.cline.bot"

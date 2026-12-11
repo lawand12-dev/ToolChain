@@ -21,6 +21,7 @@ maintainer:
   url: https://vercel.com
 external_ids:
   github_repo: vercel-labs/agent-skills
+  context7_id: /vercel-labs/agent-skills
 links:
   official_site: https://skills.sh/vercel-labs/agent-skills
   documentation: https://github.com/vercel-labs/agent-skills/blob/main/README.md

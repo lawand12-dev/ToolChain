@@ -23,6 +23,7 @@ external_ids:
   npm_package: mocha
   purl: pkg:npm/mocha
   github_repo: mochajs/mocha
+  context7_id: /mochajs/mocha
 links:
   official_site: https://mochajs.org
   documentation: https://mochajs.org/api/

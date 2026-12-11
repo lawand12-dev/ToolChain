@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   purl: pkg:docker/openbao/openbao
   github_repo: openbao/openbao
+  context7_id: /openbao/openbao
 links:
   official_site: https://openbao.org
   documentation: https://openbao.org/docs/

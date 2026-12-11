@@ -15,6 +15,7 @@ maintainer:
   url: "https://konghq.com"
 external_ids:
   github_repo: "kong/insomnia"
+  context7_id: "/kong/insomnia"
 links:
   official_site: "https://insomnia.rest"
   documentation: "https://docs.insomnia.rest"

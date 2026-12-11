@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "ggml-org/llama.cpp"
   purl: "pkg:github/ggml-org/llama.cpp"
+  context7_id: "/ggml-org/llama.cpp"
 links:
   official_site: null
   documentation: null

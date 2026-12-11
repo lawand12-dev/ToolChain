@@ -24,6 +24,7 @@ maintainer:
   url: "https://temporal.io"
 external_ids:
   github_repo: "temporalio/temporal"
+  context7_id: "/temporalio/temporal"
 links:
   official_site: "https://temporal.io"
   documentation: "https://docs.temporal.io/"

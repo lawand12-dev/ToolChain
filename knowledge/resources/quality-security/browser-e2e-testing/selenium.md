@@ -18,6 +18,7 @@ external_ids:
   npm_package: "selenium-webdriver"
   pypi_package: "selenium"
   purl: "pkg:pypi/selenium"
+  context7_id: "/seleniumhq/selenium"
 links:
   official_site: "https://www.selenium.dev"
   documentation: "https://www.selenium.dev/documentation/"

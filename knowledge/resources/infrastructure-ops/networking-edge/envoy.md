@@ -23,6 +23,7 @@ maintainer:
 external_ids:
   purl: pkg:docker/envoyproxy/envoy
   github_repo: envoyproxy/envoy
+  context7_id: /envoyproxy/envoy
 links:
   official_site: https://www.envoyproxy.io
   documentation: https://www.envoyproxy.io/docs/envoy/latest/

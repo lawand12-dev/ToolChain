@@ -25,6 +25,7 @@ external_ids:
   github_repo: resend/resend-node
   npm_package: resend
   purl: pkg:npm/resend
+  context7_id: /resend/resend-node
 links:
   official_site: https://resend.com
   documentation: https://resend.com/docs

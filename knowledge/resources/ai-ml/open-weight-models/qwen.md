@@ -24,6 +24,7 @@ maintainer:
   url: https://qwenlm.github.io
 external_ids:
   github_repo: QwenLM/Qwen3
+  context7_id: /qwenlm/qwen3
 links:
   official_site: https://qwenlm.github.io
   documentation: https://qwen.readthedocs.io

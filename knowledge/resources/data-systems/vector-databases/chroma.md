@@ -24,6 +24,7 @@ external_ids:
   pypi_package: chromadb
   purl: pkg:pypi/chromadb
   github_repo: chroma-core/chroma
+  context7_id: /chroma-core/chroma
 links:
   official_site: https://www.trychroma.com
   documentation: https://docs.trychroma.com

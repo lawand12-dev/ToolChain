@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "SWE-agent/SWE-agent"
   purl: "pkg:pypi/sweagent"
+  context7_id: "/swe-agent/swe-agent"
 links:
   official_site: "https://swe-agent.com/latest/"
   documentation: null

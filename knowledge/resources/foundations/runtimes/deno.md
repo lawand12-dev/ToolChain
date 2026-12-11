@@ -25,6 +25,9 @@ maintainer:
 external_ids:
   purl: pkg:docker/denoland/deno
   github_repo: denoland/deno
+  npm_package: deno
+  crates_crate: deno
+  context7_id: /denoland/deno
 links:
   official_site: https://deno.com
   documentation: https://docs.deno.com

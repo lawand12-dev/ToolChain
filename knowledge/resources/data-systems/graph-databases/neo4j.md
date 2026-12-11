@@ -24,6 +24,7 @@ maintainer:
   url: https://neo4j.com
 external_ids:
   github_repo: neo4j/neo4j
+  context7_id: /neo4j/neo4j
 links:
   official_site: https://neo4j.com
   documentation: https://neo4j.com/docs

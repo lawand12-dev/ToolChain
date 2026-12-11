@@ -24,6 +24,7 @@ maintainer:
 external_ids:
   github_repo: zai-org/GLM-4.5
   purl: pkg:huggingface/zai-org/GLM-4.6
+  context7_id: /zai-org/glm-4.5
 links:
   official_site: https://z.ai
   documentation: https://github.com/zai-org/GLM-4.5/blob/main/README.md

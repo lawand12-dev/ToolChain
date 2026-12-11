@@ -23,6 +23,7 @@ external_ids:
   github_repo: lerna/lerna
   npm_package: lerna
   purl: pkg:npm/lerna@10.1.3
+  context7_id: /lerna/lerna
 links:
   official_site: https://lerna.js.org
   documentation: https://lerna.js.org/docs/getting-started

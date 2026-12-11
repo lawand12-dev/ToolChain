@@ -17,6 +17,7 @@ external_ids:
   github_repo: "prettier/prettier"
   purl: "pkg:npm/prettier"
   npm_package: "prettier"
+  context7_id: "/prettier/prettier"
 links:
   official_site: "https://prettier.io"
   documentation: "https://prettier.io/docs/"

@@ -21,6 +21,7 @@ maintainer:
   url: "https://valkey.io"
 external_ids:
   github_repo: "valkey-io/valkey"
+  context7_id: "/valkey-io/valkey"
 links:
   official_site: "https://valkey.io"
   documentation: "https://valkey.io/documentation/"

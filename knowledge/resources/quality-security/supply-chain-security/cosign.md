@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:golang/github.com/sigstore/cosign/v3"
   github_repo: "sigstore/cosign"
+  context7_id: "/sigstore/cosign"
 links:
   official_site: "https://www.sigstore.dev"
   documentation: "https://docs.sigstore.dev/"

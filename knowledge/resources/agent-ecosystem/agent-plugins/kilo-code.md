@@ -15,6 +15,8 @@ maintainer:
   url: "https://kilo.ai"
 external_ids:
   github_repo: "Kilo-Org/kilocode"
+  npm_package: "@kilocode/cli"
+  context7_id: "/kilo-org/kilocode"
 links:
   official_site: "https://kilo.ai"
   documentation: "https://kilo.ai/docs/code-with-ai/platforms/vscode"

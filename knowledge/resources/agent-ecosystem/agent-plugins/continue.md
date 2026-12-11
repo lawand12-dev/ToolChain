@@ -15,6 +15,8 @@ maintainer:
   url: "https://continue.dev"
 external_ids:
   github_repo: "continuedev/continue"
+  npm_package: "@continuedev/cli"
+  context7_id: "/continuedev/continue"
 links:
   official_site: "https://continue.dev"
   documentation: "https://docs.continue.dev"

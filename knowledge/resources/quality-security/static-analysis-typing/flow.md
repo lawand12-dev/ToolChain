@@ -17,6 +17,7 @@ external_ids:
   github_repo: "facebook/flow"
   npm_package: "flow-bin"
   purl: "pkg:npm/flow-bin"
+  context7_id: "/facebook/flow"
 links:
   official_site: "https://flow.org"
   documentation: "https://flow.org/en/docs/"

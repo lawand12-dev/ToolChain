@@ -21,6 +21,7 @@ maintainer:
 external_ids:
   github_repo: janusgraph/janusgraph
   purl: pkg:github/janusgraph/janusgraph@v1.2.0
+  context7_id: /janusgraph/janusgraph
 links:
   official_site: https://janusgraph.org
   documentation: https://janusgraph.org/documentation/

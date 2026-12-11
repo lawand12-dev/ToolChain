@@ -24,6 +24,7 @@ external_ids:
   npm_package: nx
   purl: pkg:npm/nx
   github_repo: nrwl/nx
+  context7_id: /nrwl/nx
 links:
   official_site: https://nx.dev
   documentation: https://nx.dev/docs

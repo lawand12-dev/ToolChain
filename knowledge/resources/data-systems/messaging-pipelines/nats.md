@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:golang/github.com/nats-io/nats-server/v2"
   github_repo: "nats-io/nats-server"
+  context7_id: "/nats-io/nats-server"
 links:
   official_site: "https://nats.io"
   documentation: "https://docs.nats.io/"

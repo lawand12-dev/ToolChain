@@ -21,6 +21,7 @@ maintainer:
   url: https://typesense.org
 external_ids:
   github_repo: typesense/typesense
+  context7_id: /typesense/typesense
 links:
   official_site: https://typesense.org
   documentation: https://typesense.org/docs/30.2/

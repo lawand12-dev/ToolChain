@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   github_repo: dotnet/runtime
   purl: pkg:github/dotnet/runtime@v10.0.16
+  context7_id: /dotnet/runtime
 links:
   official_site: https://dotnet.microsoft.com
   documentation: https://learn.microsoft.com/en-us/dotnet/core/

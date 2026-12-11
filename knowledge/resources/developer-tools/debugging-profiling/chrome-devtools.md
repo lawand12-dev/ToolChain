@@ -24,6 +24,7 @@ maintainer:
 external_ids:
   context7_id: /chromedevtools/devtools-frontend
   github_repo: ChromeDevTools/devtools-frontend
+  npm_package: chrome-devtools-frontend
 links:
   official_site: null
   documentation: https://developer.chrome.com/docs/devtools

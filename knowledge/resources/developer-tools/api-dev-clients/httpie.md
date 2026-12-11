@@ -17,6 +17,7 @@ external_ids:
   github_repo: "httpie/cli"
   pypi_package: "httpie"
   purl: "pkg:pypi/httpie"
+  context7_id: "/httpie/cli"
 links:
   official_site: "https://httpie.io"
   documentation: "https://httpie.io/docs"

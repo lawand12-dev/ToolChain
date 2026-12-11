@@ -21,6 +21,7 @@ maintainer:
   url: https://ragflow.io
 external_ids:
   github_repo: infiniflow/ragflow
+  context7_id: /infiniflow/ragflow
 links:
   official_site: https://ragflow.io
   documentation: https://ragflow.io/docs/dev/

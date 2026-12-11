@@ -23,6 +23,7 @@ external_ids:
   github_repo: vercel/vercel
   npm_package: vercel
   purl: pkg:npm/vercel@58.4.4
+  context7_id: /vercel/vercel
 links:
   official_site: https://vercel.com
   documentation: https://vercel.com/docs/cli

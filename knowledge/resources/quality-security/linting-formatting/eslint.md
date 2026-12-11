@@ -17,6 +17,7 @@ external_ids:
   github_repo: "eslint/eslint"
   npm_package: "eslint"
   purl: "pkg:npm/eslint"
+  context7_id: "/eslint/eslint"
 links:
   official_site: "https://eslint.org"
   documentation: "https://eslint.org/docs/latest"

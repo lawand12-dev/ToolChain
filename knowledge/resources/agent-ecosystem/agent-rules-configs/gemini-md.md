@@ -15,6 +15,8 @@ maintainer:
   url: "https://geminicli.com"
 external_ids:
   github_repo: "google-gemini/gemini-cli"
+  npm_package: "@google/gemini-cli"
+  context7_id: "/google-gemini/gemini-cli"
 links:
   official_site: "https://geminicli.com"
   documentation: "https://geminicli.com/docs/cli/gemini-md/"

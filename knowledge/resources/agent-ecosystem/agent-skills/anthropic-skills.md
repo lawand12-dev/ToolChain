@@ -23,6 +23,7 @@ maintainer:
   url: https://www.anthropic.com
 external_ids:
   github_repo: anthropics/skills
+  context7_id: /anthropics/skills
 links:
   official_site: null
   documentation: https://support.claude.com/en/articles/12512176-what-are-skills

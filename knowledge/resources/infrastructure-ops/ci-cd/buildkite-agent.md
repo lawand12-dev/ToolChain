@@ -15,6 +15,7 @@ maintainer:
   url: "https://buildkite.com"
 external_ids:
   github_repo: "buildkite/agent"
+  context7_id: "/buildkite/agent"
 links:
   official_site: "https://buildkite.com"
   documentation: "https://buildkite.com/docs/agent"

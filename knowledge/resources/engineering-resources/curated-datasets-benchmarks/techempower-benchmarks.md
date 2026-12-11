@@ -15,6 +15,7 @@ maintainer:
   url: "https://www.techempower.com/benchmarks/"
 external_ids:
   github_repo: "TechEmpower/FrameworkBenchmarks"
+  context7_id: "/techempower/frameworkbenchmarks"
 links:
   official_site: "https://www.techempower.com/benchmarks/"
   documentation: "https://github.com/TechEmpower/FrameworkBenchmarks/wiki"

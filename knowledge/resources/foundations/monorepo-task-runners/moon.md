@@ -24,6 +24,7 @@ external_ids:
   npm_package: '@moonrepo/cli'
   purl: pkg:npm/%40moonrepo/cli
   github_repo: moonrepo/moon
+  context7_id: /moonrepo/moon
 links:
   official_site: https://moonrepo.dev
   documentation: https://moonrepo.dev/docs

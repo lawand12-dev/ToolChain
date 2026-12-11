@@ -15,6 +15,7 @@ maintainer:
   url: "https://zed.dev"
 external_ids:
   github_repo: "zed-industries/zed"
+  context7_id: "/zed-industries/zed"
 links:
   official_site: "https://zed.dev"
   documentation: "https://zed.dev/docs/"

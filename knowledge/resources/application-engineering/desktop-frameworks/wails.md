@@ -16,6 +16,8 @@ maintainer:
 external_ids:
   github_repo: "wailsapp/wails"
   purl: "pkg:github/wailsapp/wails"
+  npm_package: "@wailsio/runtime"
+  context7_id: "/wailsapp/wails"
 links:
   official_site: "https://wails.io"
   documentation: "https://wails.io/quick-start/installation/"

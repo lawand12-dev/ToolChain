@@ -23,6 +23,7 @@ external_ids:
   npm_package: '@mantine/core'
   purl: pkg:npm/%40mantine/core
   github_repo: mantinedev/mantine
+  context7_id: /mantinedev/mantine
 links:
   official_site: https://mantine.dev
   documentation: https://mantine.dev/getting-started

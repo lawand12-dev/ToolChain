@@ -23,6 +23,7 @@ maintainer:
 external_ids:
   purl: pkg:golang/github.com/gin-gonic/gin
   github_repo: gin-gonic/gin
+  context7_id: /gin-gonic/gin
 links:
   official_site: https://gin-gonic.com
   documentation: https://gin-gonic.com/docs/quickstart

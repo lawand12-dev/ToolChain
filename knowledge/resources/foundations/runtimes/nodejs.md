@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   github_repo: "nodejs/node"
   wikidata_qid: "Q756100"
+  context7_id: "/nodejs/node"
 links:
   official_site: "https://nodejs.org"
   documentation: "https://nodejs.org/docs/latest/api/"

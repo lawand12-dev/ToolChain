@@ -26,6 +26,9 @@ external_ids:
   npm_package: "@mendable/firecrawl-js"
   purl: pkg:npm/%40mendable/firecrawl-js
   github_repo: mendableai/firecrawl
+  pypi_package: "firecrawl"
+  crates_crate: "firecrawl"
+  context7_id: "/mendableai/firecrawl"
 links:
   official_site: https://www.firecrawl.dev
   documentation: https://docs.firecrawl.dev

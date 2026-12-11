@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "promptfoo/promptfoo"
   context7_id: "/promptfoo/promptfoo"
+  npm_package: "promptfoo"
 links:
   official_site: "https://www.promptfoo.dev"
   documentation: "https://www.promptfoo.dev/docs/intro"

@@ -17,6 +17,7 @@ external_ids:
   purl: "pkg:npm/snyk"
   github_repo: "snyk/cli"
   npm_package: "snyk"
+  context7_id: "/snyk/cli"
 links:
   official_site: "https://snyk.io"
   documentation: "https://docs.snyk.io/"

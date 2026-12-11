@@ -17,6 +17,7 @@ external_ids:
   github_repo: "The-PR-Agent/pr-agent"
   purl: "pkg:pypi/pr-agent"
   pypi_package: "pr-agent"
+  context7_id: "/the-pr-agent/pr-agent"
 links:
   official_site: "https://www.pr-agent.ai"
   documentation: "https://docs.pr-agent.ai/"

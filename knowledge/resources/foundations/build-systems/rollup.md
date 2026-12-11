@@ -17,6 +17,7 @@ external_ids:
   purl: "pkg:npm/rollup"
   github_repo: "rollup/rollup"
   npm_package: "rollup"
+  context7_id: "/rollup/rollup"
 links:
   official_site: "https://rollupjs.org"
   documentation: "https://rollupjs.org/configuration-options/"

@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:golang/github.com/google/osv-scanner/v2"
   github_repo: "google/osv-scanner"
+  context7_id: "/google/osv-scanner"
 links:
   official_site: null
   documentation: "https://google.github.io/osv-scanner/"

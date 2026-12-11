@@ -23,6 +23,7 @@ maintainer:
 external_ids:
   purl: pkg:docker/pingcap/tidb
   github_repo: pingcap/tidb
+  context7_id: /pingcap/tidb
 links:
   official_site: https://www.pingcap.com
   documentation: https://docs.pingcap.com/tidb/stable

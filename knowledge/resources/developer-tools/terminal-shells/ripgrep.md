@@ -18,6 +18,7 @@ external_ids:
   purl: "pkg:cargo/ripgrep"
   github_repo: "BurntSushi/ripgrep"
   pypi_package: "ripgrep"
+  context7_id: "/burntsushi/ripgrep"
 links:
   official_site: null
   documentation: "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md"

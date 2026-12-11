@@ -25,6 +25,7 @@ external_ids:
   crates_crate: jj-cli
   github_repo: jj-vcs/jj
   purl: pkg:cargo/jj-cli
+  context7_id: /jj-vcs/jj
 links:
   official_site: https://jj-vcs.github.io/jj/
   documentation: https://jj-vcs.github.io/jj/latest/

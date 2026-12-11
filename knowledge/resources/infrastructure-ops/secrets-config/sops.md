@@ -23,6 +23,7 @@ maintainer:
 external_ids:
   github_repo: getsops/sops
   purl: pkg:github/getsops/sops@v3.13.3
+  context7_id: /getsops/sops
 links:
   official_site: https://getsops.io/
   documentation: null

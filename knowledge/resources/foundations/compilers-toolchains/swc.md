@@ -18,6 +18,7 @@ external_ids:
   purl: "pkg:npm/%40swc/core"
   npm_package: "@swc/core"
   crates_crate: "swc"
+  context7_id: "/swc-project/swc"
 links:
   official_site: "https://swc.rs"
   documentation: "https://swc.rs/docs/installation"

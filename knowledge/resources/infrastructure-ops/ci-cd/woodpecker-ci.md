@@ -15,6 +15,7 @@ maintainer:
   url: "https://woodpecker-ci.org"
 external_ids:
   github_repo: "woodpecker-ci/woodpecker"
+  context7_id: "/woodpecker-ci/woodpecker"
 links:
   official_site: "https://woodpecker-ci.org"
   documentation: "https://woodpecker-ci.org/docs/intro"

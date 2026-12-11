@@ -25,6 +25,7 @@ external_ids:
   npm_package: '@tanstack/react-start'
   purl: pkg:npm/%40tanstack/react-start
   github_repo: TanStack/router
+  context7_id: /tanstack/router
 links:
   official_site: https://tanstack.com/start/latest
   documentation: https://tanstack.com/start/latest/docs/framework/react/overview

@@ -15,6 +15,7 @@ maintainer:
   url: "https://github.com/fastapi/full-stack-fastapi-template"
 external_ids:
   github_repo: "fastapi/full-stack-fastapi-template"
+  context7_id: "/fastapi/full-stack-fastapi-template"
 links:
   official_site: null
   documentation: "https://github.com/fastapi/full-stack-fastapi-template/blob/master/README.md"

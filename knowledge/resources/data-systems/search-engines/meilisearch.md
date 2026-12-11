@@ -23,6 +23,7 @@ maintainer:
   url: "https://www.meilisearch.com"
 external_ids:
   github_repo: "meilisearch/meilisearch"
+  context7_id: "/meilisearch/meilisearch"
 links:
   official_site: "https://www.meilisearch.com"
   documentation: "https://www.meilisearch.com/docs"

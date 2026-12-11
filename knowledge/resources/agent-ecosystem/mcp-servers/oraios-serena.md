@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   context7_id: "/oraios/serena"
   github_repo: "oraios/serena"
+  pypi_package: "serena-agent"
 links:
   official_site: null
   documentation: null

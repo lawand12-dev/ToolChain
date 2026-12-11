@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "vercel-labs/skills"
   npm_package: "skills"
+  context7_id: "/vercel-labs/skills"
 links:
   official_site: "https://skills.sh"
   documentation: "https://skills.sh/docs"

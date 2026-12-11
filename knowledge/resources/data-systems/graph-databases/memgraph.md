@@ -22,6 +22,7 @@ maintainer:
   url: https://memgraph.com
 external_ids:
   github_repo: memgraph/memgraph
+  context7_id: /memgraph/memgraph
 links:
   official_site: https://memgraph.com
   documentation: https://memgraph.com/docs

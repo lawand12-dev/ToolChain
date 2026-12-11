@@ -17,6 +17,7 @@ external_ids:
   purl: "pkg:npm/%40radix-ui/react-dialog"
   github_repo: "radix-ui/primitives"
   npm_package: "@radix-ui/react-dialog"
+  context7_id: "/radix-ui/primitives"
 links:
   official_site: "https://www.radix-ui.com"
   documentation: "https://www.radix-ui.com/primitives/docs/overview/introduction"

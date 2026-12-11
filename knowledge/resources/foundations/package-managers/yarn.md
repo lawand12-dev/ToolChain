@@ -26,6 +26,7 @@ external_ids:
   npm_package: '@yarnpkg/cli'
   purl: pkg:npm/%40yarnpkg/cli
   github_repo: yarnpkg/berry
+  context7_id: /yarnpkg/berry
 links:
   official_site: https://yarnpkg.com
   documentation: https://yarnpkg.com/getting-started

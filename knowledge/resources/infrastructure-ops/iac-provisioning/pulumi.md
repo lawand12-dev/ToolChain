@@ -16,6 +16,8 @@ maintainer:
 external_ids:
   purl: "pkg:generic/pulumi"
   github_repo: "pulumi/pulumi"
+  npm_package: "@pulumi/pulumi"
+  pypi_package: "pulumi"
 links:
   official_site: "https://www.pulumi.com"
   documentation: "https://www.pulumi.com/docs/"

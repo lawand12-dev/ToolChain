@@ -24,6 +24,7 @@ external_ids:
   github_repo: getsentry/sentry-mcp
   npm_package: '@sentry/mcp-server'
   purl: pkg:npm/%40sentry%2Fmcp-server
+  context7_id: /getsentry/sentry-mcp
 links:
   official_site: https://mcp.sentry.dev
   documentation: null

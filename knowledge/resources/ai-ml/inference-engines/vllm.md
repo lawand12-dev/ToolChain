@@ -26,6 +26,7 @@ external_ids:
   purl: "pkg:pypi/vllm"
   github_repo: "vllm-project/vllm"
   pypi_package: "vllm"
+  context7_id: "/vllm-project/vllm"
 links:
   official_site: "https://vllm.ai"
   documentation: "https://docs.vllm.ai/"

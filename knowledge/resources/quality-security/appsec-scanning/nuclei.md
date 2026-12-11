@@ -15,6 +15,7 @@ maintainer:
   url: "https://projectdiscovery.io"
 external_ids:
   github_repo: "projectdiscovery/nuclei"
+  context7_id: "/projectdiscovery/nuclei"
 links:
   official_site: "https://projectdiscovery.io"
   documentation: "https://docs.projectdiscovery.io/opensource/nuclei/overview"

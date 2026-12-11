@@ -23,6 +23,7 @@ maintainer:
   url: https://traefik.io
 external_ids:
   github_repo: traefik/traefik
+  context7_id: /traefik/traefik
 links:
   official_site: https://traefik.io
   documentation: https://doc.traefik.io/traefik/

@@ -29,6 +29,7 @@ external_ids:
   npm_package: oxlint
   purl: pkg:npm/oxlint
   pypi_package: oxlint
+  context7_id: /oxc-project/oxc
 links:
   official_site: https://oxc.rs
   documentation: https://oxc.rs/docs/guide/introduction.html

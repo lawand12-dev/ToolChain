@@ -17,6 +17,8 @@ external_ids:
   purl: "pkg:pypi/py-spy"
   github_repo: "benfred/py-spy"
   pypi_package: "py-spy"
+  crates_crate: "py-spy"
+  context7_id: "/benfred/py-spy"
 links:
   official_site: null
   documentation: null

@@ -15,6 +15,8 @@ maintainer:
   url: "https://gvisor.dev"
 external_ids:
   github_repo: "google/gvisor"
+  pypi_package: "gvisor"
+  context7_id: "/google/gvisor"
 links:
   official_site: "https://gvisor.dev"
   documentation: "https://gvisor.dev/docs/"

@@ -25,6 +25,7 @@ external_ids:
   npm_package: '@openai/codex'
   purl: pkg:npm/%40openai%2Fcodex
   context7_id: /openai/codex
+  pypi_package: openai-codex
 links:
   official_site: null
   documentation: null

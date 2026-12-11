@@ -15,6 +15,7 @@ maintainer:
   url: "https://bazel.build"
 external_ids:
   github_repo: "bazelbuild/bazel"
+  context7_id: "/bazelbuild/bazel"
 links:
   official_site: "https://bazel.build"
   documentation: "https://bazel.build/docs"

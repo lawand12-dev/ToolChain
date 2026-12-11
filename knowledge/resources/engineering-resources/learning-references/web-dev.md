@@ -15,6 +15,7 @@ maintainer:
   url: "https://web.dev"
 external_ids:
   github_repo: "GoogleChrome/web.dev"
+  context7_id: "/googlechrome/web.dev"
 links:
   official_site: "https://web.dev"
   documentation: "https://web.dev/learn"

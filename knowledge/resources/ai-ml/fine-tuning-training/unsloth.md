@@ -23,6 +23,7 @@ external_ids:
   github_repo: unslothai/unsloth
   purl: pkg:pypi/unsloth
   pypi_package: unsloth
+  context7_id: /unslothai/unsloth
 links:
   official_site: https://unsloth.ai
   documentation: https://docs.unsloth.ai

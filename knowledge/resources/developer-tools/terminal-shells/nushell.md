@@ -24,6 +24,8 @@ external_ids:
   purl: pkg:cargo/nu
   github_repo: nushell/nushell
   crates_crate: nu
+  npm_package: nushell
+  context7_id: /nushell/nushell
 links:
   official_site: https://www.nushell.sh
   documentation: https://www.nushell.sh/book/

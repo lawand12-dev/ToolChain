@@ -15,6 +15,7 @@ maintainer:
   url: "https://code.visualstudio.com"
 external_ids:
   github_repo: "microsoft/vscode"
+  context7_id: "/microsoft/vscode"
 links:
   official_site: "https://code.visualstudio.com"
   documentation: "https://code.visualstudio.com/docs"

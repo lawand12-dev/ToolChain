@@ -23,6 +23,7 @@ external_ids:
   npm_package: '@chakra-ui/react'
   purl: pkg:npm/%40chakra-ui/react
   github_repo: chakra-ui/chakra-ui
+  context7_id: /chakra-ui/chakra-ui
 links:
   official_site: https://chakra-ui.com
   documentation: https://chakra-ui.com/docs/get-started/installation

@@ -24,6 +24,7 @@ external_ids:
   github_repo: neutralinojs/neutralinojs
   npm_package: '@neutralinojs/neu'
   purl: pkg:npm/%40neutralinojs/neu@11.8.0
+  context7_id: /neutralinojs/neutralinojs
 links:
   official_site: https://neutralino.js.org
   documentation: https://neutralino.js.org/docs/

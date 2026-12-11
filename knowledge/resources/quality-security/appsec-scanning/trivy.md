@@ -24,6 +24,7 @@ maintainer:
   url: https://trivy.dev
 external_ids:
   github_repo: aquasecurity/trivy
+  context7_id: /aquasecurity/trivy
 links:
   official_site: https://trivy.dev
   documentation: https://trivy.dev/latest/docs/

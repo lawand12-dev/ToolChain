@@ -23,6 +23,7 @@ external_ids:
   pypi_package: autogen-agentchat
   purl: pkg:pypi/autogen-agentchat
   github_repo: microsoft/autogen
+  context7_id: /microsoft/autogen
 links:
   official_site: https://microsoft.github.io/autogen
   documentation: https://microsoft.github.io/autogen/stable/

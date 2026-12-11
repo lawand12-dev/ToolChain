@@ -23,6 +23,7 @@ maintainer:
 external_ids:
   purl: pkg:docker/opensearchproject/opensearch
   github_repo: opensearch-project/OpenSearch
+  context7_id: /opensearch-project/opensearch
 links:
   official_site: https://opensearch.org
   documentation: https://docs.opensearch.org/latest/

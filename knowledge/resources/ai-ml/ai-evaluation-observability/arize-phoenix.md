@@ -17,6 +17,8 @@ external_ids:
   github_repo: "Arize-ai/phoenix"
   purl: "pkg:pypi/arize-phoenix"
   pypi_package: "arize-phoenix"
+  npm_package: "@arizeai/phoenix-client"
+  context7_id: "/arize-ai/phoenix"
 links:
   official_site: "https://arize.com/phoenix"
   documentation: "https://arize.com/docs/phoenix"

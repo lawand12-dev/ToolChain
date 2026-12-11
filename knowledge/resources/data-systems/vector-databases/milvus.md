@@ -23,6 +23,7 @@ maintainer:
 external_ids:
   purl: pkg:docker/milvusdb/milvus
   github_repo: milvus-io/milvus
+  context7_id: /milvus-io/milvus
 links:
   official_site: https://milvus.io
   documentation: https://milvus.io/docs

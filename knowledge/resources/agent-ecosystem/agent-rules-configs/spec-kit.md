@@ -17,6 +17,7 @@ external_ids:
   github_repo: "github/spec-kit"
   purl: "pkg:pypi/specify-cli"
   pypi_package: "specify-cli"
+  context7_id: "/github/spec-kit"
 links:
   official_site: null
   documentation: "https://github.github.com/spec-kit/"

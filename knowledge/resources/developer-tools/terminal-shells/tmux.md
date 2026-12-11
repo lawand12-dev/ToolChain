@@ -15,6 +15,7 @@ maintainer:
   url: "https://tmux.github.io"
 external_ids:
   github_repo: "tmux/tmux"
+  context7_id: "/tmux/tmux"
 links:
   official_site: "https://tmux.github.io"
   documentation: "https://github.com/tmux/tmux/wiki"

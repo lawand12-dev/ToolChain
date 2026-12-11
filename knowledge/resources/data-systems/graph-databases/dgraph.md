@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "dgraph-io/dgraph"
   purl: "pkg:github/dgraph-io/dgraph"
+  context7_id: "/dgraph-io/dgraph"
 links:
   official_site: "https://dgraph.io"
   documentation: "https://docs.dgraph.io/"

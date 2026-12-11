@@ -17,6 +17,7 @@ external_ids:
   github_repo: "stanford-crfm/helm"
   purl: "pkg:pypi/crfm-helm"
   pypi_package: "crfm-helm"
+  context7_id: "/stanford-crfm/helm"
 links:
   official_site: "https://crfm.stanford.edu/helm/"
   documentation: null

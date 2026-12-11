@@ -28,6 +28,7 @@ external_ids:
   github_repo: semgrep/semgrep
   purl: pkg:pypi/semgrep
   pypi_package: semgrep
+  context7_id: /semgrep/semgrep
 links:
   official_site: https://semgrep.dev
   documentation: https://semgrep.dev/docs

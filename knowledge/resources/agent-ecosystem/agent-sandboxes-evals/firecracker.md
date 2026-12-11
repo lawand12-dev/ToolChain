@@ -15,6 +15,7 @@ maintainer:
   url: "https://firecracker-microvm.github.io"
 external_ids:
   github_repo: "firecracker-microvm/firecracker"
+  context7_id: "/firecracker-microvm/firecracker"
 links:
   official_site: "https://firecracker-microvm.github.io"
   documentation: null

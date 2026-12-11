@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   purl: "pkg:golang/github.com/opentofu/opentofu"
   github_repo: "opentofu/opentofu"
+  context7_id: "/opentofu/opentofu"
 links:
   official_site: "https://opentofu.org"
   documentation: "https://opentofu.org/docs/"

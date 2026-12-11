@@ -22,6 +22,7 @@ maintainer:
   url: https://www.openapis.org
 external_ids:
   github_repo: OAI/OpenAPI-Specification
+  context7_id: /oai/openapi-specification
 links:
   official_site: https://www.openapis.org
   documentation: https://swagger.io/specification/v3.2/

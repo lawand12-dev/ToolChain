@@ -15,6 +15,7 @@ maintainer:
   url: "https://anchore.com"
 external_ids:
   github_repo: "anchore/syft"
+  context7_id: "/anchore/syft"
 links:
   official_site: null
   documentation: "https://github.com/anchore/syft/wiki"

@@ -25,6 +25,7 @@ maintainer:
 external_ids:
   purl: pkg:huggingface/mistralai/Mistral-Small-3.1-24B-Instruct-2503
   github_repo: mistralai/mistral-inference
+  context7_id: /mistralai/mistral-inference
 links:
   official_site: https://mistral.ai
   documentation: https://docs.mistral.ai/getting-started/models/models

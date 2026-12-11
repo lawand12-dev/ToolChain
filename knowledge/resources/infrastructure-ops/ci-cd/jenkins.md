@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   github_repo: jenkinsci/jenkins
   purl: pkg:maven/org.jenkins-ci.main/jenkins-core@2.594
+  context7_id: /jenkinsci/jenkins
 links:
   official_site: https://www.jenkins.io
   documentation: https://www.jenkins.io/doc/book/pipeline/syntax/

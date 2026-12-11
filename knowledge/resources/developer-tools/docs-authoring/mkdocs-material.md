@@ -17,6 +17,7 @@ external_ids:
   github_repo: "squidfunk/mkdocs-material"
   pypi_package: "mkdocs-material"
   purl: "pkg:pypi/mkdocs-material"
+  context7_id: "/squidfunk/mkdocs-material"
 links:
   official_site: "https://squidfunk.github.io/mkdocs-material/"
   documentation: "https://squidfunk.github.io/mkdocs-material/getting-started/"

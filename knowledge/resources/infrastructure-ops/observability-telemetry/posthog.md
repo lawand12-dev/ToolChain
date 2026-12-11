@@ -29,6 +29,7 @@ external_ids:
   github_repo: PostHog/posthog
   npm_package: posthog-js
   purl: pkg:npm/posthog-js
+  context7_id: /posthog/posthog
 links:
   official_site: https://posthog.com
   documentation: https://posthog.com/docs

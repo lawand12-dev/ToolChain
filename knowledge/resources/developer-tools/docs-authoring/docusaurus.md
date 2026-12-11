@@ -17,6 +17,7 @@ external_ids:
   purl: "pkg:npm/%40docusaurus/core"
   github_repo: "meta/docusaurus"
   npm_package: "@docusaurus/core"
+  context7_id: "/meta/docusaurus"
 links:
   official_site: "https://docusaurus.io"
   documentation: "https://docusaurus.io/docs"

@@ -26,6 +26,7 @@ external_ids:
   github_repo: openai/openai-python
   purl: pkg:pypi/openai
   pypi_package: openai
+  context7_id: /openai/openai-python
 links:
   official_site: https://platform.openai.com
   documentation: https://platform.openai.com/docs

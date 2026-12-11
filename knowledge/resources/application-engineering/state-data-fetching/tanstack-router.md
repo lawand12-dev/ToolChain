@@ -26,6 +26,7 @@ external_ids:
   npm_package: "@tanstack/react-router"
   purl: "pkg:npm/@tanstack/react-router"
   github_repo: "TanStack/router"
+  context7_id: "/tanstack/router"
 links:
   official_site: "https://tanstack.com/router/latest"
   documentation: "https://tanstack.com/router/latest/docs/framework/react/overview"

@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   github_repo: keycloak/keycloak
   purl: pkg:github/keycloak/keycloak@26.8.2
+  context7_id: /keycloak/keycloak
 links:
   official_site: https://www.keycloak.org
   documentation: https://www.keycloak.org/docs/latest/getting_started/

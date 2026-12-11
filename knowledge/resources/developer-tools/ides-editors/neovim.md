@@ -15,6 +15,7 @@ maintainer:
   url: "https://neovim.io"
 external_ids:
   github_repo: "neovim/neovim"
+  context7_id: "/neovim/neovim"
 links:
   official_site: "https://neovim.io"
   documentation: "https://neovim.io/doc/user/"

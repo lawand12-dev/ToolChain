@@ -15,6 +15,7 @@ maintainer:
   url: "https://git-scm.com"
 external_ids:
   github_repo: "git/git"
+  context7_id: "/git/git"
 links:
   official_site: "https://git-scm.com"
   documentation: "https://git-scm.com/docs/git"

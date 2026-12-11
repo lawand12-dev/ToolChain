@@ -15,6 +15,7 @@ maintainer:
   url: "https://qdrant.tech"
 external_ids:
   github_repo: "qdrant/qdrant"
+  context7_id: "/qdrant/qdrant"
 links:
   official_site: "https://qdrant.tech"
   documentation: "https://qdrant.tech/documentation/overview/"

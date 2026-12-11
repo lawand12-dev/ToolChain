@@ -15,6 +15,7 @@ maintainer:
   url: "https://developer.mozilla.org"
 external_ids:
   github_repo: "mdn/content"
+  context7_id: "/mdn/content"
 links:
   official_site: "https://developer.mozilla.org"
   documentation: "https://developer.mozilla.org/en-US/docs/Web"

@@ -17,6 +17,7 @@ external_ids:
   github_repo: "react/react-native"
   purl: "pkg:npm/react-native"
   npm_package: "react-native"
+  context7_id: "/react/react-native"
 links:
   official_site: "https://reactnative.dev"
   documentation: "https://reactnative.dev/docs/getting-started"

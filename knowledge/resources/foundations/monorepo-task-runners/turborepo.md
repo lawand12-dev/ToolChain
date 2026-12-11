@@ -25,6 +25,7 @@ external_ids:
   npm_package: "turbo"
   purl: "pkg:npm/turbo"
   github_repo: "vercel/turborepo"
+  context7_id: "/vercel/turborepo"
 links:
   official_site: "https://turborepo.dev"
   documentation: "https://turborepo.dev/docs"

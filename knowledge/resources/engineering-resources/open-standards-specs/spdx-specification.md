@@ -15,6 +15,7 @@ maintainer:
   url: "https://spdx.dev"
 external_ids:
   github_repo: "spdx/spdx-spec"
+  context7_id: "/spdx/spdx-spec"
 links:
   official_site: "https://spdx.dev"
   documentation: "https://spdx.dev/use/specifications/"

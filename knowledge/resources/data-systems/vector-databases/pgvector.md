@@ -24,6 +24,7 @@ maintainer:
   url: https://github.com/pgvector/pgvector
 external_ids:
   github_repo: pgvector/pgvector
+  context7_id: /pgvector/pgvector
 links:
   official_site: null
   documentation: null

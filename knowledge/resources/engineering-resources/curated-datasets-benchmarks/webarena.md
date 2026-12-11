@@ -15,6 +15,7 @@ maintainer:
   url: "https://github.com/web-arena-x/webarena"
 external_ids:
   github_repo: "web-arena-x/webarena"
+  context7_id: "/web-arena-x/webarena"
 links:
   official_site: null
   documentation: null

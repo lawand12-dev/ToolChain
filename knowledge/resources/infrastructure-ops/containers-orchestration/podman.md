@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "podman-container-tools/podman"
   purl: "pkg:github/podman-container-tools/podman"
+  context7_id: "/podman-container-tools/podman"
 links:
   official_site: "https://podman.io"
   documentation: "https://podman.io/docs"

@@ -24,6 +24,7 @@ maintainer:
 external_ids:
   purl: pkg:docker/library/mysql
   github_repo: mysql/mysql-server
+  context7_id: /mysql/mysql-server
 links:
   official_site: https://www.mysql.com
   documentation: https://dev.mysql.com/doc/

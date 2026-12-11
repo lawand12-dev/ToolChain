@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   github_repo: apache/solr
   purl: pkg:github/apache/solr@10.1.0
+  context7_id: /apache/solr
 links:
   official_site: https://solr.apache.org
   documentation: https://solr.apache.org/guide/

@@ -15,6 +15,8 @@ maintainer:
   url: "https://hoppscotch.io"
 external_ids:
   github_repo: "hoppscotch/hoppscotch"
+  npm_package: "@hoppscotch/cli"
+  context7_id: "/hoppscotch/hoppscotch"
 links:
   official_site: "https://hoppscotch.io"
   documentation: "https://docs.hoppscotch.io"

@@ -25,6 +25,7 @@ external_ids:
   npm_package: solid-js
   purl: pkg:npm/solid-js
   github_repo: solidjs/solid
+  context7_id: /solidjs/solid
 links:
   official_site: https://solidjs.com
   documentation: https://www.solidjs.com/tutorial

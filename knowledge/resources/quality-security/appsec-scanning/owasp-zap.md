@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "zaproxy/zaproxy"
   purl: "pkg:github/zaproxy/zaproxy"
+  context7_id: "/zaproxy/zaproxy"
 links:
   official_site: "https://www.zaproxy.org"
   documentation: "https://www.zaproxy.org/docs/desktop/"

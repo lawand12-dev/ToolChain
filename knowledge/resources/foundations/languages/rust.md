@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   github_repo: rust-lang/rust
   wikidata_qid: Q575650
+  context7_id: /rust-lang/rust
 links:
   official_site: https://www.rust-lang.org
   documentation: https://doc.rust-lang.org

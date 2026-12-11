@@ -24,6 +24,7 @@ external_ids:
   pypi_package: txtai
   purl: pkg:pypi/txtai
   github_repo: neuml/txtai
+  context7_id: /neuml/txtai
 links:
   official_site: https://neuml.github.io/txtai
   documentation: https://neuml.github.io/txtai/api/

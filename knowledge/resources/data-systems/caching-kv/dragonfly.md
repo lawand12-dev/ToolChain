@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   github_repo: "dragonflydb/dragonfly"
   purl: "pkg:github/dragonflydb/dragonfly"
+  context7_id: "/dragonflydb/dragonfly"
 links:
   official_site: "https://www.dragonflydb.io"
   documentation: "https://www.dragonflydb.io/docs"

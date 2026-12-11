@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   github_repo: containerd/containerd
   purl: pkg:github/containerd/containerd@v2.4.3
+  context7_id: /containerd/containerd
 links:
   official_site: https://containerd.io
   documentation: https://github.com/containerd/containerd/blob/main/docs/getting-started.md

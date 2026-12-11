@@ -25,6 +25,7 @@ external_ids:
   npm_package: '@mikro-orm/core'
   purl: pkg:npm/%40mikro-orm/core
   github_repo: mikro-orm/mikro-orm
+  context7_id: /mikro-orm/mikro-orm
 links:
   official_site: https://mikro-orm.io
   documentation: https://mikro-orm.io/docs/quick-start

@@ -23,6 +23,7 @@ external_ids:
   github_repo: sgl-project/sglang
   pypi_package: sglang
   purl: pkg:pypi/sglang@1.0.0
+  context7_id: /sgl-project/sglang
 links:
   official_site: https://docs.sglang.ai/
   documentation: https://docs.sglang.ai/backend/server_arguments.html

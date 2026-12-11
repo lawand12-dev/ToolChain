@@ -24,6 +24,7 @@ external_ids:
   npm_package: pyright
   purl: pkg:npm/pyright
   github_repo: microsoft/pyright
+  context7_id: /microsoft/pyright
 links:
   official_site: https://microsoft.github.io/pyright/
   documentation: null
