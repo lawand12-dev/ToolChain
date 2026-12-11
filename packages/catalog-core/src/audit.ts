@@ -291,11 +291,14 @@ function findTagOpen(
   while (pos < s.length) {
     const lt = s.indexOf("<", pos);
     if (lt < 0) return null;
+    if (s.startsWith(`<${local}>`, lt)) return { start: lt, contentStart: lt + local.length + 2 };
     let i = lt + 1;
     const wordStart = i;
     while (i < s.length && isWordChar(s.charAt(i))) i += 1;
-    if (i > wordStart && s.charAt(i) === ":") i += 1;
-    if (s.startsWith(`${local}>`, i)) return { start: lt, contentStart: i + local.length + 1 };
+    if (i > wordStart && s.charAt(i) === ":") {
+      i += 1;
+      if (s.startsWith(`${local}>`, i)) return { start: lt, contentStart: i + local.length + 1 };
+    }
     pos = lt + 1;
   }
   return null;
@@ -311,11 +314,14 @@ function findTagClose(
   while (pos < s.length) {
     const lt = s.indexOf("</", pos);
     if (lt < 0) return null;
+    if (s.startsWith(`</${local}>`, lt)) return { start: lt, end: lt + local.length + 3 };
     let i = lt + 2;
     const wordStart = i;
     while (i < s.length && isWordChar(s.charAt(i))) i += 1;
-    if (i > wordStart && s.charAt(i) === ":") i += 1;
-    if (s.startsWith(`${local}>`, i)) return { start: lt, end: i + local.length + 1 };
+    if (i > wordStart && s.charAt(i) === ":") {
+      i += 1;
+      if (s.startsWith(`${local}>`, i)) return { start: lt, end: i + local.length + 1 };
+    }
     pos = lt + 1;
   }
   return null;
@@ -1491,7 +1497,13 @@ export function detectManifestKind(input: ManifestInput): ManifestKind {
   if (fname.endsWith("pipfile")) return "Pipfile";
   if (fname.endsWith("gemfile")) return "Gemfile";
   if (fname.endsWith("pom.xml")) return "pom.xml";
-  const content = (input.content ?? "").trim();
+  const rawContent = input.content ?? "";
+  const content = (
+    rawContent.length > MAX_MANIFEST_CONTENT_LENGTH
+      ? rawContent.slice(0, MAX_MANIFEST_CONTENT_LENGTH)
+      : rawContent
+  ).trim();
+  const detectLines = content.split("\n");
   if (
     content.startsWith("{") &&
     /"_meta"\s*:/.test(content) &&
@@ -1507,10 +1519,33 @@ export function detectManifestKind(input: ManifestInput): ManifestKind {
     return "package-lock.json";
   }
   if (content.startsWith("{")) return "package.json";
-  if (
-    /^(?:GEM|PATH|GIT)\s*\n\s+remote\s*:/m.test(content) ||
-    /^\s+specs\s*:\s*\n {4}\S[^\n]*\(/m.test(content)
-  ) {
+  const hasGemfileLockHeuristic = (): boolean => {
+    for (let i = 0; i < detectLines.length; i += 1) {
+      const raw = detectLines[i] ?? "";
+      const trimmed = raw.trim();
+      if (trimmed === "GEM" || trimmed === "PATH" || trimmed === "GIT") {
+        for (let j = i + 1; j < detectLines.length; j += 1) {
+          const nt = (detectLines[j] ?? "").trim();
+          if (!nt) continue;
+          if (nt.startsWith("remote:")) return true;
+          break;
+        }
+      }
+      if (trimmed === "specs:") {
+        const next = detectLines[i + 1] ?? "";
+        if (
+          next.startsWith("    ") &&
+          next.length > 4 &&
+          !isAnyWs(next.charAt(4)) &&
+          next.includes("(")
+        ) {
+          return true;
+        }
+      }
+    }
+    return false;
+  };
+  if (hasGemfileLockHeuristic()) {
     return "Gemfile.lock";
   }
   if (
@@ -1530,10 +1565,23 @@ export function detectManifestKind(input: ManifestInput): ManifestKind {
     return "poetry.lock";
   }
   if (/\[\[package\]\]/.test(content)) return "Cargo.lock";
+  const hasYarnV1Heuristic = (): boolean => {
+    for (let i = 0; i < detectLines.length; i += 1) {
+      const raw = detectLines[i] ?? "";
+      if (!raw || isAnyWs(raw.charAt(0)) || raw.indexOf(":") <= 0) continue;
+      const next = (detectLines[i + 1] ?? "").trim();
+      if (!next.startsWith("version")) continue;
+      const k = skipInlineWs(next, "version".length);
+      if (k === "version".length) continue;
+      const ch = next.charAt(k);
+      if (ch === '"' || ch === "'") return true;
+    }
+    return false;
+  };
   if (
     isYarnBerryLockContent(content) ||
-    /^# yarn lockfile v/m.test(content) ||
-    /^\S[^\n]*:\s*\n\s+version\s+["']/m.test(content)
+    detectLines.some((l) => l.startsWith("# yarn lockfile v")) ||
+    hasYarnV1Heuristic()
   ) {
     return "yarn.lock";
   }
@@ -1557,12 +1605,7 @@ export function detectManifestKind(input: ManifestInput): ManifestKind {
   if (
     reqLines.length > 0 &&
     reqLines.every(
-      (l) =>
-        l.startsWith("-") ||
-        /^(https?|git\+|hg\+|svn\+)/i.test(l) ||
-        /^[A-Za-z0-9_.-]+(?:\[[^\]]*\])?\s*(?:(?:===?|>=|<=|~=|!=|>|<)\s*\S.*|@\s*\S+)?\s*(?:;.*)?$/.test(
-          l,
-        ),
+      (l) => l.startsWith("-") || hasVcsOrUrlPrefix(l.toLowerCase()) || isRequirementsLine(l),
     )
   ) {
     return "requirements.txt";
@@ -1572,10 +1615,15 @@ export function detectManifestKind(input: ManifestInput): ManifestKind {
     .split("\n")
     .map((l) => l.trim())
     .filter((l) => l.length > 0);
-  if (
-    goSumLines.length > 0 &&
-    goSumLines.every((l) => /^\S+\s+v[^\s/]+(?:\/go\.mod)?\s+h1:\S+$/.test(l))
-  ) {
+  const isGoSumLine = (l: string): boolean => {
+    const tokens = splitWhitespace(l);
+    if (tokens.length !== 3 || !tokens[1] || !tokens[2]) return false;
+    if (!tokens[2].startsWith("h1:") || tokens[2].length <= 3) return false;
+    if (tokens[1].charAt(0) !== "v") return false;
+    const slash = tokens[1].indexOf("/");
+    return slash < 0 ? tokens[1].length > 1 : tokens[1].slice(slash) === "/go.mod" && slash > 1;
+  };
+  if (goSumLines.length > 0 && goSumLines.every(isGoSumLine)) {
     return "go.sum";
   }
   return "manual";

@@ -212,8 +212,8 @@
         "kind": "developer_tool",
         "summary": "Anthropic's agentic coding tool in the terminal that reads and edits codebases, runs shell commands and tools, and handles Git workflows through natural-language sessions.",
         "path": "knowledge/resources/agent-ecosystem/agent-frameworks/claude-code.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/ee68c878-daa8-462a-b01f-27caee35efa7.svg",
+        "icon_mode": "opaque"
       },
       {
         "id": "tech:codex",
@@ -252,8 +252,8 @@
         "kind": "developer_tool",
         "summary": "Open-source AI pair-programming tool in the terminal that edits files in Git-aware workflows, builds a repo map for context, and commits changes with your message.",
         "path": "knowledge/resources/agent-ecosystem/agent-frameworks/aider.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/f8e7b770-a81d-4960-b869-afe505097f21.svg",
+        "icon_mode": "light"
       },
       {
         "id": "tech:openhands",
@@ -332,8 +332,8 @@
         "kind": "mcp_server",
         "summary": "Official Chrome DevTools MCP server letting coding agents drive a live Chrome browser for debugging, performance traces, network and console inspection.",
         "path": "knowledge/resources/agent-ecosystem/mcp-servers/chrome-devtools-mcp.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/4e2471e1-3396-4ccc-901d-9e9a9a105216.png",
+        "icon_mode": "dark"
       },
       {
         "id": "mcp:github-mcp-server",
@@ -372,8 +372,8 @@
         "kind": "agent_skill",
         "summary": "Anthropic's public Agent Skills repository: reference SKILL.md packs (including document skills) demonstrating the agentskills.io format for Claude and compatible agents.",
         "path": "knowledge/resources/agent-ecosystem/agent-skills/anthropic-skills.md",
-        "icon_url": null,
-        "icon_mode": null
+        "icon_url": "https://media.brand.dev/2e3cd638-d78a-467a-8e91-5c541f71ce5d.png",
+        "icon_mode": "opaque"
       },
       {
         "id": "skill:toolchain-catalog-research",
