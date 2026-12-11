@@ -1,0 +1,121 @@
+---
+schema_version: "2.0.0"
+id: tech:citus
+record_revision: 1
+kind: library
+name: "Citus"
+aliases: []
+summary: "Distributed PostgreSQL extension that scales out tables and connections across nodes while keeping standard SQL and transactions."
+primary_category: data-systems
+subcategory: relational-databases
+tags: ["postgresql", "sql", "distributed-systems", "acid", "extensible", "open-source"]
+maintainer:
+  name: "Citus contributors"
+  type: community
+  url: "https://www.citusdata.com"
+external_ids:
+  github_repo: citusdata/citus
+links:
+  official_site: "https://www.citusdata.com/"
+  documentation: "https://docs.citusdata.com/en/stable/"
+  repository: "https://github.com/citusdata/citus"
+license:
+  spdx: "Apache-2.0"
+  status: verified
+  evidence_ids: ["ev-001"]
+pricing:
+  model: open_source_free
+  summary: "Citus community edition is Apache-2.0 open source; managed Citus offerings are billed by their providers."
+  status: verified
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["linux", "cloud"]
+languages: ["SQL", "C"]
+software_status:
+  state: active
+  replaced_by: null
+  note: null
+verification:
+  status: partially_verified
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: semver
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "PostgreSQL tables have outgrown one node and need distributed tables with sharding by a tenant or key column.", evidence_ids: ["ev-002"]}
+    - {statement: "Multi-tenant SaaS workloads need per-tenant sharding while retaining PostgreSQL SQL and extensions.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "Your workload fits one well-tuned PostgreSQL primary, or queries are dominated by uncoordinated cross-shard joins.", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Transparent distribution keeps SQL familiar, but shard-key choice and distributed plans constrain later schema and query design.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Citus runs as a PostgreSQL extension, so PostgreSQL remains the underlying database on every coordinator and worker node.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:vitess, relation: alternative_to, status: conditional, conditions: "Both scale relational SQL horizontally; Citus distributes PostgreSQL tables while Vitess shards MySQL transparently.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: local_code
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "database_credentials"]
+  trust_notes: "Citus runs inside PostgreSQL with database credentials; restrict coordinator access and use least-privilege worker roles."
+lock_in:
+  level: low
+  notes: "Apache-2.0 extension on standard PostgreSQL; shard keys and distributed-table definitions shape migration effort."
+evidence:
+  - {id: ev-001, claim: "Citus GitHub repository publishes the distributed PostgreSQL extension under the Apache License 2.0.", source_url: "https://github.com/citusdata/citus", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Citus documentation covers distributed tables, sharding, reference tables, and PostgreSQL compatibility.", source_url: "https://docs.citusdata.com/en/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
+  - "Citus enterprise and managed service feature boundaries were not verified in this record."
+spec:
+  package_ecosystem: "PostgreSQL extension"
+  package_name: "citus"
+  install_command: "CREATE EXTENSION citus;"
+  module_formats: ["postgresql_extension"]
+---
+
+# Citus
+
+## Overview
+Citus is an extension that turns PostgreSQL into a distributed database. Tables can be sharded across worker nodes by a distribution column, reference tables replicate lookup data, and the planner pushes queries down while presenting one PostgreSQL endpoint.
+
+## When to use
+- PostgreSQL tables have outgrown one node and need distributed tables with sharding by a tenant or key column.
+- Multi-tenant SaaS workloads need per-tenant sharding while retaining PostgreSQL SQL and extensions.
+
+## When to avoid
+- Your workload fits one well-tuned PostgreSQL primary, or queries are dominated by uncoordinated cross-shard joins.
+
+## Installation and setup
+```bash
+docker run -d --name citus -p 5432:5432 -e POSTGRES_PASSWORD=secret citusdata/citus:latest
+```
+
+## Configuration and usage
+```sql
+CREATE EXTENSION citus;
+CREATE TABLE orders (tenant_id BIGINT, order_id BIGINT, amount NUMERIC);
+SELECT create_distributed_table('orders', 'tenant_id');
+SELECT tenant_id, sum(amount) FROM orders GROUP BY tenant_id;
+```
+
+## Limitations and trade-offs
+- Transparent distribution keeps SQL familiar, but shard-key choice and distributed plans constrain later schema and query design.
+- Queries that cannot use the shard key fan out to every shard; cross-shard joins and strong transactions are costlier than on one node.
+
+## Security and trust
+- Citus runs inside PostgreSQL with database credentials; restrict coordinator access and use least-privilege worker roles.
+- Never interpolate untrusted values into SQL; build queries with bound parameters and least-privilege database users.
+
+## Version notes
+- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Official product page | Official source | 2026-12-11 |
+| `ev-002` | Official documentation | Official docs | 2026-12-11 |
+
+**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Citus enterprise and managed service feature boundaries were not verified in this record.

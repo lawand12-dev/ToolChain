@@ -29,7 +29,7 @@
 {"id":"q-029","task":"columnar analytics database for OLAP","constraints":["kind=database_engine"],"expected_tools":["clickhouse"],"expected_ids":["tech:clickhouse"]}
 {"id":"q-030","task":"embedded analytical SQL database for local files","constraints":["kind=database_engine"],"expected_tools":["duckdb"],"expected_ids":["tech:duckdb"]}
 {"id":"q-031","task":"container orchestration for clusters","constraints":["kind=developer_tool"],"expected_tools":["kubernetes"],"expected_ids":["tech:kubernetes"]}
-{"id":"q-032","task":"container runtime and image build tooling","constraints":["kind=developer_tool"],"expected_tools":["docker"],"expected_ids":["tech:docker"]}
+{"id":"q-032","task":"container runtime and image build tooling","constraints":["kind=developer_tool"],"expected_tools":["docker","containerd","buildah"],"expected_ids":["tech:docker","tech:containerd","tech:buildah"]}
 {"id":"q-033","task":"infrastructure as code provisioning OpenTofu","constraints":["kind=developer_tool"],"expected_tools":["opentofu"],"expected_ids":["tech:opentofu"]}
 {"id":"q-034","task":"CI CD workflow automation on GitHub","constraints":[],"expected_tools":["github-actions"],"expected_ids":["tech:github-actions"]}
 {"id":"q-035","task":"secret scanning in git history","constraints":["kind=developer_tool"],"expected_tools":["gitleaks"],"expected_ids":["tech:gitleaks"]}
@@ -112,3 +112,15 @@
 {"id":"q-112","task":"cloud browser for AI agents Anchor Browser Hyperbrowser Browserbase","constraints":[],"expected_tools":["anchor-browser","hyperbrowser","browserbase"],"expected_ids":["tech:anchor-browser","tech:hyperbrowser","tech:browserbase"]}
 {"id":"q-113","task":"chaos engineering platform Gremlin Chaos Mesh fault injection","constraints":[],"expected_tools":["gremlin","chaos-mesh"],"expected_ids":["tech:gremlin","tech:chaos-mesh"]}
 {"id":"q-114","task":"database GUI tools RedisInsight MongoDB Compass SQLite browser","constraints":["kind=developer_tool"],"expected_tools":["redis-insight","mongodb-compass","sqlite-browser"],"expected_ids":["tech:redis-insight","tech:mongodb-compass","tech:sqlite-browser"]}
+{"id":"q-115","task":"legacy programming languages Smalltalk Lisp Pascal APL history","constraints":["kind=language"],"expected_tools":["smalltalk","lisp","pascal"],"expected_ids":["tech:smalltalk","tech:lisp","tech:pascal"]}
+{"id":"q-116","task":"JavaScript engines Duktape JavaScriptCore QuickJS embedded","constraints":[],"expected_tools":["duktape","javascriptcore","quickjs"],"expected_ids":["tech:duktape","tech:javascriptcore","tech:quickjs"]}
+{"id":"q-117","task":"Windows package managers Chocolatey winget Scoop","constraints":["kind=runtime_toolchain"],"expected_tools":["chocolatey","winget","scoop"],"expected_ids":["tech:chocolatey","tech:winget","tech:scoop"]}
+{"id":"q-118","task":"telephony FreeSWITCH Asterisk PBX voice servers","constraints":["kind=developer_tool"],"expected_tools":["freeswitch","asterisk"],"expected_ids":["tech:freeswitch","tech:asterisk"]}
+{"id":"q-119","task":"embedded databases RocksDB LevelDB LMDB key value storage","constraints":["kind=database_engine"],"expected_tools":["rocksdb","leveldb","lmdb"],"expected_ids":["tech:rocksdb","tech:leveldb","tech:lmdb"]}
+{"id":"q-120","task":"task queue Celery Sidekiq RQ background jobs workers","constraints":["kind=library"],"expected_tools":["celery","sidekiq","rq"],"expected_ids":["tech:celery","tech:sidekiq","tech:rq"]}
+{"id":"q-121","task":"text to speech Kokoro Parler TTS voice synthesis local","constraints":["kind=library"],"expected_tools":["kokoro","parler-tts"],"expected_ids":["tech:kokoro","tech:parler-tts"]}
+{"id":"q-122","task":"diffusion models Diffusers Stable Diffusion FLUX image generation library","constraints":[],"expected_tools":["diffusers","stable-diffusion"],"expected_ids":["tech:diffusers","tech:stable-diffusion"]}
+{"id":"q-123","task":"voice agent framework LiveKit Agents Pipecat Vapi realtime voice AI","constraints":["kind=framework"],"expected_tools":["livekit-agents","pipecat"],"expected_ids":["tech:livekit-agents","tech:pipecat"]}
+{"id":"q-124","task":"bare metal cloud Latitude Equinix servers dedicated hosting","constraints":["kind=cloud_service"],"expected_tools":["latitude","equinix-metal"],"expected_ids":["tech:latitude","tech:equinix-metal"]}
+{"id":"q-125","task":"penetration testing Metasploit ffuf Nmap authorized security scanning","constraints":["kind=developer_tool"],"expected_tools":["metasploit","ffuf","nmap"],"expected_ids":["tech:metasploit","tech:ffuf","tech:nmap"]}
+{"id":"q-126","task":"note taking Obsidian Logseq Trilium knowledge base personal wiki","constraints":["kind=developer_tool"],"expected_tools":["obsidian","logseq","trilium"],"expected_ids":["tech:obsidian","tech:logseq","tech:trilium"]}

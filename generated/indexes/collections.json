@@ -621,6 +621,158 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "authorized-pentest-lab-stack",
+    "title": "Authorized Pentest Lab Stack",
+    "collection_type": "use_case",
+    "summary": "Authorized security testing toolkit: Nmap discovery, Nuclei and ZAP/Nikto checks, sqlmap exploitation in staging, Burp Suite web testing, ffuf fuzzing, and Prowler cloud posture.",
+    "problem_statement": "Ad-hoc scanner runs produce duplicate noise and occasional outages; a disciplined lab stack with scoped authorization, staging-first exploitation, and reproducible evidence makes findings actionable.",
+    "architecture_notes": "Enumerate with Nmap, template-scan with Nuclei and Nikto, intercept and proxy with Burp Suite or ZAP for web apps, fuzz parameters with ffuf, exploit SQLi only in staging with sqlmap, exercise adversary emulation with Metasploit in the lab, and continuously check cloud posture with Prowler.",
+    "setup_order": [
+      "Record written authorization, scope, window, and rate limits before any active scan.",
+      "Discover with Nmap and template-scan with Nuclei/ZAP baseline in staging first.",
+      "Proxy web flows through Burp Suite; fuzz parameters with ffuf wordlists you own.",
+      "Run sqlmap and Metasploit modules only against lab/staging targets with approval.",
+      "Feed cloud findings from Prowler into the same tracker with deduplication."
+    ],
+    "tradeoffs": [
+      "Intrusive tools (sqlmap, Metasploit) are lab-grade hazards in production; staging fidelity becomes the bottleneck.",
+      "Template scanners drift weekly; pin and update Nuclei templates deliberately."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:nmap",
+        "role": "Network discovery and service/version enumeration."
+      },
+      {
+        "id": "tech:nuclei",
+        "role": "Template-based vulnerability scanning across technologies."
+      },
+      {
+        "id": "tech:owasp-zap",
+        "role": "Web application proxy and automated security scanner."
+      },
+      {
+        "id": "tech:sqlmap",
+        "role": "SQL injection detection and exploitation in authorized staging targets."
+      },
+      {
+        "id": "tech:metasploit",
+        "role": "Exploit framework for authorized lab adversary emulation."
+      },
+      {
+        "id": "tech:ffuf",
+        "role": "Fast web fuzzer for parameters, vhosts, and content discovery."
+      },
+      {
+        "id": "tech:burp",
+        "role": "Manual web application testing proxy and suite."
+      },
+      {
+        "id": "tech:nikto",
+        "role": "Web server misconfiguration and known-vulnerability scanner."
+      },
+      {
+        "id": "tech:prowler",
+        "role": "Cloud security posture checks for AWS, Azure, and GCP accounts."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:nmap",
+        "role": "Network discovery and service/version enumeration.",
+        "name": "Nmap",
+        "kind": "developer_tool",
+        "summary": "Nmap is a network discovery and security auditing tool that maps hosts and services and probes them for open ports, service banners, OS hints, and scripted checks.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/nmap.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:nuclei",
+        "role": "Template-based vulnerability scanning across technologies.",
+        "name": "Nuclei",
+        "kind": "developer_tool",
+        "summary": "MIT-licensed fast vulnerability scanner by ProjectDiscovery that probes applications, infrastructure, and cloud targets with a vast community template library over HTTP, DNS, and network protocols.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/nuclei.md",
+        "icon_url": "https://media.brand.dev/eea1f089-9e42-412e-9ed6-25adf175a7fd.svg",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:owasp-zap",
+        "role": "Web application proxy and automated security scanner.",
+        "name": "OWASP ZAP",
+        "kind": "developer_tool",
+        "summary": "OWASP ZAP is a free, open-source web application security scanner (DAST) for finding vulnerabilities in running web apps via proxy, spidering, and active scans.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/owasp-zap.md",
+        "icon_url": "https://media.brand.dev/cd28cefb-cacb-4d36-9107-4b449ec874c2.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:sqlmap",
+        "role": "SQL injection detection and exploitation in authorized staging targets.",
+        "name": "sqlmap",
+        "kind": "developer_tool",
+        "summary": "sqlmap is an open-source automatic SQL injection tool that detects and exploits injection flaws in web applications and can extract database contents from vulnerable backends.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/sqlmap.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:metasploit",
+        "role": "Exploit framework for authorized lab adversary emulation.",
+        "name": "Metasploit Framework",
+        "kind": "developer_tool",
+        "summary": "Metasploit Framework is Rapid7's exploitation and post-exploitation framework providing msfconsole, exploit/auxiliary modules, payloads, and encoders for authorised penetration testing.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/metasploit.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ffuf",
+        "role": "Fast web fuzzer for parameters, vhosts, and content discovery.",
+        "name": "ffuf",
+        "kind": "developer_tool",
+        "summary": "ffuf is a fast Go web fuzzer that discovers content, directories, parameters, subdomains, and vulnerabilities by sending crafted HTTP requests and filtering responses.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/ffuf.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:burp",
+        "role": "Manual web application testing proxy and suite.",
+        "name": "Burp Suite",
+        "kind": "developer_tool",
+        "summary": "Burp Suite is PortSwigger's web application security testing platform combining an intercepting proxy with scanner, intruder, repeater, and collaborator tools for authorised assessments.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/burp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:nikto",
+        "role": "Web server misconfiguration and known-vulnerability scanner.",
+        "name": "Nikto",
+        "kind": "developer_tool",
+        "summary": "Nikto is an open-source web server scanner that checks for dangerous files, outdated software, server misconfigurations, and other security issues on web servers.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/nikto.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:prowler",
+        "role": "Cloud security posture checks for AWS, Azure, and GCP accounts.",
+        "name": "Prowler",
+        "kind": "developer_tool",
+        "summary": "Prowler is an open-source cloud security tool that audits AWS, Azure, GCP, and Kubernetes environments against CIS benchmarks and compliance frameworks.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/prowler.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "ci-quality-and-supply-chain-gate",
     "title": "CI Quality, E2E & Supply-Chain Security Gate",
     "collection_type": "use_case",
@@ -2081,6 +2233,171 @@
         "path": "knowledge/resources/agent-ecosystem/mcp-servers/github-mcp-server.md",
         "icon_url": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
         "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "open-weights-local-inference-stack",
+    "title": "Open-Weight Local Inference Stack",
+    "collection_type": "use_case",
+    "summary": "Run open-weight models locally with llama.cpp, Ollama, LM Studio, KoboldCpp, and Jan; serve at scale with vLLM; add Whisper, Kokoro TTS, and Stable Diffusion/FLUX media pipelines.",
+    "problem_statement": "Teams want capable models without per-token APIs, but local stacks differ wildly in quantization support, GPU utilization, and multimodal coverage, and picking blind wastes weeks.",
+    "architecture_notes": "Start development with Ollama or LM Studio for one-click local GGUF models; llama.cpp underpins custom builds; KoboldCpp/Jan serve text-generation hobby and offline cases; production GPU serving moves to vLLM. Pipeline services wrap faster-whisper (STT), Kokoro (TTS), and Stable Diffusion/FLUX (images) behind the same API habits.",
+    "setup_order": [
+      "Benchmark candidate models in LM Studio/Ollama against your golden prompts on target hardware.",
+      "Standardize on Ollama for developer laptops; pin model digests in project config.",
+      "Add faster-whisper and Kokoro sidecars where voice I/O is required.",
+      "Promote winning model+quantization combos to vLLM serving for shared GPU environments."
+    ],
+    "tradeoffs": [
+      "Local inference trades per-token cost for hardware, thermals, and model-update operations.",
+      "GGUF quantizations vary in quality loss; the same model at different quant levels is a different product."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-11",
+    "members": [
+      {
+        "id": "tech:llama-cpp",
+        "role": "C++ inference engine for GGUF models on CPU/GPU/edge hardware."
+      },
+      {
+        "id": "tech:ollama",
+        "role": "One-command local model runner with a simple HTTP API."
+      },
+      {
+        "id": "tech:lm-studio",
+        "role": "Desktop GUI for discovering and testing local models."
+      },
+      {
+        "id": "tech:koboldcpp",
+        "role": "Single-binary local text generation server with broad format support."
+      },
+      {
+        "id": "tech:jan",
+        "role": "Offline desktop AI assistant running local models."
+      },
+      {
+        "id": "tech:vllm",
+        "role": "High-throughput GPU serving for shared/production environments."
+      },
+      {
+        "id": "tech:faster-whisper",
+        "role": "Fast Whisper speech-to-text inference runtime."
+      },
+      {
+        "id": "tech:kokoro",
+        "role": "Lightweight local text-to-speech model and pipeline."
+      },
+      {
+        "id": "tech:stable-diffusion",
+        "role": "Open-weight text-to-image model family for local generation."
+      },
+      {
+        "id": "tech:flux",
+        "role": "Flux image generation models from Black Forest Labs."
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:llama-cpp",
+        "role": "C++ inference engine for GGUF models on CPU/GPU/edge hardware.",
+        "name": "llama.cpp",
+        "kind": "runtime_toolchain",
+        "summary": "llama.cpp is a lightweight C/C++ LLM inference engine running GGUF-quantized models locally on CPU, Apple Silicon, and GPUs via multiple backends.",
+        "path": "knowledge/resources/ai-ml/inference-engines/llama-cpp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ollama",
+        "role": "One-command local model runner with a simple HTTP API.",
+        "name": "Ollama",
+        "kind": "developer_tool",
+        "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
+        "path": "knowledge/resources/ai-ml/inference-engines/ollama.md",
+        "icon_url": "https://media.brand.dev/a317d1c6-497b-4764-887a-81adabe91f3a.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:lm-studio",
+        "role": "Desktop GUI for discovering and testing local models.",
+        "name": "LM Studio",
+        "kind": "developer_tool",
+        "summary": "Free desktop GUI application for discovering, downloading, and running local LLMs with a built-in OpenAI-compatible local server.",
+        "path": "knowledge/resources/ai-ml/inference-engines/lm-studio.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:koboldcpp",
+        "role": "Single-binary local text generation server with broad format support.",
+        "name": "KoboldCpp",
+        "kind": "developer_tool",
+        "summary": "Self-contained local text-generation application bundling llama.cpp-derived inference for chat, roleplay, and story generation.",
+        "path": "knowledge/resources/ai-ml/inference-engines/koboldcpp.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:jan",
+        "role": "Offline desktop AI assistant running local models.",
+        "name": "Jan",
+        "kind": "developer_tool",
+        "summary": "AGPL-3.0-only open-source desktop app for running local LLMs offline with model management and a local OpenAI-compatible server.",
+        "path": "knowledge/resources/ai-ml/inference-engines/jan.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vllm",
+        "role": "High-throughput GPU serving for shared/production environments.",
+        "name": "vLLM",
+        "kind": "runtime_toolchain",
+        "summary": "High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API.",
+        "path": "knowledge/resources/ai-ml/inference-engines/vllm.md",
+        "icon_url": "https://media.brand.dev/2fc1b86b-4336-4d11-93e4-96749fcb0575.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:faster-whisper",
+        "role": "Fast Whisper speech-to-text inference runtime.",
+        "name": "faster-whisper",
+        "kind": "library",
+        "summary": "MIT Python library reimplementing OpenAI Whisper speech recognition on CTranslate2 for fast local transcription on CPU and GPU.",
+        "path": "knowledge/resources/ai-ml/speech-audio-ai/faster-whisper.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kokoro",
+        "role": "Lightweight local text-to-speech model and pipeline.",
+        "name": "Kokoro TTS",
+        "kind": "library",
+        "summary": "Apache-2.0 small text-to-speech model and Python package generating natural speech locally in many voices/languages.",
+        "path": "knowledge/resources/ai-ml/speech-audio-ai/kokoro.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stable-diffusion",
+        "role": "Open-weight text-to-image model family for local generation.",
+        "name": "Stable Diffusion",
+        "kind": "ai_model",
+        "summary": "Stability AI text-to-image latent diffusion family conditioned by a CLIP text encoder truncated at 77 tokens per prompt chunk.",
+        "path": "knowledge/resources/ai-ml/open-weight-models/stable-diffusion.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:flux",
+        "role": "Flux image generation models from Black Forest Labs.",
+        "name": "FLUX (Black Forest Labs)",
+        "kind": "ai_model",
+        "summary": "Black Forest Labs text-to-image diffusion-transformer family conditioned on T5/CLIP encoders; one prompt yields one image.",
+        "path": "knowledge/resources/ai-ml/open-weight-models/flux.md",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },

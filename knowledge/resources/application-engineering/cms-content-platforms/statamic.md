@@ -1,0 +1,124 @@
+---
+schema_version: "2.0.0"
+id: "tech:statamic"
+record_revision: 1
+kind: "framework"
+name: "Statamic"
+aliases: ["Statamic CMS"]
+summary: "Laravel-based CMS providing flat-file or database content, an editorial control panel, Antlers templating, and headless API options."
+primary_category: "application-engineering"
+subcategory: "cms-content-platforms"
+tags: ["self-hosted", "fullstack", "source-available", "ssr", "api-first"]
+maintainer: {name: "Statamic", type: "company", url: "https://statamic.com"}
+external_ids: {github_repo: "statamic/cms"}
+links: {official_site: "https://statamic.com", documentation: "https://statamic.dev/", repository: "https://github.com/statamic/cms", changelog: null, pricing: null, security_advisories: null}
+license:
+  spdx: null
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "unknown"
+  summary: "Statamic production licensing applies per Statamic terms; confirm current Statamic licensing before budgeting."
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows", "cloud"]
+languages: ["PHP"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: null
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-11"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - {statement: "You want a Laravel CMS with flat-file or database storage, a control panel, and Antlers templates.", evidence_ids: ["ev-002"]}
+    - {statement: "You need traditional or headless delivery from one Laravel-based content platform.", evidence_ids: ["ev-002"]}
+  avoid_when:
+    - {statement: "You cannot accept Statamic's production licensing terms.", evidence_ids: ["ev-002"]}
+    - {statement: "You want a Node headless CMS (Strapi) or a database-free independent PHP CMS (Kirby).", evidence_ids: ["ev-002"]}
+  tradeoffs:
+    - {statement: "Statamic's Laravel foundation and flat-file flexibility are powerful, but production licensing and Laravel hosting/upgrades are your responsibility.", evidence_ids: ["ev-002"]}
+relationships:
+  - {target_id: "tech:laravel", relation: "works_with", status: "verified", conditions: "Statamic CMS is a Laravel-based CMS package installed into Laravel applications.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "Statamic runs on PHP/Laravel and is installed with Composer.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:strapi", relation: "alternative_to", status: "conditional", conditions: "Strapi is a Node.js headless CMS with REST/GraphQL; Statamic is Laravel/PHP with Antlers templates and optional APIs.", evidence_ids: ["ev-002"]}
+security:
+  execution_model: "local_code"
+  osv_ecosystem: "Packagist"
+  openssf_scorecard: null
+  permissions_required: ["network_socket", "persistent_storage"]
+  trust_notes: "Statamic runs PHP/Laravel code and addons; restrict control-panel roles, validate Antlers output, and keep Statamic/Laravel patched."
+evidence:
+  - {id: "ev-001", claim: "Statamic CMS is distributed under its own LICENSE.md in statamic/cms, so no single SPDX identifier is claimed here.", source_url: "https://github.com/statamic/cms/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-002", claim: "Official Statamic documentation covers installation, collections, entries, the control panel, Antlers templating, and headless/API delivery.", source_url: "https://statamic.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+unknowns:
+  - "Exact latest stable patch version was not verified in this revision; check the official Statamic releases."
+  - "Current Statamic production licensing tiers were not verified in this revision."
+spec:
+  domain: "cms"
+  primary_languages: ["PHP"]
+  rendering_or_execution_model: "Laravel PHP request-response with Antlers server rendering; REST/GraphQL APIs optional"
+  install_command: "composer create-project statamic/starter-kit my-site"
+  routing_model: "antlers_templates_and_routes"
+  deployment_targets: ["php_fpm", "apache", "nginx", "docker"]
+  built_in_capabilities: ["control_panel", "collections", "antlers_templates", "flat_file_or_database", "rest_graphql_apis"]
+  starter_cli: "composer create-project statamic/starter-kit"
+---
+
+# Statamic
+
+## Overview
+Statamic is a Laravel-based CMS that can store content as flat files or in a database. It provides an editorial control panel, collections and taxonomies, Antlers templating for server-rendered sites, and optional REST/GraphQL delivery for headless frontends.
+
+## When to use
+- Laravel teams wanting a CMS with control panel plus Antlers or headless APIs.
+- Sites choosing flat-file content with Git, or database content at scale.
+
+## When to avoid
+- Node-first headless stacks (Strapi) or free-for-production CMS requirements.
+- Teams unwilling to accept Statamic production licensing.
+
+## Installation and setup
+Create a Statamic site with Composer's starter kit:
+```bash
+composer create-project statamic/starter-kit my-site
+cd my-site
+php artisan serve
+```
+
+## Configuration and usage
+An Antlers template rendering entry fields:
+```antlers
+<h1>{{ title }}</h1>
+<div>{{ content }}</div>
+{{ terms:categories }}<span>{{ title }}</span> {{ /terms:categories }}
+```
+
+## Limitations and trade-offs
+- Production licensing terms must be confirmed; not an OSI-free CMS claim here.
+- Laravel hosting, upgrades, cache, and backups are operational duties.
+- Antlers is Statamic-specific templating to learn.
+
+## Security and trust
+- Statamic runs PHP/Laravel code and addons; restrict control-panel roles, validate Antlers output, and keep Statamic/Laravel patched.
+- Limit control-panel permissions by role and audit Statamic addons before installing them.
+- License status is unknown in SPDX terms (see ev-001); product claims are evidenced by ev-002.
+
+## Version notes
+- Statamic majors track Laravel majors; pin Statamic/Laravel versions together and test addon compatibility.
+- Exact latest-stable patch versions are not pinned where they were not confidently verified; see Unknowns.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+|:---|:---|:---|:---|
+| `ev-001` | Statamic CMS is distributed under its own LICENSE.md in statamic/cms, so no single SPDX identifier is claimed here. | https://github.com/statamic/cms/blob/HEAD/LICENSE.md | 2026-12-11 |
+| `ev-002` | Official Statamic documentation covers installation, collections, entries, the control panel, Antlers templating, and headless/API delivery. | https://statamic.dev/ | 2026-12-11 |
+
+**Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Statamic releases. Current Statamic production licensing tiers were not verified in this revision.

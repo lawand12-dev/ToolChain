@@ -368,6 +368,151 @@
   },
   {
     "schema_version": "1.0.0",
+    "slug": "cms-selection",
+    "title": "Choosing a CMS Without Content Lock-In",
+    "domain": "application-engineering",
+    "summary": "Decide coupled vs headless by editorial workflow, then pick WordPress, Strapi, Payload, Ghost, Directus, Keystone, Grav, or Statamic on data ownership and exit cost.",
+    "symptoms": [
+      "Marketing cannot preview pages without a developer deploy.",
+      "Content is trapped in a proprietary format and migration costs a quarter.",
+      "The CMS monolith slows the storefront to a crawl under traffic.",
+      "Editors fight a headless API that was chosen for developers, not publishing."
+    ],
+    "pitfalls": [
+      {
+        "title": "Headless by fashion",
+        "detail": "Headless APIs shine when many frontends consume content; a single-site marketing team often needs coupled editing/preview more than API purity."
+      },
+      {
+        "title": "Plugin ecosystems as architecture",
+        "detail": "Coupled CMS value lives in plugins/themes — and so does the abandonment risk. Audit maintenance of your critical plugins."
+      },
+      {
+        "title": "No export drill",
+        "detail": "If you cannot export all content (media included) to open formats on day one, the exit cost only grows. Run the export before committing."
+      },
+      {
+        "title": "Editor roles as afterthought",
+        "detail": "Preview, drafts, scheduling, approvals, and localization are publishing features. A developer-perfect API with no editorial workflow fails the actual users."
+      }
+    ],
+    "recommended_patterns": [
+      "Map the editorial workflow first: who writes, reviews, previews, schedules, localizes.",
+      "Choose coupled (WordPress, Ghost, Statamic) for single-frontend publishing; headless (Strapi, Payload, Directus, Sanity) for multi-frontend.",
+      "Verify a full content export (including media, revisions policy, and URL map) before signing.",
+      "Keep rendering decoupled from storage where possible: open formats in, generated frontends out."
+    ],
+    "related_resource_ids": [
+      "tech:wordpress",
+      "tech:strapi",
+      "tech:payload",
+      "tech:ghost",
+      "tech:directus",
+      "tech:keystone",
+      "tech:grav",
+      "tech:statamic",
+      "tech:sanity"
+    ],
+    "verification_checklist": [
+      "A non-developer completes draft → preview → schedule → publish unaided.",
+      "Full export (content + media + structure) restores into a scratch instance.",
+      "Critical plugins/extensions have recent releases and maintainers.",
+      "Frontend performance budget met with the chosen stack on staging."
+    ],
+    "sources": [
+      {
+        "label": "Strapi documentation",
+        "url": "https://docs.strapi.io/"
+      },
+      {
+        "label": "Payload documentation",
+        "url": "https://payloadcms.com/docs"
+      },
+      {
+        "label": "WordPress.org documentation",
+        "url": "https://wordpress.org/documentation/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Choosing a CMS Without Content Lock-In\n\n## Workflow decides the shape\n\nCoupled systems (WordPress, Ghost, Statamic, Grav, Drupal) bundle storage, rendering, and editorial UI — right when one team publishes to one frontend and preview fidelity matters. Headless systems (Strapi, Payload, Directus, Keystone, Sanity, Contentful) expose content as APIs for many consumers — right when apps, sites, and partners share one content core. Pick by the editorial workflow map, not by API fashion.\n\n## Exit cost is a day-one test\n\nExport everything — entries, media binaries, taxonomies, redirects, user roles — into open formats (SQL dumps, JSON, static files) and restore into a scratch system. If the vendor export omits media or mangles structure, that is your migration quote arriving early.\n\n## Plugins are dependencies\n\nCoupled ecosystems win on plugin breadth and lose on plugin rot. Inventory the ten plugins you cannot live without, check release cadence and security history, and prefer stacks whose core covers your needs without heroic extensions.\n\n## Keep frontends disposable\n\nStore canonical content in the most-open format available (relational tables you can dump, Astro/Markdown files for statics), render with replaceable frontends, and the CMS becomes interchangeable — which is exactly the negotiating position you want at renewal.\n\n## Review questions\n\n- Who publishes, who approves, and how do they preview — today, without us?\n- Did we actually restore a full export somewhere else?\n- Which plugins are load-bearing, and when were they last released?\n- What does the content cost to leave in year three?",
+    "path": "knowledge/problems/cms-selection.md",
+    "resolved_resources": [
+      {
+        "id": "tech:wordpress",
+        "name": "WordPress",
+        "kind": "cloud_service",
+        "summary": "Open-source PHP content management system for building blogs, sites, and applications with themes, plugins, and a large publishing ecosystem.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:strapi",
+        "name": "Strapi",
+        "kind": "cloud_service",
+        "summary": "Open-source headless CMS built on Node.js for modeling content types and exposing REST and GraphQL content APIs with an admin panel.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:payload",
+        "name": "Payload CMS",
+        "kind": "framework",
+        "summary": "Open-source TypeScript CMS and application framework built on Next.js for defining collections and APIs with strict types and a database adapter.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ghost",
+        "name": "Ghost",
+        "kind": "cloud_service",
+        "summary": "Open-source publishing platform and headless CMS built on Node.js for blogs, newsletters, and membership content with built-in themes and APIs.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:directus",
+        "name": "Directus",
+        "kind": "cloud_service",
+        "summary": "Source-available headless CMS and data platform that wraps SQL databases with an instant REST and GraphQL API, admin app, and access control.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:keystone",
+        "name": "KeystoneJS",
+        "kind": "framework",
+        "summary": "Open-source Node.js headless CMS framework for building typed content APIs and admin UI with Prisma on PostgreSQL, MySQL, or SQLite.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:grav",
+        "name": "Grav CMS",
+        "kind": "framework",
+        "summary": "Open-source flat-file CMS powered by PHP, Markdown, and Twig for building fast content sites and API-first pages without a database.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:statamic",
+        "name": "Statamic",
+        "kind": "framework",
+        "summary": "Laravel-based CMS providing flat-file or database content, an editorial control panel, Antlers templating, and headless API options.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sanity",
+        "name": "Sanity",
+        "kind": "cloud_service",
+        "summary": "Hosted headless content platform with a structured content lake, GROQ queries, real-time collaboration, and a customizable Studio editor.",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
     "slug": "embedded-firmware-ci",
     "title": "Embedded Firmware CI and Hardware-in-the-Loop",
     "domain": "infrastructure",
@@ -1181,6 +1326,142 @@
         "summary": "Industry-standard OCI container engine and BuildKit image toolchain for reproducible local development, packaging, and deployment.",
         "icon_url": "https://media.brand.dev/7e38a990-c32d-444c-9230-7bf1402600b2.png",
         "icon_mode": "opaque"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "local-model-serving",
+    "title": "Serving Open-Weight Models Locally",
+    "domain": "ai-engineering",
+    "summary": "Pick Ollama, llama.cpp, LM Studio, KoboldCpp, or vLLM by hardware and concurrency; pin model digests and quantization; benchmark on your prompts before pooling GPUs.",
+    "symptoms": [
+      "The 'same' model answers differently across laptops because quantizations differ.",
+      "CPU inference is fast enough for demos and unusable for the team.",
+      "A model update changes behavior silently mid-sprint.",
+      "GPU memory fills with one long context and every request queues."
+    ],
+    "pitfalls": [
+      {
+        "title": "Floating model tags",
+        "detail": "'latest' behind a tag can change weights under you. Pin digests (Ollama digests, HF revisions) in config and review updates deliberately."
+      },
+      {
+        "title": "Demo hardware benchmarks",
+        "detail": "Apple-silicon unified memory, NVIDIA VRAM limits, and CPU RAM bandwidth produce wildly different tokens/sec. Benchmark on the slowest machine that must run it."
+      },
+      {
+        "title": "One context size for all",
+        "detail": "Long contexts eat KV cache linearly. Set per-route context caps and measure quality at the cap you will actually serve."
+      },
+      {
+        "title": "No fallback contract",
+        "detail": "Local-first stacks need an explicit degrade path (smaller local model, then hosted API) with the same request/response schema."
+      }
+    ],
+    "recommended_patterns": [
+      "Start with Ollama/LM Studio for developer ergonomics; drop to llama.cpp when you need build-level control.",
+      "Pin model digest + quantization + chat template as one reviewed unit.",
+      "Benchmark tokens/sec and quality on golden prompts per hardware class; record both.",
+      "Scale out to vLLM when concurrency or GPU sharing demands real serving infrastructure."
+    ],
+    "related_resource_ids": [
+      "tech:ollama",
+      "tech:llama-cpp",
+      "tech:lm-studio",
+      "tech:koboldcpp",
+      "tech:jan",
+      "tech:localai",
+      "tech:vllm",
+      "tech:exllamav2"
+    ],
+    "verification_checklist": [
+      "Every machine class reproduces benchmark scores within tolerance from pinned digests.",
+      "Context caps enforced and measured at serving values.",
+      "Model update drill: bump digest, re-run golden prompts, compare, roll back if worse.",
+      "Fallback to hosted API works with identical request schema."
+    ],
+    "sources": [
+      {
+        "label": "Ollama documentation",
+        "url": "https://github.com/ollama/ollama"
+      },
+      {
+        "label": "llama.cpp",
+        "url": "https://github.com/ggml-org/llama.cpp"
+      },
+      {
+        "label": "vLLM documentation",
+        "url": "https://docs.vllm.ai/"
+      }
+    ],
+    "last_reviewed_at": "2026-12-11",
+    "body": "# Serving Open-Weight Models Locally\n\n## Ergonomics first, engines second\n\nOllama and LM Studio get a team running models today; llama.cpp is the engine underneath when you need exotic hardware, custom samplers, or embedding into your own binary. KoboldCpp and Jan cover single-binary and offline-desktop niches. Engine choice follows the slowest machine that must serve, not the fastest benchmark online.\n\n## Pin the unit that changes behavior\n\nBehavior is a function of weights + quantization + chat template + sampling defaults. Record all four as one reviewed artifact (digest references help). A silent tag update is a production change with no review — treat floating tags accordingly.\n\n## Context is a budget\n\nKV cache grows with context length and concurrency multiplies it. Measure quality at the context cap you will actually serve per route, and make long-context a deliberate, separately-priced tier rather than the accidental default.\n\n## Know when to graduate to vLLM\n\nLocal runners optimize single-user latency. The moment multiple services share GPUs, need continuous batching, or require SLOs, move the same pinned models to vLLM (or a hosted equivalent) behind the same OpenAI-compatible interface your code already targets.\n\n## Review questions\n\n- Which digest+quant+template is production running, exactly?\n- What are tokens/sec and quality on the slowest supported machine?\n- What breaks when context doubles?\n- When did a model tag change under us, and how did we notice?",
+    "path": "knowledge/problems/local-model-serving.md",
+    "resolved_resources": [
+      {
+        "id": "tech:ollama",
+        "name": "Ollama",
+        "kind": "developer_tool",
+        "summary": "Local open-weight LLM runner and HTTP inference server packaging model downloads, quantization management, and OpenAI-compatible APIs.",
+        "icon_url": "https://media.brand.dev/a317d1c6-497b-4764-887a-81adabe91f3a.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:llama-cpp",
+        "name": "llama.cpp",
+        "kind": "runtime_toolchain",
+        "summary": "llama.cpp is a lightweight C/C++ LLM inference engine running GGUF-quantized models locally on CPU, Apple Silicon, and GPUs via multiple backends.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:lm-studio",
+        "name": "LM Studio",
+        "kind": "developer_tool",
+        "summary": "Free desktop GUI application for discovering, downloading, and running local LLMs with a built-in OpenAI-compatible local server.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:koboldcpp",
+        "name": "KoboldCpp",
+        "kind": "developer_tool",
+        "summary": "Self-contained local text-generation application bundling llama.cpp-derived inference for chat, roleplay, and story generation.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:jan",
+        "name": "Jan",
+        "kind": "developer_tool",
+        "summary": "AGPL-3.0-only open-source desktop app for running local LLMs offline with model management and a local OpenAI-compatible server.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:localai",
+        "name": "LocalAI",
+        "kind": "developer_tool",
+        "summary": "MIT self-hosted OpenAI-compatible local AI server for running LLMs and other models on consumer hardware without cloud.",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vllm",
+        "name": "vLLM",
+        "kind": "runtime_toolchain",
+        "summary": "High-throughput Apache-2.0 GPU inference and serving engine for open-weight LLMs using PagedAttention, continuous batching, and an OpenAI-compatible API.",
+        "icon_url": "https://media.brand.dev/2fc1b86b-4336-4d11-93e4-96749fcb0575.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:exllamav2",
+        "name": "ExLlamaV2",
+        "kind": "library",
+        "summary": "MIT Python inference library for fast local LLM generation on a single GPU using EXL2 quantized weights and custom kernels.",
+        "icon_url": null,
+        "icon_mode": null
       }
     ]
   },
