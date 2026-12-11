@@ -1,0 +1,112 @@
+---
+schema_version: "2.0.0"
+id: "tech:tlaplus"
+record_revision: 1
+kind: "language"
+name: "TLA+"
+aliases: ["Temporal Logic of Actions", "PlusCal"]
+summary: "Formal specification language for concurrent and distributed systems, checked with the TLC model checker and documented reasoning about safety and liveness."
+primary_category: "foundations"
+subcategory: "formal-verification"
+tags: ["typed", "open-standard", "cross-platform"]
+maintainer: {"name": "TLA+ community", "type": "community", "url": "https://lamport.azurewebsites.net/tla/tla.html"}
+external_ids: {"github_repo": "tlaplus/tlaplus"}
+links:
+  official_site: "https://lamport.azurewebsites.net/tla/tla.html"
+  documentation: "https://lamport.azurewebsites.net/tla/documentation.html"
+  repository: "https://github.com/tlaplus/tlaplus"
+  changelog: null
+  pricing: null
+  security_advisories: null
+license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model": "unknown", "summary": "Licence terms for the pinned TLA+ tools release were not recorded in this record; check the repository licence files.", "status": "unknown", "evidence_ids": ["ev-001"]}
+platforms: ["linux", "macos", "windows", "cross-platform"]
+languages: ["TLA+"]
+software_status:
+  state: "maintenance"
+  replaced_by: null
+  note: "TLA+ tools are maintained steadily by the community, with model checking centred on the TLC checker."
+verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+fit:
+  use_when:
+    - statement: "You design concurrent or distributed algorithms and need a model checker to explore safety and liveness before implementation."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "You need deductive proof of program code against specifications; Dafny or a proof assistant fits better there."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Executable model checking of designs versus state-space limits that bound the size of checkable systems."
+      evidence_ids: ["ev-002"]
+relationships:
+  - {"target_id": "tech:dafny", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Dafny verifies program code deductively, while TLA+ model-checks abstract system designs before code exists.", "status": "verified", "evidence_ids": ["ev-002"]}
+security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "TLC evaluates specifications locally and can consume large memory on big state spaces; run untrusted specs only in sandboxes."}
+evidence:
+  - {"id": "ev-001", "claim": "The tlaplus/tlaplus repository is the home of the TLA+ tools, including the TLC model checker and the SANY parser.", "source_url": "https://github.com/tlaplus/tlaplus", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-002", "claim": "The TLA+ site by Leslie Lamport presents TLA+ for specifying and reasoning about concurrent and distributed systems, with TLC model checking.", "source_url": "https://lamport.azurewebsites.net/tla/tla.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+unknowns:
+  - "No single SPDX identifier was recorded in this record; confirm the licence terms of your pinned TLA+ tools release."
+  - "The state-space size your design specification needs TLC to explore was not recorded; large models may not finish checking."
+spec:
+  paradigms: ["specification", "formal-methods", "model-checking"]
+  typing_discipline: "untyped, set-theoretic values over temporal logic"
+  memory_model: "Mathematical values only; no runtime memory model, TLC enumerates states explicitly"
+  execution_modes: ["model_checked", "interpreted"]
+  standard_body: "Leslie Lamport / TLA+ community"
+  package_ecosystems: []
+  interop_targets: ["PlusCal"]
+  edition_or_spec: null
+---
+
+# TLA+
+
+## Overview
+TLA+ is a formal specification language by Leslie Lamport for concurrent and distributed systems, based on temporal logic and set theory. Engineers write abstract specifications of algorithms and protocols, then use the TLC model checker to explore reachable states for safety violations and liveness failures at design scale. PlusCal offers a friendlier algorithmic surface that compiles to TLA+. TLA+ is used to find design bugs in distributed systems before they are implemented, notably at companies designing consensus and storage protocols.
+
+## When to use
+- You design concurrent or distributed algorithms and need a model checker to explore safety and liveness before implementation.
+- Protocol and consensus design reviews where concrete counterexample traces guide redesign.
+
+## When to avoid
+- You need deductive proof of program code against specifications; Dafny or a proof assistant fits better there.
+- Systems whose state space explodes beyond TLC enumeration without abstraction.
+
+## Installation and setup
+Download the TLA+ tools release for your platform from the TLA+ site or repository, then confirm TLC runs:
+```bash
+# Download TLA+ tools from https://lamport.azurewebsites.net/tla/tla.html
+java -jar tla2tools.jar -help
+```
+
+## Configuration and usage
+A minimal TLA+ specification of a counter:
+```
+---- MODULE Counter ----
+EXTENDS Naturals
+VARIABLE c
+Init == c = 0
+Next == c' = c + 1
+====
+```
+Model-check it by pointing TLC at the module with a model file defining the constants and properties to check.
+
+## Limitations and trade-offs
+- TLC enumerates explicit states, so unabstracted real systems quickly exceed feasible state spaces.
+- Specifications describe designs, not code; implementation fidelity still needs testing and review.
+- Executable model checking of designs versus state-space limits that bound the size of checkable systems.
+
+## Security and trust
+- TLC resource use grows with state space; bound CPU and memory when running specs in CI.
+- Treat downloaded specifications as untrusted input to local tooling and review tool jars before use.
+
+## Version notes
+- TLA+ tools ship major.minor releases; the exact latest stable release was not recorded.
+- Pin the tools release per project, since TLC behaviour and PlusCal translation change between releases.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | tlaplus/tlaplus repository hosts TLA+ tools including TLC and SANY | github.com/tlaplus/tlaplus | 2026-12-11 |
+| `ev-002` | TLA+ site presents TLA+ for concurrent and distributed system specification | lamport.azurewebsites.net/tla | 2026-12-11 |
+
+**Unknowns:** No single SPDX identifier was recorded in this record; confirm the licence terms of your pinned TLA+ tools release. The state-space size your design specification needs TLC to explore was not recorded; large models may not finish checking.

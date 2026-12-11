@@ -1041,6 +1041,22 @@
       }
     ]
   },
+  "mcp:paypal-mcp": {
+    "outgoing": [
+      {
+        "target_id": "mcp:stripe",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are vendor-hosted remote MCP servers for payments; PayPal MCP covers PayPal commerce tools, Stripe MCP covers the Stripe API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:postgres-mcp": {
     "outgoing": [
       {
@@ -1280,7 +1296,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "mcp:paypal-mcp",
+        "target_id": "mcp:stripe",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are vendor-hosted remote MCP servers for payments; PayPal MCP covers PayPal commerce tools, Stripe MCP covers the Stripe API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "mcp:supabase-mcp": {
     "outgoing": [
@@ -1931,6 +1960,39 @@
     ],
     "incoming": []
   },
+  "resource:agentbench": {
+    "outgoing": [
+      {
+        "target_id": "resource:webarena",
+        "relation": "alternative_to",
+        "conditions": "WebArena is a web-navigation agent benchmark; AgentBench spans multiple environment types, so choose by whether web tasks alone meet your need.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "resource:tau-bench",
+        "relation": "alternative_to",
+        "conditions": "tau-bench evaluates tool-using agents in simulated user domains; AgentBench uses fixed interactive environments, so scores are not directly comparable.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "conditions": "The AgentBench evaluation package is Python-based; the official README recommends Python 3.9 for dependency install.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "resource:agents-md": {
     "outgoing": [
       {
@@ -2554,6 +2616,20 @@
   },
   "resource:clickbench": {
     "outgoing": [],
+    "incoming": []
+  },
+  "resource:codewars": {
+    "outgoing": [
+      {
+        "target_id": "resource:exercism",
+        "relation": "alternative_to",
+        "conditions": "Exercism offers per-language tracks with automated analysis and optional human mentoring; Codewars offers ranked community kata and honor progression without mentoring tracks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "resource:commit0": {
@@ -3213,7 +3289,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "resource:codewars",
+        "target_id": "resource:exercism",
+        "relation": "alternative_to",
+        "conditions": "Exercism offers per-language tracks with automated analysis and optional human mentoring; Codewars offers ranked community kata and honor progression without mentoring tracks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "resource:free-programming-books": {
     "outgoing": [
@@ -4629,6 +4716,16 @@
         ]
       },
       {
+        "source_id": "tech:kitura",
+        "target_id": "resource:openapi-specification",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Kitura's site describes building REST APIs with support for databases, WebSockets, OpenAPI, and more through its package ecosystem.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:openapi-generator",
         "target_id": "resource:openapi-specification",
         "relation": "works_with",
@@ -4684,6 +4781,16 @@
         "relation": "works_with",
         "status": "verified",
         "conditions": "Spectral lints OpenAPI documents conforming to the OpenAPI Specification.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:stoplight",
+        "target_id": "resource:openapi-specification",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Stoplight Platform designs and documents APIs using OpenAPI descriptions and JSON Schema.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -5454,7 +5561,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "resource:agentbench",
+        "target_id": "resource:tau-bench",
+        "relation": "alternative_to",
+        "conditions": "tau-bench evaluates tool-using agents in simulated user domains; AgentBench uses fixed interactive environments, so scores are not directly comparable.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "resource:teach-yourself-cs": {
     "outgoing": [
@@ -5836,6 +5954,17 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "resource:agentbench",
+        "target_id": "resource:webarena",
+        "relation": "alternative_to",
+        "conditions": "WebArena is a web-navigation agent benchmark; AgentBench spans multiple environment types, so choose by whether web tasks alone meet your need.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
       {
         "source_id": "resource:helm",
         "target_id": "resource:webarena",
@@ -7194,6 +7323,29 @@
     ],
     "incoming": []
   },
+  "tech:adyen": {
+    "outgoing": [
+      {
+        "target_id": "tech:stripe-node",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are global payment platforms with Node SDKs; Adyen targets enterprise/global acquiring and unified commerce, Stripe targets API-first SaaS billing.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "The Adyen API library runs in Node.js servers using its built-in HTTP client for Adyen APIs.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:aerospike": {
     "outgoing": [
       {
@@ -7233,6 +7385,29 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Babylon.js is a full imperative WebGL engine; A-Frame offers declarative HTML entities over Three.js.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:ag-grid": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "AG Grid ships ag-grid-react bindings used for React data grids with column definitions and grid APIs.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TanStack Query can fetch/paginate row data that AG Grid renders with client- or server-side row models.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -7281,7 +7456,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:coq",
+        "target_id": "tech:agda",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Agda is the alternative Curry-Howard proof assistant centred on dependent programming.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:isabelle",
+        "target_id": "tech:agda",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Agda is the alternative dependent-type proof assistant centred on Curry-Howard programming.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:agentops": {
     "outgoing": [
@@ -7540,6 +7740,18 @@
         ]
       },
       {
+        "source_id": "tech:kedro",
+        "target_id": "tech:airflow",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "In-repo pipeline execution framework versus Airflow's scheduled DAG orchestration service.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:prefect",
         "target_id": "tech:airflow",
         "relation": "alternative_to",
@@ -7638,6 +7850,16 @@
         "target_id": "tech:alacritty",
         "relation": "alternative_to",
         "conditions": "Both are fast minimal terminal emulators; foot is Wayland-native Linux-only, Alacritty is cross-platform on GPU/OpenGL.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hyper",
+        "target_id": "tech:alacritty",
+        "relation": "alternative_to",
+        "conditions": "Both are cross-platform terminal emulators; Hyper is an Electron web-technology terminal with plugins, Alacritty is a minimal native GPU emulator.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -8515,6 +8737,29 @@
     ],
     "incoming": []
   },
+  "tech:apache-phoenix": {
+    "outgoing": [
+      {
+        "target_id": "tech:hbase",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Phoenix compiles SQL into HBase scans and stores tables and indexes in HBase; a running HBase cluster is required.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:trino",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both expose SQL over distributed stores; Trino federates many sources while Phoenix is specific to HBase.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:apache-pulsar": {
     "outgoing": [
       {
@@ -8680,7 +8925,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:j",
+        "target_id": "tech:apl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "APL is the other major APL-family array language; J uses ASCII notation and explicit chaining instead of special characters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:apollo-server": {
     "outgoing": [
@@ -9507,6 +9765,33 @@
     ],
     "incoming": []
   },
+  "tech:artichoke": {
+    "outgoing": [
+      {
+        "target_id": "tech:ruby",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Artichoke executes Ruby programs as an alternative, experimental Ruby implementation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mruby",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "mruby is the mature lightweight embedded Ruby alternative; Artichoke targets MRI compatibility from Rust.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:asciidoctor": {
     "outgoing": [
       {
@@ -9596,6 +9881,35 @@
         "conditions": "The GNU assembler (as) shipped with GCC/Binutils assembles GNU-syntax assembly for many architectures.",
         "status": "verified",
         "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:assemblyai": {
+    "outgoing": [
+      {
+        "target_id": "tech:deepgram",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted STT with diarisation/summarisation features versus Deepgram's transcription-first API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:whisper",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Managed hosted transcription instead of self-running Whisper models.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
           "ev-002"
         ]
       }
@@ -10014,7 +10328,34 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:stable-audio",
+        "target_id": "tech:audiocraft",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted text-to-audio music service versus self-hosted AudioCraft generative audio pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:suno",
+        "target_id": "tech:audiocraft",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted full-song generation versus self-hosted AudioCraft generative audio pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:aurora": {
     "outgoing": [
@@ -10612,7 +10953,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:rexx",
+        "target_id": "tech:awk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Awk covers text-stream processing, while REXX covers broader command execution and general procedural scripts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:aws": {
     "outgoing": [
@@ -11758,7 +12112,34 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:stable-audio",
+        "target_id": "tech:bark",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Music/loop/sample generation versus Bark's local generative spoken-audio model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:suno",
+        "target_id": "tech:bark",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted music generation versus Bark, Suno's separate local generative spoken-audio model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:base-ui": {
     "outgoing": [
@@ -12670,6 +13051,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:pass",
+        "target_id": "tech:bitwarden",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CLI/files-first local store for Unix/scripting workflows, where Bitwarden provides hosted/self-hosted vaults with client apps and sync.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:passbolt",
         "target_id": "tech:bitwarden",
         "relation": "alternative_to",
@@ -13233,6 +13626,29 @@
     ],
     "incoming": []
   },
+  "tech:braintree": {
+    "outgoing": [
+      {
+        "target_id": "tech:stripe-node",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both process online payments from Node; Braintree is strongest when PayPal/Venmo/Apple Pay wallet acceptance is required through Drop-in.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "The Braintree Node SDK runs in Node.js server applications to tokenize-adjacent flows and create transactions.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:braintrust": {
     "outgoing": [
       {
@@ -13342,6 +13758,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:multion",
+        "target_id": "tech:browser-use",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give LLM agents a browser to act on goals; MultiOn is a hosted API platform, Browser Use is an open-source Python library you run yourself.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:nodriver",
         "target_id": "tech:browser-use",
         "relation": "alternative_to",
@@ -13425,6 +13853,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both provide cloud browser sessions for agents; Hyperbrowser and Browserbase differ in APIs, scraping features, and pricing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:multion",
+        "target_id": "tech:browserbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both host browsers for agents; MultiOn runs autonomous natural-language browsing tasks, Browserbase rents raw hosted Chromium sessions to your own automation code.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -14455,6 +14895,18 @@
         ]
       },
       {
+        "source_id": "tech:sdcc",
+        "target_id": "tech:c",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "SDCC compiles C source programs for small-device microcontroller targets.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:tcl",
         "target_id": "tech:c",
         "relation": "works_with",
@@ -14975,6 +15427,35 @@
         ]
       }
     ]
+  },
+  "tech:cartesia": {
+    "outgoing": [
+      {
+        "target_id": "tech:elevenlabs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Low-latency streaming-first TTS versus ElevenLabs expressive voice/cloning platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:piper",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted streaming TTS instead of Piper's offline local synthesis.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:casdoor": {
     "outgoing": [
@@ -15773,6 +16254,29 @@
         "relation": "alternative_to",
         "conditions": "Both inspect network traffic; Charles works at decoded HTTP/HTTPS request level, Wireshark dissects raw packets across protocols.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:chart-js": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Chart.js is framework-agnostic and commonly wrapped (react-chartjs-2) inside React components.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Chart.js works with Vue apps directly or through community wrapper components.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -16883,6 +17387,16 @@
         ]
       },
       {
+        "source_id": "tech:druid",
+        "target_id": "tech:clickhouse",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are columnar OLAP engines; Druid partitions by time into realtime segments while ClickHouse uses MergeTree parts.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:duckdb",
         "target_id": "tech:clickhouse",
         "relation": "alternative_to",
@@ -16946,6 +17460,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:pinot",
+        "target_id": "tech:clickhouse",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both serve low-latency OLAP SQL; Pinot emphasises realtime segment ingestion while ClickHouse uses MergeTree parts.",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -18255,7 +18779,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:stackblitz",
+        "target_id": "tech:codesandbox",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are browser cloud IDE and sandbox platforms; StackBlitz runs projects in-browser via WebContainers, CodeSandbox centres hosted cloud environments and previews.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:codesandbox-sdk": {
     "outgoing": [
@@ -18367,6 +18904,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both provide cloud development environments; Replit centres an integrated AI-assisted building and deployment platform, Codespaces centres GitHub-hosted VS Code workspaces.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:stackblitz",
+        "target_id": "tech:codespaces",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide ready-to-run development environments; StackBlitz runs in the browser tab, GitHub Codespaces runs GitHub-hosted VS Code workspaces on remote machines.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -18728,6 +19277,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both give agents managed access to external tools; Arcade and Composio differ in tool catalogue, auth model, and SDK surface.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:relevance-ai",
+        "target_id": "tech:composio",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both connect agents to external tools; Relevance AI is a hosted no-code agent and workforce platform, Composio is an SDK and integration layer for code-built agents.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -19331,6 +19892,33 @@
     ],
     "incoming": []
   },
+  "tech:coq": {
+    "outgoing": [
+      {
+        "target_id": "tech:lean",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lean is the alternative dependent-type proof assistant with a large current mathematics community.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:agda",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Agda is the alternative Curry-Howard proof assistant centred on dependent programming.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:coqui-tts": {
     "outgoing": [
       {
@@ -19803,11 +20391,35 @@
         ]
       },
       {
+        "source_id": "tech:systemc",
+        "target_id": "tech:cpp",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "SystemC is a C++ class library; models are C++ code compiled with the SystemC headers and kernel.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:unreal",
         "target_id": "tech:cpp",
         "relation": "works_with",
         "status": "verified",
         "conditions": "Unreal Engine gameplay code is written in modern C++ and compiled into modules or plugins.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:verilator",
+        "target_id": "tech:cpp",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Generated simulation models and C++ testbenches are compiled with a C++ compiler.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -20571,7 +21183,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:tlaplus",
+        "target_id": "tech:dafny",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dafny verifies program code deductively, while TLA+ model-checks abstract system designs before code exists.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:z3",
+        "target_id": "tech:dafny",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dafny uses an SMT solver backend based on Z3 to discharge verification conditions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:dagger": {
     "outgoing": [
@@ -20738,6 +21375,46 @@
         ]
       }
     ]
+  },
+  "tech:darts": {
+    "outgoing": [
+      {
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Darts TimeSeries objects are built from and convert back to pandas DataFrames.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Darts deep-learning forecasters run on PyTorch when the torch extra is installed.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:prophet",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Broad forecasting library with many model families versus Prophet's single additive ds/y model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:databricks": {
     "outgoing": [
@@ -21300,6 +21977,19 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:assemblyai",
+        "target_id": "tech:deepgram",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted STT with diarisation/summarisation features versus Deepgram's transcription-first API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:elevenlabs",
         "target_id": "tech:deepgram",
         "relation": "alternative_to",
@@ -21319,6 +22009,19 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Self-hosted local transcription instead of Deepgram's hosted speech API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:picovoice",
+        "target_id": "tech:deepgram",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "On-device speech SDKs versus Deepgram's hosted transcription API.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
@@ -21719,7 +22422,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:meld",
+        "target_id": "tech:delta",
+        "relation": "alternative_to",
+        "conditions": "Both present differences between revisions; Meld is a GUI file, folder, and three-way merge tool, delta is a terminal diff pager.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:delta-lake": {
     "outgoing": [
@@ -24360,7 +25074,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:pinot",
+        "target_id": "tech:doris",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both run distributed analytical SQL; Pinot is built around realtime segments while Doris uses an MPP MySQL-protocol engine.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:dotnet-maui": {
     "outgoing": [
@@ -24899,6 +25624,38 @@
         "target_version_range": null,
         "conditions": "The Kubernetes runner executes pipeline steps as pods, scaling runners with the cluster.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:druid": {
+    "outgoing": [
+      {
+        "target_id": "tech:kafka",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Druid can ingest streaming data from Kafka topics in near real time; batch ingestion is also supported.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:clickhouse",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are columnar OLAP engines; Druid partitions by time into realtime segments while ClickHouse uses MergeTree parts.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:starrocks",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both run distributed analytical SQL; Druid is time-series segment oriented while StarRocks uses an MPP columnar engine.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -25672,6 +26429,29 @@
     ],
     "incoming": []
   },
+  "tech:echarts": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "ECharts is commonly driven imperatively from React refs/effects for dashboard charts updated from query data.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TanStack Query supplies cached async data that ECharts instances render and update reactively in dashboards.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:echo": {
     "outgoing": [
       {
@@ -26264,6 +27044,19 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cartesia",
+        "target_id": "tech:elevenlabs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Low-latency streaming-first TTS versus ElevenLabs expressive voice/cloning platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:deepgram",
         "target_id": "tech:elevenlabs",
@@ -30462,6 +31255,33 @@
     ],
     "incoming": []
   },
+  "tech:garden": {
+    "outgoing": [
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Garden's Kubernetes plugin deploys/tests workloads on a cluster; other plugins (Terraform/Pulumi/container) execute the remaining action types.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tilt",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alternative Kubernetes dev-loop automation: Garden declares Build/Deploy/Test kinds with caching and CI/preview parity, where Tilt focuses on local live-reload against a cluster.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:garnet": {
     "outgoing": [
       {
@@ -30655,6 +31475,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "GCC via the Arm GNU Toolchain is the free open-source alternative compiler for Cortex-M firmware.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sdcc",
+        "target_id": "tech:gcc",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GCC is the alternative compiler for larger processors; SDCC covers 8/16-bit microcontroller families GCC does not target.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -31736,6 +32568,16 @@
         ]
       },
       {
+        "source_id": "tech:meld",
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "conditions": "Meld supports Git among other version-control systems and integrates with tools such as git mergetool for merge review.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:mercurial",
         "target_id": "tech:git",
         "relation": "alternative_to",
@@ -32595,7 +33437,19 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:meld",
+        "target_id": "tech:gitui",
+        "relation": "alternative_to",
+        "conditions": "Both support reviewing Git changes; Meld is a mouse-driven GUI for file and merge comparison, gitui is a keyboard-driven terminal UI for Git.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:glab": {
     "outgoing": [
@@ -32686,6 +33540,46 @@
         "status": "conditional",
         "conditions": "Flutter renders Dart widgets to native mobile apps; Gluon Mobile compiles JavaFX scenes to native binaries.",
         "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:gluonts": {
+    "outgoing": [
+      {
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GluonTS PyTorch estimators train GluonTS forecasting models on PyTorch.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pandas-shaped series are converted into GluonTS datasets for training and prediction.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:prophet",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Probabilistic many-series forecasting library versus Prophet's additive ds/y business forecasting.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
           "ev-002"
         ]
       }
@@ -33379,6 +34273,26 @@
         ]
       },
       {
+        "source_id": "tech:haxeflixel",
+        "target_id": "tech:godot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Godot is a general game engine with a visual editor; HaxeFlixel is a code-first 2D engine built on Haxe and OpenFL.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:heaps",
+        "target_id": "tech:godot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Godot bundles a visual editor and scene workflow; Heaps is a code-first Haxe engine with h2d and h3d rendering APIs.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:love2d",
         "target_id": "tech:godot",
         "relation": "alternative_to",
@@ -33911,6 +34825,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:truffleruby",
+        "target_id": "tech:graalvm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TruffleRuby is built on the GraalVM Truffle framework and distributed with GraalVM releases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
   },
@@ -34380,7 +35306,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:seq",
+        "target_id": "tech:graylog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Self-hosted log-server alternative to Graylog for teams preferring Seq's structured-event store/SeqQL and single-server deployment over Graylog+OpenSearch.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:great-expectations": {
     "outgoing": [
@@ -35407,6 +36346,18 @@
         ]
       },
       {
+        "source_id": "tech:stunnel",
+        "target_id": "tech:haproxy",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Minimal TLS termination wrapper for a single plain TCP service, where HAProxy instead provides full proxying, routing, and load balancing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:varnish",
         "target_id": "tech:haproxy",
         "relation": "alternative_to",
@@ -35758,6 +36709,29 @@
     ],
     "incoming": []
   },
+  "tech:haxeflixel": {
+    "outgoing": [
+      {
+        "target_id": "tech:phaser",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Phaser is a JavaScript/TypeScript 2D browser game framework; HaxeFlixel is a Haxe 2D engine targeting native and HTML5 platforms.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:godot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Godot is a general game engine with a visual editor; HaxeFlixel is a code-first 2D engine built on Haxe and OpenFL.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:haystack": {
     "outgoing": [
       {
@@ -35966,7 +36940,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:apache-phoenix",
+        "target_id": "tech:hbase",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Phoenix compiles SQL into HBase scans and stores tables and indexes in HBase; a running HBase cluster is required.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:headlamp": {
     "outgoing": [
@@ -36137,6 +37122,29 @@
       }
     ]
   },
+  "tech:heaps": {
+    "outgoing": [
+      {
+        "target_id": "tech:threejs",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Three.js is a JavaScript/WebGL 3D library for the browser; Heaps is a Haxe OpenGL engine targeting desktop, web, and other platforms.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:godot",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Godot bundles a visual editor and scene workflow; Heaps is a code-first Haxe engine with h2d and h3d rendering APIs.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:heaptrack": {
     "outgoing": [
       {
@@ -36145,6 +37153,35 @@
         "conditions": "Both investigate heap usage on Linux; Valgrind simulates the CPU and offers Massif, Heaptrack traces allocations for its own GUI analysis.",
         "status": "verified",
         "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:hedra": {
+    "outgoing": [
+      {
+        "target_id": "tech:heygen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Image-animated character video versus HeyGen scripted stock/custom presenter avatars.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:runway",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Single-character talking performance versus Runway general text/image-to-video generation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
           "ev-002"
         ]
       }
@@ -36607,7 +37644,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:hedra",
+        "target_id": "tech:heygen",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Image-animated character video versus HeyGen scripted stock/custom presenter avatars.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:hibernate": {
     "outgoing": [
@@ -36682,6 +37733,20 @@
         ]
       }
     ]
+  },
+  "tech:highcharts": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Highcharts runs in React apps imperatively (or via wrappers) as it targets the browser DOM directly.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:highlight": {
     "outgoing": [
@@ -37266,6 +38331,29 @@
       }
     ]
   },
+  "tech:hummingbird": {
+    "outgoing": [
+      {
+        "target_id": "tech:swift",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Hummingbird applications are written in Swift and built with SwiftPM on a SwiftNIO-based server.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:valkey",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "The Hummingbird ecosystem documents adding Valkey/Redis support to a server with valkey-swift when caching is needed.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:hunyuan": {
     "outgoing": [
       {
@@ -37339,6 +38427,40 @@
         "status": "conditional",
         "conditions": "Next.js is a general React framework; Hydrogen specialises in headless Shopify storefronts.",
         "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:hyper": {
+    "outgoing": [
+      {
+        "target_id": "tech:tabby",
+        "relation": "alternative_to",
+        "conditions": "Both are extensible Electron-based cross-platform terminals; Tabby emphasises SSH and serial profiles, Hyper emphasises JavaScript plugins and themes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:alacritty",
+        "relation": "alternative_to",
+        "conditions": "Both are cross-platform terminal emulators; Hyper is an Electron web-technology terminal with plugins, Alacritty is a minimal native GPU emulator.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:wezterm",
+        "relation": "alternative_to",
+        "conditions": "Both are modern cross-platform terminals; Hyper is configured and extended in JavaScript, WezTerm is a Lua-configured emulator and multiplexer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
           "ev-002"
         ]
       }
@@ -38133,6 +39255,33 @@
       }
     ]
   },
+  "tech:isabelle": {
+    "outgoing": [
+      {
+        "target_id": "tech:lean",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lean is the dependently typed alternative proof assistant with a programming language at its core.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:agda",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Agda is the alternative dependent-type proof assistant centred on Curry-Howard programming.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:isort": {
     "outgoing": [
       {
@@ -38211,6 +39360,33 @@
         ]
       }
     ]
+  },
+  "tech:j": {
+    "outgoing": [
+      {
+        "target_id": "tech:apl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "APL is the other major APL-family array language; J uses ASCII notation and explicit chaining instead of special characters.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Python with NumPy is the mainstream alternative for array processing by generalist teams.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:jaeger": {
     "outgoing": [
@@ -39171,7 +40347,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:truffleruby",
+        "target_id": "tech:jruby",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "JRuby is the JVM-based alternative Ruby implementation; TruffleRuby targets GraalVM native compilation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:jsonnet": {
     "outgoing": [
@@ -39828,6 +41017,16 @@
         ]
       },
       {
+        "source_id": "tech:druid",
+        "target_id": "tech:kafka",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Druid can ingest streaming data from Kafka topics in near real time; batch ingestion is also supported.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:eventbridge",
         "target_id": "tech:kafka",
         "relation": "alternative_to",
@@ -39903,6 +41102,16 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both move messages between systems; NSQ is a realtime topic and channel broker while Kafka is a durable replayable log.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pinot",
+        "target_id": "tech:kafka",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Pinot can ingest streaming data from Kafka topics into realtime tables; batch sources are also supported.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -40154,6 +41363,34 @@
         ]
       }
     ]
+  },
+  "tech:kedro": {
+    "outgoing": [
+      {
+        "target_id": "tech:zenml",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Kedro's project/pipeline/catalog structure versus ZenML's portable @step/@pipeline stacks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:airflow",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "In-repo pipeline execution framework versus Airflow's scheduled DAG orchestration service.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:keeper": {
     "outgoing": [
@@ -40695,6 +41932,29 @@
         ]
       }
     ]
+  },
+  "tech:kitura": {
+    "outgoing": [
+      {
+        "target_id": "tech:swift",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Kitura applications are written in Swift and built as Swift packages for macOS or Linux servers.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "resource:openapi-specification",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Kitura's site describes building REST APIs with support for databases, WebSockets, OpenAPI, and more through its package ecosystem.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:kivy": {
     "outgoing": [
@@ -41942,6 +43202,18 @@
         ]
       },
       {
+        "source_id": "tech:garden",
+        "target_id": "tech:kubernetes",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Garden's Kubernetes plugin deploys/tests workloads on a cluster; other plugins (Terraform/Pulumi/container) execute the remaining action types.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:go",
         "target_id": "tech:kubernetes",
         "relation": "works_with",
@@ -42250,6 +43522,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Oracle Container Engine for Kubernetes (OKE) provides managed Kubernetes clusters on OCI compute and networking.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:okteto",
+        "target_id": "tech:kubernetes",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Okteto runs Development Containers in a Kubernetes namespace the CLI can authenticate to (kubeconfig) per official docs.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -43764,6 +45048,29 @@
       }
     ]
   },
+  "tech:leaflet": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Leaflet is commonly wrapped for React (for example via react-leaflet) when maps must follow component state.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Vite serves Leaflet CSS/assets in frontend apps; tile layers still load from the chosen provider at runtime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:lean": {
     "outgoing": [
       {
@@ -43785,7 +45092,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:coq",
+        "target_id": "tech:lean",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lean is the alternative dependent-type proof assistant with a large current mathematics community.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:isabelle",
+        "target_id": "tech:lean",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lean is the dependently typed alternative proof assistant with a programming language at its core.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:legend-state": {
     "outgoing": [
@@ -44034,6 +45366,20 @@
         ]
       }
     ]
+  },
+  "tech:lexical": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Lexical provides @lexical/react composer/plugins used to build React rich-text editors.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:libgdx": {
     "outgoing": [
@@ -45622,6 +46968,18 @@
         ]
       },
       {
+        "source_id": "tech:seq",
+        "target_id": "tech:loki",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Structured-log alternative to Grafana Loki for teams wanting full-event search/pivots and built-in alerting rather than Loki's label-indexed model.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:siglens",
         "target_id": "tech:loki",
         "relation": "alternative_to",
@@ -46134,6 +47492,29 @@
     ],
     "incoming": []
   },
+  "tech:mailgun": {
+    "outgoing": [
+      {
+        "target_id": "tech:resend",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are hosted transactional email APIs; Mailgun emphasises inbound routing, validation, and developer primitives alongside sending.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Mailgun provides the official mailgun.js Node SDK for calling its email APIs from server applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:make": {
     "outgoing": [
       {
@@ -46353,6 +47734,29 @@
         "target_version_range": null,
         "conditions": "shadcn/ui is the copy-in alternative when applications should own component source code.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:mapbox": {
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Mapbox GL JS ships TypeScript definitions used in typed frontend map code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Mapbox GL JS is commonly bundled by Vite frontend applications with CSS and worker handling configured.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -47052,6 +48456,39 @@
         ]
       }
     ]
+  },
+  "tech:meld": {
+    "outgoing": [
+      {
+        "target_id": "tech:git",
+        "relation": "works_with",
+        "conditions": "Meld supports Git among other version-control systems and integrates with tools such as git mergetool for merge review.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:delta",
+        "relation": "alternative_to",
+        "conditions": "Both present differences between revisions; Meld is a GUI file, folder, and three-way merge tool, delta is a terminal diff pager.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:gitui",
+        "relation": "alternative_to",
+        "conditions": "Both support reviewing Git changes; Meld is a mouse-driven GUI for file and merge comparison, gitui is a keyboard-driven terminal UI for Git.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:melonjs": {
     "outgoing": [
@@ -47788,6 +49225,23 @@
         "conditions": "VM/container-driver local cluster with addons, as an alternative to kind's Docker-based upstream-Kubernetes test clusters.",
         "status": "verified",
         "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:minimax": {
+    "outgoing": [
+      {
+        "target_id": "tech:runway",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MiniMax hosted video/multimodal generation APIs versus Runway's hosted generative video API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
           "ev-002"
         ]
       }
@@ -49189,7 +50643,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:artichoke",
+        "target_id": "tech:mruby",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "mruby is the mature lightweight embedded Ruby alternative; Artichoke targets MRI compatibility from Rust.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:ms-swift": {
     "outgoing": [
@@ -49435,6 +50902,33 @@
         ]
       }
     ]
+  },
+  "tech:multion": {
+    "outgoing": [
+      {
+        "target_id": "tech:browserbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both host browsers for agents; MultiOn runs autonomous natural-language browsing tasks, Browserbase rents raw hosted Chromium sessions to your own automation code.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:browser-use",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give LLM agents a browser to act on goals; MultiOn is a hosted API platform, Browser Use is an open-source Python library you run yourself.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:mxnet": {
     "outgoing": [
@@ -49758,6 +51252,16 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both expose MySQL-compatible SQL; OceanBase distributes data across nodes while MySQL typically runs as one primary.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:opencart",
+        "target_id": "tech:mysql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "OpenCart stores shop data in MySQL in the standard installation, with MariaDB as the MySQL-compatible option used by its Docker setup.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -50823,6 +52327,46 @@
     ],
     "incoming": []
   },
+  "tech:neuralprophet": {
+    "outgoing": [
+      {
+        "target_id": "tech:pytorch",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "NeuralProphet is built on PyTorch for its neural autoregression components.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "NeuralProphet fits and predicts on pandas DataFrames with ds/y columns.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:prophet",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PyTorch explainable forecasting inspired by Prophet versus Meta Prophet's Stan-backed additive model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:neutralinojs": {
     "outgoing": [
       {
@@ -51221,6 +52765,16 @@
         "relation": "works_with",
         "status": "conditional",
         "conditions": "Sanity client and Studio packages are commonly embedded in Next.js applications for content retrieval and preview.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:segment",
+        "target_id": "tech:nextjs",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "conditions": "Segment browser/edge sources are commonly added to Next.js applications to capture product analytics events client- and server-side.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -52127,6 +53681,16 @@
         ]
       },
       {
+        "source_id": "tech:adyen",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "The Adyen API library runs in Node.js servers using its built-in HTTP client for Adyen APIs.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:apollo-server",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -52154,6 +53718,16 @@
         "target_version_range": null,
         "conditions": "AVA runs on Node.js and discovers test files by convention.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:braintree",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "The Braintree Node SDK runs in Node.js server applications to tokenize-adjacent flows and create transactions.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -52341,6 +53915,16 @@
         ]
       },
       {
+        "source_id": "tech:mailgun",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Mailgun provides the official mailgun.js Node SDK for calling its email APIs from server applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:mediasoup",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -52442,6 +54026,16 @@
         ]
       },
       {
+        "source_id": "tech:paypal",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "The Checkout SDK runs in Node.js server applications that create and capture PayPal orders.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:pi-coding-agent",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -52519,6 +54113,26 @@
         "status": "verified",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:segment",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Segment ships server SDKs such as analytics-node for emitting identify/track calls from Node.js backends.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sendgrid",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "SendGrid provides an official Node.js SDK (@sendgrid/mail) for calling the v3 REST API from server applications.",
+        "evidence_ids": [
+          "ev-002"
         ]
       },
       {
@@ -53898,6 +55512,33 @@
       }
     ]
   },
+  "tech:okteto": {
+    "outgoing": [
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Okteto runs Development Containers in a Kubernetes namespace the CLI can authenticate to (kubeconfig) per official docs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tilt",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alternative live-reload development loop: Okteto syncs code into an in-cluster Development Container, where Tilt instead builds/runs workloads locally against a cluster.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:ollama": {
     "outgoing": [
       {
@@ -55067,6 +56708,29 @@
       }
     ]
   },
+  "tech:opencart": {
+    "outgoing": [
+      {
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "OpenCart is a PHP-based online ecommerce solution installed on a PHP web server.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mysql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "OpenCart stores shop data in MySQL in the standard installation, with MariaDB as the MySQL-compatible option used by its Docker setup.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:opencode": {
     "outgoing": [
       {
@@ -55343,6 +57007,29 @@
         ]
       }
     ]
+  },
+  "tech:openfl": {
+    "outgoing": [
+      {
+        "target_id": "tech:unity",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Unity is a general editor-driven game engine; OpenFL is a Haxe library for 2D display objects and cross-platform builds via Lime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:threejs",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Three.js renders 3D in the browser with JavaScript; OpenFL focuses on 2D Flash-style APIs compiled from Haxe to many targets.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:openframeworks": {
     "outgoing": [
@@ -57564,6 +59251,30 @@
         ]
       },
       {
+        "source_id": "tech:darts",
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Darts TimeSeries objects are built from and convert back to pandas DataFrames.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:gluonts",
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Pandas-shaped series are converted into GluonTS datasets for training and prediction.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:interpret",
         "target_id": "tech:pandas",
         "relation": "works_with",
@@ -57586,6 +59297,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:neuralprophet",
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "NeuralProphet fits and predicts on pandas DataFrames with ds/y columns.",
+        "status": "conditional",
+        "evidence_ids": [
           "ev-002"
         ]
       },
@@ -57650,6 +59373,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:taipy",
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Taipy apps commonly bind pandas-backed data and model outputs to GUI elements and scenarios.",
+        "status": "conditional",
+        "evidence_ids": [
           "ev-002"
         ]
       },
@@ -57907,6 +59642,33 @@
     ],
     "incoming": []
   },
+  "tech:pass": {
+    "outgoing": [
+      {
+        "target_id": "tech:passbolt",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Single-user local GPG file store synced by git, where Passbolt instead provides a server-based team password manager with sharing/audit.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:bitwarden",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "CLI/files-first local store for Unix/scripting workflows, where Bitwarden provides hosted/self-hosted vaults with client apps and sync.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:passbolt": {
     "outgoing": [
       {
@@ -57932,7 +59694,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:pass",
+        "target_id": "tech:passbolt",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Single-user local GPG file store synced by git, where Passbolt instead provides a server-based team password manager with sharing/audit.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:passportjs": {
     "outgoing": [
@@ -58019,6 +59794,29 @@
         ]
       }
     ]
+  },
+  "tech:paypal": {
+    "outgoing": [
+      {
+        "target_id": "tech:stripe-node",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are payment server SDKs; Stripe is API-first cards/subscriptions, PayPal competes on PayPal wallet and branded checkout rails.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "The Checkout SDK runs in Node.js server applications that create and capture PayPal orders.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:peewee": {
     "outgoing": [
@@ -58552,6 +60350,16 @@
         ]
       },
       {
+        "source_id": "tech:haxeflixel",
+        "target_id": "tech:phaser",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Phaser is a JavaScript/TypeScript 2D browser game framework; HaxeFlixel is a Haxe 2D engine targeting native and HTML5 platforms.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:love2d",
         "target_id": "tech:phaser",
         "relation": "alternative_to",
@@ -58789,6 +60597,16 @@
         ]
       },
       {
+        "source_id": "tech:opencart",
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "OpenCart is a PHP-based online ecommerce solution installed on a PHP web server.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:phpcs",
         "target_id": "tech:php",
         "relation": "works_with",
@@ -58820,6 +60638,16 @@
         "target_version_range": null,
         "conditions": "PHPUnit runs PHP test suites and integrates with Composer autoloading.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:prestashop",
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "PrestaShop is a PHP application installed on a PHP web server with a MySQL or MariaDB database.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -59115,6 +60943,52 @@
     ],
     "incoming": []
   },
+  "tech:picovoice": {
+    "outgoing": [
+      {
+        "target_id": "tech:whisper",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "On-device Picovoice speech engines versus Whisper general-purpose ASR models you run yourself.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:deepgram",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "On-device speech SDKs versus Deepgram's hosted transcription API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:pika": {
+    "outgoing": [
+      {
+        "target_id": "tech:runway",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted idea-to-video API platform versus Runway's hosted generative video API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:pinecone": {
     "outgoing": [
       {
@@ -59183,6 +61057,38 @@
         ]
       }
     ]
+  },
+  "tech:pinot": {
+    "outgoing": [
+      {
+        "target_id": "tech:kafka",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Pinot can ingest streaming data from Kafka topics into realtime tables; batch sources are also supported.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:clickhouse",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both serve low-latency OLAP SQL; Pinot emphasises realtime segment ingestion while ClickHouse uses MergeTree parts.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:doris",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both run distributed analytical SQL; Pinot is built around realtime segments while Doris uses an MPP MySQL-protocol engine.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:pip": {
     "outgoing": [
@@ -59313,6 +61219,19 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Fast deterministic local TTS alternative to Bark's generative audio model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:cartesia",
+        "target_id": "tech:piper",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted streaming TTS instead of Piper's offline local synthesis.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
@@ -61444,6 +63363,16 @@
         ]
       },
       {
+        "source_id": "tech:vapor",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Fluent drivers connect Vapor applications to PostgreSQL when the Postgres driver is added; the database itself is separate.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:wikijs",
         "target_id": "tech:postgresql",
         "relation": "works_with",
@@ -61613,6 +63542,20 @@
         ]
       }
     ]
+  },
+  "tech:postmark": {
+    "outgoing": [
+      {
+        "target_id": "tech:resend",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are developer-focused transactional email APIs; Postmark emphasises delivery speed, stream separation, and long message-log retention.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:powershell": {
     "outgoing": [
@@ -61823,6 +63766,29 @@
         "target_version_range": null,
         "conditions": "Meson is a modern generator with built-in dependency handling; Premake focuses on generating IDE projects from Lua.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:prestashop": {
+    "outgoing": [
+      {
+        "target_id": "tech:php",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "PrestaShop is a PHP application installed on a PHP web server with a MySQL or MariaDB database.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:woocommerce",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "WooCommerce runs inside WordPress; PrestaShop is a standalone PHP ecommerce platform with its own back office and module system.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -62698,7 +64664,47 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:darts",
+        "target_id": "tech:prophet",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Broad forecasting library with many model families versus Prophet's single additive ds/y model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:gluonts",
+        "target_id": "tech:prophet",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Probabilistic many-series forecasting library versus Prophet's additive ds/y business forecasting.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:neuralprophet",
+        "target_id": "tech:prophet",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PyTorch explainable forecasting inspired by Prophet versus Meta Prophet's Stan-backed additive model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:prowler": {
     "outgoing": [
@@ -63807,6 +65813,16 @@
         ]
       },
       {
+        "source_id": "resource:agentbench",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "conditions": "The AgentBench evaluation package is Python-based; the official README recommends Python 3.9 for dependency install.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "resource:aider-polyglot-benchmark",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -64443,6 +66459,18 @@
         ]
       },
       {
+        "source_id": "tech:j",
+        "target_id": "tech:python",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Python with NumPy is the mainstream alternative for array processing by generalist teams.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:julia",
         "target_id": "tech:python",
         "relation": "alternative_to",
@@ -64850,6 +66878,18 @@
         ]
       },
       {
+        "source_id": "tech:rexx",
+        "target_id": "tech:python",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Python is the mainstream alternative for new scripting and automation work outside legacy REXX estates.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:rstudio",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -65168,6 +67208,19 @@
         ]
       },
       {
+        "source_id": "tech:darts",
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Darts deep-learning forecasters run on PyTorch when the torch extra is installed.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:detectron2",
         "target_id": "tech:pytorch",
         "relation": "works_with",
@@ -65252,6 +67305,19 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "FLUX checkpoints run as PyTorch models in Diffusers-style pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:gluonts",
+        "target_id": "tech:pytorch",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GluonTS PyTorch estimators train GluonTS forecasting models on PyTorch.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
@@ -65366,6 +67432,19 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "NeMo collections are built on PyTorch and Megatron-core training loops.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:neuralprophet",
+        "target_id": "tech:pytorch",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "NeuralProphet is built on PyTorch for its neural autoregression components.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
@@ -66067,6 +68146,20 @@
         "target_version_range": null,
         "conditions": "Full-text log-search alternative to Loki for teams wanting inverted-index search over object-stored logs.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:quill": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Quill is used inside React via ref/effect wrappers that mount the editor and sync Delta content.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -67305,6 +69398,16 @@
         ]
       },
       {
+        "source_id": "tech:ag-grid",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "AG Grid ships ag-grid-react bindings used for React data grids with column definitions and grid APIs.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:angular",
         "target_id": "tech:react",
         "relation": "alternative_to",
@@ -67419,6 +69522,16 @@
         ]
       },
       {
+        "source_id": "tech:chart-js",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Chart.js is framework-agnostic and commonly wrapped (react-chartjs-2) inside React components.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:chrome-devtools",
         "target_id": "tech:react",
         "relation": "works_with",
@@ -67472,6 +69585,16 @@
         "target_version_range": ">=18",
         "conditions": "Docusaurus pages and themes are React components; MDX files can import React components.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:echarts",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "ECharts is commonly driven imperatively from React refs/effects for dashboard charts updated from query data.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -67573,6 +69696,16 @@
         ]
       },
       {
+        "source_id": "tech:highcharts",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Highcharts runs in React apps imperatively (or via wrappers) as it targets the browser DOM directly.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:hydrogen",
         "target_id": "tech:react",
         "relation": "requires",
@@ -67669,11 +69802,31 @@
         ]
       },
       {
+        "source_id": "tech:leaflet",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Leaflet is commonly wrapped for React (for example via react-leaflet) when maps must follow component state.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:legend-state",
         "target_id": "tech:react",
         "relation": "works_with",
         "status": "conditional",
         "conditions": "React components consume Legend-State observables through its React integration and hooks.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:lexical",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Lexical provides @lexical/react composer/plugins used to build React rich-text editors.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -67803,6 +69956,16 @@
         ]
       },
       {
+        "source_id": "tech:quill",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Quill is used inside React via ref/effect wrappers that mount the editor and sync Delta content.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:qwik",
         "target_id": "tech:react",
         "relation": "alternative_to",
@@ -67840,6 +70003,16 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "React Bootstrap components are consumed inside React applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:react-hook-form",
+        "target_id": "tech:react",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "React Hook Form is a React library: inputs are registered with React components through useForm hooks.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -67965,6 +70138,16 @@
         ]
       },
       {
+        "source_id": "tech:tanstack-form",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Consumed via @tanstack/react-form hooks (useForm, useField) in React applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:tanstack-query",
         "target_id": "tech:react",
         "relation": "works_with",
@@ -67996,6 +70179,26 @@
         "target_version_range": null,
         "conditions": "TanStack Start applications are React applications using the @tanstack/react-start and @tanstack/react-router packages.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tanstack-table",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Consumed via @tanstack/react-table hooks such as useReactTable in React applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tiptap",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Tiptap provides React bindings (@tiptap/react) with hooks for editor state and toolbar rendering.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -68144,6 +70347,29 @@
         "relation": "requires",
         "status": "verified",
         "conditions": "React Bootstrap components are consumed inside React applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:react-hook-form": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "React Hook Form is a React library: inputs are registered with React components through useForm hooks.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Ships bundled TypeScript types for form values, resolvers, and field paths.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -69043,6 +71269,33 @@
     ],
     "incoming": []
   },
+  "tech:relevance-ai": {
+    "outgoing": [
+      {
+        "target_id": "tech:composio",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both connect agents to external tools; Relevance AI is a hosted no-code agent and workforce platform, Composio is an SDK and integration layer for code-built agents.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vapi",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are hosted agent platforms; Relevance AI targets general text/task workforces, Vapi targets realtime voice agents over telephony.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:remix": {
     "outgoing": [
       {
@@ -69336,7 +71589,38 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:mailgun",
+        "target_id": "tech:resend",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are hosted transactional email APIs; Mailgun emphasises inbound routing, validation, and developer primitives alongside sending.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:postmark",
+        "target_id": "tech:resend",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are developer-focused transactional email APIs; Postmark emphasises delivery speed, stream separation, and long message-log retention.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sendgrid",
+        "target_id": "tech:resend",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are hosted transactional email APIs; Resend targets developer-first TypeScript flows, SendGrid targets large-scale transactional plus marketing volume.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:restfox": {
     "outgoing": [
@@ -69486,6 +71770,33 @@
         "target_version_range": null,
         "conditions": "revive parses Go source for the Go toolchain/language version the module targets.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:rexx": {
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Python is the mainstream alternative for new scripting and automation work outside legacy REXX estates.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:awk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Awk covers text-stream processing, while REXX covers broader command execution and general procedural scripts.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -70197,6 +72508,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:artichoke",
+        "target_id": "tech:ruby",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Artichoke executes Ruby programs as an alternative, experimental Ruby implementation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:crystal",
         "target_id": "tech:ruby",
         "relation": "alternative_to",
@@ -70299,6 +72622,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Ruby is a pure object-oriented language influenced by Smalltalk, with text-file source instead of an image.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:truffleruby",
+        "target_id": "tech:ruby",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TruffleRuby executes Ruby programs as an alternative implementation of the Ruby language.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -70631,7 +72966,47 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:hedra",
+        "target_id": "tech:runway",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Single-character talking performance versus Runway general text/image-to-video generation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:minimax",
+        "target_id": "tech:runway",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "MiniMax hosted video/multimodal generation APIs versus Runway's hosted generative video API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pika",
+        "target_id": "tech:runway",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted idea-to-video API platform versus Runway's hosted generative video API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:rush": {
     "outgoing": [
@@ -72262,6 +74637,33 @@
     ],
     "incoming": []
   },
+  "tech:sdcc": {
+    "outgoing": [
+      {
+        "target_id": "tech:c",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "SDCC compiles C source programs for small-device microcontroller targets.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:gcc",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GCC is the alternative compiler for larger processors; SDCC covers 8/16-bit microcontroller families GCC does not target.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:secrets-manager": {
     "outgoing": [
       {
@@ -72301,6 +74703,29 @@
         ]
       }
     ]
+  },
+  "tech:segment": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Segment ships server SDKs such as analytics-node for emitting identify/track calls from Node.js backends.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "conditions": "Segment browser/edge sources are commonly added to Next.js applications to capture product analytics events client- and server-side.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:segment-anything": {
     "outgoing": [
@@ -72807,6 +75232,29 @@
       }
     ]
   },
+  "tech:sendgrid": {
+    "outgoing": [
+      {
+        "target_id": "tech:resend",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are hosted transactional email APIs; Resend targets developer-first TypeScript flows, SendGrid targets large-scale transactional plus marketing volume.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "SendGrid provides an official Node.js SDK (@sendgrid/mail) for calling the v3 REST API from server applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:sentry": {
     "outgoing": [
       {
@@ -72893,6 +75341,33 @@
         ]
       }
     ]
+  },
+  "tech:seq": {
+    "outgoing": [
+      {
+        "target_id": "tech:graylog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Self-hosted log-server alternative to Graylog for teams preferring Seq's structured-event store/SeqQL and single-server deployment over Graylog+OpenSearch.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:loki",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Structured-log alternative to Grafana Loki for teams wanting full-event search/pivots and built-in alerting rather than Loki's label-indexed model.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:sequel-ace": {
     "outgoing": [
@@ -74236,7 +76711,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:stunnel",
+        "target_id": "tech:socat",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Purpose-built TLS tunnel config (stunnel.conf services) instead of ad-hoc socat OPENSSL relays, for persistent client/server TLS wrapping.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:socket": {
     "outgoing": [
@@ -74963,6 +77451,16 @@
         ]
       },
       {
+        "source_id": "tech:stoplight",
+        "target_id": "tech:spectral",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Stoplight also maintains the open-source Spectral linter; Platform style guides bring similar validation into the hosted design workflow.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:typespec",
         "target_id": "tech:spectral",
         "relation": "works_with",
@@ -75068,6 +77566,22 @@
         "target_id": "tech:python",
         "relation": "works_with",
         "conditions": "Sphinx runs on Python and its autodoc extension imports Python packages directly to generate API reference pages.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:spice": {
+    "outgoing": [
+      {
+        "target_id": "tech:verilog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both simulate circuits, but SPICE is analogue continuous-time analysis while Verilog is digital event-driven simulation.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -76135,6 +78649,35 @@
     ],
     "incoming": []
   },
+  "tech:stable-audio": {
+    "outgoing": [
+      {
+        "target_id": "tech:audiocraft",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted text-to-audio music service versus self-hosted AudioCraft generative audio pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:bark",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Music/loop/sample generation versus Bark's local generative spoken-audio model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:stable-diffusion": {
     "outgoing": [
       {
@@ -76263,6 +78806,33 @@
         "target_version_range": null,
         "conditions": "Cargo is Rust's analogous all-in-one build tool managing toolchain selection, dependencies, and builds.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:stackblitz": {
+    "outgoing": [
+      {
+        "target_id": "tech:codesandbox",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are browser cloud IDE and sandbox platforms; StackBlitz runs projects in-browser via WebContainers, CodeSandbox centres hosted cloud environments and previews.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:codespaces",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide ready-to-run development environments; StackBlitz runs in the browser tab, GitHub Codespaces runs GitHub-hosted VS Code workspaces on remote machines.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -76423,6 +78993,16 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Both run distributed analytical SQL; Doris and StarRocks differ in storage, indexing, and ecosystem despite similar workloads.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:druid",
+        "target_id": "tech:starrocks",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both run distributed analytical SQL; Druid is time-series segment oriented while StarRocks uses an MPP columnar engine.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -76650,6 +79230,29 @@
     ],
     "incoming": []
   },
+  "tech:stoplight": {
+    "outgoing": [
+      {
+        "target_id": "tech:spectral",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Stoplight also maintains the open-source Spectral linter; Platform style guides bring similar validation into the hosted design workflow.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "resource:openapi-specification",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Stoplight Platform designs and documents APIs using OpenAPI descriptions and JSON Schema.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:storm": {
     "outgoing": [
       {
@@ -76855,6 +79458,19 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:taipy",
+        "target_id": "tech:streamlit",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Full Python web-app framework with scenarios versus Streamlit's lightweight dashboard apps.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
       }
     ]
   },
@@ -76919,6 +79535,36 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:adyen",
+        "target_id": "tech:stripe-node",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are global payment platforms with Node SDKs; Adyen targets enterprise/global acquiring and unified commerce, Stripe targets API-first SaaS billing.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:braintree",
+        "target_id": "tech:stripe-node",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both process online payments from Node; Braintree is strongest when PayPal/Venmo/Apple Pay wallet acceptance is required through Drop-in.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:paypal",
+        "target_id": "tech:stripe-node",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both are payment server SDKs; Stripe is API-first cards/subscriptions, PayPal competes on PayPal wallet and branded checkout rails.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:shopify",
         "target_id": "tech:stripe-node",
         "relation": "alternative_to",
@@ -76949,6 +79595,33 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Kernel IPsec VPN alternative to OpenVPN/TLS remote-access stacks when peers/networks are IPsec-native and IKEv2 client support fits.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:stunnel": {
+    "outgoing": [
+      {
+        "target_id": "tech:socat",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Purpose-built TLS tunnel config (stunnel.conf services) instead of ad-hoc socat OPENSSL relays, for persistent client/server TLS wrapping.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:haproxy",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Minimal TLS termination wrapper for a single plain TCP service, where HAProxy instead provides full proxying, routing, and load balancing.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -77079,6 +79752,35 @@
         ]
       }
     ]
+  },
+  "tech:suno": {
+    "outgoing": [
+      {
+        "target_id": "tech:audiocraft",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted full-song generation versus self-hosted AudioCraft generative audio pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:bark",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted music generation versus Bark, Suno's separate local generative spoken-audio model.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:supabase": {
     "outgoing": [
@@ -77696,6 +80398,26 @@
         ]
       },
       {
+        "source_id": "tech:hummingbird",
+        "target_id": "tech:swift",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Hummingbird applications are written in Swift and built with SwiftPM on a SwiftNIO-based server.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:kitura",
+        "target_id": "tech:swift",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Kitura applications are written in Swift and built as Swift packages for macOS or Linux servers.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:llvm",
         "target_id": "tech:swift",
         "relation": "works_with",
@@ -77761,6 +80483,16 @@
         "relation": "works_with",
         "conditions": "SwiftUI views, app lifecycle, and state are written in Swift.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:vapor",
+        "target_id": "tech:swift",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Vapor applications are written in Swift and built with the Swift toolchain and SwiftPM.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -78113,6 +80845,33 @@
       }
     ]
   },
+  "tech:systemc": {
+    "outgoing": [
+      {
+        "target_id": "tech:cpp",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "SystemC is a C++ class library; models are C++ code compiled with the SystemC headers and kernel.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:verilog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Verilog models RTL directly, while SystemC models systems in C++ before RTL implementation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:tabby": {
     "outgoing": [
       {
@@ -78134,7 +80893,19 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:hyper",
+        "target_id": "tech:tabby",
+        "relation": "alternative_to",
+        "conditions": "Both are extensible Electron-based cross-platform terminals; Tabby emphasises SSH and serial profiles, Hyper emphasises JavaScript plugins and themes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:tableplus": {
     "outgoing": [
@@ -78441,6 +81212,34 @@
       }
     ]
   },
+  "tech:taipy": {
+    "outgoing": [
+      {
+        "target_id": "tech:streamlit",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Full Python web-app framework with scenarios versus Streamlit's lightweight dashboard apps.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pandas",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Taipy apps commonly bind pandas-backed data and model outputs to GUI elements and scenarios.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:tamagui": {
     "outgoing": [
       {
@@ -78457,6 +81256,29 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Tamagui is cross-platform web/native; MUI Material UI targets web React only.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:tanstack-form": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Consumed via @tanstack/react-form hooks (useForm, useField) in React applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Forms submit through mutations whose server state TanStack Query caches and invalidates after TanStack Form onSubmit.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -78502,6 +81324,26 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:ag-grid",
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TanStack Query can fetch/paginate row data that AG Grid renders with client- or server-side row models.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:echarts",
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TanStack Query supplies cached async data that ECharts instances render and update reactively in dashboards.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:react",
         "target_id": "tech:tanstack-query",
         "relation": "works_with",
@@ -78514,6 +81356,16 @@
         ]
       },
       {
+        "source_id": "tech:tanstack-form",
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Forms submit through mutations whose server state TanStack Query caches and invalidates after TanStack Form onSubmit.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:tanstack-router",
         "target_id": "tech:tanstack-query",
         "relation": "integrates_with",
@@ -78521,6 +81373,16 @@
         "target_version_range": ">=5.0",
         "conditions": "Route loaders prefetch TanStack Query caches cleanly for instant navigation.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tanstack-table",
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TanStack Query fetches server data paged/filtered for tables whose state TanStack Table manages client-side.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -78656,6 +81518,29 @@
         "target_version_range": null,
         "conditions": "Next.js is the mainstream React full-stack alternative with a larger ecosystem and hosting ecosystem.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:tanstack-table": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Consumed via @tanstack/react-table hooks such as useReactTable in React applications.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "TanStack Query fetches server data paged/filtered for tables whose state TanStack Table manages client-side.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -79805,6 +82690,18 @@
         ]
       },
       {
+        "source_id": "tech:terraformer",
+        "target_id": "tech:terraform",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Terraformer uses Terraform providers' refresh/read to generate tf/json and tfstate files that Terraform then plans/applies.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:terragrunt",
         "target_id": "tech:terraform",
         "relation": "works_with",
@@ -79866,6 +82763,33 @@
       }
     ]
   },
+  "tech:terraformer": {
+    "outgoing": [
+      {
+        "target_id": "tech:terraform",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Terraformer uses Terraform providers' refresh/read to generate tf/json and tfstate files that Terraform then plans/applies.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:terragrunt",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bootstrap alternative at adoption time: terraformer generates initial Terraform code/state from existing infra, which orchestration layers like Terragrunt then manage.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:terragrunt": {
     "outgoing": [
       {
@@ -79899,6 +82823,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Alternative Terraform-orchestration approach to Terragrunt for teams preferring Atmos YAML stacks/components over Terragrunt HCL inheritance.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:terraformer",
+        "target_id": "tech:terragrunt",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bootstrap alternative at adoption time: terraformer generates initial Terraform code/state from existing infra, which orchestration layers like Terragrunt then manage.",
         "status": "verified",
         "evidence_ids": [
           "ev-002"
@@ -80279,6 +83215,26 @@
         ]
       },
       {
+        "source_id": "tech:heaps",
+        "target_id": "tech:threejs",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Three.js is a JavaScript/WebGL 3D library for the browser; Heaps is a Haxe OpenGL engine targeting desktop, web, and other platforms.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:openfl",
+        "target_id": "tech:threejs",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Three.js renders 3D in the browser with JavaScript; OpenFL focuses on 2D Flash-style APIs compiled from Haxe to many targets.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:openframeworks",
         "target_id": "tech:threejs",
         "relation": "alternative_to",
@@ -80556,7 +83512,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:garden",
+        "target_id": "tech:tilt",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alternative Kubernetes dev-loop automation: Garden declares Build/Deploy/Test kinds with caching and CI/preview parity, where Tilt focuses on local live-reload against a cluster.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:okteto",
+        "target_id": "tech:tilt",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alternative live-reload development loop: Okteto syncs code into an in-cluster Development Container, where Tilt instead builds/runs workloads locally against a cluster.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:timescaledb": {
     "outgoing": [
@@ -80592,6 +83573,29 @@
       }
     ]
   },
+  "tech:tiptap": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Tiptap provides React bindings (@tiptap/react) with hooks for editor state and toolbar rendering.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Tiptap ships Vue 3 bindings for building Vue rich-text editors with the same extension system.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:titanium": {
     "outgoing": [
       {
@@ -80608,6 +83612,22 @@
         "relation": "alternative_to",
         "status": "conditional",
         "conditions": "Flutter targets mobile from Dart with its own rendering; archived Titanium targeted native APIs from JavaScript.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:tlaplus": {
+    "outgoing": [
+      {
+        "target_id": "tech:dafny",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dafny verifies program code deductively, while TLA+ model-checks abstract system designs before code exists.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -81773,6 +84793,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:apache-phoenix",
+        "target_id": "tech:trino",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Both expose SQL over distributed stores; Trino federates many sources while Phoenix is specific to HBase.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:presto",
         "target_id": "tech:trino",
         "relation": "alternative_to",
@@ -82298,6 +85328,44 @@
         ]
       }
     ]
+  },
+  "tech:truffleruby": {
+    "outgoing": [
+      {
+        "target_id": "tech:ruby",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TruffleRuby executes Ruby programs as an alternative implementation of the Ruby language.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:jruby",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "JRuby is the JVM-based alternative Ruby implementation; TruffleRuby targets GraalVM native compilation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:graalvm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "TruffleRuby is built on the GraalVM Truffle framework and distributed with GraalVM releases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:tsed": {
     "outgoing": [
@@ -83181,6 +86249,16 @@
         ]
       },
       {
+        "source_id": "tech:mapbox",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Mapbox GL JS ships TypeScript definitions used in typed frontend map code.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:moon",
         "target_id": "tech:typescript",
         "relation": "works_with",
@@ -83336,6 +86414,16 @@
         "target_version_range": null,
         "conditions": "TypeScript is the mainstream statically typed alternative that compiles to JavaScript without a Haskell-style type system.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:react-hook-form",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "status": "verified",
+        "conditions": "Ships bundled TypeScript types for form values, resolvers, and field paths.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -84051,6 +87139,16 @@
         ]
       },
       {
+        "source_id": "tech:openfl",
+        "target_id": "tech:unity",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Unity is a general editor-driven game engine; OpenFL is a Haxe library for 2D display objects and cross-platform builds via Lime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:rpgmaker",
         "target_id": "tech:unity",
         "relation": "alternative_to",
@@ -84735,6 +87833,16 @@
         ]
       },
       {
+        "source_id": "tech:hummingbird",
+        "target_id": "tech:valkey",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "The Hummingbird ecosystem documents adding Valkey/Redis support to a server with valkey-swift when caching is needed.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:memcached",
         "target_id": "tech:valkey",
         "relation": "alternative_to",
@@ -84793,6 +87901,42 @@
         "target_version_range": null,
         "conditions": "Both power realtime voice agents; Vapi is a hosted platform, LiveKit is media infrastructure plus the Agents framework you operate.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:relevance-ai",
+        "target_id": "tech:vapi",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are hosted agent platforms; Relevance AI targets general text/task workforces, Vapi targets realtime voice agents over telephony.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:vapor": {
+    "outgoing": [
+      {
+        "target_id": "tech:swift",
+        "relation": "requires",
+        "status": "verified",
+        "conditions": "Vapor applications are written in Swift and built with the Swift toolchain and SwiftPM.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Fluent drivers connect Vapor applications to PostgreSQL when the Postgres driver is added; the database itself is separate.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -85222,6 +88366,33 @@
     ],
     "incoming": []
   },
+  "tech:verilator": {
+    "outgoing": [
+      {
+        "target_id": "tech:verilog",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Verilator compiles Verilog and SystemVerilog designs into executable C++ simulation models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:cpp",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Generated simulation models and C++ testbenches are compiled with a C++ compiler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:verilog": {
     "outgoing": [
       {
@@ -85248,6 +88419,42 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:spice",
+        "target_id": "tech:verilog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both simulate circuits, but SPICE is analogue continuous-time analysis while Verilog is digital event-driven simulation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:systemc",
+        "target_id": "tech:verilog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Verilog models RTL directly, while SystemC models systems in C++ before RTL implementation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:verilator",
+        "target_id": "tech:verilog",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Verilator compiles Verilog and SystemVerilog designs into executable C++ simulation models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:vhdl",
         "target_id": "tech:verilog",
@@ -85610,6 +88817,26 @@
         "target_version_range": null,
         "conditions": "Vite handles full frontend apps and HMR; esbuild excels at fast single-file server, CLI, and library bundles.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:leaflet",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Vite serves Leaflet CSS/assets in frontend apps; tile layers still load from the chosen provider at runtime.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mapbox",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Mapbox GL JS is commonly bundled by Vite frontend applications with CSS and worker handling configured.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -87173,6 +90400,16 @@
         ]
       },
       {
+        "source_id": "tech:chart-js",
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Chart.js works with Vue apps directly or through community wrapper components.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:element-plus",
         "target_id": "tech:vue",
         "relation": "requires",
@@ -87292,6 +90529,16 @@
         "target_version_range": null,
         "conditions": "Both are component frameworks with single-file components; Svelte compiles to vanilla JS, Vue ships a reactive runtime and virtual DOM.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tiptap",
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Tiptap ships Vue 3 bindings for building Vue rich-text editors with the same extension system.",
         "evidence_ids": [
           "ev-002"
         ]
@@ -88302,6 +91549,17 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:hyper",
+        "target_id": "tech:wezterm",
+        "relation": "alternative_to",
+        "conditions": "Both are modern cross-platform terminals; Hyper is configured and extended in JavaScript, WezTerm is a Lua-configured emulator and multiplexer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:kitty",
         "target_id": "tech:wezterm",
         "relation": "alternative_to",
@@ -88432,6 +91690,19 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:assemblyai",
+        "target_id": "tech:whisper",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Managed hosted transcription instead of self-running Whisper models.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:audiocraft",
         "target_id": "tech:whisper",
         "relation": "alternative_to",
@@ -88464,6 +91735,19 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Low-latency on-device ASR alternative to Whisper's chunk-based transcription.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:picovoice",
+        "target_id": "tech:whisper",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "On-device Picovoice speech engines versus Whisper general-purpose ASR models you run yourself.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
@@ -88997,7 +92281,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:prestashop",
+        "target_id": "tech:woocommerce",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "WooCommerce runs inside WordPress; PrestaShop is a standalone PHP ecommerce platform with its own back office and module system.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:woodpecker-ci": {
     "outgoing": [
@@ -89805,6 +93100,22 @@
     ],
     "incoming": []
   },
+  "tech:z3": {
+    "outgoing": [
+      {
+        "target_id": "tech:dafny",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dafny uses an SMT solver backend based on Z3 to discharge verification conditions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:zed": {
     "outgoing": [
       {
@@ -90016,7 +93327,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:kedro",
+        "target_id": "tech:zenml",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Kedro's project/pipeline/catalog structure versus ZenML's portable @step/@pipeline stacks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:zenrows": {
     "outgoing": [

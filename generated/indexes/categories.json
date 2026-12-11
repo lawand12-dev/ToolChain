@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-11T18:53:43.000Z",
+  "generated_at": "2026-12-11T19:02:58.000Z",
   "taxonomy_version": "2.2.0",
-  "total_verified_edges": 3729,
+  "total_verified_edges": 3867,
   "categories": [
     {
       "slug": "foundations",
       "label": "Foundations",
       "description": "Programming languages, execution runtimes, compilers, package managers, build systems, and monorepo task runners.",
-      "count": 207,
+      "count": 219,
       "subcategories": [
         {
           "slug": "languages",
           "label": "Programming Languages",
-          "count": 65,
+          "count": 67,
           "resource_ids": [
             "tech:ada",
             "tech:agda",
@@ -43,6 +43,7 @@
             "tech:hack",
             "tech:haskell",
             "tech:idris",
+            "tech:j",
             "tech:java",
             "tech:julia",
             "tech:kotlin",
@@ -65,6 +66,7 @@
             "tech:racket",
             "tech:raku",
             "tech:rescript",
+            "tech:rexx",
             "tech:ruby",
             "tech:rust",
             "tech:scala",
@@ -84,8 +86,9 @@
         {
           "slug": "runtimes",
           "label": "Execution Runtimes",
-          "count": 26,
+          "count": 28,
           "resource_ids": [
+            "tech:artichoke",
             "tech:bun",
             "tech:chakracore",
             "tech:corretto",
@@ -108,6 +111,7 @@
             "tech:spidermonkey",
             "tech:spin",
             "tech:temurin",
+            "tech:truffleruby",
             "tech:v8",
             "tech:wasmedge",
             "tech:wasmer",
@@ -117,7 +121,7 @@
         {
           "slug": "compilers-toolchains",
           "label": "Compilers & Toolchains",
-          "count": 14,
+          "count": 15,
           "resource_ids": [
             "tech:arm-gnu",
             "tech:babel",
@@ -130,6 +134,7 @@
             "tech:llvm",
             "tech:msvc",
             "tech:oxc",
+            "tech:sdcc",
             "tech:swc",
             "tech:tcc",
             "tech:wasm-bindgen"
@@ -266,10 +271,17 @@
         {
           "slug": "formal-verification",
           "label": "Formal Verification & Proof Languages",
-          "count": 2,
+          "count": 9,
           "resource_ids": [
+            "tech:coq",
             "tech:dafny",
-            "tech:lean"
+            "tech:isabelle",
+            "tech:lean",
+            "tech:spice",
+            "tech:systemc",
+            "tech:tlaplus",
+            "tech:verilator",
+            "tech:z3"
           ]
         }
       ]
@@ -278,25 +290,31 @@
       "slug": "application-engineering",
       "label": "Application Engineering",
       "description": "Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API protocols, and auth.",
-      "count": 360,
+      "count": 388,
       "subcategories": [
         {
           "slug": "frontend-frameworks",
           "label": "Frontend Frameworks",
-          "count": 28,
+          "count": 37,
           "resource_ids": [
+            "tech:ag-grid",
             "tech:alpinejs",
             "tech:angular",
             "tech:angularjs",
             "tech:backbone",
             "tech:canjs",
+            "tech:chart-js",
             "tech:cyclejs",
             "tech:dojo",
+            "tech:echarts",
             "tech:emberjs",
             "tech:extjs",
+            "tech:highcharts",
             "tech:hyperapp",
             "tech:inferno",
             "tech:knockout",
+            "tech:leaflet",
+            "tech:lexical",
             "tech:lit",
             "tech:marionette",
             "tech:marko",
@@ -305,13 +323,16 @@
             "tech:polymer",
             "tech:preact",
             "tech:quasar",
+            "tech:quill",
             "tech:qwik",
             "tech:ractive",
             "tech:react",
+            "tech:react-hook-form",
             "tech:riot",
             "tech:solidjs",
             "tech:stencil",
             "tech:svelte",
+            "tech:tiptap",
             "tech:vue"
           ]
         },
@@ -369,7 +390,7 @@
         {
           "slug": "state-data-fetching",
           "label": "State & Data Fetching",
-          "count": 22,
+          "count": 24,
           "resource_ids": [
             "tech:akita",
             "tech:effect",
@@ -387,8 +408,10 @@
             "tech:redux",
             "tech:redux-toolkit",
             "tech:rxjs",
+            "tech:tanstack-form",
             "tech:tanstack-query",
             "tech:tanstack-router",
+            "tech:tanstack-table",
             "tech:valtio",
             "tech:vuex",
             "tech:xstate",
@@ -398,7 +421,7 @@
         {
           "slug": "backend-frameworks",
           "label": "Backend Frameworks",
-          "count": 49,
+          "count": 52,
           "resource_ids": [
             "tech:actix-web",
             "tech:adonisjs",
@@ -423,6 +446,8 @@
             "tech:goa",
             "tech:hapi",
             "tech:hono",
+            "tech:hummingbird",
+            "tech:kitura",
             "tech:koa",
             "tech:loco",
             "tech:loopback",
@@ -446,6 +471,7 @@
             "tech:tide",
             "tech:tornado",
             "tech:tsed",
+            "tech:vapor",
             "tech:warp-rs",
             "tech:web2py",
             "tech:yesod"
@@ -539,7 +565,7 @@
         {
           "slug": "api-protocols",
           "label": "API Protocols & Realtime",
-          "count": 33,
+          "count": 39,
           "resource_ids": [
             "tech:apollo-server",
             "tech:arktype",
@@ -553,19 +579,25 @@
             "tech:grpc-gateway",
             "tech:hasura",
             "tech:jsonrpc",
+            "tech:mailgun",
+            "tech:mapbox",
             "tech:mqtt",
             "tech:odata",
             "tech:openapi-generator",
             "tech:pact",
             "tech:postgraphile",
+            "tech:postmark",
             "tech:pydantic",
             "tech:raml",
             "tech:redocly",
             "tech:resend",
             "tech:schemathesis",
+            "tech:segment",
+            "tech:sendgrid",
             "tech:soap",
             "tech:socket-io",
             "tech:spectral",
+            "tech:stoplight",
             "tech:stripe-node",
             "tech:swagger",
             "tech:thrift",
@@ -645,7 +677,7 @@
         {
           "slug": "game-development",
           "label": "Game Development",
-          "count": 35,
+          "count": 38,
           "resource_ids": [
             "tech:aframe",
             "tech:allegro",
@@ -660,11 +692,14 @@
             "tech:excalibur",
             "tech:flame",
             "tech:gbstudio",
+            "tech:haxeflixel",
+            "tech:heaps",
             "tech:kaboom",
             "tech:kivy",
             "tech:love2d",
             "tech:melonjs",
             "tech:monogame",
+            "tech:openfl",
             "tech:openframeworks",
             "tech:panda3d",
             "tech:phaser",
@@ -722,10 +757,15 @@
         {
           "slug": "commerce-platforms",
           "label": "Commerce Platforms",
-          "count": 5,
+          "count": 10,
           "resource_ids": [
             "tech:adobe-commerce",
+            "tech:adyen",
+            "tech:braintree",
             "tech:medusa",
+            "tech:opencart",
+            "tech:paypal",
+            "tech:prestashop",
             "tech:saleor",
             "tech:shopify",
             "tech:woocommerce"
@@ -737,7 +777,7 @@
       "slug": "data-systems",
       "label": "Data Systems",
       "description": "Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, and messaging pipelines.",
-      "count": 209,
+      "count": 212,
       "subcategories": [
         {
           "slug": "relational-databases",
@@ -781,10 +821,11 @@
         {
           "slug": "nosql-databases",
           "label": "NoSQL & Analytical Databases",
-          "count": 33,
+          "count": 36,
           "resource_ids": [
             "tech:accumulo",
             "tech:aerospike",
+            "tech:apache-phoenix",
             "tech:bigquery",
             "tech:cassandra",
             "tech:clickhouse",
@@ -795,6 +836,7 @@
             "tech:datomic",
             "tech:documentdb",
             "tech:doris",
+            "tech:druid",
             "tech:duckdb",
             "tech:dynamodb",
             "tech:firebase",
@@ -806,6 +848,7 @@
             "tech:lmdb",
             "tech:mongodb",
             "tech:orientdb",
+            "tech:pinot",
             "tech:questdb",
             "tech:ravendb",
             "tech:realm",
@@ -1024,7 +1067,7 @@
       "slug": "ai-ml",
       "label": "AI & Machine Learning",
       "description": "Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval, fine-tuning, and evals.",
-      "count": 233,
+      "count": 246,
       "subcategories": [
         {
           "slug": "model-providers",
@@ -1140,15 +1183,17 @@
         {
           "slug": "ai-sdks-frameworks",
           "label": "AI SDKs & ML Frameworks",
-          "count": 38,
+          "count": 41,
           "resource_ids": [
             "tech:autogluon",
             "tech:candle",
             "tech:catboost",
+            "tech:darts",
             "tech:dspy",
             "tech:fairlearn",
             "tech:flaml",
             "tech:flash-attention",
+            "tech:gluonts",
             "tech:gradio",
             "tech:interpret",
             "tech:jax",
@@ -1160,6 +1205,7 @@
             "tech:mamba",
             "tech:mlx",
             "tech:mxnet",
+            "tech:neuralprophet",
             "tech:nltk",
             "tech:numpy",
             "tech:onnx",
@@ -1275,10 +1321,12 @@
         {
           "slug": "speech-audio-ai",
           "label": "Speech & Audio AI",
-          "count": 19,
+          "count": 22,
           "resource_ids": [
+            "tech:assemblyai",
             "tech:audiocraft",
             "tech:bark",
+            "tech:cartesia",
             "tech:coqui-tts",
             "tech:deepgram",
             "tech:elevenlabs",
@@ -1289,6 +1337,7 @@
             "tech:librosa",
             "tech:moonshine",
             "tech:parler-tts",
+            "tech:picovoice",
             "tech:piper",
             "tech:sherpa-onnx",
             "tech:speechbrain",
@@ -1301,7 +1350,7 @@
         {
           "slug": "mlops-deployment",
           "label": "MLOps & Model Deployment",
-          "count": 20,
+          "count": 22,
           "resource_ids": [
             "tech:anyscale",
             "tech:bentoml",
@@ -1311,6 +1360,7 @@
             "tech:evidently",
             "tech:feast",
             "tech:flyte",
+            "tech:kedro",
             "tech:kserve",
             "tech:kubeflow",
             "tech:mlrun",
@@ -1319,6 +1369,7 @@
             "tech:petals",
             "tech:ray",
             "tech:seldon",
+            "tech:taipy",
             "tech:tfx",
             "tech:triton",
             "tech:whylogs",
@@ -1328,11 +1379,16 @@
         {
           "slug": "multimodal-generation",
           "label": "Multimodal & Generative Media",
-          "count": 4,
+          "count": 9,
           "resource_ids": [
+            "tech:hedra",
             "tech:heygen",
             "tech:luma",
+            "tech:minimax",
+            "tech:pika",
             "tech:runway",
+            "tech:stable-audio",
+            "tech:suno",
             "tech:synthesia"
           ]
         }
@@ -1342,12 +1398,12 @@
       "slug": "agent-ecosystem",
       "label": "AI Agent Ecosystem",
       "description": "MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and execution sandboxes.",
-      "count": 181,
+      "count": 185,
       "subcategories": [
         {
           "slug": "mcp-servers",
           "label": "MCP Servers",
-          "count": 52,
+          "count": 53,
           "resource_ids": [
             "mcp:airtable-mcp",
             "mcp:asana-mcp",
@@ -1386,6 +1442,7 @@
             "mcp:notion",
             "mcp:oracle-mcp",
             "mcp:oraios-serena",
+            "mcp:paypal-mcp",
             "mcp:postgres-mcp",
             "mcp:puppeteer",
             "mcp:salesforce-mcp",
@@ -1449,7 +1506,7 @@
         {
           "slug": "agent-frameworks",
           "label": "Agent Frameworks",
-          "count": 45,
+          "count": 46,
           "resource_ids": [
             "tech:ag2",
             "tech:agno",
@@ -1490,6 +1547,7 @@
             "tech:pipecat",
             "tech:praisonai",
             "tech:pydantic-ai",
+            "tech:relevance-ai",
             "tech:rig",
             "tech:spring-ai",
             "tech:strands-agents",
@@ -1521,7 +1579,7 @@
         {
           "slug": "agent-sandboxes-evals",
           "label": "Agent Sandboxes & Evals",
-          "count": 24,
+          "count": 25,
           "resource_ids": [
             "resource:osworld",
             "tech:agentops",
@@ -1545,6 +1603,7 @@
             "tech:replit",
             "tech:runloop",
             "tech:sandpack",
+            "tech:stackblitz",
             "tech:swe-agent",
             "tech:vercel-sandbox"
           ]
@@ -1552,7 +1611,7 @@
         {
           "slug": "agent-browsers",
           "label": "Agent Browsers & Browser Infrastructure",
-          "count": 16,
+          "count": 17,
           "resource_ids": [
             "tech:anchor-browser",
             "tech:apify",
@@ -1561,6 +1620,7 @@
             "tech:browserbase",
             "tech:browserless",
             "tech:hyperbrowser",
+            "tech:multion",
             "tech:nodriver",
             "tech:scrapfly",
             "tech:scrapingbee",
@@ -1587,7 +1647,7 @@
       "slug": "infrastructure-ops",
       "label": "Infrastructure & Operations",
       "description": "Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secret management.",
-      "count": 196,
+      "count": 202,
       "subcategories": [
         {
           "slug": "cloud-hosting",
@@ -1638,7 +1698,7 @@
         {
           "slug": "containers-orchestration",
           "label": "Containers & Orchestration",
-          "count": 29,
+          "count": 31,
           "resource_ids": [
             "tech:apptainer",
             "tech:buildah",
@@ -1647,6 +1707,7 @@
             "tech:containerd",
             "tech:crio",
             "tech:docker",
+            "tech:garden",
             "tech:headlamp",
             "tech:helm",
             "tech:k3d",
@@ -1661,6 +1722,7 @@
             "tech:minikube",
             "tech:nerdctl",
             "tech:nomad",
+            "tech:okteto",
             "tech:openebs",
             "tech:openshift",
             "tech:orbstack",
@@ -1674,7 +1736,7 @@
         {
           "slug": "iac-provisioning",
           "label": "IaC & GitOps Provisioning",
-          "count": 23,
+          "count": 24,
           "resource_ids": [
             "tech:ansible",
             "tech:argo-cd",
@@ -1697,6 +1759,7 @@
             "tech:spacelift",
             "tech:sst",
             "tech:terraform",
+            "tech:terraformer",
             "tech:terragrunt",
             "tech:terramate"
           ]
@@ -1737,7 +1800,7 @@
         {
           "slug": "observability-telemetry",
           "label": "Observability & Telemetry",
-          "count": 37,
+          "count": 38,
           "resource_ids": [
             "tech:alertmanager",
             "tech:amplitude",
@@ -1768,6 +1831,7 @@
             "tech:prometheus",
             "tech:quickwit",
             "tech:sentry",
+            "tech:seq",
             "tech:siglens",
             "tech:signoz",
             "tech:tempo",
@@ -1781,7 +1845,7 @@
         {
           "slug": "networking-edge",
           "label": "Networking, Proxies & Edge",
-          "count": 24,
+          "count": 25,
           "resource_ids": [
             "tech:apisix",
             "tech:caddy",
@@ -1802,6 +1866,7 @@
             "tech:socat",
             "tech:squid",
             "tech:strongswan",
+            "tech:stunnel",
             "tech:tailscale",
             "tech:traefik",
             "tech:varnish",
@@ -1812,7 +1877,7 @@
         {
           "slug": "secrets-config",
           "label": "Secrets & Feature Flags",
-          "count": 18,
+          "count": 19,
           "resource_ids": [
             "tech:1password",
             "tech:aws-kms",
@@ -1829,6 +1894,7 @@
             "tech:launchdarkly",
             "tech:openbao",
             "tech:openfeature",
+            "tech:pass",
             "tech:passbolt",
             "tech:secrets-manager",
             "tech:sops"
@@ -2078,7 +2144,7 @@
       "slug": "developer-tools",
       "label": "Developer Tools",
       "description": "IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API dev clients.",
-      "count": 161,
+      "count": 163,
       "subcategories": [
         {
           "slug": "ides-editors",
@@ -2119,7 +2185,7 @@
         {
           "slug": "terminal-shells",
           "label": "Terminals & CLI Utilities",
-          "count": 29,
+          "count": 30,
           "resource_ids": [
             "tech:alacritty",
             "tech:atuin",
@@ -2131,6 +2197,7 @@
             "tech:foot",
             "tech:fzf",
             "tech:ghostty",
+            "tech:hyper",
             "tech:jq",
             "tech:kitty",
             "tech:nushell",
@@ -2155,7 +2222,7 @@
         {
           "slug": "git-code-review",
           "label": "Git & Code Review",
-          "count": 20,
+          "count": 21,
           "resource_ids": [
             "tech:forgit",
             "tech:gh-cli",
@@ -2169,6 +2236,7 @@
             "tech:jujutsu",
             "tech:lazygit",
             "tech:magit",
+            "tech:meld",
             "tech:mercurial",
             "tech:onefetch",
             "tech:perforce",
@@ -2296,7 +2364,7 @@
       "slug": "engineering-resources",
       "label": "Engineering Resources",
       "description": "Starter templates, reference applications, open standards, benchmarks, and authoritative references.",
-      "count": 93,
+      "count": 95,
       "subcategories": [
         {
           "slug": "starter-templates",
@@ -2361,8 +2429,9 @@
         {
           "slug": "curated-datasets-benchmarks",
           "label": "Benchmarks & Datasets",
-          "count": 34,
+          "count": 35,
           "resource_ids": [
+            "resource:agentbench",
             "resource:aider-polyglot-benchmark",
             "resource:apps-benchmark",
             "resource:arc-agi",
@@ -2402,8 +2471,9 @@
         {
           "slug": "learning-references",
           "label": "Authoritative References",
-          "count": 20,
+          "count": 21,
           "resource_ids": [
+            "resource:codewars",
             "resource:cs50",
             "resource:exercism",
             "resource:free-programming-books",

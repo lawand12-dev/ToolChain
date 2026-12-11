@@ -64,6 +64,7 @@ Starter templates, reference applications, open standards, benchmarks, and autho
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [AgentBench](./curated-datasets-benchmarks/agentbench.md) | `resource:agentbench` | `engineering_resource` | `unknown` | `Apache-2.0` | active (partially_verified) | Multi-environment benchmark evaluating LLMs as agents across eight interactive environments including operating systems, databases, games, and web tasks. |
 | [Aider Polyglot Benchmark](./curated-datasets-benchmarks/aider-polyglot-benchmark.md) | `resource:aider-polyglot-benchmark` | `engineering_resource` | `unknown` | `Apache-2.0` | active (partially_verified) | Aider's polyglot coding benchmark of Exercism-derived exercises across many languages, evaluating LLM code editing with test pass rates. |
 | [APPS](./curated-datasets-benchmarks/apps-benchmark.md) | `resource:apps-benchmark` | `engineering_resource` | `unknown` | `unknown` | active (partially_verified) | Code-generation benchmark of 10,000 programming problems ranging from introductory exercises to algorithmic challenges, scored by executing generated Python against test cases. |
 | [ARC-AGI](./curated-datasets-benchmarks/arc-agi.md) | `resource:arc-agi` | `engineering_resource` | `unknown` | `unknown` | active (partially_verified) | Benchmark of grid-transformation tasks from the Abstraction and Reasoning Corpus, measuring fluid generalization to novel visual patterns from few examples. |
@@ -103,6 +104,7 @@ Starter templates, reference applications, open standards, benchmarks, and autho
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [Codewars](./learning-references/codewars.md) | `resource:codewars` | `engineering_resource` | `unknown` | `unknown` | active (partially_verified) | Hosted coding-practice platform where developers solve community-authored kata challenges ranked by difficulty across 55+ programming languages. |
 | [Exercism](./learning-references/exercism.md) | `resource:exercism` | `engineering_resource` | `unknown` | `unknown` | active (partially_verified) | Free, not-for-profit programming practice platform with 85 language tracks, over 9,000 coding exercises, automated analysis, and optional human mentoring. |
 | [Free Programming Books (EbookFoundation)](./learning-references/free-programming-books.md) | `resource:free-programming-books` | `engineering_resource` | `unknown` | `unknown` | active (partially_verified) | Community-maintained index of free programming books, courses, and interactive resources across languages and topics, published by the Ebook Foundation. |
 | [freeCodeCamp](./learning-references/freecodecamp.md) | `resource:freecodecamp` | `engineering_resource` | `unknown` | `BSD-3-Clause` | active (partially_verified) | Free interactive learning platform with structured curricula and coding projects covering web development, JavaScript, Python, and more. |
