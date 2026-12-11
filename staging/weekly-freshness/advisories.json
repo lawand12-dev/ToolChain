@@ -1,0 +1,126 @@
+{
+  "checked_at": "2026-12-11",
+  "records": [
+    {
+      "resource_id": "tech:aider",
+      "for_version": "0.86.2",
+      "advisories": [
+        {
+          "id": "GHSA-7w7m-v5vp-w699",
+          "severity": "low",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-7w7m-v5vp-w699"
+        },
+        {
+          "id": "GHSA-hchg-qm84-cj9p",
+          "severity": "low",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-hchg-qm84-cj9p"
+        },
+        {
+          "id": "PYSEC-2026-2335",
+          "severity": null,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-2335"
+        },
+        {
+          "id": "PYSEC-2026-2336",
+          "severity": null,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-2336"
+        }
+      ]
+    },
+    {
+      "resource_id": "tech:chroma",
+      "for_version": "1.5.9",
+      "advisories": [
+        {
+          "id": "GHSA-2wm9-hf6c-p5cr",
+          "severity": "high",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-2wm9-hf6c-p5cr"
+        },
+        {
+          "id": "GHSA-f4j7-r4q5-qw2c",
+          "severity": "critical",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-f4j7-r4q5-qw2c"
+        },
+        {
+          "id": "GHSA-xph7-9rjv-w5fr",
+          "severity": "high",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-xph7-9rjv-w5fr"
+        },
+        {
+          "id": "PYSEC-2026-311",
+          "severity": null,
+          "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-311"
+        }
+      ]
+    },
+    {
+      "resource_id": "tech:cloudflare-workers",
+      "for_version": "rolling",
+      "advisories": [
+        {
+          "id": "GHSA-8c93-4hch-xgxp",
+          "severity": "medium",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-8c93-4hch-xgxp"
+        }
+      ]
+    },
+    {
+      "resource_id": "tech:httpie",
+      "for_version": "3.2.4",
+      "advisories": [
+        {
+          "id": "PYSEC-2023-242",
+          "severity": null,
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/PYSEC-2023-242"
+        }
+      ]
+    },
+    {
+      "resource_id": "tech:nuxt",
+      "for_version": "4.7.1",
+      "advisories": [
+        {
+          "id": "GHSA-f3x9-2chm-73c8",
+          "severity": "medium",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-f3x9-2chm-73c8"
+        },
+        {
+          "id": "GHSA-hf59-9xwc-2g4p",
+          "severity": "low",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-hf59-9xwc-2g4p"
+        },
+        {
+          "id": "GHSA-vjh5-4x84-xrqp",
+          "severity": "medium",
+          "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+          "fixed_in": null,
+          "url": "https://osv.dev/vulnerability/GHSA-vjh5-4x84-xrqp"
+        }
+      ]
+    }
+  ]
+}

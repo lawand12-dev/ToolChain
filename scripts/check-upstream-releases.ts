@@ -260,7 +260,52 @@ async function checkLinkHealth(
   return { diffs, observations };
 }
 
-async function checkOsvAdvisories(records: CatalogRecord[]): Promise<Map<string, string[]>> {
+type AdvisoryDetail = {
+  id: string;
+  severity: "critical" | "high" | "medium" | "low" | null;
+  cvss_vector: string | null;
+  fixed_in: string | null;
+  url: string;
+};
+
+type OsvVuln = {
+  id?: string;
+  aliases?: string[];
+  database_specific?: { severity?: string };
+  severity?: { type?: string; score?: string }[];
+  affected?: { ranges?: { events?: { type?: string; introduced?: string; fixed?: string }[] }[] }[];
+};
+
+function osvSeverity(vuln: OsvVuln): AdvisoryDetail {
+  const raw = (vuln.database_specific?.severity ?? "").toUpperCase();
+  const mapped: Record<string, AdvisoryDetail["severity"]> = {
+    CRITICAL: "critical",
+    HIGH: "high",
+    MODERATE: "medium",
+    MEDIUM: "medium",
+    LOW: "low",
+  };
+  const vector = vuln.severity?.find((s) => s.type?.startsWith("CVSS"))?.score ?? null;
+  let fixedIn: string | null = null;
+  for (const aff of vuln.affected ?? []) {
+    for (const range of aff.ranges ?? []) {
+      for (const ev of range.events ?? []) {
+        if (ev.type === "fixed" && ev.fixed) fixedIn = ev.fixed;
+      }
+    }
+  }
+  return {
+    id: vuln.id ?? "",
+    severity: mapped[raw] ?? null,
+    cvss_vector: vector,
+    fixed_in: fixedIn,
+    url: vuln.id ? `https://osv.dev/vulnerability/${vuln.id}` : "",
+  };
+}
+
+async function checkOsvAdvisories(
+  records: CatalogRecord[],
+): Promise<{ ids: Map<string, string[]>; details: Map<string, AdvisoryDetail[]> }> {
   const queries: {
     resource_id: string;
     body: { version: string; package: { name: string; ecosystem: string } };
@@ -274,8 +319,9 @@ async function checkOsvAdvisories(records: CatalogRecord[]): Promise<Map<string,
       body: { version: ver, package: { name: purl.name, ecosystem: purl.osvEcosystem } },
     });
   }
-  const map = new Map<string, string[]>();
-  if (queries.length === 0) return map;
+  const ids = new Map<string, string[]>();
+  const details = new Map<string, AdvisoryDetail[]>();
+  if (queries.length === 0) return { ids, details };
 
   const res = await fetchJson<{ results?: { vulns?: { id?: string }[] }[] }>(
     "https://api.osv.dev/v1/querybatch",
@@ -285,13 +331,38 @@ async function checkOsvAdvisories(records: CatalogRecord[]): Promise<Map<string,
       body: JSON.stringify({ queries: queries.map((q) => q.body) }),
     },
   );
-  if (!res?.results) return map;
+  if (!res?.results) return { ids, details };
+  const wanted = new Set<string>();
   res.results.forEach((item, idx) => {
-    const ids = (item.vulns ?? []).map((v) => v.id).filter((id): id is string => Boolean(id));
+    const itemIds = (item.vulns ?? []).map((v) => v.id).filter((id): id is string => Boolean(id));
     const q = queries[idx];
-    if (q && ids.length > 0) map.set(q.resource_id, ids.slice(0, 5));
+    if (q && itemIds.length > 0) {
+      const sliced = itemIds.slice(0, 5);
+      ids.set(q.resource_id, sliced);
+      for (const id of sliced) wanted.add(id);
+    }
   });
-  return map;
+
+  // Detail pass (severity/CVSS vector/fixed version), capped to stay polite.
+  const detailList = [...wanted].slice(0, 200);
+  const byId = new Map<string, AdvisoryDetail>();
+  for (let i = 0; i < detailList.length; i += MAX_CONCURRENCY) {
+    const batch = detailList.slice(i, i + MAX_CONCURRENCY);
+    const fetched = await Promise.all(
+      batch.map(async (vid) => {
+        const vuln = await fetchJson<OsvVuln>(
+          `https://api.osv.dev/v1/vulns/${encodeURIComponent(vid)}`,
+        );
+        return vuln ? osvSeverity(vuln) : null;
+      }),
+    );
+    for (const d of fetched) if (d?.id) byId.set(d.id, d);
+  }
+  for (const [rid, advIds] of ids.entries()) {
+    const list = advIds.map((id) => byId.get(id)).filter((d): d is AdvisoryDetail => Boolean(d));
+    if (list.length > 0) details.set(rid, list);
+  }
+  return { ids, details };
 }
 
 function summarizeImpact(
@@ -357,7 +428,7 @@ async function main(): Promise<void> {
     }
   }
 
-  const osvMap = await checkOsvAdvisories(records);
+  const { ids: osvMap, details: osvDetails } = await checkOsvAdvisories(records);
   const observedAt = new Date().toISOString().slice(0, 10);
   for (const [rid, advIds] of osvMap.entries()) {
     const existing = diffs.find((d) => d.resource_id === rid);
@@ -416,6 +487,18 @@ async function main(): Promise<void> {
   mkdirSync(reportDir, { recursive: true });
   const reportPath = join(reportDir, "LATEST-REPORT.md");
   writeFileSync(reportPath, buildStagingMarkdownReport(diffs, observedAt), "utf8");
+  if (osvDetails.size > 0) {
+    const stagedAdvisories = [...osvDetails.entries()].map(([resource_id, advisories]) => ({
+      resource_id,
+      for_version: records.find((r) => r.id === resource_id)?.versions?.latest_stable ?? null,
+      advisories,
+    }));
+    writeFileSync(
+      join(reportDir, "advisories.json"),
+      JSON.stringify({ checked_at: observedAt, records: stagedAdvisories }, null, 2),
+      "utf8",
+    );
+  }
 
   process.stdout.write(
     `Staged ${observations.length} unverified observations -> ${stagedPath} and ${reportPath}\n`,
