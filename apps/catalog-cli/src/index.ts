@@ -5,15 +5,23 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join } from "node:path";
-import type { ChangeEventKind, ManifestInput } from "@toolchain/catalog-core";
+import type {
+  ChangeEventKind,
+  LicensePolicy,
+  ManifestInput,
+  ModelTaskClass,
+} from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
   auditProjectManifests,
   buildOnboardingStarterKit,
+  buildPreflightReceipt,
   checkVersionStatus,
   compareResources,
   detectStackConflicts,
+  evaluateDependencyProposals,
   findDependencyPath,
+  fitModelsForTask,
   formatAuditMarkdown,
   formatBlueprintMarkdown,
   prepareProjectBlueprint,
@@ -459,6 +467,94 @@ program
   });
 
 program
+  .command("check")
+  .description("Firewall-check proposed dependencies (name[@version]) against the verified catalog")
+  .argument("<proposals...>", "Package names, ids, or name@version proposals")
+  .option("--policy <policy>", "License policy: permissive-only | no-copyleft | any", "no-copyleft")
+  .option("--format <fmt>", "Output format: human | json", "human")
+  .action((proposals: string[], opts: { policy: string; format: string }) => {
+    const policies: LicensePolicy[] = ["permissive-only", "no-copyleft", "any"];
+    if (!policies.includes(opts.policy as LicensePolicy)) {
+      process.stderr.write(`Invalid --policy: ${opts.policy}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    const parsed = proposals.map((raw) => {
+      const at = raw.lastIndexOf("@");
+      return at > 0
+        ? { name: raw.slice(0, at), version: raw.slice(at + 1) }
+        : { name: raw, version: undefined as string | undefined };
+    });
+    const c = db();
+    const checks = evaluateDependencyProposals(allRecords(c), parsed, {
+      licensePolicy: opts.policy as LicensePolicy,
+    });
+    const receipt = buildPreflightReceipt(checks);
+    c.db.close();
+    if (receipt.blocking.length > 0) process.exitCode = 1;
+    if (opts.format === "json") {
+      out(json({ checks, receipt }));
+      return;
+    }
+    for (const check of checks) {
+      const pin = check.pinned_version ? ` -> ${check.pinned_version}` : "";
+      const codes = check.reason_codes.length > 0 ? ` (${check.reason_codes.join(", ")})` : "";
+      out(
+        `${check.verdict.toUpperCase().padEnd(7)} ${check.input.name}${pin}${codes} — ${check.note}`,
+      );
+    }
+    out(
+      `receipt: ok=${receipt.ok} pass=${receipt.counts.pass} block=${receipt.counts.block} unknown=${receipt.counts.unknown} (unknown is not safe)`,
+    );
+  });
+
+program
+  .command("models")
+  .description("Deterministic model-to-task fit from verified catalog specs")
+  .option(
+    "--task-class <cls>",
+    "routine | deep-reasoning | long-context | multimodal | coding",
+    "coding",
+  )
+  .option("--open-only", "Only open-weights models")
+  .option("--tool-calling", "Require tool calling")
+  .option("--format <fmt>", "Output format: human | json", "human")
+  .action(
+    (opts: { taskClass: string; openOnly?: boolean; toolCalling?: boolean; format: string }) => {
+      const classes: ModelTaskClass[] = [
+        "routine",
+        "deep-reasoning",
+        "long-context",
+        "multimodal",
+        "coding",
+      ];
+      if (!classes.includes(opts.taskClass as ModelTaskClass)) {
+        process.stderr.write(`Invalid --task-class: ${opts.taskClass}\n`);
+        process.exitCode = 1;
+        return;
+      }
+      const c = db();
+      const result = fitModelsForTask(allRecords(c), {
+        taskClass: opts.taskClass as ModelTaskClass,
+        openWeightsOnly: opts.openOnly === true,
+        needsToolCalling: opts.toolCalling === true,
+      });
+      c.db.close();
+      if (opts.format === "json") {
+        out(json(result));
+        return;
+      }
+      for (const cand of result.candidates) {
+        out(
+          `${cand.name} (${cand.id}) score=${cand.score} ctx=${cand.context_window_tokens ?? "unknown"} tools=${cand.tool_calling ?? "unknown"} — ${cand.fit_reasons.join("; ") || "no spec fit signals"}`,
+        );
+      }
+      if (result.candidates.length === 0) out("No ai_model records match the stated spec gates.");
+      out(result.note);
+    },
+  );
+
+program
   .command("taxonomy")
   .description("List top-level engineering categories, subcategories, and live resource counts")
   .option("--category <slug>", "Inspect one category slug")
@@ -553,7 +649,7 @@ program
   .option("--no-skills", "Exclude Agent Skills recommendations")
   .option("--no-mcp", "Exclude MCP server recommendations")
   .option("--format <fmt>", "Output format: md | json", "md")
-  .option("--emit-starter <dir>", "Write AGENTS.md, .mcp.json, and docs/adr/001-initial-stack.md")
+  .option("--emit-starter <dir>", "Write AGENTS.md, .mcp.json, ADR, and toolchain.lock.json")
   .action(
     (
       description: string[],
@@ -589,8 +685,13 @@ program
         writeFileSync(join(opts.emitStarter, "AGENTS.md"), kit.agents_md, "utf8");
         writeFileSync(join(opts.emitStarter, ".mcp.json"), kit.mcp_json, "utf8");
         writeFileSync(join(opts.emitStarter, "docs/adr/001-initial-stack.md"), kit.adr_md, "utf8");
+        writeFileSync(
+          join(opts.emitStarter, "toolchain.lock.json"),
+          kit.toolchain_lock_json,
+          "utf8",
+        );
         out(
-          `Wrote starter kit to ${opts.emitStarter}: AGENTS.md, .mcp.json, docs/adr/001-initial-stack.md`,
+          `Wrote starter kit to ${opts.emitStarter}: AGENTS.md, .mcp.json, docs/adr/001-initial-stack.md, toolchain.lock.json`,
         );
         return;
       }
