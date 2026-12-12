@@ -8,17 +8,29 @@
  */
 import type { CatalogRecord, Compatibility } from "@toolchain-run/catalog-schema";
 
+// Records are treated as immutable, so the derived edges for a given record
+// object never change; cache them instead of re-mapping and re-scanning the
+// legacy compatibility list on every call.
+const edgesCache = new WeakMap<CatalogRecord, Compatibility[]>();
+
 export function recordEdges(record: CatalogRecord): Compatibility[] {
+  const cached = edgesCache.get(record);
+  if (cached) return cached;
   const relationships = record.relationships ?? [];
-  if (relationships.length === 0) return record.profile?.compatibility ?? [];
   const compatibility = record.profile?.compatibility ?? [];
-  return relationships.map((edge) => {
-    const legacy = compatibility.find(
-      (candidate) => candidate.target_id === edge.target_id && candidate.relation === edge.relation,
-    );
-    return {
-      ...edge,
-      version_constraint: edge.version_constraint ?? legacy?.version_constraint ?? null,
-    };
-  });
+  const result: Compatibility[] =
+    relationships.length === 0
+      ? compatibility
+      : relationships.map((edge) => {
+          const legacy = compatibility.find(
+            (candidate) =>
+              candidate.target_id === edge.target_id && candidate.relation === edge.relation,
+          );
+          return {
+            ...edge,
+            version_constraint: edge.version_constraint ?? legacy?.version_constraint ?? null,
+          };
+        });
+  edgesCache.set(record, result);
+  return result;
 }
