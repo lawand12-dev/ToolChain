@@ -160,7 +160,7 @@ const s8Audit = auditProjectManifests(records, playbooks, [
         "react-router": "^6.28.0",
         "drizzle-orm": "^0.45.0",
         pg: "^8.13.0",
-        ioredis: "^5.4.0",
+        "@mendable/firecrawl-js": "^1.0.0",
       },
     }),
   },

@@ -106,7 +106,7 @@ async function npmFill(
   wantVersion: boolean,
   wantLicense: boolean,
 ): Promise<Fill | null> {
-  const encoded = pkg.replace("/", "%2f");
+  const encoded = encodeURIComponent(pkg);
   const data = await fetchJson(`https://registry.npmjs.org/${encoded}/latest`);
   if (!data) return null;
   const fill: Fill = {
@@ -128,11 +128,12 @@ async function pypiFill(
   wantVersion: boolean,
   wantLicense: boolean,
 ): Promise<Fill | null> {
-  const data = await fetchJson(`https://pypi.org/pypi/${pkg}/json`);
+  const encoded = encodeURIComponent(pkg);
+  const data = await fetchJson(`https://pypi.org/pypi/${encoded}/json`);
   const info = (data?.["info"] ?? null) as Record<string, unknown> | null;
   if (!info) return null;
   const fill: Fill = {
-    source_url: `https://pypi.org/pypi/${pkg}/json`,
+    source_url: `https://pypi.org/pypi/${encoded}/json`,
     ecosystem: "pypi",
     package_name: pkg,
   };
@@ -185,27 +186,29 @@ async function githubFill(
     }
   };
 
+  const encodedRepo = repo.split("/").map(encodeURIComponent).join("/");
   const fill: Fill = {
-    source_url: `https://github.com/${repo}/releases/latest`,
+    source_url: `https://github.com/${encodedRepo}/releases/latest`,
     ecosystem: "github",
     package_name: repo,
   };
   if (wantVersion) {
-    const rel = await fetchGh(`https://api.github.com/repos/${repo}/releases/latest`);
+    const rel = await fetchGh(`https://api.github.com/repos/${encodedRepo}/releases/latest`);
     const tag = str(rel?.["tag_name"]);
     const version = tag?.replace(/^v/i, "");
     if (version && /^\d+\.\d+/.test(version)) {
       fill.latest_stable = version;
-      fill.source_url = `https://github.com/${repo}/releases/tag/${tag}`;
+      const encodedTag = (tag ?? "").split("/").map(encodeURIComponent).join("/");
+      fill.source_url = `https://github.com/${encodedRepo}/releases/tag/${encodedTag}`;
     }
   }
   if (wantLicense) {
-    const info = await fetchGh(`https://api.github.com/repos/${repo}`);
+    const info = await fetchGh(`https://api.github.com/repos/${encodedRepo}`);
     const license = (info?.["license"] ?? null) as Record<string, unknown> | null;
     const spdx = cleanSpdx(license?.["spdx_id"]);
     if (spdx && spdx.toUpperCase() !== "NOASSERTION") fill.license_spdx = spdx;
     if (!fill.latest_stable && !fill.source_url.endsWith("/releases/latest")) {
-      fill.source_url = `https://github.com/${repo}`;
+      fill.source_url = `https://github.com/${encodedRepo}`;
     }
   }
   return fill.latest_stable || fill.license_spdx ? fill : null;
