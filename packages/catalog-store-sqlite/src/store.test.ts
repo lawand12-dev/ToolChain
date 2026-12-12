@@ -476,7 +476,10 @@ describe("searchCatalogWithMeta FTS parity with catalog-core", () => {
         ...base,
         id: "tech:fit-only",
         name: "Fit Only Tool",
-        fit: { use_when: [{ statement: "store data in postgres today", evidence_ids: ["ev-1"] }] },
+        fit: {
+          use_when: [{ statement: "store data in postgres today", evidence_ids: ["ev-1"] }],
+          avoid_when: [{ statement: "you need mysql instead", evidence_ids: ["ev-1"] }],
+        },
       }),
       makeTestRecord({
         ...base,
