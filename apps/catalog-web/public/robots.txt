@@ -1,0 +1,37 @@
+# ToolChain bandwidth guardrails (Vercel free plan: 10 GB/mo egress).
+# Pages, llms.txt, and the root catalog.json stay crawlable for agents and
+# search engines. The heavy download copies under /downloads/ are duplicates
+# of data already reachable at /catalog.json and /indexes/ — keep bots out
+# of the 11 MB sqlite and its sibling JSON to protect egress. Humans are
+# unaffected (robots.txt only binds compliant crawlers).
+User-agent: *
+Allow: /
+Disallow: /downloads/
+
+# Aggressive scrapers: pages and llms.txt only, nothing heavy.
+User-agent: GPTBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /downloads/
+Disallow: /catalog.json
+Disallow: /indexes/
+Disallow: /resources-data/
+
+User-agent: ClaudeBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /downloads/
+Disallow: /catalog.json
+Disallow: /indexes/
+Disallow: /resources-data/
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+Sitemap: https://toolchain.run/sitemap.xml
