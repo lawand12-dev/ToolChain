@@ -154,7 +154,29 @@ for (const file of [
   }
 }
 
+// Coverage metrics: printed every run so backfill waves (spec, maintainer,
+// relationships, pricing tiers, versions, licenses) show up as numbers
+// moving, not vibes. Counts only; gates above stay the source of truth.
+const coverage = {
+  no_spec: records.filter((r) => !r.spec).length,
+  no_maintainer: records.filter((r) => !r.maintainer).length,
+  no_relationships: records.filter((r) => (r.relationships ?? []).length === 0).length,
+  license_unknown: records.filter((r) => !r.license?.spdx).length,
+  version_unpinned: records.filter(
+    (r) => (r.versions?.scheme ?? "") !== "unversioned" && !r.versions?.latest_stable,
+  ).length,
+  pricing_unknown: records.filter((r) => !r.pricing?.model || r.pricing.model === "unknown").length,
+  pricing_no_tiers: records.filter(
+    (r) =>
+      ["paid", "freemium", "usage_based", "enterprise"].includes(r.pricing?.model ?? "") &&
+      !(r.pricing?.tiers ?? []).length,
+  ).length,
+};
+
 process.stdout.write(`records ${records.length}, aliases ${aliasOwners.size}\n`);
+for (const [key, value] of Object.entries(coverage)) {
+  process.stdout.write(`coverage ${key.padEnd(18)} ${value}\n`);
+}
 process.stdout.write(`errors   ${errors.length}\n`);
 for (const error of errors) process.stdout.write(`  ERROR ${error}\n`);
 process.stdout.write(`warnings ${warnings.length}\n`);
