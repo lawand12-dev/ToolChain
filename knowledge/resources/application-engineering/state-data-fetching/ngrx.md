@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "state-data-fetching"
 tags: ["open-source", "typescript", "javascript", "state-management", "frontend"]
 maintainer: {name: "NgRx contributors", type: "community", url: "https://ngrx.io"}
-external_ids: {npm_package: "@ngrx/store", purl: "pkg:npm/%40ngrx/store", github_repo: "ngrx/platform"}
+external_ids: {context7_id: "/ngrx/platform", npm_package: "@ngrx/store", purl: "pkg:npm/%40ngrx/store", github_repo: "ngrx/platform"}
 links: {official_site: "https://ngrx.io", documentation: "https://ngrx.io/guide/store", repository: "https://github.com/ngrx/platform", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

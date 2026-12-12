@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://appium.io"
 external_ids:
+  context7_id: "/appium/appium"
   github_repo: "appium/appium"
 links:
   official_site: "https://appium.io"
@@ -39,7 +40,7 @@ software_status:
   note: "Appium 2 uses drivers (UiAutomator2/XCUITest) installed via the appium CLI; clients speak WebDriver."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"

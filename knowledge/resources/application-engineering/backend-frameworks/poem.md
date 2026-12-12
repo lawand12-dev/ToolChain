@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "rust", "http-framework", "api-first", "typed", "memory-safe"]
 maintainer: {name: "Poem contributors", type: "community", url: "https://docs.rs/poem"}
-external_ids: {crates_crate: "poem", purl: "pkg:cargo/poem", github_repo: "poem-web/poem"}
+external_ids: {context7_id: "/poem-web/poem", crates_crate: "poem", purl: "pkg:cargo/poem", github_repo: "poem-web/poem"}
 links: {official_site: "https://docs.rs/poem", documentation: null, repository: "https://github.com/poem-web/poem", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT OR Apache-2.0"

@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://lit.dev"
 external_ids:
+  context7_id: "/lit/lit"
   npm_package: "lit"
   purl: "pkg:npm/lit"
   github_repo: "lit/lit"

@@ -14,6 +14,7 @@ maintainer:
   type: company
   url: "https://www.jooq.org"
 external_ids:
+  context7_id: "/jOOQ/jOOQ"
   github_repo: jOOQ/jOOQ
 links:
   official_site: "https://www.jooq.org/"
@@ -36,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver

@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.evidentlyai.com"
 external_ids:
+  context7_id: "/evidentlyai/evidently"
   github_repo: "evidentlyai/evidently"
   pypi_package: "evidently"
   purl: "pkg:pypi/evidently"

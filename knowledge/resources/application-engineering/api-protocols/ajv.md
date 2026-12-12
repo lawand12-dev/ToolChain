@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source", "javascript", "typescript", "typed", "open-standard"]
 maintainer: {name: "Ajv contributors (Evgeny Poberezkin)", type: "community", url: "https://github.com/ajv-validator/ajv"}
-external_ids: {npm_package: "ajv", purl: "pkg:npm/ajv", github_repo: "ajv-validator/ajv"}
+external_ids: {context7_id: "/ajv-validator/ajv", npm_package: "ajv", purl: "pkg:npm/ajv", github_repo: "ajv-validator/ajv"}
 links: {official_site: "https://ajv.js.org", documentation: "https://ajv.js.org/json-schema.html", repository: "https://github.com/ajv-validator/ajv", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

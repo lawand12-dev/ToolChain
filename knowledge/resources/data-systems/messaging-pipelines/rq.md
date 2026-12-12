@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: "https://python-rq.org"
 external_ids:
+  context7_id: "/rq/rq"
   github_repo: rq/rq
 links:
   official_site: "https://python-rq.org/"

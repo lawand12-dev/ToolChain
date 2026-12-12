@@ -20,6 +20,7 @@ maintainer:
   type: company
   url: https://browser-use.com
 external_ids:
+  context7_id: "/browser-use/browser-use"
   github_repo: browser-use/browser-use
   pypi_package: browser-use
 links:

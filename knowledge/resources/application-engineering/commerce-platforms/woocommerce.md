@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "commerce-platforms"
 tags: ["open-source", "self-hosted", "fullstack", "payments", "gpl"]
 maintainer: {name: "Automattic (WooCommerce team)", type: "company", url: "https://woocommerce.com"}
-external_ids: {github_repo: "woocommerce/woocommerce"}
+external_ids: {context7_id: "/woocommerce/woocommerce", github_repo: "woocommerce/woocommerce"}
 links: {official_site: "https://woocommerce.com", documentation: "https://developer.woocommerce.com/docs/", repository: "https://github.com/woocommerce/woocommerce", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "GPL-3.0-only"

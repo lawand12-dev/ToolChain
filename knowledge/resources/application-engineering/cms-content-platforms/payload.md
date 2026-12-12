@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "cms-content-platforms"
 tags: ["open-source", "typescript", "javascript", "nodejs", "api-first", "fullstack"]
 maintainer: {name: "Payload", type: "company", url: "https://payloadcms.com"}
-external_ids: {github_repo: "payloadcms/payload"}
+external_ids: {context7_id: "/payloadcms/payload", github_repo: "payloadcms/payload"}
 links: {official_site: "https://payloadcms.com", documentation: "https://payloadcms.com/docs", repository: "https://github.com/payloadcms/payload", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

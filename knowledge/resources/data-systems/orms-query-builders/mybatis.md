@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: "https://www.mybatis.org"
 external_ids:
+  context7_id: "/mybatis/mybatis-3"
   github_repo: mybatis/mybatis-3
 links:
   official_site: "https://www.mybatis.org/"
@@ -36,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver

@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source", "rpc", "api-first", "open-standard"]
 maintainer: {name: "Apache Software Foundation", type: "foundation", url: "https://thrift.apache.org/"}
-external_ids: {github_repo: "apache/thrift"}
+external_ids: {context7_id: "/apache/thrift", github_repo: "apache/thrift"}
 links: {official_site: "https://thrift.apache.org/", documentation: "https://thrift.apache.org/docs/", repository: "https://github.com/apache/thrift", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"

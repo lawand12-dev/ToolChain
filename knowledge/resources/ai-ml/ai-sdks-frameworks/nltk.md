@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://www.nltk.org"
 external_ids:
+  context7_id: "/nltk/nltk"
   github_repo: "nltk/nltk"
   pypi_package: "nltk"
   purl: "pkg:pypi/nltk"

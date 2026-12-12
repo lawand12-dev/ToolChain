@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.meta.com"
 external_ids:
+  context7_id: "/facebook/prophet"
   github_repo: "facebook/prophet"
   pypi_package: "prophet"
   purl: "pkg:pypi/prophet"

@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "cms-content-platforms"
 tags: ["open-source", "self-hosted", "markdown", "api-first", "static-site"]
 maintainer: {name: "Grav Team", type: "community", url: "https://getgrav.org"}
-external_ids: {github_repo: "getgrav/grav"}
+external_ids: {context7_id: "/getgrav/grav", github_repo: "getgrav/grav"}
 links: {official_site: "https://getgrav.org", documentation: "https://learn.getgrav.org", repository: "https://github.com/getgrav/grav", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://onnxruntime.ai"
 external_ids:
+  context7_id: "/microsoft/onnxruntime"
   github_repo: "microsoft/onnxruntime"
   pypi_package: "onnxruntime"
   purl: "pkg:pypi/onnxruntime"

@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://testcafe.io"
 external_ids:
+  context7_id: "/DevExpress/testcafe"
   github_repo: "DevExpress/testcafe"
 links:
   official_site: "https://testcafe.io"

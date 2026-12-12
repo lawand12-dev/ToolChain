@@ -22,6 +22,7 @@ maintainer:
   type: company
   url: https://composio.dev
 external_ids:
+  context7_id: "/ComposioHQ/composio"
   github_repo: ComposioHQ/composio
 links:
   official_site: https://composio.dev
@@ -53,7 +54,7 @@ software_status:
   note: SDK plus hosted integration platform; exact hosted pricing and tool catalogue size were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver

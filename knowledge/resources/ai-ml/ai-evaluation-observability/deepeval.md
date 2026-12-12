@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.confident-ai.com"
 external_ids:
+  context7_id: "/confident-ai/deepeval"
   github_repo: "confident-ai/deepeval"
   pypi_package: "deepeval"
   purl: "pkg:pypi/deepeval"

@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "cms-content-platforms"
 tags: ["self-hosted", "javascript", "nodejs", "fullstack", "components", "extensible"]
 maintainer: {name: "Apostrophe contributors", type: "community", url: "https://apostrophecms.com"}
-external_ids: {npm_package: "apostrophe", purl: "pkg:npm/apostrophe", github_repo: "apostrophecms/apostrophe"}
+external_ids: {context7_id: "/apostrophecms/apostrophe", npm_package: "apostrophe", purl: "pkg:npm/apostrophe", github_repo: "apostrophecms/apostrophe"}
 links: {official_site: "https://apostrophecms.com", documentation: "https://apostrophecms.com/docs/", repository: "https://github.com/apostrophecms/apostrophe", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

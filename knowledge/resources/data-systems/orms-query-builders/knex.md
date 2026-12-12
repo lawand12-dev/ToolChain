@@ -13,6 +13,7 @@ maintainer:
   type: community
   url: "https://knexjs.org"
 external_ids:
+  context7_id: "/knex/knex"
   github_repo: knex/knex
   npm_package: knex
 links:

@@ -14,6 +14,7 @@ maintainer:
   type: foundation
   url: "https://pulsar.apache.org"
 external_ids:
+  context7_id: "/apache/pulsar"
   github_repo: apache/pulsar
 links:
   official_site: "https://pulsar.apache.org"
