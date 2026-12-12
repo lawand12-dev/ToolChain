@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:supabase
-record_revision: 3
+record_revision: 4
 kind: cloud_service
 name: Supabase
 aliases:
@@ -18,6 +18,7 @@ tags:
   - self-hosted
   - free-tier
   - api-first
+  - y-combinator
 maintainer:
   name: Supabase Inc.
   type: company
@@ -178,6 +179,12 @@ evidence:
     claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
     source_url: https://registry.npmjs.org/%40supabase%2Fsupabase-js
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-008
+    claim: "Official Y Combinator directory page lists this company in the Summer 2020 batch (Active)."
+    source_url: https://www.ycombinator.com/companies/supabase
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
 unknowns:

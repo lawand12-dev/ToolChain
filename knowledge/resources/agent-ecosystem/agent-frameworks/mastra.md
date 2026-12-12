@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:mastra
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Mastra
 aliases:
@@ -18,6 +18,7 @@ tags:
 - llm-sdk
 - extensible
 - multi-agent
+- y-combinator
 maintainer:
   name: Mastra (Kepler Software, Inc.)
   type: company
@@ -126,6 +127,12 @@ evidence:
   claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
   source_url: https://registry.npmjs.org/mastra
   source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-005
+  claim: "Official Y Combinator directory page lists this company in the Winter 2025 batch (Active)."
+  source_url: https://www.ycombinator.com/companies/mastra
+  source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
 unknowns:
