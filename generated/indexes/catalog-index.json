@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T13:22:26.000Z",
+  "generated_at": "2026-12-12T13:31:05.000Z",
   "schema_version": "2.0.0",
-  "total_resources": 2664,
+  "total_resources": 2888,
   "items": [
     {
       "id": "mcp:airtable-mcp",
@@ -4408,6 +4408,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:adyen-adyen-web",
+      "name": "Adyen Web",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/adyen-adyen-web.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Adyen Web Drop-in and components for web payments.",
+      "latest_stable": "6.50.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:aerospike",
       "name": "Aerospike",
       "kind": "database_engine",
@@ -5201,6 +5218,40 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:amplitude-analytics-browser",
+      "name": "Analytics Browser",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/amplitude-analytics-browser.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Amplitude Analytics Browser SDK for product analytics.",
+      "latest_stable": "2.55.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:amplitude-analytics-node",
+      "name": "Analytics Node",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/amplitude-analytics-node.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Amplitude Analytics Node SDK for server events.",
+      "latest_stable": "1.6.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:amqp",
       "name": "amqp",
       "kind": "library",
@@ -5213,6 +5264,23 @@
       "summary": "Low-level AMQP client for Python (fork of amqplib).",
       "latest_stable": "5.4.2",
       "license_spdx": "BSD License",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:amqplib",
+      "name": "Amqplib",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "messaging-pipelines",
+      "path": "knowledge/resources/data-systems/messaging-pipelines/amqplib.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "AMQP client for RabbitMQ messaging in Node.js.",
+      "latest_stable": "2.4.4",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -5340,6 +5408,23 @@
       "latest_stable": "1.8.3",
       "license_spdx": "MIT",
       "software_status": "archived",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:animejs",
+      "name": "Anime.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/animejs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Lightweight JavaScript animation engine.",
+      "latest_stable": "5.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
@@ -5791,6 +5876,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:apollo-client",
+      "name": "Apollo Client",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "state-data-fetching",
+      "path": "knowledge/resources/application-engineering/state-data-fetching/apollo-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Apollo Client GraphQL state and data fetching for React.",
+      "latest_stable": "4.3.11",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:apollo-server",
       "name": "Apollo Server",
       "kind": "library",
@@ -6120,6 +6222,23 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:argon2",
+      "name": "Argon2",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/argon2.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Argon2 password hashing library for Node.js.",
+      "latest_stable": "0.45.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -6556,6 +6675,23 @@
       "summary": "Annotate AST trees with source code positions.",
       "latest_stable": "3.0.2",
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:async-mutex",
+      "name": "Async Mutex",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/async-mutex.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "AsyncMutex semaphore and mutex utilities for JavaScript.",
+      "latest_stable": "0.5.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -7051,6 +7187,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:await-to-js",
+      "name": "await-to-js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/await-to-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Await-to-js helper converting promises to error-first tuples.",
+      "latest_stable": "3.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:awk",
       "name": "Awk",
       "kind": "language",
@@ -7087,6 +7240,40 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:aws-amplify",
+      "name": "Aws Amplify",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/aws-amplify.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "AWS Amplify JS library for cloud-backed applications.",
+      "latest_stable": "6.22.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:aws-amplify-ui-react",
+      "name": "UI React",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/aws-amplify-ui-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "AWS Amplify UI React components for authentication screens.",
+      "latest_stable": "6.15.8",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:aws-cdk",
@@ -8250,6 +8437,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:big-js",
+      "name": "Big.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/big-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Big.js small arbitrary precision decimal arithmetic library.",
+      "latest_stable": "7.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:bignumber-js",
       "name": "bignumber.js",
       "kind": "library",
@@ -8367,6 +8571,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:bip32",
+      "name": "BIP32",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/bip32.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "BIP32 hierarchical deterministic wallet library.",
+      "latest_stable": "5.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:bip39",
+      "name": "BIP39",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/bip39.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "BIP39 mnemonic seed phrase library for wallets.",
+      "latest_stable": "3.1.2",
+      "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:bird",
       "name": "Bird (MessageBird)",
       "kind": "cloud_service",
@@ -8385,6 +8623,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:bitcoinjs-lib",
+      "name": "BitcoinJS",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/bitcoinjs-lib.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "BitcoinJS library for Bitcoin keys addresses and transactions.",
+      "latest_stable": "7.0.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:bitwarden",
@@ -8804,6 +9059,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:bottleneck",
+      "name": "Bottleneck",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/bottleneck.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Bottleneck rate limiter throttling requests and jobs.",
+      "latest_stable": "2.19.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:boxen",
       "name": "boxen",
       "kind": "library",
@@ -8904,6 +9176,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:braintree-web",
+      "name": "Braintree Web",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/braintree-web.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Braintree Web library for client-side payment processing.",
+      "latest_stable": "3.148.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:braintrust",
       "name": "Braintrust",
       "kind": "cloud_service",
@@ -8960,6 +9249,23 @@
       "summary": "Python bindings for the Brotli compression library.",
       "latest_stable": "1.2.1",
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:browser-image-compression",
+      "name": "Browser Image Compression",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/browser-image-compression.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Browser image compression library reducing image file sizes.",
+      "latest_stable": "2.0.2",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -9294,6 +9600,23 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:bull",
+      "name": "Bull",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "messaging-pipelines",
+      "path": "knowledge/resources/data-systems/messaging-pipelines/bull.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Bull job queue library backed by Redis for Node.js.",
+      "latest_stable": "4.16.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9691,6 +10014,23 @@
       "summary": "Multi-agent framework for communicative LLM agents that cooperate through role-playing conversations, tools, and shared environments to complete tasks.",
       "latest_stable": "0.2.90",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:camera-controls",
+      "name": "Camera Controls",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/camera-controls.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Camera controls for Three.js with smooth damping and transitions.",
+      "latest_stable": "3.1.2",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -10652,6 +10992,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:chroma-js",
+      "name": "Chroma.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/chroma-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Chroma.js color manipulation and analysis library.",
+      "latest_stable": "3.3.0",
+      "license_spdx": "(BSD-3-Clause AND Apache-2.0)",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:chrome-devtools",
       "name": "Chrome DevTools & DevTools Protocol (CDP)",
       "kind": "developer_tool",
@@ -10895,6 +11252,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:class-transformer",
+      "name": "Class Transformer",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/class-transformer.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "ClassTransformer transforming plain objects to class instances.",
+      "latest_stable": "0.5.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:class-validator",
@@ -11485,6 +11859,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:cobe",
+      "name": "Cobe",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/cobe.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Lightweight globe rendering library for web visualizations using WebGL.",
+      "latest_stable": "2.2.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:cobol",
       "name": "COBOL",
       "kind": "language",
@@ -11952,6 +12343,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:coinbase-wallet-sdk",
+      "name": "Coinbase Wallet SDK",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/coinbase-wallet-sdk.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Coinbase Wallet SDK connecting apps to Coinbase Wallet.",
+      "latest_stable": "4.4.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:colima",
       "name": "Colima",
       "kind": "developer_tool",
@@ -11986,6 +12394,23 @@
       "summary": "Cross-platform colored terminal text.",
       "latest_stable": "0.4.6",
       "license_spdx": "BSD License",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:colord",
+      "name": "Colord",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/colord.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Colord tiny color library parsing and converting colors.",
+      "latest_stable": "2.14.1",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -12131,6 +12556,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:commonmark",
+      "name": "CommonMark",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/commonmark.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "CommonMark markdown parser reference implementation in JavaScript.",
+      "latest_stable": "0.31.2",
+      "license_spdx": "BSD-2-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:compare-versions",
       "name": "compare-versions",
       "kind": "library",
@@ -12224,6 +12666,23 @@
       ],
       "summary": "Node.js compression middleware.",
       "latest_stable": "1.8.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:compressorjs",
+      "name": "Compressorjs",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/compressorjs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Compressor.js image compression library for browsers.",
+      "latest_stable": "1.4.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -12569,6 +13028,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:contentful-management",
+      "name": "Contentful Management",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "cms-content-platforms",
+      "path": "knowledge/resources/application-engineering/cms-content-platforms/contentful-management.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Contentful Management JS SDK for content administration APIs.",
+      "latest_stable": "12.21.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:context-dev",
       "name": "context.dev",
       "kind": "cloud_service",
@@ -12726,6 +13202,23 @@
       "latest_stable": "0.22.0",
       "license_spdx": "MPL-2.0",
       "software_status": "maintenance",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:coral-xyz-anchor",
+      "name": "Anchor Solana",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/coral-xyz-anchor.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Anchor framework client for Solana programs in TypeScript.",
+      "latest_stable": "0.32.1",
+      "license_spdx": "(MIT OR Apache-2.0)",
+      "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
@@ -13114,6 +13607,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:cron",
+      "name": "Cron",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/cron.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Cron parser and scheduler for Node.js jobs.",
+      "latest_stable": "4.4.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:cron-parser",
+      "name": "Cron Parser",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/cron-parser.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Cron expression parser yielding next occurrence dates.",
+      "latest_stable": "5.10.7",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:croniter",
       "name": "croniter",
       "kind": "library",
@@ -13125,6 +13652,23 @@
       ],
       "summary": "croniter provides iteration for datetime object with cron like format.",
       "latest_stable": "7.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:cropperjs",
+      "name": "Cropperjs",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/cropperjs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Cropper.js image cropping library for browsers.",
+      "latest_stable": "2.3.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -13218,6 +13762,23 @@
       "latest_stable": null,
       "license_spdx": null,
       "software_status": "maintenance",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:crypto-js",
+      "name": "CryptoJS",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/crypto-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "CryptoJS JavaScript cryptographic library with many algorithms.",
+      "latest_stable": "4.2.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
@@ -13420,6 +13981,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:culori",
+      "name": "Culori",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/culori.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Culori color library handling many color spaces in TypeScript.",
+      "latest_stable": "4.0.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:curl",
       "name": "curl",
       "kind": "developer_tool",
@@ -13452,6 +14030,23 @@
       ],
       "summary": "Libcurl ffi bindings for Python, with impersonation support.",
       "latest_stable": "0.17.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:currency-js",
+      "name": "Currency.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/currency-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Currency.js currency formatting and arithmetic utilities.",
+      "latest_stable": "2.0.4",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -13569,6 +14164,23 @@
       "summary": "The Cython compiler for writing C extensions in the Python language.",
       "latest_stable": "3.3.2",
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:cytoscape",
+      "name": "Cytoscape.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/cytoscape.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Graph theory library for network visualization and analysis.",
+      "latest_stable": "3.35.1",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -13744,6 +14356,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:daily-co-daily-js",
+      "name": "Daily.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "realtime-communication",
+      "path": "knowledge/resources/application-engineering/realtime-communication/daily-co-daily-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Daily.co JavaScript SDK for WebRTC video calls.",
+      "latest_stable": "0.95.0",
+      "license_spdx": "BSD-2-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:daisyui",
       "name": "daisyUI",
       "kind": "library",
@@ -13904,6 +14533,40 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:datadog-browser-logs",
+      "name": "Browser Logs",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/datadog-browser-logs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Datadog Browser Logs SDK sending client logs.",
+      "latest_stable": "7.21.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:datadog-browser-rum",
+      "name": "Browser Rum",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/datadog-browser-rum.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Datadog Browser RUM SDK capturing real user monitoring.",
+      "latest_stable": "7.21.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:datagrip",
       "name": "DataGrip",
       "kind": "developer_tool",
@@ -13956,6 +14619,23 @@
       ],
       "summary": "Modern JavaScript date utility library built from small pure functions for adding, formatting, comparing, and manipulating dates.",
       "latest_stable": "4.4.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:date-fns-tz",
+      "name": "Date Fns Tz",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/date-fns-tz.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Date-fns timezone utilities for IANA timezones.",
+      "latest_stable": "3.2.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -14130,6 +14810,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:dd-trace",
+      "name": "Dd Trace",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/dd-trace.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Datadog tracing client for Node.js distributed traces.",
+      "latest_stable": "6.28.0",
+      "license_spdx": "(Apache-2.0 OR BSD-3-Clause)",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:debounce",
       "name": "debounce",
       "kind": "library",
@@ -14192,6 +14889,40 @@
       ],
       "summary": "An arbitrary-precision Decimal type for JavaScript.",
       "latest_stable": "10.6.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:deck-gl-core",
+      "name": "deck.gl Core",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/deck-gl-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Deck.gl core framework for WebGL-powered data visualization.",
+      "latest_stable": "9.4.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:deck-gl-layers",
+      "name": "deck.gl Layers",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/deck-gl-layers.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Deck.gl layers for geospatial and data visualization rendering.",
+      "latest_stable": "9.4.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -15013,6 +15744,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:dexie",
+      "name": "Dexie",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "nosql-databases",
+      "path": "knowledge/resources/data-systems/nosql-databases/dexie.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Dexie.js IndexedDB wrapper with declarative queries.",
+      "latest_stable": "4.4.7",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:dgraph",
       "name": "Dgraph",
       "kind": "database_engine",
@@ -15283,6 +16031,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:dnd-kit-core",
+      "name": "Dnd Kit Core",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/dnd-kit-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "@dnd-kit core accessible drag and drop primitives for React.",
+      "latest_stable": "6.3.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:dnd-kit-sortable",
+      "name": "Dnd Kit Sortable",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/dnd-kit-sortable.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "@dnd-kit sortable preset for drag-and-drop sorting lists.",
+      "latest_stable": "10.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:dnf",
       "name": "DNF",
       "kind": "runtime_toolchain",
@@ -15542,6 +16324,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:docx",
+      "name": "Docx",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/docx.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Docx library generating Word .docx documents in JavaScript.",
+      "latest_stable": "9.16.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:doit",
       "name": "doit",
       "kind": "runtime_toolchain",
@@ -15796,6 +16595,40 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:draco3d",
+      "name": "Draco3d",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/draco3d.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Draco 3D compression decoder for the web and Node.js.",
+      "latest_stable": "1.5.9",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:draft-js",
+      "name": "Draft.js",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/draft-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Rich text editor framework for React from Meta.",
+      "latest_stable": "0.11.7",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:dragonfly",
@@ -16237,6 +17070,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:echarts-for-react",
+      "name": "ECharts for React",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/echarts-for-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React wrapper for Apache ECharts.",
+      "latest_stable": "3.1.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:echo",
@@ -17329,6 +18179,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:ethers",
+      "name": "Ethers.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/ethers.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Ethers.js complete Ethereum wallet and contract library.",
+      "latest_stable": "6.17.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:evans",
       "name": "Evans (gRPC client)",
       "kind": "developer_tool",
@@ -17606,6 +18473,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:expo-vector-icons",
+      "name": "Vector Icons",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/expo-vector-icons.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Expo vector icon fonts and components for React Native.",
+      "latest_stable": "15.1.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:express",
       "name": "Express",
       "kind": "framework",
@@ -17639,6 +18523,23 @@
       ],
       "summary": "Basic rate-limiting middleware for Express APIs to throttle excessive requests.",
       "latest_stable": "8.7.6",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:express-validator",
+      "name": "Express Validator",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/express-validator.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Express middleware for server-side input validation.",
+      "latest_stable": "7.3.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -17684,6 +18585,23 @@
       "license_spdx": "EUPL-1.2",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:fabric",
+      "name": "Fabric.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/fabric.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Canvas library for interactive object model SVG and raster graphics.",
+      "latest_stable": "7.4.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -18271,6 +19189,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:file-saver",
+      "name": "FileSaver.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/file-saver.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "FileSaver.js saving files on the client via Blob URLs.",
+      "latest_stable": "2.0.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:filelock",
       "name": "filelock",
       "kind": "library",
@@ -18282,6 +19217,23 @@
       ],
       "summary": "A platform independent file lock.",
       "latest_stable": "4.5.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:final-form",
+      "name": "Final Form",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/final-form.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Final Form framework-agnostic form state management.",
+      "latest_stable": "5.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -18512,6 +19464,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:flags",
+      "name": "Flags SDK",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/flags.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Vercel Flags SDK for feature flags in Next.js and SvelteKit.",
+      "latest_stable": "4.6.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:flake8",
       "name": "flake8",
       "kind": "developer_tool",
@@ -18645,6 +19614,23 @@
       "summary": "The FlatBuffers serialization format for Python.",
       "latest_stable": "26.12.11",
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:flatpickr",
+      "name": "Flatpickr",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/flatpickr.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Flatpickr lightweight date picker library.",
+      "latest_stable": "4.6.13",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -19066,6 +20052,74 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:formatjs-intl",
+      "name": "Intl",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/formatjs-intl.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "FormatJS Intl polyfills and utilities for internationalization.",
+      "latest_stable": "6.2.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:formidable",
+      "name": "Formidable",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/formidable.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Formidable multipart form parser for Node.js uploads.",
+      "latest_stable": "3.5.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:formik",
+      "name": "Formik",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/formik.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Formik form management library for React.",
+      "latest_stable": "2.4.9",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:formkit-auto-animate",
+      "name": "AutoAnimate",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/formkit-auto-animate.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Auto-animate utility adding movement to DOM list changes.",
+      "latest_stable": "0.11.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:forth",
       "name": "Forth",
       "kind": "language",
@@ -19343,6 +20397,57 @@
       "summary": "File-system specification interface unifying local, cloud and remote storage access for data tools.",
       "latest_stable": "2026.9.0",
       "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:fullcalendar-core",
+      "name": "FullCalendar Core",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/fullcalendar-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "FullCalendar core calendar engine for web applications.",
+      "latest_stable": "7.1.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:fullcalendar-react",
+      "name": "FullCalendar React",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/fullcalendar-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "FullCalendar React component for calendar views.",
+      "latest_stable": "7.1.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:fuse-js",
+      "name": "Fuse.js",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "search-engines",
+      "path": "knowledge/resources/data-systems/search-engines/fuse-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Fuse.js lightweight fuzzy search library.",
+      "latest_stable": "7.5.0",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -20457,6 +21562,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:gltf-transform-core",
+      "name": "glTF Transform",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/gltf-transform-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "glTF model transformation library for optimizing 3D assets.",
+      "latest_stable": "4.5.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:gluon",
       "name": "Gluon Mobile",
       "kind": "framework",
@@ -20789,6 +21911,23 @@
       ],
       "summary": "[![NPM Downloads](https://img.shields.io/npm/dw/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai) [![Node.",
       "latest_stable": "3.9.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:googlemaps-js-api-loader",
+      "name": "Google Maps JS API Loader",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/googlemaps-js-api-loader.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Google Maps JavaScript API loader utility.",
+      "latest_stable": "2.1.3",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -21186,6 +22325,23 @@
       ],
       "summary": "GraphQL-core is a Python port of GraphQL.js, the JavaScript reference implementation for GraphQL.",
       "latest_stable": "3.3.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:graphql-tag",
+      "name": "GraphQL Tag",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "state-data-fetching",
+      "path": "knowledge/resources/application-engineering/state-data-fetching/graphql-tag.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "GraphQL template literal parser for gql queries.",
+      "latest_stable": "2.13.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -21857,6 +23013,23 @@
       ],
       "summary": "Uber's hierarchical hexagonal geospatial indexing system.",
       "latest_stable": "4.5.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:h3-js",
+      "name": "H3 JS",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/h3-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Uber H3 hexagonal geospatial indexing library for JavaScript.",
+      "latest_stable": "4.5.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -22921,6 +24094,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:howler",
+      "name": "Howler.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/howler.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Audio library for web games and apps with Web Audio and HTML5 fallbacks.",
+      "latest_stable": "2.2.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:hpack",
       "name": "hpack",
       "kind": "library",
@@ -22932,6 +24122,23 @@
       ],
       "summary": "Pure-Python HPACK header encoding.",
       "latest_stable": "4.2.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:html2canvas",
+      "name": "Html2canvas",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/html2canvas.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Converts HTML elements to canvas renderings in the browser.",
+      "latest_stable": "1.4.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -23498,6 +24705,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:i18next",
+      "name": "I18next",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/i18next.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Internationalization framework for JavaScript applications.",
+      "latest_stable": "27.2.12",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:iar",
       "name": "IAR Embedded Workbench",
       "kind": "developer_tool",
@@ -23609,6 +24833,23 @@
       "summary": "A small wrapper that makes IndexedDB usable.",
       "latest_stable": "8.0.4",
       "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:idb-keyval",
+      "name": "Idb Keyval",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "nosql-databases",
+      "path": "knowledge/resources/data-systems/nosql-databases/idb-keyval.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Tiny IndexedDB key-value store wrapper.",
+      "latest_stable": "6.3.0",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -24065,6 +25306,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:interactjs",
+      "name": "InteractJS",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/interactjs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Interact.js drag, drop, resize and gesture interactions for the web.",
+      "latest_stable": "1.10.29",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:internlm2",
       "name": "InternLM2",
       "kind": "ai_model",
@@ -24116,6 +25374,23 @@
       "summary": "Pythonic task execution.",
       "latest_stable": "3.0.3",
       "license_spdx": "BSD-2-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:io-ts",
+      "name": "Io Ts",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/io-ts.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Runtime validation and codec library for TypeScript data.",
+      "latest_stable": "2.2.22",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -24966,6 +26241,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:js-joda-core",
+      "name": "Core",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/js-joda-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "JS-Joda date and time library inspired by Java java.time.",
+      "latest_stable": "6.3.2",
+      "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:js-yaml",
       "name": "js-yaml",
       "kind": "library",
@@ -24977,6 +26269,23 @@
       ],
       "summary": "YAML 1.2 parser and serializer.",
       "latest_stable": "5.6.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:jsbarcode",
+      "name": "Jsbarcode",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/jsbarcode.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "JsBarcode barcode generator for web applications.",
+      "latest_stable": "3.12.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -25046,6 +26355,23 @@
       "summary": "Like JSON.stringify, but doesn't blow up on circular refs.",
       "latest_stable": "5.0.1",
       "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:json2csv",
+      "name": "JSON2CSV",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/json2csv.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "JSON to CSV converter for JavaScript objects.",
+      "latest_stable": "6.0.0-alpha.2",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -25187,6 +26513,23 @@
       ],
       "summary": "JSON Web Token signing and verification for Node, used for auth tokens.",
       "latest_stable": "9.0.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:jspdf",
+      "name": "jsPDF",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/jspdf.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "JavaScript PDF generation library for client-side documents.",
+      "latest_stable": "4.2.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -25458,6 +26801,23 @@
       "summary": "Pure Python client for Apache Kafka.",
       "latest_stable": "3.0.13",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:kafkajs",
+      "name": "Kafkajs",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "messaging-pipelines",
+      "path": "knowledge/resources/data-systems/messaging-pipelines/kafkajs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "KafkaJS modern Apache Kafka client for Node.js.",
+      "latest_stable": "2.2.4",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -26159,6 +27519,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:konva",
+      "name": "Konva",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/konva.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Canvas 2D library with node-based scene graph for interactive graphics.",
+      "latest_stable": "10.14.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:kotest",
       "name": "Kotest",
       "kind": "library",
@@ -26796,6 +28173,40 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:launchdarkly-js-client-sdk",
+      "name": "LaunchDarkly JS Client SDK",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/launchdarkly-js-client-sdk.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "LaunchDarkly JavaScript client SDK for browser feature flags.",
+      "latest_stable": "4.14.7",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:launchdarkly-node-server-sdk",
+      "name": "LaunchDarkly Node Server SDK",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/launchdarkly-node-server-sdk.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "LaunchDarkly Node.js server SDK for server-side feature flags.",
+      "latest_stable": "9.17.3",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:lazygit",
       "name": "lazygit",
       "kind": "developer_tool",
@@ -27049,6 +28460,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:libphonenumber-js",
+      "name": "Libphonenumber.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/libphonenumber-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Libphonenumber-js phone number parsing and formatting library.",
+      "latest_stable": "1.13.18",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:librosa",
       "name": "librosa",
       "kind": "library",
@@ -27064,6 +28492,23 @@
       ],
       "summary": "Python library for audio and music signal processing: loading, resampling, spectrograms, chroma, MFCCs, and tempo features on NumPy/SciPy.",
       "latest_stable": "1.0.1",
+      "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:libsodium-wrappers",
+      "name": "Libsodium Wrappers",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/libsodium-wrappers.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Libsodium wrappers for modern cryptography in JavaScript.",
+      "latest_stable": "0.8.4",
       "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -27155,6 +28600,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:lightweight-charts",
+      "name": "Lightweight Charts",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/lightweight-charts.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TradingView lightweight financial charting library for the web.",
+      "latest_stable": "5.4.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:lilconfig",
       "name": "lilconfig",
       "kind": "library",
@@ -27187,6 +28649,23 @@
       "summary": "Python library producing local interpretable explanations by fitting simple surrogate models around single predictions.",
       "latest_stable": "0.2.0.1",
       "license_spdx": "BSD-2-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:lingui-core",
+      "name": "Core",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/lingui-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "LinguiJS core internationalization runtime.",
+      "latest_stable": "6.13.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -27426,6 +28905,40 @@
       ],
       "summary": "Open-source framework for building realtime voice AI agents over LiveKit WebRTC sessions, with speech, LLM, and tool pipelines in Python.",
       "latest_stable": "1.9.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:livekit-client",
+      "name": "Livekit Client",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "realtime-communication",
+      "path": "knowledge/resources/application-engineering/realtime-communication/livekit-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "LiveKit JS client SDK for realtime audio video and data.",
+      "latest_stable": "2.26.3",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:livekit-components-react",
+      "name": "Components React",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "realtime-communication",
+      "path": "knowledge/resources/application-engineering/realtime-communication/livekit-components-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "LiveKit React components for video conferencing UIs.",
+      "latest_stable": "2.9.26",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -27745,6 +29258,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:localforage",
+      "name": "Localforage",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "nosql-databases",
+      "path": "knowledge/resources/data-systems/nosql-databases/localforage.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "LocalForage async key-value storage with IndexedDB fallback.",
+      "latest_stable": "1.10.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:loco",
       "name": "Loco (Rust)",
       "kind": "framework",
@@ -27966,6 +29496,40 @@
       ],
       "summary": "LoopBack 4 is a TypeScript/Node.js framework for building APIs from models and controllers with built-in OpenAPI generation and datasource connectors.",
       "latest_stable": "8.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:lottie-react-native",
+      "name": "Lottie React Native",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/lottie-react-native.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Lottie animation rendering for React Native apps.",
+      "latest_stable": "7.5.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:lottie-web",
+      "name": "Lottie Web",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/lottie-web.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Lottie animation parser and renderer for web apps.",
+      "latest_stable": "5.13.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -28299,6 +29863,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:maath",
+      "name": "Maath",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/maath.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Math utilities for React Three Fiber and 3D JavaScript scenes.",
+      "latest_stable": "0.10.8",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:macaron",
       "name": "Macaron (Go)",
       "kind": "framework",
@@ -28579,6 +30160,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:maplibre-gl",
+      "name": "MapLibre GL",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/maplibre-gl.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "MapLibre GL JS vector map library forked from Mapbox GL.",
+      "latest_stable": "6.22.0",
+      "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mariadb",
@@ -28932,6 +30530,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:mathjax-full",
+      "name": "MathJax",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/mathjax-full.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "MathJax full package rendering math to accessible output.",
+      "latest_stable": "3.2.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:matlab",
       "name": "MATLAB",
       "kind": "language",
@@ -29119,6 +30734,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:mdxeditor-editor",
+      "name": "MDXEditor",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/mdxeditor-editor.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "MDXEditor React markdown editor with MDX support.",
+      "latest_stable": "4.6.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:mediapipe",
       "name": "MediaPipe",
       "kind": "library",
@@ -29133,6 +30765,23 @@
         "local-inference"
       ],
       "summary": "Apache-2.0 Google framework for building on-device computer-vision and media pipelines (pose, hands, face, segmentation) across mobile and edge.",
+      "latest_stable": "1.4.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:mediapipe-tasks-vision",
+      "name": "Tasks Vision",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "computer-vision",
+      "path": "knowledge/resources/ai-ml/computer-vision/mediapipe-tasks-vision.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "MediaPipe Tasks Vision for browser computer vision tasks.",
       "latest_stable": "1.4.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -29389,6 +31038,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:memory-cache",
+      "name": "Memory Cache",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "caching-kv",
+      "path": "knowledge/resources/data-systems/caching-kv/memory-cache.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Memory-cache simple in-memory cache for Node.js.",
+      "latest_stable": "0.2.0",
+      "license_spdx": "BSD-2-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:memray",
       "name": "memray",
       "kind": "developer_tool",
@@ -29483,6 +31149,23 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:meshoptimizer",
+      "name": "Meshoptimizer",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/meshoptimizer.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Mesh optimization library for compressing glTF and 3D geometry data.",
+      "latest_stable": "1.3.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:meson",
@@ -29848,6 +31531,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:minisearch",
+      "name": "Minisearch",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "search-engines",
+      "path": "knowledge/resources/data-systems/search-engines/minisearch.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "MiniSearch tiny in-memory full-text search engine.",
+      "latest_stable": "7.2.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:minitest",
       "name": "Minitest",
       "kind": "library",
@@ -30049,6 +31749,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:mixpanel-browser",
+      "name": "Mixpanel Browser",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/mixpanel-browser.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Mixpanel Browser SDK capturing product analytics events.",
+      "latest_stable": "2.87.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:mixtral",
       "name": "Mixtral (Mistral AI)",
       "kind": "ai_model",
@@ -30069,6 +31786,23 @@
       "software_status": "maintenance",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:mjml",
+      "name": "Mjml",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/mjml.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "MJML framework compiling responsive email templates to HTML.",
+      "latest_stable": "5.4.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mkdirp",
@@ -30765,6 +32499,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:mqtt-packet",
+      "name": "MQTT Packet",
+      "kind": "library",
+      "primary_category": "foundations",
+      "subcategory": "embedded-iot",
+      "path": "knowledge/resources/foundations/embedded-iot/mqtt-packet.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "MQTT packet encoding and decoding library underpinning MQTT.js.",
+      "latest_stable": "10.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:mruby",
       "name": "mruby",
       "kind": "runtime_toolchain",
@@ -30977,6 +32728,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:mui-x-data-grid",
+      "name": "MUI X Data Grid",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/mui-x-data-grid.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Material UI X data grid component for React tables.",
+      "latest_stable": "9.19.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:multer",
       "name": "Multer",
       "kind": "library",
@@ -30989,6 +32757,23 @@
       "summary": "Middleware for handling multipart/form-data file uploads in Express applications.",
       "latest_stable": "2.5.0",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:multiformats",
+      "name": "Multiformats",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/multiformats.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Multiformats specification implementations for hashes and encodings.",
+      "latest_stable": "14.0.8",
+      "license_spdx": "Apache-2.0 OR MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -31149,6 +32934,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:mysten-sui",
+      "name": "Sui TS SDK",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/mysten-sui.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Mysten Sui TypeScript SDK for the Sui blockchain.",
+      "latest_stable": "3.1.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:naive-ui",
       "name": "Naive UI",
       "kind": "library",
@@ -31301,6 +33103,23 @@
       "summary": "Open-source framework for building native iOS and Android apps from TypeScript/JavaScript with direct access to platform APIs and UI widgets.",
       "latest_stable": "9.1.2",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:nativewind",
+      "name": "Nativewind",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/nativewind.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Tailwind CSS styling for React Native apps via NativeWind.",
+      "latest_stable": "4.2.7",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -31713,6 +33532,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:next-intl",
+      "name": "Next Intl",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/next-intl.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Next-intl internationalization for Next.js applications.",
+      "latest_stable": "4.17.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:nextcord",
       "name": "nextcord",
       "kind": "library",
@@ -31944,6 +33780,57 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:nivo-bar",
+      "name": "Nivo Bar",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/nivo-bar.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Nivo bar chart components for React data visualization.",
+      "latest_stable": "0.99.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:nivo-core",
+      "name": "Nivo Core",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/nivo-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Nivo charting framework core primitives for React data visualization.",
+      "latest_stable": "0.99.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:nivo-line",
+      "name": "Nivo Line",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/nivo-line.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Nivo line chart components for React data visualization.",
+      "latest_stable": "0.99.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:nix",
       "name": "Nix",
       "kind": "runtime_toolchain",
@@ -32000,6 +33887,40 @@
       "summary": "Nmap is a network discovery and security auditing tool that maps hosts and services and probes them for open ports, service banners, OS hints, and scripted checks.",
       "latest_stable": "7.993",
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:node-cache",
+      "name": "Node Cache",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "caching-kv",
+      "path": "knowledge/resources/data-systems/caching-kv/node-cache.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "NodeCache simple in-memory caching module for Node.js.",
+      "latest_stable": "5.1.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:node-cron",
+      "name": "Node Cron",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/node-cron.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Node-cron task scheduler using cron expressions.",
+      "latest_stable": "4.6.0",
+      "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -32385,6 +34306,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:numeral",
+      "name": "Numeral",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/numeral.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Numeral.js number formatting library for JavaScript.",
+      "latest_stable": "2.0.6",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:numpy",
       "name": "NumPy",
       "kind": "library",
@@ -32611,6 +34549,23 @@
       "software_status": "maintenance",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:observablehq-plot",
+      "name": "Observable Plot",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/observablehq-plot.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Observable Plot charting library for concise data graphics.",
+      "latest_stable": "0.6.19",
+      "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:observe",
@@ -32922,6 +34877,23 @@
       "summary": "Remote Kubernetes development environments from an okteto.yaml manifest: `okteto up` syncs local code into a Development Container in-cluster with hot reload, port forwarding, and SSH access.",
       "latest_stable": "3.26.0",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:ol",
+      "name": "OpenLayers (ol)",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/ol.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "OpenLayers package published as ol for web mapping.",
+      "latest_stable": "10.11.0",
+      "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -34286,6 +36258,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:otplib",
+      "name": "Otplib",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/otplib.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "OTP library generating and verifying TOTP and HOTP codes.",
+      "latest_stable": "13.6.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:outlines",
       "name": "outlines",
       "kind": "library",
@@ -35188,6 +37177,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:paypal-react-paypal-js",
+      "name": "React PayPal JS",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/paypal-react-paypal-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React PayPal JS components for Checkout buttons.",
+      "latest_stable": "10.6.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:pdf-lib",
       "name": "pdf-lib",
       "kind": "library",
@@ -35217,6 +37223,23 @@
       "summary": "Generic build of Mozilla's PDF.js library.",
       "latest_stable": "6.5.438",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:pdfmake",
+      "name": "Pdfmake",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/pdfmake.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Client and server PDF generation library using document definitions.",
+      "latest_stable": "0.3.16",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -36320,6 +38343,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:plotly-js",
+      "name": "Plotly.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/plotly-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Interactive charting library supporting statistical, geographic and 3D plots.",
+      "latest_stable": "4.3.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:plug",
       "name": "Plug (Elixir)",
       "kind": "library",
@@ -36765,6 +38805,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:posthog-node",
+      "name": "Posthog Node",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/posthog-node.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "PostHog Node analytics and feature flag client.",
+      "latest_stable": "6.9.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:postman",
       "name": "Postman",
       "kind": "developer_tool",
@@ -36804,6 +38861,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:postprocessing",
+      "name": "Postprocessing",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/postprocessing.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Post-processing effects library for Three.js and WebGL.",
+      "latest_stable": "6.39.6",
+      "license_spdx": "Zlib",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:powershell",
       "name": "PowerShell",
       "kind": "language",
@@ -36823,6 +38897,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pptxgenjs",
+      "name": "PptxGenJS",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/pptxgenjs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "PowerPoint .pptx generator library for JavaScript.",
+      "latest_stable": "4.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pr-agent",
@@ -39113,6 +41204,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:qr-code-styling",
+      "name": "Qr Code Styling",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/qr-code-styling.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "QR Code Styling library creating styled QR codes.",
+      "latest_stable": "1.9.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:qrcode",
       "name": "qrcode",
       "kind": "library",
@@ -39744,6 +41852,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:rate-limiter-flexible",
+      "name": "Rate Limiter Flexible",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/rate-limiter-flexible.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Rate limiter flexible for Node.js protecting endpoints and APIs.",
+      "latest_stable": "11.7.1",
+      "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:ravendb",
       "name": "RavenDB",
       "kind": "database_engine",
@@ -39865,6 +41990,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:react-beautiful-dnd",
+      "name": "React Beautiful DND",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-beautiful-dnd.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Beautiful accessible drag and drop for React lists.",
+      "latest_stable": "13.1.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:react-bootstrap",
       "name": "React Bootstrap",
       "kind": "library",
@@ -39883,6 +42025,125 @@
       ],
       "summary": "Bootstrap-powered React component library rebuilding Bootstrap components as true React components with controlled props and accessibility handling.",
       "latest_stable": "2.10.10",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-chartjs-2",
+      "name": "React Chartjs 2",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-chartjs-2.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "ReactChartjs2 wrapper components for Chart.js in React.",
+      "latest_stable": "6.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-data-grid",
+      "name": "React Data Grid",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-data-grid.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Excel-like grid component for React applications.",
+      "latest_stable": "7.0.0-beta.64",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-dropzone",
+      "name": "React Dropzone",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-dropzone.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React hook and component for file dropzone uploads.",
+      "latest_stable": "20.2.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-easy-crop",
+      "name": "React Easy Crop",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-easy-crop.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React-Easy-Crop image cropping component for React.",
+      "latest_stable": "6.2.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-email-components",
+      "name": "Components",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/react-email-components.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React Email components for building email templates.",
+      "latest_stable": "1.0.12",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-final-form",
+      "name": "React Final Form",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-final-form.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React Final Form subscription-based form state library.",
+      "latest_stable": "7.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-google-maps-api",
+      "name": "React Google Maps",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-google-maps-api.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React components for Google Maps JavaScript API.",
+      "latest_stable": "2.20.8",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -39910,6 +42171,57 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:react-i18next",
+      "name": "React I18next",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-i18next.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React bindings for i18next translations.",
+      "latest_stable": "18.0.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-intl",
+      "name": "React Intl",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-intl.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React Intl internationalization components via FormatJS.",
+      "latest_stable": "12.2.3",
+      "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-konva",
+      "name": "React Konva",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/react-konva.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React bindings for Konva canvas library.",
+      "latest_stable": "19.3.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:react-native",
       "name": "React Native",
       "kind": "framework",
@@ -39929,6 +42241,448 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:react-native-appsflyer",
+      "name": "React Native Appsflyer",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-appsflyer.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "AppsFlyer attribution SDK for React Native apps.",
+      "latest_stable": "7.0.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-async-storage-async-storage",
+      "name": "Async Storage",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-async-storage-async-storage.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Asynchronous persistent key-value storage for React Native.",
+      "latest_stable": "3.1.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-calendars",
+      "name": "React Native Calendars",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-calendars.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Calendar components for React Native including agendas and expandable dates.",
+      "latest_stable": "1.1314.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-community-netinfo",
+      "name": "Netinfo",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-community-netinfo.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Network connectivity information for React Native apps.",
+      "latest_stable": "12.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-device-info",
+      "name": "React Native Device Info",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-device-info.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Device information utilities for React Native apps.",
+      "latest_stable": "15.0.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-fs",
+      "name": "React Native Fs",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-fs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "File system access module for React Native apps.",
+      "latest_stable": "2.20.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-gesture-handler",
+      "name": "React Native Gesture Handler",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-gesture-handler.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Gesture handling system for React Native touch interactions.",
+      "latest_stable": "3.5.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-keychain",
+      "name": "React Native Keychain",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-keychain.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Secure credential storage for React Native using platform keychains.",
+      "latest_stable": "11.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-maps",
+      "name": "React Native Maps",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-maps.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Map component for React Native using Google Maps or Apple Maps.",
+      "latest_stable": "1.29.11",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-mmkv",
+      "name": "React Native Mmkv",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-mmkv.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Fast synchronous key-value storage for React Native backed by MMKV.",
+      "latest_stable": "4.3.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-paper",
+      "name": "React Native Paper",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-paper.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Material Design component library for React Native.",
+      "latest_stable": "5.15.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-permissions",
+      "name": "React Native Permissions",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-permissions.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Permission checking and requesting for React Native platform APIs.",
+      "latest_stable": "5.7.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-reanimated",
+      "name": "React Native Reanimated",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-reanimated.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Animations library for React Native built on worklets for 60fps motion.",
+      "latest_stable": "4.8.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-safe-area-context",
+      "name": "React Native Safe Area Context",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-safe-area-context.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Safe area insets context provider for React Native screens.",
+      "latest_stable": "5.11.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-screens",
+      "name": "React Native Screens",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-screens.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Native screen primitives and navigation optimizations for React Native.",
+      "latest_stable": "4.31.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-svg",
+      "name": "React Native Svg",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-svg.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "SVG rendering library for React Native apps.",
+      "latest_stable": "15.16.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-webview",
+      "name": "React Native Webview",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-webview.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "WebView component for React Native embedding web content.",
+      "latest_stable": "14.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-worklets",
+      "name": "React Native Worklets",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-native-worklets.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Worklets runtime for React Native animation and gesture threads.",
+      "latest_stable": "0.14.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-navigation-bottom-tabs",
+      "name": "React Navigation Bottom Tabs",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-navigation-bottom-tabs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Bottom tab navigator for React Navigation.",
+      "latest_stable": "7.22.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-navigation-drawer",
+      "name": "React Navigation Drawer",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-navigation-drawer.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Drawer navigator for React Navigation.",
+      "latest_stable": "7.14.6",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-navigation-native",
+      "name": "React Navigation",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-navigation-native.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Navigation core for React Navigation in React Native apps.",
+      "latest_stable": "7.5.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-navigation-native-stack",
+      "name": "React Navigation Native Stack",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-navigation-native-stack.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Native stack navigator for React Navigation using platform primitives.",
+      "latest_stable": "7.21.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-navigation-stack",
+      "name": "React Navigation Stack",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/react-navigation-stack.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Stack navigator for React Navigation.",
+      "latest_stable": "7.12.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-pdf",
+      "name": "React PDF",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-pdf.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React PDF viewer component built on PDF.js.",
+      "latest_stable": "11.1.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-pdf-renderer",
+      "name": "React PDF Renderer",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-pdf-renderer.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React renderer for generating PDF documents declaratively.",
+      "latest_stable": "4.9.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-qr-code",
+      "name": "React Qr Code",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-qr-code.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React QR code SVG component.",
+      "latest_stable": "2.2.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:react-redux",
@@ -39970,6 +42724,125 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:react-spring-core",
+      "name": "Core",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-spring-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Spring physics animation core for React Spring renderers.",
+      "latest_stable": "10.1.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-spring-web",
+      "name": "Web",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-spring-web.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Spring physics animation for React web applications.",
+      "latest_stable": "10.1.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-three-drei",
+      "name": "drei",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/react-three-drei.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Helper components and tools for React Three Fiber scenes.",
+      "latest_stable": "10.7.9",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-three-fiber",
+      "name": "React Three Fiber",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/react-three-fiber.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React renderer for Three.js enabling declarative 3D scenes in React.",
+      "latest_stable": "9.8.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-three-postprocessing",
+      "name": "Postprocessing",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/react-three-postprocessing.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Postprocessing effects integration for React Three Fiber.",
+      "latest_stable": "3.2.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-virtualized",
+      "name": "React Virtualized",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-virtualized.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React Virtualized components for windowed lists and tables.",
+      "latest_stable": "10.0.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-window",
+      "name": "React Window",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/react-window.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React Window virtualized list and grid components.",
+      "latest_stable": "2.5.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:read-pkg",
@@ -40244,6 +43117,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:redux-persist",
+      "name": "Redux Persist",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "state-data-fetching",
+      "path": "knowledge/resources/application-engineering/state-data-fetching/redux-persist.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Redux state persistence into storage for React apps.",
+      "latest_stable": "6.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:redux-thunk",
       "name": "redux-thunk",
       "kind": "library",
@@ -40317,6 +43207,40 @@
       "summary": "Alternative regular expression module, to replace re.",
       "latest_stable": "2026.12.10",
       "license_spdx": "Apache-2.0 AND CNRI-Python",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:rehype-raw",
+      "name": "Rehype Raw",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/rehype-raw.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Rehype plugin rendering raw HTML in markdown processing.",
+      "latest_stable": "7.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:rehype-sanitize",
+      "name": "Rehype Sanitize",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/rehype-sanitize.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Rehype plugin sanitizing HTML in processed markdown.",
+      "latest_stable": "6.0.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -41965,6 +44889,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:sanity-client",
+      "name": "Client",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "cms-content-platforms",
+      "path": "knowledge/resources/application-engineering/cms-content-platforms/sanity-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Sanity JS client querying content from Sanity projects.",
+      "latest_stable": "8.18.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:sap-hana",
       "name": "SAP HANA",
       "kind": "database_engine",
@@ -42508,6 +45449,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:segment-analytics-next",
+      "name": "Analytics Next",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/segment-analytics-next.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Segment Analytics Next browser tracking library.",
+      "latest_stable": "1.84.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:segment-anything",
       "name": "Segment Anything",
       "kind": "library",
@@ -42777,6 +45735,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:sentry-nextjs",
+      "name": "Nextjs",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/sentry-nextjs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Sentry Next.js SDK for full-stack monitoring.",
+      "latest_stable": "11.27.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:seq",
       "name": "Seq",
       "kind": "developer_tool",
@@ -42872,6 +45847,23 @@
       "summary": "Serialize JavaScript to a superset of JSON that includes regular expressions and functions.",
       "latest_stable": "7.1.5",
       "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:serialport-parser-readline",
+      "name": "Parser Readline",
+      "kind": "library",
+      "primary_category": "foundations",
+      "subcategory": "embedded-iot",
+      "path": "knowledge/resources/foundations/embedded-iot/serialport-parser-readline.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "SerialPort readline parser splitting serial data by lines.",
+      "latest_stable": "13.0.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -43201,6 +46193,74 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:shopify-flash-list",
+      "name": "FlashList",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/shopify-flash-list.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Recycling virtualized list for high-performance React Native scrolling.",
+      "latest_stable": "2.3.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:shopify-shopify-api",
+      "name": "Shopify API",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/shopify-shopify-api.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Shopify API library for app authentication and GraphQL Admin.",
+      "latest_stable": "15.1.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:short-unique-id",
+      "name": "Short Unique Id",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/short-unique-id.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Short-unique-id flexible unique identifier generator.",
+      "latest_stable": "5.3.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:showdown",
+      "name": "Showdown",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/showdown.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Bidirectional Markdown to HTML converter for JavaScript.",
+      "latest_stable": "2.1.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:sidekiq",
       "name": "Sidekiq",
       "kind": "library",
@@ -43236,6 +46296,23 @@
       "summary": "Apache-2.0 high-volume log/metrics analytics database ingesting logs and metrics at scale with SQL/PipeR-style querying, Elasticsearch-compatible APIs, and a lightweight single-binary deployment.",
       "latest_stable": "1.0.57",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:sigma",
+      "name": "Sigma.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/sigma.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Graph drawing library for network exploration in the browser.",
+      "latest_stable": "4.1.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -43360,6 +46437,40 @@
       "summary": "Simian Army is Netflix's suite of chaos and resilience tools for AWS environments, including Chaos Monkey instance termination and Latency Monkey latency injection tools.",
       "latest_stable": "2.5.3",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:simplewebauthn-browser",
+      "name": "Browser",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/simplewebauthn-browser.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "SimpleWebAuthn browser client for WebAuthn passkeys.",
+      "latest_stable": "14.2.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:simplewebauthn-server",
+      "name": "Server",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/simplewebauthn-server.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "SimpleWebAuthn server library for WebAuthn registration.",
+      "latest_stable": "14.2.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -43635,6 +46746,40 @@
       ],
       "summary": "The Slack API Platform SDK for Python.",
       "latest_stable": "3.51.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:slate",
+      "name": "Slate Editor",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/slate.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Slate rich text editor framework for React.",
+      "latest_stable": "0.147.8",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:slate-react",
+      "name": "Slate React",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/slate-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React bindings for the Slate text editor framework.",
+      "latest_stable": "0.147.9",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -43997,6 +47142,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:socket-io-client",
+      "name": "Socket.io Client",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/socket-io-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Socket.IO client library for realtime communication.",
+      "latest_stable": "4.8.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:sockjs-client",
+      "name": "Sockjs Client",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/sockjs-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "SockJS client for WebSocket emulation fallbacks.",
+      "latest_stable": "1.6.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:soketi",
       "name": "Soketi",
       "kind": "developer_tool",
@@ -44013,6 +47192,40 @@
       ],
       "summary": "Open-source self-hostable WebSockets server compatible with the Pusher protocol for broadcasting events to many clients over channels.",
       "latest_stable": "1.6.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:solana-wallet-adapter-base",
+      "name": "Solana Wallet Adapter Base",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/solana-wallet-adapter-base.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Solana wallet adapter base interfaces for dApps.",
+      "latest_stable": "0.9.28",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:solana-web3-js",
+      "name": "Solana Web3.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/solana-web3-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Solana web3.js JavaScript API for Solana blockchain.",
+      "latest_stable": "3.2.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -44269,6 +47482,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:sortablejs",
+      "name": "SortableJS",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/sortablejs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "SortableJS drag-and-drop library for lists.",
+      "latest_stable": "1.15.7",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:sortedcontainers",
       "name": "sortedcontainers",
       "kind": "library",
@@ -44471,6 +47701,23 @@
       "summary": "A list of SPDX license identifiers.",
       "latest_stable": "3.0.24",
       "license_spdx": "CC0-1.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:speakeasy",
+      "name": "Speakeasy",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/speakeasy.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Speakeasy two-factor authentication library for Node.js.",
+      "latest_stable": "2.0.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -45812,6 +49059,40 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:stripe-react-stripe-js",
+      "name": "React Stripe.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/stripe-react-stripe-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React Stripe.js components for Payment Element flows.",
+      "latest_stable": "8.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:stripe-stripe-js",
+      "name": "Stripe.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/stripe-stripe-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Stripe.js loader for Stripe payment elements in the browser.",
+      "latest_stable": "10.5.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:strongswan",
       "name": "strongSwan",
       "kind": "developer_tool",
@@ -46073,6 +49354,23 @@
       "latest_stable": "0.0.14",
       "license_spdx": "MIT",
       "software_status": "maintenance",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:superstruct",
+      "name": "Superstruct",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/superstruct.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Superstruct runtime type validation and coercion library.",
+      "latest_stable": "2.0.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
@@ -46422,6 +49720,23 @@
       "summary": "PHP coroutine-based async server and framework extension for building high-performance HTTP, WebSocket, and RPC services with long-lived worker processes.",
       "latest_stable": "6.3.1",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:swr",
+      "name": "SWR",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "state-data-fetching",
+      "path": "knowledge/resources/application-engineering/state-data-fetching/swr.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "SWR React Hooks library for remote data fetching and caching.",
+      "latest_stable": "2.5.1",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -47317,6 +50632,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:tensorflow-tfjs",
+      "name": "TensorFlow.js",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/tensorflow-tfjs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TensorFlow.js machine learning library for browsers and Node.",
+      "latest_stable": "4.22.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:tensorrt-llm",
       "name": "TensorRT-LLM",
       "kind": "library",
@@ -47848,6 +51180,40 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:three-mesh-bvh",
+      "name": "Three Mesh Bvh",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/three-mesh-bvh.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Accelerated raycasting and spatial queries for Three.js meshes using BVH trees.",
+      "latest_stable": "0.10.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:three-stdlib",
+      "name": "Three Stdlib",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/three-stdlib.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Standalone Three.js examples modules published as typed npm packages.",
+      "latest_stable": "2.36.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:threejs",
       "name": "Three.js",
       "kind": "library",
@@ -48096,6 +51462,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:tinycolor2",
+      "name": "TinyColor2",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/tinycolor2.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TinyColor2 color manipulation library for JavaScript.",
+      "latest_stable": "1.6.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:tinycss2",
       "name": "tinycss2",
       "kind": "library",
@@ -48108,6 +51491,23 @@
       "summary": "A tiny CSS parser package.",
       "latest_stable": "1.5.1",
       "license_spdx": "BSD License",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:tinymce-tinymce-react",
+      "name": "TinyMCE React",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/tinymce-tinymce-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React wrapper for the TinyMCE rich text editor.",
+      "latest_stable": "6.3.1",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -49062,6 +52462,40 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:turf-turf",
+      "name": "Turf.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/turf-turf.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Geospatial analysis library using GeoJSON for the web.",
+      "latest_stable": "7.5.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:turndown",
+      "name": "Turndown",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/turndown.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "HTML to Markdown converter for JavaScript.",
+      "latest_stable": "7.2.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:turso",
       "name": "Turso (libSQL)",
       "kind": "database_engine",
@@ -49081,6 +52515,40 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:tus-js-client",
+      "name": "Tus JS Client",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/tus-js-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Tus resumable upload client for JavaScript.",
+      "latest_stable": "4.3.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:tweenjs-tween-js",
+      "name": "Tween.js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "game-development",
+      "path": "knowledge/resources/application-engineering/game-development/tweenjs-tween-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Tweening engine for JavaScript animations and 3D scene motion.",
+      "latest_stable": "25.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tweetnacl",
@@ -49531,6 +52999,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:ulid",
+      "name": "ULID",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/ulid.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "ULID universally unique lexicographically sortable identifiers.",
+      "latest_stable": "3.0.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:ultralight",
       "name": "Ultralight",
       "kind": "framework",
@@ -49743,6 +53228,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:unleash-client",
+      "name": "unleash-client-node",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/unleash-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Unleash feature flag client for Node.js server applications.",
+      "latest_stable": "6.12.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:unreal",
       "name": "Unreal Engine",
       "kind": "developer_tool",
@@ -49817,6 +53319,23 @@
       ],
       "summary": "European IaaS cloud from UpCloud providing virtual servers, managed storage, networking, and Kubernetes through a REST API, upcloud-cli, and console.",
       "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:uppy-core",
+      "name": "Uppy Core",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/uppy-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Uppy core file uploader logic for resumable uploads.",
+      "latest_stable": "6.3.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -50375,6 +53894,57 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:vega",
+      "name": "Vega",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/vega.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Data visualization grammar for declarative interactive charts.",
+      "latest_stable": "6.4.2",
+      "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:vega-embed",
+      "name": "Vega Embed",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/vega-embed.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Embeds Vega and Vega-Lite visualizations into web pages.",
+      "latest_stable": "7.5.0",
+      "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:vega-lite",
+      "name": "Vega-Lite",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/vega-lite.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "High-level declarative visualization grammar built on Vega.",
+      "latest_stable": "6.5.0",
+      "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:velox",
       "name": "Velox",
       "kind": "library",
@@ -50625,6 +54195,57 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:victory",
+      "name": "Victory",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/victory.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Data visualization components for React including charts and axes.",
+      "latest_stable": "38.2.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:victory-native",
+      "name": "Victory Native",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "mobile-frameworks",
+      "path": "knowledge/resources/application-engineering/mobile-frameworks/victory-native.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Victory charting components for React Native.",
+      "latest_stable": "44.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:viem",
+      "name": "Viem",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/viem.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Viem TypeScript-first Ethereum client library.",
+      "latest_stable": "2.58.13",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:vim",
       "name": "Vim",
       "kind": "developer_tool",
@@ -50667,6 +54288,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:virtua",
+      "name": "Virtua",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/virtua.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Virtua virtual list library for React and other frameworks.",
+      "latest_stable": "0.56.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:virtualenv",
       "name": "virtualenv",
       "kind": "developer_tool",
@@ -50679,6 +54317,23 @@
       "summary": "Virtual Python Environment builder.",
       "latest_stable": "21.17.4",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:vis-network",
+      "name": "Vis Network",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/vis-network.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Vis.js network graph visualization library.",
+      "latest_stable": "10.1.7",
+      "license_spdx": "(Apache-2.0 OR MIT)",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -50722,6 +54377,57 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:visx-responsive",
+      "name": "Visx Responsive",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/visx-responsive.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "VisX responsive helpers for chart sizing in React.",
+      "latest_stable": "4.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:visx-scale",
+      "name": "Visx Scale",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/visx-scale.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "VisX scale utilities for chart axes in React visualizations.",
+      "latest_stable": "4.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:visx-shape",
+      "name": "Visx Shape",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/visx-shape.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "VisX shape primitives for building custom SVG charts in React.",
+      "latest_stable": "4.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:vite",
@@ -50937,6 +54643,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:vue-i18n",
+      "name": "Vue I18n",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/vue-i18n.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Vue i18n internationalization plugin for Vue applications.",
+      "latest_stable": "11.4.29",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:vuepress",
       "name": "VuePress",
       "kind": "developer_tool",
@@ -51054,6 +54777,40 @@
       "summary": "WAFW00F is a Python web application firewall fingerprinting tool that probes a site's responses to identify which WAF product protects it.",
       "latest_stable": "2.4.2",
       "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:wagmi",
+      "name": "Wagmi",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/wagmi.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Wagmi React hooks for Ethereum wallets and contracts.",
+      "latest_stable": "3.7.12",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:wagmi-core",
+      "name": "Wagmi Core",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/wagmi-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Wagmi core framework-agnostic Ethereum client.",
+      "latest_stable": "3.6.10",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -52526,6 +56283,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:xlsx",
+      "name": "SheetJS CE",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/xlsx.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "SheetJS spreadsheet library reading and writing workbook formats.",
+      "latest_stable": "0.18.5",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:xlsxwriter",
       "name": "xlsxwriter",
       "kind": "library",
@@ -52653,6 +56427,23 @@
       "summary": "Python binding for xxHash.",
       "latest_stable": "4.1.0",
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:xyflow-react",
+      "name": "React Flow",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "frontend-frameworks",
+      "path": "knowledge/resources/application-engineering/frontend-frameworks/xyflow-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React Flow (@xyflow/react) node-based flowchart and diagram editor.",
+      "latest_stable": "13.1.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -52853,6 +56644,23 @@
       "summary": "PHP framework providing MVC routing, ActiveRecord ORM, RBAC, caching, and code generation for web applications and REST APIs.",
       "latest_stable": "2.0.55",
       "license_spdx": "BSD-3-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:yjs",
+      "name": "Yjs",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "realtime-communication",
+      "path": "knowledge/resources/application-engineering/realtime-communication/yjs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Yjs CRDT framework for shared collaborative documents.",
+      "latest_stable": "13.6.33",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"

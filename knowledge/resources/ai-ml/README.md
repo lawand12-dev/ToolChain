@@ -191,6 +191,7 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 | [ta](./ai-sdks-frameworks/ta.md) | `tech:ta` | `library` | `0.11.0` | `MIT` | active (partially_verified) | Technical Analysis Library in Python. |
 | [TA-Lib](./ai-sdks-frameworks/ta-lib.md) | `tech:ta-lib` | `library` | `0.8.4` | `unknown` | active (partially_verified) | Python wrapper for TA-Lib, the technical analysis library. |
 | [TensorFlow](./ai-sdks-frameworks/tensorflow.md) | `tech:tensorflow` | `library` | `2.22.0` | `Apache-2.0` | active (partially_verified) | Google open-source end-to-end ML platform for training and serving neural networks, with Keras APIs and TFX production tooling. |
+| [TensorFlow.js](./ai-sdks-frameworks/tensorflow-tfjs.md) | `tech:tensorflow-tfjs` | `library` | `4.22.0` | `Apache-2.0` | active (partially_verified) | TensorFlow.js machine learning library for browsers and Node. |
 | [threadpoolctl](./ai-sdks-frameworks/threadpoolctl.md) | `tech:threadpoolctl` | `library` | `3.8.0` | `BSD-3-Clause` | active (partially_verified) | Python helpers to limit the number of threads used by threadpool-backed native libraries for scientific computing and data science, such as BLAS and OpenMP. |
 | [tiktoken](./ai-sdks-frameworks/tiktoken.md) | `tech:tiktoken` | `library` | `0.14.0` | `unknown` | active (partially_verified) | tiktoken is a fast BPE tokeniser for use with OpenAI's models. |
 | [tokenizers](./ai-sdks-frameworks/tokenizers.md) | `tech:tokenizers` | `library` | `0.23.3` | `Apache-2.0` | active (partially_verified) | Tokenizers Provides an implementation of today's most used tokenizers, with a focus on performance and versatility. |
@@ -283,6 +284,7 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 | [Segment Anything](./computer-vision/segment-anything.md) | `tech:segment-anything` | `library` | `unknown` | `Apache-2.0` | active (partially_verified) | Apache-2.0 Meta research library for promptable image segmentation: point/box prompt SAM models that return masks for arbitrary objects. |
 | [Sharp](./computer-vision/sharp.md) | `tech:sharp` | `library` | `0.35.6` | `Apache-2.0` | active (partially_verified) | High-performance Node image processing based on libvips for resizing, formats and transforms. |
 | [Supervision](./computer-vision/supervision.md) | `tech:supervision` | `library` | `0.33.2` | `MIT` | active (partially_verified) | MIT Python computer-vision utilities from Roboflow for detection/tracking workflows, annotation, and dataset handling. |
+| [Tasks Vision](./computer-vision/mediapipe-tasks-vision.md) | `tech:mediapipe-tasks-vision` | `library` | `1.4.0` | `Apache-2.0` | active (partially_verified) | MediaPipe Tasks Vision for browser computer vision tasks. |
 | [Ultralytics](./computer-vision/ultralytics.md) | `tech:ultralytics` | `library` | `8.4.235` | `AGPL-3.0-only` | active (partially_verified) | AGPL-3.0 Python YOLO library for training, validating, and deploying real-time object detection, segmentation, pose, and classification models. |
 
 ## Speech & Audio AI (`speech-audio-ai/`)

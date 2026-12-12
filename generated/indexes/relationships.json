@@ -7807,6 +7807,10 @@
     ],
     "incoming": []
   },
+  "tech:adyen-adyen-web": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:aerospike": {
     "outgoing": [
       {
@@ -8889,7 +8893,19 @@
       }
     ]
   },
+  "tech:amplitude-analytics-browser": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:amplitude-analytics-node": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:amqp": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:amqplib": {
     "outgoing": [],
     "incoming": []
   },
@@ -9119,6 +9135,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:animejs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:anndata": {
@@ -9703,6 +9723,10 @@
       }
     ]
   },
+  "tech:apollo-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:apollo-server": {
     "outgoing": [
       {
@@ -10228,6 +10252,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:argon2": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:argon2-cffi": {
@@ -10958,6 +10986,10 @@
     "incoming": []
   },
   "tech:asttokens": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:async-mutex": {
     "outgoing": [],
     "incoming": []
   },
@@ -11828,6 +11860,10 @@
     ],
     "incoming": []
   },
+  "tech:await-to-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:awk": {
     "outgoing": [
       {
@@ -12093,6 +12129,14 @@
         ]
       }
     ]
+  },
+  "tech:aws-amplify": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aws-amplify-ui-react": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:aws-cdk": {
     "outgoing": [
@@ -14094,6 +14138,10 @@
     ],
     "incoming": []
   },
+  "tech:big-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:bignumber-js": {
     "outgoing": [],
     "incoming": []
@@ -14289,6 +14337,14 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:bip32": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:bip39": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:bird": {
     "outgoing": [
       {
@@ -14301,6 +14357,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:bitcoinjs-lib": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:bitwarden": {
@@ -14905,6 +14965,10 @@
     ],
     "incoming": []
   },
+  "tech:bottleneck": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:boxen": {
     "outgoing": [],
     "incoming": []
@@ -14982,6 +15046,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:braintree-web": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:braintrust": {
@@ -15078,6 +15146,10 @@
     ]
   },
   "tech:brotli": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:browser-image-compression": {
     "outgoing": [],
     "incoming": []
   },
@@ -15743,6 +15815,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:bull": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:bullmq": {
@@ -16540,6 +16616,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:camera-controls": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:candle": {
@@ -18016,6 +18096,10 @@
     ],
     "incoming": []
   },
+  "tech:chroma-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:chrome-devtools": {
     "outgoing": [
       {
@@ -18476,6 +18560,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:class-transformer": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:class-validator": {
@@ -20137,6 +20225,10 @@
       }
     ]
   },
+  "tech:cobe": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cobol": {
     "outgoing": [
       {
@@ -20938,6 +21030,10 @@
       }
     ]
   },
+  "tech:coinbase-wallet-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:colima": {
     "outgoing": [
       {
@@ -20979,6 +21075,10 @@
     ]
   },
   "tech:colorama": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:colord": {
     "outgoing": [],
     "incoming": []
   },
@@ -21093,6 +21193,10 @@
     ],
     "incoming": []
   },
+  "tech:commonmark": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:compare-versions": {
     "outgoing": [],
     "incoming": []
@@ -21178,6 +21282,10 @@
     ]
   },
   "tech:compression": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:compressorjs": {
     "outgoing": [],
     "incoming": []
   },
@@ -21676,6 +21784,10 @@
       }
     ]
   },
+  "tech:contentful-management": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:context-dev": {
     "outgoing": [
       {
@@ -21890,6 +22002,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:coral-xyz-anchor": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:cordova": {
@@ -22728,7 +22844,19 @@
     ],
     "incoming": []
   },
+  "tech:cron": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cron-parser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:croniter": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cropperjs": {
     "outgoing": [],
     "incoming": []
   },
@@ -22792,6 +22920,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:crypto-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:cryptography": {
@@ -23011,6 +23143,10 @@
     ],
     "incoming": []
   },
+  "tech:culori": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:curl": {
     "outgoing": [
       {
@@ -23028,6 +23164,10 @@
     "incoming": []
   },
   "tech:curl-cffi": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:currency-js": {
     "outgoing": [],
     "incoming": []
   },
@@ -23288,6 +23428,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:cytoscape": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:d": {
     "outgoing": [
       {
@@ -23461,6 +23605,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:daily-co-daily-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:daisyui": {
@@ -23723,6 +23871,14 @@
       }
     ]
   },
+  "tech:datadog-browser-logs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:datadog-browser-rum": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:datagrip": {
     "outgoing": [
       {
@@ -23774,6 +23930,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:date-fns-tz": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:datomic": {
@@ -24155,6 +24315,10 @@
     ],
     "incoming": []
   },
+  "tech:dd-trace": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:debounce": {
     "outgoing": [],
     "incoming": []
@@ -24180,6 +24344,14 @@
     "incoming": []
   },
   "tech:decimal-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:deck-gl-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:deck-gl-layers": {
     "outgoing": [],
     "incoming": []
   },
@@ -25407,6 +25579,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:dexie": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:dgraph": {
     "outgoing": [
       {
@@ -25744,6 +25920,14 @@
     "incoming": []
   },
   "tech:dlt": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dnd-kit-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dnd-kit-sortable": {
     "outgoing": [],
     "incoming": []
   },
@@ -27479,6 +27663,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:docx": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:doit": {
     "outgoing": [
       {
@@ -27964,6 +28152,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:draco3d": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:draft-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:dragonfly": {
@@ -29145,6 +29341,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:echarts-for-react": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:echo": {
@@ -30875,6 +31075,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:ethers": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:evans": {
     "outgoing": [
       {
@@ -31303,6 +31507,10 @@
       }
     ]
   },
+  "tech:expo-vector-icons": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:express": {
     "outgoing": [
       {
@@ -31460,6 +31668,10 @@
     ],
     "incoming": []
   },
+  "tech:express-validator": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:extjs": {
     "outgoing": [
       {
@@ -31504,6 +31716,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:fabric": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:face-recognition": {
@@ -32511,7 +32727,15 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:file-saver": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:filelock": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:final-form": {
     "outgoing": [],
     "incoming": []
   },
@@ -32869,6 +33093,10 @@
     ],
     "incoming": []
   },
+  "tech:flags": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:flake8": {
     "outgoing": [
       {
@@ -33096,6 +33324,10 @@
     "incoming": []
   },
   "tech:flatbuffers": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:flatpickr": {
     "outgoing": [],
     "incoming": []
   },
@@ -33869,6 +34101,22 @@
     ],
     "incoming": []
   },
+  "tech:formatjs-intl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:formidable": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:formik": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:formkit-auto-animate": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:forth": {
     "outgoing": [
       {
@@ -34381,6 +34629,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:fullcalendar-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fullcalendar-react": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fuse-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:fusionauth": {
@@ -37102,6 +37362,10 @@
     ],
     "incoming": []
   },
+  "tech:gltf-transform-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:gluon": {
     "outgoing": [
       {
@@ -38163,6 +38427,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:googlemaps-js-api-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:googletest": {
     "outgoing": [
       {
@@ -38944,6 +39212,10 @@
     ]
   },
   "tech:graphql-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:graphql-tag": {
     "outgoing": [],
     "incoming": []
   },
@@ -39979,6 +40251,10 @@
     "incoming": []
   },
   "tech:h3": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:h3-js": {
     "outgoing": [],
     "incoming": []
   },
@@ -42060,7 +42336,15 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:howler": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hpack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:html2canvas": {
     "outgoing": [],
     "incoming": []
   },
@@ -42591,6 +42875,10 @@
     ],
     "incoming": []
   },
+  "tech:i18next": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:iar": {
     "outgoing": [
       {
@@ -42748,6 +43036,10 @@
     "incoming": []
   },
   "tech:idb": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:idb-keyval": {
     "outgoing": [],
     "incoming": []
   },
@@ -43265,6 +43557,10 @@
       }
     ]
   },
+  "tech:interactjs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:internlm2": {
     "outgoing": [],
     "incoming": []
@@ -43299,6 +43595,10 @@
     "incoming": []
   },
   "tech:invoke": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:io-ts": {
     "outgoing": [],
     "incoming": []
   },
@@ -44895,7 +45195,15 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:js-joda-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:js-yaml": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:jsbarcode": {
     "outgoing": [],
     "incoming": []
   },
@@ -44924,6 +45232,10 @@
     "incoming": []
   },
   "tech:json-stringify-safe": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:json2csv": {
     "outgoing": [],
     "incoming": []
   },
@@ -45022,6 +45334,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:jspdf": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:jsx-a11y": {
@@ -45812,6 +46128,10 @@
     ]
   },
   "tech:kafka-python": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:kafkajs": {
     "outgoing": [],
     "incoming": []
   },
@@ -46852,6 +47172,10 @@
         ]
       }
     ]
+  },
+  "tech:konva": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:kotest": {
     "outgoing": [
@@ -49872,6 +50196,14 @@
       }
     ]
   },
+  "tech:launchdarkly-js-client-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:launchdarkly-node-server-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:lazygit": {
     "outgoing": [
       {
@@ -50310,6 +50642,10 @@
     ],
     "incoming": []
   },
+  "tech:libphonenumber-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:librosa": {
     "outgoing": [
       {
@@ -50347,6 +50683,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:libsodium-wrappers": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:lightgbm": {
@@ -50483,6 +50823,10 @@
     ],
     "incoming": []
   },
+  "tech:lightweight-charts": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:lilconfig": {
     "outgoing": [],
     "incoming": []
@@ -50514,6 +50858,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:lingui-core": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:linkerd": {
@@ -51001,6 +51349,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:livekit-client": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:livekit-components-react": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:livewire": {
@@ -51820,6 +52176,10 @@
     ],
     "incoming": []
   },
+  "tech:localforage": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:loco": {
     "outgoing": [
       {
@@ -52108,6 +52468,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:lottie-react-native": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:lottie-web": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:love2d": {
@@ -52574,6 +52942,10 @@
     ],
     "incoming": []
   },
+  "tech:maath": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:macaron": {
     "outgoing": [
       {
@@ -52968,6 +53340,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:maplibre-gl": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mariadb": {
@@ -53367,6 +53743,10 @@
     ],
     "incoming": []
   },
+  "tech:mathjax-full": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:matlab": {
     "outgoing": [
       {
@@ -53551,6 +53931,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:mdxeditor-editor": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mediapipe": {
     "outgoing": [
       {
@@ -53618,6 +54002,10 @@
         ]
       }
     ]
+  },
+  "tech:mediapipe-tasks-vision": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:mediasoup": {
     "outgoing": [
@@ -54087,6 +54475,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:memory-cache": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:memray": {
     "outgoing": [],
     "incoming": []
@@ -54177,6 +54569,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:meshoptimizer": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:meson": {
@@ -54710,6 +55106,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:minisearch": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:minitest": {
     "outgoing": [
       {
@@ -55013,6 +55413,10 @@
       }
     ]
   },
+  "tech:mixpanel-browser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mixtral": {
     "outgoing": [
       {
@@ -55050,6 +55454,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:mjml": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mkdirp": {
@@ -56279,6 +56687,10 @@
     ],
     "incoming": []
   },
+  "tech:mqtt-packet": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mruby": {
     "outgoing": [
       {
@@ -56592,6 +57004,10 @@
       }
     ]
   },
+  "tech:mui-x-data-grid": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:multer": {
     "outgoing": [
       {
@@ -56606,6 +57022,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:multiformats": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:multion": {
@@ -57161,6 +57581,10 @@
     ],
     "incoming": []
   },
+  "tech:mysten-sui": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:naive-ui": {
     "outgoing": [
       {
@@ -57355,6 +57779,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:nativewind": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:nats": {
@@ -58223,6 +58651,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:next-intl": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:nextcord": {
@@ -59159,6 +59591,18 @@
       }
     ]
   },
+  "tech:nivo-bar": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:nivo-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:nivo-line": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:nix": {
     "outgoing": [],
     "incoming": [
@@ -59391,6 +59835,14 @@
         ]
       }
     ]
+  },
+  "tech:node-cache": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:node-cron": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:node-fetch": {
     "outgoing": [],
@@ -60726,6 +61178,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:numeral": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:numpy": {
     "outgoing": [
       {
@@ -61255,6 +61711,10 @@
       }
     ]
   },
+  "tech:observablehq-plot": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:observe": {
     "outgoing": [
       {
@@ -61681,6 +62141,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ol": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ollama": {
@@ -65001,6 +65465,10 @@
       }
     ]
   },
+  "tech:otplib": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:outlines": {
     "outgoing": [],
     "incoming": []
@@ -66262,11 +66730,19 @@
     ],
     "incoming": []
   },
+  "tech:paypal-react-paypal-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pdf-lib": {
     "outgoing": [],
     "incoming": []
   },
   "tech:pdfjs-dist": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pdfmake": {
     "outgoing": [],
     "incoming": []
   },
@@ -68491,6 +68967,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:plotly-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:plug": {
     "outgoing": [
       {
@@ -70322,6 +70802,10 @@
       }
     ]
   },
+  "tech:posthog-node": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:postman": {
     "outgoing": [
       {
@@ -70390,6 +70874,10 @@
     ],
     "incoming": []
   },
+  "tech:postprocessing": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:powershell": {
     "outgoing": [
       {
@@ -70404,6 +70892,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:pptxgenjs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:pr-agent": {
@@ -75231,6 +75723,10 @@
     ],
     "incoming": []
   },
+  "tech:qr-code-styling": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:qrcode": {
     "outgoing": [],
     "incoming": []
@@ -76537,6 +77033,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:rate-limiter-flexible": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ravendb": {
     "outgoing": [
       {
@@ -77787,6 +78287,10 @@
     ],
     "incoming": []
   },
+  "tech:react-beautiful-dnd": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:react-bootstrap": {
     "outgoing": [
       {
@@ -77810,6 +78314,34 @@
     ],
     "incoming": []
   },
+  "tech:react-chartjs-2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-data-grid": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-dropzone": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-easy-crop": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-email-components": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-final-form": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-google-maps-api": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:react-hook-form": {
     "outgoing": [
       {
@@ -77831,6 +78363,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:react-i18next": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-intl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-konva": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:react-native": {
@@ -77968,6 +78512,110 @@
       }
     ]
   },
+  "tech:react-native-appsflyer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-async-storage-async-storage": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-calendars": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-community-netinfo": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-device-info": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-fs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-gesture-handler": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-keychain": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-maps": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-mmkv": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-paper": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-permissions": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-reanimated": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-safe-area-context": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-screens": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-svg": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-webview": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-worklets": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-navigation-bottom-tabs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-navigation-drawer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-navigation-native": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-navigation-native-stack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-navigation-stack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-pdf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-pdf-renderer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-qr-code": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:react-redux": {
     "outgoing": [],
     "incoming": []
@@ -78032,6 +78680,34 @@
         ]
       }
     ]
+  },
+  "tech:react-spring-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-spring-web": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-three-drei": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-three-fiber": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-three-postprocessing": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-virtualized": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-window": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:read-pkg": {
     "outgoing": [],
@@ -78704,6 +79380,10 @@
       }
     ]
   },
+  "tech:redux-persist": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:redux-thunk": {
     "outgoing": [],
     "incoming": []
@@ -78778,6 +79458,14 @@
     "incoming": []
   },
   "tech:regex": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rehype-raw": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rehype-sanitize": {
     "outgoing": [],
     "incoming": []
   },
@@ -81728,6 +82416,10 @@
     ],
     "incoming": []
   },
+  "tech:sanity-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sap-hana": {
     "outgoing": [
       {
@@ -82667,6 +83359,10 @@
     ],
     "incoming": []
   },
+  "tech:segment-analytics-next": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:segment-anything": {
     "outgoing": [
       {
@@ -83294,6 +83990,10 @@
       }
     ]
   },
+  "tech:sentry-nextjs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:seq": {
     "outgoing": [
       {
@@ -83427,6 +84127,10 @@
     "incoming": []
   },
   "tech:serialize-javascript": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:serialport-parser-readline": {
     "outgoing": [],
     "incoming": []
   },
@@ -83868,6 +84572,22 @@
     ],
     "incoming": []
   },
+  "tech:shopify-flash-list": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:shopify-shopify-api": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:short-unique-id": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:showdown": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sidekiq": {
     "outgoing": [
       {
@@ -83927,6 +84647,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:sigma": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:signalr": {
@@ -84097,6 +84821,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:simplewebauthn-browser": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:simplewebauthn-server": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:sinatra": {
@@ -84462,6 +85194,14 @@
     "incoming": []
   },
   "tech:slack-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:slate": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:slate-react": {
     "outgoing": [],
     "incoming": []
   },
@@ -85047,6 +85787,14 @@
       }
     ]
   },
+  "tech:socket-io-client": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:sockjs-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:soketi": {
     "outgoing": [
       {
@@ -85077,6 +85825,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:solana-wallet-adapter-base": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:solana-web3-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:solar-10-7b": {
@@ -85439,6 +86195,10 @@
     ],
     "incoming": []
   },
+  "tech:sortablejs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sortedcontainers": {
     "outgoing": [],
     "incoming": []
@@ -85642,6 +86402,10 @@
     "incoming": []
   },
   "tech:spdx-license-ids": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:speakeasy": {
     "outgoing": [],
     "incoming": []
   },
@@ -88110,6 +88874,14 @@
       }
     ]
   },
+  "tech:stripe-react-stripe-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:stripe-stripe-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:strongswan": {
     "outgoing": [
       {
@@ -88538,6 +89310,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:superstruct": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:supertest": {
@@ -89219,6 +89995,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:swr": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:syft": {
@@ -90925,6 +91705,10 @@
       }
     ]
   },
+  "tech:tensorflow-tfjs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tensorrt-llm": {
     "outgoing": [
       {
@@ -91986,6 +92770,14 @@
     ],
     "incoming": []
   },
+  "tech:three-mesh-bvh": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:three-stdlib": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:threejs": {
     "outgoing": [
       {
@@ -92404,7 +93196,15 @@
       }
     ]
   },
+  "tech:tinycolor2": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tinycss2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tinymce-tinymce-react": {
     "outgoing": [],
     "incoming": []
   },
@@ -94662,6 +95462,14 @@
       }
     ]
   },
+  "tech:turf-turf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:turndown": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:turso": {
     "outgoing": [
       {
@@ -94683,6 +95491,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:tus-js-client": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tweenjs-tween-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:tweetnacl": {
@@ -96071,6 +96887,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:ulid": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ultralight": {
     "outgoing": [
       {
@@ -96454,6 +97274,10 @@
       }
     ]
   },
+  "tech:unleash-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:unreal": {
     "outgoing": [
       {
@@ -96629,6 +97453,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:uppy-core": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:upstash": {
@@ -97432,6 +98260,18 @@
     ],
     "incoming": []
   },
+  "tech:vega": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:vega-embed": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:vega-lite": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:velox": {
     "outgoing": [
       {
@@ -98062,6 +98902,18 @@
     ],
     "incoming": []
   },
+  "tech:victory": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:victory-native": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:viem": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:vim": {
     "outgoing": [
       {
@@ -98099,7 +98951,15 @@
     ],
     "incoming": []
   },
+  "tech:virtua": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:virtualenv": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:vis-network": {
     "outgoing": [],
     "incoming": []
   },
@@ -98151,6 +99011,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:visx-responsive": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:visx-scale": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:visx-shape": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:vite": {
@@ -100110,6 +100982,10 @@
       }
     ]
   },
+  "tech:vue-i18n": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:vuepress": {
     "outgoing": [
       {
@@ -100271,6 +101147,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:wagmi": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:wagmi-core": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:wails": {
@@ -102518,6 +103402,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:xlsx": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:xlsxwriter": {
     "outgoing": [],
     "incoming": []
@@ -102620,6 +103508,10 @@
     ]
   },
   "tech:xxhash": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:xyflow-react": {
     "outgoing": [],
     "incoming": []
   },
@@ -102786,6 +103678,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:yjs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:yocto": {
