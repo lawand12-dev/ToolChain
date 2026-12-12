@@ -231,6 +231,23 @@ function editDistance(a: string, b: string): number {
   return prev[b.length] ?? 0;
 }
 
+/** Slug near-misses for collections/playbooks: substring hits, then typo rescue. */
+function suggestSlugs(slugs: string[], query: string, limit = 5): string[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const hits = slugs.filter((slug) => slug.toLowerCase().includes(q));
+  if (hits.length >= limit || q.length > 64) return hits.slice(0, limit);
+  const threshold = q.length >= 5 ? 2 : 1;
+  const near = slugs.filter((slug) => {
+    if (hits.includes(slug)) return false;
+    const lowered = slug.toLowerCase();
+    return (
+      Math.abs(lowered.length - q.length) <= threshold && editDistance(q, lowered) <= threshold
+    );
+  });
+  return [...hits, ...near].slice(0, limit);
+}
+
 /** Prefix/substring matches across IDs, names, and aliases (never a merge). */
 export function suggestIds(source: CatalogSource, query: string, limit = 5): string[] {
   const q = query.trim().toLowerCase();
@@ -428,7 +445,15 @@ export function getDocsHandoffTool(
   const items = requested.map((raw) => {
     const { canonicalId, redirectedFrom } = source.resolveId(raw);
     const rec = recordById(source, canonicalId) ?? null;
-    if (!rec) return { id: raw, found: false as const };
+    if (!rec)
+      return {
+        id: raw,
+        found: false as const,
+        error_code: "RESOURCE_NOT_FOUND" as const,
+        error: `not found: ${raw}`,
+        did_you_mean: suggestIds(source, raw),
+        next_actions: [{ tool: "search_resources", args: { query: raw, limit: 5 } }],
+      };
     const latestMajor = rec.versions?.latest_stable
       ? rec.versions.latest_stable.replace(/^v/i, "").split(".")[0]
       : null;
@@ -815,7 +840,15 @@ export function getCompatibilityTool(
 ) {
   const { canonicalId, redirectedFrom } = source.resolveId(id);
   const rec = recordById(source, canonicalId);
-  if (!rec) return { found: false as const, id, error: `not found: ${id}` };
+  if (!rec)
+    return {
+      found: false as const,
+      id,
+      error_code: "RESOURCE_NOT_FOUND" as const,
+      error: `not found: ${id}`,
+      did_you_mean: suggestIds(source, id),
+      next_actions: [{ tool: "search_resources", args: { query: id, limit: 5 } }],
+    };
 
   if (opts.impactEvent) {
     const impact = analyzeChangeImpact(source.records, source.collections, source.playbooks, [], {
@@ -938,6 +971,7 @@ export function checkCompatibilityTool(
     const missing = [...(!recA ? [aId] : []), ...(!recB ? [bId] : [])];
     return {
       found: false as const,
+      error_code: "RESOURCE_NOT_FOUND" as const,
       a_id: a.canonicalId,
       b_id: b.canonicalId,
       compatible: null,
@@ -947,6 +981,11 @@ export function checkCompatibilityTool(
       missing_ids: missing,
       reason: `unknown resource: ${missing.join(", ")}`,
       error: `not found: ${missing.join(", ")}`,
+      did_you_mean: [...new Set(missing.flatMap((id) => suggestIds(source, id)))],
+      next_actions: missing.map((id) => ({
+        tool: "search_resources",
+        args: { query: id, limit: 5 },
+      })),
     };
   }
 
@@ -1117,7 +1156,18 @@ export function getCollectionTool(source: CatalogSource, slug?: string) {
     };
   }
   const col = source.collections.find((candidate) => candidate.slug === slug);
-  if (!col) return { found: false as const, slug, error: `collection not found: ${slug}` };
+  if (!col)
+    return {
+      found: false as const,
+      slug,
+      error_code: "RESOURCE_NOT_FOUND" as const,
+      error: `collection not found: ${slug}`,
+      did_you_mean: suggestSlugs(
+        source.collections.map((candidate) => candidate.slug),
+        slug,
+      ),
+      next_actions: [{ tool: "get_collection", args: {} }],
+    };
   const members = col.members.map((member) => {
     const rec = recordById(source, member.id);
     return {
@@ -1376,7 +1426,17 @@ export function getPlaybookTool(
   if (opts.slug) {
     const pb = source.playbooks.find((candidate) => candidate.slug === opts.slug);
     if (!pb)
-      return { found: false as const, slug: opts.slug, error: `playbook not found: ${opts.slug}` };
+      return {
+        found: false as const,
+        slug: opts.slug,
+        error_code: "RESOURCE_NOT_FOUND" as const,
+        error: `playbook not found: ${opts.slug}`,
+        did_you_mean: suggestSlugs(
+          source.playbooks.map((candidate) => candidate.slug),
+          opts.slug,
+        ),
+        next_actions: [{ tool: "get_playbook", args: {} }],
+      };
     const detail = opts.detail ?? "summary";
     const relatedIds = pb.related_resource_ids.map((rid) => {
       const rec = recordById(source, rid);

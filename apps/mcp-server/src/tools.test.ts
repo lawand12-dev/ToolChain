@@ -352,6 +352,16 @@ describe("mcp tools v2", () => {
       impactEvent: { event_kind: "security_advisory", advisory_id: "GHSA-test" },
     });
     expect(imp.found && "impact" in imp && Boolean(imp.impact?.source_resource_found)).toBe(true);
+    const notFound = getCompatibilityTool(source, "alph");
+    expect(notFound.found).toBe(false);
+    if (!notFound.found) {
+      expect(notFound.error_code).toBe("RESOURCE_NOT_FOUND");
+      expect(notFound.error).toBe("not found: alph");
+      expect(notFound.did_you_mean).toContain("tech:alpha");
+      expect(notFound.next_actions).toEqual([
+        { tool: "search_resources", args: { query: "alph", limit: 5 } },
+      ]);
+    }
   });
 
   it("check_compatibility gives a binary verdict from the direct edge, gated by versions", () => {
@@ -426,6 +436,12 @@ describe("mcp tools v2", () => {
     expect(missing.found).toBe(false);
     expect(missing.compatible).toBeNull();
     expect(missing.missing_ids).toEqual(["tech:missing"]);
+    expect(missing.error_code).toBe("RESOURCE_NOT_FOUND");
+    expect(missing.error).toBe("not found: tech:missing");
+    expect(Array.isArray(missing.did_you_mean)).toBe(true);
+    expect(missing.next_actions).toEqual([
+      { tool: "search_resources", args: { query: "tech:missing", limit: 5 } },
+    ]);
   });
 
   it("get_collection lists and hydrates curated collections", () => {
@@ -433,6 +449,14 @@ describe("mcp tools v2", () => {
     expect("collections" in list && list.collections?.length === 1).toBe(true);
     const one = getCollectionTool(source, "test-kit");
     expect("found" in one && one.found).toBe(true);
+    const missing = getCollectionTool(source, "test-ki");
+    expect("found" in missing && missing.found === false).toBe(true);
+    if ("found" in missing && !missing.found) {
+      expect(missing.error).toBe("collection not found: test-ki");
+      expect(missing.error_code).toBe("RESOURCE_NOT_FOUND");
+      expect(missing.did_you_mean).toContain("test-kit");
+      expect(missing.next_actions).toEqual([{ tool: "get_collection", args: {} }]);
+    }
   });
 
   it("prepare_project_blueprint returns deterministic layers and security notes", () => {
@@ -488,6 +512,14 @@ describe("mcp tools v2", () => {
     expect("body" in full && full.body.length).toBeGreaterThan(0);
     const missing = getPlaybookTool(source, { slug: "nope" });
     expect("found" in missing && missing.found === false).toBe(true);
+    const typo = getPlaybookTool(source, { slug: "multi-tenant-rlzz" });
+    expect("found" in typo && typo.found === false).toBe(true);
+    if ("found" in typo && !typo.found) {
+      expect(typo.error).toBe("playbook not found: multi-tenant-rlzz");
+      expect(typo.error_code).toBe("RESOURCE_NOT_FOUND");
+      expect(typo.did_you_mean).toContain("multi-tenant-rls");
+      expect(typo.next_actions).toEqual([{ tool: "get_playbook", args: {} }]);
+    }
   });
 
   it("pin_for, never_use_for, and context_pack wrap the core helpers", () => {
@@ -691,7 +723,14 @@ describe("mcp tools v2", () => {
       expect(c.version_for_context7).toBeNull();
       expect(c.next_call.tool).toBe("resolve-library-id");
     }
-    expect(missing).toEqual({ id: "lib:missing", found: false });
+    expect(missing).toEqual({
+      id: "lib:missing",
+      found: false,
+      error_code: "RESOURCE_NOT_FOUND",
+      error: "not found: lib:missing",
+      did_you_mean: [],
+      next_actions: [{ tool: "search_resources", args: { query: "lib:missing", limit: 5 } }],
+    });
 
     // Without installed_versions, recommended beats latest_stable; camelCase alias works.
     const plain = getDocsHandoffTool(handoffSource, ["lib:with-id"], {
