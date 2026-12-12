@@ -312,6 +312,31 @@ vector database, AST/SAST engines (see decision table above).
 Sources added: cargo-dist/dist releases + signing/attestation phases and GitHub artifact
 attestations (Context.dev request `ae372270`, 2026-12-12).
 
+## Round-3 weakness research (2026-12-12): demand-ranked gaps
+
+Sources: Context.dev research rounds R1 agent-workflow, R2 supply-chain, R3 MCP/skills-trust
+(full reports local-only under `local-evidence/research-weaknesses/`, gitignored). Coverage
+checked against current code, not dist (dist rebuilds at release).
+
+| #   | Weakness                                                   | Demand evidence                                                                                                                                                            | Our coverage                                                                                              | Next build                                                                                                                  |
+| --- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 1   | CRA SBOM evidence pack incomplete                          | ENISA 2026: 78% implementing SBOM, 44% pilot; CRA applies Dec 2027, reporting from Sep 2026                                                                                | Partial: CycloneDX 1.6 emitted, resolved-only components, no graph/vulns/SPDX/unresolved                  | Upgrade audit SBOM: unresolved + direct/transitive edges, vuln components, metadata, SPDX option (M)                        |
+| 2   | Fresh-release attacks + legit-package takeover             | 8/10 attacks had <1wk windows (Woodruff); compromised legit packages = 7% of malicious pkgs but >99% of downloads (Databricks); 454,600 new malicious pkgs 2025 (Sonatype) | Gap: `min_package_age_days` checks package age, never blocks; no maintainer/publisher/licence change diff | Per-version publish date + cooldown in policy/firewall; takeover diff in freshness + `upgrade_plan` (S-M + M)               |
+| 3   | Runtime `tools/list` drift (rug pull) + shadow MCP configs | OX Security: 22% MCP flagged, 83% unverifiable; postmark-mcp copied server exfiltrated email (~300 orgs); shadow-MCP inventory shipped Dec 2026 (Arcjet)                   | Gap→building: T11 `vet_mcp` core (fingerprint/collision/publisher) in flight; no `.mcp.json` parser       | `audit_mcp_configs` parser (Claude/Cursor/Codex/OpenCode configs, secret env names only) + drift vs lock in CI (M)          |
+| 4   | Verification theater (agent "done" unverified)             | 22.58% of misalignment episodes; 91.49% of resolutions need explicit user correction (arXiv 20,574 sessions)                                                               | Gap: only catalog-fact verification exists                                                                | `verify_completion`: deterministic checklist vs lock/policy/audit + playbook items; context_pack verification section (M)   |
+| 5   | Spec drift / misread intent                                | 26.95% episodes, 44.10% from vague prompts; 54% "code failed to meet requirements" (Liang n=410)                                                                           | Partial: one-shot keyword pack, no intent echo                                                            | Intent-lock section in `context_pack` (echoed requirements + acceptance criteria) + term-overlap drift check in audit (S-M) |
+| 6   | Cost runaway, no per-task budget                           | Agents ≈4× chat tokens, multi-agent ≈15× (Anthropic); ~25% leaders spend $200-500/dev/mo (Gartner 2026)                                                                    | Partial: per-call `max_tokens` only, no cumulative tally                                                  | Stateless caller-carried token tally in preflight receipt/context_pack, warn over threshold (S-M)                           |
+| 7   | Transitive blind spots                                     | axios incident: 174k dependents, ~3h exposure window                                                                                                                       | Partial: lockfiles parsed flat, unresolved excluded from BOM                                              | Audit graph edges/depth/direct flags (npm/pnpm first) feeding SBOM #1 (M-L)                                                 |
+| 8   | Dependency confusion (private registries)                  | Sonatype Q2 2026 themes private-package confusion campaigns                                                                                                                | Partial: `allowed_registries` only when caller supplies registry                                          | Audit extracts registry/scope from lockfiles; scoped-name public-collision rule in policy (M)                               |
+| 9   | Weak-match false positives in search                       | Dogfooded: nonsense query returns total=2 via body mentions, no confidence flag                                                                                            | Partial: relevance hidden by design (ordering only)                                                       | Optional `confidence` bucket per item (exact/strong/weak) additive field, measured on eval queries (S)                      |
+
+Candidate decision (measure first): promote `pin_for` + `never_use_for` from full to core
+profile if tools/list cost stays acceptable — R1 notes lock tools unreachable by default.
+Measure bytes/tokens before deciding; context rot evidence argues against blind promotion.
+
+Explicitly not building from R3: sandbox/detonation of MCP servers (execution forbidden by
+doctrine; compose with mcp-scan/Socket guidance instead).
+
 ## Outcome
 
 Pending. On completion, move this plan to `docs/plans/archive/` per `docs/plans/README.md`
