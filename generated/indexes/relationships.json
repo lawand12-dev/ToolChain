@@ -8277,6 +8277,10 @@
     ],
     "incoming": []
   },
+  "tech:alembic": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:alertmanager": {
     "outgoing": [
       {
@@ -9133,6 +9137,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:anyio": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:anyscale": {
@@ -13144,6 +13152,10 @@
       }
     ]
   },
+  "tech:bcryptjs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:beam": {
     "outgoing": [
       {
@@ -13211,6 +13223,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:beautifulsoup4": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:beego": {
@@ -13545,6 +13561,10 @@
         ]
       }
     ]
+  },
+  "tech:better-sqlite3": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:bevy": {
     "outgoing": [
@@ -14296,6 +14316,10 @@
         ]
       }
     ]
+  },
+  "tech:boto3": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:bottle": {
     "outgoing": [
@@ -16825,6 +16849,10 @@
     ],
     "incoming": []
   },
+  "tech:chalk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:changesets": {
     "outgoing": [
       {
@@ -17805,6 +17833,18 @@
     ],
     "incoming": []
   },
+  "tech:class-validator": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:class-variance-authority": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:classnames": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:claude-code": {
     "outgoing": [
       {
@@ -18207,6 +18247,10 @@
         ]
       }
     ]
+  },
+  "tech:click": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:clickhouse": {
     "outgoing": [
@@ -19072,6 +19116,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:clsx": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:cmake": {
@@ -20181,6 +20229,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:commander": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:commitlint": {
     "outgoing": [
       {
@@ -20538,6 +20590,10 @@
         ]
       }
     ]
+  },
+  "tech:confluent-kafka": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:conjur": {
     "outgoing": [
@@ -21315,6 +21371,10 @@
       }
     ]
   },
+  "tech:coverage": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cowboy": {
     "outgoing": [
       {
@@ -21848,6 +21908,10 @@
     ],
     "incoming": []
   },
+  "tech:cryptography": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:crystal": {
     "outgoing": [
       {
@@ -22305,6 +22369,10 @@
     ],
     "incoming": []
   },
+  "tech:d3": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:dafny": {
     "outgoing": [
       {
@@ -22699,6 +22767,10 @@
     ],
     "incoming": []
   },
+  "tech:datasets": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:date-fns": {
     "outgoing": [
       {
@@ -23090,6 +23162,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:debug": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:deepeval": {
@@ -24551,6 +24627,10 @@
         ]
       }
     ]
+  },
+  "tech:djangorestframework": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:dnf": {
     "outgoing": [
@@ -26368,6 +26448,10 @@
     ],
     "incoming": []
   },
+  "tech:dompurify": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:doppler": {
     "outgoing": [
       {
@@ -26441,6 +26525,10 @@
         ]
       }
     ]
+  },
+  "tech:dotenv": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:dotnet-maui": {
     "outgoing": [
@@ -29766,6 +29854,10 @@
     ],
     "incoming": []
   },
+  "tech:execa": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:exllamav2": {
     "outgoing": [
       {
@@ -30032,6 +30124,10 @@
       }
     ]
   },
+  "tech:express-rate-limit": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:extjs": {
     "outgoing": [
       {
@@ -30250,6 +30346,10 @@
     ],
     "incoming": []
   },
+  "tech:faker-js-faker": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:falco": {
     "outgoing": [
       {
@@ -30317,6 +30417,10 @@
     "incoming": []
   },
   "tech:falcon3": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fast-glob": {
     "outgoing": [],
     "incoming": []
   },
@@ -32747,6 +32851,10 @@
     ],
     "incoming": []
   },
+  "tech:fs-extra": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:fsharp": {
     "outgoing": [
       {
@@ -32798,6 +32906,10 @@
         ]
       }
     ]
+  },
+  "tech:fsspec": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:fusionauth": {
     "outgoing": [
@@ -35356,6 +35468,10 @@
     ],
     "incoming": []
   },
+  "tech:glob": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:glommio": {
     "outgoing": [
       {
@@ -36396,6 +36512,10 @@
         ]
       }
     ]
+  },
+  "tech:google-auth": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:googletest": {
     "outgoing": [
@@ -37845,6 +37965,10 @@
       }
     ]
   },
+  "tech:gsap": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:gtk": {
     "outgoing": [
       {
@@ -38074,6 +38198,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:gunicorn": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:gvisor": {
@@ -39399,6 +39527,10 @@
       }
     ]
   },
+  "tech:helmet": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:helmfile": {
     "outgoing": [
       {
@@ -40469,6 +40601,10 @@
     ],
     "incoming": []
   },
+  "tech:husky": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hydra": {
     "outgoing": [
       {
@@ -40899,6 +41035,10 @@
         ]
       }
     ]
+  },
+  "tech:immer": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:immich": {
     "outgoing": [
@@ -41381,6 +41521,10 @@
         ]
       }
     ]
+  },
+  "tech:ioredis": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:ipxe": {
     "outgoing": [
@@ -42584,6 +42728,10 @@
     ],
     "incoming": []
   },
+  "tech:jinja2": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:joi": {
     "outgoing": [
       {
@@ -42829,6 +42977,10 @@
       }
     ]
   },
+  "tech:jsdom": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:jsonnet": {
     "outgoing": [
       {
@@ -42889,6 +43041,10 @@
         ]
       }
     ]
+  },
+  "tech:jsonwebtoken": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:jsx-a11y": {
     "outgoing": [
@@ -48405,6 +48561,10 @@
       }
     ]
   },
+  "tech:lint-staged": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:lisp": {
     "outgoing": [
       {
@@ -50162,6 +50322,10 @@
     ],
     "incoming": []
   },
+  "tech:lucide-react": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:luma": {
     "outgoing": [
       {
@@ -50235,6 +50399,10 @@
       }
     ]
   },
+  "tech:luxon": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:lvgl": {
     "outgoing": [
       {
@@ -50247,6 +50415,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:lxml": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:maas": {
@@ -50772,6 +50944,10 @@
     ],
     "incoming": []
   },
+  "tech:marked": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:marker": {
     "outgoing": [
       {
@@ -50836,6 +51012,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:marshmallow": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:martini": {
@@ -51013,6 +51193,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:matplotlib": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:maven": {
@@ -52242,6 +52426,10 @@
     ],
     "incoming": []
   },
+  "tech:minimatch": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:minimax": {
     "outgoing": [
       {
@@ -53455,6 +53643,10 @@
     ],
     "incoming": []
   },
+  "tech:mongoose": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mongoose-c": {
     "outgoing": [
       {
@@ -53677,6 +53869,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:motion": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mpt": {
@@ -54016,6 +54212,10 @@
         ]
       }
     ]
+  },
+  "tech:multer": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:multion": {
     "outgoing": [
@@ -54534,6 +54734,10 @@
       }
     ]
   },
+  "tech:mysql2": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:naive-ui": {
     "outgoing": [
       {
@@ -54641,6 +54845,10 @@
         ]
       }
     ]
+  },
+  "tech:nanoid": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:nanostores": {
     "outgoing": [
@@ -57478,6 +57686,14 @@
         ]
       }
     ]
+  },
+  "tech:nodemailer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:nodemon": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:nodriver": {
     "outgoing": [
@@ -60593,6 +60809,10 @@
     ],
     "incoming": []
   },
+  "tech:openpyxl": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:openrlhf": {
     "outgoing": [
       {
@@ -61628,6 +61848,10 @@
       }
     ]
   },
+  "tech:ora": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:oracle": {
     "outgoing": [
       {
@@ -62452,6 +62676,10 @@
     ],
     "incoming": []
   },
+  "tech:packaging": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pacman": {
     "outgoing": [
       {
@@ -62875,6 +63103,10 @@
     ],
     "incoming": []
   },
+  "tech:paramiko": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:parcel": {
     "outgoing": [
       {
@@ -63274,6 +63506,10 @@
     ],
     "incoming": []
   },
+  "tech:pdf-lib": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:peewee": {
     "outgoing": [
       {
@@ -63358,6 +63594,10 @@
         ]
       }
     ]
+  },
+  "tech:pendulum": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:percona": {
     "outgoing": [
@@ -64522,6 +64762,10 @@
     ],
     "incoming": []
   },
+  "tech:picomatch": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:picovoice": {
     "outgoing": [
       {
@@ -64581,6 +64825,10 @@
         ]
       }
     ]
+  },
+  "tech:pillow": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:pinecone": {
     "outgoing": [
@@ -65426,6 +65674,10 @@
     ],
     "incoming": []
   },
+  "tech:plotly": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:plug": {
     "outgoing": [
       {
@@ -65988,6 +66240,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:postcss": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:postgraphile": {
@@ -68235,6 +68491,10 @@
       }
     ]
   },
+  "tech:prometheus-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:promptfoo": {
     "outgoing": [
       {
@@ -68450,6 +68710,10 @@
       }
     ]
   },
+  "tech:protobuf": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:prowler": {
     "outgoing": [
       {
@@ -68615,6 +68879,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:psycopg": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:pub": {
@@ -69183,6 +69451,10 @@
       }
     ]
   },
+  "tech:pydantic-settings": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pygame": {
     "outgoing": [
       {
@@ -69237,6 +69509,14 @@
       }
     ]
   },
+  "tech:pygments": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyjwt": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pylint": {
     "outgoing": [
       {
@@ -69276,6 +69556,14 @@
         ]
       }
     ]
+  },
+  "tech:pymongo": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pypdf": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:pyramid": {
     "outgoing": [
@@ -71037,6 +71325,18 @@
     ],
     "incoming": []
   },
+  "tech:python-dateutil": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:python-dotenv": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:python-multipart": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pytorch": {
     "outgoing": [
       {
@@ -71613,6 +71913,10 @@
     ],
     "incoming": []
   },
+  "tech:pyyaml": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:qdrant": {
     "outgoing": [
       {
@@ -71863,6 +72167,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:qs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:qt": {
@@ -74633,6 +74941,10 @@
     ],
     "incoming": []
   },
+  "tech:recharts": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:recoil": {
     "outgoing": [
       {
@@ -75859,6 +76171,10 @@
     ],
     "incoming": []
   },
+  "tech:rich": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:rig": {
     "outgoing": [
       {
@@ -75873,6 +76189,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:rimraf": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:riot": {
@@ -79554,6 +79874,10 @@
       }
     ]
   },
+  "tech:semver": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sendgrid": {
     "outgoing": [
       {
@@ -79575,6 +79899,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:sentence-transformers": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:sentry": {
@@ -80125,6 +80453,10 @@
     ],
     "incoming": []
   },
+  "tech:sharp": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:shellcheck": {
     "outgoing": [],
     "incoming": [
@@ -80181,6 +80513,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:shiki": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:shopify": {
@@ -80557,6 +80893,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:sinon": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:skaffold": {
@@ -84186,6 +84526,10 @@
       }
     ]
   },
+  "tech:strawberry-graphql": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:streamlit": {
     "outgoing": [
       {
@@ -84369,6 +84713,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:structlog": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:struts": {
@@ -85864,6 +86212,10 @@
       }
     ]
   },
+  "tech:tailwind-merge": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tailwindcss": {
     "outgoing": [
       {
@@ -86945,6 +87297,10 @@
     ],
     "incoming": []
   },
+  "tech:tenacity": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tencent": {
     "outgoing": [
       {
@@ -87950,6 +88306,10 @@
         ]
       }
     ]
+  },
+  "tech:textual": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:tflint": {
     "outgoing": [
@@ -89117,6 +89477,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:tqdm": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:tracing": {
@@ -90459,6 +90823,10 @@
     ],
     "incoming": []
   },
+  "tech:tsx": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:turbopack": {
     "outgoing": [
       {
@@ -90907,6 +91275,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:typer": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:typescript": {
@@ -92613,6 +92985,10 @@
     ],
     "incoming": []
   },
+  "tech:urql": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:usql": {
     "outgoing": [
       {
@@ -92678,6 +93054,10 @@
         ]
       }
     ]
+  },
+  "tech:uuid": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:uv": {
     "outgoing": [
@@ -92813,6 +93193,10 @@
         ]
       }
     ]
+  },
+  "tech:uvicorn": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:v": {
     "outgoing": [
@@ -96857,6 +97241,10 @@
       }
     ]
   },
+  "tech:websockets": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:webview2": {
     "outgoing": [
       {
@@ -98419,6 +98807,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:yargs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:yarn": {

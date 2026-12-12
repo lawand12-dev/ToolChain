@@ -1,0 +1,93 @@
+---
+schema_version: "2.0.0"
+id: "tech:matplotlib"
+record_revision: 1
+kind: "library"
+name: "matplotlib"
+aliases: []
+summary: "Comprehensive 2D plotting library and foundational Python visualization toolkit."
+primary_category: "ai-ml"
+subcategory: "ai-sdks-frameworks"
+tags: [python]
+external_ids: {pypi_package: "matplotlib", github_repo: "matplotlib/matplotlib"}
+links:
+  official_site: "https://matplotlib.org"
+  documentation: null
+  repository: "https://github.com/matplotlib/matplotlib"
+  changelog: null
+  pricing: null
+  security_advisories: null
+license:
+  spdx: null
+  status: unknown
+  evidence_ids: ["ev-001"]
+pricing:
+  model: unknown
+  summary: null
+  status: unknown
+platforms: []
+languages: []
+software_status:
+  state: active
+  replaced_by: null
+  note: "Listed on the PyPI registry at version 3.11.2 (accessed 2026-12-12); maintenance cadence not independently verified."
+verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "3.11.2", lts: null, tracked_majors: []}
+fit:
+  use_when:
+    - statement: "You are working on a pypi project and need: Comprehensive 2D plotting library and foundational Python visualization toolkit."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "License terms are unverified in this record; check the registry page before adopting."
+      evidence_ids: ["ev-001"]
+  tradeoffs:
+    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
+      evidence_ids: ["ev-002"]
+relationships: []
+security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+evidence:
+  - {"id": "ev-001", "claim": "PyPI registry lists matplotlib version 3.11.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/matplotlib/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.11.2", "observed_at": "2026-12-12"}
+  - {"id": "ev-002", "claim": "Demand evidence: 213,110,497 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/matplotlib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+unknowns:
+  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+---
+
+# matplotlib
+
+## Overview
+Comprehensive 2D plotting library and foundational Python visualization toolkit.
+
+## When to use
+- You are working on a pypi project and need: Comprehensive 2D plotting library and foundational Python visualization toolkit.
+
+## When to avoid
+- License terms are unverified in this record; check the registry page before adopting.
+
+## Installation and setup
+```bash
+pip install matplotlib
+```
+
+## Configuration and usage
+See the upstream documentation at https://matplotlib.org; this record intentionally does not reproduce upstream API documentation.
+
+## Limitations and trade-offs
+- High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+- Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
+- License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption.
+
+## Security and trust
+- Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.
+- Verify license terms on the registry page before adoption in production.
+
+## Version notes
+- Latest stable recorded at creation: 3.11.2 (registry accessed 2026-12-12).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | PyPI registry lists matplotlib version 3.11.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record. | pypi.org/pypi/matplotlib/json | 2026-12-12 |
+| `ev-002` | Demand evidence: 213,110,497 PyPI downloads last month (pypistats.org). | pypistats.org/packages/matplotlib | 2026-12-12 |
+
+**Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited. License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption.
