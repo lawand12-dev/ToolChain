@@ -77,7 +77,7 @@ npm run catalog -- compare tech:drizzle-orm tech:prisma
 
 | Area                        | State                                                                                                                                                                                          |
 | :-------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Canonical records           | **3226** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/) with **236** verified `context.dev` brand logos                                                          |
+| Canonical records           | **3226** verified Markdown profiles in [`knowledge/resources/`](knowledge/resources/) with **258** verified `context.dev` brand logos                                                          |
 | Controlled taxonomy         | **9** top-level categories, **85** subcategories ([`knowledge/taxonomy/categories.yaml`](knowledge/taxonomy/categories.yaml))                                                                  |
 | Curated reference stacks    | **37** hydrated reference stacks and workflow kits ([`knowledge/collections/`](knowledge/collections/))                                                                                        |
 | Engineering playbooks       | **31** problem playbooks ([`knowledge/problems/`](knowledge/problems/)) with pitfalls, patterns, and verification checklists                                                                   |
