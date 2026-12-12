@@ -12,8 +12,10 @@
  */
 import type { CatalogRecord, PlaybookRecord } from "@toolchain/catalog-schema/types";
 import { maxAdvisorySeverity } from "./filter.js";
+import type { LicensePolicy } from "./firewall.js";
 import type { StackConflict } from "./impact.js";
 import { detectStackConflicts } from "./impact.js";
+import type { RepoPolicy } from "./policy.js";
 import type { VersionStatusReport } from "./version.js";
 import { checkVersionStatus } from "./version.js";
 
@@ -129,9 +131,15 @@ export type LockDriftFinding = {
   detail: string;
 };
 
-/** Optional audit inputs. `lockJson` is raw StackLock v2 (or v1) JSON text. */
+/**
+ * Optional audit inputs. `lockJson` is raw StackLock v2 (or v1) JSON text.
+ * `licensePolicy` overrides `policy.license_policy`; with neither set, the
+ * legacy copyleft/source-available alerts apply unchanged.
+ */
 export type AuditProjectManifestsOptions = {
   lockJson?: string;
+  licensePolicy?: LicensePolicy;
+  policy?: RepoPolicy;
 };
 
 export type ProjectAuditReport = {
@@ -172,6 +180,33 @@ export type ProjectAuditReport = {
 };
 
 const COPYLEFT_OR_SOURCE_AVAILABLE = ["AGPL", "GPL", "SSPL", "BSL", "FSL", "EUPL", "LGPL"];
+
+/** Mirrors the firewall permissive set (tokenized on non-[A-Z0-9.-]). */
+const PERMISSIVE_SPDX_TOKENS = new Set([
+  "MIT",
+  "MIT-0",
+  "BSD-1-CLAUSE",
+  "BSD-2-CLAUSE",
+  "BSD-3-CLAUSE",
+  "APACHE-2.0",
+  "ISC",
+  "0BSD",
+  "UNLICENSE",
+  "CC0-1.0",
+]);
+
+function isPermissiveSpdxAudit(spdx: string): boolean {
+  const tokens = spdx
+    .toUpperCase()
+    .split(/[^A-Z0-9.-]+/)
+    .filter((t) => t !== "" && t !== "OR" && t !== "AND" && t !== "WITH");
+  return tokens.length > 0 && tokens.every((t) => PERMISSIVE_SPDX_TOKENS.has(t));
+}
+
+function isCopyleftSpdxAudit(spdx: string): boolean {
+  const up = spdx.toUpperCase();
+  return up.includes("AGPL") || up.includes("GPL") || up.includes("SSPL");
+}
 
 /** Lockfiles carry exact resolved versions, which beat range specs with no extracted version. */
 const LOCKFILE_KINDS = new Set<ManifestKind>([
@@ -2200,30 +2235,61 @@ export function auditProjectManifests(
   // license_spdx via the linked resource.
   const licenseAlerts: LicenseAlert[] = [];
   const alertedResourceIds = new Set<string>();
+  const effectiveLicensePolicy = opts.licensePolicy ?? opts.policy?.license_policy;
   for (const dep of resolved) {
     if (alertedResourceIds.has(dep.resource_id)) continue;
     const rec = byId.get(dep.resource_id);
     const spdx = dep.license_spdx ?? "";
-    const tokens = spdx
-      .toUpperCase()
-      .split(/[^A-Z0-9]+/)
-      .filter(Boolean);
-    const copyleftToken = tokens.find((tok) =>
-      COPYLEFT_OR_SOURCE_AVAILABLE.some((p) => tok.startsWith(p)),
-    );
-    if (spdx && copyleftToken) {
+    if (!spdx) continue;
+
+    let alert: { severity: LicenseAlert["severity"]; detail: string } | null = null;
+    if (effectiveLicensePolicy === "any") {
+      alert = null;
+    } else if (effectiveLicensePolicy === "permissive-only") {
+      if (!isPermissiveSpdxAudit(spdx)) {
+        alert = {
+          severity: isCopyleftSpdxAudit(spdx) ? "warning" : "info",
+          detail: `${dep.resource_name} is licensed under ${spdx}; license violates permissive-only policy.`,
+        };
+      }
+    } else if (effectiveLicensePolicy === "no-copyleft") {
+      if (isCopyleftSpdxAudit(spdx)) {
+        alert = {
+          severity: "warning",
+          detail: `${dep.resource_name} is licensed under ${spdx}; review source-available or copyleft terms.`,
+        };
+      }
+    } else {
+      // Legacy behavior (no license policy set): alert on copyleft /
+      // source-available tokens, warning for AGPL/GPL/SSPL, info otherwise.
+      const tokens = spdx
+        .toUpperCase()
+        .split(/[^A-Z0-9]+/)
+        .filter(Boolean);
+      const copyleftToken = tokens.find((tok) =>
+        COPYLEFT_OR_SOURCE_AVAILABLE.some((p) => tok.startsWith(p)),
+      );
+      if (copyleftToken) {
+        alert = {
+          severity:
+            copyleftToken.startsWith("AGPL") ||
+            copyleftToken.startsWith("GPL") ||
+            copyleftToken.startsWith("SSPL")
+              ? "warning"
+              : "info",
+          detail: `${dep.resource_name} is licensed under ${spdx}; review source-available or copyleft terms.`,
+        };
+      }
+    }
+
+    if (alert) {
       alertedResourceIds.add(dep.resource_id);
       licenseAlerts.push({
         resource_id: dep.resource_id,
         resource_name: dep.resource_name,
         license_spdx: spdx,
-        severity:
-          copyleftToken.startsWith("AGPL") ||
-          copyleftToken.startsWith("GPL") ||
-          copyleftToken.startsWith("SSPL")
-            ? "warning"
-            : "info",
-        detail: `${dep.resource_name} is licensed under ${spdx}; review source-available or copyleft terms.`,
+        severity: alert.severity,
+        detail: alert.detail,
         evidence_ids: rec?.license?.evidence_ids ?? [],
       });
     }

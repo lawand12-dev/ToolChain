@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildPreflightReceipt, evaluateDependencyProposals, maintenanceRiskFor } from "./firewall";
 import { makeTestRecord } from "./make-test-record";
+import { parseRepoPolicy } from "./policy";
 import type { CatalogRecord } from "./types";
 
 function cleanRecord(overrides: Partial<CatalogRecord> = {}): CatalogRecord {
@@ -283,6 +284,219 @@ describe("evaluateDependencyProposals", () => {
       licensePolicy: "any",
     });
     expect(plain?.vetting).toBeNull();
+  });
+});
+
+describe("evaluateDependencyProposals with repo policy", () => {
+  const mplRecord = () =>
+    cleanRecord({
+      id: "lib:mpl-tool",
+      name: "MPL Tool",
+      license: { spdx: "MPL-2.0", status: "verified", evidence_ids: [] },
+    });
+
+  it("applies policy license_policy, but explicit licensePolicy wins", () => {
+    const [policyBlocked] = evaluateDependencyProposals([mplRecord()], [{ name: "MPL Tool" }], {
+      policy: { license_policy: "permissive-only" },
+    });
+    expect(policyBlocked?.verdict).toBe("block");
+    expect(policyBlocked?.reason_codes).toContain("license-policy");
+
+    const [explicitAllowed] = evaluateDependencyProposals([mplRecord()], [{ name: "MPL Tool" }], {
+      policy: { license_policy: "permissive-only" },
+      licensePolicy: "any",
+    });
+    expect(explicitAllowed?.verdict).toBe("pass");
+
+    const [policyAllowed] = evaluateDependencyProposals([mplRecord()], [{ name: "MPL Tool" }], {
+      policy: { license_policy: "any" },
+    });
+    expect(policyAllowed?.verdict).toBe("pass");
+  });
+
+  it("applies policy max_cvss_block, but explicit maxCvssBlock wins", () => {
+    const record = cleanRecord({
+      security: {
+        advisories: [{ id: "CVE-9.8", severity: "critical", cvss_score: 9.8 }],
+      },
+    });
+    const [policyBlocked] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
+      policy: { license_policy: "any", max_cvss_block: 9.9 },
+    });
+    expect(policyBlocked?.verdict).toBe("block");
+    expect(policyBlocked?.reason_codes).toContain("known-vulnerable");
+
+    const [policyRelaxed] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
+      policy: { license_policy: "any", max_cvss_block: 10 },
+    });
+    expect(policyRelaxed?.verdict).toBe("pass");
+
+    const [explicitBlocked] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
+      policy: { license_policy: "any", max_cvss_block: 10 },
+      maxCvssBlock: 9,
+    });
+    expect(explicitBlocked?.verdict).toBe("block");
+  });
+
+  it("falls back to defaults when policy omits license/CVSS", () => {
+    const agpl = cleanRecord({
+      id: "lib:agpl-tool",
+      name: "AGPL Tool",
+      license: { spdx: "AGPL-3.0-only", status: "verified", evidence_ids: [] },
+    });
+    const [check] = evaluateDependencyProposals([agpl], [{ name: "AGPL Tool" }], {
+      policy: { allowed_registries: ["npm"] },
+    });
+    // Default no-copyleft blocks AGPL; absent registry is only an unknown code,
+    // hidden behind the block verdict.
+    expect(check?.verdict).toBe("block");
+    expect(check?.reason_codes).toEqual(["license-policy"]);
+  });
+
+  it("blocks forbidden primary_category/subcategory (case-insensitive)", () => {
+    const record = cleanRecord({ primary_category: "database", subcategory: "sql" });
+    const [bySubcategory] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
+      policy: { license_policy: "any", forbidden_categories: ["SQL"] },
+    });
+    expect(bySubcategory?.verdict).toBe("block");
+    expect(bySubcategory?.reason_codes).toContain("policy-category");
+
+    const [byPrimary] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
+      policy: { license_policy: "any", forbidden_categories: ["database"] },
+    });
+    expect(byPrimary?.verdict).toBe("block");
+    expect(byPrimary?.reason_codes).toContain("policy-category");
+
+    const [allowed] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
+      policy: { license_policy: "any", forbidden_categories: ["crypto"] },
+    });
+    expect(allowed?.verdict).toBe("pass");
+  });
+
+  it("blocks a disallowed registry and passes an allowed one", () => {
+    const record = cleanRecord();
+    const [blocked] = evaluateDependencyProposals(
+      [record],
+      [{ name: "Clean Tool", registry: "pypi" }],
+      { policy: { license_policy: "any", allowed_registries: ["npm"] } },
+    );
+    expect(blocked?.verdict).toBe("block");
+    expect(blocked?.reason_codes).toContain("policy-registry");
+
+    const [allowed] = evaluateDependencyProposals(
+      [record],
+      [{ name: "Clean Tool", registry: "NPM" }],
+      { policy: { license_policy: "any", allowed_registries: ["npm"] } },
+    );
+    expect(allowed?.verdict).toBe("pass");
+
+    const [unlisted] = evaluateDependencyProposals(
+      [record],
+      [{ name: "Clean Tool", registry: "pypi" }],
+      { policy: { license_policy: "any" } },
+    );
+    expect(unlisted?.verdict).toBe("pass");
+  });
+
+  it("marks an absent registry unknown only when the policy lists registries", () => {
+    const record = cleanRecord();
+    const [unknown] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
+      policy: { license_policy: "any", allowed_registries: ["npm"] },
+    });
+    expect(unknown?.verdict).toBe("unknown");
+    expect(unknown?.reason_codes).toContain("policy-registry-unknown");
+
+    const [noList] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
+      policy: { license_policy: "any", allowed_registries: [] },
+    });
+    expect(noList?.verdict).toBe("pass");
+  });
+
+  it("blocks, warns, or allows install scripts per policy", () => {
+    const record = cleanRecord();
+    const [blocked] = evaluateDependencyProposals(
+      [record],
+      [{ name: "Clean Tool", install_scripts: true }],
+      { policy: { license_policy: "any", install_scripts: "block" } },
+    );
+    expect(blocked?.verdict).toBe("block");
+    expect(blocked?.reason_codes).toContain("policy-install-scripts");
+
+    const [warned] = evaluateDependencyProposals(
+      [record],
+      [{ name: "Clean Tool", install_scripts: true }],
+      { policy: { license_policy: "any", install_scripts: "warn" } },
+    );
+    expect(warned?.verdict).toBe("unknown");
+    expect(warned?.reason_codes).toContain("policy-install-scripts");
+
+    const [allowed] = evaluateDependencyProposals(
+      [record],
+      [{ name: "Clean Tool", install_scripts: true }],
+      { policy: { license_policy: "any", install_scripts: "allow" } },
+    );
+    expect(allowed?.verdict).toBe("pass");
+
+    const [noScripts] = evaluateDependencyProposals(
+      [record],
+      [{ name: "Clean Tool", install_scripts: false }],
+      { policy: { license_policy: "any", install_scripts: "block" } },
+    );
+    expect(noScripts?.verdict).toBe("pass");
+  });
+
+  it("flags packages younger than min_package_age_days as unknown, never block", () => {
+    const record = cleanRecord();
+    const [young] = evaluateDependencyProposals([record], [{ name: "Clean Tool", age_days: 5 }], {
+      policy: { license_policy: "any", min_package_age_days: 30 },
+    });
+    expect(young?.verdict).toBe("unknown");
+    expect(young?.reason_codes).toContain("policy-package-age");
+
+    const [oldEnough] = evaluateDependencyProposals(
+      [record],
+      [{ name: "Clean Tool", age_days: 30 }],
+      { policy: { license_policy: "any", min_package_age_days: 30 } },
+    );
+    expect(oldEnough?.verdict).toBe("pass");
+
+    const [noAge] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
+      policy: { license_policy: "any", min_package_age_days: 30 },
+    });
+    expect(noAge?.verdict).toBe("pass");
+  });
+
+  it("applies proposal-only policy rules to unresolved proposals", () => {
+    const [blocked] = evaluateDependencyProposals(
+      [cleanRecord()],
+      [{ name: "nonexistent-xyz", registry: "pypi" }],
+      { policy: { allowed_registries: ["npm"] } },
+    );
+    expect(blocked?.verdict).toBe("block");
+    expect(blocked?.reason_codes).toEqual(["policy-registry"]);
+    expect(blocked?.record_id).toBeNull();
+
+    const [unknown] = evaluateDependencyProposals([cleanRecord()], [{ name: "nonexistent-xyz" }], {
+      policy: { allowed_registries: ["npm"] },
+    });
+    expect(unknown?.verdict).toBe("unknown");
+    expect(unknown?.reason_codes).toEqual(["not-in-catalog", "policy-registry-unknown"]);
+  });
+
+  it("survives malformed policy text: parse never throws, defaults apply", () => {
+    let parsed = parseRepoPolicy("{not json");
+    expect(() => {
+      parsed = parseRepoPolicy("{not json");
+    }).not.toThrow();
+    expect(parsed.errors.length).toBeGreaterThan(0);
+    expect(parsed.policy).toEqual({});
+
+    const [check] = evaluateDependencyProposals([mplRecord()], [{ name: "MPL Tool" }], {
+      policy: parsed.policy,
+    });
+    // Empty policy -> defaults (no-copyleft): MPL-2.0 is not copyleft by the
+    // AGPL/GPL/SSPL rule, so it passes.
+    expect(check?.verdict).toBe("pass");
   });
 });
 

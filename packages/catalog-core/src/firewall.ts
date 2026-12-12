@@ -5,6 +5,7 @@
  * "unknown" means the catalog cannot vouch for the proposal; it is NOT safe.
  * A "pass" only means no catalog fact blocked it — review before installing.
  */
+import type { RepoPolicy } from "./policy.js";
 import type { CatalogRecord } from "./types.js";
 
 export type LicensePolicy = "permissive-only" | "no-copyleft" | "any";
@@ -14,6 +15,19 @@ export type DependencyProposal = {
   id?: string | null;
   version?: string | null;
   kind?: string | null;
+  /** Registry the package would be fetched from, when known. */
+  registry?: string | null;
+  /** Whether the package runs install/postinstall scripts, when known. */
+  install_scripts?: boolean;
+  /** Package age in days at publish time, when known. */
+  age_days?: number;
+};
+
+export type EvaluateDependencyProposalsOptions = {
+  licensePolicy?: LicensePolicy;
+  maxCvssBlock?: number;
+  /** Repo policy pack; explicit licensePolicy/maxCvssBlock override it. */
+  policy?: RepoPolicy;
 };
 
 export type FirewallVerdict = "pass" | "block" | "unknown";
@@ -251,10 +265,72 @@ function buildVetting(record: CatalogRecord): Record<string, unknown> | null {
   return vetting;
 }
 
+/**
+ * Proposal-only repo-policy codes (registry allowlist, install scripts,
+ * package age). These apply even when no catalog record resolves; the
+ * category check needs a record and lives in `checkResolved`.
+ */
+function proposalPolicyCodes(
+  proposal: DependencyProposal,
+  policy?: RepoPolicy,
+): { blockCodes: string[]; unknownCodes: string[] } {
+  const blockCodes: string[] = [];
+  const unknownCodes: string[] = [];
+  if (!policy) return { blockCodes, unknownCodes };
+
+  const allowedRegistries = policy.allowed_registries ?? [];
+  if (allowedRegistries.length > 0) {
+    const registry = proposal.registry?.trim() ? proposal.registry.trim().toLowerCase() : null;
+    if (registry) {
+      const allowed = new Set(allowedRegistries.map((r) => r.trim().toLowerCase()));
+      if (!allowed.has(registry)) blockCodes.push("policy-registry");
+    } else {
+      unknownCodes.push("policy-registry-unknown");
+    }
+  }
+
+  if (proposal.install_scripts && policy.install_scripts === "block") {
+    blockCodes.push("policy-install-scripts");
+  } else if (proposal.install_scripts && policy.install_scripts === "warn") {
+    unknownCodes.push("policy-install-scripts");
+  }
+
+  if (
+    policy.min_package_age_days !== undefined &&
+    typeof proposal.age_days === "number" &&
+    Number.isFinite(proposal.age_days) &&
+    proposal.age_days < policy.min_package_age_days
+  ) {
+    unknownCodes.push("policy-package-age");
+  }
+
+  return { blockCodes, unknownCodes };
+}
+
 function unresolvedCheck(
   proposal: DependencyProposal,
   reason: "not-in-catalog" | "ambiguous-name",
+  policy?: RepoPolicy,
 ): DependencyCheck {
+  const { blockCodes, unknownCodes } = proposalPolicyCodes(proposal, policy);
+  if (blockCodes.length > 0) {
+    return {
+      input: proposal,
+      verdict: "block",
+      reason_codes: blockCodes,
+      record_id: null,
+      resolved_name: null,
+      pinned_version: null,
+      license_spdx: null,
+      max_cvss: null,
+      advisories: null,
+      eol_majors: [],
+      lifecycle_status: null,
+      maintenance_risk: "unknown",
+      vetting: null,
+      note: `${proposal.name} blocked by repo policy (${blockCodes.join(", ")}).`,
+    };
+  }
   const note =
     reason === "ambiguous-name"
       ? `${proposal.name} matches multiple catalog records; specify an exact id to resolve.`
@@ -262,7 +338,7 @@ function unresolvedCheck(
   return {
     input: proposal,
     verdict: "unknown",
-    reason_codes: [reason],
+    reason_codes: [reason, ...unknownCodes],
     record_id: null,
     resolved_name: null,
     pinned_version: null,
@@ -282,6 +358,7 @@ function checkResolved(
   proposal: DependencyProposal,
   licensePolicy: LicensePolicy,
   maxCvssBlock: number,
+  policy?: RepoPolicy,
 ): DependencyCheck {
   const versionRaw = proposal.version?.trim() ? proposal.version.trim() : null;
   const versionMajor = versionRaw ? firstIntGroup(versionRaw) : null;
@@ -312,7 +389,21 @@ function checkResolved(
     blockCodes.push("license-policy");
   }
 
-  const unknownCodes: string[] = [];
+  const forbiddenCategories = new Set(
+    (policy?.forbidden_categories ?? []).map((c) => c.trim().toLowerCase()),
+  );
+  if (forbiddenCategories.size > 0) {
+    const recordCategories = [record.primary_category, record.subcategory]
+      .filter((c): c is string => Boolean(c?.trim()))
+      .map((c) => c.trim().toLowerCase());
+    if (recordCategories.some((c) => forbiddenCategories.has(c))) {
+      blockCodes.push("policy-category");
+    }
+  }
+  const proposalCodes = proposalPolicyCodes(proposal, policy);
+  blockCodes.push(...proposalCodes.blockCodes);
+
+  const unknownCodes: string[] = [...proposalCodes.unknownCodes];
   if (licensePolicy !== "any" && !spdx) {
     unknownCodes.push("license-unknown");
   }
@@ -358,6 +449,12 @@ function checkResolved(
       detail = `max CVSS ${maxCvss} reaches block threshold ${maxCvssBlock}`;
     } else if (top === "deprecated-record") {
       detail = `record status is ${deprecatedLabel}`;
+    } else if (top === "policy-category") {
+      detail = `category ${record.primary_category ?? record.subcategory} is forbidden by repo policy`;
+    } else if (top === "policy-registry") {
+      detail = `registry ${proposal.registry} is not allowed by repo policy`;
+    } else if (top === "policy-install-scripts") {
+      detail = "package has install scripts, blocked by repo policy";
     } else {
       detail = `license ${spdx} violates ${licensePolicy} policy`;
     }
@@ -371,6 +468,14 @@ function checkResolved(
       detail = `version ${versionRaw} major ${versionMajor} is not tracked for ${record.name}`;
     } else if (top === "version-unverified") {
       detail = `version ${versionRaw} differs from catalog latest stable ${latestStable}`;
+    } else if (top === "policy-registry-unknown") {
+      detail =
+        "registry is unknown but repo policy lists allowed registries; verify before installing";
+    } else if (top === "policy-install-scripts") {
+      detail =
+        "package has install scripts; repo policy warns on install scripts, review before installing";
+    } else if (top === "policy-package-age") {
+      detail = `package age ${proposal.age_days} days is below repo policy minimum ${policy?.min_package_age_days} days`;
     } else {
       detail = `proposed kind ${proposalKind} differs from catalog kind ${record.kind}`;
     }
@@ -398,21 +503,24 @@ function checkResolved(
 /**
  * Evaluate dependency proposals against catalog records.
  * Resolution: exact id first, then case-insensitive name/alias/id-suffix/
- * github_repo/context7/npm/PyPI matching. Defaults: licensePolicy
- * "no-copyleft", maxCvssBlock 9.0.
+ * github_repo/context7/npm/PyPI matching. Precedence for license/CVSS:
+ * explicit opts > repo policy > defaults ("no-copyleft", 9.0).
  */
 export function evaluateDependencyProposals(
   records: CatalogRecord[],
   proposals: DependencyProposal[],
-  opts?: { licensePolicy?: LicensePolicy; maxCvssBlock?: number },
+  opts?: EvaluateDependencyProposalsOptions,
 ): DependencyCheck[] {
-  const licensePolicy: LicensePolicy = opts?.licensePolicy ?? "no-copyleft";
-  const maxCvssBlock = opts?.maxCvssBlock ?? 9.0;
+  const licensePolicy: LicensePolicy =
+    opts?.licensePolicy ?? opts?.policy?.license_policy ?? "no-copyleft";
+  const maxCvssBlock = opts?.maxCvssBlock ?? opts?.policy?.max_cvss_block ?? 9.0;
   return proposals.map((proposal) => {
     const resolution = resolveProposal(records, proposal);
-    if (resolution.kind === "not-found") return unresolvedCheck(proposal, "not-in-catalog");
-    if (resolution.kind === "ambiguous") return unresolvedCheck(proposal, "ambiguous-name");
-    return checkResolved(resolution.record, proposal, licensePolicy, maxCvssBlock);
+    if (resolution.kind === "not-found")
+      return unresolvedCheck(proposal, "not-in-catalog", opts?.policy);
+    if (resolution.kind === "ambiguous")
+      return unresolvedCheck(proposal, "ambiguous-name", opts?.policy);
+    return checkResolved(resolution.record, proposal, licensePolicy, maxCvssBlock, opts?.policy);
   });
 }
 

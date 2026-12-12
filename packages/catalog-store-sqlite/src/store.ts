@@ -326,19 +326,86 @@ export function toFtsQuery(query: string): string {
 export type { CatalogSearchResult } from "@toolchain/catalog-core";
 
 /**
+ * FTS5 segments for a plain-token query, or null when the query cannot be
+ * represented safely in FTS5. Mirrors the candidate token rules in
+ * catalog-core (`candidateTokens`): lowercase `tokenizeQuery` tokens split
+ * on non-alphanumerics, segments of one character dropped. Tokens carrying
+ * symbols (`C++`, `C#`) or a raw `/`/`@`/`\` (scoped names such as
+ * `@angular/core`) are rejected so those queries keep the full-scan path,
+ * where substring ranking sees the symbols / slash intact.
+ */
+function ftsSegments(query: string | undefined): string[] | null {
+  if (!query?.trim() || /[/@\\]/.test(query)) return null;
+  const tokens = tokenizeQuery(query);
+  if (tokens.length === 0) return null;
+  if (!tokens.every((t) => /^\.?[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(t))) return null;
+  const segments = [
+    ...new Set(
+      tokens.flatMap((t) => t.replace(/^\./, "").split(/[^a-z0-9]+/)).filter((t) => t.length > 1),
+    ),
+  ];
+  return segments.length > 0 ? segments : null;
+}
+
+/**
+ * Records for FTS5 candidate ids, or null to fall back to a full scan.
+ * Cold-search fast path: fetch at most `max(limit * 20, 200)` bm25 ids and
+ * load only those records, instead of JSON-parsing + tokenizing the whole
+ * catalog on the first search. Null (full scan) when the query is not a
+ * plain-token query, the FTS table is absent (legacy DBs), FTS returns no
+ * ids, or exact full-candidate semantics are required: facets count over
+ * the full candidate set, and `compatibleWith`/`notCompatibleWith` filters
+ * look the needle record up inside the candidate set.
+ */
+function ftsSubsetRecords(c: CatalogDb, filters: SearchFilters): CatalogRecord[] | null {
+  if (filters.facets || filters.compatibleWith || filters.notCompatibleWith) return null;
+  if (!ftsSegments(filters.query) || !tableExists(c, "resources_fts")) return null;
+  const cap = Math.max((filters.limit ?? 5) * 20, 200);
+  let ids: string[];
+  try {
+    ids = searchFts(c, filters.query ?? "", cap);
+  } catch {
+    return null;
+  }
+  if (ids.length === 0) return null;
+  const subset = ids.flatMap((id) => {
+    const record = getResource(c, id);
+    return record ? [record] : [];
+  });
+  if (subset.length === 0) return null;
+  // Match `allRecords` ordering so the shared pipeline sees the same shape.
+  return subset.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
  * Full search with pagination metadata: shared candidate retrieval + hard
  * filters + deterministic ranking. A present query must produce an actual
  * match; otherwise unrelated records would be returned in catalog order.
+ *
+ * Plain-token queries take the FTS5 candidate path: bm25 candidate ids load
+ * only a subset of records, then the same candidate/filter/rank pipeline as
+ * the JSON transport runs on that subset (hard filters included). Symbol,
+ * scoped, filter-only, and zero-FTS-hit queries fall back to the full scan
+ * over all records, preserving JSON-source parity and zero-hit diagnostics.
  */
 export function searchCatalogWithMeta(
   c: CatalogDb,
   filters: SearchFilters = {},
 ): CatalogSearchResult {
-  const all = allRecords(c);
   const { query, ...rest } = filters;
-  // Shared candidate narrowing with the JSON transport: inverted-index
-  // postings over cached records. FTS5 remains available via searchFts for
-  // callers that want raw bm25 ids, but search parity holds by construction.
+  const subset = ftsSubsetRecords(c, filters);
+  if (subset) {
+    const candidates = candidateRecords(subset, query);
+    const ranked = rankResources(filterResources(candidates, rest), query);
+    const result = toSearchResult(ranked, filters);
+    // Zero-hit diagnostics are defined over the full candidate set; this
+    // recompute runs only on zero hits, never on the hot path.
+    if (result.total === 0) {
+      result.diagnostics = zeroHitDiagnostics(candidateRecords(allRecords(c), query), filters);
+    }
+    return result;
+  }
+  const all = allRecords(c);
   const candidates = candidateRecords(all, query);
   const hardFiltered = filterResources(candidates, rest);
   const ranked = rankResources(hardFiltered, query);

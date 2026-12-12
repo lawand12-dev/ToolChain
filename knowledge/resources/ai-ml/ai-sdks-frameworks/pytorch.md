@@ -39,14 +39,14 @@ languages: ["Python", "C++"]
 software_status:
   state: "active"
   replaced_by: null
-  note: "PyTorch 2.x line with torch.compile and eager-mode execution; exact latest version not asserted here."
+  note: "PyTorch 2.x line with torch.compile and eager-mode execution; latest stable 2.15.0 per PyPI."
 verification:
   status: "partially_verified"
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.15.0"
   lts: null
   tracked_majors: []
 fit:
@@ -68,7 +68,8 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "PyTorch is BSD-3-Clause licensed on GitHub (pytorch/pytorch) as the open-source tensor/autograd framework.", "source_url": "https://github.com/pytorch/pytorch/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official PyTorch documentation covers tensors, autograd, torch.compile, distributed training, and deployment paths.", "source_url": "https://pytorch.org/docs/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-unknowns: ["No exact latest-stable version is asserted here; pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform.", "Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture."]
+  - {"id": "ev-003", "claim": "PyPI registry confirms torch 2.15.0 as the latest stable release (info.version).", "source_url": "https://pypi.org/pypi/torch/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.15.0", "observed_at": "2026-12-12"}
+unknowns: ["Pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform.", "Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture."]
 spec:
   package_ecosystem: "PyPI"
   package_name: "torch"
@@ -119,12 +120,13 @@ print(x.grad)  # gradient of sum(x^2)
 - Never load untrusted `.pt` checkpoints with `weights_only=False` on production data paths.
 
 ## Version notes
-- No exact latest-stable version is asserted here. BSD-3-Clause licence per the official LICENSE file; pin your wheel from the official index.
+- Latest stable torch 2.15.0 per PyPI (info.version, observed 2026-12-12). BSD-3-Clause licence per the official LICENSE file; pin your wheel from the official index.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | LICENSE file | https://github.com/pytorch/pytorch/blob/main/LICENSE | 2026-12-11 |
 | `ev-002` | Official documentation | https://pytorch.org/docs/stable/ | 2026-12-11 |
+| `ev-003` | PyPI registry confirms torch 2.15.0 as latest stable | https://pypi.org/pypi/torch/json | 2026-12-12 |
 
-**Unknowns:** No exact latest-stable version is asserted here; pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform. Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture.
+**Unknowns:** Pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform. Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture.

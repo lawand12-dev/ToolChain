@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T19:27:18.000Z",
+  "generated_at": "2026-12-12T10:41:33.000Z",
   "schema_version": "2.0.0",
   "total_resources": 2002,
   "items": [
@@ -28843,7 +28843,7 @@
         "cross-platform"
       ],
       "summary": "Dynamic scripting language executed on the web server, powering a large share of dynamic websites and CMS backends.",
-      "latest_stable": null,
+      "latest_stable": "8.6.0",
       "license_spdx": "PHP-3.01",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -30832,7 +30832,7 @@
         "embeddings"
       ],
       "summary": "Open-source deep-learning framework with tensor computation, autograd, and GPU acceleration used to train and run neural networks in Python.",
-      "latest_stable": null,
+      "latest_stable": "2.15.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",

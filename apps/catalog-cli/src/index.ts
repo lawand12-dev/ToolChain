@@ -10,6 +10,7 @@ import type {
   LicensePolicy,
   ManifestInput,
   ModelTaskClass,
+  RepoPolicy,
 } from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
@@ -24,6 +25,7 @@ import {
   fitModelsForTask,
   formatAuditMarkdown,
   formatBlueprintMarkdown,
+  parseRepoPolicy,
   prepareProjectBlueprint,
   resolveEntity,
   traverseCompatibilityGraph,
@@ -90,6 +92,24 @@ function json(value: unknown): string {
 
 function out(text: string): void {
   process.stdout.write(`${text}\n`);
+}
+
+/**
+ * Load a `.toolchain/policy.json` repo policy file (JSON only in v1).
+ * Returns null after writing to stderr when the file is missing or invalid;
+ * the caller aborts with exit code 1, mirroring `--lock` handling.
+ */
+function loadRepoPolicyFile(path: string): RepoPolicy | null {
+  if (!existsSync(path)) {
+    process.stderr.write(`Policy file not found: ${path}\n`);
+    return null;
+  }
+  const { policy, errors } = parseRepoPolicy(readFileSync(path, "utf8"));
+  if (errors.length > 0) {
+    for (const error of errors) process.stderr.write(`Policy error (${path}): ${error}\n`);
+    return null;
+  }
+  return policy;
 }
 
 const CLI_VERSION: string = pkg.version;
@@ -430,7 +450,11 @@ program
   .argument("[target]", "Directory or manifest file to audit", ".")
   .option("--format <fmt>", "Output format: md | json | cyclonedx", "md")
   .option("--lock <path>", "Path to toolchain.lock.json; report StackLock drift findings")
-  .action((target: string, opts: { format: string; lock?: string }) => {
+  .option(
+    "--policy <path>",
+    "Path to .toolchain/policy.json repo policy (JSON); license alerts follow policy.license_policy",
+  )
+  .action((target: string, opts: { format: string; lock?: string; policy?: string }) => {
     if (!existsSync(target)) {
       process.stderr.write(`Target not found: ${target}\n`);
       process.exitCode = 1;
