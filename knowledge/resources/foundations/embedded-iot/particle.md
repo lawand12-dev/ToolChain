@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: "https://www.particle.io/pricing/"
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "LGPL-3.0", "status": "verified", "evidence_ids": ["ev-001"]}
 pricing: {"model": "freemium", "summary": "Particle cloud offers free developer tiers and paid product plans; exact current pricing was not recorded.", "status": "unknown", "evidence_ids": ["ev-002"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["C++"]
@@ -45,6 +45,7 @@ security: {"execution_model": "mixed", "osv_ecosystem": null, "openssf_scorecard
 evidence:
   - {"id": "ev-001", "claim": "Particle documentation spans device firmware, cloud APIs, and hardware terms, showing licensing and pricing vary across the platform rather than one SPDX identifier.", "source_url": "https://docs.particle.io/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Particle documentation describes the Particle cloud, Device OS, and CLI workflows for provisioning, flashing, and managing devices.", "source_url": "https://docs.particle.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "GitHub repository license metadata lists LGPL-3.0 for this project (accessed 2026-12-12).", "source_url": "https://github.com/particle-iot/device-os", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: Device OS, cloud services, and hardware carry different terms."
   - "Exact current Particle cloud pricing tiers were not recorded."

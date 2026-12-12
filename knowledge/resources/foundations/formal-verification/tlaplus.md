@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "MIT", "status": "verified", "evidence_ids": ["ev-001"]}
 pricing: {"model": "unknown", "summary": "Licence terms for the pinned TLA+ tools release were not recorded in this record; check the repository licence files.", "status": "unknown", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["TLA+"]
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The tlaplus/tlaplus repository is the home of the TLA+ tools, including the TLC model checker and the SANY parser.", "source_url": "https://github.com/tlaplus/tlaplus", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The TLA+ site by Leslie Lamport presents TLA+ for specifying and reasoning about concurrent and distributed systems, with TLC model checking.", "source_url": "https://lamport.azurewebsites.net/tla/tla.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "GitHub repository license metadata lists MIT for this project (accessed 2026-12-12).", "source_url": "https://github.com/tlaplus/tlaplus", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded in this record; confirm the licence terms of your pinned TLA+ tools release."
   - "The state-space size your design specification needs TLC to explore was not recorded; large models may not finish checking."

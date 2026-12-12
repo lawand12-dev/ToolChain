@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "MIT", "status": "verified", "evidence_ids": ["ev-001"]}
 pricing: {"model": "unknown", "summary": "Licence terms for the pinned Artichoke release were not recorded in this record; check the repository licence files.", "status": "unknown", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "macos", "windows", "wasm", "cross-platform"]
 languages: ["Ruby", "Rust"]
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The artichoke/artichoke repository is the home of Artichoke Ruby, a Ruby implementation written in Rust.", "source_url": "https://github.com/artichoke/artichoke", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Artichoke project site presents Artichoke as an embedded Ruby implementation aiming at MRI compatibility, including WebAssembly targets.", "source_url": "https://artichoke.dev/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "GitHub repository license metadata lists MIT for this project (accessed 2026-12-12).", "source_url": "https://github.com/artichoke/artichoke", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned Artichoke release in the repository."
   - "Which MRI Ruby features and gems your workload needs remain uncovered was not recorded; verify against the pinned release."

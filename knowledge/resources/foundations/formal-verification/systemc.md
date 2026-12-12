@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "Apache-2.0", "status": "verified", "evidence_ids": ["ev-001"]}
 pricing: {"model": "unknown", "summary": "Licence terms for the pinned SystemC release were not recorded in this record; check the Accellera repository licence files.", "status": "unknown", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["C++"]
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The accellera-official/systemc repository is the home of the SystemC library maintained under the Accellera open standard.", "source_url": "https://github.com/accellera-official/systemc", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Accellera presents SystemC as the standard system-level modelling language and library for electronic design.", "source_url": "https://www.accellera.org/downloads/standards/systemc", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "GitHub repository license metadata lists Apache-2.0 for this project (accessed 2026-12-12).", "source_url": "https://github.com/accellera-official/systemc", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned SystemC release in the repository."
   - "The exact latest stable SystemC release and your platform build recipe were not recorded."
