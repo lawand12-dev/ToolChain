@@ -209,7 +209,7 @@ writeRoute(
     canonicalPath: "/docs",
     jsonLd: null,
     bodyHtml:
-      "<h1>ToolChain Docs, CLI & MCP API</h1><p>Remote read-only MCP endpoint: https://toolchain.run/api/mcp with 18 tools including get_playbook, prepare_project_blueprint, resolve_entity, audit_project_manifest, and check_dependencies.</p>",
+      "<h1>ToolChain Docs, CLI & MCP API</h1><p>Remote read-only MCP endpoint: https://toolchain.run/api/mcp with 24 tools including get_playbook, prepare_project_blueprint, resolve_entity, audit_project_manifest, and check_dependencies.</p>",
   }),
 );
 sitemapUrls.push({ loc: `${SITE}/docs`, lastmod: today, priority: "0.8" });

@@ -100,7 +100,7 @@ Runtime configuration is documented in [`.env.example`](../.env.example). The su
 }
 ```
 
-Both endpoints expose the same 18 read-only tools (full profile; stdio core profile exposes 5):
+Both endpoints expose the same 24 read-only tools (full profile; stdio core profile exposes 7):
 
 - `list_taxonomy`
 - `search_resources`
@@ -120,6 +120,12 @@ Both endpoints expose the same 18 read-only tools (full profile; stdio core prof
 - `get_version_delta`
 - `get_docs_handoff`
 - `check_dependencies`
+- `pin_for`: Catalog pin + manifest snippet for one record, firewall-gated.
+- `never_use_for`: Deprecated/EOL/critical-CVSS records to avoid in a pool.
+- `context_pack`: Budgeted Markdown brief: never-use, pins, compat, pitfalls.
+- `vet_mcp`: Static vetting for one MCP server: publisher match, tool-name collisions, schema-drift pins. Unknown is never safe.
+- `verify_completion`: Check an agent's done-claims against lock/policy/audit/checks evidence. Missing evidence is unknown, never pass.
+- `audit_mcp_configs`: Audit MCP client config contents for plaintext secrets, shell commands, unpinned servers. Secrets masked, names only.
 
 They also expose 3 prompts (`compare-candidates`, `audit-stack`, `prepare-project`) and 7 URI resource templates. See [`guides/mcp-and-agent-serving.md`](guides/mcp-and-agent-serving.md) for client-specific instructions and the full URI list.
 

@@ -119,7 +119,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(JSON.parse(text).result.tools).toHaveLength(24);
     // Tool definitions are paid on every session, so they carry a hard budget.
     // Measured 24,288 bytes after vet_mcp/verify_completion/audit_mcp_configs
-    // (24 tools, full profile; core profile stays 5 tools). Re-measure
+    // (24 tools, full profile; core profile stays 7 tools). Re-measure
     // tools/list before raising again.
     expect(Buffer.byteLength(text, "utf8")).toBeLessThan(25_000);
   });

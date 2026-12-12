@@ -32,6 +32,16 @@ Best for immediate setup across Claude Code, Cursor, Codex, OpenCode, and VS Cod
 12. `resolve_entity(query)`: resolve a name, alias, domain, PURL, GitHub repo, or legacy ID to a canonical resource without unsafe merging.
 13. `audit_project_manifest(filename?, content?, dependencies?, ecosystem?, only?)`: audit a dependency manifest for EOL majors, SemVer mismatches, copyleft licenses, and stack conflicts; `only: "problems"` drops the SBOM and resolved list.
 14. `changes_since(since, known_revisions?)`: diff a cached snapshot. Returns unchanged immediately when the version matches, otherwise changed, added, and removed IDs when revisions are supplied.
+15. `check_compatibility(a_id, b_id, a_version?, b_version?)`: pair verdict compatible yes/no/unknown (`null` = no edge).
+16. `get_version_delta(id, from, to?)`: majors crossed between two versions, with migration links and delta excerpts.
+17. `get_docs_handoff(ids, installed_versions?)`: Context7 handoff — `context7_id`, `version_for_context7`, docs URL, `next_call`.
+18. `check_dependencies(proposals, license_policy?, max_cvss_block?)`: firewall verdicts for proposed dependencies — pass/block/unknown, pins, vetting.
+19. `pin_for(id?, name?, license_policy?, compatible_with?, max_cvss_block?, desired_version?, range_style?)`: catalog pin + manifest snippet for one record, firewall-gated.
+20. `never_use_for(stack_ids?, category?, subcategory?, query?, limit?)`: deprecated/EOL/critical-CVSS records to avoid in a pool.
+21. `context_pack(task, stack_ids?, lock_pins?, budget_tokens?, license_policy?)`: budgeted Markdown brief — never-use, pins, compat, pitfalls.
+22. `vet_mcp(id?, name?, configured_tools?, pinned_tools?, peer_servers?)`: static vetting for one MCP server — publisher match, tool-name collisions, schema-drift pins. Unknown is never safe.
+23. `verify_completion(claims, lock?, policy?, audit?, checks?)`: check an agent's done-claims against lock/policy/audit/checks evidence. Missing evidence is unknown, never pass.
+24. `audit_mcp_configs(configs, cwd?)`: audit MCP client config contents for plaintext secrets, shell commands, unpinned servers. Secrets masked, names only.
 
 Every successful payload carries `tokens_est` and `catalog.version`, accepts `max_tokens` (500-20000), and truncates whole array items with `truncated` + `dropped` counts instead of cutting text.
 
@@ -95,7 +105,7 @@ Every artifact is rebuilt automatically and served with permissive CORS on `tool
 
 `catalog init --agent <target> --write` (preview without `--write`) emits the
 right file per host. Remote-first is the default everywhere:
-`https://toolchain.run/api/mcp` needs no install and serves core tools by default (5); full profile 18 on request
+`https://toolchain.run/api/mcp` needs no install and serves core tools by default (7); full profile 24 on request
 (including `check_compatibility`). Use stdio only when offline/air-gapped:
 `npx @toolchain-run/mcp-server` (command `npx`, args `["-y", "@toolchain-run/mcp-server"]`).
 
@@ -119,12 +129,12 @@ One-command setup per target:
 npx -p @toolchain-run/catalog-cli catalog init --agent vscode --write    # or windsurf | gemini | copilot | zed | claude | cursor | codex | opencode | generic
 ```
 
-Token-sensitive hosts: the remote endpoint defaults to the slim 5-tool core
+Token-sensitive hosts: the remote endpoint defaults to the slim 7-tool core
 profile (`search_resources`, `get_resource`, `compare_resources`,
-`audit_project_manifest`, `select_stack`), so lean on `max_tokens`,
+`audit_project_manifest`, `select_stack`, `pin_for`, `never_use_for`), so lean on `max_tokens`,
 `limit: 5`, `fields`, and batch `search_resources` (`queries: [...]`, 1-5).
 The server is built once, so there is no per-request profile switching:
-deployment operators opt into the full 18-tool profile with
+deployment operators opt into the full 24-tool profile with
 `TOOLCHAIN_PROFILE=full`. Clients configured for core must not call
 the other tools.
 

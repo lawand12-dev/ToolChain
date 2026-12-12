@@ -7,7 +7,7 @@ description: Query the ToolChain v2.0.0 evidence-first engineering knowledge cat
 
 Remote-first: `https://toolchain.run/api/mcp` (offline stdio: `npx @toolchain-run/mcp-server`). Main tools declare `outputSchema` — read `structuredContent`. Never duplicate catalog contents in prompts or skills. Read `toolchain://contract` once for routing, budgets, and recovery codes.
 
-## Progressive retrieval workflow (18 read-only tools, full profile)
+## Progressive retrieval workflow (24 read-only tools, full profile)
 
 Always retrieve the narrowest layer needed for the current decision:
 
@@ -29,7 +29,7 @@ Always retrieve the narrowest layer needed for the current decision:
 - Compare `catalog.version` across responses; when it is unchanged, reuse what you already fetched. Call `changes_since` with the last seen version and known record revisions to refresh only what moved.
 - `coverage.records_in_subcategory` of 1 means no comparison exists in the catalog. Say that instead of recommending the only record as a winner.
 - Read `toolchain://contract` once for the routing table and recovery codes; do not re-read it every turn.
-- `TOOLCHAIN_PROFILE=core` (stdio) exposes only 5 tools (`search_resources`, `get_resource`, `compare_resources`, `audit_project_manifest`, `select_stack`); remote serves all 18. Under core, use those 5.
+- `TOOLCHAIN_PROFILE=core` (stdio) exposes only 7 tools (`search_resources`, `get_resource`, `compare_resources`, `audit_project_manifest`, `select_stack`, `pin_for`, `never_use_for`); remote serves all 24. Under core, use those 7.
 
 ## Evidence, unknowns, and security rules
 

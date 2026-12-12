@@ -60,6 +60,78 @@ const MCP_TOOLS = [
     purpose:
       "Audit package.json, pyproject.toml, Cargo.toml, or go.mod for EOL versions, SemVer conflicts, copyleft licenses, matching playbooks, and CycloneDX 1.6 SBOM components.",
   },
+  {
+    name: "get_resources",
+    args: '{ "ids": ["tech:postgresql", "tech:react"] }',
+    purpose: "Up to 10 resource summaries in one call; unknown IDs land in missing_ids.",
+  },
+  {
+    name: "select_stack",
+    args: '{ "description": "Multi-tenant SaaS", "languages": ["TypeScript"] }',
+    purpose: "One-per-layer stack under stated constraints.",
+  },
+  {
+    name: "upgrade_plan",
+    args: '{ "id": "tech:react-router", "from": "6.28.0", "to": "7.0.0" }',
+    purpose: "Ordered upgrade steps, breaking changes, and edges to re-check.",
+  },
+  {
+    name: "changes_since",
+    args: '{ "since": "2026-01-01" }',
+    purpose: "Diff a cached catalog snapshot: unchanged, or changed and added IDs.",
+  },
+  {
+    name: "check_compatibility",
+    args: '{ "a_id": "tech:postgresql", "b_id": "tech:prisma" }',
+    purpose: "Pair verdict: compatible yes/no/unknown (null = no edge).",
+  },
+  {
+    name: "get_version_delta",
+    args: '{ "id": "tech:nextjs", "from": "14.2.0", "to": "15.0.0" }',
+    purpose: "Majors crossed between two versions, with migration links and delta excerpts.",
+  },
+  {
+    name: "get_docs_handoff",
+    args: '{ "ids": ["tech:react"] }',
+    purpose: "Context7 handoff: context7_id, version_for_context7, docs URL, next_call.",
+  },
+  {
+    name: "check_dependencies",
+    args: '{ "proposals": [{ "name": "react", "version": "19.0.0" }] }',
+    purpose: "Firewall verdicts for proposed dependencies: pass/block/unknown, pins, vetting.",
+  },
+  {
+    name: "pin_for",
+    args: '{ "id": "tech:postgresql" }',
+    purpose: "Catalog pin + manifest snippet for one record, firewall-gated.",
+  },
+  {
+    name: "never_use_for",
+    args: '{ "category": "data-systems" }',
+    purpose: "Deprecated/EOL/critical-CVSS records to avoid in a pool.",
+  },
+  {
+    name: "context_pack",
+    args: '{ "task": "Add auth to the API" }',
+    purpose: "Budgeted Markdown brief: never-use, pins, compat, pitfalls.",
+  },
+  {
+    name: "vet_mcp",
+    args: '{ "name": "example-mcp" }',
+    purpose:
+      "Static vetting for one MCP server: publisher match, tool-name collisions, schema-drift pins.",
+  },
+  {
+    name: "verify_completion",
+    args: '{ "claims": ["Tests pass"] }',
+    purpose: "Check an agent's done-claims against lock/policy/audit/checks evidence.",
+  },
+  {
+    name: "audit_mcp_configs",
+    args: '{ "configs": [{ "path": "opencode.json", "content": "{}" }] }',
+    purpose:
+      "Audit MCP client config contents for plaintext secrets, shell commands, unpinned servers.",
+  },
 ];
 
 const STATIC_EXPORTS = [
@@ -173,7 +245,7 @@ export function DocsPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-lg font-medium text-[var(--color-text)]">
-              Read-only MCP server (10 progressive tools, 3 prompts, Skills-over-MCP)
+              Read-only MCP server (24 tools full profile, 7 core, 3 prompts, Skills-over-MCP)
             </h2>
             <p className="text-xs text-[var(--color-text-muted)]">
               Endpoint:{" "}
