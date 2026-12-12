@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:anyio"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "AnyIO"
 aliases: []
@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists anyio version 4.16.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/anyio/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.16.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: ~1.10B PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/anyio/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms anyio module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/anyio/json","source_tier":"tier2_registry_advisory","version_scope":"4.16.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "anyio"
+  install_command: "pip install anyio"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # AnyIO

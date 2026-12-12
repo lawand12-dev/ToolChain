@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:click"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Click"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists click version 8.5.1 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/click/json", "source_tier": "tier2_registry_advisory", "version_scope": "8.5.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: ~1.10B PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:typer documented: Click is a composable Python CLI creation kit, and Typer is the alternative Python CLI builder that reuses Click under the hood.", "source_url": "https://click.palletsprojects.com/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms click module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/click/json","source_tier":"tier2_registry_advisory","version_scope":"8.5.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "click"
+  install_command: "pip install click"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # Click

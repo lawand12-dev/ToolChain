@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:maas"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "MAAS (Canonical)"
 aliases: ["Metal as a Service"]
@@ -70,6 +70,13 @@ relationships:
     target_version_range: null
     conditions: "MAAS-commissioned bare-metal hosts commonly become Kubernetes control-plane or worker nodes; MAAS stops at OS deployment and Kubernetes is installed above it."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:foreman"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provision bare metal at data-center scale; MAAS combines commissioning and deployment with networking/storage, while Foreman adds host configuration management."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"

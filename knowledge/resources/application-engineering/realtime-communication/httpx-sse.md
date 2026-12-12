@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:httpx-sse"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "httpx-sse"
 aliases: []
@@ -50,9 +50,15 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 235,264,964 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/httpx-sse", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/florimondmanca/httpx-sse/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo License section states MIT; About/Resources states MIT license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/florimondmanca/httpx-sse", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms httpx-sse module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/httpx-sse/json","source_tier":"tier2_registry_advisory","version_scope":"0.4.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "httpx-sse"
+  install_command: "pip install httpx-sse"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # httpx-sse

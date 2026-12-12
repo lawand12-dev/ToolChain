@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ete3"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "ete3"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists ete3 version 3.1.3 under license GNU General Public License (GPL) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ete3/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 192,895 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/ete3", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms ete3 module formats sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ete3/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "ete3"
+  install_command: "pip install ete3"
+  module_formats: ["sdist"]
 ---
 
 # ete3

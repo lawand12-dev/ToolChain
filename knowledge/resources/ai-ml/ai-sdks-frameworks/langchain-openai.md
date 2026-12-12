@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:langchain-openai"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@langchain/openai"
 aliases: []
@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @langchain/openai version 1.8.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@langchain%2fopenai", "source_tier": "tier2_registry_advisory", "version_scope": "1.8.8", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 5,867,061 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@langchain%2Fopenai", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:openai-api documented: The package contains LangChain.js integrations for OpenAI through their SDK, including ChatOpenAI for interfacing with OpenAI models.", "source_url": "https://www.npmjs.com/package/@langchain/openai", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @langchain/openai module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40langchain%2Fopenai","source_tier":"tier2_registry_advisory","version_scope":"1.8.8","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@langchain/openai"
+  install_command: "npm install @langchain/openai"
+  module_formats: ["esm", "cjs"]
 ---
 
 # @langchain/openai

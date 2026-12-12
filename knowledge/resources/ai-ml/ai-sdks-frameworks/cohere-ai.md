@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cohere-ai"
-record_revision: 1
+record_revision: 3
 kind: "library"
 name: "Cohere TS SDK"
 aliases: []
@@ -43,16 +43,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:mistralai-mistralai", relation: "alternative_to", status: "conditional", conditions: "Cohere TS SDK is the TypeScript SDK for the Cohere API, while the Mistral AI SDK is the TypeScript client library for the Mistral AI API.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists cohere-ai version 8.3.1 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://registry.npmjs.org/cohere-ai", "source_tier": "tier2_registry_advisory", "version_scope": "8.3.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 806,105 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cohere-ai", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/cohere-ai/cohere-typescript/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Cohere TypeScript SDK repo states MIT license for the SDK; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/cohere-ai/cohere-typescript", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"npm registry confirms cohere-ai module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/cohere-ai","source_tier":"tier2_registry_advisory","version_scope":"8.3.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+spec:
+  package_ecosystem: "npm"
+  package_name: "cohere-ai"
+  install_command: "npm install cohere-ai"
+  module_formats: ["cjs"]
 ---
 
 # Cohere TS SDK

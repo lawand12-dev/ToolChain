@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:shiki"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Shiki"
 aliases: []
@@ -41,8 +41,14 @@ relationships: []
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists shiki version 4.6.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/shiki", "source_tier": "tier2_registry_advisory", "version_scope": "4.6.1", "observed_at": "2026-12-12"}
+  - {"id":"ev-002","claim":"npm registry confirms shiki module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/shiki","source_tier":"tier2_registry_advisory","version_scope":"4.6.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "shiki"
+  install_command: "npm install shiki"
+  module_formats: ["esm"]
 ---
 
 # Shiki

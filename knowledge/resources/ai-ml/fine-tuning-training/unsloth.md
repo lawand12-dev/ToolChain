@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:unsloth
-record_revision: 2
+record_revision: 3
 kind: library
 name: Unsloth
 aliases:
@@ -15,6 +15,7 @@ tags:
   - fine-tuning
   - open-weights
   - gpu-inference
+  - y-combinator
 maintainer:
   name: Unsloth AI
   type: company
@@ -148,6 +149,12 @@ evidence:
     claim: "Tracked majors (2026) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
     source_url: https://pypi.org/pypi/unsloth/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Official Y Combinator directory page lists this company in the Summer 2024 batch (Active)."
+    source_url: https://www.ycombinator.com/companies/unsloth-ai
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
 unknowns:

@@ -346,9 +346,9 @@ export function LandingPage({ theme = "dark" }: { theme?: "light" | "dark" }) {
           {[
             { label: "Verified records", value: records.length || "..." },
             { label: "Categories", value: taxonomy?.categories.length ?? 9 },
-            { label: "Subcategories", value: totalSubcategories || 60 },
+            { label: "Subcategories", value: totalSubcategories || 85 },
             { label: "Verified edges", value: totalVerifiedEdges || "..." },
-            { label: "Reference stacks", value: collections.length || 9 },
+            { label: "Reference stacks", value: collections.length || 37 },
             { label: "Read-only MCP tools", value: MCP_TOOL_NAMES.length },
           ].map((item) => (
             <div key={item.label} className="bg-[var(--color-surface)] px-4 py-3.5">

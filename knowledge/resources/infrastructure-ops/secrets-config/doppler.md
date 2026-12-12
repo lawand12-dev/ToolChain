@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:doppler"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Doppler"
 aliases: []
@@ -26,9 +26,19 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "freemium"
-  summary: "Proprietary SaaS with free and paid tiers by seats/features; current prices belong on official Doppler pricing docs and are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Freemium per-seat secrets management; Developer/Team/Enterprise prices verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-003"]
+  tiers:
+    - name: "Developer"
+      price_usd_month: 0
+      summary: "Free for 3 users; $8/month per additional user."
+    - name: "Team"
+      price_usd_month: 21
+      summary: "$21/month per user; 14-day free trial."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom pricing; contact us."
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -87,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official Doppler pricing page lists Developer, Team and Enterprise per-seat plans with monthly prices (accessed 2026-12-12)."
+    source_url: "https://www.doppler.com/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
 unknowns:
   - "Exact current plan limits and prices change over time; check official Doppler pricing before budgeting."
 spec:

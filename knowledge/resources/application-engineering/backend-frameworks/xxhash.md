@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:xxhash"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "xxhash"
 aliases: []
@@ -50,9 +50,15 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 163,866,758 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/xxhash", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-2-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/ifduyue/python-xxhash/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: python-xxhash repo states Licensed under BSD 2-Clause License, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/ifduyue/python-xxhash", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms xxhash module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/xxhash/json","source_tier":"tier2_registry_advisory","version_scope":"4.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "xxhash"
+  install_command: "pip install xxhash"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # xxhash

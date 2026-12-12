@@ -15,8 +15,9 @@ import type { CatalogSource } from "./source";
 
 export type CatalogMeta = { version: string; records: number };
 
-/** Stable short hash over the observable catalog state. */
-export function computeCatalogVersion(source: CatalogSource): string {
+const catalogMetaCache = new WeakMap<CatalogSource, CatalogMeta>();
+
+function computeCatalogVersionUncached(source: CatalogSource): string {
   const parts = [
     ...source.records.map((record) => `record:${record.id}@${record.record_revision ?? 1}`),
     ...source.collections.map(
@@ -48,9 +49,25 @@ export function computeCatalogVersion(source: CatalogSource): string {
   return `sha256:${createHash("sha256").update(parts.join("\n")).digest("hex").slice(0, 16)}`;
 }
 
+function cachedCatalogMeta(source: CatalogSource): CatalogMeta {
+  const cached = catalogMetaCache.get(source);
+  if (cached) return cached;
+  const meta: CatalogMeta = {
+    version: computeCatalogVersionUncached(source),
+    records: source.records.length,
+  };
+  catalogMetaCache.set(source, meta);
+  return meta;
+}
+
+/** Stable short hash over the observable catalog state. */
+export function computeCatalogVersion(source: CatalogSource): string {
+  return cachedCatalogMeta(source).version;
+}
+
 /** Snapshot metadata attached to every successful tool payload. */
 export function catalogMeta(source: CatalogSource): CatalogMeta {
-  return { version: computeCatalogVersion(source), records: source.records.length };
+  return { ...cachedCatalogMeta(source) };
 }
 
 /** Attach the snapshot identity without mutating the payload. */

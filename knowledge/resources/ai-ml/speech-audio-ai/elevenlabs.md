@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:elevenlabs"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "ElevenLabs"
 aliases: ["Eleven Labs"]
@@ -26,9 +26,31 @@ license:
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
   model: "usage_based"
-  summary: "Usage-based pricing by characters/minutes across subscription tiers; exact rates were not pinned in this record."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Subscription tiers by credits with usage-based character/minute consumption; Free through Business monthly prices verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-003"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0/month; 10k credits per month."
+    - name: "Starter"
+      price_usd_month: 6
+      summary: "$6/month billed monthly ($60/year); 30k credits per month."
+    - name: "Creator"
+      price_usd_month: 22
+      summary: "$22/month billed monthly ($220/year); 121k credits per month."
+    - name: "Pro"
+      price_usd_month: 99
+      summary: "$99/month billed monthly ($990/year); 600k credits per month."
+    - name: "Scale"
+      price_usd_month: 299
+      summary: "$299/month billed monthly ($2,990/year); 1.8M credits per month."
+    - name: "Business"
+      price_usd_month: 990
+      summary: "$990/month billed monthly ($9,900/year); 6M credits per month."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom pricing; contact us."
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -65,6 +87,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "ElevenLabs documentation describes text-to-speech, voice cloning, and speech-to-text APIs for developers.", "source_url": "https://elevenlabs.io/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ElevenLabs' official site presents its AI voice platform and the hosted speech APIs.", "source_url": "https://elevenlabs.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official ElevenLabs pricing page lists Free, Starter, Creator, Pro, Scale, Business and Enterprise subscription plans with monthly prices and credit allowances (accessed 2026-12-12).", "source_url": "https://elevenlabs.io/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-12"}
 unknowns:
   - "Voice catalogue, quota multipliers, and per-character pricing change across tiers; verify current rates at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

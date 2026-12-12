@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jsonpointer"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "jsonpointer"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists jsonpointer version 3.12 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/jsonpointer/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.12", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 170,978,368 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/jsonpointer", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms jsonpointer module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jsonpointer/json","source_tier":"tier2_registry_advisory","version_scope":"3.12","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "jsonpointer"
+  install_command: "pip install jsonpointer"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # jsonpointer

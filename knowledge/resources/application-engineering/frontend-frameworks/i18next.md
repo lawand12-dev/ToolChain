@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:i18next"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "I18next"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists i18next version 27.2.12 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/i18next", "source_tier": "tier2_registry_advisory", "version_scope": "27.2.12", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 40,681,131 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/i18next", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms i18next module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/i18next","source_tier":"tier2_registry_advisory","version_scope":"27.2.12","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "i18next"
+  install_command: "npm install i18next"
+  module_formats: ["esm", "cjs"]
 ---
 
 # I18next

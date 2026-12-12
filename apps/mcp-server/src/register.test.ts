@@ -11,12 +11,18 @@ import { jsonSource } from "./source";
 function capturingServer() {
   const tools: string[] = [];
   const configs = new Map<string, Record<string, unknown>>();
+  const handlers = new Map<string, (args: Record<string, unknown>) => Promise<unknown>>();
   const resources: string[] = [];
   const prompts: string[] = [];
   const server = {
-    registerTool: (name: string, config?: Record<string, unknown>) => {
+    registerTool: (
+      name: string,
+      config?: Record<string, unknown>,
+      handler?: (args: Record<string, unknown>) => Promise<unknown>,
+    ) => {
       tools.push(name);
       if (config) configs.set(name, config);
+      if (handler) handlers.set(name, handler);
     },
     registerResource: (name: string) => {
       resources.push(name);
@@ -25,7 +31,7 @@ function capturingServer() {
       prompts.push(name);
     },
   };
-  return { server: server as unknown as McpServer, tools, configs, resources, prompts };
+  return { server: server as unknown as McpServer, tools, configs, handlers, resources, prompts };
 }
 
 const emptySource = jsonSource({
@@ -121,5 +127,84 @@ describe("tool profile registration", () => {
     expect(tools).not.toContain("context_pack");
     expect(resources).toHaveLength(7);
     expect(prompts).toHaveLength(3);
+  });
+});
+
+describe("audit_project_manifest register handler (multi-manifest)", () => {
+  type AuditResult = {
+    structuredContent: {
+      manifests_parsed?: { kind: string; dependency_count: number }[];
+    };
+  };
+
+  function auditHandler() {
+    const { server, handlers, configs } = capturingServer();
+    registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
+    const handler = handlers.get("audit_project_manifest");
+    if (!handler) throw new Error("audit_project_manifest handler not registered");
+    return { handler: handler as (args: Record<string, unknown>) => Promise<AuditResult>, configs };
+  }
+
+  it("audits two manifests in one call and combines deps from both", async () => {
+    const { handler } = auditHandler();
+    const result = await handler({
+      manifests: [
+        {
+          filename: "package.json",
+          ecosystem: "npm",
+          dependencies: { react: "^19.0.0" },
+        },
+        {
+          filename: "requirements.txt",
+          ecosystem: "pypi",
+          dependencies: { flask: "3.0.0" },
+        },
+      ],
+    });
+    const text = JSON.stringify(result);
+    expect(text).toContain("react");
+    expect(text).toContain("flask");
+    expect(result.structuredContent.manifests_parsed).toHaveLength(2);
+    expect(result.structuredContent.manifests_parsed?.map((m) => m.dependency_count)).toEqual([
+      1, 1,
+    ]);
+  });
+
+  it("gives manifests precedence over the legacy singles when both are given", async () => {
+    const { handler } = auditHandler();
+    const result = await handler({
+      filename: "package.json",
+      ecosystem: "npm",
+      dependencies: { vue: "^3.4.0" },
+      manifests: [
+        {
+          filename: "package.json",
+          ecosystem: "npm",
+          dependencies: { react: "^19.0.0" },
+        },
+      ],
+    });
+    const text = JSON.stringify(result);
+    expect(text).toContain("react");
+    expect(text).not.toContain('"vue"');
+    expect(result.structuredContent.manifests_parsed).toHaveLength(1);
+  });
+
+  it("caps manifests at 4 entries and content at 1MB in the input schema", () => {
+    const { configs } = auditHandler();
+    const inputSchema = configs.get("audit_project_manifest")?.["inputSchema"] as
+      | Record<string, { parse: (value: unknown) => unknown }>
+      | undefined;
+    const manifests = inputSchema?.["manifests"];
+    expect(manifests).toBeDefined();
+    const entry = { filename: "package.json", dependencies: { react: "^19.0.0" } };
+    expect(manifests?.parse([entry, entry, entry, entry])).toHaveLength(4);
+    expect(() => manifests?.parse([entry, entry, entry, entry, entry])).toThrow();
+    expect(() =>
+      manifests?.parse([{ filename: "package.json", content: "x".repeat(1_000_001) }]),
+    ).toThrow();
+    expect(() =>
+      manifests?.parse([{ filename: "x".repeat(201), dependencies: { react: "^19.0.0" } }]),
+    ).toThrow();
   });
 });

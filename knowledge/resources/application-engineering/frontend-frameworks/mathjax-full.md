@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mathjax-full"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "MathJax"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists mathjax-full version 3.2.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/mathjax-full", "source_tier": "tier2_registry_advisory", "version_scope": "3.2.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,495,066 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/mathjax-full", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms mathjax-full module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mathjax-full","source_tier":"tier2_registry_advisory","version_scope":"3.2.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "mathjax-full"
+  install_command: "npm install mathjax-full"
+  module_formats: ["cjs"]
 ---
 
 # MathJax

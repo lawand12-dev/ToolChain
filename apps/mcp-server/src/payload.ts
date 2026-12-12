@@ -132,10 +132,15 @@ function readPath(value: unknown, path: string[]): { found: boolean; value: unkn
   return { found: true, value: current };
 }
 
+const FORBIDDEN_PATH_SEGMENTS = new Set(["__proto__", "constructor", "prototype"]);
+
 function writePath(target: Record<string, unknown>, path: string[], value: unknown): void {
+  // Prototype-pollution guard: never traverse or assign through dunder
+  // segments, even if a future catalog payload ever carried them.
+  if (path.some((segment) => FORBIDDEN_PATH_SEGMENTS.has(segment))) return;
   let current = target;
   for (const key of path.slice(0, -1)) {
-    const next = current[key];
+    const next = Object.hasOwn(current, key) ? current[key] : undefined;
     if (!next || typeof next !== "object" || Array.isArray(next)) {
       current[key] = {};
     }

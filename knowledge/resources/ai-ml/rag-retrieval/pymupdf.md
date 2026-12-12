@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pymupdf"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "pymupdf"
 aliases: []
@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "AGPL-3.0"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -49,9 +49,16 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pymupdf version 2.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pymupdf/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 186,539,300 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pymupdf", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Official pricing page states: Licensing section: open source GNU AGPL v3 free for open-source projects, and separate commercial licences available for proprietary applications; no amount stated. (accessed 2026-12-12).", "source_url": "https://github.com/pymupdf/pymupdf", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"GitHub latest release confirms pymupdf/pymupdf license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/pymupdf/pymupdf/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms pymupdf module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pymupdf/json","source_tier":"tier2_registry_advisory","version_scope":"2.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "pymupdf"
+  install_command: "pip install pymupdf"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # pymupdf

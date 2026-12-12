@@ -188,3 +188,12 @@
 {"id":"q-188","task":"Apache HTTP Tomcat Jetty web servers servlet containers Java","constraints":["kind=developer_tool"],"expected_tools":["apache-http","tomcat","jetty"],"expected_ids":["tech:apache-http","tech:tomcat","tech:jetty"]}
 {"id":"q-189","task":"OpenSSL TLS cryptography certificates library toolkit security","constraints":["kind=library"],"expected_tools":["openssl"],"expected_ids":["tech:openssl"]}
 {"id":"q-190","task":"embedded web server Mongoose CivetWeb lighttpd C library server","constraints":[],"expected_tools":["mongoose-c","civetweb","lighttpd"],"expected_ids":["tech:mongoose-c","tech:civetweb","tech:lighttpd"]}
+{"id":"q-191","task":"feature flag platform gradual rollouts targeting percentage","constraints":["subcategory=feature-flags"],"expected_tools":["launchdarkly"],"expected_ids":["tech:launchdarkly"]}
+{"id":"q-192","task":"AI coding agent autonomous software engineer edits code","constraints":["subcategory=ai-coding-agents"],"expected_tools":["devin","claude-code"],"expected_ids":["tech:devin","tech:claude-code"]}
+{"id":"q-193","task":"agent memory layer remember user preferences across sessions","constraints":["subcategory=agent-memory-context"],"expected_tools":["mem0"],"expected_ids":["tech:mem0"]}
+{"id":"q-194","task":"knowledge graph memory for AI agents cognee long-term memory","constraints":["subcategory=agent-memory-context"],"expected_tools":["cognee"],"expected_ids":["tech:cognee"]}
+{"id":"q-195","task":"AI pull request code review full codebase context greptile","constraints":["subcategory=git-code-review"],"expected_tools":["greptile"],"expected_ids":["tech:greptile"]}
+{"id":"q-196","task":"incident management on-call scheduling pagerduty","constraints":["subcategory=incident-management"],"expected_tools":["pagerduty"],"expected_ids":["tech:pagerduty"]}
+{"id":"q-197","task":"business intelligence dashboard metabase lightdash analytics","constraints":["subcategory=business-intelligence"],"expected_tools":["metabase","lightdash"],"expected_ids":["tech:metabase","tech:lightdash"]}
+{"id":"q-198","task":"open source feature flags flagsmith self-hosted","constraints":["subcategory=feature-flags"],"expected_tools":["flagsmith"],"expected_ids":["tech:flagsmith"]}
+{"id":"q-199","task":"AI coding agents jules windsurf augment IDE autonomous","constraints":["subcategory=ai-coding-agents"],"expected_tools":["jules","windsurf","augment-code"],"expected_ids":["tech:jules","tech:windsurf","tech:augment-code"]}

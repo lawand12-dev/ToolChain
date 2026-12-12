@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 const paths = ["generated", "site-data", "apps/catalog-web/public"];
 // catalog-index.json exceeds the 1MB execFileSync default buffer at
-// ~2000 records; without headroom `git show` dies with ENOBUFS and the
+// ~3180 records; without headroom `git show` dies with ENOBUFS and the
 // catch below misreports every large generated file as drift.
 const MAX_BUFFER = 64 * 1024 * 1024;
 const changed = execFileSync("git", ["diff", "--name-only", "--", ...paths], {

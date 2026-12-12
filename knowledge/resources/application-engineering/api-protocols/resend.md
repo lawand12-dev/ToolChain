@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:resend
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Resend
 aliases:
@@ -17,6 +17,7 @@ tags:
   - typescript
   - react
   - edge-compatible
+  - y-combinator
 maintainer:
   name: Resend (Plus Five Five, Inc.)
   type: company
@@ -176,6 +177,12 @@ evidence:
     claim: "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
     source_url: https://registry.npmjs.org/resend
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-008
+    claim: "Official Y Combinator directory page lists this company in the Winter 2023 batch (Active)."
+    source_url: https://www.ycombinator.com/companies/resend
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
 unknowns:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:chaos-monkey"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Chaos Monkey"
 aliases: ["netflix-chaos-monkey"]
@@ -69,6 +69,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Compare Chaos Monkey with LitmusChaos Kubernetes-native experiments."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:simian-army"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Chaos Monkey is the instance-termination member of the Simian Army suite, whose other monkeys add latency and conformity checks."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

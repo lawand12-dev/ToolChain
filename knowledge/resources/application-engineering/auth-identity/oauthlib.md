@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:oauthlib"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "oauthlib"
 aliases: []
@@ -50,9 +50,15 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 264,217,036 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/oauthlib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/oauthlib/oauthlib/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section: OAuthLib is under the BSD-3-Clause license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/oauthlib/oauthlib", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms oauthlib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/oauthlib/json","source_tier":"tier2_registry_advisory","version_scope":"4.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "oauthlib"
+  install_command: "pip install oauthlib"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # oauthlib

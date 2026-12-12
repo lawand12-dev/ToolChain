@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dnd-kit-core"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Dnd Kit Core"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @dnd-kit/core version 6.3.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@dnd-kit%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "6.3.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 47,382,261 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@dnd-kit/core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms @dnd-kit/core module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40dnd-kit%2Fcore","source_tier":"tier2_registry_advisory","version_scope":"6.3.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@dnd-kit/core"
+  install_command: "npm install @dnd-kit/core"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Dnd Kit Core

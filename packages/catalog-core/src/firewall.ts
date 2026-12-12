@@ -211,25 +211,56 @@ type Resolution =
   | { kind: "ambiguous" }
   | { kind: "not-found" };
 
-function resolveProposal(records: CatalogRecord[], proposal: DependencyProposal): Resolution {
+type ProposalIndex = {
+  /** Exact id lookup; first record with a given id wins (records.find semantics). */
+  byId: Map<string, CatalogRecord>;
+  /**
+   * Match key -> distinct records (keyed by record id, first record with that
+   * id wins) carrying the record's position, so merging the key/stripped
+   * lookups preserves the original scan order.
+   */
+  byMatchKey: Map<string, Map<string, { record: CatalogRecord; position: number }>>;
+};
+
+/** Build proposal lookups once per evaluateDependencyProposals call. */
+function buildProposalIndex(records: CatalogRecord[]): ProposalIndex {
+  const byId = new Map<string, CatalogRecord>();
+  const byMatchKey: ProposalIndex["byMatchKey"] = new Map();
+  records.forEach((record, position) => {
+    if (!byId.has(record.id)) byId.set(record.id, record);
+    for (const key of matchKeys(record)) {
+      let distinct = byMatchKey.get(key);
+      if (!distinct) {
+        distinct = new Map();
+        byMatchKey.set(key, distinct);
+      }
+      if (!distinct.has(record.id)) distinct.set(record.id, { record, position });
+    }
+  });
+  return { byId, byMatchKey };
+}
+
+function resolveProposal(index: ProposalIndex, proposal: DependencyProposal): Resolution {
   if (proposal.id) {
-    const byId = records.find((r) => r.id === proposal.id);
+    const byId = index.byId.get(proposal.id);
     if (byId) return { kind: "resolved", record: byId };
   }
   const key = normKey(proposal.name);
   if (!key) return { kind: "not-found" };
   const stripped = key.replace(/^\//, "");
-  const distinct = new Map<string, CatalogRecord>();
-  for (const record of records) {
-    const keys = matchKeys(record);
-    if (keys.has(key) || keys.has(stripped)) {
-      if (!distinct.has(record.id)) distinct.set(record.id, record);
+  const distinct = new Map<string, { record: CatalogRecord; position: number }>();
+  for (const lookupKey of key === stripped ? [key] : [key, stripped]) {
+    const hits = index.byMatchKey.get(lookupKey);
+    if (!hits) continue;
+    for (const [id, hit] of hits) {
+      const existing = distinct.get(id);
+      if (!existing || hit.position < existing.position) distinct.set(id, hit);
     }
   }
   if (distinct.size === 0) return { kind: "not-found" };
   if (distinct.size > 1) return { kind: "ambiguous" };
   const only = [...distinct.values()][0];
-  return only ? { kind: "resolved", record: only } : { kind: "not-found" };
+  return only ? { kind: "resolved", record: only.record } : { kind: "not-found" };
 }
 
 function spdxTokens(spdx: string): string[] {
@@ -574,8 +605,9 @@ export function evaluateDependencyProposals(
     opts?.licensePolicy ?? opts?.policy?.license_policy ?? "no-copyleft";
   const maxCvssBlock = opts?.maxCvssBlock ?? opts?.policy?.max_cvss_block ?? 9.0;
   const nowTime = parseTime(opts?.now) ?? Date.now();
+  const index = buildProposalIndex(records);
   return proposals.map((proposal) => {
-    const resolution = resolveProposal(records, proposal);
+    const resolution = resolveProposal(index, proposal);
     if (resolution.kind === "not-found")
       return unresolvedCheck(proposal, "not-in-catalog", opts?.policy, nowTime);
     if (resolution.kind === "ambiguous")

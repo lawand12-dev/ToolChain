@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ipxe"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "iPXE"
 aliases: []
@@ -69,6 +69,13 @@ relationships:
     target_version_range: null
     conditions: "Bare-metal Kubernetes nodes are frequently first booted/provisioned via iPXE scripts before their node OS and kubelet are installed."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:foreman"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "iPXE network boot firmware chainloads installers during PXE-based bare-metal provisioning workflows such as Foreman's."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:classnames"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "classnames"
 aliases: []
@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 53,178,612 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/classnames", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:clsx documented: The clsx README describes clsx as a faster and smaller drop-in replacement for the classnames module for conditional className construction.", "source_url": "https://github.com/lukeed/clsx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/classnames", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"npm registry confirms classnames module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/classnames","source_tier":"tier2_registry_advisory","version_scope":"2.5.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "classnames"
+  install_command: "npm install classnames"
+  module_formats: ["cjs"]
 ---
 
 # classnames

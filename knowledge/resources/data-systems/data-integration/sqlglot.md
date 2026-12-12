@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sqlglot"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "sqlglot"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists sqlglot version 30.40.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/sqlglot/json", "source_tier": "tier2_registry_advisory", "version_scope": "30.40.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 104,246,454 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/sqlglot", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms sqlglot module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/sqlglot/json","source_tier":"tier2_registry_advisory","version_scope":"30.40.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "sqlglot"
+  install_command: "pip install sqlglot"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # sqlglot

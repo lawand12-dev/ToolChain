@@ -104,6 +104,10 @@ export function createRateLimiter(options: RateLimiterOptions = {}): RateLimiter
 }
 
 export function getClientIp(request: Request): string {
+  // First x-forwarded-for hop is the platform-asserted client on Vercel
+  // (covered by http.test.ts). The self-hosted serve.ts adapter overwrites
+  // this header with the socket address, so direct clients cannot mint
+  // fresh rate-limit buckets by rotating forwarding headers there.
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded
@@ -335,12 +339,13 @@ export async function POST(
     // Vercel surfaces unhandled handler throws as a plain-text 500 that MCP
     // clients cannot parse; log the cause and answer with JSON-RPC instead.
     console.error("[mcp] POST handler failed:", error);
-    const detail = error instanceof Error ? error.message : "unknown_error";
+    // Generic message to clients: internal error text can leak file paths
+    // and catalog-artifact details. Detail stays in the server log above.
     return new Response(
       JSON.stringify({
         jsonrpc: "2.0",
         id: null,
-        error: { code: -32603, message: `Internal error: ${detail}` },
+        error: { code: -32603, message: "Internal error" },
       }),
       { status: 500, headers: { "Content-Type": "application/json" } },
     );

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:setuptools"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "setuptools"
 aliases: []
@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists setuptools version 84.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/setuptools/json", "source_tier": "tier2_registry_advisory", "version_scope": "84.2.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,112,098,301 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/setuptools", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:pip documented: Setuptools facilitates packaging Python projects that can be installed with pip and uploaded to PyPI.", "source_url": "https://setuptools.pypa.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms setuptools module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/setuptools/json","source_tier":"tier2_registry_advisory","version_scope":"84.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "setuptools"
+  install_command: "pip install setuptools"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # setuptools

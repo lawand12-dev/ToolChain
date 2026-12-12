@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:viem"
-record_revision: 1
+record_revision: 3
 kind: "library"
 name: "Viem"
 aliases: []
@@ -37,13 +37,20 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:ethers", relation: "alternative_to", status: "conditional", conditions: "Viem is a TypeScript-first Ethereum client library, while Ethers.js is a complete Ethereum wallet and contract library.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists viem version 2.58.13 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/viem", "source_tier": "tier2_registry_advisory", "version_scope": "2.58.13", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 10,419,009 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/viem", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms viem module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/viem","source_tier":"tier2_registry_advisory","version_scope":"2.58.13","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "viem"
+  install_command: "npm install viem"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Viem

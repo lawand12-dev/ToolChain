@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:qdrant-js-client-rest"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Qdrant JS Client"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @qdrant/js-client-rest version 1.20.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@qdrant%2fjs-client-rest", "source_tier": "tier2_registry_advisory", "version_scope": "1.20.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,002,429 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@qdrant%2Fjs-client-rest", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms @qdrant/js-client-rest module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40qdrant%2Fjs-client-rest","source_tier":"tier2_registry_advisory","version_scope":"1.20.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@qdrant/js-client-rest"
+  install_command: "npm install @qdrant/js-client-rest"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Qdrant JS Client

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rioxarray"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "rioxarray"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists rioxarray version 0.25.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/rioxarray/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.25.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 963,475 PyPI downloads last month (pypistats.org); named in 2026 geospatial library roundups (docodehere.com, geoapify.com).", "source_url": "https://pypistats.org/packages/rioxarray", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms rioxarray module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rioxarray/json","source_tier":"tier2_registry_advisory","version_scope":"0.25.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "rioxarray"
+  install_command: "pip install rioxarray"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # rioxarray

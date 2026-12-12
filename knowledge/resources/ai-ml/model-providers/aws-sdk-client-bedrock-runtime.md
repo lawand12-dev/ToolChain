@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aws-sdk-client-bedrock-runtime"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@aws-sdk/client-bedrock-runtime"
 aliases: []
@@ -46,8 +46,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 29,730,566 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@aws-sdk/client-bedrock-runtime", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:amazon-bedrock documented: The client README states that it describes the API operations for running inference using Amazon Bedrock models.", "source_url": "https://github.com/aws/aws-sdk-js-v3/blob/main/clients/client-bedrock-runtime/README.md", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"npm registry confirms @aws-sdk/client-bedrock-runtime module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime","source_tier":"tier2_registry_advisory","version_scope":"3.1189.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@aws-sdk/client-bedrock-runtime"
+  install_command: "npm install @aws-sdk/client-bedrock-runtime"
+  module_formats: ["esm", "cjs"]
 ---
 
 # @aws-sdk/client-bedrock-runtime

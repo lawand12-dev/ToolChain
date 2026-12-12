@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jsdom"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "jsdom"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists jsdom version 31.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/jsdom", "source_tier": "tier2_registry_advisory", "version_scope": "31.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 176,142,605 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/jsdom", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: jsdom is a pure-JavaScript implementation of the WHATWG DOM and HTML standards for use with Node.js.", "source_url": "https://github.com/jsdom/jsdom", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms jsdom module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/jsdom","source_tier":"tier2_registry_advisory","version_scope":"31.2.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "jsdom"
+  install_command: "npm install jsdom"
+  module_formats: ["cjs"]
 ---
 
 # jsdom

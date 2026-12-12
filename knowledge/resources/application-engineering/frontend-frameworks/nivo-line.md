@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nivo-line"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Nivo Line"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @nivo/line version 0.99.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@nivo%2fline", "source_tier": "tier2_registry_advisory", "version_scope": "0.99.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,414,310 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@nivo/line", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms @nivo/line module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40nivo%2Fline","source_tier":"tier2_registry_advisory","version_scope":"0.99.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@nivo/line"
+  install_command: "npm install @nivo/line"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Nivo Line

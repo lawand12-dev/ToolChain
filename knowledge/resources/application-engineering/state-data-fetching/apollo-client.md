@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apollo-client"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Apollo Client"
 aliases: []
@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @apollo/client version 4.3.11 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@apollo%2fclient", "source_tier": "tier2_registry_advisory", "version_scope": "4.3.11", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 9,300,268 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@apollo/client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40apollo%2Fclient", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @apollo/client module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40apollo%2Fclient","source_tier":"tier2_registry_advisory","version_scope":"4.3.11","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@apollo/client"
+  install_command: "npm install @apollo/client"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Apollo Client

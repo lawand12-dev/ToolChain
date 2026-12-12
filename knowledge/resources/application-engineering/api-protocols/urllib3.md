@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:urllib3"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "urllib3"
 aliases: []
@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists urllib3 version 2.8.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/urllib3/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.8.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,599,022,152 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/urllib3", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:requests documented: Urllib3's documentation states it is a dependency of popular Python packages like Requests.", "source_url": "https://urllib3.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms urllib3 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/urllib3/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "urllib3"
+  install_command: "pip install urllib3"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # urllib3

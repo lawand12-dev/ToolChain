@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:exchange-calendars"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "exchange_calendars"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists exchange_calendars version 4.13.4 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/exchange_calendars/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.13.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 7,099,521 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/exchange-calendars", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms exchange_calendars module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/exchange_calendars/json","source_tier":"tier2_registry_advisory","version_scope":"4.13.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "exchange_calendars"
+  install_command: "pip install exchange_calendars"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # exchange_calendars

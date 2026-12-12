@@ -1811,6 +1811,94 @@
     "tech:yarn": {
       "url": "https://media.brand.dev/5611fc36-705f-42b8-bbf8-feb0fc906300.svg",
       "mode": "dark"
+    },
+    "tech:greptile": {
+      "url": "https://media.brand.dev/1aece1c4-ca55-4a7d-9445-0628ef3d13ac.svg",
+      "mode": "light"
+    },
+    "tech:kernel": {
+      "url": "https://media.brand.dev/76306c33-1d7e-4470-a87b-b7c90ac540d0.svg",
+      "mode": "light"
+    },
+    "tech:agentmail": {
+      "url": "https://media.brand.dev/04ab774e-1871-46ec-b648-4e6723e6447b.svg",
+      "mode": "light"
+    },
+    "tech:notte": {
+      "url": "https://media.brand.dev/82541698-eca8-4299-877e-449c0e59fc27.svg",
+      "mode": "light"
+    },
+    "tech:manufact": {
+      "url": "https://media.brand.dev/f40c6c78-b2ec-4c9b-8589-0425478c8c68.svg",
+      "mode": "light"
+    },
+    "tech:traceroot": {
+      "url": "https://media.brand.dev/a71d0793-1de2-4ad3-b6b4-794dfdd61ac5.png",
+      "mode": "light"
+    },
+    "tech:flagsmith": {
+      "url": "https://media.brand.dev/598e0483-a3d7-4a16-a380-afb076616ad0.svg",
+      "mode": "light"
+    },
+    "tech:flipt": {
+      "url": "https://media.brand.dev/d849789a-e328-4cbb-ad5e-40a0f4c588c3.svg",
+      "mode": "light"
+    },
+    "tech:statsig": {
+      "url": "https://media.brand.dev/5385b6a3-2d93-46cc-a067-536a8760e46b.svg",
+      "mode": "light"
+    },
+    "tech:unleash": {
+      "url": "https://media.brand.dev/7eda3ca1-e059-4089-9e14-a729d50ae4d0.svg",
+      "mode": "light"
+    },
+    "tech:pagerduty": {
+      "url": "https://media.brand.dev/7e28e368-3cfe-49b3-b5b2-32b3ccdbc14d.svg",
+      "mode": "light"
+    },
+    "tech:incident-io": {
+      "url": "https://media.brand.dev/7afa45cf-3a25-490f-8fb6-9ed7be1904ff.svg",
+      "mode": "light"
+    },
+    "tech:metabase": {
+      "url": "https://media.brand.dev/9d970bde-98ab-4b1a-a5d0-c05c66f012ec.svg",
+      "mode": "light"
+    },
+    "tech:lightdash": {
+      "url": "https://media.brand.dev/013f28f0-bd5c-481c-9786-35c64694d3bf.png",
+      "mode": "light"
+    },
+    "tech:cubic": {
+      "url": "https://media.brand.dev/e0511eda-48e8-414d-942f-ec99653ef3c5.svg",
+      "mode": "light"
+    },
+    "tech:momentic": {
+      "url": "https://media.brand.dev/f34bf450-7c67-434c-8bf6-36ba11921694.svg",
+      "mode": "light"
+    },
+    "tech:blacksmith": {
+      "url": "https://media.brand.dev/d016fb56-6d9c-4782-9b2e-6e2cd686dfbe.svg",
+      "mode": "light"
+    },
+    "tech:onlook": {
+      "url": "https://media.brand.dev/f13d66f5-e0e3-4afc-817d-10f3f2e62771.svg",
+      "mode": "light"
+    },
+    "tech:promptless": {
+      "url": "https://media.brand.dev/bab681a9-c7ec-4985-b360-54ec7e1c1be5.svg",
+      "mode": "light"
+    },
+    "tech:paradedb": {
+      "url": "https://media.brand.dev/0572c453-beba-4867-b1a1-c223c7227809.svg",
+      "mode": "light"
+    },
+    "tech:hatchet": {
+      "url": "https://media.brand.dev/a7c18921-87ae-4aec-954c-a626cb279a65.svg",
+      "mode": "light"
+    },
+    "tech:glitchtip": {
+      "url": "https://media.brand.dev/3ab99a4e-2458-4510-8476-4b1835cfab79.svg",
+      "mode": "light"
     }
   }
 }

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pydeck"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "pydeck"
 aliases: []
@@ -50,9 +50,15 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 21,149,823 PyPI downloads last month (pypistats.org); named in 2026 geospatial library roundups (docodehere.com, geoapify.com).", "source_url": "https://pypistats.org/packages/pydeck", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/visgl/deck.gl/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Linked deck.gl repository states MIT license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/visgl/deck.gl", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms pydeck module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pydeck/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "pydeck"
+  install_command: "pip install pydeck"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # pydeck

@@ -35,7 +35,7 @@ if (!idArg || !category || !subcategory || !kind) {
       "",
       "Valid namespaces: tech, mcp, skill, plugin, resource",
       `Valid kinds: ${[...VALID_KINDS].join(", ")}`,
-      "See knowledge/taxonomy/categories.yaml for all 9 categories and 60 subcategories.",
+      "See knowledge/taxonomy/categories.yaml for all valid categories and subcategories.",
       "",
     ].join("\n"),
   );

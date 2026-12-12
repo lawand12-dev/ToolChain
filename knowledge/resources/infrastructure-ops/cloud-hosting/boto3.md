@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:boto3"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Boto3"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists boto3 version 1.44.23 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/boto3/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.44.23", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: ~2.40B PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:aws documented: Boto3 requires AWS account authentication credentials via IAM or the AWS CLI before making calls to AWS services.", "source_url": "https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms boto3 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/boto3/json","source_tier":"tier2_registry_advisory","version_scope":"1.44.23","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "boto3"
+  install_command: "pip install boto3"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # Boto3

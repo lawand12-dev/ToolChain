@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openbmc"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OpenBMC"
 aliases: []
@@ -68,6 +68,13 @@ relationships:
     target_version_range: null
     conditions: "Proxmox hosts on physical servers rely on BMC firmware (OpenBMC-class) for out-of-band power, console, and media operations below the hypervisor."
     status: "verified"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:foreman"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Foreman-driven bare-metal provisioning power-cycles and reimages hosts via their BMC; OpenBMC is that BMC firmware layer."
+    status: "conditional"
     evidence_ids: ["ev-001"]
 security:
   execution_model: "network_service"

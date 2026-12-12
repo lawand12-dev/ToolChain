@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:instructor"
-record_revision: 1
+record_revision: 3
 kind: "library"
 name: "instructor"
 aliases: []
@@ -43,16 +43,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:outlines", relation: "alternative_to", status: "conditional", conditions: "Instructor extracts, validates and streams structured LLM outputs in Python with Pydantic, while Outlines provides probabilistic generative model programming.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists instructor version 1.18.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/instructor/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.18.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 10,357,846 PyPI downloads last month (pypistats.org); named in agent-framework provider lists (docs.composio.dev).", "source_url": "https://pypistats.org/packages/instructor", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/567-labs/instructor/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section: 'MIT License - see LICENSE for details'; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/567-labs/instructor", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms instructor module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/instructor/json","source_tier":"tier2_registry_advisory","version_scope":"1.18.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "instructor"
+  install_command: "pip install instructor"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # instructor

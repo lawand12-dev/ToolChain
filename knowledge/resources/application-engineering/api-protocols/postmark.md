@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:postmark"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Postmark"
 aliases:
@@ -19,9 +19,22 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "freemium"
-  summary: "Hosted transactional email with a trial allowance and volume-based paid plans; verify current included volume and overage on the official pricing page."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Freemium transactional email with volume-based paid plans; Free/Basic/Pro/Platform monthly prices verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-004"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0.00/month; 100 emails/month."
+    - name: "Basic"
+      price_usd_month: 15
+      summary: "$15.00/month starting at 10,000 emails/month; extra emails $1.80 per 1,000."
+    - name: "Pro"
+      price_usd_month: 16.5
+      summary: "$16.50/month starting at 10,000 emails/month; extra emails $1.30 per 1,000."
+    - name: "Platform"
+      price_usd_month: 18
+      summary: "$18.00/month starting at 10,000 emails/month; extra emails $1.20 per 1,000."
 platforms: ["cloud", "linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript", "Python", "Ruby", "PHP", "Go", ".NET", "Java"]
 software_status: {state: "active", replaced_by: null, note: "Transactional-only hosted mail service (message streams separate transactional vs broadcast); not self-hostable."}
@@ -48,6 +61,7 @@ evidence:
   - {id: "ev-001", claim: "Postmark official developer docs describe the HTTP API, SMTP sending, server-side templates, message streams, and webhooks for transactional email.", source_url: "https://postmarkapp.com/developer", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Postmark official site describes fast transactional delivery, deliverability tooling, and separate streams for transactional and broadcast mail.", source_url: "https://postmarkapp.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms postmark license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/postmark","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {id: "ev-004", claim: "Official Postmark pricing page lists Free, Basic, Pro and Platform plans with monthly prices and included email volumes (accessed 2026-12-12).", source_url: "https://postmarkapp.com/pricing", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-12"}
 unknowns:
   - "Exact trial allowance, included monthly volume, and overage rates change with pricing; check the official pricing page."
   - "EU-region sending setup details for a given account were not pinned in this revision."

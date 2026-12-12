@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jax"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "JAX"
 aliases: ["jax"]
@@ -56,6 +56,8 @@ fit:
     - {"statement": "You want the mainstream LLM fine-tuning ecosystem (HF/PEFT/Axolotl), which is PyTorch-first.", "evidence_ids": ["ev-002"]}
   tradeoffs:
     - {"statement": "JAX's functional programming model and XLA compile times are a learning curve versus eager PyTorch debugging.", "evidence_ids": ["ev-002"]}
+relationships:
+  - {target_id: "tech:pytorch", relation: "alternative_to", status: "conditional", conditions: "JAX combines NumPy-style APIs with XLA compilation for CPU, GPU and TPU programs, while PyTorch provides tensor computation, autograd and GPU acceleration for training and running neural networks in Python.", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"

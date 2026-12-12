@@ -84,6 +84,71 @@ function db(): CatalogDb {
   return openCatalog(DB);
 }
 
+/** Records for exactly `ids` (missing ids skipped), in input order. */
+function recordsForIds(c: CatalogDb, ids: string[]) {
+  const records = [];
+  for (const id of ids) {
+    const record = storeGet(c, id);
+    if (record) records.push(record);
+  }
+  return records;
+}
+
+function parseExtractedJson<T>(value: unknown): T | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trimStart();
+  return trimmed.startsWith("{") || trimmed.startsWith("[")
+    ? (JSON.parse(value) as T)
+    : (value as unknown as T);
+}
+
+/**
+ * Minimal records carrying only the fields `resolveEntity` (index/candidates)
+ * and the `resolve` command output read. Ordered by id like `allRecords`, so
+ * candidate/partial ordering is identical without parsing every full blob.
+ */
+function lightResolveRecords(c: CatalogDb): Parameters<typeof resolveEntity>[0] {
+  const rows = c.db
+    .prepare(
+      "SELECT json_extract(json, '$.id') AS id, json_extract(json, '$.name') AS name, " +
+        "json_extract(json, '$.kind') AS kind, json_extract(json, '$.primary_category') AS primary_category, " +
+        "json_extract(json, '$.links.official_site') AS official_site, " +
+        "json_extract(json, '$.links.repository') AS repository, " +
+        "json_extract(json, '$.links.documentation') AS documentation, " +
+        "json_extract(json, '$.aliases') AS aliases, json_extract(json, '$.external_ids') AS external_ids, " +
+        "json_extract(json, '$.maintainer') AS maintainer, json_extract(json, '$._icon_url') AS icon_url " +
+        "FROM resources ORDER BY id",
+    )
+    .all() as {
+    id: string;
+    name: string;
+    kind: string;
+    primary_category: string | null;
+    official_site: string | null;
+    repository: string | null;
+    documentation: string | null;
+    aliases: string | null;
+    external_ids: string | null;
+    maintainer: string | null;
+    icon_url: string | null;
+  }[];
+  return rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    kind: row.kind,
+    primary_category: row.primary_category ?? undefined,
+    aliases: parseExtractedJson<string[]>(row.aliases),
+    external_ids: parseExtractedJson<Record<string, string>>(row.external_ids),
+    links: {
+      official_site: row.official_site ?? undefined,
+      repository: row.repository ?? undefined,
+      documentation: row.documentation ?? undefined,
+    },
+    maintainer: parseExtractedJson<Record<string, unknown>>(row.maintainer),
+    _icon_url: row.icon_url ?? undefined,
+  })) as unknown as Parameters<typeof resolveEntity>[0];
+}
+
 /** Pretty JSON for humans unless the caller passes the global --compact flag. */
 const FORMAT = { compact: false };
 
@@ -375,7 +440,7 @@ program
   .action((ids: string[]) => {
     const c = db();
     const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
-    out(json(compareResources(allRecords(c), resolved.slice(0, 5))));
+    out(json(compareResources(recordsForIds(c, resolved.slice(0, 5)), resolved.slice(0, 5))));
     c.db.close();
   });
 
@@ -725,29 +790,42 @@ program
   .action((opts: { category?: string; format: string }) => {
     const c = db();
     const tax = storeListTaxonomy(c);
-    const records = allRecords(c);
+    const countRows = c.db
+      .prepare(
+        "SELECT json_extract(json, '$.primary_category') AS pc, " +
+          "json_extract(json, '$.subcategory') AS sub FROM resources",
+      )
+      .all() as { pc: string | null; sub: string | null }[];
     c.db.close();
+    const totalResources = countRows.length;
+    const catCounts = new Map<string, number>();
+    const subCounts = new Map<string, number>();
+    for (const row of countRows) {
+      if (typeof row.pc !== "string") continue;
+      catCounts.set(row.pc, (catCounts.get(row.pc) ?? 0) + 1);
+      if (typeof row.sub === "string") {
+        const key = `${row.pc}|${row.sub}`;
+        subCounts.set(key, (subCounts.get(key) ?? 0) + 1);
+      }
+    }
     const filtered = opts.category
       ? tax.filter((t) => t.slug.toLowerCase() === opts.category?.toLowerCase())
       : tax;
-    const summary = filtered.map((cat) => {
-      const catRecs = records.filter((r) => r.primary_category === cat.slug);
-      return {
-        slug: cat.slug,
-        label: cat.label,
-        count: catRecs.length,
-        subcategories: cat.subcategories.map((s) => ({
-          slug: s.slug,
-          label: s.label,
-          count: catRecs.filter((r) => r.subcategory === s.slug).length,
-        })),
-      };
-    });
+    const summary = filtered.map((cat) => ({
+      slug: cat.slug,
+      label: cat.label,
+      count: catCounts.get(cat.slug) ?? 0,
+      subcategories: cat.subcategories.map((s) => ({
+        slug: s.slug,
+        label: s.label,
+        count: subCounts.get(`${cat.slug}|${s.slug}`) ?? 0,
+      })),
+    }));
     if (opts.format === "json") {
-      out(json({ total_resources: records.length, categories: summary }));
+      out(json({ total_resources: totalResources, categories: summary }));
       return;
     }
-    out(`ToolChain Taxonomy (${records.length} verified resources)`);
+    out(`ToolChain Taxonomy (${totalResources} verified resources)`);
     for (const cat of summary) {
       out(`\n${cat.label} (${cat.slug}) - ${cat.count} resources`);
       for (const sub of cat.subcategories.filter((s) => s.count > 0)) {
@@ -1150,7 +1228,7 @@ program
   .argument("<query...>")
   .action((query: string[]) => {
     const c = db();
-    const records = allRecords(c);
+    const records = lightResolveRecords(c);
     const redirectRows = c.db
       .prepare("SELECT from_id, from_path, to_id, to_path, type, moved_at, reason FROM redirects")
       .all() as {
@@ -1286,7 +1364,7 @@ program
   .action((ids: string[]) => {
     const c = db();
     const resolved = ids.map((raw) => resolveRedirectId(c, raw).canonicalId);
-    const conflicts = detectStackConflicts(allRecords(c), resolved);
+    const conflicts = detectStackConflicts(recordsForIds(c, resolved), resolved);
     c.db.close();
     out(json({ stack_ids: resolved, conflict_count: conflicts.length, conflicts }));
   });

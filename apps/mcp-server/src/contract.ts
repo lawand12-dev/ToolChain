@@ -71,7 +71,11 @@ set TOOLCHAIN_PROFILE=full for all 24 tools.
 
 ## Failure handling
 
-- \`error_code\`: \`RESOURCE_NOT_FOUND\`, \`SECTION_NOT_FOUND\`.
+- \`error_code\`: \`RESOURCE_NOT_FOUND\` (unknown id; try \`did_you_mean\` first),
+  \`SECTION_NOT_FOUND\`, \`UNKNOWN_DIMENSION\` (compare dimension not in catalog),
+  \`UNKNOWN_FIELDS\` (projection field does not exist), \`CURSOR_STALE\`
+  (cursor predates the current catalog snapshot; restart the search),
+  \`CONTEXT7_ID_MISSING\` (no Context7 id pinned for a record).
 - Use \`did_you_mean\` before searching again.
 - Run \`next_actions\` as given; they are exact tool + args.
 - \`missing_ids\` from \`get_resources\` means those IDs do not exist.

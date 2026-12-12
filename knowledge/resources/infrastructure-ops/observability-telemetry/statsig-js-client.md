@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:statsig-js-client"
-record_revision: 1
+record_revision: 3
 kind: "library"
 name: "@statsig/js-client"
 aliases: []
@@ -37,13 +37,33 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:statsig"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Statsig JS client connects to the Statsig feature-flag platform to evaluate feature gates and dynamic configs."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:launchdarkly-js-client-sdk"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are JavaScript client SDKs for evaluating feature flags in the browser."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @statsig/js-client version 3.33.9 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@statsig%2fjs-client", "source_tier": "tier2_registry_advisory", "version_scope": "3.33.9", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 5,824,231 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@statsig%2Fjs-client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms @statsig/js-client module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40statsig%2Fjs-client","source_tier":"tier2_registry_advisory","version_scope":"3.33.9","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@statsig/js-client"
+  install_command: "npm install @statsig/js-client"
+  module_formats: ["cjs"]
 ---
 
 # @statsig/js-client

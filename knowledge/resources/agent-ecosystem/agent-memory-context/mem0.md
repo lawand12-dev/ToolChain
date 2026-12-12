@@ -1,14 +1,14 @@
 ---
 schema_version: "2.0.0"
 id: tech:mem0
-record_revision: 1
+record_revision: 3
 kind: library
 name: Mem0
 aliases: [mem0ai]
 summary: "Open-source Python memory library for LLM applications that extracts, stores, and retrieves user and agent memories so agents personalize across sessions."
 primary_category: agent-ecosystem
 subcategory: agent-memory-context
-tags: [open-source, python, rag, vector-search, llm-sdk]
+tags: [open-source, python, rag, vector-search, llm-sdk, "y-combinator"]
 maintainer:
   name: Mem0
   type: company
@@ -76,6 +76,13 @@ relationships:
   conditions: Both persist agent memory; Mem0 builds extracted semantic memories with search, the Memory MCP server stores an explicit knowledge graph over stdio.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: tech:zep
+  relation: alternative_to
+  source_version_range: null
+  target_version_range: null
+  conditions: Both add a memory layer to LLM applications across sessions; Mem0 is an embeddable library while Zep is a hosted memory-graph service.
+  status: conditional
+  evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -100,6 +107,12 @@ evidence:
   source_url: https://pypi.org/pypi/mem0ai/json
   source_tier: tier2_registry_advisory
   version_scope: "2.2.1"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official Y Combinator directory page lists this company in the Summer 2024 batch (Active)."
+  source_url: https://www.ycombinator.com/companies/mem0
+  source_tier: tier1_official_primary
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Hosted Mem0 pricing, limits, and provider defaults were not pinned here.

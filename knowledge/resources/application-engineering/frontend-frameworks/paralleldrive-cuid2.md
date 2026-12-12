@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:paralleldrive-cuid2"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@paralleldrive/cuid2"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @paralleldrive/cuid2 version 3.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@paralleldrive%2fcuid2", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 33,568,908 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@paralleldrive/cuid2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:uuid documented: Both generate unique identifiers, with Cuid2 presented as a collision-resistant ID generator designed around modern requirements differing from UUIDs per the evidence and the uuid catalog record describing RFC…", "source_url": "https://github.com/ericelliott/cuid2", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @paralleldrive/cuid2 module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40paralleldrive%2Fcuid2","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@paralleldrive/cuid2"
+  install_command: "npm install @paralleldrive/cuid2"
+  module_formats: ["esm"]
 ---
 
 # @paralleldrive/cuid2

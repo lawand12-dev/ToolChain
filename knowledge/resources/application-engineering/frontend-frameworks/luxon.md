@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:luxon"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Luxon"
 aliases: []
@@ -43,8 +43,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists luxon version 3.7.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/luxon", "source_tier": "tier2_registry_advisory", "version_scope": "3.7.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "alternative_to tie to tech:moment documented: Luxon is the immutable, Intl-based date-time library for JavaScript from the moment organisation, positioned as the modern alternative to the mutable Moment.js API.", "source_url": "https://github.com/moment/luxon", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms luxon module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/luxon","source_tier":"tier2_registry_advisory","version_scope":"3.7.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "luxon"
+  install_command: "npm install luxon"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Luxon

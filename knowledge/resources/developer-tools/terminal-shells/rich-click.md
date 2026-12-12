@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rich-click"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "rich-click"
 aliases: []
@@ -50,9 +50,15 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 14,481,452 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/rich-click", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/ewels/rich-click/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section: project is licensed under the MIT license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/ewels/rich-click", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms rich-click module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rich-click/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.9","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "rich-click"
+  install_command: "pip install rich-click"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # rich-click

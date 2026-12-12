@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:libsql-client"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@libsql/client"
 aliases: []
@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @libsql/client version 0.18.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@libsql%2fclient", "source_tier": "tier2_registry_advisory", "version_scope": "0.18.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 6,587,433 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@libsql%2Fclient", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:turso documented: The README states that @libsql/client works with remote Turso databases and shows creating a Turso client with a sync URL and auth token.", "source_url": "https://github.com/tursodatabase/libsql-client-ts", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @libsql/client module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40libsql%2Fclient","source_tier":"tier2_registry_advisory","version_scope":"0.18.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@libsql/client"
+  install_command: "npm install @libsql/client"
+  module_formats: ["esm", "cjs"]
 ---
 
 # @libsql/client

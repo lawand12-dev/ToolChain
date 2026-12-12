@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hono-zod-validator"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@hono/zod-validator"
 aliases: []
@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @hono/zod-validator version 0.9.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@hono%2fzod-validator", "source_tier": "tier2_registry_advisory", "version_scope": "0.9.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 9,376,608 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@hono%2Fzod-validator", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:hono documented: The package is described as Zod validator middleware for Hono applications.", "source_url": "https://github.com/honojs/middleware/tree/main/packages/zod-validator", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @hono/zod-validator module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40hono%2Fzod-validator","source_tier":"tier2_registry_advisory","version_scope":"0.9.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@hono/zod-validator"
+  install_command: "npm install @hono/zod-validator"
+  module_formats: ["esm", "cjs"]
 ---
 
 # @hono/zod-validator

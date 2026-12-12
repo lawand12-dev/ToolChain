@@ -235,6 +235,7 @@ export const LAYER_DEFS: LayerDef[] = [
       "fine-tuning-training",
       "ai-sdks-frameworks",
       "agent-frameworks",
+      "ai-coding-agents",
       "rag-retrieval",
       "inference-engines",
       "ai-evaluation-observability",
@@ -305,6 +306,8 @@ export const LAYER_DEFS: LayerDef[] = [
     subcategories: [
       "cloud-hosting",
       "secrets-config",
+      "feature-flags",
+      "incident-management",
       "containers-orchestration",
       "ci-cd",
       "iac-provisioning",

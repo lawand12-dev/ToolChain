@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aqua-security"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Aqua Security"
 aliases: ["aquasec"]
@@ -46,6 +46,7 @@ fit:
 relationships:
   - {target_id: "tech:trivy", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare Aqua Security's container/cloud platform with Trivy as a standalone open-source scanner for images, filesystems, and IaC.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:aws", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Aqua connects to AWS accounts and EKS clusters among its supported clouds for posture and workload coverage.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:wiz", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare Aqua Security's container/Kubernetes/cloud CNAPP coverage with Wiz's agentless multi-cloud CNAPP scanning.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deepgram-sdk"
-record_revision: 1
+record_revision: 3
 kind: "library"
 name: "Deepgram SDK"
 aliases: []
@@ -37,13 +37,20 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:groq-sdk", relation: "alternative_to", status: "conditional", conditions: "Deepgram SDK is the TypeScript SDK for Deepgram speech-to-text APIs, while Groq SDK is the official TypeScript library for the Groq API.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @deepgram/sdk version 5.23.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@deepgram%2fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "5.23.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,358,984 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@deepgram%2Fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms @deepgram/sdk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40deepgram%2Fsdk","source_tier":"tier2_registry_advisory","version_scope":"5.23.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@deepgram/sdk"
+  install_command: "npm install @deepgram/sdk"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Deepgram SDK

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:minimatch"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "minimatch"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists minimatch version 11.0.12 under license BlueOak-1.0.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/minimatch", "source_tier": "tier2_registry_advisory", "version_scope": "11.0.12", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,068,904,537 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/minimatch", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:glob documented: minimatch is a JavaScript glob-pattern matcher for brace expansion and globstar matching without file-system traversal, unlike the glob library which matches files.", "source_url": "https://github.com/isaacs/minimatch", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms minimatch module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/minimatch","source_tier":"tier2_registry_advisory","version_scope":"11.0.12","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "minimatch"
+  install_command: "npm install minimatch"
+  module_formats: ["esm"]
 ---
 
 # minimatch

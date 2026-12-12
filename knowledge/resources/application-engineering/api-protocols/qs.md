@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:qs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "qs"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists qs version 6.17.2 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/qs", "source_tier": "tier2_registry_advisory", "version_scope": "6.17.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 294,965,200 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/qs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Qs is a querystring parsing and stringifying library with nesting support beyond Node's flat node:querystring parser.", "source_url": "https://github.com/ljharb/qs", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms qs module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/qs","source_tier":"tier2_registry_advisory","version_scope":"6.17.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "qs"
+  install_command: "npm install qs"
+  module_formats: ["cjs"]
 ---
 
 # qs

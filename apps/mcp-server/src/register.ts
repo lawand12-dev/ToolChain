@@ -483,7 +483,7 @@ export function registerTools(
       description:
         "One resource by id. detail: summary (default), sections, section, spec, delta, full.",
       inputSchema: {
-        id: z.string(),
+        id: z.string().max(200),
         detail: z.enum(["summary", "sections", "section", "spec", "delta", "full"]).optional(),
         section: z.string().optional(),
         known_section_hashes: z.record(z.string(), z.string()).optional(),
@@ -530,7 +530,7 @@ export function registerTools(
     {
       description: "Up to 10 resource summaries in one call; unknown IDs land in missing_ids.",
       inputSchema: {
-        ids: z.array(z.string()).min(1).max(10),
+        ids: z.array(z.string().max(200)).min(1).max(10),
         detail: z.enum(["summary", "sections", "section", "spec", "delta", "full"]).optional(),
         known_section_hashes: z.record(z.string(), z.string()).optional(),
         section: z.string().optional(),
@@ -566,7 +566,7 @@ export function registerTools(
     {
       description: "Dimension matrix for 2-5 resources. Never crowns a winner.",
       inputSchema: {
-        ids: z.array(z.string()).min(2).max(5),
+        ids: z.array(z.string().max(200)).min(2).max(5),
         dimensions: z.array(z.string()).optional(),
         state: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
@@ -588,8 +588,8 @@ export function registerTools(
     {
       description: "Versioned edges, multi-hop, shortest path, or change impact.",
       inputSchema: {
-        id: z.string(),
-        target_id: z.string().optional(),
+        id: z.string().max(200),
+        target_id: z.string().max(200).optional(),
         relation: z.array(z.string()).optional(),
         depth: z.number().int().min(1).max(4).optional(),
         path_to: z.string().optional(),
@@ -632,8 +632,8 @@ export function registerTools(
     {
       description: "Pair verdict: compatible yes/no/unknown (null = no edge).",
       inputSchema: {
-        a_id: z.string(),
-        b_id: z.string(),
+        a_id: z.string().max(200),
+        b_id: z.string().max(200),
         a_version: z.string().optional(),
         b_version: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
@@ -691,7 +691,7 @@ export function registerTools(
     {
       description: "Ordered upgrade steps, breaking changes, and edges to re-check.",
       inputSchema: {
-        id: z.string(),
+        id: z.string().max(200),
         from: z.string(),
         to: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
@@ -711,7 +711,7 @@ export function registerTools(
     {
       description: "Majors crossed between two versions, with migration links and delta excerpts.",
       inputSchema: {
-        id: z.string(),
+        id: z.string().max(200),
         from: z.string(),
         to: z.string().optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
@@ -731,7 +731,7 @@ export function registerTools(
     {
       description: "Context7 handoff: context7_id, version_for_context7, docs URL, next_call.",
       inputSchema: {
-        ids: z.array(z.string()).min(1).max(10),
+        ids: z.array(z.string().max(200)).min(1).max(10),
         installed_versions: z.record(z.string(), z.string()).optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
@@ -847,7 +847,7 @@ export function registerTools(
               z.union([
                 z.string(),
                 z.looseObject({
-                  id: z.string(),
+                  id: z.string().max(200),
                   version: z.string().optional(),
                   pinned_version: z.string().optional(),
                   pin: z.string().optional(),
@@ -1109,6 +1109,19 @@ export function registerTools(
         ecosystem: z
           .enum(["npm", "pypi", "cargo", "golang", "ruby", "maven", "unknown"])
           .optional(),
+        manifests: z
+          .array(
+            z.object({
+              filename: z.string().max(200).optional(),
+              content: z.string().max(1_000_000).optional(),
+              dependencies: z.record(z.string(), z.string()).optional(),
+              ecosystem: z
+                .enum(["npm", "pypi", "cargo", "golang", "ruby", "maven", "unknown"])
+                .optional(),
+            }),
+          )
+          .max(4)
+          .optional(),
         only: z.enum(["all", "problems"]).optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
@@ -1116,18 +1129,22 @@ export function registerTools(
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
-      const out = auditProjectManifestTool(
-        source,
-        [
-          {
-            filename: args.filename,
-            content: args.content,
-            dependencies: args.dependencies,
-            ecosystem: args.ecosystem,
-          },
-        ],
-        { only: args.only },
-      );
+      const inputs = args.manifests?.length
+        ? args.manifests.map((m) => ({
+            filename: m.filename,
+            content: m.content,
+            dependencies: m.dependencies,
+            ecosystem: m.ecosystem,
+          }))
+        : [
+            {
+              filename: args.filename,
+              content: args.content,
+              dependencies: args.dependencies,
+              ecosystem: args.ecosystem,
+            },
+          ];
+      const out = auditProjectManifestTool(source, inputs, { only: args.only });
       return {
         ...finish(out, catalog, args.max_tokens),
       };
@@ -1139,7 +1156,7 @@ export function registerTools(
     "taxonomy",
     "toolchain://taxonomy",
     {
-      description: "Complete 9-category / 81-subcategory engineering taxonomy with live counts.",
+      description: "Complete 9-category / 85-subcategory engineering taxonomy with live counts.",
       mimeType: "application/json",
     },
     async (uri) => ({

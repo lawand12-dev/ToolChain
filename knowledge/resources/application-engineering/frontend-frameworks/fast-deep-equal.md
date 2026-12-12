@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fast-deep-equal"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "fast-deep-equal"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists fast-deep-equal version 3.1.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/fast-deep-equal", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 334,263,056 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/fast-deep-equal", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Fast-deep-equal states it works in node.js (8+) and browsers for deep equality checks.", "source_url": "https://github.com/epoberezkin/fast-deep-equal", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms fast-deep-equal module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/fast-deep-equal","source_tier":"tier2_registry_advisory","version_scope":"3.1.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "fast-deep-equal"
+  install_command: "npm install fast-deep-equal"
+  module_formats: ["cjs"]
 ---
 
 # fast-deep-equal

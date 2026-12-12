@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:w3lib"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "w3lib"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists w3lib version 2.6.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/w3lib/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.6.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 8,014,585 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/w3lib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms w3lib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/w3lib/json","source_tier":"tier2_registry_advisory","version_scope":"2.6.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "w3lib"
+  install_command: "pip install w3lib"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # w3lib

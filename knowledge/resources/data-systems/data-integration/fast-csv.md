@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fast-csv"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "fast-csv"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists fast-csv version 5.0.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/fast-csv", "source_tier": "tier2_registry_advisory", "version_scope": "5.0.8", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 33,894,317 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/fast-csv", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms fast-csv module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/fast-csv","source_tier":"tier2_registry_advisory","version_scope":"5.0.8","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "fast-csv"
+  install_command: "npm install fast-csv"
+  module_formats: ["cjs"]
 ---
 
 # fast-csv

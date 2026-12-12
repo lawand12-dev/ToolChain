@@ -348,7 +348,7 @@
         "name": "Claude Code",
         "kind": "developer_tool",
         "summary": "Anthropic's agentic coding tool in the terminal that reads and edits codebases, runs shell commands and tools, and handles Git workflows through natural-language sessions.",
-        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/claude-code.md",
+        "path": "knowledge/resources/developer-tools/ai-coding-agents/claude-code.md",
         "icon_url": "https://media.brand.dev/ee68c878-daa8-462a-b01f-27caee35efa7.svg",
         "icon_mode": "opaque"
       },
@@ -358,7 +358,7 @@
         "name": "Muse",
         "kind": "developer_tool",
         "summary": "OpenAI's open-source lightweight coding agent that runs in the terminal, reads and edits code, executes sandboxed shell commands, and automates software tasks.",
-        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/codex.md",
+        "path": "knowledge/resources/developer-tools/ai-coding-agents/codex.md",
         "icon_url": null,
         "icon_mode": null
       },
@@ -388,7 +388,7 @@
         "name": "Aider",
         "kind": "developer_tool",
         "summary": "Open-source AI pair-programming tool in the terminal that edits files in Git-aware workflows, builds a repo map for context, and commits changes with your message.",
-        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/aider.md",
+        "path": "knowledge/resources/developer-tools/ai-coding-agents/aider.md",
         "icon_url": "https://media.brand.dev/f8e7b770-a81d-4960-b869-afe505097f21.svg",
         "icon_mode": "light"
       },
@@ -398,7 +398,7 @@
         "name": "OpenHands",
         "kind": "developer_tool",
         "summary": "MIT open-source self-hosted developer control center (Agent Canvas) that runs OpenHands or ACP-compatible coding agents in local, Docker-sandbox, remote, or cloud backends with scheduled/webhook automations.",
-        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/openhands.md",
+        "path": "knowledge/resources/developer-tools/ai-coding-agents/openhands.md",
         "icon_url": null,
         "icon_mode": null
       },
@@ -4425,6 +4425,1451 @@
         "summary": "Vite-native unit, integration, and component test runner with TypeScript out of the box and a Jest-compatible assertion API.",
         "path": "knowledge/resources/quality-security/testing-frameworks/vitest.md",
         "icon_url": "https://media.brand.dev/d375461b-98bd-4bcb-8b55-91f9358e37f5.svg",
+        "icon_mode": "dark"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "yc-agent-runtime-startups",
+    "title": "YC Agent Runtime Startups",
+    "collection_type": "use_case",
+    "summary": "YC graduates building agent sandboxes, persistent computers, memory layers, and inference runtimes, verified on the official YC directory.",
+    "problem_statement": "Agents need state, memory, and fast inference; this collection groups YC-backed runtime infrastructure for comparison against incumbents.",
+    "architecture_notes": "Members sit in sandboxes, memory, inference, and MLOps subcategories. Check self-hosting and license status per record.",
+    "setup_order": [
+      "Filter the catalog by tag y-combinator, then narrow by subcategory for the job.",
+      "Compare candidates side by side; check pricing model and license status before adopting."
+    ],
+    "tradeoffs": [
+      "YC membership signals early traction, not maturity: prefer verified pricing and active status for production bets.",
+      "Several members recently launched; re-verify pricing and roadmap before budgeting."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-12",
+    "members": [
+      {
+        "id": "tech:ardent",
+        "role": "Hosted Postgres branching service that clones production databases in seconds so coding agents can test migrat"
+      },
+      {
+        "id": "tech:boxes-dev",
+        "role": "Cloud devboxes for coding agents: each agent gets its own full Linux computer snapshotted from your dev enviro"
+      },
+      {
+        "id": "tech:cactus-compute",
+        "role": "Apache-2.0 on-device AI inference framework and small models (Needle, Whistle, Mirage) running text, voice, an"
+      },
+      {
+        "id": "tech:dedalus-labs",
+        "role": "Persistent cloud computers for AI agents: isolated Linux VMs with fast boot, persistent storage, and scale-to-"
+      },
+      {
+        "id": "tech:e2e",
+        "role": "Open-source TypeScript end-to-end test runner for web and mobile that mixes deterministic locators with natura"
+      },
+      {
+        "id": "tech:expanse",
+        "role": "On-prem compute-certainty platform that learns from your SLURM or Kubernetes jobs and predicts GPU, memory, CP"
+      },
+      {
+        "id": "tech:flashdrive",
+        "role": "Shared real-time drive built for agents: files and projects accessible to you and your AI agents across tools,"
+      },
+      {
+        "id": "tech:fluid",
+        "role": "Runtime for AI workloads (by Clusy Inc.): runs/resumes Python training, fine-tuning, and simulation jobs on sp"
+      },
+      {
+        "id": "tech:gbrain",
+        "role": "Hosted team workspace giving every AI (Claude, ChatGPT, Codex, Cursor, terminal) one shared, plain-file memory"
+      },
+      {
+        "id": "tech:graphify",
+        "role": "Apache-2.0 local CLI plus hosted MCP that builds one shared code graph across repos, docs, memory, and wikis s"
+      },
+      {
+        "id": "tech:hue",
+        "role": "Simulations for AI agents: generates stateful simulated app worlds (Gmail, Slack, Salesforce, etc.) from a des"
+      },
+      {
+        "id": "tech:isoquant",
+        "role": "Inference cloud whose auto-research agents continuously optimize the full serving stack (kernels, memory, deco"
+      },
+      {
+        "id": "tech:limrun",
+        "role": "Serverless cloud compute for agents to build and test native apps on warm iOS, Android, macOS, and Windows mac"
+      },
+      {
+        "id": "tech:luminal",
+        "role": "Compiled inference serving API that serves models on GPUs/accelerators with per-token pricing, paired with an "
+      },
+      {
+        "id": "tech:mem0",
+        "role": "Open-source Python memory library for LLM applications that extracts, stores, and retrieves user and agent mem"
+      },
+      {
+        "id": "tech:memory-store",
+        "role": "Shared-memory MCP server where a team's agents check in, record decisions and progress, and recall work from t"
+      },
+      {
+        "id": "tech:nodus-compute",
+        "role": "Compute platform that runs training/RL, agent sandboxes, and inference on shared GPU capacity — including your"
+      },
+      {
+        "id": "tech:rystic",
+        "role": "Simulator platform for testing AI agents against simulated GitHub, Linear, Slack, and verified UIs with settab"
+      },
+      {
+        "id": "tech:screenpipe",
+        "role": "Local-first app that records screen, audio, and app activity on your computer and exposes that searchable hist"
+      },
+      {
+        "id": "tech:simulithic",
+        "role": "End-to-end testing that maps every user flow of your app with one command and verifies each PR/production jour"
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:ardent",
+        "role": "Hosted Postgres branching service that clones production databases in seconds so coding agents can test migrat",
+        "name": "Ardent",
+        "kind": "cloud_service",
+        "summary": "Hosted Postgres branching service that clones production databases in seconds so coding agents can test migrations, backfills, and data fixes on isolated copies.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/ardent.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:boxes-dev",
+        "role": "Cloud devboxes for coding agents: each agent gets its own full Linux computer snapshotted from your dev enviro",
+        "name": "Boxes.dev",
+        "kind": "cloud_service",
+        "summary": "Cloud devboxes for coding agents: each agent gets its own full Linux computer snapshotted from your dev environment, running your Codex/Claude Code subscription while you steer from desktop, mobile, terminal, Slack, Linear, schedules, or API.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/boxes-dev.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cactus-compute",
+        "role": "Apache-2.0 on-device AI inference framework and small models (Needle, Whistle, Mirage) running text, voice, an",
+        "name": "Cactus Compute",
+        "kind": "library",
+        "summary": "Apache-2.0 on-device AI inference framework and small models (Needle, Whistle, Mirage) running text, voice, and vision inference locally on consumer hardware without a server.",
+        "path": "knowledge/resources/ai-ml/inference-engines/cactus-compute.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:dedalus-labs",
+        "role": "Persistent cloud computers for AI agents: isolated Linux VMs with fast boot, persistent storage, and scale-to-",
+        "name": "Dedalus Labs",
+        "kind": "cloud_service",
+        "summary": "Persistent cloud computers for AI agents: isolated Linux VMs with fast boot, persistent storage, and scale-to-zero sleep for long-running agent work.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/dedalus-labs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:e2e",
+        "role": "Open-source TypeScript end-to-end test runner for web and mobile that mixes deterministic locators with natura",
+        "name": "e2e",
+        "kind": "developer_tool",
+        "summary": "Open-source TypeScript end-to-end test runner for web and mobile that mixes deterministic locators with natural-language agent steps and replays verified steps from a cache.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/e2e.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:expanse",
+        "role": "On-prem compute-certainty platform that learns from your SLURM or Kubernetes jobs and predicts GPU, memory, CP",
+        "name": "Expanse",
+        "kind": "cloud_service",
+        "summary": "On-prem compute-certainty platform that learns from your SLURM or Kubernetes jobs and predicts GPU, memory, CPU, and runtime needs before each job runs.",
+        "path": "knowledge/resources/ai-ml/inference-engines/expanse.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:flashdrive",
+        "role": "Shared real-time drive built for agents: files and projects accessible to you and your AI agents across tools,",
+        "name": "FlashDrive",
+        "kind": "cloud_service",
+        "summary": "Shared real-time drive built for agents: files and projects accessible to you and your AI agents across tools, with pooled storage and no per-agent charges.",
+        "path": "knowledge/resources/agent-ecosystem/agent-memory-context/flashdrive.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:fluid",
+        "role": "Runtime for AI workloads (by Clusy Inc.): runs/resumes Python training, fine-tuning, and simulation jobs on sp",
+        "name": "Fluid",
+        "kind": "cloud_service",
+        "summary": "Runtime for AI workloads (by Clusy Inc.): runs/resumes Python training, fine-tuning, and simulation jobs on spot GPUs across clouds — pausing and moving jobs mid-run when capacity is reclaimed — or on your own connected cloud accounts.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/fluid.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gbrain",
+        "role": "Hosted team workspace giving every AI (Claude, ChatGPT, Codex, Cursor, terminal) one shared, plain-file memory",
+        "name": "GBrain",
+        "kind": "cloud_service",
+        "summary": "Hosted team workspace giving every AI (Claude, ChatGPT, Codex, Cursor, terminal) one shared, plain-file memory plus connected accounts and scheduled skills under per-AI permissions.",
+        "path": "knowledge/resources/agent-ecosystem/agent-memory-context/gbrain.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:graphify",
+        "role": "Apache-2.0 local CLI plus hosted MCP that builds one shared code graph across repos, docs, memory, and wikis s",
+        "name": "Graphify",
+        "kind": "developer_tool",
+        "summary": "Apache-2.0 local CLI plus hosted MCP that builds one shared code graph across repos, docs, memory, and wikis so agents answer from paths instead of grepping.",
+        "path": "knowledge/resources/agent-ecosystem/agent-memory-context/graphify.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:hue",
+        "role": "Simulations for AI agents: generates stateful simulated app worlds (Gmail, Slack, Salesforce, etc.) from a des",
+        "name": "Hue",
+        "kind": "cloud_service",
+        "summary": "Simulations for AI agents: generates stateful simulated app worlds (Gmail, Slack, Salesforce, etc.) from a description or from production traces, runs your agent against isolated world copies, and scores runs across versions.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/hue.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:isoquant",
+        "role": "Inference cloud whose auto-research agents continuously optimize the full serving stack (kernels, memory, deco",
+        "name": "Isoquant",
+        "kind": "cloud_service",
+        "summary": "Inference cloud whose auto-research agents continuously optimize the full serving stack (kernels, memory, decoding, caching, scheduling) for your workload, serving open models at very high throughput/low latency plus dedicated tuned endpoints.",
+        "path": "knowledge/resources/ai-ml/inference-engines/isoquant.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:limrun",
+        "role": "Serverless cloud compute for agents to build and test native apps on warm iOS, Android, macOS, and Windows mac",
+        "name": "Limrun",
+        "kind": "cloud_service",
+        "summary": "Serverless cloud compute for agents to build and test native apps on warm iOS, Android, macOS, and Windows machines, simulators, and emulators via CLI, API, and MCP.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/limrun.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:luminal",
+        "role": "Compiled inference serving API that serves models on GPUs/accelerators with per-token pricing, paired with an ",
+        "name": "Luminal",
+        "kind": "cloud_service",
+        "summary": "Compiled inference serving API that serves models on GPUs/accelerators with per-token pricing, paired with an open-source Rust inference compiler SDK (dual MIT/Apache-2.0).",
+        "path": "knowledge/resources/ai-ml/inference-engines/luminal.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:mem0",
+        "role": "Open-source Python memory library for LLM applications that extracts, stores, and retrieves user and agent mem",
+        "name": "Mem0",
+        "kind": "library",
+        "summary": "Open-source Python memory library for LLM applications that extracts, stores, and retrieves user and agent memories so agents personalize across sessions.",
+        "path": "knowledge/resources/agent-ecosystem/agent-memory-context/mem0.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:memory-store",
+        "role": "Shared-memory MCP server where a team's agents check in, record decisions and progress, and recall work from t",
+        "name": "Memory Store",
+        "kind": "cloud_service",
+        "summary": "Shared-memory MCP server where a team's agents check in, record decisions and progress, and recall work from teammates' stores with sources attached.",
+        "path": "knowledge/resources/agent-ecosystem/agent-memory-context/memory-store.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:nodus-compute",
+        "role": "Compute platform that runs training/RL, agent sandboxes, and inference on shared GPU capacity — including your",
+        "name": "Nodus Compute",
+        "kind": "cloud_service",
+        "summary": "Compute platform that runs training/RL, agent sandboxes, and inference on shared GPU capacity — including your own idle machines via BYOCompute — with checkpoint-resume for interrupted runs.",
+        "path": "knowledge/resources/ai-ml/mlops-deployment/nodus-compute.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:rystic",
+        "role": "Simulator platform for testing AI agents against simulated GitHub, Linear, Slack, and verified UIs with settab",
+        "name": "Rystic",
+        "kind": "cloud_service",
+        "summary": "Simulator platform for testing AI agents against simulated GitHub, Linear, Slack, and verified UIs with settable state and fault/latency injection, instead of live APIs.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/rystic.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:screenpipe",
+        "role": "Local-first app that records screen, audio, and app activity on your computer and exposes that searchable hist",
+        "name": "screenpipe",
+        "kind": "developer_tool",
+        "summary": "Local-first app that records screen, audio, and app activity on your computer and exposes that searchable history to AI agents via a local API and MCP server.",
+        "path": "knowledge/resources/agent-ecosystem/agent-memory-context/screenpipe.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:simulithic",
+        "role": "End-to-end testing that maps every user flow of your app with one command and verifies each PR/production jour",
+        "name": "Simulithic",
+        "kind": "cloud_service",
+        "summary": "End-to-end testing that maps every user flow of your app with one command and verifies each PR/production journey with AI users across browsers, devices, and network conditions — no hand-written tests.",
+        "path": "knowledge/resources/agent-ecosystem/agent-sandboxes-evals/simulithic.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "yc-agent-startups",
+    "title": "YC Agent Infrastructure Startups",
+    "collection_type": "use_case",
+    "summary": "YC graduates building agent frameworks, browsers, and MCP hosting, verified on the official YC directory.",
+    "problem_statement": "Agent infrastructure is being rebuilt by startups monthly; this collection groups YC-backed orchestration, browser, and hosting options for comparison.",
+    "architecture_notes": "Members sit in agent-ecosystem framework/browser/MCP subcategories. Pair with yc-agent-runtime-startups for sandboxes and memory.",
+    "setup_order": [
+      "Filter the catalog by tag y-combinator, then narrow by subcategory for the job.",
+      "Compare candidates side by side; check pricing model and license status before adopting."
+    ],
+    "tradeoffs": [
+      "YC membership signals early traction, not maturity: prefer verified pricing and active status for production bets.",
+      "Several members recently launched; re-verify pricing and roadmap before budgeting."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-12",
+    "members": [
+      {
+        "id": "tech:agent-relay",
+        "role": "Messaging layer that lets coding agents on a team message each other directly across machines and tools, with "
+      },
+      {
+        "id": "tech:agentmail",
+        "role": "API-first email provider giving AI agents programmatic inboxes to send, receive, thread, and search email auto"
+      },
+      {
+        "id": "tech:agentweb",
+        "role": "Web action index for AI agents: real websites indexed as callable, verified actions (find/run/execute over MCP"
+      },
+      {
+        "id": "tech:antinuous",
+        "role": "Hosted research platform that runs agent swarms on elastic compute to execute experiments and simulations in p"
+      },
+      {
+        "id": "tech:codag",
+        "role": "Local tool that cuts coding-agent costs by reducing large tool results (logs, tests, search) before the agent "
+      },
+      {
+        "id": "tech:current",
+        "role": "Desktop and iPhone app for running many coding agents in parallel on your own subscriptions, locally or on fre"
+      },
+      {
+        "id": "tech:executor",
+        "role": "MCP integration layer where agents connect accounts once (Gmail, GitHub, Stripe, custom MCP/OpenAPI) and build"
+      },
+      {
+        "id": "tech:hoplite",
+        "role": "Hosted multiplayer coding-agent platform that runs agents in cloud sandboxes on your repositories, streams wor"
+      },
+      {
+        "id": "tech:kernel",
+        "role": "Cloud browser infrastructure giving AI agents isolated Chromium sessions with live view, replays, proxies, ste"
+      },
+      {
+        "id": "tech:lightsprint",
+        "role": "Shared cloud workspace where PMs, designers, and ops build on an existing codebase with AI agents in isolated "
+      },
+      {
+        "id": "tech:manufact",
+        "role": "Cloud infrastructure that hosts, publishes, monitors, and evals MCP servers and plugin listings for ChatGPT, C"
+      },
+      {
+        "id": "tech:mastra",
+        "role": "Apache-2.0 TypeScript framework for building AI agents and applications with workflows, tools, memory, retriev"
+      },
+      {
+        "id": "tech:mirrors",
+        "role": "Guidance system for production AI agents: finds recurring mistakes across runs, delivers a written rule to the"
+      },
+      {
+        "id": "tech:notte",
+        "role": "Full-stack cloud browser platform for AI agents with hosted sessions, personas, secret vaults, serverless brow"
+      },
+      {
+        "id": "tech:opencrawl",
+        "role": "Multiplayer context layer for coding agents: captures coding-agent sessions into a shared searchable workspace"
+      },
+      {
+        "id": "tech:openwork",
+        "role": "Free open-source desktop app (built on OpenCode) that runs AI agents on your local files with any model/provid"
+      },
+      {
+        "id": "tech:paradev",
+        "role": "Local-first desktop workspace for running many CLI coding agents in parallel, each in its own Git worktree, wi"
+      },
+      {
+        "id": "tech:probe",
+        "role": "Hosted research platform for the agentic era that tracks ML experiments and coding-agent sessions, inspects fa"
+      },
+      {
+        "id": "tech:tilion",
+        "role": "Cloud browser platform for AI agents: fleets of managed browsers with datacenter/premium/your-own proxies, unl"
+      },
+      {
+        "id": "tech:wakeshift",
+        "role": "Wake-up layer that delivers MCP server events to sleeping agents (Claude Code, Codex, Cursor, and more) the mo"
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:agent-relay",
+        "role": "Messaging layer that lets coding agents on a team message each other directly across machines and tools, with ",
+        "name": "Agent Relay",
+        "kind": "cloud_service",
+        "summary": "Messaging layer that lets coding agents on a team message each other directly across machines and tools, with channels, DMs, durable delivery, shared searchable session history, and per-session sharing controls.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/agent-relay.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:agentmail",
+        "role": "API-first email provider giving AI agents programmatic inboxes to send, receive, thread, and search email auto",
+        "name": "AgentMail",
+        "kind": "cloud_service",
+        "summary": "API-first email provider giving AI agents programmatic inboxes to send, receive, thread, and search email autonomously via REST API, SDKs, and MCP.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/agentmail.md",
+        "icon_url": "https://media.brand.dev/04ab774e-1871-46ec-b648-4e6723e6447b.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:agentweb",
+        "role": "Web action index for AI agents: real websites indexed as callable, verified actions (find/run/execute over MCP",
+        "name": "AgentWeb",
+        "kind": "cloud_service",
+        "summary": "Web action index for AI agents: real websites indexed as callable, verified actions (find/run/execute over MCP or REST) with maintained Action Maps and proof/receipts per step — execution without general browsing.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/agentweb.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:antinuous",
+        "role": "Hosted research platform that runs agent swarms on elastic compute to execute experiments and simulations in p",
+        "name": "Antinuous",
+        "kind": "cloud_service",
+        "summary": "Hosted research platform that runs agent swarms on elastic compute to execute experiments and simulations in parallel, returning cited artifacts in field-standard formats.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/antinuous.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:codag",
+        "role": "Local tool that cuts coding-agent costs by reducing large tool results (logs, tests, search) before the agent ",
+        "name": "Codag",
+        "kind": "developer_tool",
+        "summary": "Local tool that cuts coding-agent costs by reducing large tool results (logs, tests, search) before the agent reads them, keeping exact bytes retrievable on your machine.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/codag.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:current",
+        "role": "Desktop and iPhone app for running many coding agents in parallel on your own subscriptions, locally or on fre",
+        "name": "Current",
+        "kind": "developer_tool",
+        "summary": "Desktop and iPhone app for running many coding agents in parallel on your own subscriptions, locally or on fresh cloud machines, with sessions, routines, and in-session apps.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/current.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:executor",
+        "role": "MCP integration layer where agents connect accounts once (Gmail, GitHub, Stripe, custom MCP/OpenAPI) and build",
+        "name": "Executor",
+        "kind": "cloud_service",
+        "summary": "MCP integration layer where agents connect accounts once (Gmail, GitHub, Stripe, custom MCP/OpenAPI) and build runnable apps, automations, and tools on top without seeing credentials.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/executor.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:hoplite",
+        "role": "Hosted multiplayer coding-agent platform that runs agents in cloud sandboxes on your repositories, streams wor",
+        "name": "Hoplite",
+        "kind": "cloud_service",
+        "summary": "Hosted multiplayer coding-agent platform that runs agents in cloud sandboxes on your repositories, streams work to the team, and returns reviewable pull requests.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/hoplite.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:kernel",
+        "role": "Cloud browser infrastructure giving AI agents isolated Chromium sessions with live view, replays, proxies, ste",
+        "name": "KERNEL",
+        "kind": "cloud_service",
+        "summary": "Cloud browser infrastructure giving AI agents isolated Chromium sessions with live view, replays, proxies, stealth mode, and persistent profiles via API and SDKs.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/kernel.md",
+        "icon_url": "https://media.brand.dev/76306c33-1d7e-4470-a87b-b7c90ac540d0.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:lightsprint",
+        "role": "Shared cloud workspace where PMs, designers, and ops build on an existing codebase with AI agents in isolated ",
+        "name": "LightSprint",
+        "kind": "cloud_service",
+        "summary": "Shared cloud workspace where PMs, designers, and ops build on an existing codebase with AI agents in isolated sandboxes while engineering approves every merge.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/lightsprint.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:manufact",
+        "role": "Cloud infrastructure that hosts, publishes, monitors, and evals MCP servers and plugin listings for ChatGPT, C",
+        "name": "Manufact",
+        "kind": "cloud_service",
+        "summary": "Cloud infrastructure that hosts, publishes, monitors, and evals MCP servers and plugin listings for ChatGPT, Claude, Cursor, and other agent clients.",
+        "path": "knowledge/resources/agent-ecosystem/mcp-servers/manufact.md",
+        "icon_url": "https://media.brand.dev/f40c6c78-b2ec-4c9b-8589-0425478c8c68.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:mastra",
+        "role": "Apache-2.0 TypeScript framework for building AI agents and applications with workflows, tools, memory, retriev",
+        "name": "Mastra",
+        "kind": "framework",
+        "summary": "Apache-2.0 TypeScript framework for building AI agents and applications with workflows, tools, memory, retrieval, and evaluation in one stack.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/mastra.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:mirrors",
+        "role": "Guidance system for production AI agents: finds recurring mistakes across runs, delivers a written rule to the",
+        "name": "Mirrors",
+        "kind": "cloud_service",
+        "summary": "Guidance system for production AI agents: finds recurring mistakes across runs, delivers a written rule to the agent only at the matching step, and measures outcomes against held-out conversations.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/mirrors.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:notte",
+        "role": "Full-stack cloud browser platform for AI agents with hosted sessions, personas, secret vaults, serverless brow",
+        "name": "Notte",
+        "kind": "cloud_service",
+        "summary": "Full-stack cloud browser platform for AI agents with hosted sessions, personas, secret vaults, serverless browser functions, retries and replays.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/notte.md",
+        "icon_url": "https://media.brand.dev/82541698-eca8-4299-877e-449c0e59fc27.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:opencrawl",
+        "role": "Multiplayer context layer for coding agents: captures coding-agent sessions into a shared searchable workspace",
+        "name": "OpenCrawl",
+        "kind": "cloud_service",
+        "summary": "Multiplayer context layer for coding agents: captures coding-agent sessions into a shared searchable workspace with a message board and handoffs, via Cloud or a self-hosted server.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/opencrawl.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:openwork",
+        "role": "Free open-source desktop app (built on OpenCode) that runs AI agents on your local files with any model/provid",
+        "name": "OpenWork",
+        "kind": "developer_tool",
+        "summary": "Free open-source desktop app (built on OpenCode) that runs AI agents on your local files with any model/provider, plus an optional hosted workspace and org-wide MCP gateway.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/openwork.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:paradev",
+        "role": "Local-first desktop workspace for running many CLI coding agents in parallel, each in its own Git worktree, wi",
+        "name": "Paradev",
+        "kind": "developer_tool",
+        "summary": "Local-first desktop workspace for running many CLI coding agents in parallel, each in its own Git worktree, with diff/PR review and optional cloud workspaces and automations.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/paradev.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:probe",
+        "role": "Hosted research platform for the agentic era that tracks ML experiments and coding-agent sessions, inspects fa",
+        "name": "Probe",
+        "kind": "cloud_service",
+        "summary": "Hosted research platform for the agentic era that tracks ML experiments and coding-agent sessions, inspects failing runs, and shows GPU/compute capacity across teams.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/probe.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:tilion",
+        "role": "Cloud browser platform for AI agents: fleets of managed browsers with datacenter/premium/your-own proxies, unl",
+        "name": "Tilion",
+        "kind": "cloud_service",
+        "summary": "Cloud browser platform for AI agents: fleets of managed browsers with datacenter/premium/your-own proxies, unlimited actions and CAPTCHA solves, paid from monthly credit.",
+        "path": "knowledge/resources/agent-ecosystem/agent-browsers/tilion.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:wakeshift",
+        "role": "Wake-up layer that delivers MCP server events to sleeping agents (Claude Code, Codex, Cursor, and more) the mo",
+        "name": "Wakeshift",
+        "kind": "cloud_service",
+        "summary": "Wake-up layer that delivers MCP server events to sleeping agents (Claude Code, Codex, Cursor, and more) the moment long-running work finishes, via typed SDKs or HTTP.",
+        "path": "knowledge/resources/agent-ecosystem/agent-frameworks/wakeshift.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "yc-ai-quality-startups",
+    "title": "YC AI Quality & Document Startups",
+    "collection_type": "use_case",
+    "summary": "YC graduates for agent evaluation, AI observability, QA automation, and document intelligence APIs, verified on the official YC directory.",
+    "problem_statement": "Shipping reliable agents needs evals and document pipelines; this collection groups YC-built quality tooling against incumbent platforms.",
+    "architecture_notes": "Evals and observability members sit with ai-ml/ai-evaluation-observability; document APIs with rag-retrieval. Tag y-combinator retrieves the full YC cohort.",
+    "setup_order": [
+      "Filter the catalog by tag y-combinator, then narrow by subcategory for the job.",
+      "Compare candidates side by side; check pricing model and license status before adopting."
+    ],
+    "tradeoffs": [
+      "YC membership signals early traction, not maturity: prefer verified pricing and active status for production bets.",
+      "Several members recently launched; re-verify pricing and roadmap before budgeting."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-12",
+    "members": [
+      {
+        "id": "tech:acyclic-labs",
+        "role": "Agent-swarm research company building coordination infrastructure from laptop to datacenter scale, long-horizo"
+      },
+      {
+        "id": "tech:agnost",
+        "role": "Self-maintaining evals and production monitoring for AI agents that judges whole conversations, drafts evals f"
+      },
+      {
+        "id": "tech:autosana",
+        "role": "AI-powered E2E testing agents for mobile and web apps that run self-healing tests on cloud browsers, emulators"
+      },
+      {
+        "id": "tech:cekura",
+        "role": "Testing and monitoring platform for AI voice agents that simulates production-style calls and monitors live co"
+      },
+      {
+        "id": "tech:confident-ai",
+        "role": "Confident AI hosted platform for LLM evaluation, observability, and guardrailing built around the open-source "
+      },
+      {
+        "id": "tech:coval",
+        "role": "Evaluation platform for voice and chat agents that simulates conversations, monitors production traces, and su"
+      },
+      {
+        "id": "tech:extend",
+        "role": "Document processing platform and API for parsing, extracting, splitting, and classifying complex documents wit"
+      },
+      {
+        "id": "tech:graphide",
+        "role": "GitHub Actions CI runner platform that scales jobs up to 4x on demand while billing you for a quarter-size mac"
+      },
+      {
+        "id": "tech:momentic",
+        "role": "AI-native end-to-end testing platform that authors and runs browser and mobile tests from natural-language ste"
+      },
+      {
+        "id": "tech:papaya",
+        "role": "Agent observability platform that continuously monitors production agent traces, scores quality/latency/cost i"
+      },
+      {
+        "id": "tech:reducto",
+        "role": "Document intelligence API that parses PDFs and other documents into structured, LLM-ready output for retrieval"
+      },
+      {
+        "id": "tech:respan",
+        "role": "LLM observability service for tracing production AI application runs, tracking cost and latency, and evaluatin"
+      },
+      {
+        "id": "tech:revyl",
+        "role": "Cloud development and testing platform for iOS, Android, web, and macOS with cloud devices/builds, agent-run v"
+      },
+      {
+        "id": "tech:spur",
+        "role": "AI QA validation infrastructure where natural-language test intents run as agentic end-to-end tests across web"
+      },
+      {
+        "id": "tech:stacktrace",
+        "role": "Control layer for AI agents (Fleet + Agent Gateway): reads agent session logs on your machines to detect risky"
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:acyclic-labs",
+        "role": "Agent-swarm research company building coordination infrastructure from laptop to datacenter scale, long-horizo",
+        "name": "Acyclic Labs",
+        "kind": "cloud_service",
+        "summary": "Agent-swarm research company building coordination infrastructure from laptop to datacenter scale, long-horizon many-agent RL environments/data, and SwarmBench — a benchmark measuring whether a model's own swarm beats it working alone.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/acyclic-labs.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:agnost",
+        "role": "Self-maintaining evals and production monitoring for AI agents that judges whole conversations, drafts evals f",
+        "name": "Agnost AI",
+        "kind": "cloud_service",
+        "summary": "Self-maintaining evals and production monitoring for AI agents that judges whole conversations, drafts evals from traces, and opens tested fixes as pull requests.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/agnost.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:autosana",
+        "role": "AI-powered E2E testing agents for mobile and web apps that run self-healing tests on cloud browsers, emulators",
+        "name": "Autosana",
+        "kind": "cloud_service",
+        "summary": "AI-powered E2E testing agents for mobile and web apps that run self-healing tests on cloud browsers, emulators, simulators, and real phones, with CLI/API/MCP automation.",
+        "path": "knowledge/resources/quality-security/browser-e2e-testing/autosana.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cekura",
+        "role": "Testing and monitoring platform for AI voice agents that simulates production-style calls and monitors live co",
+        "name": "Cekura",
+        "kind": "cloud_service",
+        "summary": "Testing and monitoring platform for AI voice agents that simulates production-style calls and monitors live conversations for quality.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/cekura.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:confident-ai",
+        "role": "Confident AI hosted platform for LLM evaluation, observability, and guardrailing built around the open-source ",
+        "name": "Confident AI",
+        "kind": "cloud_service",
+        "summary": "Confident AI hosted platform for LLM evaluation, observability, and guardrailing built around the open-source DeepEval framework.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/confident-ai.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:coval",
+        "role": "Evaluation platform for voice and chat agents that simulates conversations, monitors production traces, and su",
+        "name": "Coval",
+        "kind": "cloud_service",
+        "summary": "Evaluation platform for voice and chat agents that simulates conversations, monitors production traces, and supports human review.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/coval.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:extend",
+        "role": "Document processing platform and API for parsing, extracting, splitting, and classifying complex documents wit",
+        "name": "Extend",
+        "kind": "cloud_service",
+        "summary": "Document processing platform and API for parsing, extracting, splitting, and classifying complex documents with vision models.",
+        "path": "knowledge/resources/ai-ml/rag-retrieval/extend.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:graphide",
+        "role": "GitHub Actions CI runner platform that scales jobs up to 4x on demand while billing you for a quarter-size mac",
+        "name": "Graphide",
+        "kind": "cloud_service",
+        "summary": "GitHub Actions CI runner platform that scales jobs up to 4x on demand while billing you for a quarter-size machine by the second, after 5,000 free minutes a month.",
+        "path": "knowledge/resources/quality-security/testing-frameworks/graphide.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:momentic",
+        "role": "AI-native end-to-end testing platform that authors and runs browser and mobile tests from natural-language ste",
+        "name": "Momentic",
+        "kind": "cloud_service",
+        "summary": "AI-native end-to-end testing platform that authors and runs browser and mobile tests from natural-language steps with self-healing checks.",
+        "path": "knowledge/resources/quality-security/browser-e2e-testing/momentic.md",
+        "icon_url": "https://media.brand.dev/f34bf450-7c67-434c-8bf6-36ba11921694.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:papaya",
+        "role": "Agent observability platform that continuously monitors production agent traces, scores quality/latency/cost i",
+        "name": "Papaya",
+        "kind": "cloud_service",
+        "summary": "Agent observability platform that continuously monitors production agent traces, scores quality/latency/cost impact, and turns ranked fixes into automated pull requests.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/papaya.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:reducto",
+        "role": "Document intelligence API that parses PDFs and other documents into structured, LLM-ready output for retrieval",
+        "name": "Reducto",
+        "kind": "cloud_service",
+        "summary": "Document intelligence API that parses PDFs and other documents into structured, LLM-ready output for retrieval pipelines.",
+        "path": "knowledge/resources/ai-ml/rag-retrieval/reducto.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:respan",
+        "role": "LLM observability service for tracing production AI application runs, tracking cost and latency, and evaluatin",
+        "name": "Respan",
+        "kind": "cloud_service",
+        "summary": "LLM observability service for tracing production AI application runs, tracking cost and latency, and evaluating output quality.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/respan.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:revyl",
+        "role": "Cloud development and testing platform for iOS, Android, web, and macOS with cloud devices/builds, agent-run v",
+        "name": "Revyl",
+        "kind": "cloud_service",
+        "summary": "Cloud development and testing platform for iOS, Android, web, and macOS with cloud devices/builds, agent-run verification, and a shared monthly device-minute allowance.",
+        "path": "knowledge/resources/quality-security/browser-e2e-testing/revyl.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:spur",
+        "role": "AI QA validation infrastructure where natural-language test intents run as agentic end-to-end tests across web",
+        "name": "Spur",
+        "kind": "cloud_service",
+        "summary": "AI QA validation infrastructure where natural-language test intents run as agentic end-to-end tests across web, iOS and Android on vendor-hosted browsers and real devices, with no codebase access.",
+        "path": "knowledge/resources/quality-security/browser-e2e-testing/spur.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:stacktrace",
+        "role": "Control layer for AI agents (Fleet + Agent Gateway): reads agent session logs on your machines to detect risky",
+        "name": "Stacktrace",
+        "kind": "cloud_service",
+        "summary": "Control layer for AI agents (Fleet + Agent Gateway): reads agent session logs on your machines to detect risky actions, enforce policy before tool calls run, and steer agents back on track.",
+        "path": "knowledge/resources/ai-ml/ai-evaluation-observability/stacktrace.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "yc-developer-startups",
+    "title": "YC Developer & AI Startups",
+    "collection_type": "use_case",
+    "summary": "Y Combinator graduates building developer tools, engineering SaaS, and AI infrastructure, verified on the official YC directory.",
+    "problem_statement": "New developer-tool startups appear faster than teams can evaluate them; this collection groups YC-backed options by function for evidence-first comparison.",
+    "architecture_notes": "Members span code review, CI, docs, editors, memory, and testing. The y-combinator tag is the queryable facet; batch lives in each record evidence.",
+    "setup_order": [
+      "Filter the catalog by tag y-combinator, then narrow by subcategory for the job.",
+      "Compare candidates side by side; check pricing model and license status before adopting."
+    ],
+    "tradeoffs": [
+      "YC membership signals early traction, not maturity: prefer verified pricing and active status for production bets.",
+      "Several members recently launched; re-verify pricing and roadmap before budgeting."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-12",
+    "members": [
+      {
+        "id": "tech:caution",
+        "role": "Verifiable compute hosting that runs containerized apps in AWS Nitro Enclaves with reproducible builds and har"
+      },
+      {
+        "id": "tech:cubic",
+        "role": "AI code-review service that reviews pull requests and CI, auto-fixes simple issues, and tracks review analytic"
+      },
+      {
+        "id": "tech:ellipsis",
+        "role": "Hosted AI developer service that reviews pull requests, helps debug failures, and can propose fixes directly i"
+      },
+      {
+        "id": "tech:gitcafe",
+        "role": "Git hosting with code review and stacked pull requests that works standalone or stays in sync with GitHub, usa"
+      },
+      {
+        "id": "tech:gitnexus",
+        "role": "Local CLI/MCP knowledge-graph engine that indexes a codebase with Tree-sitter, resolves imports and call chain"
+      },
+      {
+        "id": "tech:greptile",
+        "role": "AI code review service that indexes a codebase and reviews pull requests in context to flag bugs and answer qu"
+      },
+      {
+        "id": "tech:herdr",
+        "role": "App and TUI runtime for coding agents: keeps real terminals running in a background server (herdr-core) across"
+      },
+      {
+        "id": "tech:hyperprobe",
+        "role": "Production debugging service whose SDK places read-only, self-expiring probes in live code so coding agents ca"
+      },
+      {
+        "id": "tech:lingo-dev",
+        "role": "Localization engineering platform that runs configurable translation engines (LLM models, glossary, rules, bra"
+      },
+      {
+        "id": "tech:mintlify",
+        "role": "AI documentation platform that hosts docs from Git (Markdown/MDX) with search, custom domains, an MCP server, "
+      },
+      {
+        "id": "tech:onlook",
+        "role": "Free local-first desktop visual editor for building and editing real React/Next.js code on a live canvas, with"
+      },
+      {
+        "id": "tech:openhack",
+        "role": "AI security engineer platform that scans codebases with AI, manages and autofixes vulnerabilities, reviews PRs"
+      },
+      {
+        "id": "tech:promptless",
+        "role": "AI docs automation that watches product changes and drafts customer-facing documentation updates and governed "
+      },
+      {
+        "id": "tech:silmaril",
+        "role": "AI security platform and runtime firewall that discovers agent use, classifies model/tool/MCP activity, and bl"
+      },
+      {
+        "id": "tech:sparkles",
+        "role": "Shared online development environment where team members run CLI coding agents (Claude Code, Codex, OpenCode) "
+      },
+      {
+        "id": "tech:superlog",
+        "role": "Hosted log-anomaly investigator that scans telemetry in real time, deduplicates against already-tracked proble"
+      },
+      {
+        "id": "tech:tolmo",
+        "role": "Continuous pentesting platform whose agents test authorized production domains after each change, prove only e"
+      },
+      {
+        "id": "tech:traceforce",
+        "role": "On-device AI security and control platform that inventories AI apps, MCPs, CLIs, and skills on employee device"
+      },
+      {
+        "id": "tech:vespin",
+        "role": "Unified Mac/web workspace where a Chief of Staff and area Managers delegate coding tasks to Claude Code, Codex"
+      },
+      {
+        "id": "tech:vorflux",
+        "role": "Cloud coding-agent platform: AutoBots in Slack own ongoing responsibilities on your repos, each session runs o"
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:caution",
+        "role": "Verifiable compute hosting that runs containerized apps in AWS Nitro Enclaves with reproducible builds and har",
+        "name": "Caution",
+        "kind": "cloud_service",
+        "summary": "Verifiable compute hosting that runs containerized apps in AWS Nitro Enclaves with reproducible builds and hardware attestation tying source code to what runs.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/caution.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:cubic",
+        "role": "AI code-review service that reviews pull requests and CI, auto-fixes simple issues, and tracks review analytic",
+        "name": "Cubic",
+        "kind": "cloud_service",
+        "summary": "AI code-review service that reviews pull requests and CI, auto-fixes simple issues, and tracks review analytics per developer.",
+        "path": "knowledge/resources/developer-tools/git-code-review/cubic.md",
+        "icon_url": "https://media.brand.dev/e0511eda-48e8-414d-942f-ec99653ef3c5.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:ellipsis",
+        "role": "Hosted AI developer service that reviews pull requests, helps debug failures, and can propose fixes directly i",
+        "name": "Ellipsis",
+        "kind": "cloud_service",
+        "summary": "Hosted AI developer service that reviews pull requests, helps debug failures, and can propose fixes directly in the development workflow.",
+        "path": "knowledge/resources/developer-tools/git-code-review/ellipsis.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gitcafe",
+        "role": "Git hosting with code review and stacked pull requests that works standalone or stays in sync with GitHub, usa",
+        "name": "GitCafe",
+        "kind": "cloud_service",
+        "summary": "Git hosting with code review and stacked pull requests that works standalone or stays in sync with GitHub, usable from the browser or the Cafe CLI.",
+        "path": "knowledge/resources/developer-tools/git-code-review/gitcafe.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:gitnexus",
+        "role": "Local CLI/MCP knowledge-graph engine that indexes a codebase with Tree-sitter, resolves imports and call chain",
+        "name": "GitNexus",
+        "kind": "developer_tool",
+        "summary": "Local CLI/MCP knowledge-graph engine that indexes a codebase with Tree-sitter, resolves imports and call chains, and answers impact, context, and blast-radius queries for agents.",
+        "path": "knowledge/resources/developer-tools/ides-editors/gitnexus.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:greptile",
+        "role": "AI code review service that indexes a codebase and reviews pull requests in context to flag bugs and answer qu",
+        "name": "Greptile",
+        "kind": "cloud_service",
+        "summary": "AI code review service that indexes a codebase and reviews pull requests in context to flag bugs and answer questions about the code.",
+        "path": "knowledge/resources/developer-tools/git-code-review/greptile.md",
+        "icon_url": "https://media.brand.dev/1aece1c4-ca55-4a7d-9445-0628ef3d13ac.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:herdr",
+        "role": "App and TUI runtime for coding agents: keeps real terminals running in a background server (herdr-core) across",
+        "name": "Herdr",
+        "kind": "developer_tool",
+        "summary": "App and TUI runtime for coding agents: keeps real terminals running in a background server (herdr-core) across machines you reach over SSH, marks each pane working/blocked/idle, and lets agents spawn and message helper agents.",
+        "path": "knowledge/resources/developer-tools/terminal-shells/herdr.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:hyperprobe",
+        "role": "Production debugging service whose SDK places read-only, self-expiring probes in live code so coding agents ca",
+        "name": "HyperProbe",
+        "kind": "cloud_service",
+        "summary": "Production debugging service whose SDK places read-only, self-expiring probes in live code so coding agents can capture the exact values behind an incident via MCP.",
+        "path": "knowledge/resources/developer-tools/debugging-profiling/hyperprobe.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:lingo-dev",
+        "role": "Localization engineering platform that runs configurable translation engines (LLM models, glossary, rules, bra",
+        "name": "Lingo.dev",
+        "kind": "cloud_service",
+        "summary": "Localization engineering platform that runs configurable translation engines (LLM models, glossary, rules, brand voice) via CLI, API, MCP, and GitHub App, with pay-as-you-go token pricing.",
+        "path": "knowledge/resources/developer-tools/docs-authoring/lingo-dev.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:mintlify",
+        "role": "AI documentation platform that hosts docs from Git (Markdown/MDX) with search, custom domains, an MCP server, ",
+        "name": "Mintlify",
+        "kind": "cloud_service",
+        "summary": "AI documentation platform that hosts docs from Git (Markdown/MDX) with search, custom domains, an MCP server, and AI assistant/writing agents, on Free/Pro/Enterprise plans.",
+        "path": "knowledge/resources/developer-tools/docs-authoring/mintlify.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:onlook",
+        "role": "Free local-first desktop visual editor for building and editing real React/Next.js code on a live canvas, with",
+        "name": "Onlook",
+        "kind": "developer_tool",
+        "summary": "Free local-first desktop visual editor for building and editing real React/Next.js code on a live canvas, with AI assistance from Claude and Codex.",
+        "path": "knowledge/resources/developer-tools/ides-editors/onlook.md",
+        "icon_url": "https://media.brand.dev/f13d66f5-e0e3-4afc-817d-10f3f2e62771.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:openhack",
+        "role": "AI security engineer platform that scans codebases with AI, manages and autofixes vulnerabilities, reviews PRs",
+        "name": "OpenHack",
+        "kind": "cloud_service",
+        "summary": "AI security engineer platform that scans codebases with AI, manages and autofixes vulnerabilities, reviews PRs for security, and reports secret/supply-chain risk.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/openhack.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:promptless",
+        "role": "AI docs automation that watches product changes and drafts customer-facing documentation updates and governed ",
+        "name": "Promptless",
+        "kind": "cloud_service",
+        "summary": "AI docs automation that watches product changes and drafts customer-facing documentation updates and governed agent-instruction improvements for review.",
+        "path": "knowledge/resources/developer-tools/docs-authoring/promptless.md",
+        "icon_url": "https://media.brand.dev/bab681a9-c7ec-4985-b360-54ec7e1c1be5.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:silmaril",
+        "role": "AI security platform and runtime firewall that discovers agent use, classifies model/tool/MCP activity, and bl",
+        "name": "Silmaril",
+        "kind": "cloud_service",
+        "summary": "AI security platform and runtime firewall that discovers agent use, classifies model/tool/MCP activity, and blocks harmful outcomes across coding agents, AI apps, and gateways.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/silmaril.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:sparkles",
+        "role": "Shared online development environment where team members run CLI coding agents (Claude Code, Codex, OpenCode) ",
+        "name": "Sparkles",
+        "kind": "cloud_service",
+        "summary": "Shared online development environment where team members run CLI coding agents (Claude Code, Codex, OpenCode) in isolated cloud sandboxes and ship the results as pull requests.",
+        "path": "knowledge/resources/developer-tools/ides-editors/sparkles.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:superlog",
+        "role": "Hosted log-anomaly investigator that scans telemetry in real time, deduplicates against already-tracked proble",
+        "name": "Superlog",
+        "kind": "cloud_service",
+        "summary": "Hosted log-anomaly investigator that scans telemetry in real time, deduplicates against already-tracked problems, and posts vetted production issues with root cause to Slack.",
+        "path": "knowledge/resources/developer-tools/debugging-profiling/superlog.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:tolmo",
+        "role": "Continuous pentesting platform whose agents test authorized production domains after each change, prove only e",
+        "name": "Tolmo",
+        "kind": "cloud_service",
+        "summary": "Continuous pentesting platform whose agents test authorized production domains after each change, prove only exploitable findings, and retest shipped fixes.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/tolmo.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:traceforce",
+        "role": "On-device AI security and control platform that inventories AI apps, MCPs, CLIs, and skills on employee device",
+        "name": "Traceforce",
+        "kind": "cloud_service",
+        "summary": "On-device AI security and control platform that inventories AI apps, MCPs, CLIs, and skills on employee devices, blocks dangerous agent actions, and stops data leakage.",
+        "path": "knowledge/resources/quality-security/appsec-scanning/traceforce.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vespin",
+        "role": "Unified Mac/web workspace where a Chief of Staff and area Managers delegate coding tasks to Claude Code, Codex",
+        "name": "Vespin",
+        "kind": "developer_tool",
+        "summary": "Unified Mac/web workspace where a Chief of Staff and area Managers delegate coding tasks to Claude Code, Codex, Cursor, and Gemini agents that open pull requests.",
+        "path": "knowledge/resources/developer-tools/ides-editors/vespin.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:vorflux",
+        "role": "Cloud coding-agent platform: AutoBots in Slack own ongoing responsibilities on your repos, each session runs o",
+        "name": "Vorflux",
+        "kind": "cloud_service",
+        "summary": "Cloud coding-agent platform: AutoBots in Slack own ongoing responsibilities on your repos, each session runs on its own cloud machine, plus risk-scored PR reviews and scheduled/event-triggered sessions across desktop, web, and mobile.",
+        "path": "knowledge/resources/developer-tools/ides-editors/vorflux.md",
+        "icon_url": null,
+        "icon_mode": null
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "slug": "yc-infra-startups",
+    "title": "YC Infrastructure & Data Startups",
+    "collection_type": "use_case",
+    "summary": "YC graduates in databases, hosting, GPU cloud, inference, and observability, verified on the official YC directory.",
+    "problem_statement": "Infrastructure choices compound for years; this collection groups YC-backed data and cloud options against incumbent platforms on evidence.",
+    "architecture_notes": "Members span data-systems and infrastructure-ops. Check license and pricing status per record before production adoption.",
+    "setup_order": [
+      "Filter the catalog by tag y-combinator, then narrow by subcategory for the job.",
+      "Compare candidates side by side; check pricing model and license status before adopting."
+    ],
+    "tradeoffs": [
+      "YC membership signals early traction, not maturity: prefer verified pricing and active status for production bets.",
+      "Several members recently launched; re-verify pricing and roadmap before budgeting."
+    ],
+    "maintained_by": "@lawand12-dev",
+    "last_reviewed_at": "2026-12-12",
+    "members": [
+      {
+        "id": "tech:archil",
+        "role": "High-performance S3-compatible filesystem service connecting AI agents and sandboxes to persistent data, with "
+      },
+      {
+        "id": "tech:assistant-ui",
+        "role": "Open-source React/TypeScript library for building production-grade AI chat interfaces, distributed as the npm "
+      },
+      {
+        "id": "tech:blacksmith",
+        "role": "Hosted high-performance CI runners for GitHub Actions that run workflows on faster vendor machines billed per "
+      },
+      {
+        "id": "tech:databuddy",
+        "role": "Hosted cookieless web/product analytics for startups: one script tracks visitors, sources, custom events, funn"
+      },
+      {
+        "id": "tech:hatchet",
+        "role": "Durable task orchestration platform and MIT-licensed engine for background tasks, workflows, AI agents, retrie"
+      },
+      {
+        "id": "tech:interfaze",
+        "role": "Multimodal model API (Interfaze 1 and open-weight 1.1 Lite) for deterministic OCR, structured extraction, audi"
+      },
+      {
+        "id": "tech:obsessiondb",
+        "role": "Fully managed ClickHouse hosting on AWS, Google Cloud, and Azure in every public region, priced transparently "
+      },
+      {
+        "id": "tech:onecli",
+        "role": "Secret manager for AI agents: a vault plus outbound proxy that injects service credentials into sandbox reques"
+      },
+      {
+        "id": "tech:paradedb",
+        "role": "Postgres search and analytics extension making BM25 text search, vector and hybrid search, filters, facets, an"
+      },
+      {
+        "id": "tech:posthog",
+        "role": "Open-source all-in-one product analytics, feature flags, A/B experimentation, session replay, and LLM observab"
+      },
+      {
+        "id": "tech:relvy",
+        "role": "AI debugging workspace for production incidents that connects to existing observability stacks to investigate "
+      },
+      {
+        "id": "tech:resend",
+        "role": "Developer-focused transactional and broadcast email delivery API with TypeScript/React Email templates, webhoo"
+      },
+      {
+        "id": "tech:routerplus",
+        "role": "LLM gateway giving one API key and prepaid balance access to many providers' models over OpenAI- and Anthropic"
+      },
+      {
+        "id": "tech:ryvn",
+        "role": "BYOC deployment platform letting software vendors deploy, update and observe their product inside customer AWS"
+      },
+      {
+        "id": "tech:supabase",
+        "role": "Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object"
+      },
+      {
+        "id": "tech:superglue",
+        "role": "Enterprise integration and migration agents that automate discovery, data assessment, mapping, migration loads"
+      },
+      {
+        "id": "tech:thunder-compute",
+        "role": "GPU cloud billed by the minute/second: persistent SSH GPU instances (A6000 to H100) and isolated sandboxes for"
+      },
+      {
+        "id": "tech:tracer",
+        "role": "YC-backed AI research lab releasing open-weight models and systems — PIIX-560m for masking personal data/secre"
+      },
+      {
+        "id": "tech:traceroot",
+        "role": "Open-source AI-agent debugging and observability platform that traces runs, detects production failures, clust"
+      },
+      {
+        "id": "tech:unsloth",
+        "role": "Python fine-tuning library with hand-written Triton GPU kernels that accelerates LoRA, QLoRA, and GRPO trainin"
+      }
+    ],
+    "resolved_members": [
+      {
+        "id": "tech:archil",
+        "role": "High-performance S3-compatible filesystem service connecting AI agents and sandboxes to persistent data, with ",
+        "name": "Archil",
+        "kind": "cloud_service",
+        "summary": "High-performance S3-compatible filesystem service connecting AI agents and sandboxes to persistent data, with serverless tool calls, bring-your-own-bucket storage, and sandbox compute.",
+        "path": "knowledge/resources/data-systems/nosql-databases/archil.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:assistant-ui",
+        "role": "Open-source React/TypeScript library for building production-grade AI chat interfaces, distributed as the npm ",
+        "name": "assistant-ui",
+        "kind": "library",
+        "summary": "Open-source React/TypeScript library for building production-grade AI chat interfaces, distributed as the npm package @assistant-ui/react under MIT.",
+        "path": "knowledge/resources/application-engineering/ui-styling/assistant-ui.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:blacksmith",
+        "role": "Hosted high-performance CI runners for GitHub Actions that run workflows on faster vendor machines billed per ",
+        "name": "Blacksmith",
+        "kind": "cloud_service",
+        "summary": "Hosted high-performance CI runners for GitHub Actions that run workflows on faster vendor machines billed per minute of use.",
+        "path": "knowledge/resources/infrastructure-ops/ci-cd/blacksmith.md",
+        "icon_url": "https://media.brand.dev/d016fb56-6d9c-4782-9b2e-6e2cd686dfbe.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:databuddy",
+        "role": "Hosted cookieless web/product analytics for startups: one script tracks visitors, sources, custom events, funn",
+        "name": "Databuddy",
+        "kind": "cloud_service",
+        "summary": "Hosted cookieless web/product analytics for startups: one script tracks visitors, sources, custom events, funnels, goals, retention, session replay, revenue, errors, and Web Vitals, with AI investigation and Slack change alerts.",
+        "path": "knowledge/resources/infrastructure-ops/observability-telemetry/databuddy.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:hatchet",
+        "role": "Durable task orchestration platform and MIT-licensed engine for background tasks, workflows, AI agents, retrie",
+        "name": "Hatchet",
+        "kind": "cloud_service",
+        "summary": "Durable task orchestration platform and MIT-licensed engine for background tasks, workflows, AI agents, retries, scheduling, and replayable execution history.",
+        "path": "knowledge/resources/data-systems/messaging-pipelines/hatchet.md",
+        "icon_url": "https://media.brand.dev/a7c18921-87ae-4aec-954c-a626cb279a65.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:interfaze",
+        "role": "Multimodal model API (Interfaze 1 and open-weight 1.1 Lite) for deterministic OCR, structured extraction, audi",
+        "name": "Interfaze",
+        "kind": "cloud_service",
+        "summary": "Multimodal model API (Interfaze 1 and open-weight 1.1 Lite) for deterministic OCR, structured extraction, audio, and document tasks with typed, verifiable output.",
+        "path": "knowledge/resources/ai-ml/model-providers/interfaze.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:obsessiondb",
+        "role": "Fully managed ClickHouse hosting on AWS, Google Cloud, and Azure in every public region, priced transparently ",
+        "name": "ObsessionDB",
+        "kind": "cloud_service",
+        "summary": "Fully managed ClickHouse hosting on AWS, Google Cloud, and Azure in every public region, priced transparently per compute unit and compressed storage with free ingress/egress.",
+        "path": "knowledge/resources/data-systems/nosql-databases/obsessiondb.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:onecli",
+        "role": "Secret manager for AI agents: a vault plus outbound proxy that injects service credentials into sandbox reques",
+        "name": "OneCLI",
+        "kind": "cloud_service",
+        "summary": "Secret manager for AI agents: a vault plus outbound proxy that injects service credentials into sandbox requests so no API key ever enters an agent sandbox.",
+        "path": "knowledge/resources/infrastructure-ops/secrets-config/onecli.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:paradedb",
+        "role": "Postgres search and analytics extension making BM25 text search, vector and hybrid search, filters, facets, an",
+        "name": "ParadeDB",
+        "kind": "database_engine",
+        "summary": "Postgres search and analytics extension making BM25 text search, vector and hybrid search, filters, facets, and joins fast inside the same database.",
+        "path": "knowledge/resources/data-systems/search-engines/paradedb.md",
+        "icon_url": "https://media.brand.dev/0572c453-beba-4867-b1a1-c223c7227809.svg",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:posthog",
+        "role": "Open-source all-in-one product analytics, feature flags, A/B experimentation, session replay, and LLM observab",
+        "name": "PostHog",
+        "kind": "cloud_service",
+        "summary": "Open-source all-in-one product analytics, feature flags, A/B experimentation, session replay, and LLM observability suite backed by ClickHouse.",
+        "path": "knowledge/resources/infrastructure-ops/observability-telemetry/posthog.md",
+        "icon_url": "https://media.brand.dev/a753d3a6-3f25-4b41-a199-7a433c37e938.svg",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:relvy",
+        "role": "AI debugging workspace for production incidents that connects to existing observability stacks to investigate ",
+        "name": "Relvy",
+        "kind": "cloud_service",
+        "summary": "AI debugging workspace for production incidents that connects to existing observability stacks to investigate alerts and logs, find root causes from metrics and recent code changes, and answer follow-up questions in Slack.",
+        "path": "knowledge/resources/infrastructure-ops/observability-telemetry/relvy.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:resend",
+        "role": "Developer-focused transactional and broadcast email delivery API with TypeScript/React Email templates, webhoo",
+        "name": "Resend",
+        "kind": "cloud_service",
+        "summary": "Developer-focused transactional and broadcast email delivery API with TypeScript/React Email templates, webhooks, and domain DKIM/SPF verification.",
+        "path": "knowledge/resources/application-engineering/api-protocols/resend.md",
+        "icon_url": "https://media.brand.dev/000a34d4-2bb5-4ee0-944f-66a4ecef05b1.png",
+        "icon_mode": "dark"
+      },
+      {
+        "id": "tech:routerplus",
+        "role": "LLM gateway giving one API key and prepaid balance access to many providers' models over OpenAI- and Anthropic",
+        "name": "RouterPlus",
+        "kind": "cloud_service",
+        "summary": "LLM gateway giving one API key and prepaid balance access to many providers' models over OpenAI- and Anthropic-compatible APIs at listed per-token prices with no markup.",
+        "path": "knowledge/resources/ai-ml/model-providers/routerplus.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:ryvn",
+        "role": "BYOC deployment platform letting software vendors deploy, update and observe their product inside customer AWS",
+        "name": "Ryvn",
+        "kind": "cloud_service",
+        "summary": "BYOC deployment platform letting software vendors deploy, update and observe their product inside customer AWS, GCP, Azure or on-prem environments from one control plane, without relying on customer DevOps.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/ryvn.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:supabase",
+        "role": "Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object",
+        "name": "Supabase",
+        "kind": "cloud_service",
+        "summary": "Open-source Backend-as-a-Service built on PostgreSQL providing managed database, GoTrue authentication, object storage, realtime, and Deno edge functions.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/supabase.md",
+        "icon_url": "https://media.brand.dev/bb15d3f7-a402-476e-ac4e-bbf0b51f5729.png",
+        "icon_mode": "opaque"
+      },
+      {
+        "id": "tech:superglue",
+        "role": "Enterprise integration and migration agents that automate discovery, data assessment, mapping, migration loads",
+        "name": "superglue",
+        "kind": "cloud_service",
+        "summary": "Enterprise integration and migration agents that automate discovery, data assessment, mapping, migration loads, configuration, and cutover for ERP/business systems such as NetSuite, Sage Intacct, and SAP.",
+        "path": "knowledge/resources/data-systems/data-integration/superglue.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:thunder-compute",
+        "role": "GPU cloud billed by the minute/second: persistent SSH GPU instances (A6000 to H100) and isolated sandboxes for",
+        "name": "Thunder Compute",
+        "kind": "cloud_service",
+        "summary": "GPU cloud billed by the minute/second: persistent SSH GPU instances (A6000 to H100) and isolated sandboxes for agents/short jobs, with snapshots and no egress fees.",
+        "path": "knowledge/resources/infrastructure-ops/cloud-hosting/thunder-compute.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:tracer",
+        "role": "YC-backed AI research lab releasing open-weight models and systems — PIIX-560m for masking personal data/secre",
+        "name": "Tracer",
+        "kind": "cloud_service",
+        "summary": "YC-backed AI research lab releasing open-weight models and systems — PIIX-560m for masking personal data/secrets, TRACER OSS surrogate routing, and Echo model composition.",
+        "path": "knowledge/resources/ai-ml/model-providers/tracer.md",
+        "icon_url": null,
+        "icon_mode": null
+      },
+      {
+        "id": "tech:traceroot",
+        "role": "Open-source AI-agent debugging and observability platform that traces runs, detects production failures, clust",
+        "name": "traceroot",
+        "kind": "cloud_service",
+        "summary": "Open-source AI-agent debugging and observability platform that traces runs, detects production failures, clusters signals, and verifies fixes with evals.",
+        "path": "knowledge/resources/infrastructure-ops/observability-telemetry/traceroot.md",
+        "icon_url": "https://media.brand.dev/a71d0793-1de2-4ad3-b6b4-794dfdd61ac5.png",
+        "icon_mode": "light"
+      },
+      {
+        "id": "tech:unsloth",
+        "role": "Python fine-tuning library with hand-written Triton GPU kernels that accelerates LoRA, QLoRA, and GRPO trainin",
+        "name": "Unsloth",
+        "kind": "library",
+        "summary": "Python fine-tuning library with hand-written Triton GPU kernels that accelerates LoRA, QLoRA, and GRPO training while cutting VRAM usage on open-weight LLMs.",
+        "path": "knowledge/resources/ai-ml/fine-tuning-training/unsloth.md",
+        "icon_url": "https://media.brand.dev/1bae2ce6-d529-4311-bdb1-5ae7b3c1ea0a.png",
         "icon_mode": "dark"
       }
     ]

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jinja2"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Jinja2"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists jinja2 version 3.1.6 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/jinja2/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.6", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: ~702M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:flask documented: Flask documentation states Flask leverages Jinja as its template engine and that Jinja must be installed to run Flask itself.", "source_url": "https://flask.palletsprojects.com/en/stable/templating/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms jinja2 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jinja2/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "jinja2"
+  install_command: "pip install jinja2"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # Jinja2

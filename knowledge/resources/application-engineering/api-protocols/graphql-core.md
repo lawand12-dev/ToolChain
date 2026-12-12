@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:graphql-core"
-record_revision: 1
+record_revision: 3
 kind: "library"
 name: "graphql-core"
 aliases: []
@@ -37,13 +37,20 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:strawberry-graphql", relation: "alternative_to", status: "conditional", conditions: "GraphQL-core is a Python port of the JavaScript GraphQL.js reference implementation, while Strawberry GraphQL defines schemas with Python type hints.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists graphql-core version 3.3.2 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/graphql-core/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 83,853,434 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/graphql-core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms graphql-core module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/graphql-core/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "graphql-core"
+  install_command: "pip install graphql-core"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # graphql-core

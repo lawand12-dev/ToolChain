@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aflplusplus"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "AFL++"
 aliases: ["aflplusplus", "american-fuzzy-lop-plusplus"]
@@ -62,6 +62,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "AFL++ instrumented builds use afl-clang-fast (LLVM mode) or afl-gcc-fast compiler wrappers."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:libfuzzer"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are coverage-guided fuzzing engines; AFL++ forks AFL with additional instrumentation and mutations while libFuzzer links an in-process fuzz target."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:oss-fuzz"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OSS-Fuzz continuous fuzzing supports AFL-family coverage-guided engines such as AFL++ for open-source projects."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

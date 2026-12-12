@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:honeycomb"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Honeycomb"
 aliases: []
@@ -26,9 +26,19 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "usage_based"
-  summary: "Proprietary SaaS billed by event/telemetry volume and plan features; current prices/allowances belong on official Honeycomb pricing docs and are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Usage-based observability by event volume; Free/Pro/Enterprise plan pricing verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-003"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0; up to 20M events and 100M metrics data points per month."
+    - name: "Pro"
+      price_usd_month: 150
+      summary: "Starting at $150/month ($150 per 50M events; up to 750M events/month)."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom plans; talk to sales."
 platforms: ["browser", "cloud", "linux", "macos", "windows"]
 software_status:
   state: "active"
@@ -87,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official Honeycomb pricing page lists Free, Pro and Enterprise plans with event-volume allowances and a Pro starting price (accessed 2026-12-12)."
+    source_url: "https://www.honeycomb.io/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
 unknowns:
   - "Exact current event pricing, free-tier allowances, retention, and regions are not pinned here; check official Honeycomb pricing/docs before budgeting or sending sensitive telemetry."
 spec:

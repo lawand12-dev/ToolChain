@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:body-parser"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "body-parser"
 aliases: []
@@ -46,8 +46,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 227,550,274 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/body-parser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Body-parser is Node.js body parsing middleware that parses incoming request bodies before handlers.", "source_url": "https://github.com/expressjs/body-parser", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:express documented: Body-parser is listed on expressjs.com as Express middleware parsing incoming request bodies in a middleware before handlers.", "source_url": "https://github.com/expressjs/expressjs.com/blob/main/src/content/pages/en/resources/middleware/body-parser.mdx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"npm registry confirms body-parser module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/body-parser","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "body-parser"
+  install_command: "npm install body-parser"
+  module_formats: ["cjs"]
 ---
 
 # body-parser

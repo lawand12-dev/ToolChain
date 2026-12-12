@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ta-lib"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "TA-Lib"
 aliases: []
@@ -50,9 +50,15 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 746,337 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/ta-lib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/TA-Lib/ta-lib/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section: BSD 3-Clause, free for open-source and commercial use; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/TA-Lib/ta-lib", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms TA-Lib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/TA-Lib/json","source_tier":"tier2_registry_advisory","version_scope":"0.8.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "TA-Lib"
+  install_command: "pip install TA-Lib"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # TA-Lib

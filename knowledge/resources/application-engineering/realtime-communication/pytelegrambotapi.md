@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pytelegrambotapi"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "pyTelegramBotAPI"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pyTelegramBotAPI version 4.38.0 under license GNU General Public License v2 (GPLv2) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyTelegramBotAPI/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.38.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 774,370 PyPI downloads last month (pypistats.org); bot-framework territory surfaced via Context.dev web-search (python-telegram-bot PyPI/docs).", "source_url": "https://pypistats.org/packages/pytelegrambotapi", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms pyTelegramBotAPI module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyTelegramBotAPI/json","source_tier":"tier2_registry_advisory","version_scope":"4.38.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "pyTelegramBotAPI"
+  install_command: "pip install pyTelegramBotAPI"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # pyTelegramBotAPI

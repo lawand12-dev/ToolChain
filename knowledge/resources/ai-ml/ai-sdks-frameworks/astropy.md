@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:astropy"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "astropy"
 aliases: []
@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists astropy version 8.0.3 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/astropy/json", "source_tier": "tier2_registry_advisory", "version_scope": "8.0.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 4,673,013 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/astropy", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/astropy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms astropy module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/astropy/json","source_tier":"tier2_registry_advisory","version_scope":"8.0.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "astropy"
+  install_command: "pip install astropy"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # astropy

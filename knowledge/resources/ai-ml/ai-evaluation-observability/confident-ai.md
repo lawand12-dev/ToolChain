@@ -1,14 +1,14 @@
 ---
 schema_version: "2.0.0"
 id: "tech:confident-ai"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Confident AI"
 aliases: []
 summary: "Confident AI hosted platform for LLM evaluation, observability, and guardrailing built around the open-source DeepEval framework."
 primary_category: "ai-ml"
 subcategory: "ai-evaluation-observability"
-tags: ["managed-saas", "evaluation", "observability", "llm", "testing"]
+tags: ["managed-saas", "evaluation", "observability", "llm", "testing", "y-combinator"]
 maintainer:
   name: "Confident AI"
   type: "company"
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted companion to the open-source DeepEval library for evaluation datasets, runs, and production guardrails."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -65,6 +65,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Confident AI presents its hosted LLM evaluation and guardrailing platform on its official site.", "source_url": "https://www.confident-ai.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "DeepEval documentation describes the Confident AI platform integration for evaluation results.", "source_url": "https://deepeval.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official Y Combinator directory page lists this company in the Winter 2025 batch (Active).", "source_url": "https://www.ycombinator.com/companies/confident-ai", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Plan tiers, seat pricing, retention, and guardrail limits were not pinned in this record; verify on the pricing page at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

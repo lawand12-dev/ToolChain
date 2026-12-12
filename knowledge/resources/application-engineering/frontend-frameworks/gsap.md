@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gsap"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "GSAP"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists gsap version 3.15.1 under license Standard 'no charge' license: https://gsap.com/standard-license. (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/gsap", "source_tier": "tier2_registry_advisory", "version_scope": "3.15.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 9,131,449 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/gsap", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:react documented: GSAP's React guide provides the useGSAP hook from @gsap/react for cleanup of GSAP animations in React components.", "source_url": "https://gsap.com/resources/React/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms gsap module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/gsap","source_tier":"tier2_registry_advisory","version_scope":"3.15.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "gsap"
+  install_command: "npm install gsap"
+  module_formats: ["esm", "cjs"]
 ---
 
 # GSAP

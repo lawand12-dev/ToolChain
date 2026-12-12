@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bat"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "bat"
 aliases: ["bat cat"]
@@ -50,7 +50,8 @@ fit:
     - {statement: "You need to print raw binaries; bat deliberately refuses or decorates binary output.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Readable, highlighted file inspection with Git context, traded against paging behaviour that scripts must disable explicitly.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - {target_id: "tech:delta", relation: "alternative_to", status: "conditional", conditions: "Bat displays terminal file contents with syntax highlighting and paging as a cat replacement, while git-delta is a syntax-highlighting pager for Git diffs.", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "pager_subprocess"]

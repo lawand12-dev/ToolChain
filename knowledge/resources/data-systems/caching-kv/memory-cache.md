@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:memory-cache"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Memory Cache"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists memory-cache version 0.2.0 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/memory-cache", "source_tier": "tier2_registry_advisory", "version_scope": "0.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 754,798 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/memory-cache", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms memory-cache module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/memory-cache","source_tier":"tier2_registry_advisory","version_scope":"0.2.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "memory-cache"
+  install_command: "npm install memory-cache"
+  module_formats: ["cjs"]
 ---
 
 # Memory Cache

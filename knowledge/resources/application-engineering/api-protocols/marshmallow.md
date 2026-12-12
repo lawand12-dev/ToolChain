@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:marshmallow"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Marshmallow"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists marshmallow version 4.4.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/marshmallow/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.4.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 93,284,881 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/marshmallow", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:pydantic documented: Marshmallow validates, deserializes, and serializes Python objects to primitives for formats such as JSON, overlapping Pydantic's data-validation role with schema classes instead of typed models.", "source_url": "https://marshmallow.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms marshmallow module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/marshmallow/json","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "marshmallow"
+  install_command: "pip install marshmallow"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # Marshmallow

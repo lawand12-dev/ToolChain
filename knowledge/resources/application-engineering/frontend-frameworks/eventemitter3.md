@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eventemitter3"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "eventemitter3"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists eventemitter3 version 5.0.4 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/eventemitter3", "source_tier": "tier2_registry_advisory", "version_scope": "5.0.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 215,470,014 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/eventemitter3", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: EventEmitter3 is a high-performance EventEmitter available for Node.js and browsers.", "source_url": "https://github.com/primus/eventemitter3", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms eventemitter3 module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/eventemitter3","source_tier":"tier2_registry_advisory","version_scope":"5.0.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "eventemitter3"
+  install_command: "npm install eventemitter3"
+  module_formats: ["esm", "cjs"]
 ---
 
 # eventemitter3

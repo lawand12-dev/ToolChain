@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:orca-security"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Orca Security"
 aliases: ["orca-security-cnapp"]
@@ -46,6 +46,7 @@ fit:
 relationships:
   - {target_id: "tech:prowler", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare Orca Security's commercial agentless CNAPP with open-source Prowler posture checks when self-hosting and no SaaS are preferred.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:aws", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Orca connects to AWS accounts among its supported clouds for agentless workload and posture scanning.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:wiz", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare Orca Security's agentless multi-cloud CNAPP with Wiz's agentless CNAPP risk-graph scanning.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null

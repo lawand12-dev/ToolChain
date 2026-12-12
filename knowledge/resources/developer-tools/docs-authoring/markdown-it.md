@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:markdown-it"
-record_revision: 1
+record_revision: 3
 kind: "library"
 name: "markdown-it"
 aliases: []
@@ -37,13 +37,20 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:marked", relation: "alternative_to", status: "conditional", conditions: "Markdown-it is a modern pluggable Markdown parser, while Marked is a fast low-level Markdown compiler that converts Markdown to HTML.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists markdown-it version 15.0.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/markdown-it", "source_tier": "tier2_registry_advisory", "version_scope": "15.0.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 43,854,437 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/markdown-it", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms markdown-it module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/markdown-it","source_tier":"tier2_registry_advisory","version_scope":"15.0.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "markdown-it"
+  install_command: "npm install markdown-it"
+  module_formats: ["esm", "cjs"]
 ---
 
 # markdown-it

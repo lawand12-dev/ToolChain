@@ -106,7 +106,7 @@ writeRoute(
   "index.html",
   renderPage({
     title: "ToolChain - Engineering Intelligence Infrastructure",
-    description: `Evidence-first engineering catalog of ${records.length} verified tools, frameworks, databases, AI models, and ${playbooks.length} problem playbooks across 60 subcategories. Accessible via Web, CLI, SQLite, and MCP.`,
+    description: `Evidence-first engineering catalog of ${records.length} verified tools, frameworks, databases, AI models, and ${playbooks.length} problem playbooks across 85 subcategories. Accessible via Web, CLI, SQLite, and MCP.`,
     canonicalPath: "/",
     jsonLd: {
       "@context": "https://schema.org",
@@ -209,7 +209,7 @@ writeRoute(
     canonicalPath: "/docs",
     jsonLd: null,
     bodyHtml:
-      "<h1>ToolChain Docs, CLI & MCP API</h1><p>Remote read-only MCP endpoint: https://toolchain.run/api/mcp with 18 tools including get_playbook, prepare_project_blueprint, resolve_entity, audit_project_manifest, and check_dependencies.</p>",
+      "<h1>ToolChain Docs, CLI & MCP API</h1><p>Remote read-only MCP endpoint: https://toolchain.run/api/mcp with 24 tools including get_playbook, prepare_project_blueprint, resolve_entity, audit_project_manifest, and check_dependencies.</p>",
   }),
 );
 sitemapUrls.push({ loc: `${SITE}/docs`, lastmod: today, priority: "0.8" });

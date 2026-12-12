@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:netlify"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Netlify"
 aliases: []
@@ -28,9 +28,22 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "usage_based"
-  summary: "Proprietary hosted platform with free and metered tiers; current plan prices belong on official pricing docs and are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Credit-based plans with free and metered usage; Free/Personal/Pro/Enterprise plan prices verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-004"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0 forever; 300-credit limit."
+    - name: "Personal"
+      price_usd_month: 9
+      summary: "$9/month; 1,000 credits."
+    - name: "Pro"
+      price_usd_month: 20
+      summary: "$20/month with unlimited members; 3,000 credits."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom pricing; contact sales."
 platforms: ["linux", "macos", "windows", "browser", "cloud", "edge"]
 languages: ["JavaScript"]
 software_status:
@@ -89,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: "ev-004"
+    claim: "Official Netlify pricing page lists Free, Personal, Pro and Enterprise plans with monthly prices and usage credits (accessed 2026-12-12)."
+    source_url: "https://www.netlify.com/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
 unknowns:
   - "Exact current pricing, build-minute allowances, and function limits change by plan; check official Netlify pricing docs before budgeting."
 spec:

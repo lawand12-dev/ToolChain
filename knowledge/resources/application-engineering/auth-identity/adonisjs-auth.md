@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:adonisjs-auth"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@adonisjs/auth"
 aliases: []
@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 207,325 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@adonisjs%2Fauth", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (10) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40adonisjs%2Fauth", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "requires tie to tech:adonisjs documented: The repository describes this package as the Official Authentication package for AdonisJS, so it is configured inside an AdonisJS application.", "source_url": "https://github.com/adonisjs/auth", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"npm registry confirms @adonisjs/auth module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40adonisjs%2Fauth","source_tier":"tier2_registry_advisory","version_scope":"10.1.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@adonisjs/auth"
+  install_command: "npm install @adonisjs/auth"
+  module_formats: ["esm"]
 ---
 
 # @adonisjs/auth

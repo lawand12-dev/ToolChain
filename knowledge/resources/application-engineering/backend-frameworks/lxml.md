@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lxml"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "lxml"
 aliases: []
@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: ~438M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:beautifulsoup4 documented: lxml documentation includes a BeautifulSoup parser section integrating lxml with Beautiful Soup parsing.", "source_url": "https://lxml.de/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/lxml/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms lxml module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lxml/json","source_tier":"tier2_registry_advisory","version_scope":"6.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "lxml"
+  install_command: "pip install lxml"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # lxml

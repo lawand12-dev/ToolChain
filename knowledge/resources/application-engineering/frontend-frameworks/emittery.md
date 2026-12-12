@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:emittery"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "emittery"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists emittery version 2.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/emittery", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 64,586,305 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/emittery", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms emittery module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/emittery","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "emittery"
+  install_command: "npm install emittery"
+  module_formats: ["esm"]
 ---
 
 # emittery

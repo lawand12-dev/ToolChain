@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cbor2"
-record_revision: 1
+record_revision: 3
 kind: "library"
 name: "cbor2"
 aliases: []
@@ -37,13 +37,20 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:msgpack", relation: "alternative_to", status: "conditional", conditions: "cbor2 is a CBOR serializer and deserializer with extensive tag support, while msgpack is a MessagePack serializer.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists cbor2 version 6.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cbor2/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.3.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 75,191,191 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/cbor2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms cbor2 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cbor2/json","source_tier":"tier2_registry_advisory","version_scope":"6.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "cbor2"
+  install_command: "pip install cbor2"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # cbor2

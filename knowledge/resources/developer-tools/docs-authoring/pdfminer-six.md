@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pdfminer-six"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "pdfminer.six"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pdfminer-six version 20260107 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pdfminer-six/json", "source_tier": "tier2_registry_advisory", "version_scope": "20260107", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 84,113,814 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pdfminer-six", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms pdfminer-six module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pdfminer-six/json","source_tier":"tier2_registry_advisory","version_scope":"20260107","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "pdfminer-six"
+  install_command: "pip install pdfminer-six"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # pdfminer.six

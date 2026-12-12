@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:backoff"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "backoff"
 aliases: []
@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists backoff version 2.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/backoff/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 143,287,052 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/backoff", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/backoff/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms backoff module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/backoff/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "backoff"
+  install_command: "pip install backoff"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # backoff

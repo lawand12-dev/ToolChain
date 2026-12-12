@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:google-cloud-vertexai"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@google-cloud/vertexai"
 aliases: []
@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @google-cloud/vertexai version 1.12.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@google-cloud%2fvertexai", "source_tier": "tier2_registry_advisory", "version_scope": "1.12.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,495,636 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@google-cloud%2Fvertexai", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:vertex-ai documented: This official Vertex AI Node.js client calls Gemini platform models, with the repository now presenting the Gemini platform SDK formerly known as Vertex AI.", "source_url": "https://github.com/googleapis/nodejs-vertexai", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @google-cloud/vertexai module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40google-cloud%2Fvertexai","source_tier":"tier2_registry_advisory","version_scope":"1.12.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@google-cloud/vertexai"
+  install_command: "npm install @google-cloud/vertexai"
+  module_formats: ["cjs"]
 ---
 
 # @google-cloud/vertexai

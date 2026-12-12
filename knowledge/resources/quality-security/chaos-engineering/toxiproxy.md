@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:toxiproxy"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Toxiproxy"
 aliases: ["shopify-toxiproxy"]
@@ -69,6 +69,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Toxiproxy server/client libraries are implemented in Go (with ports in other languages)."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:gremlin"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compare Toxiproxy's local proxy latency/jitter/timeout toxins with Gremlin's managed multi-environment fault injection."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

@@ -93,9 +93,23 @@ export function synonymsFor(token: string): string[] {
   return SYNONYMS[token] ?? [];
 }
 
+const SINGLE_CHAR_TOKEN_PATTERNS = new Map<string, RegExp>();
+const MAX_SINGLE_CHAR_TOKEN_PATTERNS = 512;
+
+function singleCharTokenPattern(token: string): RegExp {
+  const cached = SINGLE_CHAR_TOKEN_PATTERNS.get(token);
+  if (cached) return cached;
+  if (SINGLE_CHAR_TOKEN_PATTERNS.size >= MAX_SINGLE_CHAR_TOKEN_PATTERNS) {
+    SINGLE_CHAR_TOKEN_PATTERNS.clear();
+  }
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`);
+  SINGLE_CHAR_TOKEN_PATTERNS.set(token, pattern);
+  return pattern;
+}
+
 /** True when a lowercased haystack contains a token as a standalone word. */
 export function containsQueryTerm(haystack: string, token: string): boolean {
   if (token.length !== 1) return haystack.includes(token);
-  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`).test(haystack);
+  return singleCharTokenPattern(token).test(haystack);
 }

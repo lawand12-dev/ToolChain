@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:matplotlib"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "matplotlib"
 aliases: []
@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "PSF-2.0"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -51,9 +51,16 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 213,110,497 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/matplotlib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:numpy documented: Matplotlib's pyplot tutorial states that generally you will use numpy arrays and all sequences are converted to numpy arrays internally.", "source_url": "https://matplotlib.org/stable/tutorials/pyplot.html", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: LICENSE agreement for matplotlib 1.3.0+ grants a nonexclusive, royalty-free, worldwide license, per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/matplotlib/matplotlib/main/LICENSE/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms matplotlib license PSF-2.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/matplotlib/json","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id":"ev-006","claim":"PyPI registry confirms matplotlib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/matplotlib/json","source_tier":"tier2_registry_advisory","version_scope":"3.11.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "matplotlib"
+  install_command: "pip install matplotlib"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # matplotlib

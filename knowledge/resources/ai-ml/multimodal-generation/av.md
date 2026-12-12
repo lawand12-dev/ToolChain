@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:av"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "av"
 aliases: []
@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists av version 19.1.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/av/json", "source_tier": "tier2_registry_advisory", "version_scope": "19.1.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 61,061,558 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/av", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (19) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/av/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms av module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/av/json","source_tier":"tier2_registry_advisory","version_scope":"19.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "av"
+  install_command: "pip install av"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # av

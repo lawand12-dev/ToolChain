@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:duckdb-node-api"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@duckdb/node-api"
 aliases: []
@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @duckdb/node-api version 2.0.1-r.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@duckdb%2fnode-api", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.1-r.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 4,877,736 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@duckdb%2Fnode-api", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:duckdb documented: The repository describes Node bindings to the DuckDB C API plus a friendly API for using DuckDB in Node applications, published as @duckdb/node-api.", "source_url": "https://github.com/duckdb/duckdb-node-neo", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @duckdb/node-api module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40duckdb%2Fnode-api","source_tier":"tier2_registry_advisory","version_scope":"2.0.1-r.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@duckdb/node-api"
+  install_command: "npm install @duckdb/node-api"
+  module_formats: ["cjs"]
 ---
 
 # @duckdb/node-api

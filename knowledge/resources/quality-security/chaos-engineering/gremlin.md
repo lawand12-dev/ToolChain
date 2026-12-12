@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gremlin"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Gremlin"
 aliases: ["gremlin-chaos", "gremlin-platform"]
@@ -69,6 +69,13 @@ relationships:
     conditions: "Compare Gremlin SaaS experiments/scoring with self-hosted LitmusChaos on Kubernetes."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:steadybit"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compare Gremlin's managed chaos platform with Steadybit's agent-based SaaS experiments and scoring."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null

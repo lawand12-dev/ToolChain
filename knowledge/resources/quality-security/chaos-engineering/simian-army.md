@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:simian-army"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Simian Army"
 aliases: ["netflix-simian-army"]
@@ -52,6 +52,7 @@ fit:
 relationships:
   - {target_id: "tech:chaos-monkey", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Chaos Monkey is a member of the Simian Army suite; compare the standalone Chaos Monkey record with the full Simian Army toolset.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:aws", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Simian Army monkeys act on AWS instances and services through cloud APIs in the account they are configured for.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:gremlin", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare the Simian Army AWS resilience-tool suite with Gremlin's managed multi-environment chaos platform.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null

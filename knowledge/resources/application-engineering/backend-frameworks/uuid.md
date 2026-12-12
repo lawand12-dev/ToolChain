@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:uuid"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "uuid"
 aliases: []
@@ -46,8 +46,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 403,949,934 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/uuid", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (14) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/uuid", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "alternative_to tie to tech:nanoid documented: UUID generates RFC-compliant identifiers across RFC9562 versions, while nanoid generates tiny secure URL-friendly unique string identifiers.", "source_url": "https://github.com/uuidjs/uuid", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"npm registry confirms uuid module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/uuid","source_tier":"tier2_registry_advisory","version_scope":"14.0.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "uuid"
+  install_command: "npm install uuid"
+  module_formats: ["esm"]
 ---
 
 # uuid

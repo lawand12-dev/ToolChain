@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dj-database-url"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "dj-database-url"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists dj-database-url version 3.1.2 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dj-database-url/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 9,708,502 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/dj-database-url", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms dj-database-url module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dj-database-url/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "dj-database-url"
+  install_command: "pip install dj-database-url"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # dj-database-url

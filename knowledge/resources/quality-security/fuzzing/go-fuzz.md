@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:go-fuzz"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "go-fuzz"
 aliases: ["dvyukov-go-fuzz"]
@@ -64,6 +64,13 @@ relationships:
     conditions: "go-fuzz targets are Go packages instrumented and run with the Go toolchain."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:libfuzzer"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are coverage-guided fuzzing engines; go-fuzz mutates inputs against Go packages while libFuzzer links in-process targets in native code."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"

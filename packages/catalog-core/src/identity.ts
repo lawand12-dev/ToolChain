@@ -70,20 +70,92 @@ function toCandidate(r: CatalogRecord, match_reason: string): EntityResolutionCa
   };
 }
 
-function matchExternalId(r: CatalogRecord, q: string): string | null {
+type ExternalHit = { r: CatalogRecord; reason: string };
+
+type RecordsIndex = {
+  byId: Map<string, CatalogRecord>;
+  byExternalId: Map<string, ExternalHit[]>;
+  byDomain: Map<string, CatalogRecord[]>;
+  byExactName: Map<string, CatalogRecord[]>;
+  partialKeys: { name: string; id: string; aliases: string[] }[];
+};
+
+// Lookup structures for a records array, built once and reused across
+// resolveEntity calls. Records arrays are treated as immutable.
+const recordsIndexCache = new WeakMap<CatalogRecord[], RecordsIndex>();
+
+function pushToListMap<K, V>(map: Map<K, V[]>, key: K, value: V): void {
+  const list = map.get(key);
+  if (list) list.push(value);
+  else map.set(key, [value]);
+}
+
+/** [normalized key, reason] per external id, in matchExternalId precedence order. */
+function externalIdEntries(r: CatalogRecord): [string, string][] {
   const ext = r.external_ids;
-  if (!ext) return null;
-  if (ext.purl && norm(ext.purl) === q) return `Matched PURL ${ext.purl}`;
-  if (ext.github_repo && norm(ext.github_repo) === q) {
-    return `Matched GitHub repo ${ext.github_repo}`;
+  if (!ext) return [];
+  const entries: [string, string][] = [];
+  if (ext.purl) entries.push([norm(ext.purl), `Matched PURL ${ext.purl}`]);
+  if (ext.github_repo)
+    entries.push([norm(ext.github_repo), `Matched GitHub repo ${ext.github_repo}`]);
+  if (ext.mcp_registry_name) {
+    entries.push([
+      norm(ext.mcp_registry_name),
+      `Matched MCP registry name ${ext.mcp_registry_name}`,
+    ]);
   }
-  if (ext.mcp_registry_name && norm(ext.mcp_registry_name) === q) {
-    return `Matched MCP registry name ${ext.mcp_registry_name}`;
+  if (ext.wikidata_qid) {
+    entries.push([norm(ext.wikidata_qid), `Matched Wikidata QID ${ext.wikidata_qid}`]);
   }
-  if (ext.wikidata_qid && norm(ext.wikidata_qid) === q) {
-    return `Matched Wikidata QID ${ext.wikidata_qid}`;
+  return entries;
+}
+
+function recordsIndex(records: CatalogRecord[]): RecordsIndex {
+  const cached = recordsIndexCache.get(records);
+  if (cached) return cached;
+
+  // Map constructor semantics preserved: a later record with the same
+  // normalized id overwrites an earlier one.
+  const byId = new Map(records.map((r) => [norm(r.id), r]));
+  const byExternalId = new Map<string, ExternalHit[]>();
+  const byDomain = new Map<string, CatalogRecord[]>();
+  const byExactName = new Map<string, CatalogRecord[]>();
+  const partialKeys: RecordsIndex["partialKeys"] = [];
+
+  for (const r of records) {
+    // First external-id field (precedence order) wins per key per record,
+    // matching the old per-query matchExternalId scan.
+    const seenExternal = new Set<string>();
+    for (const [key, reason] of externalIdEntries(r)) {
+      if (seenExternal.has(key)) continue;
+      seenExternal.add(key);
+      pushToListMap(byExternalId, key, { r, reason });
+    }
+
+    const primaryHost = extractHostDomain(r.links.official_site);
+    if (primaryHost) pushToListMap(byDomain, primaryHost, r);
+    const docsHost = extractHostDomain(r.links.documentation);
+    if (docsHost && docsHost !== "github.com" && docsHost !== primaryHost) {
+      pushToListMap(byDomain, docsHost, r);
+    }
+
+    const exactKeys = new Set([
+      norm(r.name),
+      norm(r.id.split(":")[1] ?? ""),
+      ...(r.aliases ?? []).map(norm),
+    ]);
+    for (const key of exactKeys) pushToListMap(byExactName, key, r);
+
+    partialKeys.push({
+      name: norm(r.name),
+      id: norm(r.id),
+      aliases: (r.aliases ?? []).map(norm),
+    });
   }
-  return null;
+
+  const index: RecordsIndex = { byId, byExternalId, byDomain, byExactName, partialKeys };
+  recordsIndexCache.set(records, index);
+  return index;
 }
 
 /** Resolve any identifier, domain, name, or alias to a canonical resource or explicit ambiguity. */
@@ -97,7 +169,8 @@ export function resolveEntity(
     return { status: "not_found", query: rawQuery, reason: "Empty query.", suggestions: [] };
   }
 
-  const byId = new Map(records.map((r) => [norm(r.id), r]));
+  const index = recordsIndex(records);
+  const byId = index.byId;
   const direct = byId.get(q);
   if (direct) {
     return {
@@ -127,9 +200,7 @@ export function resolveEntity(
     }
   }
 
-  const extHits = records
-    .map((r) => ({ r, reason: matchExternalId(r, q) }))
-    .filter((x): x is { r: CatalogRecord; reason: string } => Boolean(x.reason));
+  const extHits = index.byExternalId.get(q) ?? [];
   if (extHits.length === 1 && extHits[0]) {
     return {
       status: "resolved",
@@ -161,12 +232,7 @@ export function resolveEntity(
     domainQuery = slashIndex >= 0 ? candidate.slice(0, slashIndex) : candidate;
   }
   if (domainQuery) {
-    const domainHits = records.filter((r) => {
-      const primaryHost = extractHostDomain(r.links.official_site);
-      if (primaryHost === domainQuery) return true;
-      const docsHost = extractHostDomain(r.links.documentation);
-      return Boolean(docsHost && docsHost !== "github.com" && docsHost === domainQuery);
-    });
+    const domainHits = index.byDomain.get(domainQuery) ?? [];
     if (domainHits.length === 1 && domainHits[0]) {
       return {
         status: "resolved",
@@ -189,12 +255,7 @@ export function resolveEntity(
     }
   }
 
-  const exactNameHits = records.filter(
-    (r) =>
-      norm(r.name) === q ||
-      norm(r.id.split(":")[1] ?? "") === q ||
-      (r.aliases ?? []).some((a) => norm(a) === q),
-  );
+  const exactNameHits = index.byExactName.get(q) ?? [];
   if (exactNameHits.length === 1 && exactNameHits[0]) {
     return {
       status: "resolved",
@@ -216,14 +277,15 @@ export function resolveEntity(
     };
   }
 
-  const partial = records
-    .filter(
-      (r) =>
-        norm(r.name).includes(q) ||
-        norm(r.id).includes(q) ||
-        (r.aliases ?? []).some((a) => norm(a).includes(q)),
-    )
-    .slice(0, 6);
+  const partial: CatalogRecord[] = [];
+  for (let i = 0; i < records.length && partial.length < 6; i += 1) {
+    const keys = index.partialKeys[i];
+    const r = records[i];
+    if (!keys || !r) continue;
+    if (keys.name.includes(q) || keys.id.includes(q) || keys.aliases.some((a) => a.includes(q))) {
+      partial.push(r);
+    }
+  }
   if (partial.length > 1) {
     return {
       status: "ambiguous",

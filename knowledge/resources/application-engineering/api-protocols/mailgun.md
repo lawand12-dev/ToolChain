@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mailgun"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Mailgun"
 aliases:
@@ -19,9 +19,22 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "freemium"
-  summary: "Hosted email API with documented entry/free allowances and volume plans; verify current per-plan limits on the official pricing page."
-  status: "unknown"
+  summary: "Freemium email API with volume-based plans; Free/Basic/Foundation/Scale monthly prices verified on the official pricing page."
+  status: "verified"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0/month; 3,000 emails/month included."
+    - name: "Basic"
+      price_usd_month: 15
+      summary: "Starting at $15/month; 10,000 emails/month included."
+    - name: "Foundation"
+      price_usd_month: 35
+      summary: "$35/month; 50,000 emails/month included."
+    - name: "Scale"
+      price_usd_month: 90
+      summary: "$90/month; 100,000 emails/month included."
 platforms: ["cloud", "linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript", "Python", "PHP", "Java", "Go", "Ruby"]
 software_status: {state: "active", replaced_by: null, note: "Cloud email API with inbound routing and validation primitives; the hosted sending infrastructure is not self-hostable."}
