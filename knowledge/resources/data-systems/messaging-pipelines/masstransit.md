@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: "https://masstransit-project.com"
 external_ids:
+  context7_id: "/MassTransit/MassTransit"
   github_repo: MassTransit/MassTransit
 links:
   official_site: "https://masstransit-project.com/"

@@ -20,6 +20,7 @@ maintainer:
   type: company
   url: https://www.letta.com
 external_ids:
+  context7_id: "/letta-ai/letta"
   github_repo: letta-ai/letta
   pypi_package: letta-client
 links:

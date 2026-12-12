@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "nodejs", "javascript", "typescript", "http-framework", "api-first"]
 maintainer: {name: "hapi contributors", type: "community", url: "https://hapi.dev"}
-external_ids: {npm_package: "@hapi/hapi", purl: "pkg:npm/%40hapi/hapi", github_repo: "hapijs/hapi"}
+external_ids: {context7_id: "/hapijs/hapi", npm_package: "@hapi/hapi", purl: "pkg:npm/%40hapi/hapi", github_repo: "hapijs/hapi"}
 links: {official_site: "https://hapi.dev", documentation: "https://hapi.dev/tutorials/gettingstarted.html", repository: "https://github.com/hapijs/hapi", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "BSD-3-Clause"

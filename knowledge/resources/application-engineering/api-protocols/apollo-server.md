@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source", "typescript", "javascript", "graphql", "api-first", "nodejs"]
 maintainer: {name: "Apollo GraphQL", type: "company", url: "https://www.apollographql.com"}
-external_ids: {npm_package: "@apollo/server", purl: "pkg:npm/%40apollo/server", github_repo: "apollographql/apollo-server"}
+external_ids: {context7_id: "/apollographql/apollo-server", npm_package: "@apollo/server", purl: "pkg:npm/%40apollo/server", github_repo: "apollographql/apollo-server"}
 links:
   official_site: "https://www.apollographql.com/docs/apollo-server"
   documentation: "https://www.apollographql.com/docs/apollo-server/getting-started"

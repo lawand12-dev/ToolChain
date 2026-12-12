@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://xunit.net"
 external_ids:
+  context7_id: "/xunit/xunit"
   github_repo: "xunit/xunit"
 links:
   official_site: "https://xunit.net"

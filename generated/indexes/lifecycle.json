@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:36:20.000Z",
+  "generated_at": "2026-12-12T13:43:45.000Z",
   "recently_verified": [
     {
       "id": "mcp:airtable-mcp",
@@ -555,6 +555,10 @@
     },
     {
       "id": "tech:arq",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:arrow",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8947,10 +8951,6 @@
     },
     {
       "id": "tech:arm-gnu",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:arrow",
       "last_verified_at": "2026-12-11"
     },
     {

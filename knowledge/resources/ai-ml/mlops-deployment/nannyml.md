@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.nannyml.com"
 external_ids:
+  context7_id: "/NannyML/nannyml"
   github_repo: "NannyML/nannyml"
   pypi_package: "nannyml"
   purl: "pkg:pypi/nannyml"

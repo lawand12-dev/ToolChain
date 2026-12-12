@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://jotai.org"
 external_ids:
+  context7_id: "/pmndrs/jotai"
   npm_package: "jotai"
   purl: "pkg:npm/jotai"
   github_repo: "pmndrs/jotai"
