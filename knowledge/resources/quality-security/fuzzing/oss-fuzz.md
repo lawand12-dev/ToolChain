@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:oss-fuzz"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OSS-Fuzz"
 aliases: ["ossfuzz", "google-oss-fuzz"]
@@ -62,6 +62,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "OSS-Fuzz builds projects with Clang sanitizer instrumentation and libFuzzer-style fuzz targets."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:libfuzzer"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OSS-Fuzz runs guided in-process fuzz targets built around engines such as libFuzzer for continuous open-source fuzzing."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:aflplusplus"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OSS-Fuzz continuous fuzzing supports AFL-family coverage-guided engines such as AFL++ alongside in-process targets."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

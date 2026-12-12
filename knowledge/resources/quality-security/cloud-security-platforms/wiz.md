@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wiz"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Wiz"
 aliases: []
@@ -46,6 +46,7 @@ fit:
 relationships:
   - {target_id: "tech:prowler", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare Wiz's commercial multi-cloud CNAPP with open-source Prowler cloud security posture checks when self-hosting is preferred.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:aws", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Wiz connects to AWS accounts (read-focused roles) as part of multi-cloud inventory, alongside other connected clouds.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:orca-security", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare Wiz's agentless multi-cloud CNAPP with Orca Security's agentless multi-cloud CNAPP scanning.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null

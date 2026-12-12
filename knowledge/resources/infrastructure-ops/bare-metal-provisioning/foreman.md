@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:foreman"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Foreman"
 aliases: []
@@ -70,6 +70,13 @@ relationships:
     target_version_range: null
     conditions: "Proxmox bundles hypervisor hosting for small clusters, while Foreman provisions and configures hosts across bare metal and cloud providers from one process."
     status: "verified"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:maas"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provision bare-metal servers at scale; Foreman covers lifecycle across bare metal and clouds, while MAAS focuses on data-center bare-metal commissioning and deployment."
+    status: "conditional"
     evidence_ids: ["ev-001"]
 security:
   execution_model: "network_service"

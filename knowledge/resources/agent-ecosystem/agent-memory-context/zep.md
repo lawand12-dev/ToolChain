@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:zep
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Zep
 aliases: []
@@ -73,6 +73,13 @@ relationships:
   conditions: Both model memory as a graph; Zep builds a managed temporal graph from conversations, the Memory MCP server stores an explicit local knowledge graph.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: tech:mem0
+  relation: alternative_to
+  source_version_range: null
+  target_version_range: null
+  conditions: Both provide a memory layer for AI agents built from conversations; Zep is a hosted memory-graph service while Mem0 is an embeddable library.
+  status: conditional
+  evidence_ids: ["ev-001"]
 security:
   execution_model: mixed
   osv_ecosystem: null

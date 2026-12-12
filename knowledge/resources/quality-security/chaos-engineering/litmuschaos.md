@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:litmuschaos"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "LitmusChaos"
 aliases: ["litmus-chaos"]
@@ -69,6 +69,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "LitmusChaos runs chaos experiments against Kubernetes applications via operators."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:krkn"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compare LitmusChaos probe-verified ChaosEngine experiments with Krkn's Kubernetes/OpenShift chaos scenarios."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

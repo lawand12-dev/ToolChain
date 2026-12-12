@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:libfuzzer"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "libFuzzer"
 aliases: ["libfuzzer"]
@@ -60,6 +60,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "libFuzzer is built and linked with Clang using -fsanitize=fuzzer,address for instrumented fuzz targets."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:oss-fuzz"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OSS-Fuzz builds and continuously runs libFuzzer-style in-process fuzz targets for open-source projects."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:jazzer"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "libFuzzer is the native in-process coverage-guided engine that Jazzer adapts for the JVM, covering different target languages."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

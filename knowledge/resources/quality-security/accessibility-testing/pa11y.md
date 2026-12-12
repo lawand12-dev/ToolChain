@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pa11y"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "pa11y"
 aliases: ["pa11y-cli"]
@@ -69,6 +69,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Pa11y drives headless Chrome through Puppeteer under the hood."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:wave"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compare Pa11y CLI/CI WCAG audits with WAVE's visual page-overlay evaluation for overlapping automated accessibility checks."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

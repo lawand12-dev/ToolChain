@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wave"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "WAVE"
 aliases: ["webaim-wave", "web-accessibility-evaluation-tool"]
@@ -67,6 +67,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Compare WAVE page overlays with Lighthouse accessibility audit scores."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:pa11y"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compare WAVE's visual hosted evaluation with Pa11y CLI/CI WCAG auditing for overlapping automated accessibility checks."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

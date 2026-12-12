@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:mem0
-record_revision: 1
+record_revision: 2
 kind: library
 name: Mem0
 aliases: [mem0ai]
@@ -74,6 +74,13 @@ relationships:
   source_version_range: null
   target_version_range: null
   conditions: Both persist agent memory; Mem0 builds extracted semantic memories with search, the Memory MCP server stores an explicit knowledge graph over stdio.
+  status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: tech:zep
+  relation: alternative_to
+  source_version_range: null
+  target_version_range: null
+  conditions: Both add a memory layer to LLM applications across sessions; Mem0 is an embeddable library while Zep is a hosted memory-graph service.
   status: conditional
   evidence_ids: ["ev-002"]
 security:

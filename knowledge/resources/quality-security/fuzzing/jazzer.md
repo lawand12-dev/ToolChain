@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jazzer"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Jazzer"
 aliases: ["jazzer-fuzzer"]
@@ -62,6 +62,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Jazzer fuzz targets are Java/Kotlin classes executed on a JVM with Jazzer's coverage instrumentation."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:libfuzzer"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Jazzer is a JVM coverage-guided fuzzer based on libFuzzer's in-process design, so libFuzzer is its native-code analogue."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:

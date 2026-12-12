@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:steadybit"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Steadybit"
 aliases: ["steadybit-platform"]
@@ -46,6 +46,7 @@ fit:
 relationships:
   - {"target_id": "tech:gremlin", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare Steadybit's agent/SaaS experiments with Gremlin's managed chaos platform and scoring.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:chaos-mesh", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare Steadybit's SaaS control plane with self-hosted Chaos Mesh Kubernetes-native fault injection.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:litmuschaos", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare Steadybit's hosted agent-based experiments with self-hosted LitmusChaos ChaosEngine experiments on Kubernetes.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null
