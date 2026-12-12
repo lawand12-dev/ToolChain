@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:babel-loader"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "babel-loader"
 aliases: []
@@ -37,7 +37,8 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:ts-loader", relation: "alternative_to", status: "conditional", conditions: "Babel Loader is the Babel module loader for webpack, while ts-loader is the TypeScript loader for webpack.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists babel-loader version 10.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/babel-loader", "source_tier": "tier2_registry_advisory", "version_scope": "10.1.1", "observed_at": "2026-12-12"}

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nextra"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "nextra"
 aliases: []
@@ -37,7 +37,8 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:docusaurus", relation: "alternative_to", status: "conditional", conditions: "Nextra is a Next.js and MDX based site generator, while Docusaurus is a React-based static documentation site generator with MDX content, docs versioning and i18n.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists nextra version 4.6.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/nextra", "source_tier": "tier2_registry_advisory", "version_scope": "4.6.1", "observed_at": "2026-12-12"}

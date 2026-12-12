@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cmake"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "CMake"
 aliases: []
@@ -37,6 +37,8 @@ fit:
   tradeoffs:
     - statement: "Portability across generators and platforms versus a historically idiosyncratic scripting language and variable semantics."
       evidence_ids: ["ev-002"]
+relationships:
+  - {target_id: "tech:meson", relation: "alternative_to", status: "conditional", conditions: "CMake describes native builds in a declarative CMake language and emits Makefiles, Ninja files or IDE projects, while Meson describes native projects in Python-like meson.build files and generates Ninja or Visual Studio builds.", evidence_ids: ["ev-001"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Build scripts are code: review third-party CMake modules (FetchContent/ExternalProject) before configuring untrusted projects."}
 evidence:
   - {"id": "ev-001", "claim": "CMake's source Copyright file states CMake is distributed under the BSD 3-clause license.", "source_url": "https://gitlab.kitware.com/cmake/cmake/-/blob/master/Copyright", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

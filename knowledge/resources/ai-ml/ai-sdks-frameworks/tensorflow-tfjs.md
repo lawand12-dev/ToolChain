@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tensorflow-tfjs"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "TensorFlow.js"
 aliases: []
@@ -37,7 +37,8 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:tensorflow", relation: "alternative_to", status: "conditional", conditions: "TensorFlow.js runs machine learning in browsers and Node.js, while TensorFlow is an end-to-end platform for training and serving neural networks with Keras APIs and TFX production tooling.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @tensorflow/tfjs version 4.22.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@tensorflow%2ftfjs", "source_tier": "tier2_registry_advisory", "version_scope": "4.22.0", "observed_at": "2026-12-12"}

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:markdown-it"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "markdown-it"
 aliases: []
@@ -37,7 +37,8 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:marked", relation: "alternative_to", status: "conditional", conditions: "Markdown-it is a modern pluggable Markdown parser, while Marked is a fast low-level Markdown compiler that converts Markdown to HTML.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists markdown-it version 15.0.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/markdown-it", "source_tier": "tier2_registry_advisory", "version_scope": "15.0.3", "observed_at": "2026-12-12"}

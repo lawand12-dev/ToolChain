@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:trio"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "trio"
 aliases: []
@@ -37,7 +37,8 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:anyio", relation: "alternative_to", status: "conditional", conditions: "Trio is a Python library for async concurrency and I/O with its own API, while AnyIO presents a unified asyncio and Trio API for high-level concurrency networking.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists trio version 0.35.0 under license MIT OR Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/trio/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.35.0", "observed_at": "2026-12-12"}

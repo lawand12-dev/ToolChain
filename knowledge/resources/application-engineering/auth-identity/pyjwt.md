@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pyjwt"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "PyJWT"
 aliases: []
@@ -37,7 +37,8 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:jsonwebtoken", relation: "alternative_to", status: "conditional", conditions: "PyJWT implements JSON Web Tokens in Python for signing and verifying tokens, while JsonWebToken signs and verifies JSON Web Tokens for Node.js auth tokens.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pyjwt version 2.15.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyjwt/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.15.1", "observed_at": "2026-12-12"}

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:amplitude-analytics-browser"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Analytics Browser"
 aliases: []
@@ -37,7 +37,8 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:mixpanel-browser", relation: "alternative_to", status: "conditional", conditions: "Amplitude Analytics Browser is the Amplitude SDK for product analytics in the browser, while Mixpanel Browser is the Mixpanel SDK capturing product analytics events in the browser.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @amplitude/analytics-browser version 2.55.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@amplitude%2fanalytics-browser", "source_tier": "tier2_registry_advisory", "version_scope": "2.55.0", "observed_at": "2026-12-12"}

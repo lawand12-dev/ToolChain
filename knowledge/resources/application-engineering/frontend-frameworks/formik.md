@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:formik"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Formik"
 aliases: []
@@ -37,7 +37,8 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:react-hook-form", relation: "alternative_to", status: "conditional", conditions: "Formik is a form management library for React, while React Hook Form uses uncontrolled inputs and refs to minimise re-renders in React forms.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists formik version 2.4.9 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/formik", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.9", "observed_at": "2026-12-12"}

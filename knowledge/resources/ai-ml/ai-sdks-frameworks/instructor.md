@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:instructor"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "instructor"
 aliases: []
@@ -43,7 +43,8 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:outlines", relation: "alternative_to", status: "conditional", conditions: "Instructor extracts, validates and streams structured LLM outputs in Python with Pydantic, while Outlines provides probabilistic generative model programming.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists instructor version 1.18.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/instructor/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.18.0", "observed_at": "2026-12-12"}

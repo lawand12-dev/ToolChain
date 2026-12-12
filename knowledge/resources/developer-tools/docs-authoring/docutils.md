@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:docutils"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "docutils"
 aliases: []
@@ -37,7 +37,8 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {target_id: "tech:sphinx", relation: "works_with", status: "conditional", conditions: "Docutils provides Python reStructuredText documentation utilities, while Sphinx builds reStructuredText and MyST projects into HTML, PDF and other formats on top of that reStructuredText ecosystem.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists docutils version 0.23.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/docutils/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.23.1", "observed_at": "2026-12-12"}
