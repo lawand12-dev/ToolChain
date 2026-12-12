@@ -33,11 +33,11 @@ software_status:
   note: "Actively maintained by Simon Tatham and volunteers. Download only from the official project site or its mirrors; lookalike domains are a known download risk."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.85"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official PuTTY site presents PuTTY as a free SSH and Telnet implementation for Windows and Unix, with an xterm terminal emulator, written and maintained primarily by Simon Tatham.", source_url: "https://www.chiark.greenend.org.uk/~sgtatham/putty/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PuTTY licence page states the PuTTY executables and source code are distributed under the MIT licence, with the full MIT-style permission text reproduced there.", source_url: "https://www.chiark.greenend.org.uk/~sgtatham/putty/licence.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.85 confirmed via Official PuTTY latest-release page: 'latest released version of PuTTY. Currently this is 0.85, released on 2026-08-16' (confirmed by curl over http and Context scrape over https). (accessed 2026-12-12).", "source_url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html", "source_tier": "tier1_official_primary", "version_scope": "0.85", "observed_at": "2026-12-12"}
 unknowns:
   - "Latest-stable pin intentionally left null in this record; re-check the official PuTTY site for the current release before citing a version."
   - "No canonical GitHub repository is claimed here (repository null); official distribution is via the project site and its mirrors."

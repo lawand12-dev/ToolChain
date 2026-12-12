@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.11.1"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ evidence:
   - {id: "ev-001", claim: "Posit presents RStudio on its official site as an integrated development environment for R, with open-source and commercial editions.", source_url: "https://github.com/rstudio/rstudio", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official RStudio documentation documents RStudio's official product/documentation surface.", source_url: "https://docs.posit.co/ide/user/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Plans section: Open Source Edition listed Free under AGPL v3, and RStudio Desktop Pro described as a commercial license for organizations that cannot use AGPL software; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://posit.co/products/open-source/rstudio", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 2026.11.1 confirmed via Posit RStudio docs landing: 'You are viewing version 2026.11.1. Verify that this is the latest version.' (official repo tag v2026.11.1+204 agrees). (accessed 2026-12-12).", "source_url": "https://docs.posit.co/ide/user/", "source_tier": "tier1_official_primary", "version_scope": "2026.11.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check posit.co before citing one."
   - "No single SPDX identifier is recorded here; RStudio editions mix open-source and commercial terms, so check Posit licensing before redistribution."

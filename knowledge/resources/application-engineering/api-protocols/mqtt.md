@@ -28,11 +28,11 @@ software_status:
   note: "MQTT 5.0 is the current OASIS standard edition; MQTT 3.1.1 remains widely deployed."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: "5.0"
 fit:
   use_when:
     - {statement: "You publish telemetry or commands between constrained IoT devices/services through a broker using topic-based pub/sub.", evidence_ids: ["ev-002"]}
@@ -61,7 +61,13 @@ evidence:
     source_url: "https://mqtt.org/getting-started/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest stable version was not verified in this revision; check official releases.", "This entry records the MQTT protocol, not a specific broker; exact 5.0 vs 3.1.1 implementation support must be checked per broker/client."]
+  - id: ev-003
+    claim: "Latest stable version 5.0 confirmed via Official MQTT specification page: 'MQTT 5 Specification is an OASIS Standard' (MQTT 3.1.1 described as older). (accessed 2026-12-12)."
+    source_url: https://mqtt.org/mqtt-specification/
+    source_tier: tier1_official_primary
+    version_scope: "5.0"
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   resource_subtype: "open_standard"
   format: "Publish-subscribe messaging protocol specification"

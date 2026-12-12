@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Isabelle releases continue annually from TU München, with Isabelle2026 noted on the project site."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "date_based", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "date_based", "latest_stable": "2026", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You formalise mathematics or verify programs and protocols in higher-order logic with a large existing theory library."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The Isabelle project site presents weekly development and yearly Isabelle releases distributed for Linux, Windows, and macOS.", "source_url": "https://isabelle.in.tum.de/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Isabelle site describes Isabelle as a generic proof assistant expressing mathematical formulas in a formal language for proving in a logical calculus.", "source_url": "https://isabelle.in.tum.de/documentation.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2026 confirmed via Official Isabelle download page: current distribution is Isabelle2026 (Isabelle2026_linux.tar.gz, Isabelle2026.exe, docker makarius/isabelle:Isabelle2026). (accessed 2026-12-12).", "source_url": "https://isabelle.in.tum.de/download.html", "source_tier": "tier1_official_primary", "version_scope": "2026", "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: Isabelle licensing is a mixture varying by component and library."
   - "The exact Isabelle release to pin for a project and the library theories it needs were not recorded."

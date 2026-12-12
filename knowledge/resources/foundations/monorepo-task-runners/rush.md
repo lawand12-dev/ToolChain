@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Manages pnpm under the hood with common/config/rush; `rush change` drives versioning/publishing."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "5.182.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You operate a large JS/TS monorepo with many publishable packages and want enforced workflows for install, build, change files, and releases."
@@ -47,6 +47,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "npm", "openssf_sco
 evidence:
   - {"id": "ev-001", "claim": "The microsoft/rushstack repository LICENSE states Rush Stack is distributed under the MIT License.", "source_url": "https://github.com/microsoft/rushstack/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Rush documentation describes Rush as a scalable monorepo manager for building, publishing, and versioning JavaScript/TypeScript projects.", "source_url": "https://rushjs.io/pages/commands/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 5.182.1 confirmed via npm registry dist-tag latest for @microsoft/rush = 5.182.1 (microsoft/rushstack monorepo publishes Rush via npm). (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/%40microsoft%2Frush/latest", "source_tier": "tier1_official_primary", "version_scope": "5.182.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Rush release minor was not recorded; check rushjs.io releases before pinning a global Rush version."
 spec:

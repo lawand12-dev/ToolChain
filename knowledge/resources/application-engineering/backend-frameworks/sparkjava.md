@@ -29,11 +29,11 @@ software_status:
   note: "Spark Java is in maintenance mode: expect fixes and compatibility care rather than new feature development."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.9.4"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Spark Java is distributed under the Apache-2.0 License in the perwendel/spark repository on GitHub.", source_url: "https://github.com/perwendel/spark", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Spark Java documentation covers route definitions, filters, an embedded server, and using Spark with Maven/Gradle.", source_url: "https://sparkjava.com/documentation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.9.4 confirmed via Maven Central metadata for com.sparkjava:spark-core: <release>2.9.4</release> (GitHub tags stop at 2.9.3). (accessed 2026-12-12).", "source_url": "https://central.sonatype.com/artifact/com.sparkjava/spark-core", "source_tier": "tier1_official_primary", "version_scope": "2.9.4", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Spark Java version and maintenance release cadence were not verified in this revision; check the official Spark releases."
   - "Exact embedded-server (Jetty) version for the adopted Spark release was not pinned in this revision."

@@ -41,11 +41,11 @@ software_status:
   note: "TVM-compiled universal inference runtime (MLC chat, REST server, mobile runtimes); pin model + runtime builds together."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.20.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The mlc-ai/mlc-llm repository is Apache-2.0 licensed and presents MLC LLM as a universal LLM inference engine.", "source_url": "https://github.com/mlc-ai/mlc-llm", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MLC LLM documentation covers compiling/running models with its Python API and serve commands.", "source_url": "https://llm.mlc.ai/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.20.0 confirmed via Highest stable v-prefixed tag (v0.20.0) in official mlc-ai/mlc-llm repo; no GitHub Releases and PyPI mlc-llm returns no version. v0.26.dev0 dev tag excluded. (accessed 2026-12-12).", "source_url": "https://github.com/mlc-ai/mlc-llm/tree/v0.20.0", "source_tier": "tier1_official_primary", "version_scope": "0.20.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Supported models, backends, and quantization formats vary by release; pin mlc-llm, model revision, and backend build together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

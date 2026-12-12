@@ -35,7 +35,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.2"
   tracked_majors: []
 fit:
   use_when:
@@ -57,6 +57,7 @@ evidence:
   - {id: "ev-001", claim: "Perforce's official Helix Core pages describe a proprietary commercial version control product; no single SPDX licence covers it.", source_url: "https://www.perforce.com/products/helix-core", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Perforce Helix Core documentation covers workspaces, streams, branching, changelists, and server administration.", source_url: "https://help.perforce.com/helix-core/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official P4 page says you can get started with P4 for free for up to 5 users and 20 workspaces, and its navigation lists Pricing; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://www.perforce.com/products/p4", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 2026.2 confirmed via Official Perforce P4/Helix Core docs: 'What's new in P4 Server' page titled '(2026.2)'; the 2026.1 what's-new page sits under the 2026.2 documentation set. (accessed 2026-12-12).", "source_url": "https://help.perforce.com/helix-core/server-apps/cmdref/current/Content/CmdRef/about.whatsnew.html", "source_tier": "tier1_official_primary", "version_scope": "2026.2", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11."
   - "Current server pricing and free-tier boundaries were not verified as a pinned record on 2026-12-11; check perforce.com before budgeting."

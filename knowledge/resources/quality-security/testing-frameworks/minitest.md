@@ -39,11 +39,11 @@ software_status:
   note: "Minitest 5/6 split core assertions from plugins (spec, mock, autorun as separate gems in newer majors); pin the major you ship."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.1.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 6.1.0 confirmed via RubyGems API gem record: version 6.1.0 (official minitest gem; repo moved seattlerb->minitest and publishes no GitHub Latest release). (accessed 2026-12-12)."
+    source_url: https://rubygems.org/api/v1/gems/minitest.json
+    source_tier: tier1_official_primary
+    version_scope: "6.1.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Minitest version was not pinned in this entry; check RubyGems/GitHub releases before pinning."
   - "Plugin gem splits (minitest-spec, minitest-mock, minitest-autorun) vary by major; verify the pinned major's gems."

@@ -35,11 +35,11 @@ software_status:
   note: "Mature, large-scale wiki platform operated by Wikimedia, requiring a web server and relational database."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.47.0"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official MediaWiki copyright page states MediaWiki is free software under the GNU General Public Licence version 2.", source_url: "https://www.mediawiki.org/wiki/Copyright", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official MediaWiki site describes MediaWiki as the wiki software powering Wikipedia and thousands of other wikis.", source_url: "https://www.mediawiki.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.47.0 confirmed via Official MediaWiki download page: 'Download MediaWiki 1.47.0 (.zip)'. (accessed 2026-12-12).", "source_url": "https://www.mediawiki.org/wiki/Download", "source_tier": "tier1_official_primary", "version_scope": "1.47.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Extensions and skins may carry different licences than MediaWiki itself; check each extension before deployment."

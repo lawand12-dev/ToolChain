@@ -39,11 +39,11 @@ software_status:
   note: "Runs each test in its own process; profiles and filters live in .config/nextest.toml."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.9.152"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 0.9.152 confirmed via GitHub releases/latest redirects to tag cargo-nextest-0.9.152 in official nextest-rs/nextest repo. (accessed 2026-12-12)."
+    source_url: https://github.com/nextest-rs/nextest/releases/tag/cargo-nextest-0.9.152
+    source_tier: tier1_official_primary
+    version_scope: "0.9.152"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable cargo-nextest version was not pinned in this entry; check GitHub releases before pinning in CI."
   - "Filter expressions and profiles interact with your workspace layout; verify them against your repository before adopting."

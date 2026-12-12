@@ -37,11 +37,11 @@ software_status:
   note: "Canonical development is on GNOME GitLab; the GitHub repository is a read-only mirror."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.24.1"
   tracked_majors: []
 fit:
   use_when:
@@ -63,6 +63,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Meld site presents Meld as a visual diff and merge tool for files, directories, and version-controlled projects, and lists its licence as GPLv2 or later.", source_url: "https://meldmerge.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Meld help introduction describes Meld as a tool for comparing files and directories and resolving differences between them, including changes from version control.", source_url: "https://meldmerge.org/help/introduction.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.24.1 confirmed via GNOME GitLab releases page top entry: meld 3.24.1, released 2026-10-05 (via Context scrape; GitLab blocks curl). (accessed 2026-12-12).", "source_url": "https://gitlab.gnome.org/GNOME/meld/-/releases/3.24.1", "source_tier": "tier1_official_primary", "version_scope": "3.24.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check meldmerge.org or GNOME GitLab releases before citing one."
   - "macOS build status was not pinned here; the official site describes macOS support as not yet official, with semi-official builds available separately."

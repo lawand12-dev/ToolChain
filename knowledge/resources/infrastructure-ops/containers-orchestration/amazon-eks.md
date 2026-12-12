@@ -29,11 +29,11 @@ software_status:
   note: "Rolling AWS service; you choose a supported Kubernetes minor version per cluster and upgrade on AWS's support window."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "rolling"
-  latest_stable: null
+  latest_stable: "1.37"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official EKS user guide covers cluster creation, managed node groups, Fargate profiles, IAM roles for service accounts and add-ons.", source_url: "https://docs.aws.amazon.com/eks/latest/userguide/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Amazon EKS product page describes running Kubernetes on AWS with a managed control plane and worker nodes.", source_url: "https://aws.amazon.com/eks/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.37 confirmed via Official Amazon EKS docs 'Available versions on standard support': '1.37 1.36 1.35' currently available; release calendar lists 1.37 (EKS release Oct 1, 2026) as newest. (accessed 2026-12-12).", "source_url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html", "source_tier": "tier1_official_primary", "version_scope": "1.37", "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable release is not pinned for this rolling AWS service (null); supported Kubernetes minor versions rotate on AWS's schedule."
   - "Exact control-plane, node and load-balancer prices by Region were not pinned; confirm them on the live pricing page before budgeting."

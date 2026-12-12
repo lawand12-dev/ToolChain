@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Apache NuttX is an Apache top-level project with continuing releases and board support."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "13.1.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You want POSIX-like APIs (filesystems, pthreads, sockets) on a microcontroller-class RTOS target."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The apache/nuttx repository LICENSE states Apache NuttX is distributed under the Apache License 2.0.", "source_url": "https://github.com/apache/nuttx", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NuttX documentation presents Apache NuttX as a real-time operating system with a POSIX-like API for constrained embedded systems.", "source_url": "https://nuttx.apache.org/docs/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 13.1.1 confirmed via Highest stable nuttx-X.Y.Z tag (nuttx-13.1.1) in official apache/nuttx repo; RC tags excluded. (accessed 2026-12-12).", "source_url": "https://github.com/apache/nuttx/tree/nuttx-13.1.1", "source_tier": "tier1_official_primary", "version_scope": "13.1.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable NuttX release was not recorded; check nuttx.apache.org before pinning a board config."
   - "Which board configuration (defconfig) matches your target hardware was not recorded."

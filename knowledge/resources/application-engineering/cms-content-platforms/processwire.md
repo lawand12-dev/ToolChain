@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.0.261"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "ProcessWire is distributed under the Mozilla Public License 2.0 in the processwire/processwire repository on GitHub.", source_url: "https://github.com/processwire/processwire/blob/master/LICENSE.TXT", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ProcessWire documentation covers installation, the page API, fieldtypes, templates, modules, and access control.", source_url: "https://processwire.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.0.261 confirmed via Official ProcessWire core download page: 'Download master (3.0.261)'; dev (3.0.278) is the weekly dev channel and was excluded. (accessed 2026-12-12).", "source_url": "https://processwire.com/download/core/", "source_tier": "tier1_official_primary", "version_scope": "3.0.261", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official ProcessWire releases."
   - "ProcessWire module ecosystem maintenance per module was not pinned here."

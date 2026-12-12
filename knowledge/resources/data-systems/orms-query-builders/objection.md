@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "4.4.6"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Objection.js GitHub repository publishes the library under the MIT License.", source_url: "https://github.com/Vincit/objection.js", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Objection.js guide describes models, relations, eager loading, and Knex integration.", source_url: "https://vincit.github.io/objection.js/guide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.4.6 confirmed via npm registry dist-tag latest for objection = 4.4.6 (npm metadata repository field now points to ditojs/objection, the successor org to the record's Vincit/objection.js link). (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/objection/latest", "source_tier": "tier1_official_primary", "version_scope": "4.4.6", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Knex and Objection.js version pairing was not verified in this record."

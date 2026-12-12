@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Open-source successor to Buck1; cells, Starlark BUCK/TARGETS files, and Rust implementation."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "calver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "calver", "latest_stable": "2026-12-01", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You run a very large polyglot monorepo and need hermetic, remotely cacheable builds of C++/Rust/Java/Python targets with a precise action graph."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The facebook/buck2 repository LICENSE states Buck2 is distributed under the Apache License 2.0.", "source_url": "https://github.com/facebook/buck2/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Buck2 documentation describes Buck2 as a large-scale build system using Starlark for hermetic, cacheable monorepo builds.", "source_url": "https://buck2.build/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2026-12-01 confirmed via Newest date tag (2026-12-01) in official meta/buck2 repo (biweekly date tags; releases/latest returns no non-prerelease GitHub Release). (accessed 2026-12-12).", "source_url": "https://github.com/meta/buck2/tree/2026-12-01", "source_tier": "tier1_official_primary", "version_scope": "2026-12-01", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest Buck2 release (date-based) was not recorded; check facebook/buck2 GitHub releases before pinning a binary version."
 spec:

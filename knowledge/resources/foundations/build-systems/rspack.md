@@ -29,7 +29,7 @@ software_status:
   replaced_by: null
   note: "Drop-in-oriented migration path for webpack projects; written in Rust."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.3.7", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You have a webpack-based web build that is too slow and want Rust-speed bundling while keeping webpack loaders, plugins, and config semantics."
@@ -46,6 +46,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "npm", "openssf_sco
 evidence:
   - {"id": "ev-001", "claim": "The web-infra-dev/rspack repository LICENSE states Rspack is distributed under the MIT License.", "source_url": "https://github.com/web-infra-dev/rspack/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Rspack site describes Rspack as a fast Rust-based bundler for the web with a modernized webpack API and strong webpack compatibility.", "source_url": "https://rspack.rs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.3.7 confirmed via npm registry dist-tag latest for @rspack/core = 2.3.7 (GitHub v2.3.7 agrees). (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/%40rspack%2Fcore/latest", "source_tier": "tier1_official_primary", "version_scope": "2.3.7", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Rspack minor release was not recorded; check rspack.rs or GitHub releases before pinning."
 spec:

@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.6.3"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Meteor is distributed under the MIT License in the meteor/meteor repository on GitHub.", source_url: "https://github.com/meteor/meteor/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Meteor documentation covers the framework overview, reactivity, accounts, and app structure.", source_url: "https://docs.meteor.com/about/what-is-meteor.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.6.3 confirmed via npm registry dist-tag latest for meteor = 3.6.3 (GitHub release/METEOR@3.6.3 agrees). (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/meteor/latest", "source_tier": "tier1_official_primary", "version_scope": "3.6.3", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Meteor releases."
   - "Current Galaxy hosting pricing was not verified in this revision."

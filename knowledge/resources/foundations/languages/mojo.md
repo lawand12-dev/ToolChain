@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Modular SDK under active development; language maturity and long-term API stability are not recorded as verified."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.2.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You write Python-flavoured AI kernels for CPU and GPU targets and want compiled performance without leaving a Python-like syntax."
@@ -45,6 +45,7 @@ evidence:
   - {"id": "ev-001", "claim": "Official Mojo documentation describes Mojo as a Python superset language for AI developers with structs, explicit types, and GPU programming support.", "source_url": "https://docs.modular.com/mojo/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Modular's Mojo page presents Mojo as part of the Modular platform and SDK for building AI applications and accelerators.", "source_url": "https://www.modular.com/mojo", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Mojo is fully open source under Apache License 2.0 per official Modular Mojo page. (accessed 2026-12-12).", "source_url": "https://www.modular.com/mojo", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 1.2.0 confirmed via Official Mojo releases page: 'Latest release: 1.2.0 (Oct 22, 2026)'; stable table lists Mojo v1.2.0 above v1.1.0/v1.0.0 (nightly 1.3.0.dev excluded). (accessed 2026-12-12).", "source_url": "https://docs.modular.com/mojo/changelog", "source_tier": "tier1_official_primary", "version_scope": "1.2.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Mojo SDK licence terms were not recorded as an SPDX identifier; license is left null until the current SDK terms are verified."
   - "Language maturity, API stability, and the exact latest stable Mojo release were not recorded; check Modular release notes before committing production code."

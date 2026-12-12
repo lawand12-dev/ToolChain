@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "8.4.13-13"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Percona Server GitHub repository publishes Percona Server under the GNU GPL version 2.", source_url: https://github.com/percona/percona-server, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Percona Server documentation covers installation, InnoDB enhancements, XtraBackup, and monitoring plugins.", source_url: https://docs.percona.com/percona-server/latest/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 8.4.13-13 confirmed via Official Percona Server for MySQL docs release-notes index first (newest) entry: 'Percona Server for MySQL 8.4.13-13 (2026-11-30)'. (accessed 2026-12-12).", "source_url": "https://docs.percona.com/percona-server/latest/", "source_tier": "tier1_official_primary", "version_scope": "8.4.13-13", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Percona Server version alignment with each MySQL release and support terms were not verified in this record."

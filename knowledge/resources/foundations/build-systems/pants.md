@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Bootstrapped per-repo via a pinned `./pants` launcher; backends provide Python tooling goals."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.32.2", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You maintain a Python monorepo with many packages and want tailored, hermetic, cached test/lint/package goals without custom shell glue."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "PyPI", "openssf_sc
 evidence:
   - {"id": "ev-001", "claim": "The pantsbuild/pants repository LICENSE states Pants is distributed under the Apache License 2.0.", "source_url": "https://github.com/pantsbuild/pants/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Pants documentation describes Pants as a scalable build system for Python monorepos with tailored, hermetic builds and tests.", "source_url": "https://www.pantsbuild.org/stable/docs/welcome", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.32.2 confirmed via GitHub releases/latest redirects to tag release_2.32.2 in official pantsbuild/pants repo. (accessed 2026-12-12).", "source_url": "https://github.com/pantsbuild/pants/releases/tag/release_2.32.2", "source_tier": "tier1_official_primary", "version_scope": "2.32.2", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Pants release minor was not recorded; check pantsbuild.org releases before pinning pants_version."
 spec:

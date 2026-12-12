@@ -36,11 +36,11 @@ software_status:
   note: "Proprietary self-hosted product by Datalust (Windows/Docker/Linux per docs); exact licence/SPDX terms are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.2"
   lts: null
   tracked_majors: []
 fit:
@@ -87,6 +87,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 2026.2 confirmed via Official Seq download page: 'Download 2026.2', installer Seq-2026.2.17886.msi, container datalust/seq:2026.2, 'Released 12/10/2026'. (accessed 2026-12-12)."
+    source_url: https://datalust.com/download
+    source_tier: tier1_official_primary
+    version_scope: "2026.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact licence/SPDX, pricing/free-tier limits, latest stable release, and metastore/storage requirements per version are not pinned here; check official Datalust docs/pricing."
 spec:

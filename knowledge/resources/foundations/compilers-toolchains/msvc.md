@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "MSVC is the default native C/C++ toolchain for Windows development in Visual Studio."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "major_minor", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "major_minor", latest_stable: "14.51", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build native Windows C or C++ applications with Visual Studio, the Windows SDK, and Microsoft libraries."
@@ -45,6 +45,7 @@ evidence:
   - {"id": "ev-001", "claim": "Microsoft C++ documentation is published under Microsoft proprietary product terms rather than an SPDX licence.", "source_url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiler-options", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Microsoft documentation describes MSVC compiler options for building C and C++ programs with Visual Studio.", "source_url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiler-options", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Visual Studio page offers 'Get free downloads' and lists Community, Professional and Enterprise editions to download; no edition prices in highlights. (accessed 2026-12-12).", "source_url": "https://visualstudio.microsoft.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 14.51 confirmed via Microsoft Learn MSVC compiler-versioning table for Visual Studio 2026+: MSVC Build Tools 14.51 listed as Standard (14.50 Long-term below it; 14.52 marked Preview and excluded). (accessed 2026-12-12).", "source_url": "https://learn.microsoft.com/en-us/cpp/overview/compiler-versions", "source_tier": "tier1_official_primary", "version_scope": "14.51", "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: MSVC is proprietary Microsoft software distributed with Visual Studio editions."
   - "The exact latest MSVC toolset minor was not recorded; check Visual Studio release notes before pinning."

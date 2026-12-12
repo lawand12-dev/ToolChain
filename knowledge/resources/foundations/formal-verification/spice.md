@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "The SPICE format is long-lived; the actively maintained open-source implementation tracked here is ngspice."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "47", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You analyse analogue circuits with DC, AC, or transient simulation from netlists before or alongside PCB layout."
@@ -44,6 +44,7 @@ evidence:
   - {"id": "ev-001", "claim": "The ngspice project presents ngspice as the open-source SPICE circuit simulator, showing SPICE is served by named implementations.", "source_url": "https://ngspice.sourceforge.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The ngspice documentation page provides the ngspice user manual describing circuit simulation commands and analyses.", "source_url": "https://ngspice.sourceforge.io/docs.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official site calls ngspice 'the open source Spice circuit simulator'; no price or license name in highlights. (accessed 2026-12-12).", "source_url": "https://ngspice.sourceforge.io/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 47 confirmed via Official ngspice download page: 'ngspice-47: this is the folder with the latest stable release'. (accessed 2026-12-12).", "source_url": "https://ngspice.sourceforge.io/download.html", "source_tier": "tier1_official_primary", "version_scope": "47", "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: SPICE licensing varies between implementations such as ngspice and commercial simulators."
   - "Which SPICE implementation and device model libraries your circuits require was not recorded."

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Odin is under active community development with frequent releases."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "dev-2026-12", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You write performance-critical native systems code and want explicit memory control with a modern, simple syntax."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The odin-lang/Odin repository LICENSE states the Odin compiler is distributed under the BSD 3-Clause license.", "source_url": "https://github.com/odin-lang/Odin", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Odin documentation presents Odin as a systems programming language with explicit memory management and compile-time features.", "source_url": "https://odin-lang.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version dev-2026-12 confirmed via GitHub releases/latest redirects to tag dev-2026-12 in official odin-lang/Odin repo. (accessed 2026-12-12).", "source_url": "https://github.com/odin-lang/Odin/releases/tag/dev-2026-12", "source_tier": "tier1_official_primary", "version_scope": "dev-2026-12", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Odin release was not recorded; check odin-lang.org before pinning a compiler."
   - "Which platform targets your deployment needs beyond the host OS was not recorded."

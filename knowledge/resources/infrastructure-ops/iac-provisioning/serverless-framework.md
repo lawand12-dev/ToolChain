@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.49.0"
   lts: null
   tracked_majors: []
 fit:
@@ -95,6 +95,12 @@ evidence:
     source_url: https://raw.githubusercontent.com/serverless/serverless/HEAD/packages/serverless/LICENSE
     source_tier: tier2_registry_advisory
     version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Latest stable version 4.49.0 confirmed via npm registry dist-tag latest for serverless = 4.49.0 (GitHub sf-core@4.49.0 agrees). (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/serverless/latest
+    source_tier: tier1_official_primary
+    version_scope: "4.49.0"
     observed_at: '2026-12-12'
 unknowns:
   - "Exact current licence/SPDX for the framework versus enterprise components, latest stable release, and provider-plugin support matrix are not pinned here; check official Serverless docs/repo before standardising."

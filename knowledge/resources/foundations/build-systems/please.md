@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Please is developed by Thought Machine and open-source users for large monorepo builds."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "17.37.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build a large monorepo and want readable build files, fast incremental builds, and cross-language rules without Bazel complexity."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The thought-machine/please repository LICENSE states Please is distributed under the Apache License 2.0.", "source_url": "https://github.com/thought-machine/please", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Please presents itself as a high-performance build system with readable build files for scalable, cross-language builds.", "source_url": "https://please.build/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 17.37.0 confirmed via GitHub releases/latest redirects to tag v17.37.0 in official thought-machine/please repo. (accessed 2026-12-12).", "source_url": "https://github.com/thought-machine/please/releases/tag/v17.37.0", "source_tier": "tier1_official_primary", "version_scope": "17.37.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Please release was not recorded; check please.build before pinning a toolchain."
   - "Which Please rules your monorepo languages need was not recorded."

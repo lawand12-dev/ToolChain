@@ -37,11 +37,11 @@ software_status:
   note: "Long-lived ZX2C4 upstream shell script (official site lists a current release); exact latest stable is not pinned here — check passwordstore.org."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.7.4"
   lts: null
   tracked_majors: []
 fit:
@@ -88,6 +88,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 1.7.4 confirmed via Official password-store site: 'The latest version is 1.7.4' and tarball listed as 'Version 1.7.4 Latest'. (accessed 2026-12-12)."
+    source_url: https://www.passwordstore.org/
+    source_tier: tier1_official_primary
+    version_scope: "1.7.4"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable release, supported GPG implementations, and extension/compatible-client status are not pinned here; check passwordstore.org and the pass man page."
 spec:

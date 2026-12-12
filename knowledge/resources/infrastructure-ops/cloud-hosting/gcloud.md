@@ -28,11 +28,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "rolling"
-  latest_stable: null
+  latest_stable: "595.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -55,6 +55,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Google Cloud SDK documentation describes the SDK tools for managing Google Cloud resources, including gcloud, gsutil, and bq; no SPDX license is claimed for gcloud in this record.", source_url: "https://docs.cloud.google.com/sdk/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Google Cloud CLI install documentation covers installing gcloud via the interactive installer or package managers.", source_url: "https://docs.cloud.google.com/sdk/docs/install-sdk", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 595.0.0 confirmed via Official Google Cloud CLI release notes first (newest) entry: '595.0.0 (2026-12-08)'. (accessed 2026-12-12).", "source_url": "https://cloud.google.com/sdk/docs/release-notes", "source_tier": "tier1_official_primary", "version_scope": "595.0.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest gcloud release version was not pinned in this revision; the SDK releases frequently, so check gcloud --version and official release notes before pinning CI images."
   - "Component availability (kubectl, App Engine extensions) varies by install method and was not verified per platform."

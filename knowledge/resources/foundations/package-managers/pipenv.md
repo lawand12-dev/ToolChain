@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Creates venv per project, writes Pipfile + Pipfile.lock, and runs commands inside the environment."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2026.12.6", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You deploy a Python application and want Pipfile/Pipfile.lock reproducibility with per-project venvs without hand-managing virtualenv activation."
@@ -46,6 +46,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "PyPI", "openssf_sc
 evidence:
   - {"id": "ev-001", "claim": "The pypa/pipenv repository LICENSE states Pipenv is distributed under the MIT License.", "source_url": "https://github.com/pypa/pipenv/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Pipenv documentation describes Pipenv as a tool combining pip and virtualenv with Pipfile-based dependency management.", "source_url": "https://pipenv.pypa.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2026.12.6 confirmed via GitHub releases/latest redirects to tag v2026.12.6 in official pypa/pipenv repo. (accessed 2026-12-12).", "source_url": "https://github.com/pypa/pipenv/releases/tag/v2026.12.6", "source_tier": "tier1_official_primary", "version_scope": "2026.12.6", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Pipenv release minor was not recorded; check pypi.org/project/pipenv before pinning a version."
 spec:

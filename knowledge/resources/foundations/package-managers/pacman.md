@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Official Arch package manager; AUR helpers (yay/paru) are unofficial community front-ends."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "7.1.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You provision Arch-based hosts/images and install official-repo packages with full upgrades and dependency tracking."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The archlinux/pacman repository COPYING file states Pacman is distributed under the GNU General Public License version 2.", "source_url": "https://gitlab.archlinux.org/pacman/pacman/-/blob/master/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ArchWiki describes Pacman as Arch Linux's package manager for installing, upgrading, and removing signed packages and dependencies.", "source_url": "https://wiki.archlinux.org/title/Pacman", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 7.1.0 confirmed via Highest vX.Y.Z tag (v7.1.0) in the official Arch Linux pacman repo on GitLab (github.com/archlinux/pacman mirror has no releases/tags served). (accessed 2026-12-12).", "source_url": "https://gitlab.archlinux.org/pacman/pacman/-/tree/v7.1.0", "source_tier": "tier1_official_primary", "version_scope": "7.1.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Pacman minor was not recorded; check archlinux.org/pacman releases before pinning scripts to output."
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Kconfig-driven; defconfigs per board produce a complete toolchain-to-image build."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: calver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: calver, latest_stable: "2026.11", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build a fixed embedded Linux system for one board and want toolchain, kernel, and rootfs from one menuconfig."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The Buildroot user manual states Buildroot itself is released under the GNU General Public License version 2 or any later version.", "source_url": "https://buildroot.org/downloads/manual/manual.html", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Buildroot manual describes Buildroot as a tool to generate embedded Linux systems including toolchain, kernel, bootloader, and root filesystem.", "source_url": "https://buildroot.org/downloads/manual/manual.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2026.11 confirmed via Official Buildroot downloads index: newest stable tarball buildroot-2026.11.tar.gz (2026.11-rc3 and older 2026.08.x below it). (accessed 2026-12-12).", "source_url": "https://buildroot.org/downloads/", "source_tier": "tier1_official_primary", "version_scope": "2026.11", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Buildroot release was not recorded; check buildroot.org before pinning a defconfig."
   - "Per-package licences in your generated rootfs must be audited from the licence reports, not assumed."

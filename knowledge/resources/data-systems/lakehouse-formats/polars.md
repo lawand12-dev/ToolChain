@@ -37,11 +37,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Polars GitHub repository publishes Polars under the MIT License.", source_url: "https://github.com/pola-rs/polars", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Polars documentation describes lazy frames, expressions, and Parquet and CSV scanning.", source_url: "https://docs.pola.rs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.2.0 confirmed via PyPI JSON API: polars info.version = 2.2.0 (GitHub py-2.2.0 Latest release agrees). (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/polars/json", "source_tier": "tier1_official_primary", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Polars API differences between Python and Rust bindings were not verified in this record."

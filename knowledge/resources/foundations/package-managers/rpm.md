@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "RPM is both the .rpm package format and the low-level tool that installs, queries, verifies, and builds binary/source packages; DNF is the repository front-end above it."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "major_minor", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "major_minor", latest_stable: "6.1.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You package, query, or verify .rpm files on Fedora/RHEL-family systems, or build distribution packages with rpmbuild."
@@ -45,6 +45,7 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "The rpm-software-management/rpm repository presents RPM under GPL/LGPL-family component licences rather than one single SPDX licence for all parts.", source_url: "https://github.com/rpm-software-management/rpm", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "RPM documentation describes RPM as a package manager for building, installing, querying, and verifying software packages.", source_url: "https://rpm.org/user_doc/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 6.1.1 confirmed via GitHub releases/latest redirects to tag rpm-6.1.1-release in official rpm-software-management/rpm repo; recorded dotted numeric form. (accessed 2026-12-12).", "source_url": "https://github.com/rpm-software-management/rpm/releases/tag/rpm-6.1.1-release", "source_tier": "tier1_official_primary", "version_scope": "6.1.1", "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: RPM components mix GPL-2.0-or-later (tools) and LGPL-2.0-or-later (librpm) terms."
   - "The exact latest stable RPM minor was not recorded; check rpm.org before scripting rpm output formats."

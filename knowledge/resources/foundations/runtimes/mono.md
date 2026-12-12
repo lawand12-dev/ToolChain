@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Historically the cross-platform .NET implementation; modern .NET (Core) supersedes it for most new work."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "6.12.0.206", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You maintain legacy Mono/.NET Framework cross-platform apps or Xamarin-era mobile/embedded targets built on Mono."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "NuGet", "openssf_s
 evidence:
   - {"id": "ev-001", "claim": "The mono/mono repository LICENSE states Mono's runtime/compiler components are distributed under the MIT License (with some LGPL parts).", "source_url": "https://github.com/mono/mono/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Mono documentation describes Mono as an open-source .NET Framework implementation running on multiple platforms.", "source_url": "https://www.mono-project.com/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 6.12.0.206 confirmed via Official Mono download page: 'The latest Mono release is: 6.12.0 Stable (6.12.0.206)'. (accessed 2026-12-12).", "source_url": "https://www.mono-project.com/download/stable/", "source_tier": "tier1_official_primary", "version_scope": "6.12.0.206", "observed_at": "2026-12-12"}
 unknowns:
   - "Mono release maintenance status varies by platform/component; verify mono-project.com support status before adopting it today."
   - "The exact latest stable Mono minor release was not recorded; check mono-project.com/download before pinning a runtime."

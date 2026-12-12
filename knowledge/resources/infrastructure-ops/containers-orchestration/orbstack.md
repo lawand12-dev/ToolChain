@@ -36,11 +36,11 @@ software_status:
   note: "Proprietary desktop app with rolling updates; engine/Kubernetes components version with the app and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.2.5"
   lts: null
   tracked_majors: []
 fit:
@@ -87,6 +87,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 2.2.5 confirmed via Official OrbStack release-notes page top heading: 'v2.2.5 (October 23, 2026)', above v2.2.4. (accessed 2026-12-12)."
+    source_url: https://docs.orbstack.dev/release-notes
+    source_tier: tier1_official_primary
+    version_scope: "2.2.5"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current OrbStack release, per-platform availability, and commercial license/pricing terms are not pinned here; check official OrbStack docs/pricing before adopting fleet-wide."
 spec:
