@@ -287,15 +287,15 @@ CI runs all of the above, plus CodeQL, a secret scan, generated-output drift det
 
 Measured, not estimated from prose — `tools/list` byte counts are live schema sizes, and per-call costs are from `npm run report:tokens` (bytes / 4):
 
-| Metric                                                   | Value                                                                                    |
-| :------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
-| MCP tools exposed                                        | **24** read-only tools in the full profile, **7** in core (+ 3 prompts, 7 URI templates) |
-| `tools/list` (ToolChain, `v2.1.0`, live)                 | **24** tools full profile; stdio default `TOOLCHAIN_PROFILE=core` = 7 tools              |
-| `tools/list` schema size (Context7, for comparison)      | 2 tools, ~985 tokens — leaner schema, but docs retrieval only; see positioning above     |
-| Progressive retrieval vs full-catalog dump (benchmark)   | **99.92%** payload reduction (`scripts/benchmark-scenarios.ts`, scenario 7)              |
-| `search_resources`, `limit=5` (`npm run report:tokens`)  | 2,767 bytes, **~692 tokens** slim card (5,124 bytes with `detail: "full"`)               |
-| `get_resource`, summary detail (`npm run report:tokens`) | 2,731 bytes, **~683 tokens**                                                             |
-| `compare_resources` ×2 (`npm run report:tokens`)         | 1,960 bytes, **~490 tokens**                                                             |
+| Metric                                                   | Value                                                                                               |
+| :------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
+| MCP tools exposed                                        | **24** read-only tools in the full profile, **7** in core (+ 3 prompts, 7 URI templates)            |
+| `tools/list` schema size (ToolChain, live)               | **24,464 bytes** full profile (~6,116 tokens); default core = 7 tools, 10,212 bytes (~2,553 tokens) |
+| `tools/list` schema size (Context7, for comparison)      | 2 tools, ~985 tokens — leaner schema, but docs retrieval only; see positioning above                |
+| Progressive retrieval vs full-catalog dump (benchmark)   | **99.99%** payload reduction (`scripts/benchmark-scenarios.ts`, scenario 7)                         |
+| `search_resources`, `limit=5` (`npm run report:tokens`)  | 2,946 bytes, **~737 tokens** slim card (5,266 bytes with `detail: "full"`)                          |
+| `get_resource`, summary detail (`npm run report:tokens`) | 2,751 bytes, **~688 tokens**                                                                        |
+| `compare_resources` ×2 (`npm run report:tokens`)         | 2,575 bytes, **~644 tokens**                                                                        |
 
 Directory presence (Smithery, Glama, mcp.so, official MCP Registry) is a stated goal, not a claimed listing: submission checklist in [`docs/guides/registry-listings.md`](docs/guides/registry-listings.md).
 
