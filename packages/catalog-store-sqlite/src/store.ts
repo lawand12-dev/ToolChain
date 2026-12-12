@@ -349,9 +349,11 @@ function ftsSegments(query: string | undefined): string[] | null {
 
 /**
  * Records for FTS5 candidate ids, or null to fall back to a full scan.
- * Cold-search fast path: fetch at most `max(limit * 20, 200)` bm25 ids and
+ * Cold-search fast path: fetch at most `max(limit * 20, 1000)` bm25 ids and
  * load only those records, instead of JSON-parsing + tokenizing the whole
- * catalog on the first search. Null (full scan) when the query is not a
+ * catalog on the first search. The 1000 floor keeps broad-query totals and
+ * pagination past the old 200 cap reachable; only queries matching more
+ * than the cap can still truncate. Null (full scan) when the query is not a
  * plain-token query, the FTS table is absent (legacy DBs), FTS returns no
  * ids, or exact full-candidate semantics are required: facets count over
  * the full candidate set, and `compatibleWith`/`notCompatibleWith` filters
@@ -360,7 +362,7 @@ function ftsSegments(query: string | undefined): string[] | null {
 function ftsSubsetRecords(c: CatalogDb, filters: SearchFilters): CatalogRecord[] | null {
   if (filters.facets || filters.compatibleWith || filters.notCompatibleWith) return null;
   if (!ftsSegments(filters.query) || !tableExists(c, "resources_fts")) return null;
-  const cap = Math.max((filters.limit ?? 5) * 20, 200);
+  const cap = Math.max((filters.limit ?? 5) * 20, 1000);
   let ids: string[];
   try {
     ids = searchFts(c, filters.query ?? "", cap);
