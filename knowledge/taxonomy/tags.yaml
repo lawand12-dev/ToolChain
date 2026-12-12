@@ -25,6 +25,12 @@ tags:
   - slug: business-intelligence
     group: capability
     description: BI dashboards, governed metrics, or semantic-layer analytics over warehouse data.
+  - slug: database
+    group: capability
+    description: Database system or database-adjacent tooling.
+  - slug: memory
+    group: capability
+    description: Persistent memory, recall, or knowledge storage for agents and applications.
 
   # Ecosystems & languages
   - slug: typescript
