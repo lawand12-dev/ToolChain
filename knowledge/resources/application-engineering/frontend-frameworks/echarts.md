@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Apache ECharts 6.x is the current line per the official site; rendering can switch between Canvas and SVG."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.1.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Dashboards/analytics needing many chart types (line/bar/scatter/heatmap/funnel/geo) with tooltips, legends, brushes, and streaming updates.", evidence_ids: ["ev-002"]}
@@ -49,6 +49,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Apache ECharts official site describes an open-source JavaScript visualization library with 20+ chart types and Canvas/SVG rendering.", source_url: "https://echarts.apache.org/en/index.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The apache/echarts repository contains the ECharts library source, examples, and release changelog.", source_url: "https://github.com/apache/echarts", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms echarts latest stable version 6.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/echarts","source_tier":"tier2_registry_advisory","version_scope":"6.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest patch version wording on the official site (6.1 live banner) vs npm was not pinned in this revision."
   - "Map/geo component data licensing for built-in world maps was not pinned in this revision."

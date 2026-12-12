@@ -29,11 +29,11 @@ software_status:
   note: "Pyramid is mature and configuration-first; explicit wiring is a feature, so budget time for project setup conventions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.1"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The Pylons/pyramid repository distributes Pyramid under BSD-3-Clause terms.", source_url: "https://github.com/Pylons/pyramid", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Pyramid documentation presents Pyramid as a small, surveyable Python web framework built from composable components.", source_url: "https://docs.pylonsproject.org/projects/pyramid/en/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms pyramid latest stable version 2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyramid/json","source_tier":"tier2_registry_advisory","version_scope":"2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable pyramid version was not pinned in this revision; check official Pyramid releases."
   - "Exact supported Python range per Pyramid release was not pinned in this revision."

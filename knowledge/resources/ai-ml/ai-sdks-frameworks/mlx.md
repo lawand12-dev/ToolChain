@@ -41,11 +41,11 @@ software_status:
   note: "Apple-silicon array/ML framework (lazy evaluation, unified memory) with MLX examples and LLM tooling around it."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.32.5"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The ml-explore/mlx repository is MIT licensed and presents MLX as an array framework for Apple silicon.", "source_url": "https://github.com/ml-explore/mlx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MLX documentation covers arrays, operations, and neural-network modules on Apple silicon.", "source_url": "https://ml-explore.github.io/mlx/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms mlx latest stable version 0.32.5 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mlx/json","source_tier":"tier2_registry_advisory","version_scope":"0.32.5","observed_at":"2026-12-12"}
 unknowns:
   - "MLX-LM and converter tooling are adjacent projects with separate releases; pin mlx with the exact converter/checkpoint."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

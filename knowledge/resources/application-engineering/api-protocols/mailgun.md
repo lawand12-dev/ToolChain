@@ -14,7 +14,7 @@ maintainer: {name: "Mailgun (Sinch)", type: "company", url: "https://www.mailgun
 external_ids: {github_repo: "mailgun/mailgun-js", npm_package: "mailgun.js", purl: "pkg:npm/mailgun.js"}
 links: {official_site: "https://www.mailgun.com", documentation: "https://documentation.mailgun.com", repository: "https://github.com/mailgun/mailgun-js", changelog: null, pricing: "https://www.mailgun.com/pricing/", security_advisories: null}
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -48,6 +48,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Mailgun official pricing and docs describe RESTful email APIs, SMTP relay, custom sending domains, tracking, analytics, and webhooks.", source_url: "https://www.mailgun.com/pricing/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Mailgun official documentation covers sending APIs, inbound routes, templates, validation, and webhook events for email delivery.", source_url: "https://documentation.mailgun.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms mailgun.js license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mailgun.js","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact free/entry allowances, overage rates, and log-retention windows vary by plan; check the official pricing page."
   - "Dedicated IP minimum volume thresholds were not pinned in this revision."

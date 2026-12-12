@@ -41,11 +41,11 @@ software_status:
   note: "Lightweight cost-aware AutoML (AutoMLTask/AutoML search over sklearn/XGBoost/LightGBM etc.) from Microsoft Research."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.8.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The microsoft/FLAML repository is MIT licensed and presents FLAML as a lightweight AutoML library for cost-effective model tuning.", "source_url": "https://github.com/microsoft/FLAML", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "FLAML documentation covers AutoMLTask/AutoML usage, estimator lists, metrics, and time-budgeted search.", "source_url": "https://microsoft.github.io/FLAML/docs/Introduction", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms flaml latest stable version 2.8.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flaml/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.0","observed_at":"2026-12-12"}
 unknowns:
   - "Supported estimators, tasks, and optional extras vary by release; pin flaml with backend libraries and confirm the estimator zoo for your task."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

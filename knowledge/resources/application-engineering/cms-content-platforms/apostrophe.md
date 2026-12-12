@@ -13,7 +13,7 @@ maintainer: {name: "Apostrophe contributors", type: "community", url: "https://a
 external_ids: {npm_package: "apostrophe", purl: "pkg:npm/apostrophe", github_repo: "apostrophecms/apostrophe"}
 links: {official_site: "https://apostrophecms.com", documentation: "https://apostrophecms.com/docs/", repository: "https://github.com/apostrophecms/apostrophe", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.34.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "ApostropheCMS source is published in the apostrophecms/apostrophe repository; no SPDX licence is claimed in this record because licence terms were not verified here.", source_url: "https://github.com/apostrophecms/apostrophe", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ApostropheCMS documentation covers modules, pages and page trees, pieces, widgets, templates, users and permissions, media, and REST APIs.", source_url: "https://apostrophecms.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms apostrophe latest stable version 4.34.1 and license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/apostrophe","source_tier":"tier2_registry_advisory","version_scope":"4.34.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official ApostropheCMS releases."
   - "Current ApostropheCMS licence and commercial support terms were not verified in this revision."

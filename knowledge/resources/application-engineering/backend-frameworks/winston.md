@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.19.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Winston is distributed under the MIT License in the winstonjs/winston repository LICENSE file on GitHub.", source_url: "https://github.com/winstonjs/winston/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official winston README describes Winston as a simple and universal logging library with support for multiple transports.", source_url: "https://github.com/winstonjs/winston#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms winston latest stable version 3.19.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/winston","source_tier":"tier2_registry_advisory","version_scope":"3.19.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Winston releases."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.34.1"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "mediasoup is distributed under the ISC License in the versatica/mediasoup repository on GitHub.", source_url: "https://github.com/versatica/mediasoup/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official mediasoup v3 documentation describes Workers, Routers, Transports, Producers, and Consumers for Node.js WebRTC applications.", source_url: "https://mediasoup.org/documentation/v3/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms mediasoup latest stable version 3.34.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mediasoup","source_tier":"tier2_registry_advisory","version_scope":"3.34.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official mediasoup releases."
   - "Client-side protoo/device library versions per deployment were not pinned in this revision."

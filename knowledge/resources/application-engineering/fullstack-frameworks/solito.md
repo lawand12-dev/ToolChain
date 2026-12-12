@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Solito is distributed under the MIT License in the solito-dev/solito repository on GitHub.", source_url: "https://github.com/solito-dev/solito/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Solito documentation covers installation for Expo and Next.js, shared Link and router APIs, params, and platform navigation setup.", source_url: "https://solito.dev/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms solito latest stable version 5.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/solito","source_tier":"tier2_registry_advisory","version_scope":"5.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Solito releases."
   - "Current Expo Router and Next.js version compatibility was not pinned here."

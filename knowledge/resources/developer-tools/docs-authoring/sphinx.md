@@ -35,11 +35,11 @@ software_status:
   note: "Reference Python documentation builder, actively maintained and standard for Python project docs and autodoc API references."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.2.0"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official sphinx-doc/sphinx repository publishes Sphinx under the BSD 3-Clause licence terms.", source_url: "https://github.com/sphinx-doc/sphinx", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Sphinx's official documentation covers building projects, extensions, autodoc, and HTML/PDF output from reStructuredText sources.", source_url: "https://www.sphinx-doc.org/en/master/usage/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms Sphinx latest stable version 9.2.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/Sphinx/json","source_tier":"tier2_registry_advisory","version_scope":"9.2.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check sphinx-doc.org before citing one."
   - "Third-party extension quality and maintenance vary widely; pin extensions in your docs requirements file."

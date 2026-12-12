@@ -41,11 +41,11 @@ software_status:
   note: "Script-first Python web-app framework for data apps, dashboards, and internal ML tools."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.68.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The streamlit/streamlit repository is Apache-2.0 licensed and presents Streamlit for Python data apps.", "source_url": "https://github.com/streamlit/streamlit", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Streamlit documentation covers building apps with widgets, charts, and session state.", "source_url": "https://docs.streamlit.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms streamlit latest stable version 1.68.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/streamlit/json","source_tier":"tier2_registry_advisory","version_scope":"1.68.0","observed_at":"2026-12-12"}
 unknowns:
   - "Component and caching APIs evolve across releases; pin streamlit and test apps against the pinned version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

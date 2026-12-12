@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.17.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Spectral is distributed under the Apache License 2.0 in the stoplightio/spectral repository on GitHub.", source_url: "https://github.com/stoplightio/spectral", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Spectral documentation describes linting OpenAPI and AsyncAPI documents with built-in and custom rulesets from CLI and CI.", source_url: "https://github.com/stoplightio/spectral/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @stoplight/spectral-cli latest stable version 6.17.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@stoplight%2fspectral-cli","source_tier":"tier2_registry_advisory","version_scope":"6.17.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Spectral releases."
   - "Spectral 6.x ruleset migration specifics were not pinned here."

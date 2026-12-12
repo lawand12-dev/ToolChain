@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.6.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Tornado is distributed under the Apache License 2.0 in the tornadoweb/tornado repository.", source_url: "https://github.com/tornadoweb/tornado", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tornado documentation covers the HTTP server, RequestHandler handlers, routing, templates, streaming, and WebSockets.", source_url: "https://www.tornadoweb.org/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms tornado latest stable version 6.6.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tornado/json","source_tier":"tier2_registry_advisory","version_scope":"6.6.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Tornado releases."
   - "Supported Python versions per Tornado release were not pinned in this revision."

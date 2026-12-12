@@ -29,11 +29,11 @@ software_status:
   note: "Core library and commercial add-on terms differ; confirm which edition applies to the version you install."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "11.2.4"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The primefaces/primereact repository is the source for PrimeReact; exact core and add-on licence terms were not pinned in this revision.", source_url: "https://github.com/primefaces/primereact", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official PrimeReact site at primereact.org describes a broad React UI component library and installation via the primereact npm package.", source_url: "https://primereact.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms primereact latest stable version 11.2.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/primereact","source_tier":"tier2_registry_advisory","version_scope":"11.2.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact licence terms applicable to a given PrimeReact major, theme, or commercial add-on were not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check official PrimeReact releases."

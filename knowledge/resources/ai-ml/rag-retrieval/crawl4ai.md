@@ -41,11 +41,11 @@ software_status:
   note: "Async headless-browser crawler (Playwright-based) producing Markdown/fit-Markdown and structured extraction."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.9.6"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Crawl4AI is Apache-2.0 licensed on GitHub; it renders pages headlessly and extracts Markdown/structured content for LLMs.", "source_url": "https://github.com/unclecode/crawl4ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Crawl4AI documentation covers async crawling, Markdown generation, and structured extraction strategies.", "source_url": "https://docs.crawl4ai.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms crawl4ai latest stable version 0.9.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/crawl4ai/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.6","observed_at":"2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; run crawl4ai-setup to install pinned browser binaries and record them.", "Target-site blocking, JS complexity, and ToS constraints decide feasibility per site; this entry asserts no bypass capability."]
 spec:
   package_ecosystem: "PyPI"

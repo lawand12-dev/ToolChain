@@ -29,11 +29,11 @@ software_status:
   note: "Upstream primefaces/primevue states security fixes only, with development continuing at PrimeUI; existing MIT versions remain MIT."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.0.6"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Existing PrimeVue versions published under MIT remain MIT; the primefaces/primevue repository states security fixes only and development continuing at PrimeUI.", source_url: "https://github.com/primefaces/primevue", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official PrimeVue site describes a Vue UI component library with 90+ components installed via the primevue npm package.", source_url: "https://primevue.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms primevue latest stable version 5.0.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/primevue","source_tier":"tier2_registry_advisory","version_scope":"5.0.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable primevue version was not pinned in this revision; check official PrimeVue and PrimeUI releases."
   - "Exact current PrimeUI licence and migration terms were not pinned in this revision."

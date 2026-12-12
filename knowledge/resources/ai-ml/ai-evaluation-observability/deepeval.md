@@ -41,11 +41,11 @@ software_status:
   note: "Pytest-style LLM/unit evaluation framework from the Confident AI team; optional hosted dashboard via Confident AI."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.3.7"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The confident-ai/deepeval repository is Apache-2.0 licensed and presents DeepEval for LLM evaluation.", "source_url": "https://github.com/confident-ai/deepeval", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "DeepEval documentation covers LLMTestCase, metrics, and running evaluations with pytest.", "source_url": "https://deepeval.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms deepeval latest stable version 4.3.7 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deepeval/json","source_tier":"tier2_registry_advisory","version_scope":"4.3.7","observed_at":"2026-12-12"}
 unknowns:
   - "Metric implementations and judge-model defaults change across releases; pin deepeval and re-baseline thresholds on upgrade."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

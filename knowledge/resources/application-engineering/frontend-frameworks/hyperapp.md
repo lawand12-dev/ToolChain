@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.0.22"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "HyperApp is distributed under the MIT License in the jorgebucaran/hyperapp repository on GitHub.", source_url: "https://github.com/jorgebucaran/hyperapp/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official HyperApp site describes the framework, its state container, actions, effects, and getting-started usage.", source_url: "https://hyperapp.js.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms hyperapp latest stable version 2.0.22 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/hyperapp","source_tier":"tier2_registry_advisory","version_scope":"2.0.22","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official HyperApp releases."
   - "Documentation lives on the official site root, so links.documentation is intentionally null in this record."

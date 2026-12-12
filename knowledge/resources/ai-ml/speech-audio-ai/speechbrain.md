@@ -41,11 +41,11 @@ software_status:
   note: "Research toolkit with a pretrained-model zoo (ASR, speaker ID, emotion, enhancement) built on PyTorch."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.1.2"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The speechbrain/speechbrain repository is Apache-2.0 licensed and describes a PyTorch speech toolkit with pretrained models.", "source_url": "https://github.com/speechbrain/speechbrain", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "SpeechBrain documentation covers ASR, speaker recognition, and enhancement recipes and pretrained interfaces.", "source_url": "https://speechbrain.readthedocs.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms speechbrain latest stable version 1.1.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/speechbrain/json","source_tier":"tier2_registry_advisory","version_scope":"1.1.2","observed_at":"2026-12-12"}
 unknowns:
   - "Pretrained interface names and checkpoint licences differ per model in the zoo; verify the exact model card before use."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

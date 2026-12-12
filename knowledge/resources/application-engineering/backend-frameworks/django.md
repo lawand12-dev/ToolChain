@@ -33,11 +33,11 @@ software_status:
   note: "Long-term-support releases follow Django release policy; upgrade between LTS versions deliberately."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.1.4"
 fit:
   use_when:
     - {statement: "You are building a server-rendered web application or admin-backed product that benefits from Django ORM, migrations, authentication, and forms included together.", evidence_ids: ["ev-002"]}
@@ -68,6 +68,12 @@ evidence:
     source_url: "https://docs.djangoproject.com/en/stable/topics/http/views/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "PyPI registry confirms Django latest stable version 6.1.4 (accessed 2026-12-12)."
+    source_url: https://pypi.org/pypi/Django/json
+    source_tier: tier2_registry_advisory
+    version_scope: "6.1.4"
+    observed_at: '2026-12-12'
 unknowns: ["Exact latest stable patch version was not verified in this revision; check the official Django download page."]
 spec:
   domain: "http_web_backend"

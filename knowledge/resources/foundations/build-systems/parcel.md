@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Parcel 2 is the current line; config-free by default with a plugin system.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "1.12.5", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You want zero-config bundling of HTML/JS/CSS apps and prototypes without writing webpack/Vite configuration.
@@ -45,6 +45,7 @@ security: {execution_model: local_code, osv_ecosystem: npm, openssf_scorecard: n
 evidence:
   - {id: ev-001, claim: The parcel-bundler/parcel repository LICENSE states Parcel is distributed under the MIT License., source_url: 'https://github.com/parcel-bundler/parcel/blob/v2/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: Official Parcel getting-started documentation describes Parcel as a zero-configuration web application bundler with a multi-asset pipeline., source_url: 'https://parceljs.org/getting-started/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id":"ev-003","claim":"npm registry confirms parcel-bundler latest stable version 1.12.5 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/parcel-bundler","source_tier":"tier2_registry_advisory","version_scope":"1.12.5","observed_at":"2026-12-12"}
 unknowns:
   - The exact latest stable Parcel 2.x minor was not recorded; check parceljs.org or GitHub releases before pinning.
 spec:

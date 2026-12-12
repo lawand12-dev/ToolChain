@@ -26,7 +26,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Leaflet is BSD-2-Clause (GitHub org repositories show BSD-2-Clause); map tiles come from providers such as OpenStreetMap or commercial vendors."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.9.4", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Browser maps needing pan/zoom, markers, popups, and GeoJSON/vector layers with a small, framework-free API.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The Leaflet/Leaflet repository shows the BSD-2-Clause license for the Leaflet JavaScript mapping library.", source_url: "https://github.com/Leaflet/Leaflet", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Leaflet official reference/docs cover maps, tile layers, markers, GeoJSON layers, controls, and events for interactive web maps.", source_url: "https://leafletjs.com/reference.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms leaflet latest stable version 1.9.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/leaflet","source_tier":"tier2_registry_advisory","version_scope":"1.9.4","observed_at":"2026-12-12"}
 unknowns:
   - "Tile-provider terms and pricing (for example hosted basemaps) are provider-specific and were not pinned in this revision."
   - "Leaflet 2.x packaging/module changes were not pinned; this revision describes the Leaflet 1.x line."

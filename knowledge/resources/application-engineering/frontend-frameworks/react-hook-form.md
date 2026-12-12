@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "React-only library built around uncontrolled components subscribed via refs, with resolvers for external schema validators."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.93.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "React forms (settings, checkout, CRUD) where uncontrolled inputs minimise re-renders on large forms.", evidence_ids: ["ev-002"]}
@@ -49,6 +49,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The react-hook-form/react-hook-form repository is the MIT-licensed React form library using uncontrolled inputs to minimise re-renders.", source_url: "https://github.com/react-hook-form/react-hook-form", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "React Hook Form official docs cover useForm/register/Controller, validation resolvers, field arrays, and devtools.", source_url: "https://react-hook-form.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms react-hook-form latest stable version 7.93.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-hook-form","source_tier":"tier2_registry_advisory","version_scope":"7.93.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not pinned in this revision; check react-hook-form releases."
   - "Resolver package versions for specific schema libraries (Zod/Yup/etc.) were not pinned in this revision."

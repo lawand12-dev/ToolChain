@@ -33,11 +33,11 @@ software_status:
   note: "Apollo Server major versions change standalone-server and integration APIs; check the package major in official docs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.0.0"
 fit:
   use_when:
     - {statement: "You are implementing a GraphQL API in Node.js/TypeScript and want a maintained server with resolvers, context, plugins, and an explorer.", evidence_ids: ["ev-002"]}
@@ -67,6 +67,12 @@ evidence:
     source_url: "https://www.apollographql.com/docs/apollo-server/getting-started"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "npm registry confirms @apollo/server latest stable version 6.0.0 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/@apollo%2fserver
+    source_tier: tier2_registry_advisory
+    version_scope: "6.0.0"
+    observed_at: '2026-12-12'
 unknowns: ["Exact latest @apollo/server major/patch was not verified in this revision; check npm/releases for the current major."]
 spec:
   package_ecosystem: "npm"

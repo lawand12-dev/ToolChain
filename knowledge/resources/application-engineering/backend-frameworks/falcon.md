@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.4.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Falcon is distributed under the Apache License 2.0 in the falconry/falcon repository on GitHub.", source_url: "https://github.com/falconry/falcon/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Falcon documentation covers WSGI/ASGI apps, routing, resources, middleware, testing, and deployment.", source_url: "https://falcon.readthedocs.io/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms falcon latest stable version 4.4.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/falcon/json","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Falcon releases."
   - "Falcon 4.x ASGI and testing migration specifics were not pinned here."

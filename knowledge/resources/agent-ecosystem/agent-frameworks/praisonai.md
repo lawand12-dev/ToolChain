@@ -50,11 +50,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "4.9.0"
   lts: null
   tracked_majors: []
 fit:
@@ -113,8 +113,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "PyPI registry confirms praisonai latest stable version 4.9.0 (accessed 2026-12-12)."
+  source_url: https://pypi.org/pypi/praisonai/json
+  source_tier: tier2_registry_advisory
+  version_scope: "4.9.0"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Hosted/enterprise PraisonAI pricing was not pinned here.
 spec:
   domain: multi_agent_framework

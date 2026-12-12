@@ -41,11 +41,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.3.3"
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Lit is distributed under the BSD-3-Clause License in the lit/lit repository on GitHub.", source_url: "https://github.com/lit/lit/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Lit describes its purpose, installation, and core APIs at the official site.", source_url: "https://lit.dev/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms lit latest stable version 3.3.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lit","source_tier":"tier2_registry_advisory","version_scope":"3.3.3","observed_at":"2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

@@ -15,7 +15,7 @@ maintainer: {name: "Braintree (PayPal)", type: "company", url: "https://develope
 external_ids: {github_repo: "braintree/braintree_node", npm_package: "braintree", purl: "pkg:npm/braintree"}
 links: {official_site: "https://developer.paypal.com/braintree", documentation: "https://developer.paypal.com/braintree/docs", repository: "https://github.com/braintree/braintree_node", changelog: null, pricing: "https://www.braintreepayments.com/products-and-features", security_advisories: null}
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -27,7 +27,7 @@ platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Official server SDK for the Braintree gateway (a PayPal service); hosted processing terms govern transactions."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.41.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Checkouts that want Drop-in/Hosted Fields plus PayPal, Venmo, and Apple Pay acceptance behind one gateway tokenization flow.", evidence_ids: ["ev-002"]}
@@ -49,6 +49,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The braintree/braintree_node repository is the official Braintree Node.js library for server-side payment processing.", source_url: "https://github.com/braintree/braintree_node", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Braintree official developer docs describe Drop-in/Hosted Fields tokenization, transactions, webhooks, and sandbox testing.", source_url: "https://developer.paypal.com/braintree/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms braintree latest stable version 3.41.1 and license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/braintree","source_tier":"tier2_registry_advisory","version_scope":"3.41.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact SDK licence text in the repository was not pinned in this revision; hosted Braintree terms govern processing."
   - "Current per-transaction and gateway fee schedules were not pinned; verify on the official Braintree site."

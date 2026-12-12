@@ -41,11 +41,11 @@ software_status:
   note: "Git-for-data layer (dvc add/pull/push, dvc.yaml pipelines, experiment tracking) over object-storage remotes."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.67.1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The iterative/dvc repository is Apache-2.0 licensed and presents DVC for data/model versioning.", "source_url": "https://github.com/iterative/dvc", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "DVC documentation covers get-started, data versioning, and pipeline (dvc.yaml) workflows.", "source_url": "https://dvc.org/doc", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms dvc latest stable version 3.67.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dvc/json","source_tier":"tier2_registry_advisory","version_scope":"3.67.1","observed_at":"2026-12-12"}
 unknowns:
   - "Remote storage types, Studio/hosted features, and pipeline syntax evolve across majors; pin dvc with your remote config."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

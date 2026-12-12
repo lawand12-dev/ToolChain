@@ -41,11 +41,11 @@ software_status:
   note: "FastChat is in maintenance mode; new serving deployments should evaluate vLLM/SGLang and current upstream activity first."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.2.36"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The lm-sys/FastChat repository is Apache-2.0 licensed and presents FastChat for training, serving, and evaluating LLMs.", "source_url": "https://github.com/lm-sys/FastChat", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The FastChat README documents launching OpenAI-compatible API servers, model workers, and training/evaluation workflows.", "source_url": "https://github.com/lm-sys/FastChat#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms fschat latest stable version 0.2.36 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fschat/json","source_tier":"tier2_registry_advisory","version_scope":"0.2.36","observed_at":"2026-12-12"}
 unknowns:
   - "Upstream maintenance status and supported model/torch combinations change over time; confirm activity and pin fschat with your exact model revision."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

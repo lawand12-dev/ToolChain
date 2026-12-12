@@ -41,11 +41,11 @@ software_status:
   note: "Primarily optimised for NVIDIA GPUs; building engines is a compile step separate from serving."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "TensorRT-LLM is Apache-2.0 licensed on GitHub under NVIDIA/TensorRT-LLM.", "source_url": "https://github.com/NVIDIA/TensorRT-LLM/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official TensorRT-LLM documentation covers building TensorRT engines and serving LLMs with the Python API and trtllm-serve.", "source_url": "https://nvidia.github.io/TensorRT-LLM/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms tensorrt-llm latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tensorrt-llm/json","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; pin the pip/container version your driver and CUDA stack require.", "Throughput and quantization quality vary by GPU generation, model, and precision; benchmark on target hardware."]
 spec:
   package_ecosystem: "PyPI"

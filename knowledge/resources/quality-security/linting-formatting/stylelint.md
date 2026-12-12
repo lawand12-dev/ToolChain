@@ -40,11 +40,11 @@ software_status:
   note: "Shared configs (for example stylelint-config-standard) provide opinionated rule sets."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "18.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -77,6 +77,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "npm registry confirms stylelint latest stable version 18.2.0 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/stylelint
+    source_tier: tier2_registry_advisory
+    version_scope: "18.2.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable stylelint version was not pinned in this entry; check releases and config compatibility before upgrading."
   - "Shareable config compatibility (for example stylelint-config-standard majors) must match your stylelint major."

@@ -41,11 +41,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.109.0"
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sass is distributed under the MIT License in the sass/dart-sass repository on GitHub.", source_url: "https://github.com/sass/dart-sass/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Sass describes its purpose, installation, and core APIs at the official site.", source_url: "https://sass-lang.com/install/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms sass latest stable version 1.109.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/sass","source_tier":"tier2_registry_advisory","version_scope":"1.109.0","observed_at":"2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest Dart Sass patch version at review time."
 spec:

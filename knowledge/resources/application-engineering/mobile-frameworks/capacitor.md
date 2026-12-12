@@ -33,11 +33,11 @@ software_status:
   note: "Capacitor major releases track iOS/Android platform and Xcode/Android Studio requirements."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.2.0"
 fit:
   use_when:
     - {statement: "You already have a web app (React, Vue, Angular, or plain TypeScript) and need to package it for iOS and Android with native plugins.", evidence_ids: ["ev-002"]}
@@ -68,6 +68,12 @@ evidence:
     source_url: "https://capacitorjs.com/docs/getting-started"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "npm registry confirms @capacitor/core latest stable version 9.2.0 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/@capacitor%2fcore
+    source_tier: tier2_registry_advisory
+    version_scope: "9.2.0"
+    observed_at: '2026-12-12'
 unknowns: ["Exact latest Capacitor major/patch was not verified in this revision; check official Capacitor releases."]
 spec:
   domain: "cross_platform_mobile"

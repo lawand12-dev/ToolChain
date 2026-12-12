@@ -41,11 +41,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.7.3"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ant Design is distributed under the MIT License in the ant-design/ant-design repository on GitHub.", source_url: "https://github.com/ant-design/ant-design/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Ant Design describes its purpose, installation, and core APIs at the official site.", source_url: "https://ant.design/docs/react/getting-started/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms antd latest stable version 6.7.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/antd","source_tier":"tier2_registry_advisory","version_scope":"6.7.3","observed_at":"2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

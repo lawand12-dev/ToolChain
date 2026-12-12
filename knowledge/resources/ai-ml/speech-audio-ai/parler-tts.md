@@ -41,11 +41,11 @@ software_status:
   note: "Description-conditioned TTS (Parler-TTS mini/large) built on Descript Audio Codec; pin checkpoint revision."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.2.3"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The huggingface/parler-tts repository is Apache-2.0 licensed and presents Parler-TTS for text-to-speech.", "source_url": "https://github.com/huggingface/parler-tts", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Hugging Face documentation describes Parler-TTS models conditioned on text descriptions of the voice.", "source_url": "https://huggingface.co/docs/transformers/main/model_doc/parler_tts", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms parler-tts latest stable version 0.2.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/parler-tts/json","source_tier":"tier2_registry_advisory","version_scope":"0.2.3","observed_at":"2026-12-12"}
 unknowns:
   - "Checkpoint sizes, description conditioning, and DAC codec pairing vary by release; pin parler-tts with the checkpoint."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

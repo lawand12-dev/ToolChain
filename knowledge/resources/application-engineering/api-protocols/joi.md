@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "18.3.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Joi is distributed under the BSD-3-Clause terms in the hapijs/joi repository LICENSE.md file on GitHub.", source_url: "https://github.com/hapijs/joi/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official hapijs/joi README presents Joi as a data validation library driven by a schema description language with alternatives and error reporting.", source_url: "https://github.com/hapijs/joi#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms joi latest stable version 18.3.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/joi","source_tier":"tier2_registry_advisory","version_scope":"18.3.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Joi releases."
 spec:

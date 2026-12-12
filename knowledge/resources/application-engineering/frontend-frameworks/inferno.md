@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "10.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Inferno is distributed under the MIT License in the infernojs/inferno repository on GitHub.", source_url: "https://github.com/infernojs/inferno/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Inferno documentation describes getting started, JSX, components, and rendering APIs.", source_url: "https://infernojs.org/docs/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms inferno latest stable version 10.0.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/inferno","source_tier":"tier2_registry_advisory","version_scope":"10.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Inferno releases."
   - "Long-term maintainer capacity and release cadence were not pinned in this revision."

@@ -41,11 +41,11 @@ software_status:
   note: "Unified task/actor runtime with Data, Train, Tune, and Serve libraries for distributed ML."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.61.0"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The ray-project/ray repository is Apache-2.0 licensed and describes Ray as a unified framework for scaling AI and Python applications.", "source_url": "https://github.com/ray-project/ray", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Ray documentation covers core tasks/actors plus Data, Train, Tune, and Serve libraries.", "source_url": "https://docs.ray.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms ray latest stable version 2.61.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ray/json","source_tier":"tier2_registry_advisory","version_scope":"2.61.0","observed_at":"2026-12-12"}
 unknowns:
   - "Library APIs (Train/Serve/Data) and the ray[default] extras evolve per release; pin ray extras with your ML stack."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

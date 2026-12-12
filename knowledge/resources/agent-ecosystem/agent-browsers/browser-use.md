@@ -50,11 +50,11 @@ software_status:
   note: Python library by Browser Use; can drive a local Chromium or a hosted cloud browser.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.0.12"
   lts: null
   tracked_majors: []
 fit:
@@ -107,8 +107,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "PyPI registry confirms browser-use latest stable version 1.0.12 (accessed 2026-12-12)."
+  source_url: https://pypi.org/pypi/browser-use/json
+  source_tier: tier2_registry_advisory
+  version_scope: "1.0.12"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Hosted Browser Use cloud pricing and browser limits were not pinned here.
 spec:
   package_ecosystem: pypi

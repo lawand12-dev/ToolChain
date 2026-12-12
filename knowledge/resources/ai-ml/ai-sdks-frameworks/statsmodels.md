@@ -41,11 +41,11 @@ software_status:
   note: "The inference/diagnostics layer of the Python stats stack (formula API, rich result objects) on top of NumPy/SciPy/pandas."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.15.0"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The statsmodels/statsmodels repository is BSD-3-Clause licensed and presents statsmodels for statistical modelling in Python.", "source_url": "https://github.com/statsmodels/statsmodels", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "statsmodels documentation covers regression, GLM, time-series models, diagnostics, and the formula API.", "source_url": "https://www.statsmodels.org/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms statsmodels latest stable version 0.15.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/statsmodels/json","source_tier":"tier2_registry_advisory","version_scope":"0.15.0","observed_at":"2026-12-12"}
 unknowns:
   - "Model classes and result APIs evolve across majors; pin statsmodels with NumPy/SciPy/pandas and snapshot expected summary outputs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

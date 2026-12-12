@@ -41,11 +41,11 @@ software_status:
   note: "Explainable Boosting Machines (glass-box) plus black-box explainers and interactive dashboards for performance and feature effects."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.7.8"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The interpretml/interpret repository is MIT licensed and presents InterpretML for interpretable and explained models.", "source_url": "https://github.com/interpretml/interpret", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "InterpretML documentation covers glass-box EBM models, black-box explainers, and interactive explanations.", "source_url": "https://interpret.ml/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms interpret latest stable version 0.7.8 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/interpret/json","source_tier":"tier2_registry_advisory","version_scope":"0.7.8","observed_at":"2026-12-12"}
 unknowns:
   - "Explainer APIs, dashboard formats, and EBM hyperparameters evolve across releases; pin interpret and snapshot explanation outputs in tests."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

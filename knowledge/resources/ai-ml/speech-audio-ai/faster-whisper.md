@@ -42,11 +42,11 @@ software_status:
   note: "CTranslate2-backed Whisper inference with 8-bit/16-bit compute types and VAD filtering options."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.2.1"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The SYSTRAN/faster-whisper repository is MIT licensed and describes a faster Whisper transcription implementation.", "source_url": "https://github.com/SYSTRAN/faster-whisper", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The faster-whisper README documents CTranslate2 models, compute types, and the transcribe API.", "source_url": "https://github.com/SYSTRAN/faster-whisper#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms faster-whisper latest stable version 1.2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/faster-whisper/json","source_tier":"tier2_registry_advisory","version_scope":"1.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Model size, compute_type, and device choices change speed/accuracy materially; benchmark per hardware and language."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

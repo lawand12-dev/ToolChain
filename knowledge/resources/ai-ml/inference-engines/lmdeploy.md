@@ -41,11 +41,11 @@ software_status:
   note: "Compression + deployment toolkit (quantization, TurboMind/vLLM backends, OpenAI-compatible serving)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.18.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The InternLM/lmdeploy repository is Apache-2.0 licensed and presents LMDeploy for LLM/VLM deployment.", "source_url": "https://github.com/InternLM/lmdeploy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LMDeploy documentation covers quantization, deployment, and serving models.", "source_url": "https://lmdeploy.readthedocs.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms lmdeploy latest stable version 0.18.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lmdeploy/json","source_tier":"tier2_registry_advisory","version_scope":"0.18.0","observed_at":"2026-12-12"}
 unknowns:
   - "Supported models, backends, and quantization formats vary by release; pin lmdeploy with model revision and backend build."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

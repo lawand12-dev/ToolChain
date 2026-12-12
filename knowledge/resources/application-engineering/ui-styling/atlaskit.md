@@ -13,7 +13,7 @@ maintainer: {name: "Atlassian", type: "company", url: "https://atlaskit.atlassia
 external_ids: {npm_package: "@atlaskit/button", purl: "pkg:npm/%40atlaskit/button", github_repo: "atlassian/atlaskit"}
 links: {official_site: "https://atlaskit.atlassian.com", documentation: null, repository: "https://github.com/atlassian/atlaskit", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -29,11 +29,11 @@ software_status:
   note: "Atlaskit packages version independently; confirm per-package terms for the versions you install."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "25.8.6"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The atlassian/atlaskit repository is the source for Atlaskit packages; exact licensing is mixed per package and was not pinned to a single SPDX identifier here.", source_url: "https://github.com/atlassian/atlaskit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Atlaskit site describes Atlaskit React components, tokens, and per-package installation for Atlassian-style interfaces.", source_url: "https://atlaskit.atlassian.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @atlaskit/button latest stable version 25.8.6 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@atlaskit%2fbutton","source_tier":"tier2_registry_advisory","version_scope":"25.8.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact licence terms applicable to a given Atlaskit package and version were not pinned in this revision."
   - "Exact latest stable patch versions per package were not verified in this revision."

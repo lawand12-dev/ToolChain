@@ -26,7 +26,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Canvas-based charts; official docs state MIT licence and first-class TypeScript typings with framework wrappers."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "4.6.3", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Admin/dashboards needing standard bar/line/pie/doughnut/radar charts with a small, well-known API.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Chart.js official docs state it is open-source under the permissive MIT license with built-in TypeScript typings.", source_url: "https://www.chartjs.org/docs/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The chartjs/Chart.js repository contains the library source, docs, and release history for the canvas charting library.", source_url: "https://github.com/chartjs/Chart.js", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms chart.js latest stable version 4.6.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/chart.js","source_tier":"tier2_registry_advisory","version_scope":"4.6.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not pinned in this revision; check chartjs/Chart.js releases."
   - "V4 plugin ecosystem maturity for niche chart types was not pinned in this revision."

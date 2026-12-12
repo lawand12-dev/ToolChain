@@ -40,11 +40,11 @@ software_status:
   note: "Python library record via the mem0ai PyPI package (pip install mem0ai); exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.2.1"
   lts: null
   tracked_majors: []
 fit:
@@ -95,8 +95,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "PyPI registry confirms mem0ai latest stable version 2.2.1 (accessed 2026-12-12)."
+  source_url: https://pypi.org/pypi/mem0ai/json
+  source_tier: tier2_registry_advisory
+  version_scope: "2.2.1"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Hosted Mem0 pricing, limits, and provider defaults were not pinned here.
 spec:
   package_ecosystem: pypi

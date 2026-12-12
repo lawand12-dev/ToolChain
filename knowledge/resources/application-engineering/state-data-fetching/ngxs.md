@@ -29,11 +29,11 @@ software_status:
   note: "NGXS publishes Angular-versioned packages; pin @ngxs/store to your Angular major."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "22.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The ngxs/store repository distributes NGXS under the MIT License.", source_url: "https://github.com/ngxs/store", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official NGXS site describes actions, state, selectors, and plugins for Angular state management.", source_url: "https://www.ngxs.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @ngxs/store latest stable version 22.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@ngxs%2fstore","source_tier":"tier2_registry_advisory","version_scope":"22.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable NGXS version was not verified in this revision; check official NGXS releases."
   - "Exact @ngxs/store version per Angular major was not pinned in this revision; check the installed Angular major."

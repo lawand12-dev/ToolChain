@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.7.17"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Omi is distributed under the MIT License in the Tencent/omi repository on GitHub.", source_url: "https://github.com/Tencent/omi/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Omi site describes Omi as a Web Components framework with virtual DOM and shadow DOM support.", source_url: "https://omi.js.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms omi latest stable version 7.7.17 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/omi","source_tier":"tier2_registry_advisory","version_scope":"7.7.17","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Omi releases."
   - "Documentation lives on the official site, so links.documentation is intentionally null in this record."

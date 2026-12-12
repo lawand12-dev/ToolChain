@@ -33,11 +33,11 @@ software_status:
   note: "AdonisJS v6 is the TypeScript-first major line documented at adonisjs.com."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.7.2"
 fit:
   use_when:
     - {statement: "You are building a TypeScript Node.js backend and want routing, controllers, validation, ORM integration, and auth in one conventional framework.", evidence_ids: ["ev-002"]}
@@ -69,6 +69,12 @@ evidence:
     source_url: "https://adonisjs.com/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "npm registry confirms @adonisjs/core latest stable version 7.7.2 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/@adonisjs%2fcore
+    source_tier: tier2_registry_advisory
+    version_scope: "7.7.2"
+    observed_at: '2026-12-12'
 unknowns: ["Exact latest stable patch version was not verified in this revision; check the official AdonisJS releases."]
 spec:
   domain: "http_web_backend"

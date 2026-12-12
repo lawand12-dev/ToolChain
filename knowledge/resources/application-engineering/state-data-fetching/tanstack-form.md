@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "TanStack/form is distinct from TanStack/query: it manages form state and validation, not server-cache fetching."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.33.6", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Typed React (or Vue/Solid) forms needing fine-grained field state, async validation, and array fields without re-render storms.", evidence_ids: ["ev-002"]}
@@ -49,6 +49,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "TanStack Form official docs describe a headless, type-safe form-state library with field/form validation for React and other frameworks.", source_url: "https://tanstack.com/form/latest/docs/overview", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The TanStack/form repository contains the MIT-licensed form library core and framework adapters.", source_url: "https://github.com/TanStack/form", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @tanstack/react-form latest stable version 1.33.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@tanstack%2freact-form","source_tier":"tier2_registry_advisory","version_scope":"1.33.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version and adapter parity (e.g. non-React adapters) were not pinned in this revision."
   - "Schema-validator adapter recommendations (Zod/Valibot/ArkType) per app were not pinned in this revision."

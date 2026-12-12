@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T10:41:33.000Z",
+  "generated_at": "2026-12-12T10:48:09.000Z",
   "schema_version": "2.0.0",
   "total_resources": 2002,
   "items": [
@@ -101,11 +101,11 @@
         "api-first"
       ],
       "summary": "Microsoft's official MCP server that gives MCP-compatible agents tools to manage Azure resources through natural language using the signed-in Azure identity.",
-      "latest_stable": null,
-      "license_spdx": null,
+      "latest_stable": "3.0.3",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "mcp:brave-search",
@@ -385,11 +385,11 @@
         "api-first"
       ],
       "summary": "Google's official MCP servers for Google Cloud, led by the gcloud MCP server that lets AI assistants interact with Google Cloud through the gcloud CLI and related APIs.",
-      "latest_stable": null,
-      "license_spdx": null,
+      "latest_stable": "0.5.3",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "mcp:git",
@@ -892,11 +892,11 @@
         "documentation"
       ],
       "summary": "Shopify's official local Dev MCP server giving coding agents Shopify documentation, API schemas, and GraphQL validation tools with no store authentication required.",
-      "latest_stable": null,
-      "license_spdx": null,
+      "latest_stable": "1.19.7",
+      "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "mcp:slack-mcp",
@@ -1820,11 +1820,11 @@
         "cli-first"
       ],
       "summary": "Official create-remix scaffolding CLI that generates a new Remix application (nested routes, loaders, actions) from a starter template with one command.",
-      "latest_stable": null,
+      "latest_stable": "2.17.5",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:create-t3-app",
@@ -4192,11 +4192,11 @@
         "runtime"
       ],
       "summary": "Hugging Face Apache-2.0 library that launches PyTorch training/inference across devices and distributed setups with mixed precision and minimal code changes.",
-      "latest_stable": null,
+      "latest_stable": "1.16.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:accumulo",
@@ -4346,11 +4346,11 @@
         "routing"
       ],
       "summary": "TypeScript-first Node.js web framework providing routing, controllers, middleware, ORM integration, validation, and auth primitives.",
-      "latest_stable": null,
+      "latest_stable": "7.7.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:adyen",
@@ -4367,7 +4367,7 @@
         "nodejs"
       ],
       "summary": "Adyen official Node.js/TypeScript API library for Checkout, Payments, Recurring, Management, and webhook (HMAC) handling across Adyen's global payment platform.",
-      "latest_stable": null,
+      "latest_stable": "32.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -4433,11 +4433,11 @@
         "performance"
       ],
       "summary": "WebXR framework built on Three.js that creates 3D and VR scenes declaratively with HTML entities, reusable components, and primitives.",
-      "latest_stable": null,
+      "latest_stable": "1.8.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ag-grid",
@@ -4454,7 +4454,7 @@
         "javascript"
       ],
       "summary": "MIT-licensed (Community) high-performance JavaScript data grid for React/Angular/Vue/vanilla with sorting, filtering, editing, virtualisation, and separately licensed Enterprise features.",
-      "latest_stable": null,
+      "latest_stable": "37.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -4475,11 +4475,11 @@
         "llm-sdk"
       ],
       "summary": "Open-source Python framework for building multi-agent conversational systems where specialized agents collaborate through conversation and tools.",
-      "latest_stable": null,
+      "latest_stable": "1.4.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:agda",
@@ -4516,11 +4516,11 @@
         "llm-sdk"
       ],
       "summary": "Observability and evaluation platform for LLM agents that traces runs, tool calls, costs, and errors so agent behaviour can be debugged and monitored.",
-      "latest_stable": null,
+      "latest_stable": "0.4.21",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:agno",
@@ -4540,11 +4540,11 @@
         "extensible"
       ],
       "summary": "Apache-2.0 Python framework for building, running, and managing tool-using AI agents with memory, knowledge, and multi-agent teams.",
-      "latest_stable": null,
+      "latest_stable": "3.3.3",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:agora",
@@ -4683,11 +4683,11 @@
         "open-standard"
       ],
       "summary": "JSON Schema validator for JavaScript that compiles schemas into fast validation functions, with support for drafts 6, 7, 2019-09, and 2020-12.",
-      "latest_stable": null,
+      "latest_stable": "8.20.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:akamai",
@@ -4725,11 +4725,11 @@
         "frontend"
       ],
       "summary": "Reactive state management library for Angular and TypeScript, built on RxJS with entity stores, immutable updates, and query helpers for normalized collections.",
-      "latest_stable": null,
+      "latest_stable": "8.0.1",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:alacritty",
@@ -4766,11 +4766,11 @@
         "performance"
       ],
       "summary": "MIT Python library for fast image/video data augmentation with composable transforms for training pipelines.",
-      "latest_stable": null,
+      "latest_stable": "2.0.8",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:alertmanager",
@@ -4887,11 +4887,11 @@
         "components"
       ],
       "summary": "Rugged, minimal JavaScript framework adding declarative reactive behaviour to server-rendered HTML with lightweight x-data directives.",
-      "latest_stable": null,
+      "latest_stable": "3.17.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:amazon-bedrock",
@@ -5013,11 +5013,11 @@
         "routing"
       ],
       "summary": "Meta-framework built on Angular and Vite that adds file-based routing, server-side rendering, API routes, and static generation to Angular applications.",
-      "latest_stable": null,
+      "latest_stable": "3.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:anchor-browser",
@@ -5095,11 +5095,11 @@
         "accessibility"
       ],
       "summary": "Angular Material is Google's Angular component library implementing Material Design with accessible @angular/cdk-based components, theming, and Angular forms support.",
-      "latest_stable": null,
+      "latest_stable": "22.3.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:angularjs",
@@ -5116,11 +5116,11 @@
         "routing"
       ],
       "summary": "Legacy JavaScript MVW framework that extended HTML with data binding, directives, scopes, and dependency injection for single-page applications before support ended.",
-      "latest_stable": null,
+      "latest_stable": "1.8.3",
       "license_spdx": "MIT",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ansible",
@@ -5204,11 +5204,11 @@
         "accessibility"
       ],
       "summary": "Enterprise-class React UI library with a complete component set, strong data-display components, and design guidance for back-office applications.",
-      "latest_stable": null,
+      "latest_stable": "6.7.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:anthropic-api",
@@ -5377,11 +5377,11 @@
         "python"
       ],
       "summary": "Python LLM serving engine forked from vLLM by Predibase, offering OpenAI-compatible serving for open-weight models with continuous batching on GPUs.",
-      "latest_stable": null,
+      "latest_stable": "0.25.0",
       "license_spdx": "Apache-2.0",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:apify",
@@ -5483,11 +5483,11 @@
         "nodejs"
       ],
       "summary": "Production-ready GraphQL server for Node.js providing schema/resolver execution, the Apollo Sandbox explorer, and plugin hooks.",
-      "latest_stable": null,
+      "latest_stable": "6.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:apostrophe",
@@ -5505,11 +5505,11 @@
         "extensible"
       ],
       "summary": "Node.js content management system and framework building page trees, structured content pieces, widgets, media, and user management on Express and Vue.",
-      "latest_stable": null,
-      "license_spdx": null,
+      "latest_stable": "4.34.1",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:appium",
@@ -5677,11 +5677,11 @@
         "components"
       ],
       "summary": "ByteDance enterprise UI library with a broad React component set, design tokens, and form and data components; a separate Vue variant also exists.",
-      "latest_stable": null,
+      "latest_stable": "2.66.19",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:arduino",
@@ -5782,11 +5782,11 @@
         "open-source"
       ],
       "summary": "Accessible React component toolkit providing unstyled primitives for dialogs, menus, comboboxes, and other interactive widgets with composable state hooks.",
-      "latest_stable": null,
+      "latest_stable": "0.4.44",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:arize",
@@ -5847,11 +5847,11 @@
         "state-management"
       ],
       "summary": "Headless UI component library with state machines and accessible behaviors for React, Solid, Vue, and Svelte design-system components without preset styles.",
-      "latest_stable": null,
+      "latest_stable": "5.40.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:arktype",
@@ -5867,11 +5867,11 @@
         "typed"
       ],
       "summary": "TypeScript schema validator that parses runtime data with concise type-scope syntax and narrows TypeScript types by construction.",
-      "latest_stable": null,
+      "latest_stable": "3.0.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:arm-gnu",
@@ -6177,11 +6177,11 @@
         "accessibility"
       ],
       "summary": "Atlassian's collection of React UI components, patterns, and tokens used across Atlassian products, installed per package with mixed licensing across packages.",
-      "latest_stable": null,
-      "license_spdx": null,
+      "latest_stable": "25.8.6",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:atmos",
@@ -6242,11 +6242,11 @@
         "extensible"
       ],
       "summary": "Lightweight Python framework for building modular LLM agents from reusable schemas, tools, and prompts with predictable structured outputs.",
-      "latest_stable": null,
+      "latest_stable": "2.16.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:atuin",
@@ -6286,11 +6286,11 @@
         "gpu-inference"
       ],
       "summary": "MIT Meta Python library for audio generation (MusicGen, AudioGen, EnCodec) from text prompts, runnable locally.",
-      "latest_stable": null,
+      "latest_stable": "1.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:aurora",
@@ -6411,11 +6411,11 @@
         "api-first"
       ],
       "summary": "Python library for OAuth 1.0/2.0 and OpenID Connect clients and providers, JOSE signing and verification, and framework integrations for web applications.",
-      "latest_stable": null,
+      "latest_stable": "1.9.11",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:autogen",
@@ -6451,11 +6451,11 @@
         "evaluation"
       ],
       "summary": "Apache-2.0 AWS AutoML toolkit for tabular, text, image, and time-series prediction with automated model selection and ensembling.",
-      "latest_stable": null,
+      "latest_stable": "1.6.3",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ava",
@@ -6475,11 +6475,11 @@
         "local-first"
       ],
       "summary": "Node.js test runner favouring simplicity and concurrency: tests run concurrently by default with isolated workers, timeouts, and a minimal assertion API.",
-      "latest_stable": null,
+      "latest_stable": "8.6.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:avalonia",
@@ -6722,11 +6722,11 @@
         "api-client"
       ],
       "summary": "Promise-based HTTP client for browsers and Node.js providing instance defaults, interceptors, transforms, and automatic JSON handling.",
-      "latest_stable": null,
+      "latest_stable": "1.22.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:axolotl",
@@ -6955,11 +6955,11 @@
         "frontend"
       ],
       "summary": "Open-source 3D engine and rendering framework for the web with a scene graph, physics, GUI, Inspector, and WebGL and WebGPU support.",
-      "latest_stable": null,
+      "latest_stable": "9.39.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:backbone",
@@ -6976,11 +6976,11 @@
         "components"
       ],
       "summary": "Lightweight JavaScript MV* library providing Models, Views, Collections, events, and a Router synced to REST endpoints for single-page applications.",
-      "latest_stable": null,
+      "latest_stable": "1.6.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:backdrop",
@@ -7162,11 +7162,11 @@
         "accessibility"
       ],
       "summary": "Unstyled accessible React component primitives from the Base UI team for building custom design systems with keyboard, focus, and ARIA behavior included.",
-      "latest_stable": null,
+      "latest_stable": "1.9.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:baseten",
@@ -7414,11 +7414,11 @@
         "containers"
       ],
       "summary": "Apache-2.0 Python framework for packaging ML models into production APIs and containers with autoscaling deployment to Kubernetes or serverless.",
-      "latest_stable": null,
+      "latest_stable": "1.4.40",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:berkeley-db",
@@ -7714,11 +7714,11 @@
         "routing"
       ],
       "summary": "Full-stack React framework adding authentication, a data layer, and routing conventions on top of Next.js-style server rendering for database-backed apps.",
-      "latest_stable": null,
+      "latest_stable": "3.0.2",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:bloodhound",
@@ -7859,11 +7859,11 @@
         "frontend"
       ],
       "summary": "Popular HTML, CSS, and JavaScript toolkit providing a responsive grid, prebuilt components, and utilities for getting consistent layouts quickly.",
-      "latest_stable": null,
+      "latest_stable": "5.3.9",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:bottle",
@@ -7879,11 +7879,11 @@
         "embedded"
       ],
       "summary": "Single-file Python WSGI microframework providing routing, templating, file handling, and a built-in development server for small web applications.",
-      "latest_stable": null,
+      "latest_stable": "0.13.5",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:bpftrace",
@@ -7945,8 +7945,8 @@
         "nodejs"
       ],
       "summary": "Braintree server SDK library for tokenizing payment methods and processing card, PayPal, Venmo, and Apple Pay transactions through Braintree Drop-in and Hosted Fields.",
-      "latest_stable": null,
-      "license_spdx": null,
+      "latest_stable": "3.41.1",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -8010,11 +8010,11 @@
         "agent-framework"
       ],
       "summary": "Python library that gives LLM agents a browser to navigate websites, click elements, and fill forms from a natural-language goal.",
-      "latest_stable": null,
+      "latest_stable": "1.0.12",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:browserbase",
@@ -8346,11 +8346,11 @@
         "accessibility"
       ],
       "summary": "Modern CSS framework based on Flexbox providing ready-to-use responsive components with no JavaScript required.",
-      "latest_stable": null,
+      "latest_stable": "1.0.4",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:bun",
@@ -8601,11 +8601,11 @@
         "llm-sdk"
       ],
       "summary": "Multi-agent framework for communicative LLM agents that cooperate through role-playing conversations, tools, and shared environments to complete tasks.",
-      "latest_stable": null,
+      "latest_stable": "0.2.90",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:candle",
@@ -8644,11 +8644,11 @@
         "components"
       ],
       "summary": "JavaScript library for building web applications with observable state, data models, components, and live bindings that keep views synchronized with changing data.",
-      "latest_stable": null,
+      "latest_stable": "2.2.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:capacitor",
@@ -8665,11 +8665,11 @@
         "cross-platform"
       ],
       "summary": "Ionic cross-platform native runtime for running web apps as native iOS and Android apps with a TypeScript plugin bridge.",
-      "latest_stable": null,
+      "latest_stable": "9.2.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:capybara",
@@ -8710,11 +8710,11 @@
         "css"
       ],
       "summary": "IBM open-source design system providing React and web components, design tokens, icons, and accessibility guidance for enterprise product interfaces.",
-      "latest_stable": null,
+      "latest_stable": "1.122.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:carbon-lang",
@@ -8855,11 +8855,11 @@
         "gpu-inference"
       ],
       "summary": "Apache-2.0 gradient-boosting library from Yandex for tabular ML with strong native categorical-feature handling, CPU/GPU.",
-      "latest_stable": null,
+      "latest_stable": "1.2.10",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:catch2",
@@ -9239,7 +9239,7 @@
         "typescript"
       ],
       "summary": "MIT-licensed open-source JavaScript charting library rendering animated charts on HTML5 canvas with a small API, built-in types, and framework wrappers.",
-      "latest_stable": null,
+      "latest_stable": "4.6.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -9326,11 +9326,11 @@
         "http-framework"
       ],
       "summary": "Object-oriented Python web framework exposing Python classes as web services over a built-in multithreaded HTTP server with WSGI support.",
-      "latest_stable": null,
+      "latest_stable": "18.10.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:chibios",
@@ -9638,11 +9638,11 @@
         "analytics"
       ],
       "summary": "Apache-2.0 Python library for data-centric AI: finding label errors, outliers, and duplicates to improve datasets/models.",
-      "latest_stable": null,
+      "latest_stable": "2.9.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:clearml",
@@ -9660,11 +9660,11 @@
         "ci-cd"
       ],
       "summary": "Apache-2.0 MLOps platform and Python SDK for experiment tracking, data/model versioning, and remote training orchestration.",
-      "latest_stable": null,
+      "latest_stable": "2.4.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:clerk",
@@ -9896,11 +9896,11 @@
         "api-first"
       ],
       "summary": "TypeScript SDK for running sandboxed code environments on Cloudflare, used from Workers to execute agent-generated code in containers.",
-      "latest_stable": null,
+      "latest_stable": "1.0.3",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:cloudflare-workers",
@@ -10365,10 +10365,10 @@
       ],
       "summary": "CodeSandbox SDK for programmatically creating and controlling cloud development sandboxes from TypeScript, used to run agent-generated code remotely.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:codespaces",
@@ -10428,11 +10428,11 @@
         "agent-framework"
       ],
       "summary": "Open-source Python AI memory layer that builds a knowledge graph plus vector store from documents so agents can search and reason over context.",
-      "latest_stable": null,
+      "latest_stable": "1.6.12",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:cohere-api",
@@ -11023,11 +11023,11 @@
         "gpu-inference"
       ],
       "summary": "MPL-2.0 community-maintained text-to-speech toolkit (Coqui company shut) with many downloadable and trainable TTS models.",
-      "latest_stable": null,
+      "latest_stable": "0.22.0",
       "license_spdx": "MPL-2.0",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:cordova",
@@ -11044,11 +11044,11 @@
         "frontend"
       ],
       "summary": "Apache Cordova is a mobile framework that wraps HTML/CSS/JavaScript apps in native iOS/Android shells with plugins for device APIs; its parts are deprecated/archived and Capacitor is the successor for new apps.",
-      "latest_stable": null,
+      "latest_stable": "13.0.0",
       "license_spdx": "Apache-2.0",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:coreweave",
@@ -11275,11 +11275,11 @@
         "markdown"
       ],
       "summary": "Apache-2.0 open-source Python crawler that renders JavaScript-heavy pages headlessly and extracts clean Markdown/structured content for LLM pipelines.",
-      "latest_stable": null,
+      "latest_stable": "0.9.6",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:crewai",
@@ -11445,11 +11445,11 @@
         "llm"
       ],
       "summary": "MIT fast inference engine for Transformer models (translation, Whisper, LLMs) running converted models on CPU/GPU efficiently.",
-      "latest_stable": null,
+      "latest_stable": "4.9.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:cucumber",
@@ -11589,11 +11589,11 @@
         "state-management"
       ],
       "summary": "Reactive JavaScript framework built on Rx streams and MV* drivers for predictable, highly testable single-page applications.",
-      "latest_stable": null,
+      "latest_stable": "7.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:cypress",
@@ -11736,11 +11736,11 @@
         "accessibility"
       ],
       "summary": "Tailwind CSS plugin component library providing ready-made semantic classes like btn and card so markup stays readable without hand-writing utility soup.",
-      "latest_stable": null,
+      "latest_stable": "5.8.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:dalfox",
@@ -11798,11 +11798,11 @@
         "analytics"
       ],
       "summary": "Apache-2.0 Python time-series forecasting library from Unit8 with a unified API for classical, machine-learning, and deep-learning forecasters.",
-      "latest_stable": null,
+      "latest_stable": "0.48.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:databricks",
@@ -11881,11 +11881,11 @@
         "frontend"
       ],
       "summary": "Modern JavaScript date utility library built from small pure functions for adding, formatting, comparing, and manipulating dates.",
-      "latest_stable": null,
+      "latest_stable": "4.4.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:datomic",
@@ -11922,11 +11922,11 @@
         "performance"
       ],
       "summary": "Fast, lightweight JavaScript date library with a Moment-compatible API for parsing, manipulation, formatting, and plugins, weighing about 2 KB.",
-      "latest_stable": null,
+      "latest_stable": "1.11.23",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:daytona",
@@ -12071,11 +12071,11 @@
         "observability"
       ],
       "summary": "Apache-2.0 Python LLM evaluation framework providing pytest-style tests, metrics, and synthetic data generation for LLM apps.",
-      "latest_stable": null,
+      "latest_stable": "4.3.7",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:deepface",
@@ -12092,11 +12092,11 @@
         "cross-platform"
       ],
       "summary": "MIT-licensed Python framework for face recognition, verification, and analysis (age, gender, emotion, race) over multiple pretrained backends.",
-      "latest_stable": null,
+      "latest_stable": "0.0.106",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:deepgram",
@@ -12241,11 +12241,11 @@
         "runtime"
       ],
       "summary": "Microsoft MIT-licensed deep-learning optimisation library providing ZeRO memory partitioning, pipeline/model parallelism, and mixed precision for large-model training.",
-      "latest_stable": null,
+      "latest_stable": "0.20.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:defold",
@@ -12708,11 +12708,11 @@
         "gpu-inference"
       ],
       "summary": "Apache-2.0 Hugging Face Python library for diffusion models (image/audio/video) with pipelines, schedulers, and training code.",
-      "latest_stable": null,
+      "latest_stable": "0.43.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:digitalocean",
@@ -12794,11 +12794,11 @@
         "fullstack"
       ],
       "summary": "Batteries-included Python web framework providing ORM, routing, templates, auth, and an admin site for server-rendered applications and APIs.",
-      "latest_stable": null,
+      "latest_stable": "6.1.4",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:dnf",
@@ -12879,11 +12879,11 @@
         "llm"
       ],
       "summary": "MIT-licensed IBM toolkit converting PDFs and Office documents into structured Markdown/JSON/DocTags with layout and table understanding for RAG.",
-      "latest_stable": null,
+      "latest_stable": "2.158.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:docsify",
@@ -13234,11 +13234,11 @@
         "api-first"
       ],
       "summary": "HTTP API contract-testing CLI that validates a running implementation against an OpenAPI description, including OpenAPI 2 and API Blueprint on the original line.",
-      "latest_stable": null,
+      "latest_stable": "14.1.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:drizzle-orm",
@@ -13471,11 +13471,11 @@
         "workflows"
       ],
       "summary": "Apache-2.0 CLI for versioning datasets/models with Git and building reproducible data/ML pipelines (dvc.yaml).",
-      "latest_stable": null,
+      "latest_stable": "3.67.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:dynamic",
@@ -13577,11 +13577,11 @@
         "gpu-inference"
       ],
       "summary": "Apache-2.0 ready-to-use OCR library from JaidedAI extracting text (with boxes/confidence) from images in many languages.",
-      "latest_stable": null,
+      "latest_stable": "1.7.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:echarts",
@@ -13597,7 +13597,7 @@
         "typescript"
       ],
       "summary": "Apache-2.0 open-source JavaScript visualization library rendering interactive charts on Canvas or SVG with rich series types, components, streaming, and large-dataset rendering.",
-      "latest_stable": null,
+      "latest_stable": "6.1.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -13748,11 +13748,11 @@
         "state-management"
       ],
       "summary": "TypeScript library for building resilient applications with typed errors, structured concurrency, dependency injection, and composable effects.",
-      "latest_stable": null,
+      "latest_stable": "4.2.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ehcache",
@@ -13895,11 +13895,11 @@
         "components"
       ],
       "summary": "Vue 3 component library with a broad set of form, data, navigation, and feedback components, CSS-variable theming, and TypeScript support for web apps.",
-      "latest_stable": null,
+      "latest_stable": "2.14.9",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:elevenlabs",
@@ -13957,11 +13957,11 @@
         "frontend"
       ],
       "summary": "Reactive state management library from NGNEAT built on RxJS, providing stores, entities, and plugins for predictable client-state management in TypeScript applications.",
-      "latest_stable": null,
+      "latest_stable": "2.5.1",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:elixir",
@@ -13999,11 +13999,11 @@
         "llm-sdk"
       ],
       "summary": "Open-source TypeScript framework for building autonomous AI agents with character personas, plugins, memory, and multi-platform integrations.",
-      "latest_stable": null,
+      "latest_stable": "2.0.5",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:elm",
@@ -14044,11 +14044,11 @@
         "performance"
       ],
       "summary": "Ergonomic TypeScript web framework for Bun providing end-to-end type-safe routing, validation, and WebSocket handling with fast startup.",
-      "latest_stable": null,
+      "latest_stable": "1.4.32",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:emacs",
@@ -14086,11 +14086,11 @@
         "routing"
       ],
       "summary": "Mature, convention-over-configuration JavaScript application framework with tracked reactivity, routing, Ember Data, and a batteries-included CLI.",
-      "latest_stable": null,
+      "latest_stable": "7.5.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:emissary",
@@ -14431,11 +14431,11 @@
         "frontend"
       ],
       "summary": "Segment's React UI component library providing accessible buttons, forms, tables, dialogs, and theming primitives for product interfaces.",
-      "latest_stable": null,
+      "latest_stable": "7.1.9",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:evidently",
@@ -14451,11 +14451,11 @@
         "observability"
       ],
       "summary": "MIT Python library for ML model evaluation and data-drift monitoring producing interactive reports and test suites.",
-      "latest_stable": null,
+      "latest_stable": "0.7.23",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:exaone",
@@ -14492,11 +14492,11 @@
         "frontend"
       ],
       "summary": "Free and open-source TypeScript 2D game engine for the web with scenes, actors, physics, graphics, audio, and input built in.",
-      "latest_stable": null,
+      "latest_stable": "1.0.1",
       "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:exllamav2",
@@ -14578,11 +14578,11 @@
         "api-first"
       ],
       "summary": "Fast, unopinionated Node.js web framework providing routing and middleware for HTTP servers and APIs with a minimal core API.",
-      "latest_stable": null,
+      "latest_stable": "5.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:extjs",
@@ -14640,11 +14640,11 @@
         "self-hosted"
       ],
       "summary": "MIT Python face-recognition library wrapping dlib models for detection, landmarking, encoding, and matching faces in images.",
-      "latest_stable": null,
+      "latest_stable": "1.3.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:factor",
@@ -14680,11 +14680,11 @@
         "metrics"
       ],
       "summary": "BSD-3-Clause Python library for assessing and mitigating unfairness in scikit-learn models across sensitive groups.",
-      "latest_stable": null,
+      "latest_stable": "0.15.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:fairseq",
@@ -14701,11 +14701,11 @@
         "cross-platform"
       ],
       "summary": "MIT-licensed Meta sequence-modelling toolkit for training translation, language-modelling, and speech models; now in maintenance.",
-      "latest_stable": null,
+      "latest_stable": "0.12.2",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:faiss",
@@ -14766,11 +14766,11 @@
         "open-source"
       ],
       "summary": "Lightweight Python WSGI and ASGI web framework for building fast HTTP APIs with routing, request/response objects, middleware, and minimal dependencies.",
-      "latest_stable": null,
+      "latest_stable": "4.4.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:falcon3",
@@ -14828,11 +14828,11 @@
         "fine-tuning"
       ],
       "summary": "Apache-2.0 LMSYS framework for training, serving, and evaluating LLMs with OpenAI-compatible APIs and distributed model workers.",
-      "latest_stable": null,
+      "latest_stable": "0.2.36",
       "license_spdx": "Apache-2.0",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:faster-whisper",
@@ -14848,11 +14848,11 @@
         "self-hosted"
       ],
       "summary": "MIT Python library reimplementing OpenAI Whisper speech recognition on CTranslate2 for fast local transcription on CPU and GPU.",
-      "latest_stable": null,
+      "latest_stable": "1.2.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:fastify",
@@ -14911,11 +14911,11 @@
         "api-first"
       ],
       "summary": "Apache-2.0 feature store serving point-in-time-correct training features and low-latency online features to ML models.",
-      "latest_stable": null,
+      "latest_stable": "0.69.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:feathers",
@@ -14933,11 +14933,11 @@
         "api-first"
       ],
       "summary": "FeathersJS is a realtime TypeScript/Node.js application framework for building REST and Socket.io services with hooks, channels, and pluggable database adapters.",
-      "latest_stable": null,
+      "latest_stable": "5.0.56",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ffmpeg",
@@ -15017,11 +15017,11 @@
         "evaluation"
       ],
       "summary": "Apache-2.0 dataset curation and model-evaluation toolkit (Python plus desktop app) for visualising, filtering, and debugging image/video datasets.",
-      "latest_stable": null,
+      "latest_stable": "1.22.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:firebase",
@@ -15270,11 +15270,11 @@
         "evaluation"
       ],
       "summary": "MIT-licensed Microsoft AutoML library for cost-effective model and hyperparameter search across tabular and other ML tasks.",
-      "latest_stable": null,
+      "latest_stable": "2.8.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:flash-attention",
@@ -15290,11 +15290,11 @@
         "python"
       ],
       "summary": "BSD-3-Clause IO-aware attention kernels for PyTorch that speed and slim attention in training and inference.",
-      "latest_stable": null,
+      "latest_stable": "2.8.3.post2",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:flask",
@@ -15311,11 +15311,11 @@
         "routing"
       ],
       "summary": "Lightweight Python WSGI web framework providing routing, templating, and request handling with few included components.",
-      "latest_stable": null,
+      "latest_stable": "3.1.3",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:flexsearch",
@@ -15396,11 +15396,11 @@
         "javascript"
       ],
       "summary": "Open-source Tailwind CSS component library providing accessible interactive UI components, dark-mode support, and JavaScript behaviours for dropdowns, modals, and navigation.",
-      "latest_stable": null,
+      "latest_stable": "5.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:fltk",
@@ -15461,11 +15461,11 @@
         "accessibility"
       ],
       "summary": "Microsoft's collection of UX frameworks and React/Web Component libraries implementing the Fluent design system for cross-platform apps.",
-      "latest_stable": null,
+      "latest_stable": "9.75.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:flutter",
@@ -15588,11 +15588,11 @@
         "ci-cd"
       ],
       "summary": "Apache-2.0 workflow orchestration platform for ML and data pipelines, using the flytekit Python SDK to define tasks on Kubernetes.",
-      "latest_stable": null,
+      "latest_stable": "1.16.32",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:foal",
@@ -15611,11 +15611,11 @@
         "typed"
       ],
       "summary": "TypeScript Node.js web framework for building REST APIs and web applications with controllers, hooks, validation, and authentication building blocks.",
-      "latest_stable": null,
+      "latest_stable": "5.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:foot",
@@ -15737,11 +15737,11 @@
         "accessibility"
       ],
       "summary": "Responsive front-end framework from ZURB providing a grid, components, JavaScript plugins, and accessibility patterns for mobile-first websites.",
-      "latest_stable": null,
+      "latest_stable": "6.9.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:foundationdb",
@@ -15800,11 +15800,11 @@
         "cross-platform"
       ],
       "summary": "Mobile app framework for building iOS and Android interfaces with HTML, CSS, and JavaScript, using native-looking components and hybrid app tooling.",
-      "latest_stable": null,
+      "latest_stable": "9.4.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:freertos",
@@ -16076,11 +16076,11 @@
         "graphql"
       ],
       "summary": "React static-site and SSG framework generating optimized sites from GraphQL-sourced content with a plugin ecosystem and image/performance tooling.",
-      "latest_stable": null,
+      "latest_stable": "5.16.1",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:gaussdb",
@@ -16523,11 +16523,11 @@
         "llm"
       ],
       "summary": "Apache-2.0 Python testing framework for ML and LLM systems to scan, evaluate, and inspect models for quality issues.",
-      "latest_stable": null,
+      "latest_stable": "3.0.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:git",
@@ -16919,11 +16919,11 @@
         "analytics"
       ],
       "summary": "Apache-2.0 probabilistic time-series forecasting library from AWS Labs with datasets, predictors, and a model zoo for many-series forecasting.",
-      "latest_stable": null,
+      "latest_stable": "0.17.0",
       "license_spdx": "Apache-2.0",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:go",
@@ -17116,11 +17116,11 @@
         "evaluation"
       ],
       "summary": "Apache-2.0 code-first Python toolkit from Google for building, evaluating, and deploying multi-agent AI applications with tools and sessions.",
-      "latest_stable": null,
+      "latest_stable": "2.16.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:googletest",
@@ -17230,11 +17230,11 @@
         "ssr"
       ],
       "summary": "UK government frontend toolkit providing tested GOV.UK styles, components, Nunjucks templates, and JavaScript APIs for building consistent public services.",
-      "latest_stable": null,
+      "latest_stable": "6.6.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:gperftools",
@@ -17317,11 +17317,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 Python library for quickly building interactive ML demo UIs and APIs with input/output components and share links.",
-      "latest_stable": null,
+      "latest_stable": "6.33.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:gradle",
@@ -17468,11 +17468,11 @@
         "edge-compatible"
       ],
       "summary": "Fully-featured GraphQL server built on GraphQL.js and WHATWG fetch APIs that runs across Node.js, Bun, Deno, and edge runtimes.",
-      "latest_stable": null,
+      "latest_stable": "6.2.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:grav",
@@ -17835,11 +17835,11 @@
         "llm-sdk"
       ],
       "summary": "Python library for adding structured validation and guardrails to LLM outputs, with reusable validators for format, PII, and content checks.",
-      "latest_stable": null,
+      "latest_stable": "0.11.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:guava",
@@ -18066,11 +18066,11 @@
         "api-first"
       ],
       "summary": "Rich Node.js web application framework providing routing, validation, authentication schemes, and plugin architecture for large APIs.",
-      "latest_stable": null,
+      "latest_stable": "21.4.14",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:haproxy",
@@ -18303,11 +18303,11 @@
         "accessibility"
       ],
       "summary": "Unstyled accessible React and Vue components from Tailwind Labs providing dialogs, menus, listboxes, tabs, and focus and ARIA behaviour without preset visuals.",
-      "latest_stable": null,
+      "latest_stable": "2.2.10",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:headscale",
@@ -18623,11 +18623,11 @@
         "tailwindcss"
       ],
       "summary": "React component library formerly called NextUI that combines React Aria accessibility with Tailwind styling for production-ready components and themes.",
-      "latest_stable": null,
+      "latest_stable": "3.2.9",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:hetzner",
@@ -18721,7 +18721,7 @@
         "analytics"
       ],
       "summary": "Proprietary commercial JavaScript charting library for interactive HTML5 charts (line, bar, pie, maps, stock) with accessibility tooling, export, and enterprise support plans.",
-      "latest_stable": null,
+      "latest_stable": "13.1.1",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -18932,11 +18932,11 @@
         "api-client"
       ],
       "summary": "Fully featured Python HTTP client providing sync and async APIs over HTTP/1.1 and HTTP/2, with proxy, cookie, and transport support.",
-      "latest_stable": null,
+      "latest_stable": "0.29.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:httpx-toolkit",
@@ -19102,11 +19102,11 @@
         "payments"
       ],
       "summary": "Shopify React framework for building headless storefronts with server components, Hydrogen APIs, Oxygen deployment, and Storefront API integration.",
-      "latest_stable": null,
+      "latest_stable": "2026.10.4",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:hyper",
@@ -19145,11 +19145,11 @@
         "performance"
       ],
       "summary": "Tiny JavaScript framework for building frontend applications with a single state container, actions, effects, subscriptions, and virtual DOM rendering.",
-      "latest_stable": null,
+      "latest_stable": "2.0.22",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:hyperbrowser",
@@ -19457,11 +19457,11 @@
         "components"
       ],
       "summary": "Fast React-like JavaScript library for building component UIs with a virtual DOM, JSX support, and a smaller, higher-performance rendering core than React.",
-      "latest_stable": null,
+      "latest_stable": "10.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:infisical",
@@ -19541,11 +19541,11 @@
         "cross-platform"
       ],
       "summary": "Python face-analysis library for detection, alignment, and recognition embeddings; code is MIT-licensed, pretrained models are research-only.",
-      "latest_stable": null,
+      "latest_stable": "2.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:insomnia",
@@ -19643,11 +19643,11 @@
         "analytics"
       ],
       "summary": "MIT Python library for interpretable glass-box models (EBM) and black-box explanations with interactive visualisations.",
-      "latest_stable": null,
+      "latest_stable": "0.7.8",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ionic-framework",
@@ -19992,11 +19992,11 @@
         "distributed-systems"
       ],
       "summary": "Google Apache-2.0 numerical-computation library combining NumPy-style APIs with XLA compilation for fast CPU, GPU, and TPU programs.",
-      "latest_stable": null,
+      "latest_stable": "0.12.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:jazzer",
@@ -20140,11 +20140,11 @@
         "typed"
       ],
       "summary": "JavaScript data validation library using a schema description language with coercion, alternatives, and detailed error reporting for objects and other values.",
-      "latest_stable": null,
+      "latest_stable": "18.3.2",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:joomla",
@@ -20228,11 +20228,11 @@
         "state-management"
       ],
       "summary": "Primitive and flexible atom-based state management for React, with atoms that compose into derived state without provider boilerplate.",
-      "latest_stable": null,
+      "latest_stable": "3.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:jq",
@@ -20540,11 +20540,11 @@
         "frontend"
       ],
       "summary": "JavaScript game programming library for making 2D games fast with sprites, physics, scenes, and effects in simple expressive code.",
-      "latest_stable": null,
+      "latest_stable": "3000.1.17",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:kafka",
@@ -20710,11 +20710,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 Python framework for structuring data-science and ML work as reproducible pipelines of nodes wired through a data catalog.",
-      "latest_stable": null,
+      "latest_stable": "1.9.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:keeper",
@@ -20771,11 +20771,11 @@
         "runtime"
       ],
       "summary": "High-level deep-learning API (now multi-backend) for building, training, and deploying neural networks in Python on TensorFlow, JAX, or PyTorch.",
-      "latest_stable": null,
+      "latest_stable": "3.16.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:keycloak",
@@ -21024,11 +21024,11 @@
         "frontend"
       ],
       "summary": "Python framework for building multitouch and cross-platform desktop/mobile applications with a custom widget toolkit and event-driven UI.",
-      "latest_stable": null,
+      "latest_stable": "2.3.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:knex",
@@ -21045,11 +21045,11 @@
         "open-source"
       ],
       "summary": "Flexible SQL query builder for Node.js with schema builder, migrations, and transactions across major relational databases.",
-      "latest_stable": null,
+      "latest_stable": "3.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:knockout",
@@ -21066,11 +21066,11 @@
         "components"
       ],
       "summary": "Client-side JavaScript library for building rich interfaces with declarative bindings, observables, and computed values on a view model.",
-      "latest_stable": null,
+      "latest_stable": "3.5.3",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:koa",
@@ -21088,11 +21088,11 @@
         "api-first"
       ],
       "summary": "Express-team-authored Node.js web framework providing a small async/await middleware onion built on a compact core with no bundled middleware.",
-      "latest_stable": null,
+      "latest_stable": "3.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:koboldcpp",
@@ -21129,11 +21129,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 small text-to-speech model and Python package generating natural speech locally in many voices/languages.",
-      "latest_stable": null,
+      "latest_stable": "0.9.4",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:kombu",
@@ -21450,11 +21450,11 @@
         "frontend"
       ],
       "summary": "Tiny, elegant fetch wrapper for browsers and Node.js providing defaults, retries, timeouts, hooks, and JSON helpers over the Fetch API.",
-      "latest_stable": null,
+      "latest_stable": "2.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:kysely",
@@ -21665,11 +21665,11 @@
         "llm-sdk"
       ],
       "summary": "Python framework for programming LLM-based agents as cooperating agents with tools, retrieval, and task-level control using plain Python code.",
-      "latest_stable": null,
+      "latest_stable": "0.71.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:langsmith",
@@ -21831,7 +21831,7 @@
         "typescript"
       ],
       "summary": "BSD-2-Clause open-source JavaScript library for lightweight interactive slippy maps with vector/marker layers, GeoJSON, controls, and tile providers in the browser.",
-      "latest_stable": null,
+      "latest_stable": "1.9.4",
       "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -21875,11 +21875,11 @@
         "react"
       ],
       "summary": "Fast observable state library for JavaScript and TypeScript with fine-grained reactivity, batching, and framework integrations including React.",
-      "latest_stable": null,
+      "latest_stable": "2.1.15",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:lens",
@@ -21958,11 +21958,11 @@
         "self-hosted"
       ],
       "summary": "Python framework and platform for building stateful LLM agents with persistent memory managed as tiers of context the agent can read and edit.",
-      "latest_stable": null,
+      "latest_stable": "1.12.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:leveldb",
@@ -21999,7 +21999,7 @@
         "extensible"
       ],
       "summary": "MIT-licensed extensible text editor framework from Meta providing a reliable editor core with a node/transformer model and listeners for React and vanilla applications.",
-      "latest_stable": null,
+      "latest_stable": "0.54.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -22065,11 +22065,11 @@
         "local-inference"
       ],
       "summary": "Python library for audio and music signal processing: loading, resampling, spectrograms, chroma, MFCCs, and tempo features on NumPy/SciPy.",
-      "latest_stable": null,
-      "license_spdx": null,
+      "latest_stable": "1.0.1",
+      "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:lightgbm",
@@ -22086,11 +22086,11 @@
         "gpu-inference"
       ],
       "summary": "MIT fast gradient-boosting framework from Microsoft for tabular ML, leaf-wise trees and scikit-learn API on CPU/GPU data.",
-      "latest_stable": null,
+      "latest_stable": "4.7.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:lighthouse",
@@ -22130,11 +22130,11 @@
         "workflows"
       ],
       "summary": "Apache-2.0 PyTorch framework structuring training, validation, and hardware scaling with minimal boilerplate and built-in logging.",
-      "latest_stable": null,
+      "latest_stable": "2.6.6",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:lighttpd",
@@ -22170,11 +22170,11 @@
         "analytics"
       ],
       "summary": "Python library producing local interpretable explanations by fitting simple surrogate models around single predictions.",
-      "latest_stable": null,
+      "latest_stable": "0.2.0.1",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:linkerd",
@@ -22253,11 +22253,11 @@
         "webassembly"
       ],
       "summary": "Lightweight library for building fast, standards-based Web Components with reactive properties, scoped styles, and TypeScript-first templates.",
-      "latest_stable": null,
+      "latest_stable": "3.3.3",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:lite-xl",
@@ -22295,11 +22295,11 @@
         "llm"
       ],
       "summary": "Hackable PyTorch library by Lightning AI for pretraining, fine-tuning, and generating from decoder LLMs with modular, readable implementations.",
-      "latest_stable": null,
+      "latest_stable": "0.5.13",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:litmuschaos",
@@ -22359,11 +22359,11 @@
         "llm-sdk"
       ],
       "summary": "Open-source framework for building realtime voice AI agents over LiveKit WebRTC sessions, with speech, LLM, and tool pipelines in Python.",
-      "latest_stable": null,
+      "latest_stable": "1.9.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:livewire",
@@ -22485,11 +22485,11 @@
         "open-weights"
       ],
       "summary": "Apache-2.0 open-source framework unifying efficient fine-tuning of 100+ LLMs/VLMs (LoRA, QLoRA, full FT, DPO) with CLI and Web UI.",
-      "latest_stable": null,
+      "latest_stable": "0.9.5",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:llamafile",
@@ -22633,11 +22633,11 @@
         "quantization"
       ],
       "summary": "Apache-2.0 toolkit for compressing, deploying, and serving LLMs/VLMs with quantization and high-throughput inference backends.",
-      "latest_stable": null,
+      "latest_stable": "0.18.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:localai",
@@ -22700,11 +22700,11 @@
         "local-first"
       ],
       "summary": "Python load-testing framework defining user behaviour in code, executed by distributed workers with a live web dashboard for capacity and soak tests.",
-      "latest_stable": null,
+      "latest_stable": "2.48.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:lodash",
@@ -22721,11 +22721,11 @@
         "performance"
       ],
       "summary": "Modern JavaScript utility library providing modular helpers for arrays, objects, strings, functions, and chaining without extending native prototypes.",
-      "latest_stable": null,
+      "latest_stable": "4.18.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:logrus",
@@ -22848,11 +22848,11 @@
         "typed"
       ],
       "summary": "LoopBack 4 is a TypeScript/Node.js framework for building APIs from models and controllers with built-in OpenAPI generation and datasource connectors.",
-      "latest_stable": null,
+      "latest_stable": "8.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:love2d",
@@ -22992,11 +22992,11 @@
         "open-source"
       ],
       "summary": "TypeScript authentication library for server-side session management that works with your database and framework without embedded OAuth or UI.",
-      "latest_stable": null,
+      "latest_stable": "3.2.2",
       "license_spdx": "MIT",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:luma",
@@ -23201,7 +23201,7 @@
       ],
       "summary": "Mailgun is a cloud email delivery service offering REST APIs, SMTP relay, inbound routing, email validation, templates, tracking, and webhooks for transactional and bulk mail.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -23241,11 +23241,11 @@
         "gpu-inference"
       ],
       "summary": "Apache-2.0 PyTorch implementation of Mamba selective state-space models for linear-time sequence modeling.",
-      "latest_stable": null,
+      "latest_stable": "2.3.2.post1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:manticoresearch",
@@ -23346,11 +23346,11 @@
         "routing"
       ],
       "summary": "JavaScript library on Backbone that adds Application, Regions, LayoutViews, CompositeViews, and Behaviors for structured single-page interface lifecycles.",
-      "latest_stable": null,
+      "latest_stable": "4.1.3",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:markdownlint",
@@ -23390,11 +23390,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 Python tool converting PDFs to Markdown/JSON with layout and OCR handling for RAG and document pipelines.",
-      "latest_stable": null,
+      "latest_stable": "2.2.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:marko",
@@ -23413,11 +23413,11 @@
         "performance"
       ],
       "summary": "Tag-based UI templating library from eBay that compiles readable templates to fast renderers for server and browser components with HTML-first syntax.",
-      "latest_stable": null,
+      "latest_stable": "6.5.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:marqo",
@@ -23498,11 +23498,11 @@
         "multi-agent"
       ],
       "summary": "Apache-2.0 TypeScript framework for building AI agents and applications with workflows, tools, memory, retrieval, and evaluation in one stack.",
-      "latest_stable": null,
+      "latest_stable": "1.43.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:materialize",
@@ -23599,11 +23599,11 @@
         "llm-sdk"
       ],
       "summary": "Python framework for building MCP-powered agents by composing servers, tools, and LLM workflows over the Model Context Protocol.",
-      "latest_stable": null,
+      "latest_stable": "0.2.6",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mdbook",
@@ -23642,11 +23642,11 @@
         "local-inference"
       ],
       "summary": "Apache-2.0 Google framework for building on-device computer-vision and media pipelines (pose, hands, face, segmentation) across mobile and edge.",
-      "latest_stable": null,
+      "latest_stable": "1.4.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mediasoup",
@@ -23663,11 +23663,11 @@
         "api-first"
       ],
       "summary": "Open-source Node.js SFU library for WebRTC media routing giving applications control over producers, consumers, transports, and simulcast or SVC layers.",
-      "latest_stable": null,
+      "latest_stable": "3.34.1",
       "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mediatr",
@@ -23789,11 +23789,11 @@
         "cross-platform"
       ],
       "summary": "HTML5 game framework for browser games with entities, sprites, tilemaps, physics, audio, and scene management, built as maintenance-era vanilla JavaScript.",
-      "latest_stable": null,
+      "latest_stable": "20.19.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:meltano",
@@ -23832,11 +23832,11 @@
         "llm-sdk"
       ],
       "summary": "Open-source Python memory library for LLM applications that extracts, stores, and retrieves user and agent memories so agents personalize across sessions.",
-      "latest_stable": null,
+      "latest_stable": "2.2.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:memcached",
@@ -23978,11 +23978,11 @@
         "llm-sdk"
       ],
       "summary": "Multi-agent framework that assigns LLM roles in a software-company workflow to turn natural-language requirements into documents, designs, and code.",
-      "latest_stable": null,
+      "latest_stable": "0.8.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:metasploit",
@@ -24338,11 +24338,11 @@
         "performance"
       ],
       "summary": "Lightweight JavaScript framework for single-page applications built on virtual DOM rendering, hyperscript, routing, and request utilities in a small core.",
-      "latest_stable": null,
+      "latest_stable": "2.3.8",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mitmproxy",
@@ -24510,11 +24510,11 @@
         "ci-cd"
       ],
       "summary": "Apache-2.0 MLOps orchestration tool for building, tracking, and deploying ML pipelines and functions on Kubernetes.",
-      "latest_stable": null,
+      "latest_stable": "1.13.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mlx",
@@ -24530,11 +24530,11 @@
         "cross-platform"
       ],
       "summary": "MIT Apple array framework for machine learning on Apple silicon with unified memory and NumPy-like APIs.",
-      "latest_stable": null,
+      "latest_stable": "0.32.5",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mmdetection",
@@ -24549,11 +24549,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 OpenMMLab detection toolbox providing modular object-detection algorithms, models, and benchmarks on PyTorch.",
-      "latest_stable": null,
+      "latest_stable": "3.3.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mobx",
@@ -24570,11 +24570,11 @@
         "react"
       ],
       "summary": "Observable-based state management that transparently tracks data access and updates React components only when the state they use changes.",
-      "latest_stable": null,
+      "latest_stable": "7.1.8",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mocha",
@@ -24681,11 +24681,11 @@
         "open-source"
       ],
       "summary": "JavaScript microservices framework for Node.js providing services, actions, events, circuit breakers, balancing, and transport-based inter-service communication.",
-      "latest_stable": null,
+      "latest_stable": "0.15.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:moment",
@@ -24700,11 +24700,11 @@
         "frontend"
       ],
       "summary": "Legacy JavaScript date library for parsing, validating, manipulating, and formatting dates across browsers and Node.js.",
-      "latest_stable": null,
+      "latest_stable": "2.31.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mongodb",
@@ -24862,11 +24862,11 @@
         "cross-platform"
       ],
       "summary": "MIT low-latency on-device speech-to-text toolkit from Useful Sensors/Moonshine AI for real-time voice interfaces.",
-      "latest_stable": null,
+      "latest_stable": "0.1.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:moonshot",
@@ -24985,11 +24985,11 @@
         "gpu-inference"
       ],
       "summary": "ModelScope framework for fine-tuning and deploying LLMs and multimodal models (SFT, LoRA/QLoRA, DPO, and more) with a CLI-driven workflow.",
-      "latest_stable": null,
+      "latest_stable": "4.6.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mssql",
@@ -25088,11 +25088,11 @@
         "accessibility"
       ],
       "summary": "Comprehensive React component library implementing Google Material Design with theming, accessibility, and an enterprise-grade design system.",
-      "latest_stable": null,
+      "latest_stable": "9.6.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:multion",
@@ -25128,11 +25128,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 archived deep-learning framework for training/deploying neural networks; legacy projects only, not new work.",
-      "latest_stable": null,
+      "latest_stable": "1.9.1",
       "license_spdx": "Apache-2.0",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mybatis",
@@ -25214,11 +25214,11 @@
         "components"
       ],
       "summary": "Vue 3 component library written in TypeScript with a broad component set, themeable design tokens, and rendering support for admin and web applications.",
-      "latest_stable": null,
+      "latest_stable": "2.45.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:namespace",
@@ -25255,11 +25255,11 @@
         "observability"
       ],
       "summary": "Apache-2.0 Python library for post-deployment ML monitoring: performance estimation, drift detection, and data-quality checks.",
-      "latest_stable": null,
+      "latest_stable": "0.13.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nanostores",
@@ -25276,11 +25276,11 @@
         "frontend"
       ],
       "summary": "Tiny framework-agnostic state manager built around atoms and computed stores, with adapters for React, Vue, Svelte, Angular, and other frameworks.",
-      "latest_stable": null,
+      "latest_stable": "1.5.5",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nativescript",
@@ -25298,11 +25298,11 @@
         "components"
       ],
       "summary": "Open-source framework for building native iOS and Android apps from TypeScript/JavaScript with direct access to platform APIs and UI widgets.",
-      "latest_stable": null,
+      "latest_stable": "9.1.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nats",
@@ -25361,11 +25361,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 NVIDIA framework for training, fine-tuning, and deploying LLMs and multimodal models at scale on GPU clusters.",
-      "latest_stable": null,
+      "latest_stable": "3.0.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nemo-guardrails",
@@ -25382,11 +25382,11 @@
         "agent-framework"
       ],
       "summary": "NVIDIA toolkit for adding programmable safety and dialog guardrails (via Colang) to LLM chatbots and agents, with input/output and dialog rails.",
-      "latest_stable": null,
+      "latest_stable": "0.25.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nemotron",
@@ -25629,11 +25629,11 @@
         "analytics"
       ],
       "summary": "MIT-licensed PyTorch time-series forecasting library (Stanford) combining Prophet-style decomposable components with neural autoregression and regressors.",
-      "latest_stable": null,
+      "latest_stable": "0.9.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:neutralinojs",
@@ -25778,11 +25778,11 @@
         "frontend"
       ],
       "summary": "NgRx is a reactive state-management library for Angular built on RxJS that provides stores, effects, reducers, selectors, and devtools for complex client state.",
-      "latest_stable": null,
+      "latest_stable": "22.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ngxs",
@@ -25799,11 +25799,11 @@
         "frontend"
       ],
       "summary": "State management library for Angular built on RxJS and TypeScript, providing actions, state slices, selectors, and plugin middleware inspired by Redux patterns.",
-      "latest_stable": null,
+      "latest_stable": "22.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nhost",
@@ -25925,11 +25925,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 Python toolkit for natural-language processing: tokenizers, corpora, taggers, parsers, and classic NLP algorithms.",
-      "latest_stable": null,
+      "latest_stable": "3.10.4",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nmap",
@@ -25987,11 +25987,11 @@
         "gpl"
       ],
       "summary": "Python web-automation framework that drives Chrome directly over CDP, successor to Undetected-Chromedriver, for scraping and bot workflows.",
-      "latest_stable": null,
+      "latest_stable": "0.50.99",
       "license_spdx": "AGPL-3.0",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nomad",
@@ -26192,11 +26192,11 @@
         "cross-platform"
       ],
       "summary": "BSD-3-Clause foundational Python array library providing N-dimensional arrays and numeric routines underpinning the scientific ML stack.",
-      "latest_stable": null,
+      "latest_stable": "2.5.5",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nunit",
@@ -26300,11 +26300,11 @@
         "frontend"
       ],
       "summary": "NW.js is a desktop app framework that runs HTML/JavaScript with direct Node.js access by combining a Chromium browser window with a Node.js runtime.",
-      "latest_stable": null,
+      "latest_stable": "0.121.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nx",
@@ -26694,11 +26694,11 @@
         "extensible"
       ],
       "summary": "Web Components framework from Tencent combining a virtual DOM, reactive rendering, and shadow-DOM component authoring for standards-based web applications.",
-      "latest_stable": null,
+      "latest_stable": "7.7.17",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:onefetch",
@@ -26736,11 +26736,11 @@
         "cross-platform"
       ],
       "summary": "MIT open standard and Python tooling for defining ML models in a portable graph format runnable across frameworks.",
-      "latest_stable": null,
+      "latest_stable": "1.23.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:onnx-runtime",
@@ -26758,11 +26758,11 @@
         "cross-platform"
       ],
       "summary": "Microsoft MIT-licensed cross-platform inference runtime executing ONNX graphs on CPU, GPU, and accelerators via execution providers.",
-      "latest_stable": null,
+      "latest_stable": "1.32.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:onsen-ui",
@@ -26780,11 +26780,11 @@
         "cross-platform"
       ],
       "summary": "Onsen UI is a mobile UI component library providing Web Components and framework bindings for building hybrid iOS/Android app interfaces from HTML/JavaScript.",
-      "latest_stable": null,
+      "latest_stable": "2.12.9",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:opam",
@@ -26843,11 +26843,11 @@
         "llm-sdk"
       ],
       "summary": "Open-source natural-language computer interface that lets an LLM run code and shell commands on your machine from a terminal chat session.",
-      "latest_stable": null,
+      "latest_stable": "0.4.3",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:openai-agents-sdk",
@@ -26927,11 +26927,11 @@
         "java"
       ],
       "summary": "Open-source code generator that creates API clients, server stubs, and documentation from OpenAPI descriptions in dozens of languages and frameworks.",
-      "latest_stable": null,
+      "latest_stable": "1.0.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:openbao",
@@ -27027,11 +27027,11 @@
         "cross-platform"
       ],
       "summary": "Apache-2.0 cross-platform computer-vision library (C++ core with Python bindings) for image/video processing, features, and classic CV algorithms.",
-      "latest_stable": null,
+      "latest_stable": "5.1.0.95",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:openebs",
@@ -27197,11 +27197,11 @@
         "python"
       ],
       "summary": "Apache-2.0 open platform for operating LLMs in production, serving models via BentoML-backed APIs with a CLI workflow.",
-      "latest_stable": null,
+      "latest_stable": "0.6.30",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:openmanus",
@@ -27499,11 +27499,11 @@
         "quantization"
       ],
       "summary": "Apache-2.0 Intel inference toolkit for optimising and running deep-learning models efficiently on CPU, GPU, and NPU hardware.",
-      "latest_stable": null,
+      "latest_stable": "2026.5.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:openvpn",
@@ -27747,11 +27747,11 @@
         "security"
       ],
       "summary": "TypeScript authentication toolkit providing OAuth and OIDC provider utilities, password hashing, encryption, and encoding helpers for server-side JavaScript.",
-      "latest_stable": null,
+      "latest_stable": "1.2.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:oss-fuzz",
@@ -27858,11 +27858,11 @@
         "typed"
       ],
       "summary": "TypeScript state management library for complex application state, modelling derived values and actions across React, Vue, Angular, and other frameworks.",
-      "latest_stable": null,
+      "latest_stable": "28.2.1",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ovh",
@@ -28049,11 +28049,11 @@
         "javascript"
       ],
       "summary": "Contract testing framework verifying that consumers and providers honour HTTP and message agreements, preventing breaking API changes from reaching production.",
-      "latest_stable": null,
+      "latest_stable": "17.1.4",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:paddlepaddle",
@@ -28070,11 +28070,11 @@
         "runtime"
       ],
       "summary": "Open-source deep-learning framework from Baidu's Paddle ecosystem for training and deploying neural networks, with broad model and hardware support.",
-      "latest_stable": null,
+      "latest_stable": "3.3.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:padrino",
@@ -28152,11 +28152,11 @@
         "desktop"
       ],
       "summary": "Open-source 3D game and simulation engine written in C++ with a Python API, scene graph, collision, audio, and cross-platform rendering for games and visualization.",
-      "latest_stable": null,
+      "latest_stable": "1.10.16",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pandas",
@@ -28172,11 +28172,11 @@
         "analytics"
       ],
       "summary": "BSD-3-Clause Python data-analysis library providing DataFrame/Series structures for cleaning, reshaping, joining, and aggregating tabular data.",
-      "latest_stable": null,
+      "latest_stable": "3.1.2",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pants",
@@ -28216,7 +28216,7 @@
         "cross-platform"
       ],
       "summary": "Zero-configuration web application bundler transforming HTML, JavaScript, CSS, and assets with automatic code splitting.",
-      "latest_stable": null,
+      "latest_stable": "1.12.5",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -28236,11 +28236,11 @@
         "llm-sdk"
       ],
       "summary": "Python framework for building controlled customer-experience and support agents with explicit conversational guidance and tool use.",
-      "latest_stable": null,
+      "latest_stable": "4.0.9",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:parler-tts",
@@ -28256,11 +28256,11 @@
         "gpu-inference"
       ],
       "summary": "Apache-2.0 Hugging Face text-to-speech library generating expressive, description-controlled speech locally.",
-      "latest_stable": null,
+      "latest_stable": "0.2.3",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:parquet",
@@ -28402,11 +28402,11 @@
         "auth"
       ],
       "summary": "Extensible Node.js authentication middleware for Express providing 500+ strategies for passwords, OAuth, and enterprise protocols.",
-      "latest_stable": null,
+      "latest_stable": "0.7.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:patronus",
@@ -28466,7 +28466,7 @@
         "nodejs"
       ],
       "summary": "PayPal server SDK library for creating and capturing PayPal Checkout orders, managing payments, subscriptions hooks, and webhooks from Node.js backends.",
-      "latest_stable": null,
+      "latest_stable": "1.0.3",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -28655,11 +28655,11 @@
         "distributed-systems"
       ],
       "summary": "MIT library for running large language models collaboratively over the internet by splitting layers across volunteer GPUs.",
-      "latest_stable": null,
+      "latest_stable": "2.2.0.post1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pgadmin",
@@ -28763,11 +28763,11 @@
         "frontend"
       ],
       "summary": "Open-source HTML5 game framework for building 2D browser games with scenes, sprites, physics, input, audio, and WebGL or Canvas rendering.",
-      "latest_stable": null,
+      "latest_stable": "4.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:phi-4",
@@ -29033,11 +29033,11 @@
         "state-management"
       ],
       "summary": "Official Vue state management library with typed stores, DevTools support, and a simple API built on Vue's reactivity system.",
-      "latest_stable": null,
+      "latest_stable": "4.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pino",
@@ -29054,11 +29054,11 @@
         "performance"
       ],
       "summary": "Very fast JSON logger for Node.js writing structured logs as JSON lines with child loggers, redaction, pretty printing via transports, and low overhead.",
-      "latest_stable": null,
+      "latest_stable": "10.4.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pinot",
@@ -29116,11 +29116,11 @@
         "llm-sdk"
       ],
       "summary": "Open-source Python framework for realtime voice and multimodal AI agents, composing speech, LLM, and transport pipelines from Daily.",
-      "latest_stable": null,
+      "latest_stable": "1.18.0",
       "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pipenv",
@@ -29157,11 +29157,11 @@
         "self-hosted"
       ],
       "summary": "GPL-3.0 fast offline neural text-to-speech featuring many voices that synthesises speech locally on CPU without cloud services.",
-      "latest_stable": null,
+      "latest_stable": "1.9.1",
       "license_spdx": "GPL-3.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pixijs",
@@ -29178,11 +29178,11 @@
         "performance"
       ],
       "summary": "Open-source 2D WebGL and WebGPU rendering library for fast sprite and graphics rendering in browser games and interactive applications.",
-      "latest_stable": null,
+      "latest_stable": "8.23.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:planetscale",
@@ -29261,11 +29261,11 @@
         "cross-platform"
       ],
       "summary": "Browser-based 3D game engine and collaborative editor with a WebGL runtime, asset pipeline, and JavaScript or TypeScript scripting for web games.",
-      "latest_stable": null,
+      "latest_stable": "2.24.4",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:playwright",
@@ -29556,11 +29556,11 @@
         "components"
       ],
       "summary": "Google-originated JavaScript library for building web components with custom elements, property systems, and data binding, now superseded in practice by Lit and modern web standards.",
-      "latest_stable": null,
+      "latest_stable": "3.5.2",
       "license_spdx": "BSD-3-Clause",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pony",
@@ -29620,11 +29620,11 @@
         "api-first"
       ],
       "summary": "PostGraphile instantly turns a PostgreSQL database schema into a GraphQL API with joins, mutations, subscriptions, and plugin extensibility.",
-      "latest_stable": null,
+      "latest_stable": "5.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:postgresql",
@@ -29709,7 +29709,7 @@
       ],
       "summary": "Postmark is a hosted transactional email service offering a fast HTTP API, SMTP, server-side templates, message streams, delivery webhooks, and long log retention for application mail.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -29772,11 +29772,11 @@
         "llm-sdk"
       ],
       "summary": "Python multi-agent framework and CLI for defining cooperating AI agents with goals and tasks, with support for multiple LLM providers and tool use.",
-      "latest_stable": null,
+      "latest_stable": "4.9.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pre-commit",
@@ -29818,11 +29818,11 @@
         "performance"
       ],
       "summary": "Fast 3 kB alternative to React with the same component model and hooks, using a small virtual DOM core compatible with most React tooling.",
-      "latest_stable": null,
+      "latest_stable": "11.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:prefect",
@@ -29861,11 +29861,11 @@
         "javascript"
       ],
       "summary": "Open-source Tailwind CSS UI component and template library with JavaScript interactions, dark mode, and framework integrations for React, Vue, and Angular projects.",
-      "latest_stable": null,
+      "latest_stable": "5.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:premake",
@@ -29966,11 +29966,11 @@
         "accessibility"
       ],
       "summary": "PrimeNG is an Angular UI component library with 90+ components, theming, forms integration, and data-table/chart components for enterprise Angular apps.",
-      "latest_stable": null,
+      "latest_stable": "22.1.6",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:primer",
@@ -29988,11 +29988,11 @@
         "git"
       ],
       "summary": "GitHub's open-source design system providing CSS primitives, components, and design tokens for building GitHub-style interfaces.",
-      "latest_stable": null,
+      "latest_stable": "22.3.4",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:primereact",
@@ -30009,11 +30009,11 @@
         "components"
       ],
       "summary": "React UI component library from PrimeTek providing a broad set of components, theming, and data and form controls for enterprise React applications.",
-      "latest_stable": null,
+      "latest_stable": "11.2.4",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:primevue",
@@ -30031,11 +30031,11 @@
         "open-source"
       ],
       "summary": "Vue UI component library from PrimeTek providing a rich set of accessible components, themes, and form and data controls for Vue applications.",
-      "latest_stable": null,
+      "latest_stable": "5.0.6",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:prism",
@@ -30258,11 +30258,11 @@
         "cross-platform"
       ],
       "summary": "MIT-licensed Meta library for forecasting time series with additive trend, seasonality, holidays, and changepoints from a pandas frame.",
-      "latest_stable": null,
+      "latest_stable": "1.6.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:prowler",
@@ -30471,11 +30471,11 @@
         "accessibility"
       ],
       "summary": "Yahoo-originated CSS library of small responsive modules for grids, forms, tables, menus, and buttons that can be used stand-alone or combined.",
-      "latest_stable": null,
+      "latest_stable": "3.1.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:purescript",
@@ -30615,11 +30615,11 @@
         "frontend"
       ],
       "summary": "Python library for writing 2D games and multimedia applications with graphics, sound, input, and collision utilities on SDL.",
-      "latest_stable": null,
+      "latest_stable": "2.6.1",
       "license_spdx": "LGPL-2.1-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pylint",
@@ -30660,11 +30660,11 @@
         "extensible"
       ],
       "summary": "Python web framework emphasizing small, composable components for building everything from minimal services to large applications with explicit configuration.",
-      "latest_stable": null,
+      "latest_stable": "2.1",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pyre",
@@ -30810,11 +30810,11 @@
         "cross-platform"
       ],
       "summary": "Python library for creating 2D games and interactive graphics with windows, sprites, animation, sound, physics helpers, and GUI elements.",
-      "latest_stable": null,
+      "latest_stable": "3.3.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pytorch",
@@ -30852,11 +30852,11 @@
         "cross-platform"
       ],
       "summary": "Python retro game engine inspired by PICO-8 providing a game loop, drawing, input, audio, tilemaps, and built-in pixel-art, tilemap, sound, and music editors.",
-      "latest_stable": null,
+      "latest_stable": "3.0.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:qdrant",
@@ -31008,11 +31008,11 @@
         "desktop"
       ],
       "summary": "Quasar is a Vue.js framework for building responsive web, mobile, and desktop apps from one codebase with Vue components, routing, state, and PWA/electron/cordova modes.",
-      "latest_stable": null,
+      "latest_stable": "2.36.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:questdb",
@@ -31092,7 +31092,7 @@
         "typescript"
       ],
       "summary": "BSD-3-Clause open-source WYSIWYG rich-text editor for the web providing a modern API, Delta document format, modules/themes, and framework wrappers.",
-      "latest_stable": null,
+      "latest_stable": "2.0.3",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -31158,11 +31158,11 @@
         "ssr"
       ],
       "summary": "Resumable frontend framework built on JSX and signals that streams HTML and lazy-loads component code on interaction for near-zero hydration cost.",
-      "latest_stable": null,
+      "latest_stable": "1.20.5",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:rabbitmq",
@@ -31218,11 +31218,11 @@
         "state-management"
       ],
       "summary": "JavaScript library for building reusable components with templates, two-way data binding, and a component model predating modern framework conventions.",
-      "latest_stable": null,
+      "latest_stable": "1.4.4",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:radare2",
@@ -31261,11 +31261,11 @@
         "typescript"
       ],
       "summary": "Headless, accessible React primitive components (@radix-ui/react-*) providing behaviour and ARIA patterns without preset styling.",
-      "latest_stable": null,
+      "latest_stable": "1.3.4",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ragas",
@@ -31283,11 +31283,11 @@
         "testing"
       ],
       "summary": "Apache-2.0 Python library for evaluating RAG pipelines with metrics such as faithfulness, answer relevancy, and context recall precision.",
-      "latest_stable": null,
+      "latest_stable": "0.4.4",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ragflow",
@@ -31363,11 +31363,11 @@
         "frontend"
       ],
       "summary": "Practical functional JavaScript library emphasising immutable, composable, auto-curried functions for data transformation pipelines.",
-      "latest_stable": null,
+      "latest_stable": "0.32.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:raml",
@@ -31466,11 +31466,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 distributed-computing framework for scaling Python workloads and ML training/inference across clusters with actors, tasks, and Train/Serve.",
-      "latest_stable": null,
+      "latest_stable": "2.61.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:rds",
@@ -31528,11 +31528,11 @@
         "components"
       ],
       "summary": "Adobe's library of unstyled, accessible React hooks implementing WAI-ARIA behaviour patterns for buttons, dialogs, lists, and complex widgets.",
-      "latest_stable": null,
+      "latest_stable": "3.54.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:react-bootstrap",
@@ -31552,11 +31552,11 @@
         "accessibility"
       ],
       "summary": "Bootstrap-powered React component library rebuilding Bootstrap components as true React components with controlled props and accessibility handling.",
-      "latest_stable": null,
+      "latest_stable": "2.10.10",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:react-hook-form",
@@ -31573,7 +31573,7 @@
         "javascript"
       ],
       "summary": "MIT-licensed performant React form library using uncontrolled inputs and refs to minimise re-renders, with validation resolvers, field arrays, and Controller for controlled components.",
-      "latest_stable": null,
+      "latest_stable": "7.93.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -31681,11 +31681,11 @@
         "frontend"
       ],
       "summary": "Archived Meta state-management library for React providing atoms and selectors for colocated, derived application state in components.",
-      "latest_stable": null,
+      "latest_stable": "0.7.7",
       "license_spdx": "MIT",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:redis",
@@ -31744,11 +31744,11 @@
         "api-first"
       ],
       "summary": "Open-source CLI for linting, bundling, and generating documentation from OpenAPI descriptions with configurable rulesets for API design governance.",
-      "latest_stable": null,
+      "latest_stable": "2.91.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:redpanda",
@@ -31805,11 +31805,11 @@
         "state-management"
       ],
       "summary": "Redux is a predictable state container for JavaScript apps that centralizes state in a store updated by pure reducers and observed via subscriptions.",
-      "latest_stable": null,
+      "latest_stable": "5.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:redux-toolkit",
@@ -31826,11 +31826,11 @@
         "state-management"
       ],
       "summary": "Official Redux team's toolset for Redux state management, bundling createSlice, configureStore, RTK Query, and batteries-included best practices.",
-      "latest_stable": null,
+      "latest_stable": "2.16.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:redwoodjs",
@@ -31893,11 +31893,11 @@
         "routing"
       ],
       "summary": "React full-stack framework using nested routes, loaders, actions, and progressive enhancement; current development continues as React Router framework mode.",
-      "latest_stable": null,
+      "latest_stable": "2.17.5",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:render",
@@ -32016,11 +32016,11 @@
         "api-client"
       ],
       "summary": "Python HTTP library for humans providing a simple API with sessions, connection pooling, streaming, and authentication helpers.",
-      "latest_stable": null,
+      "latest_stable": "2.34.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:rescript",
@@ -32101,11 +32101,11 @@
         "api-first"
       ],
       "summary": "Node.js REST framework for building semantically correct, performant HTTP APIs and services with built-in routing and content negotiation.",
-      "latest_stable": null,
+      "latest_stable": "12.1.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:rethinkdb",
@@ -32270,11 +32270,11 @@
         "components"
       ],
       "summary": "Component-based UI library using custom elements and a small compiler for reusable browser interfaces with a simpler mental model than larger frameworks.",
-      "latest_stable": null,
+      "latest_stable": "10.1.7",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:riot-os",
@@ -32884,11 +32884,11 @@
         "local-inference"
       ],
       "summary": "MIT Python implementation of RWKV linear-time recurrent LLMs (RWKV-4/5/6) trainable like Transformers, inferable like RNNs.",
-      "latest_stable": null,
+      "latest_stable": "0.8.32",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:rxjs",
@@ -32904,11 +32904,11 @@
         "state-management"
       ],
       "summary": "Reactive programming library for JavaScript and TypeScript based on Observables, with operators for composing asynchronous and event-driven streams.",
-      "latest_stable": null,
+      "latest_stable": "7.8.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:s3-vectors",
@@ -32948,11 +32948,11 @@
         "api-first"
       ],
       "summary": "Sails.js is a Node.js MVC web framework modelled on Ruby on Rails that builds data-driven APIs and apps with Waterline models and automatic REST endpoints.",
-      "latest_stable": null,
+      "latest_stable": "1.5.18",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:saleor",
@@ -33059,11 +33059,11 @@
         "frontend"
       ],
       "summary": "CodeSandbox library that runs editable code examples in the browser with live bundling and previews for docs, playgrounds, and tutorials.",
-      "latest_stable": null,
+      "latest_stable": "2.20.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:sanic",
@@ -33161,11 +33161,11 @@
         "cli-first"
       ],
       "summary": "CSS preprocessor compiler that adds variables, nesting, mixins, modules, and functions to author maintainable stylesheets compiled to standard CSS.",
-      "latest_stable": null,
+      "latest_stable": "1.109.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:sbcl",
@@ -33242,11 +33242,11 @@
         "python"
       ],
       "summary": "Property-based API testing tool that generates test cases from OpenAPI and GraphQL schemas, validates responses, and chains operations into stateful workflows.",
-      "latest_stable": null,
+      "latest_stable": "4.35.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:scheme",
@@ -33283,11 +33283,11 @@
         "analytics"
       ],
       "summary": "BSD-licensed Python library for classical machine learning — classification, regression, clustering, pipelines, and model evaluation on NumPy/SciPy.",
-      "latest_stable": null,
+      "latest_stable": "1.10.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:scipy",
@@ -33302,11 +33302,11 @@
         "cross-platform"
       ],
       "summary": "BSD-3-Clause Python scientific-computing library adding optimisation, statistics, signal/image processing, and sparse linear algebra on NumPy.",
-      "latest_stable": null,
+      "latest_stable": "1.18.1",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:sciter",
@@ -33425,11 +33425,11 @@
         "cli-first"
       ],
       "summary": "Open-source Python crawling framework for building spiders that extract structured data from websites at scale with requests, pipelines, and selectors.",
-      "latest_stable": null,
+      "latest_stable": "2.20.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:screen",
@@ -33526,7 +33526,7 @@
       ],
       "summary": "Twilio Segment is a hosted customer data platform collecting event, identify, and track calls from apps and servers and routing them to warehouses, ads, and analytics destinations.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -33675,11 +33675,11 @@
         "components"
       ],
       "summary": "jQuery-based UI component framework using expressive class-name syntax to define buttons, menus, forms, modals, and other interface elements.",
-      "latest_stable": null,
+      "latest_stable": "2.5.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:semgrep",
@@ -33721,7 +33721,7 @@
       ],
       "summary": "Twilio SendGrid is a cloud email delivery service providing a REST v3 API, SMTP relay, dynamic templates, event webhooks, and delivery analytics for transactional and marketing mail.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -33804,11 +33804,11 @@
         "open-source"
       ],
       "summary": "Promise-based SQL ORM for Node.js supporting PostgreSQL, MySQL, MariaDB, SQLite, and MSSQL with models, associations, and migrations.",
-      "latest_stable": null,
+      "latest_stable": "6.37.8",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:serde",
@@ -33968,11 +33968,11 @@
         "analytics"
       ],
       "summary": "MIT Python library computing SHapley Additive exPlanations for tabular, text, and image model outputs.",
-      "latest_stable": null,
+      "latest_stable": "0.54.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:shellcheck",
@@ -34011,11 +34011,11 @@
         "embedded"
       ],
       "summary": "Apache-2.0 ONNX Runtime speech toolkit for offline ASR, TTS, diarisation, and enhancement across many platforms.",
-      "latest_stable": null,
+      "latest_stable": "2.0.4",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:shopify",
@@ -34091,11 +34091,11 @@
         "typescript"
       ],
       "summary": "Open-source realtime messaging library for ASP.NET Core that uses WebSockets with automatic fallbacks to manage persistent server-client connections and hub invocations.",
-      "latest_stable": null,
+      "latest_stable": "11.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:signalwire",
@@ -34320,11 +34320,11 @@
         "accessibility"
       ],
       "summary": "Svelte and Tailwind CSS UI toolkit from Skeleton Labs providing accessible, themeable components and utilities for building Svelte applications.",
-      "latest_stable": null,
+      "latest_stable": "5.0.7",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:skills-cli",
@@ -34403,11 +34403,11 @@
         "web-scraping"
       ],
       "summary": "Open-source AI browser-automation platform that runs LLM and vision workflows for web tasks such as form filling, extraction, and site navigation.",
-      "latest_stable": null,
+      "latest_stable": "1.0.58",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:slick",
@@ -34691,11 +34691,11 @@
         "api-first"
       ],
       "summary": "Node.js realtime library providing bidirectional event-based communication over WebSockets with fallbacks, rooms, and namespaces.",
-      "latest_stable": null,
+      "latest_stable": "4.8.4",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:soketi",
@@ -34840,11 +34840,11 @@
         "cross-platform"
       ],
       "summary": "Cross-platform routing and navigation library for sharing React Native and Next.js navigation so one codebase targets iOS, Android, and web.",
-      "latest_stable": null,
+      "latest_stable": "5.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:solr",
@@ -35025,11 +35025,11 @@
         "llm"
       ],
       "summary": "MIT industrial-strength Python NLP library providing tokenization, tagging, parsing, NER, and text pipelines.",
-      "latest_stable": null,
+      "latest_stable": "3.8.21",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:spanner",
@@ -35127,11 +35127,11 @@
         "testing"
       ],
       "summary": "Open-source CLI linter for OpenAPI and AsyncAPI documents that validates against built-in and custom rulesets in local development and CI pipelines.",
-      "latest_stable": null,
+      "latest_stable": "6.17.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:spectre",
@@ -35147,11 +35147,11 @@
         "components"
       ],
       "summary": "Lightweight CSS-only framework providing typography, flexbox layout, components, and utilities for responsive interfaces without bundled JavaScript.",
-      "latest_stable": null,
+      "latest_stable": "0.5.9",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:speechbrain",
@@ -35166,11 +35166,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 Python toolkit and pretrained models for speech recognition, speaker/emotion recognition, enhancement, and TTS research and deployment.",
-      "latest_stable": null,
+      "latest_stable": "1.1.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:sphinx",
@@ -35188,11 +35188,11 @@
         "local-first"
       ],
       "summary": "Python documentation generator that builds reStructuredText/MyST projects into HTML, PDF, and other formats with cross-references, extensions, and API doc support.",
-      "latest_stable": null,
+      "latest_stable": "9.2.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:spice",
@@ -35762,11 +35762,11 @@
         "api-first"
       ],
       "summary": "TypeScript browser-automation library from Browserbase that lets LLM agents act on and extract structured data from web pages using natural-language actions.",
-      "latest_stable": null,
+      "latest_stable": "4.5.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:standard",
@@ -35953,11 +35953,11 @@
         "evaluation"
       ],
       "summary": "BSD-3-Clause Python library for statistical models and econometrics (OLS, GLM, ARIMA and more) with detailed estimation diagnostics.",
-      "latest_stable": null,
+      "latest_stable": "0.15.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:steadybit",
@@ -36018,11 +36018,11 @@
         "compiler"
       ],
       "summary": "Web Components compiler by Ionic that builds reusable, framework-agnostic custom elements with TypeScript, JSX, and lazy loading.",
-      "latest_stable": null,
+      "latest_stable": "4.45.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:stepfunctions",
@@ -36167,11 +36167,11 @@
         "extensible"
       ],
       "summary": "AWS open-source SDK for building agents with tools and model providers in Python and TypeScript, installable via standard package managers.",
-      "latest_stable": null,
+      "latest_stable": "1.69.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:strapi",
@@ -36210,11 +36210,11 @@
         "analytics"
       ],
       "summary": "Apache-2.0 Python framework for turning scripts and data apps into interactive web applications without writing frontend code.",
-      "latest_stable": null,
+      "latest_stable": "1.68.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:stride",
@@ -36337,11 +36337,11 @@
         "components"
       ],
       "summary": "CSS-in-JS library for React and React Native that attaches scoped styles to components with tagged templates, theming, and dynamic props.",
-      "latest_stable": null,
+      "latest_stable": "6.7.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:stylelint",
@@ -36359,11 +36359,11 @@
         "local-first"
       ],
       "summary": "CSS linter that enforces stylistic conventions and catches likely errors in stylesheets, with pluggable rules for modern CSS, SCSS, Less, and CSS-in-JS processors.",
-      "latest_stable": null,
+      "latest_stable": "18.2.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:stytch",
@@ -36503,11 +36503,11 @@
         "self-hosted"
       ],
       "summary": "Open-source authentication service with SDKs for session, email/password, social login, and third-party identity providers.",
-      "latest_stable": null,
+      "latest_stable": "24.1.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:supervision",
@@ -36523,11 +36523,11 @@
         "local-inference"
       ],
       "summary": "MIT Python computer-vision utilities from Roboflow for detection/tracking workflows, annotation, and dataset handling.",
-      "latest_stable": null,
+      "latest_stable": "0.33.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:surrealdb",
@@ -37027,11 +37027,11 @@
         "api-first"
       ],
       "summary": "Open-source Python library (Apache-2.0 core, enterprise edition separate) for building data-driven web apps and scenario-based decision tools.",
-      "latest_stable": null,
+      "latest_stable": "4.1.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:talos",
@@ -37071,11 +37071,11 @@
         "performance"
       ],
       "summary": "Universal React UI library and compiler that lets one styled component codebase render optimized native-quality UI on web and mobile.",
-      "latest_stable": null,
+      "latest_stable": "3.3.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tanstack-form",
@@ -37092,7 +37092,7 @@
         "typed"
       ],
       "summary": "MIT-licensed headless form-state library providing type-safe field/form state, validation, arrays, and framework adapters for React and other frameworks without render-prop overhead.",
-      "latest_stable": null,
+      "latest_stable": "1.33.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -37180,7 +37180,7 @@
         "state-management"
       ],
       "summary": "MIT-licensed headless table library providing sorting, filtering, grouping, aggregation, pagination, and row selection logic without rendering markup for React and other frameworks.",
-      "latest_stable": null,
+      "latest_stable": "9.3.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -37501,11 +37501,11 @@
         "gpu-inference"
       ],
       "summary": "Google open-source end-to-end ML platform for training and serving neural networks, with Keras APIs and TFX production tooling.",
-      "latest_stable": null,
+      "latest_stable": "2.22.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tensorrt-llm",
@@ -37523,11 +37523,11 @@
         "local-inference"
       ],
       "summary": "NVIDIA Apache-2.0 library and runtime that compiles LLMs into optimized TensorRT engines for high-throughput, low-latency GPU inference.",
-      "latest_stable": null,
+      "latest_stable": "1.3.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:teradata",
@@ -37797,11 +37797,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 Google production ML pipelines platform (TFDV, Trainer, Pusher, orchestration) for validating, training, and deploying TensorFlow models.",
-      "latest_stable": null,
+      "latest_stable": "1.21.0",
       "license_spdx": "Apache-2.0",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:thanos",
@@ -37883,11 +37883,11 @@
         "performance"
       ],
       "summary": "Open-source JavaScript 3D library for WebGL rendering with a scene graph, cameras, lights, materials, geometry, and loaders for browser graphics and games.",
-      "latest_stable": null,
+      "latest_stable": "0.187.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:thrift",
@@ -38114,7 +38114,7 @@
         "extensible"
       ],
       "summary": "MIT-licensed headless rich-text editor framework built on ProseMirror providing a composable node/mark/function extension system for React, Vue, and vanilla JavaScript.",
-      "latest_stable": null,
+      "latest_stable": "3.35.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -38261,11 +38261,11 @@
         "cross-platform"
       ],
       "summary": "BSD-3-Clause audio I/O and transforms library for PyTorch: codecs, resampling, waveforms, and spectrogram/feature transforms in-graph.",
-      "latest_stable": null,
+      "latest_stable": "2.11.1",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:torchserve",
@@ -38282,11 +38282,11 @@
         "api-first"
       ],
       "summary": "PyTorch Foundation model-serving framework that packages PyTorch models behind REST/gRPC inference endpoints with multi-model and scaling support.",
-      "latest_stable": null,
+      "latest_stable": "0.12.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:torchtune",
@@ -38303,11 +38303,11 @@
         "gpu-inference"
       ],
       "summary": "PyTorch-ecosystem library of recipes and components for fine-tuning LLMs (full, LoRA, quantization-aware) with CLI-driven training runs.",
-      "latest_stable": null,
+      "latest_stable": "0.6.1",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tornado",
@@ -38323,11 +38323,11 @@
         "runtime"
       ],
       "summary": "Python web framework and async networking library combining non-blocking IO, an HTTP server, templates, and WebSocket support for high-concurrency services.",
-      "latest_stable": null,
+      "latest_stable": "6.6.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tortoise-orm",
@@ -38646,11 +38646,11 @@
         "typed"
       ],
       "summary": "TypeScript-first Node.js framework using decorators and dependency injection to build APIs with routing, validation, OpenAPI, and platform adapters.",
-      "latest_stable": null,
+      "latest_stable": "8.50.5",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tsoa",
@@ -38669,11 +38669,11 @@
         "http-framework"
       ],
       "summary": "TypeScript/Node.js library generating OpenAPI specifications and validated Express routes from decorated controllers and models.",
-      "latest_stable": null,
+      "latest_stable": "7.0.0-rc.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:turbopack",
@@ -38887,11 +38887,11 @@
         "nodejs"
       ],
       "summary": "TypeScript and JavaScript ORM supporting DataMapper and Active Record patterns across SQL and MongoDB databases.",
-      "latest_stable": null,
+      "latest_stable": "1.1.4",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:typescript",
@@ -38931,11 +38931,11 @@
         "local-first"
       ],
       "summary": "tsc is the TypeScript compiler CLI that type-checks projects against tsconfig.json, emits JavaScript/declarations, and runs --noEmit type gates and project-reference builds in CI.",
-      "latest_stable": null,
+      "latest_stable": "7.0.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:typesense",
@@ -38975,11 +38975,11 @@
         "typescript"
       ],
       "summary": "Microsoft language and compiler for designing APIs and generating OpenAPI, JSON Schema, and other protocol bindings from typed, model-driven specifications.",
-      "latest_stable": null,
+      "latest_stable": "1.19.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:typo3",
@@ -39018,11 +39018,11 @@
         "accessibility"
       ],
       "summary": "Lightweight modular front-end framework from YOOtheme providing HTML and JavaScript components for responsive websites and web interfaces.",
-      "latest_stable": null,
+      "latest_stable": "3.25.33",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ultralight",
@@ -39059,11 +39059,11 @@
         "gpl"
       ],
       "summary": "AGPL-3.0 Python YOLO library for training, validating, and deploying real-time object detection, segmentation, pose, and classification models.",
-      "latest_stable": null,
+      "latest_stable": "8.4.235",
       "license_spdx": "AGPL-3.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:umbraco",
@@ -39099,11 +39099,11 @@
         "frontend"
       ],
       "summary": "JavaScript utility library providing functional helpers for collections, objects, functions, and chaining, based on a small Underscore wrapper API.",
-      "latest_stable": null,
+      "latest_stable": "1.13.8",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:undertow",
@@ -39143,11 +39143,11 @@
         "performance"
       ],
       "summary": "HTTP/1.1 client written from scratch for Node.js, providing fetch, request APIs, and connection pooling behind Node's built-in fetch.",
-      "latest_stable": null,
+      "latest_stable": "8.14.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:unity",
@@ -39223,11 +39223,11 @@
         "llm"
       ],
       "summary": "Apache-2.0 open-source library for converting PDFs, Office docs, HTML, and email into structured elements for LLM/RAG pipelines.",
-      "latest_stable": null,
+      "latest_stable": "0.27.39",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:upcloud",
@@ -39330,11 +39330,11 @@
         "accessibility"
       ],
       "summary": "United States federal design system providing accessible HTML, CSS, and JavaScript components, design tokens, and implementation guidance for government websites.",
-      "latest_stable": null,
+      "latest_stable": "2.14.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:uv",
@@ -39499,11 +39499,11 @@
         "frontend"
       ],
       "summary": "Proxy-based state library for React that wraps mutable objects in proxies to provide simple, fine-grained reactive subscriptions without boilerplate.",
-      "latest_stable": null,
+      "latest_stable": "2.3.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:vapi",
@@ -40089,11 +40089,11 @@
         "llm-sdk"
       ],
       "summary": "Open-source TypeScript framework for building AI agents with tools, memory, workflows, and observability for JavaScript and TypeScript applications.",
-      "latest_stable": null,
+      "latest_stable": "2.11.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:vonage",
@@ -40196,11 +40196,11 @@
         "accessibility"
       ],
       "summary": "Vue 3 component framework providing Material Design UI components, theming, and composables for building responsive web applications.",
-      "latest_stable": null,
+      "latest_stable": "4.4.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:vuex",
@@ -40218,11 +40218,11 @@
         "frontend"
       ],
       "summary": "Centralized state-management library for Vue applications using a single store tree with mutations, actions, modules, and getters.",
-      "latest_stable": null,
+      "latest_stable": "4.1.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:vultr",
@@ -40302,11 +40302,11 @@
         "static-site"
       ],
       "summary": "Minimal React framework built around React Server Components and server functions for fast, lightweight full-stack web applications.",
-      "latest_stable": null,
+      "latest_stable": "1.0.0-rc.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:wapiti",
@@ -40873,11 +40873,11 @@
         "self-hosted"
       ],
       "summary": "MIT Python library adding word-level timestamps, forced alignment, and speaker diarisation on top of faster-whisper transcription.",
-      "latest_stable": null,
+      "latest_stable": "3.8.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:whylogs",
@@ -40894,11 +40894,11 @@
         "self-hosted"
       ],
       "summary": "Apache-2.0 data logging library from WhyLabs profiling datasets for drift/data-quality monitoring in production ML systems.",
-      "latest_stable": null,
+      "latest_stable": "1.6.4",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:wikijs",
@@ -41038,11 +41038,11 @@
         "observability"
       ],
       "summary": "Universal logging library for Node.js providing levels, formats, child loggers, and multiple transports including console, file, and HTTP streams.",
-      "latest_stable": null,
+      "latest_stable": "3.19.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:wireguard",
@@ -41293,11 +41293,11 @@
         "runtime"
       ],
       "summary": "Simple Node.js WebSocket library implementing RFC 6455 for building WebSocket servers and clients with a small, fast event-based API.",
-      "latest_stable": null,
+      "latest_stable": "8.23.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:wxwidgets",
@@ -41414,11 +41414,11 @@
         "gpu-inference"
       ],
       "summary": "Apache-2.0 gradient-boosted decision-tree library for fast tabular ML training and prediction on CPU/GPU, with scikit-learn API.",
-      "latest_stable": null,
+      "latest_stable": "3.4.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:xinference",
@@ -41435,11 +41435,11 @@
         "python"
       ],
       "summary": "Apache-2.0 platform for serving and managing multiple LLM, embedding, rerank, and multimodal models on your own GPUs.",
-      "latest_stable": null,
+      "latest_stable": "5.0.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:xstate",
@@ -41456,11 +41456,11 @@
         "workflows"
       ],
       "summary": "State machine and actor-model library for modelling predictable application workflows, async flows, and UI state as declarative machines.",
-      "latest_stable": null,
+      "latest_stable": "5.33.5",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:xtdb",
@@ -41709,11 +41709,11 @@
         "typed"
       ],
       "summary": "JavaScript schema builder for parsing and validating values with chained string, number, boolean, date, array, and object schemas.",
-      "latest_stable": null,
+      "latest_stable": "1.7.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:z3",
@@ -41810,11 +41810,11 @@
         "gpl"
       ],
       "summary": "Python browser-automation library that drives Chromium over the Chrome DevTools Protocol for scraping and agent web tasks without WebDriver.",
-      "latest_stable": null,
+      "latest_stable": "0.20.1",
       "license_spdx": "AGPL-3.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:zenml",
@@ -41832,11 +41832,11 @@
         "api-first"
       ],
       "summary": "Apache-2.0 ML workflow framework for building portable, reproducible pipelines as @step/@pipeline code across local and cloud stacks.",
-      "latest_stable": null,
+      "latest_stable": "0.99.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:zenrows",

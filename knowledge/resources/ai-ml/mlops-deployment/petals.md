@@ -41,11 +41,11 @@ software_status:
   note: "Collaborative inference/fine-tuning swarm (DHT layer pipeline over public peers); pin model and peer configuration."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.2.0.post1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The bigscience-workshop/petals repository is MIT licensed and presents collaborative LLM inference.", "source_url": "https://github.com/bigscience-workshop/petals", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Petals presents running large models collaboratively over the internet on its official site.", "source_url": "https://petals.dev", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms petals latest stable version 2.2.0.post1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/petals/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.0.post1","observed_at":"2026-12-12"}
 unknowns:
   - "Supported models, swarm availability, and latency vary by peer population; benchmark your exact model before relying on it."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

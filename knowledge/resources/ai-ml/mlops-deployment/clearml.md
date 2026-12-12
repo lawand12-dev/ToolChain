@@ -41,11 +41,11 @@ software_status:
   note: "Full MLOps stack (tracking, artifact/data versioning, agents/queues for remote runs); hosted or self-hosted server."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.4.1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The clearml/clearml-server repository is Apache-2.0 licensed and presents the ClearML MLOps server.", "source_url": "https://github.com/clearml/clearml-server", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ClearML documentation covers experiment tracking, data/model versioning, and remote execution.", "source_url": "https://docs.clearml.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms clearml latest stable version 2.4.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/clearml/json","source_tier":"tier2_registry_advisory","version_scope":"2.4.1","observed_at":"2026-12-12"}
 unknowns:
   - "Hosted tiers, agent topologies, and storage backends change over time; verify server/hardware requirements at deployment."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

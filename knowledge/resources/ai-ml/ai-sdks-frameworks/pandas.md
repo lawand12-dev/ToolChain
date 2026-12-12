@@ -42,11 +42,11 @@ software_status:
   note: "Default tabular wrangling layer feeding ML features, reports, and ETL in Python services."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.1.2"
   lts: null
   tracked_majors: []
 fit:
@@ -71,6 +71,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The pandas-dev/pandas repository is BSD-3-Clause licensed and describes pandas as a data analysis and manipulation library.", "source_url": "https://github.com/pandas-dev/pandas", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Pandas documentation covers DataFrame operations, IO formats, groupby/window functions, and indexing.", "source_url": "https://pandas.pydata.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms pandas latest stable version 3.1.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pandas/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.2","observed_at":"2026-12-12"}
 unknowns:
   - "Copy-on-write and dtype (Arrow-backed) defaults differ across pandas majors; pin pandas with NumPy and your IO engines."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

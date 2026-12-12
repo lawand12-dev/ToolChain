@@ -41,11 +41,11 @@ software_status:
   note: "Optimized attention kernels (flash-attn package) integrated by PyTorch SDPA/Transformers; CUDA pairing is critical."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.8.3.post2"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The Dao-AILab/flash-attention repository is BSD-3-Clause licensed and presents FlashAttention kernels.", "source_url": "https://github.com/Dao-AILab/flash-attention", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The FlashAttention README documents installation requirements and using its attention functions from PyTorch.", "source_url": "https://github.com/Dao-AILab/flash-attention#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms flash-attn latest stable version 2.8.3.post2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flash-attn/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.3.post2","observed_at":"2026-12-12"}
 unknowns:
   - "Supported GPU generations, CUDA/PyTorch pairings, and dtype/feature coverage vary by release; pin the exact wheel."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

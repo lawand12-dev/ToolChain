@@ -29,11 +29,11 @@ software_status:
   note: "Cordova parts are deprecated/archived per Apache policy; Capacitor (tech:capacitor) is the successor for new web-to-native apps."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "13.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Apache Cordova (cordova-cli) is distributed under the Apache-2.0 License in the apache/cordova-cli repository.", source_url: "https://github.com/apache/cordova-cli/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Apache Cordova documentation and deprecation policy describe Cordova projects, plugins, platforms, and archived/deprecated parts.", source_url: "https://cordova.apache.org/deprecation_policy.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms cordova latest stable version 13.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/cordova","source_tier":"tier2_registry_advisory","version_scope":"13.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Which individual Cordova repositories/plugins remain maintained was not pinned in this revision; check apache/cordova deprecated.md."
   - "Exact latest stable patch version was not verified in this revision; check official Cordova releases."

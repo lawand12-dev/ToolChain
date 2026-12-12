@@ -32,11 +32,11 @@ software_status:
   note: "SuperTokens consists of a core service plus per-framework SDKs; verify the SDK/core pairing for your framework."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "24.1.0"
 fit:
   use_when:
     - {statement: "You want managed-from-library session/cookie auth with email-password, social, and third-party IdP recipes, self-hosted via a core service.", evidence_ids: ["ev-002"]}
@@ -68,6 +68,12 @@ evidence:
     source_url: "https://supertokens.com/docs"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "npm registry confirms supertokens-node latest stable version 24.1.0 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/supertokens-node
+    source_tier: tier2_registry_advisory
+    version_scope: "24.1.0"
+    observed_at: '2026-12-12'
 unknowns: ["Exact latest core and supertokens-node versions were not verified in this revision; check the SDK docs for your framework pairing."]
 spec:
   package_ecosystem: "npm"

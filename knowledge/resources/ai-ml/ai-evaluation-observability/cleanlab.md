@@ -41,11 +41,11 @@ software_status:
   note: "Data-centric AI toolkit (confident learning, dataset health) for classification data quality before training."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.9.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The cleanlab/cleanlab repository is Apache-2.0 licensed and presents Cleanlab for data-centric AI.", "source_url": "https://github.com/cleanlab/cleanlab", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cleanlab documentation covers finding label errors and assessing dataset health.", "source_url": "https://docs.cleanlab.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms cleanlab latest stable version 2.9.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cleanlab/json","source_tier":"tier2_registry_advisory","version_scope":"2.9.0","observed_at":"2026-12-12"}
 unknowns:
   - "Issue-detection APIs and supported task types evolve across majors; pin cleanlab and snapshot expected issue formats."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

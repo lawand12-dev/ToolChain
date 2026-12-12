@@ -41,11 +41,11 @@ software_status:
   note: "Modular GPT implementation with CLI workflows for pretraining, LoRA/full fine-tuning, and inference across many open architectures."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.5.13"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "LitGPT repository is Apache-2.0 licensed and describes hackable pretraining and fine-tuning for decoder LLMs.", "source_url": "https://github.com/Lightning-AI/litgpt", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LitGPT releases page lists versioned releases of the Lightning AI training library.", "source_url": "https://github.com/Lightning-AI/litgpt/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms litgpt latest stable version 0.5.13 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/litgpt/json","source_tier":"tier2_registry_advisory","version_scope":"0.5.13","observed_at":"2026-12-12"}
 unknowns:
   - "CLI subcommands, config names, and supported architectures evolve; confirm against the pinned release's README/docs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

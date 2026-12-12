@@ -40,11 +40,11 @@ software_status:
   note: "Users are Python classes; scale out with master/worker processes or containers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.48.0"
   lts: null
   tracked_majors: []
 fit:
@@ -84,6 +84,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "PyPI registry confirms locust latest stable version 2.48.0 (accessed 2026-12-12)."
+    source_url: https://pypi.org/pypi/locust/json
+    source_tier: tier2_registry_advisory
+    version_scope: "2.48.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Locust version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Maximum practical RPS per worker depends on scenario cost and hardware and needs local benchmarking."

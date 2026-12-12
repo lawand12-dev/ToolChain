@@ -54,11 +54,11 @@ software_status:
   note: Actively developed agent framework; managed agent-platform services are separate from the open-source SDK.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.3.3"
   lts: null
   tracked_majors: []
 fit:
@@ -116,6 +116,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "PyPI registry confirms agno latest stable version 3.3.3 (accessed 2026-12-12)."
+  source_url: https://pypi.org/pypi/agno/json
+  source_tier: tier2_registry_advisory
+  version_scope: "3.3.3"
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable Agno version was not pinned during this verification; check PyPI or GitHub releases before pinning a deployment.
 - Managed Agno platform pricing and limits are separate from the Apache-2.0 SDK and were not verified here.

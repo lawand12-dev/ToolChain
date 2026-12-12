@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.4.0"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "date-fns is distributed under the MIT License in the date-fns/date-fns repository on GitHub.", source_url: "https://github.com/date-fns/date-fns/blob/main/pkgs/core/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official date-fns documentation describes a modern date utility library of small functions for formatting, adding, and comparing dates.", source_url: "https://date-fns.org/docs/Getting-Started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms date-fns latest stable version 4.4.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/date-fns","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official date-fns releases."
   - "Timezone-adjacent packages such as @date-fns/tz were not pinned in this revision."

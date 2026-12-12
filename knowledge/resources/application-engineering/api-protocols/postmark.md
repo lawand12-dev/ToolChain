@@ -14,7 +14,7 @@ maintainer: {name: "ActiveCampaign (Postmark)", type: "company", url: "https://p
 external_ids: {github_repo: "wildbit/postmark-node", npm_package: "postmark", purl: "pkg:npm/postmark"}
 links: {official_site: "https://postmarkapp.com", documentation: "https://postmarkapp.com/developer", repository: "https://github.com/wildbit/postmark-node", changelog: null, pricing: "https://postmarkapp.com/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -47,6 +47,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Postmark official developer docs describe the HTTP API, SMTP sending, server-side templates, message streams, and webhooks for transactional email.", source_url: "https://postmarkapp.com/developer", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Postmark official site describes fast transactional delivery, deliverability tooling, and separate streams for transactional and broadcast mail.", source_url: "https://postmarkapp.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms postmark license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/postmark","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact trial allowance, included monthly volume, and overage rates change with pricing; check the official pricing page."
   - "EU-region sending setup details for a given account were not pinned in this revision."

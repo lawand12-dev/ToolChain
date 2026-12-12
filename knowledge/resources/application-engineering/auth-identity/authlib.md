@@ -29,11 +29,11 @@ software_status:
   note: "Pin Authlib with your framework integration (Flask, Django, FastAPI, or Starlette) per release."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.9.11"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The lepture/authlib repository distributes Authlib under the BSD-3-Clause License.", source_url: "https://github.com/lepture/authlib", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Authlib documentation covers OAuth 1.0/2.0, OpenID Connect, JOSE, and framework integrations.", source_url: "https://docs.authlib.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms authlib latest stable version 1.9.11 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/authlib/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.11","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable authlib version was not pinned in this revision; check official Authlib releases."
   - "Exact integration package per framework was not pinned; check the framework guide you follow."

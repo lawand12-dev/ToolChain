@@ -41,11 +41,11 @@ software_status:
   note: "Unified TimeSeries API across statistical, ML, and deep-learning forecasters (deep models need optional extras)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.48.1"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The unit8co/darts repository is Apache-2.0 licensed and presents Darts for time-series forecasting in Python.", "source_url": "https://github.com/unit8co/darts", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Darts documentation covers the TimeSeries API, forecasting models, backtesting, and utilities.", "source_url": "https://unit8co.github.io/darts/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms darts latest stable version 0.48.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/darts/json","source_tier":"tier2_registry_advisory","version_scope":"0.48.1","observed_at":"2026-12-12"}
 unknowns:
   - "Optional model extras (for example torch) and model APIs vary by release; pin darts with the extras for your chosen forecasters."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

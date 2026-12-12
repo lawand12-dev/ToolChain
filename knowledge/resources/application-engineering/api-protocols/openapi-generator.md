@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "OpenAPI Generator is distributed under the Apache License 2.0 in the OpenAPITools/openapi-generator repository on GitHub.", source_url: "https://github.com/OpenAPITools/openapi-generator/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official OpenAPI Generator documentation describes generating clients, server stubs, and documentation from OpenAPI descriptions for many targets.", source_url: "https://openapi-generator.tech", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms openapi-generator-cli latest stable version 1.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/openapi-generator-cli","source_tier":"tier2_registry_advisory","version_scope":"1.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official OpenAPI Generator releases."
   - "Per-target generator maturity varies and was not pinned target-by-target here."

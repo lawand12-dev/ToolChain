@@ -41,11 +41,11 @@ software_status:
   note: "Full-stack framework (training, inference, and Paddle ecosystem libraries) with CPU/GPU wheels."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.3.1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "PaddlePaddle repository (PaddlePaddle/Paddle) is Apache-2.0 licensed as an open-source deep-learning framework.", "source_url": "https://github.com/PaddlePaddle/Paddle", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "PaddlePaddle English documentation covers installation, training APIs, and deployment for the framework.", "source_url": "https://www.paddlepaddle.org.cn/documentation/docs/en/index.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms paddlepaddle latest stable version 3.3.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/paddlepaddle/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact wheel variants (CPU/GPU, CUDA versions) and ecosystem library compatibility change per release and were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.8.3"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "daisyUI is distributed under the MIT License in the saadeghi/daisyui repository on GitHub.", source_url: "https://github.com/saadeghi/daisyui/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official daisyUI documentation covers installation as a Tailwind plugin, themes, and component classes.", source_url: "https://daisyui.com/docs/install/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms daisyui latest stable version 5.8.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/daisyui","source_tier":"tier2_registry_advisory","version_scope":"5.8.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official daisyUI releases."
   - "Compatibility pinning between daisyUI majors and Tailwind majors was not verified in this revision."

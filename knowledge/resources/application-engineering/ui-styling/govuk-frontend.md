@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.6.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "GOV.UK Frontend codebase is released under the MIT License in the alphagov/govuk-frontend repository on GitHub.", source_url: "https://github.com/alphagov/govuk-frontend", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GOV.UK Frontend documentation covers installing the package, Nunjucks macros, components, Sass, and the JavaScript API.", source_url: "https://frontend.design-system.service.gov.uk", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms govuk-frontend latest stable version 6.6.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/govuk-frontend","source_tier":"tier2_registry_advisory","version_scope":"6.6.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official GOV.UK Frontend releases."
   - "GOV.UK Frontend major-version upgrade specifics were not pinned in this revision."

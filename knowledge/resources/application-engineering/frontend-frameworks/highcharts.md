@@ -26,7 +26,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Proprietary null licence in this record: Highcharts JS is commercially licensed (non-commercial/free tiers exist) — verify terms before production use."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "13.1.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Customer-facing dashboards needing polished interactive charts, accessibility module, and supported commercial licensing.", evidence_ids: ["ev-002"]}
@@ -47,6 +47,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Highcharts official site/docs describe its commercial JavaScript charting library including chart types, accessibility, and export features.", source_url: "https://www.highcharts.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The highcharts/highcharts repository contains the Highcharts JS source; production use is governed by Highsoft commercial licences.", source_url: "https://github.com/highcharts/highcharts", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms highcharts latest stable version 13.1.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/highcharts","source_tier":"tier2_registry_advisory","version_scope":"13.1.1","observed_at":"2026-12-12"}
 unknowns:
   - "Current per-developer pricing tiers and OEM terms were not pinned; check the official pricing page."
   - "Rangeserver/export-server deployment terms were not pinned in this revision."

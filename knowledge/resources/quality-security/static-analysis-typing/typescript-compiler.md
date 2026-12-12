@@ -39,11 +39,11 @@ software_status:
   note: "Ships with the typescript package; repository record lives at tech:typescript to keep one canonical repo entry. tsc --noEmit is the standard CI type gate when a bundler emits JS."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.0.2"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "npm registry confirms typescript latest stable version 7.0.2 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/typescript
+    source_tier: tier2_registry_advisory
+    version_scope: "7.0.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable TypeScript version was not pinned here (see tech:typescript); pin the typescript package version per project."
   - "Native-port (tsgo/7.x) CLI flags versus classic tsc may differ; verify flags for the pinned major."
