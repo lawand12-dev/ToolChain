@@ -11,6 +11,20 @@ Do not publish the npm packages (`@toolchain/catalog-cli`,
 yet. These releases wait until the product is reliable and good, and require
 explicit approval before running any publish or registry command.
 
+## Self-dogfooding: use ToolChain MCP + CLI in this repo
+
+This repo ships agent configs so sessions here use ToolChain itself:
+`opencode.json` (OpenCode) and `.mcp.json` (Claude Code / generic MCP
+clients) both register a local stdio server
+(`node apps/mcp-server/dist/index.js`, `TOOLCHAIN_PROFILE=full`).
+
+- Build once per checkout (dist is gitignored): `npm run build --workspace=@toolchain/mcp-server && npm run build --workspace=@toolchain/catalog-cli`
+- Prefer MCP tools over guessing: `search_resources`, `check_dependencies`
+  before adding any dependency, `pin_for` for exact versions,
+  `never_use_for` before adopting, `context_pack` to brief a task,
+  `verify_completion` before claiming done.
+- CLI equivalents: `node apps/catalog-cli/dist/index.cjs search|check|audit|verify-completion ...`
+
 ## Mandatory rule: propose a commit after every major change
 
 After every major change — a finished feature, bug fix, refactor, docs update, test addition, or any coherent set of edits — the AI assistant **must**:

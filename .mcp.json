@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "toolchain": {
+      "command": "node",
+      "args": ["apps/mcp-server/dist/index.js"],
+      "env": { "TOOLCHAIN_PROFILE": "full" }
+    }
+  }
+}
