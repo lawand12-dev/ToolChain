@@ -237,6 +237,81 @@ repository instructions; flagship work lands in MCP, CLI, core, and hooks.
 - Context7 library IDs/docs: rusqlite `/rusqlite/rusqlite`, clap `/websites/rs_clap_clap`, rmcp `/websites/rs_rmcp_rmcp` (queried 2026-12-12)
 - Local verification: Craft Anything + REA runs 2026-12-12 (report local-only under `local-evidence/`, gitignored; not a public source)
 
+## Round-2 additions (2026-12-12): more features + stack/tool decision
+
+Researched via Context.dev (SessionStart/hooks request `a72d0df9`, provenance/install-script
+request `38bd307f`) and ToolChain MCP catalog probes (local stdio). Catalog already contains
+records for Syft, OSV-Scanner, GuardDog, Socket, Renovate, Dependabot, Cosign, Sigstore, SLSA —
+compose with those, do not rebuild. Gaps found: no knip record, no Invariant `mcp-scan` record
+(add both in P0 record tasks, official evidence only).
+
+### Additional features (fastest path first)
+
+1. **SessionStart bootstrap + compaction re-inject** (P1, Rust hook mode 2). Claude Code
+   `SessionStart` fires at startup/resume and with `compact` matcher after context compaction;
+   it can inject `additionalContext` before the first prompt (official hooks reference).
+   Emit a budget-bounded pack: lock pin summary, policy pack digest, top unknowns, stale-DB
+   warning. Zero agent tool calls needed; re-injected after compaction so rules survive.
+   Acceptance: fixture session + compact events emit pack under token budget.
+2. **Install-script and package-age policy signals** (P1/P2). GitHub Package Firewall now blocks
+   first-time install scripts and enforces minimum package age — same signals, but ours work in
+   any agent/CI, not only GitHub. Enrichment adds per-version install-script presence (registry
+   metadata where available, else explicit unknown per ecosystem) and publish date; policy pack
+   rules: block first-seen install scripts, warn/block versions younger than N days in `pin_for`.
+3. **Provenance and ownership watch** (P2/P3). Enrichment flags: npm provenance attestation
+   presence, trusted-publisher status, maintainer-set changes, source-repo rename/transfer
+   (deps.dev source repo + GitHub redirects). Feed freshness drafts + maintenance risk;
+   `get_compatibility` already accepts `ownership_change` impact events. Provenance is a signal,
+   not proof — trusted-publishing slug-reuse flaws are documented; wording must say so.
+4. **Unused + duplicate dependency audit** (`audit --repo`, local stdio only; P2). Manifest deps
+   vs imported names via lightweight per-ecosystem import scan (regex v1, no AST framework),
+   plus duplicate-subcategory detection from catalog facts. Label false-positive risk plainly;
+   docs hand off JS/TS repos to Knip (add record first). Repo contents never leave the machine.
+5. **Signed catalog delta update + stale-DB warning** (P2). `catalog update` downloads the
+   versioned SQLite + SHA256SUMS manifest (download artifacts already built), verifies digest
+   and catalog fingerprint, swaps atomically. Hook SessionStart context warns when the local
+   DB is older than the policy TTL (default 30 days) instead of silently trusting stale caps.
+6. **License-change tripwire in `upgrade_plan`** (P2/P3). deps.dev version license history:
+   compare `from` → `to` licences; warn/block when an upgrade tightens licensing
+   (permissive → copyleft/source-available) under the repo policy pack.
+
+### Language / framework / tool decision
+
+| Choice                                                                            | Decision                                                          | Why (fastest adequate path)                                                                                                                             |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript                                                                        | **Stay canonical** (core, MCP, CLI, web, scripts)                 | All shipped logic, tests, SDK parity. No rewrite                                                                                                        |
+| Rust                                                                              | **Add for edge only**: hook binary, later standalone audit binary | Measured cold-start gap (Node ~826-976ms vs Rust target <100ms); rusqlite `bundled` + serde via Context7-verified APIs                                  |
+| Go                                                                                | **Rejected for now**                                              | Would split the edge binary into a third stack; rusqlite/serde maturity and shared golden fixtures favour Rust. Revisit only on contributor constraints |
+| rmcp (Rust MCP SDK)                                                               | **Defer**                                                         | TS MCP server is long-lived per session; startup paid once. Revisit if measured session-start pain appears                                              |
+| deps.dev API + OSV.dev                                                            | **Adopt** (enrichment)                                            | Free, already partially used (OSV in weekly checker); attribution CC BY 4.0 for deps.dev                                                                |
+| Registry APIs (npm/PyPI/crates/Go/GitHub)                                         | **Adopt** (already in checker)                                    | Add scripts/attestations/maintainers/publish dates to existing pipeline                                                                                 |
+| Claude Code hooks (`SessionStart`, `PreToolUse`)                                  | **Adopt first**                                                   | Official deny + context-injection contracts; other clients get thin config adapters to same binary later                                                |
+| GitHub Actions + release assets                                                   | **Adopt**                                                         | Distribute hook binary + audit action without npm dependency                                                                                            |
+| Knip, Syft, OSV-Scanner, GuardDog, Cosign                                         | **Compose / hand off** (records exist)                            | Unused-dep depth (Knip, JS), container SBOM (Syft), malware scan (GuardDog/Socket), signature verify (Cosign) in setup packs                            |
+| Vector DB, new web framework, AST framework, SAST/reachability, LLM in query path | **Reject**                                                        | FTS5 enough at 2,002 records; web paused; regex scan v1; competitors own SAST; deterministic design is the moat                                         |
+
+Net stack: TypeScript brain + Rust edge + free public data APIs + agent-native hook contracts.
+No third language, no new database, no new web framework.
+
+### Micro-tools adopted (sharp tools, not frameworks) — re-checked 2026-12-12
+
+Honest re-check of the "no framework/tool" claim: no big framework earns adoption, but four small
+tools each remove a chore or prove a number. Adopt these, nothing larger without measured pain.
+
+| Tool                                            | Adopt       | Why it pays                                                                                                                                                                                                 |
+| ----------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| cargo-dist (now "dist")                         | P1          | One version tag → cross-platform binaries + installers (`install.sh`/`.ps1`, Homebrew, npm wrappers, checksums), signing/notarization phases, GitHub Release hosting. Replaces hand-rolled release matrices |
+| GitHub artifact attestations (`actions/attest`) | P1 releases | Free build provenance for hook binaries; consumers verify with `gh attestation`. Our own shipped artifact practices what `vet_mcp` preaches                                                                 |
+| hyperfine                                       | P0/P1       | Cold-start and hook-latency regression numbers in CI/docs, replacing ad-hoc `time`. Speed claims ship with measurements or not at all                                                                       |
+| insta + cargo-fuzz                              | P1 tests    | Snapshot golden fixtures shared TS/Rust; fuzz the stdin JSON parser (untrusted agent input) for panics/hangs                                                                                                |
+
+Deferred/rejected: Turborepo (measure build times first; npm workspaces adequate today),
+Bun compile for core/CLI (Rust already owns the hot path), any new web/backend framework,
+vector database, AST/SAST engines (see decision table above).
+
+Sources added: cargo-dist/dist releases + signing/attestation phases and GitHub artifact
+attestations (Context.dev request `ae372270`, 2026-12-12).
+
 ## Outcome
 
 Pending. On completion, move this plan to `docs/plans/archive/` per `docs/plans/README.md`
