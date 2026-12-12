@@ -1,0 +1,141 @@
+---
+schema_version: "2.0.0"
+id: "tech:apache-superset"
+record_revision: 1
+kind: "developer_tool"
+name: "Apache Superset"
+aliases: ["superset"]
+summary: "Apache-2.0 open-source data-exploration and business-intelligence web application for charting and dashboards over SQL databases and warehouses, run via pip or the official Docker image."
+primary_category: "data-systems"
+subcategory: "business-intelligence"
+tags: ["open-source", "self-hosted", "business-intelligence", "python", "sql"]
+maintainer:
+  name: "Apache Software Foundation"
+  type: "foundation"
+  url: "https://superset.apache.org"
+external_ids:
+  github_repo: "apache/superset"
+  pypi_package: "apache-superset"
+links:
+  official_site: "https://superset.apache.org"
+  documentation: "https://superset.apache.org/docs/intro/"
+  repository: "https://github.com/apache/superset"
+  changelog: "https://github.com/apache/superset/releases"
+  pricing: null
+  security_advisories: null
+license:
+  spdx: "Apache-2.0"
+  status: "verified"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "open_source_free"
+  summary: "Apache-2.0 open-source project is free to run on your own infrastructure; third-party hosted offerings are separate."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+platforms: ["linux", "macos", "windows", "browser", "cloud"]
+languages: ["Python"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Apache Software Foundation project distributed via PyPI (apache-superset) and the official Docker image."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-12"
+  review_interval_days: 180
+versions:
+  scheme: "semver"
+  latest_stable: "6.1.0"
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: "You need SQL data exploration, charting, and dashboards over connected databases/warehouses in a self-hosted web app."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "You need governed code-first metrics (dbt/semantic layer) or a fully hosted BI service with no operations burden."
+      evidence_ids: ["ev-002", "ev-003"]
+  tradeoffs:
+    - statement: "Full open-source BI control, traded against operating the app, metadata database, cache, and upgrades yourself."
+      evidence_ids: ["ev-001", "ev-002"]
+relationships: []
+security:
+  execution_model: "network_service"
+  osv_ecosystem: "PyPI"
+  openssf_scorecard: null
+  permissions_required: ["database_credentials", "outbound_network"]
+  trust_notes: "Superset connects to databases with configured credentials: use least-privilege read-only roles per database, manage secrets outside config files in version control, and review chart/database access."
+evidence:
+  - id: "ev-001"
+    claim: "The apache/superset repository LICENSE.txt is the Apache License 2.0 text."
+    source_url: "https://github.com/apache/superset/blob/master/LICENSE.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "master"
+    observed_at: "2026-12-12"
+  - id: "ev-002"
+    claim: "Official Superset docs link a Docker Compose quickstart ('Superset in 2 Minutes using Docker Compose') and the official apache/superset Docker image."
+    source_url: "https://superset.apache.org/docs/intro/"
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-12"
+  - id: "ev-003"
+    claim: "GitHub releases page latest release was 6.1.0 when accessed on 2026-12-12."
+    source_url: "https://github.com/apache/superset/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.1.0"
+    observed_at: "2026-12-12"
+  - id: "ev-004"
+    claim: "PyPI registry lists apache-superset latest version 6.1.0 (accessed 2026-12-12)."
+    source_url: "https://pypi.org/pypi/apache-superset/json"
+    source_tier: "tier2_registry_advisory"
+    version_scope: "6.1.0"
+    observed_at: "2026-12-12"
+unknowns:
+  - "Production sizing, HA deployment, and upgrade cadence guidance were not pinned here; follow official installation docs."
+spec:
+  interface: "browser"
+  install_methods: ["pip install apache-superset", "official Docker image apache/superset (Docker Compose quickstart in official docs)"]
+  primary_workflows: ["write ad-hoc SQL in SQL Lab", "build charts and dashboards over connected databases", "explore data and share operational dashboards"]
+---
+
+# Apache Superset
+
+## Overview
+Apache Superset is an Apache-2.0 open-source business-intelligence web application: analysts write SQL in SQL Lab, build charts, and assemble dashboards over connected SQL databases and warehouses. It is operated by your team (pip package or official Docker image) rather than consumed as a hosted service.
+
+## When to use
+- You need SQL data exploration, charting, and dashboards over connected databases/warehouses in a self-hosted web app.
+
+## When to avoid
+- You need governed code-first metrics (dbt/semantic layer) or a fully hosted BI service with no operations burden.
+
+## Installation and setup
+Follow the official Docker Compose quickstart, or install the PyPI package into a Python environment and initialise Superset per the official docs:
+
+```bash
+pip install apache-superset
+# or run the official Docker image: apache/superset (see docs Docker Compose quickstart)
+```
+
+## Configuration and usage
+Configure database connections and security in Superset's config, create databases with appropriate credentials, then use SQL Lab for ad-hoc queries and the chart/dashboard builders for saved views. Manage row-level security and permissions in the admin UI.
+
+## Limitations and trade-offs
+- You operate the web app, metadata database, cache, and worker processes, including upgrades between major releases.
+- Governance is Superset roles/datasets, not a code-first semantic layer; metric consistency depends on curation.
+
+## Security and trust
+- Use least-privilege, preferably read-only, database credentials per connected database.
+- Keep Superset secrets (secret key, database URIs) out of version control and review chart/data access regularly.
+
+## Version notes
+- Latest stable pinned here at `6.1.0`, seen on both the GitHub releases page and PyPI (accessed 2026-12-12).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | apache/superset LICENSE.txt is the Apache License 2.0 text. | github.com | 2026-12-12 |
+| `ev-002` | Official docs link the Docker Compose quickstart and official Docker image. | superset.apache.org | 2026-12-12 |
+| `ev-003` | GitHub releases latest was 6.1.0 when accessed. | github.com | 2026-12-12 |
+| `ev-004` | PyPI lists apache-superset latest version 6.1.0. | pypi.org | 2026-12-12 |
+
+**Unknowns:** Production sizing, HA deployment, and upgrade cadence guidance were not pinned here; follow official installation docs.
