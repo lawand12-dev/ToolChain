@@ -46,8 +46,9 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "9.6.0"
+  tracked_majors: [{"major": "9", "status": "current", "released_at": "2026-04-07"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "9", "status": "current", "released_at": "2026-04-07"}]
 fit:
   use_when:
     - {statement: "You are building a React product that wants a complete Material Design component set with theming out of the box.", evidence_ids: ["ev-002"]}
@@ -70,6 +71,8 @@ evidence:
   - {id: "ev-001", claim: "MUI (Material UI) is distributed under the MIT License in the mui/material-ui repository on GitHub.", source_url: "https://github.com/mui/material-ui/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for MUI (Material UI) describes its purpose, installation, and core APIs at the official site.", source_url: "https://mui.com/material-ui/getting-started/installation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @mui/material latest stable version 9.6.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@mui%2fmaterial","source_tier":"tier2_registry_advisory","version_scope":"9.6.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (9) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40mui%2Fmaterial", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (9) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40mui%2Fmaterial", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

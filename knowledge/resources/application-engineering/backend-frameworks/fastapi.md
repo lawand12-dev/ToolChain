@@ -56,13 +56,14 @@ software_status:
   note: "Pre-1.0 SemVer (0.11x) with wide production adoption; built on Starlette and Pydantic v2."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "0.117.0"
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2018-12-08"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2018-12-08"}]
 fit:
   use_when:
     - statement: "You are building typed JSON REST APIs, ML model serving gateways, or async Python microservices that benefit from automatic Pydantic validation and OpenAPI docs."
@@ -150,6 +151,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "current"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/fastapi/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact 1.0.0 stable release timing remains unannounced despite long-standing production usage of 0.11x versions."
 spec:

@@ -61,13 +61,14 @@ software_status:
   note: "Actively maintained; supports Content Layer collections, Server Islands, Actions, and official Starlight docs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "7.4.13"
+  tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-06-22"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-06-22"}]
 fit:
   use_when:
     - statement: "You are building content-heavy websites, marketing sites, blogs, catalogs, or documentation portals where fast HTML delivery and minimal client JS drive Core Web Vitals."
@@ -155,6 +156,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "current"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/astro
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Adapter-specific edge runtime feature parity (such as streaming Server Islands) varies slightly across Cloudflare, Vercel, Netlify, and Node adapters."
 spec:

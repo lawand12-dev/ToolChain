@@ -56,13 +56,14 @@ software_status:
   note: "Actively developed; supports catalogs, workspaces, patched dependencies, and strict lifecycle-script approval."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "12.23.0"
+  tracked_majors: [{"major": "12", "status": "current", "released_at": "2026-08-26"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "12", "status": "current", "released_at": "2026-08-26"}]
 fit:
   use_when:
     - statement: "You maintain multi-package JavaScript/TypeScript monorepos or many local projects and want fast installs, shared disk storage, and strict dependency boundaries."
@@ -143,6 +144,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "12.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Tracked majors (12) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/pnpm
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (12) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/pnpm
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Lockfile schema minor revisions across pnpm major releases require pinning packageManager in package.json for deterministic CI."
 spec:

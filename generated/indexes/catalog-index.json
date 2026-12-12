@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:43:45.000Z",
+  "generated_at": "2026-12-12T13:45:10.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3094,
   "items": [
@@ -649,7 +649,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "mcp:miro-mcp",
@@ -1847,7 +1847,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:create-tauri-app",
@@ -3191,7 +3191,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:swe-bench-live",
@@ -5707,7 +5707,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:antlr4-python3-runtime",
@@ -6758,7 +6758,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:astro-starlight",
@@ -6779,7 +6779,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:astropy",
@@ -7717,7 +7717,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:axum",
@@ -11384,7 +11384,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:chronosphere",
@@ -11760,7 +11760,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:cli-spinners",
@@ -12117,7 +12117,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:cloudflare-workers-types",
@@ -13558,7 +13558,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:contextily",
@@ -17409,7 +17409,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:drone",
@@ -18144,7 +18144,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:electron-builder",
@@ -18704,7 +18704,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:escape-html",
@@ -19388,7 +19388,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:expo-vector-icons",
@@ -19842,7 +19842,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:fastchat",
@@ -20411,7 +20411,7 @@
       "license_spdx": "AGPL-3.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:fireworks",
@@ -34575,7 +34575,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mysql",
@@ -36356,7 +36356,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:oauth2-proxy",
@@ -37123,7 +37123,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:openai-swarm",
@@ -40751,7 +40751,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pocketbase",
@@ -41165,7 +41165,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:posthog-node",
@@ -43518,7 +43518,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:pytz",
@@ -46087,7 +46087,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:responses",
@@ -47005,7 +47005,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:run-applescript",
@@ -48239,7 +48239,7 @@
       "license_spdx": "LGPL-2.1-only",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:semver",
@@ -48316,7 +48316,7 @@
       "license_spdx": "FSL-1.1-ALv2",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:sentry-browser",
@@ -52088,7 +52088,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:supabase-ssr",
@@ -53012,7 +53012,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tanstack-react-virtual",
@@ -55587,7 +55587,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:turf-turf",
@@ -56529,7 +56529,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:unstructured",
@@ -56780,7 +56780,7 @@
       "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:uvicorn",
@@ -57882,7 +57882,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:vllm",
@@ -57905,7 +57905,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:voltagent",

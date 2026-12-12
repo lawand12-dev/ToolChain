@@ -56,13 +56,14 @@ software_status:
   note: De facto public benchmark suite for evaluating coding agents and models (includes SWE-bench Verified and Multilingual variants).
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 120
 versions:
   scheme: unversioned
   latest_stable: Verified
+  tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-08-17"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-08-17"}]
 fit:
   use_when:
     - statement: You are evaluating or comparing coding agents, prompt scaffolds, or open-weight coding models on reproducible real-world bug-fix tasks.
@@ -137,6 +138,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: Verified
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/swebench/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Leaderboard rankings change weekly as new models and agent scaffolds are submitted; always inspect date, scaffold, and cost per resolved instance.
 spec:

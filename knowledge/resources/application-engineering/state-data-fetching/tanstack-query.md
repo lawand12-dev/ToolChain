@@ -56,13 +56,14 @@ software_status:
   note: "v5 is the active major release with unified object-argument APIs, queryOptions(), and first-class Suspense hooks."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "5.62.2"
+  tracked_majors: [{"major": "5", "status": "current", "released_at": "2023-10-17"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": "2023-10-17"}]
 fit:
   use_when:
     - statement: "Your frontend application fetches, caches, polls, paginates, or mutates remote REST/RPC/GraphQL data and needs automatic background refetching and deduplication."
@@ -142,6 +143,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "5.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40tanstack%2Freact-query
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40tanstack%2Freact-query
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Optimal staleTime and gcTime defaults depend on each endpoint's volatility and freshness requirements."
 spec:

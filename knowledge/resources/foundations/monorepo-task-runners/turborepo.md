@@ -58,13 +58,14 @@ software_status:
   note: "Maintained by Vercel with v2 turbo.json tasks schema, interactive TUI, watch mode, and pruned Docker builds."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "2.11.9"
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-06-04"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-06-04"}]
 fit:
   use_when:
     - statement: "You operate a JavaScript/TypeScript monorepo with shared internal libraries and want topological task scheduling plus content-hashed build and test caching."
@@ -145,6 +146,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/turbo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/turbo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Self-hosted remote cache server performance depends on the chosen third-party implementation and object storage backend."
 spec:

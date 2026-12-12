@@ -41,13 +41,14 @@ software_status:
   note: "Pre-1.0 SemVer with frequent releases and wide open-source docs adoption."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "0.43.2"
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-05-08"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-05-08"}]
 fit:
   use_when:
     - statement: "You are publishing large Markdown/MDX engineering documentation or knowledge catalogs needing fast HTML delivery and offline Pagefind search without Algolia."
@@ -113,6 +114,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.43.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact 1.0.0 stable release timeline is not pinned."
 spec:

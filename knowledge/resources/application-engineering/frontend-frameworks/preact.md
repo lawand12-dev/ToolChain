@@ -47,8 +47,9 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "11.3.0"
+  tracked_majors: [{"major": "11", "status": "current", "released_at": "2026-09-30"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "11", "status": "current", "released_at": "2026-09-30"}]
 fit:
   use_when:
     - {statement: "You need React-like components and hooks in a size-sensitive widget or embedded app where a smaller runtime matters.", evidence_ids: ["ev-002"]}
@@ -71,6 +72,8 @@ evidence:
   - {id: "ev-001", claim: "Preact is distributed under the MIT License in the preactjs/preact repository on GitHub.", source_url: "https://github.com/preactjs/preact/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Preact describes its purpose, installation, and core APIs at the official site.", source_url: "https://preactjs.com/guide/v10/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms preact latest stable version 11.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/preact","source_tier":"tier2_registry_advisory","version_scope":"11.3.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/preact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/preact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

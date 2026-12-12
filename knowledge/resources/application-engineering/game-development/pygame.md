@@ -34,8 +34,9 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "2.6.1"
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2020-10-28"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2020-10-28"}]
 fit:
   use_when:
     - {statement: "You are writing a 2D desktop game or multimedia prototype in Python with sprites, sound, and input handling.", evidence_ids: ["ev-002"]}
@@ -59,6 +60,8 @@ evidence:
   - {id: "ev-001", claim: "Pygame is distributed under the LGPL-2.1-or-later license in the pygame/pygame repository on GitHub.", source_url: "https://github.com/pygame/pygame/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Pygame documentation describes installation, surfaces, sprites, sound, input, and the game loop.", source_url: "https://www.pygame.org/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms pygame latest stable version 2.6.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pygame/json","source_tier":"tier2_registry_advisory","version_scope":"2.6.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/pygame/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/pygame/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Pygame releases."
   - "The relationship and migration path between Pygame and the Pygame Community Edition fork were not pinned here."

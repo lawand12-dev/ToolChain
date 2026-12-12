@@ -76,13 +76,14 @@ software_status:
   note: Actively maintained developer email API with native fetch SDKs compatible with edge runtimes.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 120
 versions:
   scheme: semver
   latest_stable: 6.41.0
+  tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-08-07"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-08-07"}]
 fit:
   use_when:
     - statement: A TypeScript or Next.js product needs fast transactional email delivery (auth codes, receipts, invites) paired with React Email templates.
@@ -166,6 +167,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/resend
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/resend
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact free-tier daily rate caps and dedicated IP minimum volume thresholds are subject to pricing updates.
 spec:

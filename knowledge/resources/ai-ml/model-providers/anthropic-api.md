@@ -63,13 +63,14 @@ software_status:
   note: Actively maintained API available directly from Anthropic as well as via AWS Bedrock and Google Cloud Vertex AI.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 2.16.0
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-10-21"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-10-21"}]
 fit:
   use_when:
     - statement: You are building coding agents, complex multi-step tool-use pipelines, or long-document analysis that benefits from prompt caching and extended thinking.
@@ -149,6 +150,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: current
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/anthropic/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/anthropic/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact per-million-token rates and regional Bedrock/Vertex availability vary over time per model release.
 spec:

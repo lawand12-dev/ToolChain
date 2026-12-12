@@ -58,13 +58,14 @@ software_status:
   note: Primary web debugging, Core Web Vitals (LCP/INP/CLS), heap snapshot, and MCP browser-inspection backend.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: rolling
   latest_stable: evergreen
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2016-02-04"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2016-02-04"}]
 fit:
   use_when:
     - statement: You need to diagnose frontend LCP/INP/CLS bottlenecks, JavaScript heap memory leaks, CSP header blocks, or network payload waterfalls.
@@ -138,6 +139,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: evergreen
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/chrome-devtools-frontend
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/chrome-devtools-frontend
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact Chrome milestone release number advances every four weeks on Chrome's evergreen release schedule.
 spec:

@@ -47,8 +47,9 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.2.1"
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2024-02-22"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2024-02-22"}]
 fit:
   use_when:
     - {"statement": "You need fast offline/local speech-to-text in Python without a cloud STT bill per minute.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +72,8 @@ evidence:
   - {"id": "ev-001", "claim": "The SYSTRAN/faster-whisper repository is MIT licensed and describes a faster Whisper transcription implementation.", "source_url": "https://github.com/SYSTRAN/faster-whisper", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The faster-whisper README documents CTranslate2 models, compute types, and the transcribe API.", "source_url": "https://github.com/SYSTRAN/faster-whisper#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms faster-whisper latest stable version 1.2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/faster-whisper/json","source_tier":"tier2_registry_advisory","version_scope":"1.2.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/faster-whisper/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/faster-whisper/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Model size, compute_type, and device choices change speed/accuracy materially; benchmark per hardware and language."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

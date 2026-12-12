@@ -73,13 +73,14 @@ software_status:
   note: Widely adopted lightweight SAST and custom guardrail linter for CI pull request checks.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 120
 versions:
   scheme: semver
   latest_stable: 1.187.0
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-12-01"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-12-01"}]
 fit:
   use_when:
     - statement: You want fast CI security and architecture guardrails (banning raw SQL interpolation, unsafe HTML sinks, or deprecated internal APIs) written in readable YAML.
@@ -162,6 +163,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/semgrep/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact Pro per-contributor pricing and Semgrep Registry rule license terms vary by plan.
 spec:

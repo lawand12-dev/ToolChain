@@ -47,8 +47,9 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "2.5.5"
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-06-16"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-06-16"}]
 fit:
   use_when:
     - {"statement": "You need fast N-dimensional arrays, broadcasting, linear algebra, and numeric kernels in Python.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +73,8 @@ evidence:
   - {"id": "ev-001", "claim": "The numpy/numpy repository is BSD-3-Clause licensed and presents NumPy as the fundamental array library for Python.", "source_url": "https://github.com/numpy/numpy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NumPy documentation covers ndarray operations, broadcasting, linear algebra, and random number generation.", "source_url": "https://numpy.org/doc/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms numpy latest stable version 2.5.5 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/numpy/json","source_tier":"tier2_registry_advisory","version_scope":"2.5.5","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/numpy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/numpy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Numpy 2.x migration details (removed aliases, dtype behaviour) vary by dependent library; pin versions together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

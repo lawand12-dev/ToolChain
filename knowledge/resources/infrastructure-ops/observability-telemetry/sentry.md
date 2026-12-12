@@ -79,13 +79,14 @@ software_status:
   note: Server uses calendar releases (26.11.0); JavaScript SDKs are on v11 (@sentry/node 11.21.0) with OpenTelemetry compatibility.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 120
 versions:
   scheme: calver
   latest_stable: 26.11.0
+  tracked_majors: [{"major": "11", "status": "current", "released_at": "2026-09-23"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "11", "status": "current", "released_at": "2026-09-23"}]
 fit:
   use_when:
     - statement: You want actionable stack traces with source-map resolution, issue grouping, release regression alerts, and session replay across frontend, mobile, and backend.
@@ -168,6 +169,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40sentry%2Fnode
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40sentry%2Fnode
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact self-hosted hardware sizing requirements vary significantly with span ingestion volume and retention days.
 spec:

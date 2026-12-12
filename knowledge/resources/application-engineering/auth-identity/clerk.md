@@ -72,13 +72,14 @@ software_status:
   note: Actively maintained managed identity service with first-class Next.js, React, and Expo SDKs.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 120
 versions:
   scheme: semver
   latest_stable: 7.10.11
+  tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-03-03"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-03-03"}]
 fit:
   use_when:
     - statement: You want pre-built sign-in, MFA, passkeys, and B2B organization switcher UI running in minutes without managing auth infrastructure.
@@ -162,6 +163,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40clerk%2Fnextjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40clerk%2Fnextjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact MAU pricing thresholds and enterprise SAML add-on rates are subject to vendor plan updates.
 spec:

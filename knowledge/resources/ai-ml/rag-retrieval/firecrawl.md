@@ -78,13 +78,14 @@ software_status:
   note: Verify exact self-hosting feature parity vs hosted cloud service.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: major_minor
   latest_stable: v1/v2 API
+  tracked_majors: [{"major": "4", "status": "current", "released_at": "2025-08-29"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": "2025-08-29"}]
 fit:
   use_when:
     - statement: You need LLM-ready Markdown and structured extraction from JavaScript-rendered websites for RAG pipelines.
@@ -162,6 +163,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-11'
+  - id: ev-006
+    claim: "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact current repository LICENSE text (AGPL-3.0 vs MIT) and self-host feature parity require direct re-check.
   - Enterprise pricing stability beyond current credit tiers.

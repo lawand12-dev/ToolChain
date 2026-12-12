@@ -42,13 +42,14 @@ software_status:
   note: "PyTorch 2.x line with torch.compile and eager-mode execution; latest stable 2.15.0 per PyPI."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.15.0"
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2023-03-15"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2023-03-15"}]
 fit:
   use_when:
     - {"statement": "You are training or fine-tuning neural networks in Python and want autograd, GPU kernels, and the ecosystem most ML libraries build on.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -69,6 +70,8 @@ evidence:
   - {"id": "ev-001", "claim": "PyTorch is BSD-3-Clause licensed on GitHub (pytorch/pytorch) as the open-source tensor/autograd framework.", "source_url": "https://github.com/pytorch/pytorch/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official PyTorch documentation covers tensors, autograd, torch.compile, distributed training, and deployment paths.", "source_url": "https://pytorch.org/docs/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "PyPI registry confirms torch 2.15.0 as the latest stable release (info.version).", "source_url": "https://pypi.org/pypi/torch/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.15.0", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/torch/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/torch/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns: ["Pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform.", "Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture."]
 spec:
   package_ecosystem: "PyPI"

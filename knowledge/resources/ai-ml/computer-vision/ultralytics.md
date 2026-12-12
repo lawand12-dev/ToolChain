@@ -47,8 +47,9 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "8.4.235"
+  tracked_majors: [{"major": "8", "status": "current", "released_at": "2023-01-10"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "8", "status": "current", "released_at": "2023-01-10"}]
 fit:
   use_when:
     - {"statement": "You need pretrained YOLO detection/segmentation/pose models with minimal glue code in Python.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +73,8 @@ evidence:
   - {"id": "ev-001", "claim": "The ultralytics/ultralytics repository is AGPL-3.0 licensed and describes YOLO models for detection, segmentation, and pose estimation.", "source_url": "https://github.com/ultralytics/ultralytics", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Ultralytics documentation covers training, prediction, validation, and export workflows for YOLO models.", "source_url": "https://docs.ultralytics.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms ultralytics latest stable version 8.4.235 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ultralytics/json","source_tier":"tier2_registry_advisory","version_scope":"8.4.235","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/ultralytics/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/ultralytics/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Model names, task heads, and export formats rotate across YOLO releases; pin the package and weights file together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

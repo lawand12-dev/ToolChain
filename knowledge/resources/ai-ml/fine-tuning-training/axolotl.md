@@ -55,13 +55,14 @@ software_status:
   note: Standard reproducible YAML trainer for multi-GPU open-weight post-training on PyTorch, DeepSpeed, and FSDP.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 0.21.1
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2024-11-08"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2024-11-08"}]
 fit:
   use_when:
     - statement: You want reproducible, Git-versioned YAML training configs supporting multi-GPU FSDP, DeepSpeed ZeRO, sequence packing, and FlashAttention.
@@ -137,6 +138,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.21.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/axolotl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/axolotl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact GPU VRAM scaling depends on FlashAttention version, DeepSpeed ZeRO stage, and sample packing length.
 spec:

@@ -47,8 +47,9 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "5.3.9"
+  tracked_majors: [{"major": "5", "status": "current", "released_at": "2021-05-05"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": "2021-05-05"}]
 fit:
   use_when:
     - {statement: "You need a reliable responsive grid and common components fast in server-rendered or multi-framework pages.", evidence_ids: ["ev-002"]}
@@ -72,6 +73,8 @@ evidence:
   - {id: "ev-002", claim: "Official documentation for Bootstrap describes its purpose, installation, and core APIs at the official site.", source_url: "https://getbootstrap.com/docs/5.3/getting-started/introduction/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms bootstrap latest stable version 5.3.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/bootstrap","source_tier":"tier2_registry_advisory","version_scope":"5.3.9","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "alternative_to tie to tech:tailwindcss documented: Bootstrap provides a responsive grid and prebuilt components as a component toolkit, whereas Tailwind CSS is the utility-first alternative for building custom layouts.", "source_url": "https://getbootstrap.com/docs/5.3/getting-started/introduction/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/bootstrap", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-006", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/bootstrap", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

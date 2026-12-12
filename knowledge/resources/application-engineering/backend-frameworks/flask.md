@@ -38,6 +38,7 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "3.1.3"
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2023-09-30"}]
 fit:
   use_when:
     - {statement: "You are building a small Python HTTP service, prototype, or API that wants explicit routing without a full framework stack.", evidence_ids: ["ev-002"]}
@@ -72,6 +73,12 @@ evidence:
     source_url: https://pypi.org/pypi/Flask/json
     source_tier: tier2_registry_advisory
     version_scope: "3.1.3"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/Flask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns: ["Exact latest stable patch version was not verified in this revision; check the official Flask changelog."]
 spec:

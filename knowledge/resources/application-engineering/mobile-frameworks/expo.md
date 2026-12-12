@@ -76,13 +76,14 @@ software_status:
   note: Official recommended React Native framework with Continuous Native Generation (CNG).
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 58.1.0
+  tracked_majors: [{"major": "58", "status": "current", "released_at": "2026-09-29"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "58", "status": "current", "released_at": "2026-09-29"}]
 fit:
   use_when:
     - statement: A React and TypeScript team wants to ship native iOS, Android, and web apps from one codebase with file-based routing.
@@ -166,6 +167,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: "Tracked majors (58) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/expo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (58) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/expo
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact EAS cloud build concurrency quotas and per-update pricing vary by plan tier.
 spec:

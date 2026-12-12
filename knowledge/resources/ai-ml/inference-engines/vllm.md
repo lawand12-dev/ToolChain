@@ -57,13 +57,14 @@ software_status:
   note: "Pre-1.0 rapid release cadence supporting CUDA, ROCm, TPU, and structured decoding across major open-weight model families."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "0.33.0"
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-06-19"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-06-19"}]
 fit:
   use_when:
     - statement: "You serve open-weight LLMs or embedding models in production on Linux NVIDIA CUDA or AMD ROCm GPUs under high concurrent request load."
@@ -145,6 +146,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.33.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/vllm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact GPU throughput and quantization accuracy vary strongly by model architecture, CUDA toolkit version, and hardware generation (H100, B200, L40S, MI300X) and must be benchmarked per workload."
 spec:

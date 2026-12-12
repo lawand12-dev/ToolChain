@@ -34,8 +34,9 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "9.39.0"
+  tracked_majors: [{"major": "9", "status": "current", "released_at": "2026-03-26"}]
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "9", "status": "current", "released_at": "2026-03-26"}]
 fit:
   use_when:
     - {statement: "You build 3D browser games or viewers and want an engine-style scene, camera, physics, and Inspector tooling.", evidence_ids: ["ev-002"]}
@@ -58,6 +59,8 @@ evidence:
   - {id: "ev-001", claim: "Babylon.js is distributed under the Apache License 2.0 in the BabylonJS/Babylon.js repository on GitHub.", source_url: "https://github.com/BabylonJS/Babylon.js/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Babylon.js documentation covers the engine, scene graph, cameras, lights, meshes, physics, GUI, and the Inspector.", source_url: "https://doc.babylonjs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @babylonjs/core latest stable version 9.39.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@babylonjs%2fcore","source_tier":"tier2_registry_advisory","version_scope":"9.39.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (9) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40babylonjs%2Fcore", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (9) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40babylonjs%2Fcore", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Babylon.js releases."
   - "WebGPU native module maturity per release was not pinned in this revision."
