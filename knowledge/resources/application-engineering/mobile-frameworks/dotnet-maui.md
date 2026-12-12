@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "mobile-frameworks"
 tags: ["mobile", "cross-platform", "desktop", "frontend", "open-source"]
 maintainer: {name: "Microsoft", type: "company", url: "https://dotnet.microsoft.com"}
-external_ids: {github_repo: "dotnet/maui"}
+external_ids: {context7_id: "/dotnet/maui", github_repo: "dotnet/maui"}
 links: {official_site: "https://dotnet.microsoft.com/apps/maui", documentation: "https://learn.microsoft.com/dotnet/maui/", repository: "https://github.com/dotnet/maui", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: ".NET MAUI is the supported successor to Xamarin.Forms; workloads pin to .NET LTS releases."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "11.0.20"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The dotnet/maui repository distributes .NET MAUI under the MIT License.", source_url: "https://github.com/dotnet/maui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official .NET MAUI documentation covers single-project apps, XAML, Shell navigation, and iOS/Android/macOS/Windows targets.", source_url: "https://learn.microsoft.com/dotnet/maui/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms dotnet/maui latest stable version 11.0.20 (accessed 2026-12-12).","source_url":"https://github.com/dotnet/maui/releases/tag/11.0.20","source_tier":"tier2_registry_advisory","version_scope":"11.0.20","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable .NET MAUI version was not verified in this revision; check official .NET MAUI releases."
   - "Exact workload versions per .NET release were not pinned; install workloads for the .NET SDK you use."

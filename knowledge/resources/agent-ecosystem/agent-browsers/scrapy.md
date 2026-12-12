@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: https://scrapy.org
 external_ids:
+  context7_id: "/scrapy/scrapy"
   github_repo: scrapy/scrapy
   pypi_package: Scrapy
 links:
@@ -39,11 +40,11 @@ software_status:
   note: "Python web-crawling framework from the Scrapy project; exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.20.0"
   lts: null
   tracked_majors: []
 fit:
@@ -94,8 +95,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "PyPI registry confirms Scrapy latest stable version 2.20.0 (accessed 2026-12-12)."
+  source_url: https://pypi.org/pypi/Scrapy/json
+  source_tier: tier2_registry_advisory
+  version_scope: "2.20.0"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check PyPI or repository releases.
 - JavaScript-rendering, proxy, and anti-blocking behaviour depends on extra middleware chosen by the operator.
 spec:
   package_ecosystem: pypi

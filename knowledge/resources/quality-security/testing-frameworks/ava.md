@@ -40,11 +40,11 @@ software_status:
   note: "Concurrent-by-default runner; tests in a file run concurrently and each file gets a fresh worker."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.6.0"
   lts: null
   tracked_majors: []
 fit:
@@ -91,6 +91,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "npm registry confirms ava latest stable version 8.6.0 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: "8.6.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable AVA version was not pinned in this entry; check avajs.dev releases before pinning."
   - "Long-term feature parity expectations versus Jest/Vitest ecosystems need per-project evaluation."

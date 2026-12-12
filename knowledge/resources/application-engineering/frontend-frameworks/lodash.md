@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "typescript", "frontend", "performance"]
 maintainer: {name: "Lodash contributors", type: "community", url: "https://github.com/lodash/lodash"}
-external_ids: {npm_package: "lodash", purl: "pkg:npm/lodash", github_repo: "lodash/lodash"}
+external_ids: {context7_id: "/lodash/lodash", npm_package: "lodash", purl: "pkg:npm/lodash", github_repo: "lodash/lodash"}
 links: {official_site: "https://lodash.com", documentation: "https://lodash.com/docs/4.17.15", repository: "https://github.com/lodash/lodash", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.18.1"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Lodash is distributed under the MIT License in the lodash/lodash repository on GitHub.", source_url: "https://github.com/lodash/lodash/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Lodash documentation describes utility methods for arrays, collections, functions, objects, strings, and chaining.", source_url: "https://lodash.com/docs/4.17.15", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms lodash latest stable version 4.18.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lodash","source_tier":"tier2_registry_advisory","version_scope":"4.18.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Lodash releases."
   - "The lodash-es ESM variant follows separate versioning and was not pinned in this revision."

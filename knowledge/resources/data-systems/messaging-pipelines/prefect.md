@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.9.8"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Prefect GitHub repository publishes Prefect under the Apache License 2.0.", source_url: "https://github.com/PrefectHQ/prefect", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Prefect documentation describes flows, tasks, deployments, workers, and the UI.", source_url: "https://docs.prefect.io", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms PrefectHQ/prefect latest stable version 3.9.8 (accessed 2026-12-12).","source_url":"https://github.com/PrefectHQ/prefect/releases/tag/3.9.8","source_tier":"tier2_registry_advisory","version_scope":"3.9.8","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Prefect Cloud pricing and hosted feature limits were not verified in this record."

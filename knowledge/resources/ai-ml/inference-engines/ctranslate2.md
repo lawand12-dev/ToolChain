@@ -41,11 +41,11 @@ software_status:
   note: "OpenNMT inference runtime for converted Transformer models (int8/float16) on CPU/GPU; conversion pinned per model."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.9.2"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The OpenNMT/CTranslate2 repository is MIT licensed and presents fast Transformer inference.", "source_url": "https://github.com/OpenNMT/CTranslate2", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "CTranslate2 documentation covers converting and running models with the runtime.", "source_url": "https://opennmt.net/ctranslate2/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms ctranslate2 latest stable version 4.9.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ctranslate2/json","source_tier":"tier2_registry_advisory","version_scope":"4.9.2","observed_at":"2026-12-12"}
 unknowns:
   - "Supported architectures, quantizations, and device backends vary by release; pin ctranslate2 with converted model and device build."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

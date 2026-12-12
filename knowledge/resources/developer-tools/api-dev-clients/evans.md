@@ -33,11 +33,11 @@ software_status:
   note: "Single-maintainer Go gRPC REPL/CLI; widely used for manual gRPC exploration where generated clients are overkill."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.10.11"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official ktr0731/evans repository publishes Evans under the MIT licence as a universal gRPC client.", source_url: "https://github.com/ktr0731/evans", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Evans README documents REPL and CLI modes, reflection-based exploration, and calling RPCs against gRPC servers.", source_url: "https://github.com/ktr0731/evans", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms ktr0731/evans latest stable version 0.10.11 (accessed 2026-12-12).","source_url":"https://github.com/ktr0731/evans/releases/tag/v0.10.11","source_tier":"tier2_registry_advisory","version_scope":"0.10.11","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Release cadence is maintainer-driven; pin Evans where teams share gRPC testing workflows."

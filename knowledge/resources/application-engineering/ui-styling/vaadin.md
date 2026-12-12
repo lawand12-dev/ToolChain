@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "25.3.9"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Vaadin publishes web-component source in the vaadin/web-components repository, but Vaadin licensing is split between open-core and commercial components/terms, so no single SPDX identifier is claimed.", source_url: "https://github.com/vaadin/web-components", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vaadin documentation covers Flow views, components, theming, data binding, and using web components from client-side frameworks.", source_url: "https://vaadin.com/docs/latest/components", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms vaadin/web-components latest stable version 25.3.9 (accessed 2026-12-12).","source_url":"https://github.com/vaadin/web-components/releases/tag/v25.3.9","source_tier":"tier2_registry_advisory","version_scope":"25.3.9","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Vaadin releases."
   - "Per-component licence boundaries between core and commercial Vaadin components were not verified in this revision."

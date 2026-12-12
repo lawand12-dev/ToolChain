@@ -29,11 +29,11 @@ software_status:
   note: "Full-stack embedded networking library for C/C++; amalgamated to mongoose.c and mongoose.h."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.24"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Mongoose site licensing section states Mongoose is dual-licensed: GPLv2 and commercial; GPLv2 is for evaluation, prototypes and open-source products, commercial for closed-source firmware.", source_url: "https://mongoose.ws/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official site describes Mongoose as a full-stack embedded networking library for C and C++ in mongoose.c and mongoose.h, with TCP/IP stack, TLS 1.3, embedded HTTP/WebSocket server, MQTT, and OTA updates.", source_url: "https://mongoose.ws/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms cesanta/mongoose latest stable version 7.24 (accessed 2026-12-12).","source_url":"https://github.com/cesanta/mongoose/releases/tag/7.24","source_tier":"tier2_registry_advisory","version_scope":"7.24","observed_at":"2026-12-12"}
 unknowns:
   - "SPDX is null: Mongoose is dual-licensed GPLv2/commercial per ev-001, so no single SPDX identifier is claimed; confirm the tier for your use."
   - "Name collision: this C library is not the JavaScript Mongoose MongoDB ODM, and no record for that ODM is linked here."

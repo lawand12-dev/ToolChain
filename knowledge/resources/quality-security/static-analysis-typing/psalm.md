@@ -29,11 +29,11 @@ software_status:
   note: "Type inference/checking with psalm.xml configuration, error levels, suppression comments, and optional --taint-analysis for security flows."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.37.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Psalm is released on GitHub under the MIT license.", source_url: "https://github.com/vimeo/psalm", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Psalm documentation describes type analysis, configuration, suppressions, and taint analysis mode.", source_url: "https://psalm.dev/docs", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms vimeo/psalm latest stable version 7.37.0 (accessed 2026-12-12).","source_url":"https://github.com/vimeo/psalm/releases/tag/7.37.0","source_tier":"tier2_registry_advisory","version_scope":"7.37.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Psalm version was not pinned in this entry; check Packagist/GitHub releases before pinning."
   - "Taint sources/sinks and stub behaviour evolve; verify annotations for the pinned version and frameworks in use."

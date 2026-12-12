@@ -39,11 +39,11 @@ software_status:
   note: "Designed for a single host (or a small fleet of Dokku servers); it is not a distributed orchestrator."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.38.34"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms dokku/dokku latest stable version 0.38.34 (accessed 2026-12-12)."
+    source_url: https://github.com/dokku/dokku/releases/tag/v0.38.34
+    source_tier: tier2_registry_advisory
+    version_scope: "0.38.34"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Dokku release number is not pinned in this entry; check dokku/dokku releases before pinning an install."
 spec:

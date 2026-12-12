@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://emberjs.com"
 external_ids:
+  context7_id: "/emberjs/ember.js"
   npm_package: "ember-source"
   purl: "pkg:npm/ember-source"
   github_repo: "emberjs/ember.js"
@@ -41,11 +42,11 @@ software_status:
   note: "Active framework with periodic LTS releases; not archived or deprecated, but releases follow a stability-first cadence."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.5.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +70,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ember.js is distributed under the MIT License in the emberjs/ember.js repository on GitHub.", source_url: "https://github.com/emberjs/ember.js/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Ember.js describes its purpose, installation, and core APIs at the official site.", source_url: "https://guides.emberjs.com/release/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms ember-source latest stable version 7.5.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ember-source","source_tier":"tier2_registry_advisory","version_scope":"7.5.0","observed_at":"2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time; Ember remains actively released with LTS candidates rather than being archived."
 spec:

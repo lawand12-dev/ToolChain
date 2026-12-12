@@ -29,11 +29,11 @@ software_status:
   note: "Repository was not archived and showed recent pushes at observation, but release cadence/numbering looked irregular; verify current release health before adopting."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "25.12.1"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sanic is distributed under the MIT License in the sanic-org/sanic repository LICENSE (Copyright Sanic Community).", source_url: "https://github.com/sanic-org/sanic/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sanic site/docs present Sanic for building fast Python web applications/APIs with async handlers, routing, and middleware on asyncio.", source_url: "https://sanic.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms sanic-org/sanic latest stable version 25.12.1 (accessed 2026-12-12).","source_url":"https://github.com/sanic-org/sanic/releases/tag/v25.12.1","source_tier":"tier2_registry_advisory","version_scope":"25.12.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Sanic version and release cadence were not pinned in this revision; GitHub releases showed irregular numbering/dates, so verify the current release and maintenance health before adopting."
   - "Exact Python/asyncio runtime pairing for the adopted Sanic release was not pinned in this revision."

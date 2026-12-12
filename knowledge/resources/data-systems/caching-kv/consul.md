@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.1.1"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Consul GitHub repository publishes Consul source under the BUSL-1.1 license for the community edition.", source_url: "https://github.com/hashicorp/consul", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Consul documentation covers service registration, health checks, DNS discovery, Raft KV, and Connect.", source_url: "https://developer.hashicorp.com/consul/docs", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms hashicorp/consul latest stable version 2.1.1 (accessed 2026-12-12).","source_url":"https://github.com/hashicorp/consul/releases/tag/v2.1.1","source_tier":"tier2_registry_advisory","version_scope":"2.1.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Consul enterprise edition feature boundaries and pricing were not verified in this record."

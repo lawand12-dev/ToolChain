@@ -39,11 +39,11 @@ software_status:
   note: "BSD-3-Clause upstream; the hosted Cloud service and self-hosted releases roll independently and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.8.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms appwrite/appwrite latest stable version 2.8.0 (accessed 2026-12-12)."
+    source_url: https://github.com/appwrite/appwrite/releases/tag/2.8.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.8.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest Appwrite release and current Cloud free/paid tier limits are not pinned here; check appwrite/appwrite releases and official pricing before committing."
 spec:

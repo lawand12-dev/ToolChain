@@ -39,11 +39,11 @@ software_status:
   note: "The name is a recursive acronym: kind is not Docker. Clusters are Docker containers running Kubernetes nodes."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.33.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms kubernetes-sigs/kind latest stable version 0.33.0 (accessed 2026-12-12)."
+    source_url: https://github.com/kubernetes-sigs/kind/releases/tag/v0.33.0
+    source_tier: tier2_registry_advisory
+    version_scope: "0.33.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable kind release number is not pinned in this entry; check kubernetes-sigs/kind releases before pinning."
 spec:

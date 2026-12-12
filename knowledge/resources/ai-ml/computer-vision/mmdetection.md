@@ -41,11 +41,11 @@ software_status:
   note: "Modular OpenMMLab detection framework (MMDet 3.x APIs) on PyTorch/mmcv; pin the mmdet/mmcv/torch combination."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The open-mmlab/mmdetection repository is Apache-2.0 licensed and presents MMDetection as an object-detection toolbox.", "source_url": "https://github.com/open-mmlab/mmdetection", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MMDetection documentation covers its 3.x APIs, model zoo, and inference with init_detector.", "source_url": "https://mmdetection.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms mmdet latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mmdet/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "The mmdet/mmcv/torch compatibility triangle is strict; pin all three (plus CUDA) from one tested combination per release."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

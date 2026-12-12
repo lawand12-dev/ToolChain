@@ -41,11 +41,11 @@ software_status:
   note: "High-level dlib face pipeline (HOG/CNN detection, 68-point landmarks, 128-d encodings); pin dlib build, upstream infrequent."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The ageitgey/face_recognition repository is MIT licensed and presents a Python face-recognition library.", "source_url": "https://github.com/ageitgey/face_recognition", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The repository README documents detection, landmarks, encodings, and face comparison APIs.", "source_url": "https://github.com/ageitgey/face_recognition#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms face-recognition latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/face-recognition/json","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "dlib wheel availability, CMake/compiler needs, and model files vary by platform/Python; verify install before committing."
   - "Latest stable version is not asserted here; pin the version from the official releases page at adoption time."

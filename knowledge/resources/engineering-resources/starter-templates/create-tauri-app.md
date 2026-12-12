@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/tauri-apps/create-tauri-app"
   changelog: "https://github.com/tauri-apps/create-tauri-app/releases"
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -35,7 +35,7 @@ software_status:
   note: "Official project generator for Tauri v2 applications across desktop and mobile targets."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official tauri-apps/create-tauri-app repository publishes the Tauri project scaffolding CLI and its templates.", source_url: "https://github.com/tauri-apps/create-tauri-app", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tauri documentation describes creating a project with create-tauri-app and choosing a frontend stack.", source_url: "https://v2.tauri.app/start/create-project/", source_tier: "tier1_official_primary", version_scope: "Tauri v2 docs", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms tauri-apps/create-tauri-app license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/tauri-apps/create-tauri-app/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact licence expression for the generator and generated templates was not pinned for this record on 2026-12-11; confirm in the repository LICENSE files."
   - "Latest stable release number and template option list were not pinned for this record; check the generator help for your version."

@@ -41,11 +41,11 @@ software_status:
   note: "Two-part product: Taipy Core (data/scenario orchestration) and Taipy GUI (Python-built web apps); enterprise edition extends both."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.1.1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The Avaiga/taipy repository is Apache-2.0 licensed and presents Taipy for data-driven web applications.", "source_url": "https://github.com/Avaiga/taipy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Taipy documentation covers Taipy GUI pages/controls and Taipy Core data nodes and scenarios.", "source_url": "https://docs.taipy.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms taipy latest stable version 4.1.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/taipy/json","source_tier":"tier2_registry_advisory","version_scope":"4.1.1","observed_at":"2026-12-12"}
 unknowns:
   - "The boundary between the Apache-2.0 open-source packages and Taipy Enterprise features was not pinned here; verify which edition your app needs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

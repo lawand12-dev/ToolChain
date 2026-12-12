@@ -29,11 +29,11 @@ software_status:
   note: "Pre-1.0/1.0-release-candidate era framework: APIs are still moving quickly; pin exact versions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.0.0-rc.6"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Waku is distributed under the MIT License in the wakujs/waku repository on GitHub.", source_url: "https://github.com/wakujs/waku/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Waku documentation covers getting started with React Server Components and minimal app structure.", source_url: "https://waku.rs/docs/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms waku latest stable version 1.0.0-rc.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/waku","source_tier":"tier2_registry_advisory","version_scope":"1.0.0-rc.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Waku releases (repo wakujs/waku)."
   - "Exact 1.0 release status at adoption time was not pinned in this revision."

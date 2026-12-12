@@ -39,11 +39,11 @@ software_status:
   note: "Techniques cover boolean/time/union/error-based injection, DB enumeration, and file access on confirmed targets."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.10"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms sqlmapproject/sqlmap latest stable version 1.10 (accessed 2026-12-12)."
+    source_url: https://github.com/sqlmapproject/sqlmap/releases/tag/1.10
+    source_tier: tier2_registry_advisory
+    version_scope: "1.10"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable sqlmap version was not pinned in this entry; check GitHub releases before pinning."
   - "Technique/payload coverage varies by release and target stack; verify against your authorised test target."

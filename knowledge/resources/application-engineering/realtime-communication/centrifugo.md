@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.10.5"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Centrifugo is distributed under the Apache License 2.0 in the centrifugal/centrifugo repository on GitHub.", source_url: "https://github.com/centrifugal/centrifugo", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Centrifugo documentation describes the realtime messaging server, transports, server API, client SDKs, channels, presence, and history.", source_url: "https://centrifugal.github.io/centrifugo/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms centrifugal/centrifugo latest stable version 6.10.5 (accessed 2026-12-12).","source_url":"https://github.com/centrifugal/centrifugo/releases/tag/v6.10.5","source_tier":"tier2_registry_advisory","version_scope":"6.10.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Centrifugo version was not verified in this revision; check the official Centrifugo releases."
   - "Centrifugo Cloud pricing and feature boundaries were not verified in this revision."

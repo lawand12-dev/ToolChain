@@ -35,11 +35,11 @@ software_status:
   note: "Minimal GPU terminal: rendering only, with multiplexing and tabs deliberately left to tools such as tmux."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.17.0"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official alacritty/alacritty repository publishes Alacritty under the Apache-2.0 licence.", source_url: "https://github.com/alacritty/alacritty", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Alacritty pages document the TOML configuration file, fonts, window, cursor, and keybinding options.", source_url: "https://alacritty.org/config-alacritty.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms alacritty/alacritty latest stable version 0.17.0 (accessed 2026-12-12).","source_url":"https://github.com/alacritty/alacritty/releases/tag/v0.17.0","source_tier":"tier2_registry_advisory","version_scope":"0.17.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

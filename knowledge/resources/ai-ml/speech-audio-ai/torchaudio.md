@@ -41,11 +41,11 @@ software_status:
   note: "PyTorch-native audio layer (torchaudio.load, transforms, functional resample) versioned in lockstep with PyTorch releases."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.11.1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The pytorch/audio repository is BSD-3-Clause licensed and presents torchaudio as the PyTorch audio library for I/O and transforms.", "source_url": "https://github.com/pytorch/audio", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "torchaudio documentation covers load/save, resampling, transforms (MelSpectrogram etc.), and pipelines for PyTorch audio workflows.", "source_url": "https://docs.pytorch.org/audio/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms torchaudio latest stable version 2.11.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/torchaudio/json","source_tier":"tier2_registry_advisory","version_scope":"2.11.1","observed_at":"2026-12-12"}
 unknowns:
   - "Codec backends (sox/ffmpeg/soundfile availability) and transform defaults vary by build; pin torch+torchaudio together and test load paths in your image."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

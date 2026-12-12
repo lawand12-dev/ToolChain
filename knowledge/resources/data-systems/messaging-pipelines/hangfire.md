@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.8.25"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Hangfire GitHub repository publishes Hangfire core under the GNU LGPL version 3.", source_url: https://github.com/hangfireio/hangfire, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Hangfire documentation covers job types, recurring jobs, dashboards, storage, and security.", source_url: https://docs.hangfire.io/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms hangfireio/hangfire latest stable version 1.8.25 (accessed 2026-12-12).","source_url":"https://github.com/hangfireio/hangfire/releases/tag/v1.8.25","source_tier":"tier2_registry_advisory","version_scope":"1.8.25","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Hangfire Pro feature licensing, pricing, and storage provider compatibility were not verified in this record."

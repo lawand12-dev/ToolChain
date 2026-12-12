@@ -41,11 +41,11 @@ software_status:
   note: "Composable augmentation pipelines (image/mask/bboxes/keypoints) optimized for training dataloaders."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.0.8"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The albumentations-team/albumentations repository is MIT licensed and presents the augmentation library.", "source_url": "https://github.com/albumentations-team/albumentations", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Albumentations documentation covers composing transforms for images and additional targets.", "source_url": "https://albumentations.ai/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms albumentations latest stable version 2.0.8 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/albumentations/json","source_tier":"tier2_registry_advisory","version_scope":"2.0.8","observed_at":"2026-12-12"}
 unknowns:
   - "Transform/bbox APIs evolve across majors; pin albumentations and snapshot example pipelines as regression tests."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

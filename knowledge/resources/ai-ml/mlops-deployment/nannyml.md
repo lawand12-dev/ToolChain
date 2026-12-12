@@ -41,11 +41,11 @@ software_status:
   note: "Post-deployment monitoring library (CBPE performance estimation, drift, univariate/multivariate checks) for tabular models."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.13.1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The NannyML/nannyml repository is Apache-2.0 licensed and presents NannyML for post-deployment ML monitoring.", "source_url": "https://github.com/NannyML/nannyml", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NannyML documentation covers drift detection, performance estimation, and data-quality monitoring workflows.", "source_url": "https://docs.nannyml.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms nannyml latest stable version 0.13.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nannyml/json","source_tier":"tier2_registry_advisory","version_scope":"0.13.1","observed_at":"2026-12-12"}
 unknowns:
   - "Calculator/chunk APIs and estimator assumptions evolve across releases; pin nannyml and validate estimates against labelled samples."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

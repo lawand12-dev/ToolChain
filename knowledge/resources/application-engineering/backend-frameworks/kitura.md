@@ -29,11 +29,11 @@ software_status:
   note: "Community-run after its IBM handover per kitura.dev; no archived banner was observed on the official GitHub repository in this revision, and release cadence was not pinned."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "Kitura is distributed under the Apache-2.0 license in the Kitura/Kitura repository on GitHub.", source_url: "https://github.com/Kitura/Kitura", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Kitura site and repository describe a Swift web framework and HTTP server for web services and REST APIs with routing and middleware.", source_url: "https://www.kitura.dev", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-003", claim: "Kitura.dev states Kitura is now a community run project and links the community handover discussion, with no archived banner observed on GitHub.", source_url: "https://www.kitura.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-004","claim":"GitHub latest release confirms Kitura/Kitura latest stable version 3.0.0 (accessed 2026-12-12).","source_url":"https://github.com/Kitura/Kitura/releases/tag/3.0.0","source_tier":"tier2_registry_advisory","version_scope":"3.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version and release cadence were not verified in this revision; check official Kitura releases."
   - "Supported Swift versions per Kitura release were not pinned in this revision."

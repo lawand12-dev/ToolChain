@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source", "javascript", "typescript", "frontend", "performance"]
 maintainer: {name: "PixiJS contributors", type: "community", url: "https://pixijs.com"}
-external_ids: {npm_package: "pixi.js", purl: "pkg:npm/pixi.js", github_repo: "pixijs/pixijs"}
+external_ids: {context7_id: "/pixijs/pixijs", npm_package: "pixi.js", purl: "pkg:npm/pixi.js", github_repo: "pixijs/pixijs"}
 links: {official_site: "https://pixijs.com", documentation: "https://pixijs.com/8.x/guides", repository: "https://github.com/pixijs/pixijs", changelog: "https://github.com/pixijs/pixijs/releases", pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.23.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "PixiJS is distributed under the MIT License in the pixijs/pixijs repository on GitHub.", source_url: "https://github.com/pixijs/pixijs/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PixiJS guides cover the Application, renderer, display objects, assets, and WebGL/WebGPU rendering for 2D scenes.", source_url: "https://pixijs.com/8.x/guides", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms pixi.js latest stable version 8.23.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pixi.js","source_tier":"tier2_registry_advisory","version_scope":"8.23.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official PixiJS releases."
   - "WebGPU support maturity per major version was not pinned in this revision."

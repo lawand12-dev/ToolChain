@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream from Cloud Posse; Atmos versions independently of the Terraform/OpenTofu and provider versions it orchestrates."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.235.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms cloudposse/atmos latest stable version 1.235.1 (accessed 2026-12-12)."
+    source_url: https://github.com/cloudposse/atmos/releases/tag/v1.235.1
+    source_tier: tier2_registry_advisory
+    version_scope: "1.235.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Atmos release and supported Terraform/OpenTofu versions are not pinned here; check cloudposse/atmos releases and pin CLI/engine versions per repo."
 spec:

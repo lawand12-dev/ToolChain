@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.5.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "OpenFL is free, open-source software under the MIT License in the openfl/openfl repository on GitHub.", source_url: "https://github.com/openfl/openfl/blob/develop/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official OpenFL repository describes an open-source library inspired by Flash and AIR APIs for web, desktop, mobile, and consoles, built with Haxe and Lime.", source_url: "https://github.com/openfl/openfl", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms openfl/openfl latest stable version 9.5.2 (accessed 2026-12-12).","source_url":"https://github.com/openfl/openfl/releases/tag/9.5.2","source_tier":"tier2_registry_advisory","version_scope":"9.5.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official OpenFL releases."
   - "Console target support specifics were not pinned in this revision beyond the repository platform list."

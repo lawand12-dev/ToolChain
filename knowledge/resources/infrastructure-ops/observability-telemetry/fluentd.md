@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream under the Fluentd project (CNCF ecosystem); Fluentd releases track Ruby/plugin support independently of Fluent Bit."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.20.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms fluent/fluentd latest stable version 1.20.1 (accessed 2026-12-12)."
+    source_url: https://github.com/fluent/fluentd/releases/tag/v1.20.1
+    source_tier: tier2_registry_advisory
+    version_scope: "1.20.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Fluentd release, Ruby support window, and individual plugin maintenance status are not pinned here; check fluent/fluentd releases and pin plugin versions per deployment."
 spec:

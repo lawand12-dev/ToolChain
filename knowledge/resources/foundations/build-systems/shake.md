@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Shake is used by large Haskell build systems such as those inside Facebook and GHC-adjacent tooling."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.19.9", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You write build rules in Haskell and need fine-grained file dependencies, parallelism, and incremental rebuilds."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The ndmitchell/shake repository LICENSE states Shake is distributed under the BSD 3-Clause license.", "source_url": "https://github.com/ndmitchell/shake/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Shake website describes Shake as a build system library for expressing build rules in Haskell with parallelism.", "source_url": "https://shake-build.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms ndmitchell/shake latest stable version 0.19.9 (accessed 2026-12-12).","source_url":"https://github.com/ndmitchell/shake/releases/tag/v0.19.9","source_tier":"tier2_registry_advisory","version_scope":"0.19.9","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable Shake minor was not recorded; check the shake-build site before pinning a release."
   - "Whether your build needs Shake's full parallelism features or a simpler Makefile-style system was not recorded."

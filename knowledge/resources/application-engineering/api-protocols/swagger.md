@@ -29,11 +29,11 @@ software_status:
   note: "This record covers the Swagger tooling ecosystem, not the OpenAPI Specification itself; individual tools version separately."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.36.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Swagger UI, the flagship Swagger tooling repository swagger-api/swagger-ui, is distributed under the Apache License 2.0 on GitHub.", source_url: "https://github.com/swagger-api/swagger-ui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Swagger documentation describes Swagger UI, Swagger Editor, and related tools for OpenAPI design, documentation, and interactive API exploration.", source_url: "https://swagger.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms swagger-api/swagger-ui latest stable version 5.36.0 (accessed 2026-12-12).","source_url":"https://github.com/swagger-api/swagger-ui/releases/tag/v5.36.0","source_tier":"tier2_registry_advisory","version_scope":"5.36.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable versions per Swagger tool were not verified in this revision; each tool releases independently."
   - "SwaggerHub hosted plan pricing and feature boundaries were not verified in this revision."

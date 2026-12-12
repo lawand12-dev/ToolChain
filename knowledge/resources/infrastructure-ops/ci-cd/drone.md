@@ -39,11 +39,11 @@ software_status:
   note: "Drone is now part of Harness; confirm which features are in the Apache-2.0 server versus commercial Harness CI before designing around them."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.28.3"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms drone/drone latest stable version 2.28.3 (accessed 2026-12-12)."
+    source_url: https://github.com/drone/drone/releases/tag/v2.28.3
+    source_tier: tier2_registry_advisory
+    version_scope: "2.28.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Drone release number is not pinned here; check drone/drone releases and confirm Apache-2.0 versus Harness commercial feature boundaries."
 spec:

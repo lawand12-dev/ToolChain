@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: "https://github.com/codecov/codecov-cli/security/advisories"
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "CI uploads via the Codecov CLI/uploader; PR comments show coverage diffs, flags/components split reports."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "11.3.2"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms codecov/codecov-cli latest stable version 11.3.2 and license Apache-2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/codecov/codecov-cli/releases/tag/v11.3.2
+    source_tier: tier2_registry_advisory
+    version_scope: "11.3.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Codecov CLI version was not pinned in this entry; check GitHub releases before pinning."
   - "Current free-tier limits and self-hosted availability were not pinned here; confirm on codecov.io pricing/docs."

@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Headless counterpart to rendered grids: TanStack/table is distinct from TanStack/query; you own markup and styling."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "9.3.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Data tables/grids where you need full control of markup/styles with headless sorting, filtering, grouping, and pagination logic.", evidence_ids: ["ev-002"]}
@@ -49,6 +49,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The TanStack/table repository is the MIT-licensed headless UI library for building powerful datagrids with full markup control.", source_url: "https://github.com/TanStack/table", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "TanStack Table official docs describe the headless core, framework adapters, sorting/filtering/grouping, and server-side usage.", source_url: "https://tanstack.com/table/latest/docs/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @tanstack/react-table latest stable version 9.3.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@tanstack%2freact-table","source_tier":"tier2_registry_advisory","version_scope":"9.3.1","observed_at":"2026-12-12"}
 unknowns:
   - "Optimal virtualization approach per framework adapter was not pinned in this revision."
   - "Exact latest stable patch version was not pinned; check TanStack/table releases."

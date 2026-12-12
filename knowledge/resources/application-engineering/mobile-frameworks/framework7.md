@@ -29,11 +29,11 @@ software_status:
   note: "Framework7 React, Vue, and Svelte wrappers are separate packages; pin core and wrapper versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.4.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The framework7io/framework7 repository distributes Framework7 under the MIT License.", source_url: "https://github.com/framework7io/framework7", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Framework7 documentation covers building iOS and Android apps with HTML, CSS, and JavaScript components.", source_url: "https://framework7.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms framework7 latest stable version 9.4.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/framework7","source_tier":"tier2_registry_advisory","version_scope":"9.4.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable framework7 version was not pinned in this revision; check official Framework7 releases."
   - "Exact wrapper package versions for React, Vue, or Svelte were not pinned in this revision."

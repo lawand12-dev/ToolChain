@@ -54,11 +54,11 @@ software_status:
   note: Core framework is Apache-2.0; LICENSE.md places ee/ directories under a separate Mastra enterprise license.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.43.0"
   lts: null
   tracked_majors: []
 fit:
@@ -116,6 +116,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "npm registry confirms mastra latest stable version 1.43.0 (accessed 2026-12-12)."
+  source_url: https://registry.npmjs.org/mastra
+  source_tier: tier2_registry_advisory
+  version_scope: "1.43.0"
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable Mastra version was not pinned during this verification; check npm or GitHub releases before budgeting an upgrade.
 - Hosted Mastra platform pricing and ee/ enterprise terms are separate from the Apache-2.0 core and were not verified here.

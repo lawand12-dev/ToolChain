@@ -23,7 +23,7 @@ links:
   pricing: "https://tailscale.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: "BSD-3-Clause"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "The tailscale client is open source, but the hosted coordination/identity service is proprietary; self-hosted coordination (e.g. Headscale) is a separate project not recorded here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -75,6 +75,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms tailscale/tailscale license BSD-3-Clause (accessed 2026-12-12)."
+    source_url: https://github.com/tailscale/tailscale/releases/latest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current pricing, plan limits, and compliance certifications change over time; check official Tailscale pricing/docs before budgeting."
 spec:

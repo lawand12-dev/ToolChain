@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Knex.js GitHub repository publishes the query builder under the MIT License.", source_url: "https://github.com/knex/knex", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Knex.js guide describes the query builder, schema builder, migrations, and dialect support.", source_url: "https://knexjs.org/guide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms knex latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/knex","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Knex ESM support status and dialect edge cases were not verified in this record."

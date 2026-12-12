@@ -36,11 +36,11 @@ software_status:
   note: "Upstream maintenance is uneven; verify current release activity before committing new workloads."
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.4.4"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "RethinkDB official site describes RethinkDB as a realtime database for building scalable realtime applications.", source_url: https://rethinkdb.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official RethinkDB documentation covers ReQL, sharding, replication, secondary indexes, and changefeeds.", source_url: https://rethinkdb.com/docs/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms rethinkdb/rethinkdb latest stable version 2.4.4 (accessed 2026-12-12).","source_url":"https://github.com/rethinkdb/rethinkdb/releases/tag/v2.4.4","source_tier":"tier2_registry_advisory","version_scope":"2.4.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."

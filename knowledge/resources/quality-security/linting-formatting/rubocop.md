@@ -39,11 +39,11 @@ software_status:
   note: "Cops cover Lint/Style/Layout/Metrics; department config lives in .rubocop.yml, autocorrect via rubocop -a."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.93.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms rubocop/rubocop latest stable version 1.93.0 (accessed 2026-12-12)."
+    source_url: https://github.com/rubocop/rubocop/releases/tag/v1.93.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.93.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable RuboCop version was not pinned in this entry; check RubyGems/GitHub releases before pinning."
   - "Extension gems (rubocop-rails/-rspec) version independently; pin them with core."

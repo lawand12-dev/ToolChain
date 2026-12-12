@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream underpinning OpenShift Virtualization; releases version independently of your Kubernetes distribution."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.10.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms kubevirt/kubevirt latest stable version 1.10.0 (accessed 2026-12-12)."
+    source_url: https://github.com/kubevirt/kubevirt/releases/tag/v1.10.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.10.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable KubeVirt release and supported Kubernetes-version matrix are not pinned here; check kubevirt/kubevirt releases and official docs before upgrading clusters."
 spec:

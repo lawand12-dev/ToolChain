@@ -39,11 +39,11 @@ software_status:
   note: "MIT upstream from the go-task project; Task releases independently of the shell/CI environments it orchestrates."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.55.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms go-task/task latest stable version 3.55.0 (accessed 2026-12-12)."
+    source_url: https://github.com/go-task/task/releases/tag/v3.55.0
+    source_tier: tier2_registry_advisory
+    version_scope: "3.55.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Task release and schema-version details are not pinned here; check go-task/task releases/docs and pin the Task version/sha in CI images."
 spec:

@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream (Emissary-ingress, formerly Ambassador); gateway releases track Kubernetes/Envoy versions independently of cluster releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms emissary-ingress/emissary latest stable version 4.2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/emissary-ingress/emissary/releases/tag/v4.2.0
+    source_tier: tier2_registry_advisory
+    version_scope: "4.2.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Emissary-ingress release, supported Kubernetes/Envoy versions, and OSS-vs-Ambassador-commercial feature boundaries are not pinned here; check official docs/releases."
 spec:

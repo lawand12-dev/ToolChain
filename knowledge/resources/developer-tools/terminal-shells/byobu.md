@@ -34,11 +34,11 @@ software_status:
   note: "Long-running enhancement layer over tmux and GNU Screen, originally designed for Ubuntu servers and now distro-agnostic."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.24"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dustinkirkland/byobu repository describes Byobu as a GPLv3 open-source text-based window manager and terminal multiplexer.", source_url: "https://github.com/dustinkirkland/byobu", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Byobu site documents Byobu's enhancements over GNU Screen and tmux, including profiles, keybindings, and status notifications.", source_url: "https://byobu.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms dustinkirkland/byobu latest stable version 7.24 (accessed 2026-12-12).","source_url":"https://github.com/dustinkirkland/byobu/releases/tag/7.24","source_tier":"tier2_registry_advisory","version_scope":"7.24","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check byobu.org before citing one."
   - "Byobu keybindings replace tmux or Screen defaults; confirm muscle-memory conflicts before standardising it for a team."

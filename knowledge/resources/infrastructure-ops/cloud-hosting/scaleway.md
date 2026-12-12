@@ -23,7 +23,7 @@ links:
   pricing: "https://www.scaleway.com/en/pricing/"
   security_advisories: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,7 +38,7 @@ software_status:
   note: "Hosted cloud rolls continuously; scaleway-cli is an open-source client, but the cloud service license is recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -89,6 +89,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms scaleway/scaleway-cli license Apache-2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/scaleway/scaleway-cli/releases/latest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current prices, instance plans, and zone list change over time; check official Scaleway pricing and docs before budgeting."
 spec:

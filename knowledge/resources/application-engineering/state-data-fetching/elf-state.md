@@ -29,11 +29,11 @@ software_status:
   note: "Elf is in maintenance; NGNEAT publishes it more slowly than its Angular utilities, so check release cadence before adopting."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.5.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The ngneat/elf repository distributes Elf under the MIT License.", source_url: "https://github.com/ngneat/elf", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The ngneat/elf repository describes Elf as a reactive state management library built on RxJS with stores and entities.", source_url: "https://github.com/ngneat/elf", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @ngneat/elf latest stable version 2.5.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@ngneat%2felf","source_tier":"tier2_registry_advisory","version_scope":"2.5.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Elf version was not verified in this revision; check official Elf releases."
   - "Exact latest stable @ngneat/elf version was not verified in this revision; check npm and the ngneat/elf releases."

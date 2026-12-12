@@ -29,11 +29,11 @@ software_status:
   note: "Legend-State ships as @legendapp/state with separate framework integrations; pin the core package version you install."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.1.15"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Legend-State is distributed under the MIT License in the LegendApp/legend-state repository on GitHub.", source_url: "https://github.com/LegendApp/legend-state", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LegendApp state documentation describes Legend-State as a fast observable state library for JavaScript and TypeScript with React and other integrations.", source_url: "https://legendapp.com/open-source/state/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @legendapp/state latest stable version 2.1.15 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@legendapp%2fstate","source_tier":"tier2_registry_advisory","version_scope":"2.1.15","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable @legendapp/state patch version was not verified in this revision; check official Legend-State releases."
   - "Exact v3 migration specifics and per-framework integration versions were not pinned in this revision."

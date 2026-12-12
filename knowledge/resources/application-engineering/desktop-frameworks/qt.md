@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "desktop-frameworks"
 tags: ["desktop", "mobile", "cross-platform", "components", "open-source"]
 maintainer: {name: "The Qt Company", type: "company", url: "https://www.qt.io"}
-external_ids: {github_repo: "qt/qtbase"}
+external_ids: {context7_id: "/qt/qtbase", github_repo: "qt/qtbase"}
 links:
   official_site: "https://www.qt.io"
   documentation: "https://doc.qt.io/qt-6/"

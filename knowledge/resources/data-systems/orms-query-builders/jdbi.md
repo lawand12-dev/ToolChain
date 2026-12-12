@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.55.0"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "jDBI GitHub repository publishes jDBI under the Apache License 2.0.", source_url: https://github.com/jdbi/jdbi, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official jDBI site documents the fluent API, handles, queries, row mappers, and transaction support.", source_url: https://jdbi.org/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms jdbi/jdbi latest stable version 3.55.0 (accessed 2026-12-12).","source_url":"https://github.com/jdbi/jdbi/releases/tag/v3.55.0","source_tier":"tier2_registry_advisory","version_scope":"3.55.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "jDBI Kotlin and Spring integration module compatibility was not verified in this record."

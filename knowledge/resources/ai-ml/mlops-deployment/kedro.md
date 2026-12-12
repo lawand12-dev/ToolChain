@@ -41,11 +41,11 @@ software_status:
   note: "Project scaffolding plus pipeline execution: nodes, a data catalog, and sessions separate logic from I/O configuration."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.9.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The kedro-org/kedro repository is Apache-2.0 licensed and presents Kedro as a framework for data science pipelines.", "source_url": "https://github.com/kedro-org/kedro", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Kedro documentation covers projects, pipelines and nodes, the data catalog, and running pipelines with sessions.", "source_url": "https://docs.kedro.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms kedro latest stable version 1.9.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/kedro/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.0","observed_at":"2026-12-12"}
 unknowns:
   - "Catalog/dataset integrations and session APIs evolve across majors; pin kedro with the dataset plugins your project uses."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

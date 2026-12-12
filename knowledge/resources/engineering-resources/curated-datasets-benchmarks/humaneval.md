@@ -20,7 +20,7 @@ links:
   documentation: "https://github.com/openai/human-eval/blob/master/README.md"
   repository: "https://github.com/openai/human-eval"
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -34,7 +34,7 @@ software_status:
   note: "Canonical pass@k code-generation benchmark from the Codex paper; small, public, and now heavily represented in training data."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official openai/human-eval repository contains the HumanEval dataset, prompts, tests, and the pass@k evaluation harness.", source_url: "https://github.com/openai/human-eval", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official HumanEval README documents the 164-problem dataset, canonical solutions, and functional-correctness evaluation.", source_url: "https://github.com/openai/human-eval/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms openai/human-eval license MIT (accessed 2026-12-12).","source_url":"https://github.com/openai/human-eval/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "A single licence expression covering benchmark code, problem statements, and tests was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing data."
   - "Exact latest stable release number was not pinned; dataset revisions are tracked in the repository rather than numbered releases."

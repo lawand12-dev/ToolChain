@@ -39,11 +39,11 @@ software_status:
   note: "Mixed upstream: core outside x-pack is Apache-2.0 while x-pack/distribution parts are Elastic-licensed; verify exactly which artifacts you deploy."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.6.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms elastic/logstash latest stable version 9.6.0 (accessed 2026-12-12)."
+    source_url: https://github.com/elastic/logstash/releases/tag/v9.6.0
+    source_tier: tier2_registry_advisory
+    version_scope: "9.6.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact Apache-2.0 vs Elastic-License boundary per artifact/x-pack feature, latest stable Logstash release, and plugin compatibility are not pinned here; check official Elastic licensing/docs."
 spec:

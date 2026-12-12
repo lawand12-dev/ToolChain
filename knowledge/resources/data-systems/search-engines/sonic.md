@@ -36,11 +36,11 @@ software_status:
   note: "Release cadence was not pinned in this record; check the Sonic repository releases before production adoption."
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.10.2"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Sonic GitHub repository publishes Sonic under the MIT License.", source_url: https://github.com/valeriansaliou/sonic, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Sonic repository documentation covers configuration, the TCP channel protocol, ingest, and search commands.", source_url: https://github.com/valeriansaliou/sonic/blob/master/README.md, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms valeriansaliou/sonic latest stable version 1.10.2 (accessed 2026-12-12).","source_url":"https://github.com/valeriansaliou/sonic/releases/tag/v1.10.2","source_tier":"tier2_registry_advisory","version_scope":"1.10.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Sonic release cadence and maintenance status were not pinned in this record; pin a released version before production use."

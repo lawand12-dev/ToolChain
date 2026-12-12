@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.1.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Heaps is distributed under the MIT License in the heapsio/heaps repository on GitHub, copyright Nicolas Cannasse.", source_url: "https://github.com/heapsio/heaps/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Heaps documentation describes a cross-platform Haxe game engine with OpenGL rendering, h2d 2D objects, and h3d 3D APIs.", source_url: "https://heaps.io/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms heapsio/heaps latest stable version 2.1.1 (accessed 2026-12-12).","source_url":"https://github.com/heapsio/heaps/releases/tag/2.1.1","source_tier":"tier2_registry_advisory","version_scope":"2.1.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Heaps releases."
   - "Per-target platform and Haxe version support was not pinned in this revision."

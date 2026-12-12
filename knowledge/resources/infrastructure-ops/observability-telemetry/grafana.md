@@ -39,11 +39,11 @@ software_status:
   note: "Distinguish AGPL-3.0 Grafana OSS from Grafana Cloud/Enterprise offerings sold by Grafana Labs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "13.4.0"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms grafana/grafana latest stable version 13.4.0 (accessed 2026-12-12)."
+    source_url: https://github.com/grafana/grafana/releases/tag/v13.4.0
+    source_tier: tier2_registry_advisory
+    version_scope: "13.4.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Grafana release number is not pinned in this entry; check grafana/grafana releases before pinning."
 spec:

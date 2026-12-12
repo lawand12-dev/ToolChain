@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "Version-controlled data repos and pipeline specs (pachctl) running containerised jobs on Kubernetes with data lineage."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.12.2"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The pachyderm/pachyderm repository presents Pachyderm as a Kubernetes-native data pipeline platform driven by pachctl.", "source_url": "https://github.com/pachyderm/pachyderm", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Pachyderm documentation covers installing on Kubernetes, versioned repos, and defining pipelines.", "source_url": "https://docs.pachyderm.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms pachyderm/pachyderm latest stable version 2.12.2 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/pachyderm/pachyderm/releases/tag/v2.12.2","source_tier":"tier2_registry_advisory","version_scope":"2.12.2","observed_at":"2026-12-12"}
 unknowns:
   - "Licence and open-core versus enterprise feature split were not pinned in this record; verify current terms before production use."
   - "Pachyderm deploys, pipeline specs, and storage integrations evolve across releases; pin pachctl and platform versions together."

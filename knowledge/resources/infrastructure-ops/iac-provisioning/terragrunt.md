@@ -39,11 +39,11 @@ software_status:
   note: "Terragrunt never provisions by itself: it generates Terraform/OpenTofu configuration and invokes those CLIs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.2.4"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms gruntwork-io/terragrunt latest stable version 1.2.4 (accessed 2026-12-12)."
+    source_url: https://github.com/gruntwork-io/terragrunt/releases/tag/v1.2.4
+    source_tier: tier2_registry_advisory
+    version_scope: "1.2.4"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Terragrunt release number is not pinned in this entry; check gruntwork-io/terragrunt releases before pinning."
 spec:

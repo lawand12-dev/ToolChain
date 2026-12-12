@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "5.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Pulsar GitHub repository publishes Pulsar under the Apache License 2.0.", source_url: "https://github.com/apache/pulsar", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Pulsar documentation describes topics, subscriptions, BookKeeper storage, geo-replication, and tiered storage.", source_url: "https://pulsar.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms apache/pulsar latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://github.com/apache/pulsar/releases/tag/v5.0.1","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Pulsar standalone image tags and managed service versions should be confirmed at install time."

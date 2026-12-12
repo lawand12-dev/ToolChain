@@ -34,11 +34,11 @@ software_status:
   note: "ZITADEL states cloud and self-hosted run the same codebase; some enterprise features/licence exceptions are documented in LICENSING.md."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.22.0"
 fit:
   use_when:
     - {statement: "You need a multi-tenant identity platform (OIDC/SAML, organizations, passkeys/MFA) that you can run as managed cloud or self-hosted with the same codebase.", evidence_ids: ["ev-002"]}
@@ -69,7 +69,13 @@ evidence:
     source_url: "https://help.zitadel.com/self-hosting"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest stable version was not verified in this revision; check official releases.", "Exact ZITADEL release version and which enterprise features are licence-gated were not verified in this revision; check LICENSING.md and release notes."]
+  - id: ev-003
+    claim: "GitHub latest release confirms zitadel/zitadel latest stable version 4.22.0 (accessed 2026-12-12)."
+    source_url: https://github.com/zitadel/zitadel/releases/tag/v4.22.0
+    source_tier: tier2_registry_advisory
+    version_scope: "4.22.0"
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   service_model: "saas_api"
   self_hostable: true

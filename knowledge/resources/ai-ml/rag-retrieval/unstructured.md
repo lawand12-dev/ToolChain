@@ -41,11 +41,11 @@ software_status:
   note: "Open-source core library with optional partitioning extras per file type; exact latest version not asserted here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.27.39"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Unstructured is an Apache-2.0 open-source library on GitHub for ingesting and pre-processing documents for LLMs.", "source_url": "https://github.com/Unstructured-IO/unstructured/blob/main/LICENSE.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Unstructured documentation covers partitioning strategies for PDF, HTML, Office, and email document types.", "source_url": "https://docs.unstructured.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms unstructured latest stable version 0.27.39 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/unstructured/json","source_tier":"tier2_registry_advisory","version_scope":"0.27.39","observed_at":"2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; pin the unstructured wheel plus the extras (e.g. [pdf]) for your file types.", "Partition quality varies with OCR/layout-model choices; benchmark extraction on your own document corpus."]
 spec:
   package_ecosystem: "PyPI"

@@ -50,11 +50,11 @@ software_status:
   note: Browser code-example library from CodeSandbox; exact latest version was not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.20.0"
   lts: null
   tracked_majors: []
 fit:
@@ -105,8 +105,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "npm registry confirms @codesandbox/sandpack-react latest stable version 2.20.0 (accessed 2026-12-12)."
+  source_url: https://registry.npmjs.org/@codesandbox%2fsandpack-react
+  source_tier: tier2_registry_advisory
+  version_scope: "2.20.0"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check npm or repository releases.
 - Which templates and bundler behaviours each package version supports was not pinned here.
 spec:
   package_ecosystem: npm

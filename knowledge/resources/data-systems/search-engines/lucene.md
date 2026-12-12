@@ -14,6 +14,7 @@ maintainer:
   type: foundation
   url: "https://lucene.apache.org"
 external_ids:
+  context7_id: "/apache/lucene"
   github_repo: apache/lucene
 links:
   official_site: "https://lucene.apache.org/"

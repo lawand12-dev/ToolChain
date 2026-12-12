@@ -39,11 +39,11 @@ software_status:
   note: "Buildx ships as the docker buildx CLI plugin and inside Docker Desktop; pin the plugin/BuildKit versions in CI for reproducible builds."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.39.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms docker/buildx latest stable version 0.39.1 (accessed 2026-12-12)."
+    source_url: https://github.com/docker/buildx/releases/tag/v0.39.1
+    source_tier: tier2_registry_advisory
+    version_scope: "0.39.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Buildx and bundled BuildKit release numbers are not pinned here; check docker/buildx and Docker Desktop release notes before pinning."
 spec:

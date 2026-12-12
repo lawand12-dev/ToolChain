@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "AGPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "Single-binary local app (release builds) wrapping llama.cpp-class engines with a Kobold web UI and API."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The LostRuins/KoboldCpp repository provides KoboldCpp as a self-contained local text-generation application.", "source_url": "https://github.com/LostRuins/KoboldCpp", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The KoboldCpp README documents running local models with its UI and generation settings.", "source_url": "https://github.com/LostRuins/KoboldCpp#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms LostRuins/KoboldCpp license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/LostRuins/KoboldCpp/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact licence terms for the combined application were not pinned to an SPDX identifier in this record."
   - "Supported model formats and GPU backends vary by release build; pin the release you tested."

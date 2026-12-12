@@ -20,7 +20,7 @@ links:
   documentation: "https://terminusdb.com/docs/"
   repository: "https://github.com/terminusdb/terminusdb"
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "12.0.9"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "TerminusDB GitHub repository is a primary source for the versioned document-graph database implementation.", source_url: "https://github.com/terminusdb/terminusdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official TerminusDB documentation covers branches, schemas, GraphQL, and WOQL querying.", source_url: "https://terminusdb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms terminusdb/terminusdb latest stable version 12.0.9 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/terminusdb/terminusdb/releases/tag/v12.0.9","source_tier":"tier2_registry_advisory","version_scope":"12.0.9","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TerminusDB license terms, edition limits, and hosted options were not verified in this record."

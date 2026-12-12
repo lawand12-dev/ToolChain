@@ -29,11 +29,11 @@ software_status:
   note: "Codename One continues to release; cloud build features sit behind paid plans."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.0.289"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The codenameone/CodenameOne repository distributes Codename One under GPL version 2 with the Classpath Exception.", source_url: "https://github.com/codenameone/CodenameOne", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Codename One site presents native iOS and Android development in Java with a designer and cloud builds.", source_url: "https://www.codenameone.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms codenameone/CodenameOne latest stable version 7.0.289 (accessed 2026-12-12).","source_url":"https://github.com/codenameone/CodenameOne/releases/tag/7.0.289","source_tier":"tier2_registry_advisory","version_scope":"7.0.289","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Codename One version was not verified in this revision; check official Codename One releases."
   - "Exact Codename One plan limits and pricing tiers were not verified in this revision; check codenameone.com pricing."

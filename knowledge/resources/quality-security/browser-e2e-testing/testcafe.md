@@ -39,11 +39,11 @@ software_status:
   note: "Maintenance mode: release cadence has slowed relative to Playwright/Cypress and new browser features land there first; verify recent releases before adopting for new suites."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.7.9"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms DevExpress/testcafe latest stable version 3.7.9 (accessed 2026-12-12)."
+    source_url: https://github.com/DevExpress/testcafe/releases/tag/v3.7.9
+    source_tier: tier2_registry_advisory
+    version_scope: "3.7.9"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable TestCafe version and current maintenance cadence were not pinned here; check GitHub releases before adopting."
   - "Browser/version support and cloud browser-provider terms change; verify for the pinned major."

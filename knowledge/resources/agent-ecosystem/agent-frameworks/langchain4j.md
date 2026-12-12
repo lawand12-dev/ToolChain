@@ -53,11 +53,11 @@ software_status:
   note: Mature JVM library ecosystem; provider/vector-store integrations are separate modules with their own versions.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.25.0"
   lts: null
   tracked_majors: []
 fit:
@@ -108,6 +108,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "GitHub latest release confirms langchain4j/langchain4j latest stable version 1.25.0 (accessed 2026-12-12)."
+  source_url: https://github.com/langchain4j/langchain4j/releases/tag/1.25.0
+  source_tier: tier2_registry_advisory
+  version_scope: "1.25.0"
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable LangChain4j version was not pinned during this verification; align the dev.langchain4j modules from Maven Central before release.
 - Individual provider/vector-store module versions and licenses can differ from the core artifact.

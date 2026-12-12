@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.11.5"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "FreeSWITCH is distributed under the Mozilla Public License 1.1 per the LICENSE file in signalwire/freeswitch.", source_url: "https://github.com/signalwire/freeswitch/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official FreeSWITCH repository describes FreeSWITCH as a software-defined telecom stack for PSTN, SIP trunking, and media switching.", source_url: "https://freeswitch.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms signalwire/freeswitch latest stable version 1.11.5 (accessed 2026-12-12).","source_url":"https://github.com/signalwire/freeswitch/releases/tag/v1.11.5","source_tier":"tier2_registry_advisory","version_scope":"1.11.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official FreeSWITCH releases."
   - "SignalWire commercial support/pricing boundaries were not verified in this revision."

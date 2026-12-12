@@ -39,11 +39,11 @@ software_status:
   note: "MSTest v3+ and Microsoft.Testing.Platform change runners/packages; check which line a template scaffolds."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.5.3"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms microsoft/testfx latest stable version 4.5.3 (accessed 2026-12-12)."
+    source_url: https://github.com/microsoft/testfx/releases/tag/v4.5.3
+    source_tier: tier2_registry_advisory
+    version_scope: "4.5.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable MSTest version was not pinned in this entry; check NuGet/GitHub releases before pinning."
   - "Whether a project uses VSTest packages or Microsoft.Testing.Platform needs a per-project check."

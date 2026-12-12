@@ -36,11 +36,11 @@ software_status:
   note: "Release and feature pace is slower than Flink and Spark; verify current support before adopting for new systems."
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Storm GitHub repository publishes Storm under the Apache License 2.0.", source_url: "https://github.com/apache/storm", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Storm documentation covers topologies, spouts and bolts, Nimbus submission, and cluster setup.", source_url: "https://storm.apache.org/releases/current/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms apache/storm latest stable version 3.2.0 (accessed 2026-12-12).","source_url":"https://github.com/apache/storm/releases/tag/v3.2.0","source_tier":"tier2_registry_advisory","version_scope":"3.2.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Storm maintenance cadence, connector support, and managed offerings were not verified in this record."

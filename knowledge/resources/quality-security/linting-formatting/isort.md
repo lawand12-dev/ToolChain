@@ -29,11 +29,11 @@ software_status:
   note: "Sorts imports into sections (future, stdlib, third-party, first-party, local) with wrap/combine options and named profiles including black."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.0.2"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "isort is released on GitHub under the MIT license.", "source_url": "https://github.com/PyCQA/isort", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official isort documentation describes configuration, profiles, sections, and command-line usage.", "source_url": "https://pycqa.github.io/isort/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms PyCQA/isort latest stable version 9.0.2 (accessed 2026-12-12).","source_url":"https://github.com/PyCQA/isort/releases/tag/9.0.2","source_tier":"tier2_registry_advisory","version_scope":"9.0.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable isort version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Profile and section behaviour changes between majors; verify the pinned profile against your formatter settings."

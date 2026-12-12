@@ -41,11 +41,11 @@ software_status:
   note: "NVIDIA's large-scale training framework (Megatron-core based collections) for LLM/multimodal pretraining and fine-tuning."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The NVIDIA/NeMo repository is Apache-2.0 licensed and presents NeMo for large-scale model training.", "source_url": "https://github.com/NVIDIA/NeMo", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NVIDIA NeMo Framework documentation covers its training collections and deployment workflows.", "source_url": "https://docs.nvidia.com/nemo-framework/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms nemo_toolkit latest stable version 3.0.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nemo_toolkit/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Collection APIs (LLM, ASR, vision) and container pins move across releases; pin nemo_toolkit with its NVIDIA container version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

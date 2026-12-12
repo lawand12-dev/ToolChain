@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 CLI upstream (okteto/okteto) plus a separate commercial platform; exact platform release cadence is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.26.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms okteto/okteto latest stable version 3.26.0 (accessed 2026-12-12)."
+    source_url: https://github.com/okteto/okteto/releases/tag/3.26.0
+    source_tier: tier2_registry_advisory
+    version_scope: "3.26.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Okteto CLI release, manifest fields per version, and current platform pricing/tiers are not pinned here; check official Okteto docs/releases."
 spec:

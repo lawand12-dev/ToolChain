@@ -39,11 +39,11 @@ software_status:
   note: "Scaffold with `npm init wdio@latest`; the `webdriverio` package exposes the remote/browser APIs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "10.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms webdriverio/webdriverio latest stable version 10.2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/webdriverio/webdriverio/releases/tag/v10.2.0
+    source_tier: tier2_registry_advisory
+    version_scope: "10.2.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable WebdriverIO major was not pinned in this entry; check releases before pinning (v8/v9 APIs differ)."
   - "Whether to run browsers locally, via Selenium Grid, or a cloud provider needs per-environment verification."

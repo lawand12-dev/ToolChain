@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.45.6"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Stencil is distributed under the MIT License in the stenciljs/core repository on GitHub.", source_url: "https://github.com/stenciljs/core/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Stencil documentation describes building Web Components, framework integrations, components, and distribution.", source_url: "https://stenciljs.com/docs/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @stencil/core latest stable version 4.45.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@stencil%2fcore","source_tier":"tier2_registry_advisory","version_scope":"4.45.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Stencil releases."
   - "Output-target and lazy-loading defaults per release were not pinned in this revision."

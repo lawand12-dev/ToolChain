@@ -34,11 +34,11 @@ software_status:
   note: "Actively developed JavaScript static site generator with a data-cascade model and multi-template-language support."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.1.8"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official 11ty/eleventy repository publishes Eleventy under the MIT licence as a simpler static site generator.", source_url: "https://github.com/11ty/eleventy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Eleventy's official documentation covers the data cascade, template languages, collections, and building static output.", source_url: "https://www.11ty.dev/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms 11ty/eleventy latest stable version 3.1.8 (accessed 2026-12-12).","source_url":"https://github.com/11ty/eleventy/releases/tag/v3.1.8","source_tier":"tier2_registry_advisory","version_scope":"3.1.8","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check 11ty.dev or GitHub releases before citing one."
   - "Asset pipelines (images, CSS) are plugin territory; confirm current official plugins rather than assuming Hugo/Astro equivalents."

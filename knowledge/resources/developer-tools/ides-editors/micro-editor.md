@@ -35,11 +35,11 @@ software_status:
   note: "Single-binary terminal editor with mouse support and a Lua plugin system; a friendlier on-ramp than modal editors for quick edits."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.0.15"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official zyedidia/micro repository publishes Micro under the MIT licence.", source_url: "https://github.com/zyedidia/micro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Micro README documents installation, keybindings, options, and the Lua plugin system.", source_url: "https://github.com/zyedidia/micro/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms zyedidia/micro latest stable version 2.0.15 (accessed 2026-12-12).","source_url":"https://github.com/zyedidia/micro/releases/tag/v2.0.15","source_tier":"tier2_registry_advisory","version_scope":"2.0.15","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

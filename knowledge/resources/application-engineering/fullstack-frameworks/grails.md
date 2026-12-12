@@ -29,11 +29,11 @@ software_status:
   note: "Grails is treated honestly in this record as a maintenance-stage framework: existing Grails apps remain supportable, but new JVM projects should compare Spring Boot or Play first."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Apache Grails is distributed under the Apache License 2.0 in the apache/grails-core repository on GitHub.", source_url: "https://github.com/apache/grails-core/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache Grails site and documentation describe Grails as a Groovy-based JVM web framework built on Spring Boot with REST and full-stack profiles.", source_url: "https://grails.apache.org/documentation.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms apache/grails-core latest stable version 8.0.0 (accessed 2026-12-12).","source_url":"https://github.com/apache/grails-core/releases/tag/v8.0.0","source_tier":"tier2_registry_advisory","version_scope":"8.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Grails releases."
   - "The support horizon for current Grails majors under Apache governance was not pinned in this revision."

@@ -29,11 +29,11 @@ software_status:
   note: "Goa v3 is the current design line; pin goa, codegen, and generated service versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.37.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Goa is distributed under the MIT License in the goadesign/goa repository on GitHub.", source_url: "https://github.com/goadesign/goa", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Goa documentation describes a design-first framework generating HTTP and gRPC servers and clients plus OpenAPI specifications from a Go DSL design.", source_url: "https://goa.design/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms goadesign/goa latest stable version 3.37.0 (accessed 2026-12-12).","source_url":"https://github.com/goadesign/goa/releases/tag/v3.37.0","source_tier":"tier2_registry_advisory","version_scope":"3.37.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable goa.design patch version was not verified in this revision; check official Goa releases."
   - "Exact generated transport and plugin set for the current release was not pinned in this revision."

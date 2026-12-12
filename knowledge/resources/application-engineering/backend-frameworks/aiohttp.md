@@ -29,11 +29,11 @@ software_status:
   note: "aiohttp is a library used both as an async HTTP client and as a server framework; applications run it on asyncio."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.14.5"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "aiohttp is distributed under the Apache License 2.0 in the aio-libs/aiohttp repository LICENSE.txt.", source_url: "https://github.com/aio-libs/aiohttp/blob/master/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official aiohttp README/docs present aiohttp as an async HTTP client/server framework supporting both client and server use on asyncio.", source_url: "https://docs.aiohttp.org/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms aio-libs/aiohttp latest stable version 3.14.5 (accessed 2026-12-12).","source_url":"https://github.com/aio-libs/aiohttp/releases/tag/v3.14.5","source_tier":"tier2_registry_advisory","version_scope":"3.14.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable aiohttp version was not verified in this revision; check the official aiohttp releases/changelog."
   - "Exact Python version floor for the adopted aiohttp release was not pinned in this revision."

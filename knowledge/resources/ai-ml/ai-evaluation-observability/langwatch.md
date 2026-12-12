@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "LLM engineering platform (traces, datasets/evals, guardrails, annotations); hosted cloud or self-hosted server."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The langwatch/langwatch repository presents LangWatch as an open LLM engineering platform.", "source_url": "https://github.com/langwatch/langwatch", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LangWatch documentation covers tracing, evaluation, and monitoring LLM applications.", "source_url": "https://docs.langwatch.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms langwatch/langwatch license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/langwatch/langwatch/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Hosted tiers, retention, guardrail features, and self-host requirements change over time; verify current terms."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

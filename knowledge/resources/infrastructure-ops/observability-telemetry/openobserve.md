@@ -39,11 +39,11 @@ software_status:
   note: "Open-source core plus Cloud/Enterprise editions; check the repository LICENSE and edition terms before redistribution or commercial self-hosting at scale."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.3.0-rc1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms openobserve/openobserve latest stable version 1.3.0-rc1 (accessed 2026-12-12)."
+    source_url: https://github.com/openobserve/openobserve/releases/tag/v1.3.0-rc1
+    source_tier: tier2_registry_advisory
+    version_scope: "1.3.0-rc1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact edition boundaries, Cloud/Enterprise pricing, and latest release are not pinned here; verify the repository LICENSE (AGPL-3.0 core) and official pricing before redistribution or budgeting."
 spec:

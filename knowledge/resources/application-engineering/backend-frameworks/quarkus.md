@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "java", "http-framework", "api-first", "serverless", "performance", "kubernetes"]
 maintainer: {name: "Quarkus community", type: "community", url: "https://quarkus.io"}
-external_ids: {github_repo: "quarkusio/quarkus"}
+external_ids: {context7_id: "/quarkusio/quarkus", github_repo: "quarkusio/quarkus"}
 links: {official_site: "https://quarkus.io", documentation: "https://quarkus.io/guides/getting-started-tooling", repository: "https://github.com/quarkusio/quarkus", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.0.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Quarkus is distributed under the Apache-2.0 License in the quarkusio/quarkus repository on GitHub.", source_url: "https://github.com/quarkusio/quarkus/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Quarkus getting-started/tooling guides cover creating apps, extensions, dev mode, and native builds.", source_url: "https://quarkus.io/guides/getting-started-tooling", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms quarkusio/quarkus latest stable version 4.0.2 (accessed 2026-12-12).","source_url":"https://github.com/quarkusio/quarkus/releases/tag/4.0.2","source_tier":"tier2_registry_advisory","version_scope":"4.0.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable platform version was not verified in this revision; check the official Quarkus releases."
   - "Exact LTS/support policy for the adopted platform release was not pinned in this revision."

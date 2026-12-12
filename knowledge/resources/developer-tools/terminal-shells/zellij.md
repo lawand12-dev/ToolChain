@@ -35,11 +35,11 @@ software_status:
   note: "Modern tmux alternative with discoverable keybindings, floating panes, layouts, and WASM plugins; sessions persist across disconnects."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.46.1"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official zellij-org/zellij repository publishes Zellij under the MIT licence.", source_url: "https://github.com/zellij-org/zellij", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Zellij documentation covers layouts, keybindings, plugins, and session management.", source_url: "https://zellij.dev/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms zellij-org/zellij latest stable version 0.46.1 (accessed 2026-12-12).","source_url":"https://github.com/zellij-org/zellij/releases/tag/v0.46.1","source_tier":"tier2_registry_advisory","version_scope":"0.46.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

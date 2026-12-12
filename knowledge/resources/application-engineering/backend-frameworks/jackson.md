@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "java", "cross-platform"]
 maintainer: {name: "FasterXML (Jackson project)", type: "community", url: "https://github.com/FasterXML/jackson-databind"}
-external_ids: {github_repo: "FasterXML/jackson-databind", purl: "pkg:maven/com.fasterxml.jackson.core/jackson-databind"}
+external_ids: {context7_id: "/FasterXML/jackson-databind", github_repo: "FasterXML/jackson-databind", purl: "pkg:maven/com.fasterxml.jackson.core/jackson-databind"}
 links: {official_site: null, documentation: null, repository: "https://github.com/FasterXML/jackson-databind", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"

@@ -39,11 +39,11 @@ software_status:
   note: "Recorded as cloud_service per catalog brief; operationally Argo CD is a self-hosted in-cluster controller, not a vendor-hosted SaaS."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.6.6"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms argoproj/argo-cd latest stable version 3.6.6 (accessed 2026-12-12)."
+    source_url: https://github.com/argoproj/argo-cd/releases/tag/v3.6.6
+    source_tier: tier2_registry_advisory
+    version_scope: "3.6.6"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Argo CD release number is not pinned in this entry; check argoproj/argo-cd releases before pinning."
 spec:

@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.14.9"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The element-plus/element-plus repository distributes Element Plus under the MIT License.", source_url: "https://github.com/element-plus/element-plus", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Element Plus site documents Vue 3 components, theming, installation, and quickstart usage.", source_url: "https://element-plus.org/en-US/guide/quickstart", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms element-plus latest stable version 2.14.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/element-plus","source_tier":"tier2_registry_advisory","version_scope":"2.14.9","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable element-plus version was not verified in this revision; check official Element Plus releases."
   - "Exact on-demand import resolver versions for current bundlers were not pinned in this revision."

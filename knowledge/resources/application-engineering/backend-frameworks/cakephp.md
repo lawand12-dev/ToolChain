@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.4.5"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "CakePHP is distributed under the MIT License in the cakephp/cakephp repository on GitHub; the official site also states CakePHP is licensed under the MIT license.", source_url: "https://github.com/cakephp/cakephp", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CakePHP book covers installation, routing, controllers, ORM, views, migrations, validation, security, and Bake.", source_url: "https://book.cakephp.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms cakephp/cakephp latest stable version 5.4.5 (accessed 2026-12-12).","source_url":"https://github.com/cakephp/cakephp/releases/tag/5.4.5","source_tier":"tier2_registry_advisory","version_scope":"5.4.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable CakePHP major and patch were not verified in this revision; check the official CakePHP releases."
   - "Exact PHP version floor for the adopted CakePHP release was not pinned in this revision."

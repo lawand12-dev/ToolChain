@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.3.2"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Valtio is distributed under the MIT License in the pmndrs/valtio repository on GitHub.", source_url: "https://github.com/pmndrs/valtio/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Valtio documentation describes proxy state, useSnapshot, and vanilla usage.", source_url: "https://valtio.pmnd.rs/docs/getting-started/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms valtio latest stable version 2.3.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/valtio","source_tier":"tier2_registry_advisory","version_scope":"2.3.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Valtio releases."
 spec:

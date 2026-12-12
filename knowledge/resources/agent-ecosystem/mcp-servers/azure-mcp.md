@@ -24,7 +24,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "MIT"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "Official local Azure MCP Server run over stdio via package managers such as npx @azure/mcp; exact latest version and full tool list were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.0.3"
   lts: null
   tracked_majors: []
 fit:
@@ -86,8 +86,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: "npm registry confirms @azure/mcp latest stable version 3.0.3 and license MIT (accessed 2026-12-12)."
+  source_url: https://registry.npmjs.org/@azure%2fmcp
+  source_tier: tier2_registry_advisory
+  version_scope: "3.0.3"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - The full tool list, server modes, and per-tool mutation behaviour were not pinned beyond official documentation references.
 spec:
   transports: [stdio]

@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.14.2"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "libGDX is distributed under the Apache-2.0 License in the libgdx/libgdx repository on GitHub.", source_url: "https://github.com/libgdx/libgdx", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official libGDX documentation describes setup, Scene2D, assets, input, audio, and platform backends.", source_url: "https://libgdx.com/dev", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms libgdx/libgdx latest stable version 1.14.2 (accessed 2026-12-12).","source_url":"https://github.com/libgdx/libgdx/releases/tag/1.14.2","source_tier":"tier2_registry_advisory","version_scope":"1.14.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable gdx version was not verified in this revision; check the official libGDX releases."
   - "Current HTML5 backend status and browser support windows were not pinned in this revision."

@@ -34,11 +34,11 @@ software_status:
   note: "Community fork of the discontinued Atom editor, maintained by the Pulsar Edit project as a hackable Electron editor."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.133.1"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official pulsar-edit/pulsar repository publishes Pulsar Editor under the MIT licence, with the original Atom work under its MIT terms.", source_url: "https://github.com/pulsar-edit/pulsar", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Pulsar Edit site documents Pulsar as a community-led fork of Atom built on Electron for customisable editing.", source_url: "https://pulsar-edit.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms pulsar-edit/pulsar latest stable version 1.133.1 (accessed 2026-12-12).","source_url":"https://github.com/pulsar-edit/pulsar/releases/tag/v1.133.1","source_tier":"tier2_registry_advisory","version_scope":"1.133.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check pulsar-edit.dev before citing one."
   - "Atom package compatibility is broad but not total; test legacy packages before depending on them in a team setup."

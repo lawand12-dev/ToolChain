@@ -41,11 +41,11 @@ software_status:
   note: "Actively maintained; packages are independently versioned on npm and the GitHub repo publishes no GitHub releases, so latest_stable is null and each package is pinned separately."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.3.4"
   lts: null
   tracked_majors: []
 fit:
@@ -115,6 +115,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "npm registry confirms @radix-ui/react-dialog latest stable version 1.3.4 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/@radix-ui%2freact-dialog
+    source_tier: tier2_registry_advisory
+    version_scope: "1.3.4"
+    observed_at: '2026-12-12'
 unknowns:
   - "There is no single Radix release version; always record the exact @radix-ui/react-* package versions your lockfile resolved."
 spec:

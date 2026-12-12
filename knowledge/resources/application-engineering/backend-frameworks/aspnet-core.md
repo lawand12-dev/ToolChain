@@ -33,11 +33,11 @@ software_status:
   note: ".NET releases annually; ASP.NET Core ships with the .NET SDK."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: "10.0.16"
 fit:
   use_when:
     - {statement: "You are building ASP.NET Core Web APIs, Minimal APIs, or Blazor/server-rendered .NET applications inside the Microsoft ecosystem.", evidence_ids: ["ev-002"]}
@@ -66,7 +66,13 @@ evidence:
     source_url: "https://learn.microsoft.com/en-us/aspnet/core/web-api/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest stable .NET version was not verified in this revision; check the .NET downloads and release notes."]
+  - id: ev-003
+    claim: "GitHub latest release confirms dotnet/aspnetcore latest stable version 10.0.16 (accessed 2026-12-12)."
+    source_url: https://github.com/dotnet/aspnetcore/releases/tag/v10.0.16
+    source_tier: tier2_registry_advisory
+    version_scope: "10.0.16"
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   domain: "http_web_backend"
   primary_languages: ["C#"]

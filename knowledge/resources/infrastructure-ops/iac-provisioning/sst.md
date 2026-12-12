@@ -39,11 +39,11 @@ software_status:
   note: "SST v3 (Ion) is the current major line and is a rewrite from the CDK/Pulumi-based v2; migrate deliberately rather than upgrading in place blindly."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.17.2"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms sst/sst latest stable version 4.17.2 (accessed 2026-12-12)."
+    source_url: https://github.com/sst/sst/releases/tag/v4.17.2
+    source_tier: tier2_registry_advisory
+    version_scope: "4.17.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable SST release number is not pinned here; check sst/sst releases and pin the package version in project lockfiles."
 spec:

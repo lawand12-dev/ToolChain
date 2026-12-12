@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "7.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Wolverine GitHub repository publishes Wolverine under the MIT License.", source_url: https://github.com/JasperFx/wolverine, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Wolverine documentation covers handlers, messaging transports, sagas, durable jobs, and scheduled execution.", source_url: https://wolverinefx.net/documentation/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms JasperFx/wolverine latest stable version 7.0.1 (accessed 2026-12-12).","source_url":"https://github.com/JasperFx/wolverine/releases/tag/V7.0.1","source_tier":"tier2_registry_advisory","version_scope":"7.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Wolverine transport and persistence provider compatibility per release was not verified in this record."

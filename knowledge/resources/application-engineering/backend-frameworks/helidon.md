@@ -29,11 +29,11 @@ software_status:
   note: "Helidon offers SE (lightweight) and MP (MicroProfile) flavours; choose the runtime model deliberately."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "27.0.2"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Helidon is distributed under the Apache-2.0 License in the oracle/helidon repository on GitHub.", source_url: "https://github.com/oracle/helidon", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Helidon documentation covers Helidon SE and MP, web server routing, configuration, observability, and deployment.", source_url: "https://helidon.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms oracle/helidon latest stable version 27.0.2 (accessed 2026-12-12).","source_url":"https://github.com/oracle/helidon/releases/tag/27.0.2","source_tier":"tier2_registry_advisory","version_scope":"27.0.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Helidon version was not verified in this revision; check the official Helidon releases."
   - "Exact current Helidon SE versus MP guidance for new projects was not pinned in this revision."

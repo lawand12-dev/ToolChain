@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "fullstack-frameworks"
 tags: ["open-source", "typescript", "javascript", "react", "ssr", "fullstack", "routing"]
 maintainer: {name: "Shopify", type: "company", url: "https://remix.run"}
-external_ids: {npm_package: "@remix-run/react", purl: "pkg:npm/%40remix-run/react", github_repo: "remix-run/remix"}
+external_ids: {context7_id: "/remix-run/remix", npm_package: "@remix-run/react", purl: "pkg:npm/%40remix-run/react", github_repo: "remix-run/remix"}
 links:
   official_site: "https://remix.run"
   documentation: "https://remix.run/docs/start/quickstart"
@@ -33,11 +33,11 @@ software_status:
   note: "Official Remix quickstart states the latest Remix is now React Router v7; Remix v2 remains documented for existing apps."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.17.5"
 fit:
   use_when:
     - {statement: "You are maintaining or building a Remix v2 React application using nested routes, loaders, actions, and form revalidation.", evidence_ids: ["ev-002"]}
@@ -68,6 +68,12 @@ evidence:
     source_url: "https://remix.run/docs/start/quickstart"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "npm registry confirms @remix-run/react latest stable version 2.17.5 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/@remix-run%2freact
+    source_tier: tier2_registry_advisory
+    version_scope: "2.17.5"
+    observed_at: '2026-12-12'
 unknowns: ["Exact latest Remix v2 patch was not verified in this revision; official docs direct new users to React Router v7."]
 spec:
   domain: "fullstack_web"

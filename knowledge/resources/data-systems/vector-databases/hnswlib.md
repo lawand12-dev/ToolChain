@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.9.0"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "hnswlib GitHub repository publishes the HNSW library under the Apache License 2.0.", source_url: "https://github.com/nmslib/hnswlib", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official hnswlib README documents the HNSW algorithm, Python bindings, and index parameters.", source_url: "https://github.com/nmslib/hnswlib/blob/master/README.md", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms nmslib/hnswlib latest stable version 0.9.0 (accessed 2026-12-12).","source_url":"https://github.com/nmslib/hnswlib/releases/tag/v0.9.0","source_tier":"tier2_registry_advisory","version_scope":"0.9.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "hnswlib options beyond dense-vector HNSW search in related forks were not verified in this record."

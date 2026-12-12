@@ -41,11 +41,11 @@ software_status:
   note: "Face recognition/analysis stack (SCRFD detection, ArcFace embeddings, attribute models) with ONNX Runtime model packs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "InsightFace official licensing states its inference code/Python SDK are MIT licensed while open-source model packages are for non-commercial academic research only.", "source_url": "https://github.com/deepinsight/insightface/blob/master/server/LICENSING.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The deepinsight/insightface repository is MIT licensed for code and presents InsightFace for face recognition and analysis with downloadable model packs.", "source_url": "https://github.com/deepinsight/insightface", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms insightface latest stable version 2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/insightface/json","source_tier":"tier2_registry_advisory","version_scope":"2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Per-model-pack terms (buffalo_l, antelope_v2) differ and change; read each MODEL.LICENSE/checkpoint card before any commercial deployment."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

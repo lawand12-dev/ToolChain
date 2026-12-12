@@ -39,11 +39,11 @@ software_status:
   note: "Upstream archived 2026-03-16 and read-only; no updates or security patches — prefer native Terraform import blocks for new adoption."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.8.30"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "master"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms GoogleCloudPlatform/terraformer latest stable version 0.8.30 (accessed 2026-12-12)."
+    source_url: https://github.com/GoogleCloudPlatform/terraformer/releases/tag/0.8.30
+    source_tier: tier2_registry_advisory
+    version_scope: "0.8.30"
+    observed_at: '2026-12-12'
 unknowns:
   - "Supported provider/resource coverage per Terraform/provider version is not pinned; upstream is archived — validate any generated code with your pinned Terraform/provider versions."
 spec:

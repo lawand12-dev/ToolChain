@@ -39,11 +39,11 @@ software_status:
   note: "Dialect-aware parser with rule plugins, templater support (dbt/Jinja), `lint`/`fix`/`parse` commands, and a Python API."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.6.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms sqlfluff/sqlfluff latest stable version 4.6.0 (accessed 2026-12-12)."
+    source_url: https://github.com/sqlfluff/sqlfluff/releases/tag/4.6.0
+    source_tier: tier2_registry_advisory
+    version_scope: "4.6.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable SQLFluff version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Dialect grammar coverage and rule defaults change between releases; pin dialect and rule set per project."

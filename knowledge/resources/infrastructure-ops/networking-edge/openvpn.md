@@ -39,11 +39,11 @@ software_status:
   note: "Upstream COPYING states OpenVPN is distributed under GPLv2 (observed GPL-2.0-only for the daemon code, with an OpenSSL linking exception)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.7.10"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms OpenVPN/openvpn latest stable version 2.7.10 (accessed 2026-12-12)."
+    source_url: https://github.com/OpenVPN/openvpn/releases/tag/v2.7.10
+    source_tier: tier2_registry_advisory
+    version_scope: "2.7.10"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable OpenVPN 2.x release number is not pinned here; check OpenVPN/openvpn releases before pinning server/client versions."
 spec:

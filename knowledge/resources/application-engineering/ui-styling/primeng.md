@@ -29,11 +29,11 @@ software_status:
   note: "Community and LTS licensing terms differ in the repository LICENSE.md; confirm which applies to the version you install."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "22.1.6"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "PrimeNG repository LICENSE.md distinguishes PrimeNG Community terms from a separate LTS licence (primefaces/primeng).", source_url: "https://github.com/primefaces/primeng/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PrimeNG site at primeng.dev describes 90+ Angular UI components and installation via the primeng npm package.", source_url: "https://primeng.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms primeng latest stable version 22.1.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/primeng","source_tier":"tier2_registry_advisory","version_scope":"22.1.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact licence terms applicable to a given PrimeNG major/version (community versus LTS) were not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check official PrimeNG releases."

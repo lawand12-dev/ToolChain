@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream; engine CSI drivers and operators release alongside the project and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.6.2"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms openebs/openebs latest stable version 4.6.2 (accessed 2026-12-12)."
+    source_url: https://github.com/openebs/openebs/releases/tag/v4.6.2
+    source_tier: tier2_registry_advisory
+    version_scope: "4.6.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable OpenEBS/engine versions and supported Kubernetes matrix are not pinned here; check openebs/openebs releases and official docs before upgrading storage."
 spec:

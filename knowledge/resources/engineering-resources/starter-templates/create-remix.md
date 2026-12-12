@@ -38,11 +38,11 @@ software_status:
   note: "create-remix scaffolds Remix v2-era apps; current Remix development continues as React Router v7 framework mode — check current docs before starting new projects."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.17.5"
   tracked_majors: []
 fit:
   use_when:
@@ -63,6 +63,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Remix quickstart documents creating a new Remix app with create-remix (npx create-remix@latest).", source_url: "https://remix.run/docs/start/quickstart", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official remix-run/remix repository (MIT) publishes the Remix framework and the create-remix scaffolding package.", source_url: "https://github.com/remix-run/remix", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms create-remix latest stable version 2.17.5 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/create-remix","source_tier":"tier2_registry_advisory","version_scope":"2.17.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact template/default dependency set varies by create-remix version; pin the version and inspect the generated package.json."
   - "For new apps after the React Router v7 transition, confirm in current Remix/React Router docs whether create-remix or the framework-mode setup is recommended."

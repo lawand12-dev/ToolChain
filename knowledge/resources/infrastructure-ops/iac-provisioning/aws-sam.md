@@ -38,11 +38,11 @@ software_status:
   note: "Apache-2.0 upstream from AWS; SAM translator/CLI releases track AWS service APIs independently of deployed Lambda runtimes."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.118.0"
   lts: null
   tracked_majors: []
 fit:
@@ -89,6 +89,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms aws/serverless-application-model latest stable version 1.118.0 (accessed 2026-12-12)."
+    source_url: https://github.com/aws/serverless-application-model/releases/tag/v1.118.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.118.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable SAM CLI/translator release and supported Lambda runtime/resource matrix are not pinned here; check aws/serverless-application-model releases/docs and pin versions per stack."
 spec:

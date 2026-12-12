@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "14.4.1"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Citus GitHub repository publishes the distributed PostgreSQL extension under the Apache License 2.0.", source_url: "https://github.com/citusdata/citus", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Citus documentation covers distributed tables, sharding, reference tables, and PostgreSQL compatibility.", source_url: "https://docs.citusdata.com/en/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms citusdata/citus latest stable version 14.4.1 (accessed 2026-12-12).","source_url":"https://github.com/citusdata/citus/releases/tag/v14.4.1","source_tier":"tier2_registry_advisory","version_scope":"14.4.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Citus enterprise and managed service feature boundaries were not verified in this record."

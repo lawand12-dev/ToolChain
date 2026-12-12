@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "state-data-fetching"
 tags: ["open-source", "javascript", "typescript", "state-management"]
 maintainer: {name: "Redux team", type: "community", url: "https://redux.js.org"}
-external_ids: {npm_package: "redux", purl: "pkg:npm/redux", github_repo: "reduxjs/redux"}
+external_ids: {context7_id: "/reduxjs/redux", npm_package: "redux", purl: "pkg:npm/redux", github_repo: "reduxjs/redux"}
 links: {official_site: "https://redux.js.org", documentation: "https://redux.js.org/introduction/getting-started", repository: "https://github.com/reduxjs/redux", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Redux is distributed under the MIT License in the reduxjs/redux repository on GitHub.", source_url: "https://github.com/reduxjs/redux/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Redux introduction explains stores, actions, reducers, and the three principles of predictable state.", source_url: "https://redux.js.org/introduction/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms redux latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/redux","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Redux releases."
 spec:

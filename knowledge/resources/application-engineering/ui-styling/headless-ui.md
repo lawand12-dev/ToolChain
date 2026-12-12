@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "ui-styling"
 tags: ["open-source", "typescript", "javascript", "react", "vue", "frontend", "components", "accessibility"]
 maintainer: {name: "Tailwind Labs", type: "company", url: "https://headlessui.com"}
-external_ids: {npm_package: "@headlessui/react", github_repo: "tailwindlabs/headlessui"}
+external_ids: {context7_id: "/tailwindlabs/headlessui", npm_package: "@headlessui/react", github_repo: "tailwindlabs/headlessui"}
 links: {official_site: "https://headlessui.com", documentation: "https://headlessui.com/react/dialog", repository: "https://github.com/tailwindlabs/headlessui", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: "React and Vue packages are separate installs from one repository; pin the framework package you use."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.2.10"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The tailwindlabs/headlessui repository distributes Headless UI under the MIT License.", source_url: "https://github.com/tailwindlabs/headlessui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Headless UI site documents unstyled accessible components for React and Vue, including dialogs and menus.", source_url: "https://headlessui.com/react/dialog", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @headlessui/react latest stable version 2.2.10 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@headlessui%2freact","source_tier":"tier2_registry_advisory","version_scope":"2.2.10","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable @headlessui/react and @headlessui/vue versions were not pinned in this revision; check official releases."
   - "Exact behaviour parity between the React and Vue packages per release was not verified in this revision."

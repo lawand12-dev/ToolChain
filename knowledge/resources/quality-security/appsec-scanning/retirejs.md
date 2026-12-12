@@ -39,11 +39,11 @@ software_status:
   note: "Scans installed npm/bower dependencies and standalone scripts (URL/name/version detection) against its vulnerability repository; Node API + CLI."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.1.2"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms RetireJS/retire.js latest stable version 6.1.2 (accessed 2026-12-12)."
+    source_url: https://github.com/RetireJS/retire.js/releases/tag/6.1.2
+    source_tier: tier2_registry_advisory
+    version_scope: "6.1.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Retire.js version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Vulnerability repository freshness/coverage changes over time; pin or stamp the data version used in CI."

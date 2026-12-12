@@ -40,11 +40,11 @@ software_status:
   note: "Inference-only C/C++ implementation of Whisper (quantized GGML models) with CLI, server, and bindings for many platforms."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.9.6"
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The ggml-org/whisper.cpp repository is MIT licensed and presents whisper.cpp as a C/C++ Whisper inference implementation.", "source_url": "https://github.com/ggml-org/whisper.cpp", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The whisper.cpp README documents building the project, downloading GGML models, and running transcription CLI/server examples.", "source_url": "https://github.com/ggml-org/whisper.cpp#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms ggml-org/whisper.cpp latest stable version 1.9.6 (accessed 2026-12-12).","source_url":"https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6","source_tier":"tier2_registry_advisory","version_scope":"1.9.6","observed_at":"2026-12-12"}
 unknowns:
   - "Backend flags (CUDA, Metal, Vulkan, CoreML), model quantisation, and language support vary by tag and model; pin one tag and benchmark your audio."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

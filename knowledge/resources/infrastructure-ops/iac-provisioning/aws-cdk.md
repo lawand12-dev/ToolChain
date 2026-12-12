@@ -39,11 +39,11 @@ software_status:
   note: "AWS CDK v2 is the current major line; L1/L2/L3 construct stability levels differ, so pin the CDK version and construct libraries in lockfiles."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.279.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms aws/aws-cdk latest stable version 2.279.0 (accessed 2026-12-12)."
+    source_url: https://github.com/aws/aws-cdk/releases/tag/v2.279.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.279.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable AWS CDK release number is not pinned here; check aws/aws-cdk releases and pin exact versions in app lockfiles."
 spec:

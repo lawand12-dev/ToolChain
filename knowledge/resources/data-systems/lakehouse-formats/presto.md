@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.300"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "PrestoDB GitHub repository publishes Presto under the Apache License 2.0.", source_url: "https://github.com/prestodb/presto", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Presto documentation covers coordinators, workers, catalogs, connectors, and SQL querying.", source_url: "https://prestodb.io/docs/current/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms prestodb/presto latest stable version 0.300 (accessed 2026-12-12).","source_url":"https://github.com/prestodb/presto/releases/tag/0.300","source_tier":"tier2_registry_advisory","version_scope":"0.300","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Presto connector feature support and managed service offerings were not verified in this record."

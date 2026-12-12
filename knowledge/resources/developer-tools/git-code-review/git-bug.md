@@ -20,7 +20,7 @@ links:
   documentation: null
   repository: "https://github.com/git-bug/git-bug"
 license:
-  spdx: null
+  spdx: "GPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -35,11 +35,11 @@ software_status:
   note: "CLI bug tracker that stores issues inside the Git repository itself, designed for offline, distributed workflows."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.12.0"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official git-bug/git-bug repository describes git-bug as a distributed bug tracker embedded in a Git repository.", source_url: "https://github.com/git-bug/git-bug", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official git-bug site documents storing issues and comments in Git so they can be used offline and synchronised with remotes.", source_url: "https://git-bug.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms git-bug/git-bug latest stable version 0.12.0 and license GPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/git-bug/git-bug/releases/tag/v0.12.0","source_tier":"tier2_registry_advisory","version_scope":"0.12.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No single SPDX identifier is pinned here; check the repository licence files before redistributing builds."

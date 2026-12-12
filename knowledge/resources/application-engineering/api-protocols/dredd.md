@@ -29,11 +29,11 @@ software_status:
   note: "Original Apiary repository was archived on 2024-11-08; a Stackly fork continues development independently. Verify the fork and version before new adoption."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "14.1.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Dredd originated under the MIT License in apiaryio/dredd, and the Stackly fork keeps the original MIT notice while continuing independently.", source_url: "https://stacklych.github.io/dredd/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Fork documentation states the original Apiary repository was archived on 2024-11-08 and that the fork supports OpenAPI 3.0, 3.1, and 3.2 only, with API Blueprint and OpenAPI 2 no longer supported.", source_url: "https://stacklych.github.io/dredd/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms dredd latest stable version 14.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dredd","source_tier":"tier2_registry_advisory","version_scope":"14.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable dredd and fork package versions were not verified in this revision; check the maintained fork releases."
   - "Whether the Stackly fork remains the long-term maintained line was not verified beyond its published documentation."

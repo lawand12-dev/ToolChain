@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.14.6"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Ent GitHub repository publishes the entity framework under the Apache License 2.0.", source_url: "https://github.com/ent/ent", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Ent documentation describes schema-first entity definition, code generation, and type-safe clients.", source_url: "https://entgo.io/docs/getting-started", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms ent/ent latest stable version 0.14.6 (accessed 2026-12-12).","source_url":"https://github.com/ent/ent/releases/tag/v0.14.6","source_tier":"tier2_registry_advisory","version_scope":"0.14.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Ent code-generation output for each version was not verified in this record."

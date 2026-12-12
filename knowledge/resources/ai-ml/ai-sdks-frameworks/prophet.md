@@ -41,11 +41,11 @@ software_status:
   note: "Pragmatic business-forecasting default (ds/y DataFrame in, forecast with uncertainty intervals out); Stan-backed via CmdStan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.6.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The facebook/prophet repository is MIT licensed and presents Prophet as a procedure for forecasting time-series data.", "source_url": "https://github.com/facebook/prophet", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Prophet documentation covers fitting on ds/y data, seasonality and holiday effects, and generating future forecasts.", "source_url": "https://facebook.github.io/prophet/docs/quick_start.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms prophet latest stable version 1.6.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/prophet/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.0","observed_at":"2026-12-12"}
 unknowns:
   - "CmdStan installation and regressor/holiday behaviour vary by release and platform; verify the toolchain works in your image before adopting."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

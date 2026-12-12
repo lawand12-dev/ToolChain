@@ -29,11 +29,11 @@ software_status:
   note: "The upstream go-martini/martini repository is archived; do not start new services on Martini."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Martini is distributed under the MIT License in the go-martini/martini repository.", source_url: "https://github.com/go-martini/martini", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Martini repository presents martini.Classic, dependency-injected handlers, and composable middleware for Go web applications.", source_url: "https://github.com/go-martini/martini", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms go-martini/martini latest stable version 1.0 (accessed 2026-12-12).","source_url":"https://github.com/go-martini/martini/releases/tag/v1.0","source_tier":"tier2_registry_advisory","version_scope":"1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the archived repository tags."
   - "No supported Go version or security-fix policy exists for the archived upstream; verify compatibility before reuse."

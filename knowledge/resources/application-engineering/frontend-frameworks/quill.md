@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Delta-based document model (operations) serialises editor content independently of raw HTML."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.0.3", lts: null, tracked_majors: []}
 fit:
   use_when:
     - {statement: "Classic WYSIWYG editing (comments, tickets, CMS bodies) where Delta operations are a convenient storage format.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The quilljs/quill repository distributes Quill under the BSD 3-clause licence as an open-source WYSIWYG editor.", source_url: "https://github.com/quilljs/quill/blob/develop/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Quill official docs cover the Editor API, Delta format, modules/themes/formats, and framework integration starting points.", source_url: "https://quilljs.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms quill latest stable version 2.0.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/quill","source_tier":"tier2_registry_advisory","version_scope":"2.0.3","observed_at":"2026-12-12"}
 unknowns:
   - "Maintenance cadence of the upstream Quill 2.x line vs community forks was not pinned in this revision."
   - "Exact latest stable patch version was not pinned; check quilljs/quill releases."

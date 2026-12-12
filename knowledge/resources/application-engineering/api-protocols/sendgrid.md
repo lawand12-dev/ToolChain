@@ -15,7 +15,7 @@ maintainer: {name: "Twilio (SendGrid)", type: "company", url: "https://sendgrid.
 external_ids: {github_repo: "sendgrid/sendgrid-nodejs", npm_package: "@sendgrid/mail"}
 links: {official_site: "https://sendgrid.com", documentation: "https://www.twilio.com/docs/sendgrid", repository: "https://github.com/sendgrid/sendgrid-nodejs", changelog: null, pricing: "https://sendgrid.com/en/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -49,6 +49,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "SendGrid official documentation describes the v3 REST API, SMTP sending, event webhooks, and official open-source SDKs including Node.js.", source_url: "https://www.twilio.com/docs/sendgrid/api-reference", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "SendGrid official site describes transactional and marketing email sending, templates, analytics, and deliverability tooling at scale.", source_url: "https://sendgrid.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @sendgrid/mail license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@sendgrid%2fmail","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact free-tier daily quota, plan overage rates, and dedicated IP thresholds change with pricing; check the official pricing page."
   - "Regional data-residency options for mail content were not pinned in this revision."

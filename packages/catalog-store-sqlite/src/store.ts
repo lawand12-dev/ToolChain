@@ -29,6 +29,13 @@ export type CatalogDb = {
   cache?: {
     records?: CatalogRecord[];
     byId?: Map<string, CatalogRecord>;
+    /** Parsed record objects by requested id, so repeat subset loads reuse
+     *  identities (core WeakMap caches key on object identity). */
+    parsedById?: Map<string, CatalogRecord>;
+    /** FTS bm25 id lists by `${limit}\u0001${query}`; snapshot is immutable. */
+    ftsByQuery?: Map<string, string[]>;
+    /** Whole-JSON LIKE id lists by joined segments; snapshot is immutable. */
+    likeBySegments?: Map<string, string[] | null>;
     stmts: Map<string, ReturnType<DatabaseSyncType["prepare"]>>;
     tables: Set<string>;
     compatNormalized?: boolean;
@@ -117,22 +124,34 @@ export function allRecords(c: CatalogDb): CatalogRecord[] {
     const rows = stmt(c, "SELECT json FROM resources ORDER BY id").all() as { json: string }[];
     cache.records = rows.map((r) => JSON.parse(r.json) as CatalogRecord);
     cache.byId = new Map(cache.records.map((r) => [r.id, r]));
+    cache.parsedById = new Map(cache.byId);
   }
   return cache.records;
 }
 
 export function getResource(c: CatalogDb, id: string): CatalogRecord | null {
+  const cache = cacheOf(c);
+  cache.parsedById ??= new Map();
+  const hit = cache.parsedById.get(id) ?? cache.byId?.get(id);
+  if (hit) return hit;
+
+  let record: CatalogRecord | null = null;
   const direct = stmt(c, "SELECT json FROM resources WHERE id = ?").get(id) as
     | { json: string }
     | undefined;
-  if (direct) return JSON.parse(direct.json) as CatalogRecord;
-
-  const { canonicalId } = resolveRedirectId(c, id);
-  if (canonicalId === id) return null;
-  const aliased = stmt(c, "SELECT json FROM resources WHERE id = ?").get(canonicalId) as
-    | { json: string }
-    | undefined;
-  return aliased ? (JSON.parse(aliased.json) as CatalogRecord) : null;
+  if (direct) {
+    record = JSON.parse(direct.json) as CatalogRecord;
+  } else {
+    const { canonicalId } = resolveRedirectId(c, id);
+    if (canonicalId !== id) {
+      const aliased = stmt(c, "SELECT json FROM resources WHERE id = ?").get(canonicalId) as
+        | { json: string }
+        | undefined;
+      record = aliased ? (JSON.parse(aliased.json) as CatalogRecord) : null;
+    }
+  }
+  if (record) cache.parsedById.set(id, record);
+  return record;
 }
 
 export function getSections(c: CatalogDb, id: string): { name: string; body: string }[] {
@@ -306,11 +325,18 @@ export function getPlaybook(c: CatalogDb, slug: string): PlaybookRecord | null {
 export function searchFts(c: CatalogDb, query: string, limit = 50): string[] {
   const q = toFtsQuery(query);
   if (!q) return [];
+  const cache = cacheOf(c);
+  cache.ftsByQuery ??= new Map();
+  const cacheKey = `${limit}\u0001${query}`;
+  const cached = cache.ftsByQuery.get(cacheKey);
+  if (cached) return cached;
   const rows = stmt(
     c,
     "SELECT r.id AS id FROM resources r JOIN (SELECT rowid AS rid, bm25(resources_fts) AS rank FROM resources_fts WHERE resources_fts MATCH ? ORDER BY rank LIMIT ?) f ON f.rid = r.rowid ORDER BY f.rank",
   ).all(q, limit) as { id: string }[];
-  return rows.map((r) => r.id);
+  const ids = rows.map((r) => r.id);
+  cache.ftsByQuery.set(cacheKey, ids);
+  return ids;
 }
 
 /** Convert free text into a safe FTS5 MATCH query (OR of quoted tokens). */
@@ -359,15 +385,22 @@ function ftsSegments(query: string | undefined): string[] | null {
  * when the query cannot run (e.g. no `json` column), forcing a full scan.
  */
 function jsonSubstringIds(c: CatalogDb, segments: string[]): string[] | null {
+  const cache = cacheOf(c);
+  cache.likeBySegments ??= new Map();
+  const cacheKey = segments.join("\u0001");
+  if (cache.likeBySegments.has(cacheKey)) return cache.likeBySegments.get(cacheKey) ?? null;
   const condition = segments.map(() => "json LIKE ?").join(" OR ");
+  let result: string[] | null;
   try {
     const rows = stmt(c, `SELECT id FROM resources WHERE ${condition}`).all(
       ...segments.map((s) => `%${s}%`),
     ) as { id: string }[];
-    return rows.map((r) => r.id);
+    result = rows.map((r) => r.id);
   } catch {
-    return null;
+    result = null;
   }
+  cache.likeBySegments.set(cacheKey, result);
+  return result;
 }
 
 /**

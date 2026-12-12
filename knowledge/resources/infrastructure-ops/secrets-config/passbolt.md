@@ -23,7 +23,7 @@ links:
   pricing: "https://www.passbolt.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: "AGPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "Open-core product (Community plus paid editions/cloud); exact license split per edition is not asserted here — check official licence terms before redistribution."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.19.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms passbolt/passbolt_api latest stable version 5.19.0 and license AGPL-3.0 (accessed 2026-12-12)."
+    source_url: https://github.com/passbolt/passbolt_api/releases/tag/v5.19.0
+    source_tier: tier2_registry_advisory
+    version_scope: "5.19.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current edition feature split, cloud pricing/regions, and per-edition license terms are not pinned here; check official Passbolt pricing/docs/licence before adopting beyond Community self-hosting."
 spec:

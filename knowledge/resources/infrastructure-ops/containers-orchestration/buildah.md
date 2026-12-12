@@ -39,11 +39,11 @@ software_status:
   note: "Upstream LICENSE is Apache-2.0 (verified on the main branch); an earlier BSD-3 hint was not used because the repository LICENSE contradicts it."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.46.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms containers/buildah latest stable version 1.46.1 (accessed 2026-12-12)."
+    source_url: https://github.com/containers/buildah/releases/tag/v1.46.1
+    source_tier: tier2_registry_advisory
+    version_scope: "1.46.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Buildah release number is not pinned here; check containers/buildah releases before pinning in CI images."
 spec:

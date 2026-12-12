@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "GPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "Community lifecycle-management project; Foreman versions independently of the providers, Smart Proxies, and configuration tools it orchestrates."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms theforeman/foreman license GPL-3.0 (accessed 2026-12-12)."
+    source_url: https://github.com/theforeman/foreman/releases/latest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Foreman release stream is not pinned here; check official Foreman releases/manuals and pin server, Smart Proxy, and plugin versions together."
   - "Exact licence terms are not pinned in this record; verify the licence in the theforeman/foreman repository before redistribution or compliance sign-off."

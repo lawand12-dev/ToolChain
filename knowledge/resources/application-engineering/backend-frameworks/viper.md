@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.21.0"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Viper GitHub repository publishes the Go configuration library under the MIT License.", source_url: "https://github.com/spf13/viper/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Viper documentation describes reading configuration from files, environment variables, flags, and remote key/value stores, with unmarshalling into structs.", source_url: "https://github.com/spf13/viper", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms spf13/viper latest stable version 1.21.0 (accessed 2026-12-12).","source_url":"https://github.com/spf13/viper/releases/tag/v1.21.0","source_tier":"tier2_registry_advisory","version_scope":"1.21.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Viper version was not pinned in this revision; check the spf13/viper releases and pin the module version in go.mod."
   - "Remote-store backends (etcd, Consul, etc.) and their optional dependencies were not verified per deployment in this record."

@@ -39,11 +39,11 @@ software_status:
   note: "Self-hosted ATC (web/API) plus workers execute every task in containers; hosted instances are operated by users themselves."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.3.4"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms concourse/concourse latest stable version 8.3.4 (accessed 2026-12-12)."
+    source_url: https://github.com/concourse/concourse/releases/tag/v8.3.4
+    source_tier: tier2_registry_advisory
+    version_scope: "8.3.4"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Concourse release number is not pinned in this entry; check concourse/concourse releases before pinning."
 spec:

@@ -29,11 +29,11 @@ software_status:
   note: "Preline core is open source under MIT; Pro products use the Preline UI Fair Use licence."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.1.0"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The htmlstreamofficial/preline repository distributes Preline core under the MIT License.", source_url: "https://github.com/htmlstreamofficial/preline", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Preline site presents a free Tailwind CSS component library with Pro blocks, templates, and framework guides.", source_url: "https://preline.co", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms preline latest stable version 5.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/preline","source_tier":"tier2_registry_advisory","version_scope":"5.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Preline UI version was not verified in this revision; check official Preline UI releases."
   - "Exact Preline Pro pricing and Fair Use licence limits were not verified in this revision."

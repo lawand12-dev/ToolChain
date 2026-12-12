@@ -39,11 +39,11 @@ software_status:
   note: "BSD-3-Clause upstream; the control server is yours to operate while clients remain Tailscale's open-source clients."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.29.8"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms juanfont/headscale latest stable version 0.29.8 (accessed 2026-12-12)."
+    source_url: https://github.com/juanfont/headscale/releases/tag/v0.29.8
+    source_tier: tier2_registry_advisory
+    version_scope: "0.29.8"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Headscale release number is not pinned here; check juanfont/headscale releases before pinning server images."
 spec:

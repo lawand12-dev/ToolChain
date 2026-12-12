@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "4.1.5-release"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Doris GitHub repository publishes Doris under the Apache License 2.0.", source_url: "https://github.com/apache/doris", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Doris documentation covers frontend and backend nodes, partitioning, streaming loads, and SQL querying.", source_url: "https://doris.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms apache/doris latest stable version 4.1.5-release (accessed 2026-12-12).","source_url":"https://github.com/apache/doris/releases/tag/4.1.5-release","source_tier":"tier2_registry_advisory","version_scope":"4.1.5-release","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed Doris offerings and cloud pricing were not verified in this record."

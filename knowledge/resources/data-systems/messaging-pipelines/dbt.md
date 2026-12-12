@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.0.15"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "dbt Core GitHub repository publishes dbt Core under the Apache License 2.0.", source_url: "https://github.com/dbt-labs/dbt-core", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official dbt documentation describes models, refs, tests, documentation, and adapters for warehouse transformations.", source_url: "https://docs.getdbt.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms dbt-labs/dbt-core latest stable version 2.0.15 (accessed 2026-12-12).","source_url":"https://github.com/dbt-labs/dbt-core/releases/tag/v2.0.15","source_tier":"tier2_registry_advisory","version_scope":"2.0.15","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "dbt Cloud pricing and edition feature boundaries were not verified in this record."

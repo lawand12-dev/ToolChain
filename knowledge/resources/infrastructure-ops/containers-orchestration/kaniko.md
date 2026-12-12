@@ -39,11 +39,11 @@ software_status:
   note: "Kaniko has no standalone website; the GitHub README is its primary documentation. The executor image runs as root inside its own container."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.24.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms GoogleContainerTools/kaniko latest stable version 1.24.0 (accessed 2026-12-12)."
+    source_url: https://github.com/GoogleContainerTools/kaniko/releases/tag/v1.24.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.24.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Kaniko executor release/digest is not pinned in this entry; pin gcr.io/kaniko-project/executor by digest in production."
 spec:

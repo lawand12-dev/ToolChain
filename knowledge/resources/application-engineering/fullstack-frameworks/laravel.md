@@ -33,11 +33,11 @@ software_status:
   note: "Laravel ships major releases annually with bug-fix and security support windows per release policy."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "13.46.0"
 fit:
   use_when:
     - {statement: "You are building a PHP web application that needs routing, Eloquent ORM, Blade views, auth scaffolding, queues, and scheduled tasks together.", evidence_ids: ["ev-002"]}
@@ -69,7 +69,13 @@ evidence:
     source_url: "https://laravel.com/docs"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest Laravel major and patch were not verified in this revision; check the official Laravel releases page."]
+  - id: ev-003
+    claim: "GitHub latest release confirms laravel/framework latest stable version 13.46.0 (accessed 2026-12-12)."
+    source_url: https://github.com/laravel/framework/releases/tag/v13.46.0
+    source_tier: tier2_registry_advisory
+    version_scope: "13.46.0"
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   domain: "fullstack_web"
   primary_languages: ["PHP"]

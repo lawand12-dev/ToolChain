@@ -34,11 +34,11 @@ software_status:
   note: "Actively developed Rust CLI (in the neofetch family) scoped to a single Git repository's informational summary."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.3.0"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official o2sh/onefetch repository publishes onefetch under the MIT licence as a command-line Git information tool.", source_url: "https://github.com/o2sh/onefetch", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The onefetch README documents installation, flags, and the Git repository statistics it reports.", source_url: "https://github.com/o2sh/onefetch#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms o2sh/onefetch latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://github.com/o2sh/onefetch/releases/tag/3.3.0","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Language detection covers 100+ languages; confirm classification for unusual or generated-code-heavy trees."

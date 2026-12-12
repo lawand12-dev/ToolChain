@@ -29,11 +29,11 @@ software_status:
   note: "Core Terraform rules plus installable provider rulesets (AWS/Azure/GCP/community) declared in .tflint.hcl and fetched with tflint --init."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.66.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "TFLint is released on GitHub under the Mozilla Public License 2.0 (LICENSE file in the official repository).", source_url: "https://github.com/terraform-linters/tflint", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official TFLint documentation describes rulesets/plugins, .tflint.hcl configuration, and CLI/CI usage.", source_url: "https://terraform-linters.github.io/tflint/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms terraform-linters/tflint latest stable version 0.66.0 (accessed 2026-12-12).","source_url":"https://github.com/terraform-linters/tflint/releases/tag/v0.66.0","source_tier":"tier2_registry_advisory","version_scope":"0.66.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable TFLint version was not pinned in this entry; check GitHub releases before pinning."
   - "Plugin rulesets are versioned separately from TFLint core; verify plugin compatibility for the pinned pair."

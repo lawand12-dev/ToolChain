@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://pptr.dev"
 external_ids:
+  context7_id: "/puppeteer/puppeteer"
   purl: "pkg:npm/puppeteer"
   github_repo: "puppeteer/puppeteer"
   npm_package: "puppeteer"

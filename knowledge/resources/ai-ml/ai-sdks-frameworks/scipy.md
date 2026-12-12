@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://scipy.org"
 external_ids:
+  context7_id: "/scipy/scipy"
   github_repo: "scipy/scipy"
   pypi_package: "scipy"
   purl: "pkg:pypi/scipy"
@@ -41,11 +42,11 @@ software_status:
   note: "The scientific-functions layer above NumPy for statistics, optimisation, and signal processing in Python services."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.18.1"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +71,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The scipy/scipy repository is BSD-3-Clause licensed and describes SciPy as fundamental algorithms for scientific computing in Python.", "source_url": "https://github.com/scipy/scipy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "SciPy documentation covers stats, optimize, signal, sparse, interpolate, and integrate submodules.", "source_url": "https://docs.scipy.org/doc/scipy/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms scipy latest stable version 1.18.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/scipy/json","source_tier":"tier2_registry_advisory","version_scope":"1.18.1","observed_at":"2026-12-12"}
 unknowns:
   - "Submodule APIs and solver defaults shift between majors; pin SciPy with NumPy and your Python version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

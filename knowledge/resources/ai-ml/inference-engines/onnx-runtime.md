@@ -41,11 +41,11 @@ software_status:
   note: "Execution-provider model (CPU, CUDA, TensorRT, CoreML, DirectML, WebGPU) selects hardware acceleration at runtime."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.32.0"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "ONNX Runtime is Microsoft's MIT-licensed cross-platform ML inferencing and training accelerator on GitHub.", "source_url": "https://github.com/microsoft/onnxruntime", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official ONNX Runtime docs cover inference sessions, execution providers, quantization, and deployment targets.", "source_url": "https://onnxruntime.ai/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms onnxruntime latest stable version 1.32.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/onnxruntime/json","source_tier":"tier2_registry_advisory","version_scope":"1.32.0","observed_at":"2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; pin the onnxruntime/onnxruntime-gpu build matched to your CUDA stack.", "Per-operator coverage and numeric parity vary by model export path and execution provider."]
 spec:
   package_ecosystem: "PyPI"

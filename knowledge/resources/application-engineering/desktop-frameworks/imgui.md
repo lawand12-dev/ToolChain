@@ -29,11 +29,11 @@ software_status:
   note: "Dear ImGui is a library you vendor into your app; the host application provides windowing, graphics, and input backends."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.93.1"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The ocornut/imgui repository distributes Dear ImGui under the MIT License.", source_url: "https://github.com/ocornut/imgui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Dear ImGui repository describes Dear ImGui as a bloat-free immediate-mode GUI library for C++ tooling and applications.", source_url: "https://github.com/ocornut/imgui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms ocornut/imgui latest stable version 1.93.1 (accessed 2026-12-12).","source_url":"https://github.com/ocornut/imgui/releases/tag/v1.93.1","source_tier":"tier2_registry_advisory","version_scope":"1.93.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Dear ImGui version was not pinned in this revision; check official releases."
   - "Exact backend pairing for your renderer was not pinned; check the example backend you use."

@@ -41,11 +41,11 @@ software_status:
   note: "Pipeline-as-code layer (@step/@pipeline + stacks for orchestrators, artifact stores, experiment trackers) over your existing infra."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.99.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The zenml-io/zenml repository is Apache-2.0 licensed and presents ZenML for building portable, reproducible ML pipelines.", "source_url": "https://github.com/zenml-io/zenml", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ZenML documentation covers @step/@pipeline workflows, stacks, orchestrators, artifact stores, and experiment trackers.", "source_url": "https://docs.zenml.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms zenml latest stable version 0.99.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/zenml/json","source_tier":"tier2_registry_advisory","version_scope":"0.99.0","observed_at":"2026-12-12"}
 unknowns:
   - "Stack components, orchestrator integrations, and step/pipeline APIs evolve across majors; pin zenml with your stack configuration and test portability."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

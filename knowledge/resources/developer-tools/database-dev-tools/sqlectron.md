@@ -35,11 +35,11 @@ software_status:
   note: "Electron-based multi-engine SQL GUI from the Sqlectron project, pairing the sqlectron-core connectors with a desktop interface."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.39.0"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official sqlectron/sqlectron-gui repository describes Sqlectron GUI as an Electron SQL client published under MIT licence terms.", source_url: "https://github.com/sqlectron/sqlectron-gui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Sqlectron site documents a cross-platform SQL client for multiple database engines.", source_url: "https://sqlectron.github.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms sqlectron/sqlectron-gui latest stable version 1.39.0 (accessed 2026-12-12).","source_url":"https://github.com/sqlectron/sqlectron-gui/releases/tag/v1.39.0","source_tier":"tier2_registry_advisory","version_scope":"1.39.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Connector support varies by database engine version; test your target engine and auth method before standardising."

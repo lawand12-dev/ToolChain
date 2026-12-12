@@ -34,11 +34,11 @@ software_status:
   note: "Redis's official GUI/CLI companion for Redis Open Source and Enterprise deployments; actively developed by Redis."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.10.2"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Redis's official Insight page presents RedisInsight as a free GUI and CLI tool to debug and visualise Redis across setups.", source_url: "https://redis.io/insight/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Redis documentation for RedisInsight covers connecting to Redis deployments, browsing data, and using the workbench and slow log.", source_url: "https://redis.io/docs/latest/insight/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms redis/RedisInsight latest stable version 3.10.2 (accessed 2026-12-12).","source_url":"https://github.com/redis/RedisInsight/releases/tag/3.10.2","source_tier":"tier2_registry_advisory","version_scope":"3.10.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check redis.io/insight before citing one."
   - "No single SPDX identifier is recorded here; RedisInsight licence terms are set by Redis and should be checked before redistribution."

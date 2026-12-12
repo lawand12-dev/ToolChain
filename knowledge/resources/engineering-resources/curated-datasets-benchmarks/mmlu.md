@@ -19,7 +19,7 @@ links:
   official_site: null
   repository: "https://github.com/hendrycks/test"
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -33,7 +33,7 @@ software_status:
   note: "57-task multiple-choice benchmark across academic subjects; accuracy is the headline metric, with known contamination and prompt-format caveats."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official hendrycks/test repository contains the MMLU dataset (57 tasks) and supporting evaluation materials.", source_url: "https://github.com/hendrycks/test", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The MMLU paper and project materials describe the 57-task multiple-choice benchmark across STEM, humanities, and social sciences.", source_url: "https://people.eecs.berkeley.edu/~hendrycks/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms hendrycks/test license MIT (accessed 2026-12-12).","source_url":"https://github.com/hendrycks/test/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "A single licence expression covering questions, answer keys, and code was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing data."
   - "The repository hosts several benchmarks besides MMLU; pin the exact dataset revision your scores cite."

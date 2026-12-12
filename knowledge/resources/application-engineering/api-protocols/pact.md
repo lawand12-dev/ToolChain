@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "17.1.4"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Pact JS is distributed under the MIT License in the pact-foundation/pact-js repository.", source_url: "https://github.com/pact-foundation/pact-js", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Pact documentation describes consumer-driven contract testing with pacts between consumers and providers, verification, and broker workflows.", source_url: "https://docs.pact.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @pact-foundation/pact latest stable version 17.1.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@pact-foundation%2fpact","source_tier":"tier2_registry_advisory","version_scope":"17.1.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Pact JS releases."
   - "Language-specific Pact implementations carry separate licences and release lines not pinned here."

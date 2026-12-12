@@ -29,11 +29,11 @@ software_status:
   note: "Plugin-based fingerprinting (server/framework/CMS/analytics signals) with aggression levels and JSON/log output for inventories."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.6.4"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "WhatWeb is published on GitHub as an open-source web fingerprinter; no SPDX licence is pinned for it here.", "source_url": "https://github.com/urbanadventurer/WhatWeb", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official WhatWeb documentation/repository describes plugins, aggression levels, and usage.", "source_url": "https://github.com/urbanadventurer/WhatWeb", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms urbanadventurer/WhatWeb latest stable version 0.6.4 and license GPL-2.0 (accessed 2026-12-12).","source_url":"https://github.com/urbanadventurer/WhatWeb/releases/tag/v0.6.4","source_tier":"tier2_registry_advisory","version_scope":"0.6.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable WhatWeb version was not pinned in this entry; check GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

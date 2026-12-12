@@ -13,7 +13,7 @@ maintainer: {name: "Pusher", type: "company", url: "https://pusher.com"}
 external_ids: {github_repo: "pusher/pusher-js"}
 links: {official_site: "https://pusher.com", documentation: "https://pusher.com/docs/channels/", repository: "https://github.com/pusher/pusher-js", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Pusher describes its hosted Channels realtime service on the official Pusher site under proprietary SaaS terms; no single SPDX licence expression applies to the hosted service.", source_url: "https://pusher.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Pusher Channels documentation covers channels, presence, events, client libraries, server SDKs, and channel authentication.", source_url: "https://pusher.com/docs/channels/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms pusher/pusher-js license MIT (accessed 2026-12-12).","source_url":"https://github.com/pusher/pusher-js/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact current plan tiers, connection/message limits, and prices were not verified in this revision; check the official Pusher pricing page."
   - "The pusher-js client library licence does not describe the hosted Channels service licence."

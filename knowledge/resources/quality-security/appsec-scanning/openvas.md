@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: "https://github.com/greenbone/openvas-scanner/security/advisories"
 license:
-  spdx: null
+  spdx: "GPL-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "GVM stack: openvas-scanner + manager + web interface (GSA); scans run against Network Vulnerability Tests (NVT) feeds, self-hosted by the operator."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "23.53.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms greenbone/openvas-scanner latest stable version 23.53.1 and license GPL-2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/greenbone/openvas-scanner/releases/tag/v23.53.1
+    source_tier: tier2_registry_advisory
+    version_scope: "23.53.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable OpenVAS/GVM component versions were not pinned in this entry; check Greenbone releases before pinning."
   - "Licence terms vary across GVM components/feeds and were not pinned here; verify per component."

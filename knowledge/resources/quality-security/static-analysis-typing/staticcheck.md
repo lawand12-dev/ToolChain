@@ -29,11 +29,11 @@ software_status:
   note: "U1000 unused-code, S/ST/QF style and simplification, SA bug checks with quickfixes; configurable per package via staticcheck.conf."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.2.2"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "staticcheck (go-tools) is released on GitHub under the MIT license.", "source_url": "https://github.com/dominikh/go-tools", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official staticcheck documentation describes its checks, configuration (staticcheck.conf), and quickfixes.", "source_url": "https://staticcheck.io/docs/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms dominikh/go-tools latest stable version 2026.2.2 (accessed 2026-12-12).","source_url":"https://github.com/dominikh/go-tools/releases/tag/2026.2.2","source_tier":"tier2_registry_advisory","version_scope":"2026.2.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable staticcheck version was not pinned in this entry; check staticcheck.io/GitHub releases before pinning."
   - "Check categories and defaults change per release; verify the pinned version's checks against your Go version."

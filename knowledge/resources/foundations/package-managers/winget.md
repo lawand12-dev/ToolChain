@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Ships with Windows 10 version 1809 and later via the App Installer; Microsoft Store can be a source."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "1.30.320", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You provision Windows desktops by idempotent CLI installs from the winget community repository or a private source."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The microsoft/winget-cli repository LICENSE states the Windows Package Manager client is distributed under the MIT License.", "source_url": "https://github.com/microsoft/winget-cli", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Microsoft Learn states WinGet is supported on Windows 10 version 1809 and later and registered through the Microsoft Store/App Installer on first sign-in.", "source_url": "https://learn.microsoft.com/en-us/windows/package-manager/winget/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms microsoft/winget-cli latest stable version 1.30.320 (accessed 2026-12-12).","source_url":"https://github.com/microsoft/winget-cli/releases/tag/v1.30.320","source_tier":"tier2_registry_advisory","version_scope":"1.30.320","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable winget client minor was not recorded; check the winget-cli releases before scripting output."
   - "Private repository and offline-source policies for your organisation were not recorded."

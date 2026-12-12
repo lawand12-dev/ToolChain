@@ -29,11 +29,11 @@ software_status:
   note: "Upstream v1 line is in maintenance mode; prefer stdlib slog or Zap for new projects unless Logrus formatters/hooks are already in use."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.10.2"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Logrus GitHub repository publishes the Go structured logger under the MIT License.", source_url: "https://github.com/sirupsen/logrus/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Logrus repository describes a structured logger for Go with levels, JSON/text formatters, fields, and hooks.", source_url: "https://github.com/sirupsen/logrus", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms sirupsen/logrus latest stable version 1.10.2 (accessed 2026-12-12).","source_url":"https://github.com/sirupsen/logrus/releases/tag/v1.10.2","source_tier":"tier2_registry_advisory","version_scope":"1.10.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Logrus v1 patch version was not pinned in this revision; check the sirupsen/logrus releases before upgrading."
   - "Exact current upstream maintenance/security-fix policy should be confirmed in the repository before adopting Logrus for a new service."

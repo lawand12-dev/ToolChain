@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,11 +38,11 @@ software_status:
   note: "VS Code AI coding agent extension; exact latest extension version and license identifier were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.54.0"
   lts: null
   tracked_majors: []
 fit:
@@ -93,8 +93,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "GitHub latest release confirms RooCodeInc/Roo-Code latest stable version 3.54.0 and license Apache-2.0 (accessed 2026-12-12)."
+  source_url: https://github.com/RooCodeInc/Roo-Code/releases/tag/v3.54.0
+  source_tier: tier2_registry_advisory
+  version_scope: "3.54.0"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check the official extension listing or repository releases.
 - License SPDX identifier was not pinned here, so license.spdx is null rather than guessed.
 spec:
   host_product_id: tech:vscode

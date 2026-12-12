@@ -41,11 +41,11 @@ software_status:
   note: "ML/LLM model-testing framework (scans and LLM evaluation suites); pin the major version, APIs changed across majors."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The Giskard-AI/giskard repository is Apache-2.0 licensed and presents Giskard for ML/LLM testing.", "source_url": "https://github.com/Giskard-AI/giskard", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Giskard documentation covers scanning ML models and evaluating LLM systems with tests.", "source_url": "https://docs.giskard.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms giskard latest stable version 3.0.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/giskard/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Scan/evaluate APIs differ across major versions; pin the exact major and follow its docs rather than mixing versions."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

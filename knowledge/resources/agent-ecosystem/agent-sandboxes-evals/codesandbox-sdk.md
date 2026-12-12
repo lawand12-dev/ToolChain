@@ -29,7 +29,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "MIT"
   status: unknown
   evidence_ids:
   - ev-001
@@ -47,7 +47,7 @@ software_status:
   note: Cloud sandbox SDK/service from CodeSandbox; exact service licensing/pricing not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -111,6 +111,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "npm registry confirms @codesandbox/sdk license MIT (accessed 2026-12-12)."
+  source_url: https://registry.npmjs.org/@codesandbox%2fsdk
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact CodeSandbox SDK pricing, sandbox limits, and regions were not pinned here.
 - Service/SDK license terms for the hosted offering were not verified from a LICENSE file; recorded as unknown.

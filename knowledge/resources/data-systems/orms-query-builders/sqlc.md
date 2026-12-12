@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.31.1"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "sqlc GitHub repository publishes the SQL code generator under the MIT License.", source_url: "https://github.com/sqlc-dev/sqlc", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official sqlc documentation describes generating type-safe code from SQL queries and schemas.", source_url: "https://docs.sqlc.dev", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms sqlc-dev/sqlc latest stable version 1.31.1 (accessed 2026-12-12).","source_url":"https://github.com/sqlc-dev/sqlc/releases/tag/v1.31.1","source_tier":"tier2_registry_advisory","version_scope":"1.31.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact generated-code behavior for each sqlc version and dialect was not verified in this record."

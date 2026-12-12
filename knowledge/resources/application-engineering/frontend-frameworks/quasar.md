@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.36.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Quasar is distributed under the MIT License in the quasarframework/quasar repository on GitHub.", source_url: "https://github.com/quasarframework/quasar/blob/dev/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Quasar documentation covers the Vue framework, CLI modes (SPA, PWA, mobile, desktop), components, and plugins.", source_url: "https://quasar.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms quasar latest stable version 2.36.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/quasar","source_tier":"tier2_registry_advisory","version_scope":"2.36.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Quasar releases."
 spec:

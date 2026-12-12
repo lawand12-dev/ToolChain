@@ -39,11 +39,11 @@ software_status:
   note: "AI2's open-recipe training/eval toolkit (Tulu lineage) for SFT and preference optimization at research scale."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The allenai/open-instruct repository is Apache-2.0 licensed and presents AI2's open instruction-tuning toolkit.", "source_url": "https://github.com/allenai/open-instruct", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The open-instruct README documents its SFT/preference training and evaluation workflows.", "source_url": "https://github.com/allenai/open-instruct#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms allenai/open-instruct latest stable version 0.3.0 (accessed 2026-12-12).","source_url":"https://github.com/allenai/open-instruct/releases/tag/v0.3.0","source_tier":"tier2_registry_advisory","version_scope":"0.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Recipe entrypoints, dataset mixes, and dependency pins change across releases; follow the pinned release's configs exactly."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

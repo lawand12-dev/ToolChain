@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.4.12"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Livewire is distributed under the MIT License in the livewire/livewire repository on GitHub.", source_url: "https://github.com/livewire/livewire", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Livewire documentation covers installation, components, wire:model bindings, actions, lifecycle hooks, and testing.", source_url: "https://livewire.laravel.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms livewire/livewire latest stable version 4.4.12 (accessed 2026-12-12).","source_url":"https://github.com/livewire/livewire/releases/tag/v4.4.12","source_tier":"tier2_registry_advisory","version_scope":"4.4.12","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Livewire major and patch were not verified in this revision; check the official Livewire releases."
   - "Alpine.js integration specifics and version compatibility were not pinned in this revision."

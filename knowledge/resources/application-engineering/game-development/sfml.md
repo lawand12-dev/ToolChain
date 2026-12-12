@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.1.0"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "SFML is distributed under the zlib/libpng licence in the SFML/SFML repository, recorded here with SPDX identifier Zlib.", source_url: "https://github.com/SFML/SFML/blob/master/license.txt", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official SFML documentation covers system, window, graphics, audio, and network modules and tutorials for windows and rendering.", source_url: "https://www.sfml-dev.org/documentation.php", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms SFML/SFML latest stable version 3.1.0 (accessed 2026-12-12).","source_url":"https://github.com/SFML/SFML/releases/tag/3.1.0","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official SFML releases."
   - "SFML 2 to 3 migration specifics were not pinned in this revision."

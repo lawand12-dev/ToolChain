@@ -29,11 +29,11 @@ software_status:
   note: "grpc-gateway v2 tracks stable gRPC and Protobuf releases; pin the plugin and generated code together."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.34.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The grpc-ecosystem/grpc-gateway repository distributes grpc-gateway under the BSD-3-Clause License.", source_url: "https://github.com/grpc-ecosystem/grpc-gateway", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official grpc-gateway documentation covers protoc generation, HTTP annotations, and the Go gateway runtime.", source_url: "https://grpc-ecosystem.github.io/grpc-gateway/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms grpc-ecosystem/grpc-gateway latest stable version 2.34.0 (accessed 2026-12-12).","source_url":"https://github.com/grpc-ecosystem/grpc-gateway/releases/tag/v2.34.0","source_tier":"tier2_registry_advisory","version_scope":"2.34.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable grpc-gateway version was not verified in this revision; check official grpc-gateway releases."
   - "Exact latest stable grpc-gateway version was not verified in this revision; check the GitHub releases."

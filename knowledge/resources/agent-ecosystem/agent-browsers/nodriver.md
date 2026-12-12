@@ -39,11 +39,11 @@ software_status:
   note: "Upstream maintenance-mode project: repository was not archived at verification, but its maintained zendriver fork builds on it, so check release cadence before long-term reliance."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.50.99"
   lts: null
   tracked_majors: []
 fit:
@@ -87,8 +87,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "PyPI registry confirms nodriver latest stable version 0.50.99 (accessed 2026-12-12)."
+  source_url: https://pypi.org/pypi/nodriver/json
+  source_tier: tier2_registry_advisory
+  version_scope: "0.50.99"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check PyPI or repository releases.
 - Upstream release cadence and any future maintenance plans were not pinned beyond the repository state at verification.
 spec:
   package_ecosystem: pypi

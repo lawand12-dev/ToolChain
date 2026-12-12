@@ -10,7 +10,7 @@ primary_category: "foundations"
 subcategory: "compilers-toolchains"
 tags: ["open-source", "rust", "typed", "systems-programming", "cross-platform", "performance"]
 maintainer: {"name": "Serde Contributors", "type": "community", "url": "https://serde.rs"}
-external_ids: {"github_repo": "serde-rs/serde", "crates_crate": "serde"}
+external_ids: {context7_id: "/serde-rs/serde", "github_repo": "serde-rs/serde", "crates_crate": "serde"}
 links:
   official_site: "https://serde.rs/"
   documentation: "https://serde.rs/derive.html"

@@ -13,6 +13,7 @@ maintainer:
   type: community
   url: "https://sequelize.org"
 external_ids:
+  context7_id: "/sequelize/sequelize"
   github_repo: sequelize/sequelize
   npm_package: sequelize
 links:
@@ -36,11 +37,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "6.37.8"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Sequelize GitHub repository publishes the ORM under the MIT License.", source_url: "https://github.com/sequelize/sequelize", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Sequelize documentation describes models, associations, transactions, and migrations for Node.js.", source_url: "https://sequelize.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms sequelize latest stable version 6.37.8 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/sequelize","source_tier":"tier2_registry_advisory","version_scope":"6.37.8","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Sequelize v7 release status and breaking changes were not verified in this record."

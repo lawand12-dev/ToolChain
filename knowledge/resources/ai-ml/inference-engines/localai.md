@@ -39,11 +39,11 @@ software_status:
   note: "Drop-in local OpenAI-compatible server with pluggable backends (llama.cpp-class and others); pin image and model revisions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The mudler/LocalAI repository is MIT licensed and presents LocalAI as a local OpenAI-compatible AI server.", "source_url": "https://github.com/mudler/LocalAI", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LocalAI documentation covers running its local API server and loading models backends support.", "source_url": "https://localai.io/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms mudler/LocalAI latest stable version 5.2.0 (accessed 2026-12-12).","source_url":"https://github.com/mudler/LocalAI/releases/tag/v5.2.0","source_tier":"tier2_registry_advisory","version_scope":"5.2.0","observed_at":"2026-12-12"}
 unknowns:
   - "Backend support (chat, embeddings, speech, vision) varies by release and model; pin the image and model revisions together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

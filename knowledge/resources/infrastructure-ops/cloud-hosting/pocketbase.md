@@ -39,11 +39,11 @@ software_status:
   note: "MIT-licensed upstream single-binary release; check the official repository/releases for the current release line before pinning."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.40.6"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms pocketbase/pocketbase latest stable version 0.40.6 (accessed 2026-12-12)."
+    source_url: https://github.com/pocketbase/pocketbase/releases/tag/v0.40.6
+    source_tier: tier2_registry_advisory
+    version_scope: "0.40.6"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable PocketBase release number is not pinned here; check pocketbase/pocketbase releases before pinning a binary in production."
 spec:

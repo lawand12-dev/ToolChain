@@ -33,11 +33,11 @@ software_status:
   note: "Socket.IO v4 is the current documented major line."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.8.4"
 fit:
   use_when:
     - {statement: "You need realtime bidirectional events in the browser (chat, live updates, collaboration) from a Node.js server.", evidence_ids: ["ev-002"]}
@@ -67,6 +67,12 @@ evidence:
     source_url: "https://socket.io/docs/v4/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "npm registry confirms socket.io latest stable version 4.8.4 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/socket.io
+    source_tier: tier2_registry_advisory
+    version_scope: "4.8.4"
+    observed_at: '2026-12-12'
 unknowns: ["Exact latest Socket.IO patch was not verified in this revision; check the official Socket.IO releases."]
 spec:
   package_ecosystem: "npm"

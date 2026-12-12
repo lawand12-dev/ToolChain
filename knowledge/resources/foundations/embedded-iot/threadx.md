@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "ThreadX was formerly Azure RTOS and is now maintained as an Eclipse project."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.5.2.202603b_rel", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build deeply embedded products and want a proven small-footprint RTOS with NetX and USB middleware."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The eclipse-threadx/threadx repository LICENSE states ThreadX is distributed under the MIT license.", "source_url": "https://github.com/eclipse-threadx/threadx/blob/master/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Eclipse ThreadX documentation describes ThreadX as a real-time operating system for deeply embedded applications.", "source_url": "https://eclipse.dev/threadx/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms eclipse-threadx/threadx latest stable version 6.5.2.202603b_rel (accessed 2026-12-12).","source_url":"https://github.com/eclipse-threadx/threadx/releases/tag/v6.5.2.202603b_rel","source_tier":"tier2_registry_advisory","version_scope":"6.5.2.202603b_rel","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest ThreadX release minor was not recorded; check eclipse.dev/threadx before pinning a version."
   - "Licensing was recorded for the kernel repository; individual middleware components should be checked separately."

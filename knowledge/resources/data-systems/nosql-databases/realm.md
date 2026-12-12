@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "14.14.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Realm Core GitHub repository publishes the Realm Core database under the Apache License 2.0.", source_url: https://github.com/realm/realm-core, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Realm documentation, now under MongoDB, covers local Realm databases, object schemas, migrations, and Atlas Device Sync.", source_url: https://www.mongodb.com/docs/realm/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms realm/realm-core latest stable version 14.14.0 (accessed 2026-12-12).","source_url":"https://github.com/realm/realm-core/releases/tag/v14.14.0","source_tier":"tier2_registry_advisory","version_scope":"14.14.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "MongoDB stewardship terms for Realm: which SDKs and Atlas Device Sync features remain supported was not verified in this record."

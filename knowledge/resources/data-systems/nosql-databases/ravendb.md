@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "7.2.11"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "RavenDB official site presents RavenDB as a distributed NoSQL document database with ACID transactions.", source_url: https://ravendb.net/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official RavenDB documentation covers clusters, documents, indexes, RQL, replication, and licensing editions.", source_url: https://docs.ravendb.net/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms ravendb/ravendb latest stable version 7.2.11 (accessed 2026-12-12).","source_url":"https://github.com/ravendb/ravendb/releases/tag/7.2.11","source_tier":"tier2_registry_advisory","version_scope":"7.2.11","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "RavenDB license-key edition boundaries, per-component license terms, and pricing were not verified in this record."

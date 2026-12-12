@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "8.804.15"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Vespa engine repository on GitHub publishes the Vespa search engine under the Apache License 2.0.", source_url: "https://github.com/vespa-engine/vespa", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Vespa documentation describes YQL queries, document types, ranking, and vector search.", source_url: "https://docs.vespa.ai", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms vespa-engine/vespa latest stable version 8.804.15 (accessed 2026-12-12).","source_url":"https://github.com/vespa-engine/vespa/releases/tag/v8.804.15","source_tier":"tier2_registry_advisory","version_scope":"8.804.15","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Vespa Cloud pricing and enterprise support terms were not verified in this record."

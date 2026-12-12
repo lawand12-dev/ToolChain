@@ -29,11 +29,11 @@ software_status:
   note: "Buf CLI is Apache-2.0 open source; the hosted Buf Schema Registry is a separate paid service."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.76.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The bufbuild/buf repository distributes the Buf CLI under the Apache-2.0 License.", source_url: "https://github.com/bufbuild/buf", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Buf documentation covers buf.yaml modules, lint rules, breaking-change checks, and code generation.", source_url: "https://buf.build/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms bufbuild/buf latest stable version 1.76.0 (accessed 2026-12-12).","source_url":"https://github.com/bufbuild/buf/releases/tag/v1.76.0","source_tier":"tier2_registry_advisory","version_scope":"1.76.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Buf version was not verified in this revision; check official Buf releases."
   - "Exact Buf Schema Registry pricing and plan limits were not verified in this revision; check buf.build pricing."

@@ -29,11 +29,11 @@ software_status:
   note: "Blitz.js is in maintenance mode; evaluate actively developed full-stack React frameworks for new projects."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.0.2"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Blitz.js is distributed under the MIT License in the blitz-js/blitz repository on GitHub.", source_url: "https://github.com/blitz-js/blitz/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Blitz.js documentation describes full-stack React pages, routing, authentication, and the data layer.", source_url: "https://blitzjs.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms blitz latest stable version 3.0.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/blitz","source_tier":"tier2_registry_advisory","version_scope":"3.0.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Blitz.js releases."
   - "The maintenance support horizon and migration path from Blitz.js were not pinned in this revision."

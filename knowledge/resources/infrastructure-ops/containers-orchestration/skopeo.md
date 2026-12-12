@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream in the containers project; official_site is null because the GitHub repository is the primary source (no duplicate-label link)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.25.2"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms containers/skopeo latest stable version 1.25.2 (accessed 2026-12-12)."
+    source_url: https://github.com/containers/skopeo/releases/tag/v1.25.2
+    source_tier: tier2_registry_advisory
+    version_scope: "1.25.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Skopeo release number is not pinned here; check containers/skopeo releases before pinning in CI/release pipelines."
 spec:

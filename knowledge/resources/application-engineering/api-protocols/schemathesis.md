@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.35.3"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Schemathesis is licensed under the MIT License in the schemathesis/schemathesis repository on GitHub.", source_url: "https://github.com/schemathesis/schemathesis", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Schemathesis documentation describes generating property-based tests from OpenAPI and GraphQL schemas, validating responses, and chaining operations into workflows via CLI, pytest, and CI.", source_url: "https://schemathesis.readthedocs.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms schemathesis latest stable version 4.35.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/schemathesis/json","source_tier":"tier2_registry_advisory","version_scope":"4.35.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable schemathesis patch version was not verified in this revision; check official Schemathesis releases."
   - "Exact supported OpenAPI minor versions and gRPC scope in the current release were not pinned beyond official documentation."

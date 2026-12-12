@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 Argoproj project; controller versions roll independently of the Kubernetes/app versions it deploys."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.11.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms argoproj/argo-rollouts latest stable version 1.11.0 (accessed 2026-12-12)."
+    source_url: https://github.com/argoproj/argo-rollouts/releases/tag/v1.11.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.11.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Argo Rollouts release number is not pinned here; check argoproj/argo-rollouts releases before pinning controller images."
 spec:

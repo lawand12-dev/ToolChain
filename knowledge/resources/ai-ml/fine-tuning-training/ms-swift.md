@@ -41,11 +41,11 @@ software_status:
   note: "CLI-first training framework spanning LLM and multimodal fine-tuning, inference, and deployment helpers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.6.2"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "MS-SWIFT repository is Apache-2.0 licensed and describes a ModelScope fine-tuning framework for LLMs and multimodal models.", "source_url": "https://github.com/modelscope/ms-swift", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MS-SWIFT releases page lists versioned framework releases covering training and deployment workflows.", "source_url": "https://github.com/modelscope/ms-swift/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms ms-swift latest stable version 4.6.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ms-swift/json","source_tier":"tier2_registry_advisory","version_scope":"4.6.2","observed_at":"2026-12-12"}
 unknowns:
   - "CLI flags, supported model lists, and dataset formats change rapidly between releases and were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

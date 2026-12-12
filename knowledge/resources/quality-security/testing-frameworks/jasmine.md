@@ -39,11 +39,11 @@ software_status:
   note: "Framework-agnostic core (jasmine-core) with separate Node (jasmine) and browser boot/standalone runners."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms jasmine/jasmine latest stable version 7.0.1 (accessed 2026-12-12)."
+    source_url: https://github.com/jasmine/jasmine/releases/tag/v7.0.1
+    source_tier: tier2_registry_advisory
+    version_scope: "7.0.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Jasmine version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "jasmine-core, jasmine (Node), and jasmine-browser-runner versions move independently; pin the matching trio."

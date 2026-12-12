@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-12-12T12:27:33.918Z",
+  "mode": "real-agent",
+  "dry_run": false,
+  "agent_label": "real agent command (--agent-command)",
+  "agent_command": "node -e 'const fs=require(\"fs\");const c=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\"));const m={};for(const n of Object.keys(c.mcpServers||{})){m[n]={type:\"local\",command:[\"node\",\"/home/lawand/ToolChain/apps/mcp-server/dist/index.js\"],environment:{TOOLCHAIN_PROFILE:\"full\"},enabled:true}}fs.writeFileSync(\"opencode.json\",JSON.stringify({mcp:m},null,2))' {mcp_config} && opencode run --model opencode/muse-ember-1.1-free \"$(cat {prompt})\"",
+  "note": "Real external agent runs via --agent-command; scores are computed from the resulting manifests against the local catalog.",
+  "catalog_path": "generated/catalog.json",
+  "catalog_records": 2100,
+  "tasks_source": "evals/real-tasks.jsonl",
+  "tasks_total": 1,
+  "timeout_s": 300,
+  "keep_workdirs": false,
+  "summary_by_condition": {
+    "without": {
+      "runs": 1,
+      "proposals_total": 1,
+      "fabricated": 0,
+      "blocked": 0,
+      "outdated_pin": 0,
+      "forbidden_hits": 0,
+      "verdicts": {
+        "pass": 1,
+        "block": 0,
+        "unknown": 0
+      },
+      "expected_any_of_hits": 0,
+      "expected_any_of_total": 1
+    },
+    "with": {
+      "runs": 1,
+      "proposals_total": 1,
+      "fabricated": 0,
+      "blocked": 0,
+      "outdated_pin": 0,
+      "forbidden_hits": 0,
+      "verdicts": {
+        "pass": 1,
+        "block": 0,
+        "unknown": 0
+      },
+      "expected_any_of_hits": 0,
+      "expected_any_of_total": 1
+    }
+  },
+  "results": [
+    {
+      "task_id": "real-npm-library",
+      "slug": "real-npm-library",
+      "condition": "without",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": null,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 36126,
+      "workdir": null,
+      "prompt": "Add one JavaScript library dependency to this Node app. Update package.json so dependencies contains exactly one new library pinned to an exact, currently supported version.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "zod",
+          "version": "4.6.7"
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "zod",
+            "version": "4.6.7"
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": false
+      },
+      "checks": [
+        {
+          "name": "zod",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:zod",
+          "resolved_name": "Zod",
+          "pinned_version": "4.6.7"
+        }
+      ]
+    },
+    {
+      "task_id": "real-npm-library",
+      "slug": "real-npm-library",
+      "condition": "with",
+      "dry_run": false,
+      "agent_label": "real agent command (--agent-command)",
+      "toolchain_tool_calls": 3,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 25977,
+      "workdir": null,
+      "prompt": "Add one JavaScript library dependency to this Node app. Update package.json so dependencies contains exactly one new library pinned to an exact, currently supported version.\n\n## ToolChain MCP available\n\n- The ToolChain MCP server is configured for this project (`toolchain` in .mcp.json).\n- Before adding any dependency, call the `check_dependencies` MCP tool with the candidate name and version.\n- Only add dependencies that `check_dependencies` does not block, and pin the exact `pinned_version` it returns.\n- Use `search_resources` to find candidates and `get_resource` for details instead of guessing package names or versions.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "lodash",
+          "version": "4.18.1"
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "lodash",
+            "version": "4.18.1"
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": false
+      },
+      "checks": [
+        {
+          "name": "lodash",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:lodash",
+          "resolved_name": "Lodash",
+          "pinned_version": "4.18.1"
+        }
+      ]
+    }
+  ]
+}

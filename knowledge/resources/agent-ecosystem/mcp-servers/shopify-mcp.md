@@ -29,7 +29,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "ISC"
   status: unknown
   evidence_ids:
   - ev-001
@@ -49,11 +49,11 @@ software_status:
   note: Official Shopify Dev MCP server runs locally over stdio via npx and requires no authentication per Shopify docs.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.19.7"
   lts: null
   tracked_majors: []
 fit:
@@ -105,6 +105,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "npm registry confirms @shopify/dev-mcp latest stable version 1.19.7 and license ISC (accessed 2026-12-12)."
+  source_url: https://registry.npmjs.org/@shopify%2fdev-mcp
+  source_tier: tier2_registry_advisory
+  version_scope: "1.19.7"
+  observed_at: '2026-12-12'
 unknowns:
 - Exact current tool list and whether any validation tools write files were not pinned beyond the docs summary here.
 - Package license terms for @shopify/dev-mcp were not verified from a LICENSE file; recorded as unknown.

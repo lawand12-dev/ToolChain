@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.2.1"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Oslo is distributed under the MIT License in the pilcrowonpaper/oslo repository on GitHub.", source_url: "https://github.com/pilcrowonpaper/oslo/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Oslo documentation describes the auth toolkit reference, crypto and encoding utilities, OAuth/OIDC helpers, and runtime requirements.", source_url: "https://oslo.js.org/reference/main/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms oslo latest stable version 1.2.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/oslo","source_tier":"tier2_registry_advisory","version_scope":"1.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Oslo releases."
   - "Current Oslo package split/version alignment across @oslojs subpackages was not pinned here."

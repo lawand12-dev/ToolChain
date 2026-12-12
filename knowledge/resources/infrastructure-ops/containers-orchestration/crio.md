@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream commonly shipped with Fedora/RHCOS-style Kubernetes node OSes; releases track Kubernetes minor versions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.37.5"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms cri-o/cri-o latest stable version 1.37.5 (accessed 2026-12-12)."
+    source_url: https://github.com/cri-o/cri-o/releases/tag/v1.37.5
+    source_tier: tier2_registry_advisory
+    version_scope: "1.37.5"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable CRI-O release and supported Kubernetes/distribution matrix are not pinned here; check cri-o/cri-o releases and official docs matching your node OS before upgrading."
 spec:

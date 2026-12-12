@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: "https://hibernate.org"
 external_ids:
+  context7_id: "/hibernate/hibernate-orm"
   github_repo: hibernate/hibernate-orm
 links:
   official_site: "https://hibernate.org/"
@@ -36,11 +37,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "8.0.0.CR3"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Hibernate ORM GitHub repository publishes Hibernate under the GNU Lesser General Public License 2.1.", source_url: "https://github.com/hibernate/hibernate-orm", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Hibernate documentation covers mappings, sessions, HQL queries, caching, and transactions.", source_url: "https://hibernate.org/orm/documentation/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms hibernate/hibernate-orm latest stable version 8.0.0.CR3 (accessed 2026-12-12).","source_url":"https://github.com/hibernate/hibernate-orm/releases/tag/8.0.0.CR3","source_tier":"tier2_registry_advisory","version_scope":"8.0.0.CR3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Hibernate version support windows for specific Jakarta Persistence releases were not verified in this record."

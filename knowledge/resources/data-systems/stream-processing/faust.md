@@ -36,11 +36,11 @@ software_status:
   note: "faust-streaming is the community continuation of the original Faust project; verify release activity before adopting for new systems."
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.15.5"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "faust-streaming GitHub repository publishes Faust under the Apache License 2.0 as the community continuation.", source_url: "https://github.com/faust-streaming/faust", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Faust documentation describes streaming applications, actors, tables, windows, and Kafka integration.", source_url: "https://github.com/faust-streaming/faust", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms faust-streaming/faust latest stable version 0.15.5 (accessed 2026-12-12).","source_url":"https://github.com/faust-streaming/faust/releases/tag/v0.15.5","source_tier":"tier2_registry_advisory","version_scope":"0.15.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "faust-streaming release cadence and supported Python and Kafka versions were not verified in this record."

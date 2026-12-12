@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.16.0-rc1"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "TypeDB GitHub repository publishes TypeDB under the Apache License 2.0.", source_url: https://github.com/typedb/typedb, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official TypeDB documentation covers TypeQL schemas, entities and relations, inference, and clustering.", source_url: https://typedb.com/docs, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms typedb/typedb latest stable version 3.16.0-rc1 (accessed 2026-12-12).","source_url":"https://github.com/typedb/typedb/releases/tag/3.16.0-rc1","source_tier":"tier2_registry_advisory","version_scope":"3.16.0-rc1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TypeDB Cloud pricing, cluster limits, and TypeQL compatibility across major versions were not verified in this record."

@@ -35,11 +35,11 @@ software_status:
   note: "Turns an OpenAPI document into a validating mock server or a contract-checking proxy for upstream APIs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.16.0"
   tracked_majors: []
 fit:
   use_when:
@@ -61,6 +61,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official stoplightio/prism repository publishes Prism under the MIT licence.", source_url: "https://github.com/stoplightio/prism", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Prism README documents mock and proxy modes driven by OpenAPI documents, validation, and examples.", source_url: "https://github.com/stoplightio/prism/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms stoplightio/prism latest stable version 5.16.0 (accessed 2026-12-12).","source_url":"https://github.com/stoplightio/prism/releases/tag/v5.16.0","source_tier":"tier2_registry_advisory","version_scope":"5.16.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

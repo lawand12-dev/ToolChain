@@ -202,6 +202,16 @@ describe("mcp tools v2", () => {
     expect(full.items[0]?.matched_fields?.length ?? 0).toBeGreaterThan(0);
   });
 
+  it("search_resources surfaces match confidence in cards and meta", () => {
+    const out = searchResources(source, { query: "alpha", limit: 5 });
+    expect(out.items[0]?.match).toBe("exact");
+    const meta = out.meta as { match_summary?: { exact: number }; weak_only?: boolean };
+    expect(meta.match_summary?.exact).toBe(1);
+    expect(meta.weak_only).toBe(false);
+    const noQuery = searchResources(source, { limit: 5 });
+    expect(noQuery.items[0]?.match).toBeUndefined();
+  });
+
   it("search_resources reports empty results and a hint for no matches", () => {
     const out = searchResources(source, { query: "zzznomatch", limit: 5 });
     expect(out.items).toEqual([]);

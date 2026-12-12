@@ -42,11 +42,11 @@ software_status:
   note: "PyTorch-based YOLO family with one-line train/predict/export flows and automatic weight downloads."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.4.235"
   lts: null
   tracked_majors: []
 fit:
@@ -71,6 +71,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The ultralytics/ultralytics repository is AGPL-3.0 licensed and describes YOLO models for detection, segmentation, and pose estimation.", "source_url": "https://github.com/ultralytics/ultralytics", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Ultralytics documentation covers training, prediction, validation, and export workflows for YOLO models.", "source_url": "https://docs.ultralytics.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms ultralytics latest stable version 8.4.235 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ultralytics/json","source_tier":"tier2_registry_advisory","version_scope":"8.4.235","observed_at":"2026-12-12"}
 unknowns:
   - "Model names, task heads, and export formats rotate across YOLO releases; pin the package and weights file together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

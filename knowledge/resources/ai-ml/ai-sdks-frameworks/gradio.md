@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://gradio.app"
 external_ids:
+  context7_id: "/gradio-app/gradio"
   github_repo: "gradio-app/gradio"
   pypi_package: "gradio"
   purl: "pkg:pypi/gradio"
@@ -41,11 +42,11 @@ software_status:
   note: "The standard Python ML-demo UI layer, also usable as a lightweight model API surface (Blocks/Interface)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.33.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The gradio-app/gradio repository is Apache-2.0 licensed and presents Gradio for building ML web UIs.", "source_url": "https://github.com/gradio-app/gradio", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Gradio documentation covers building Interfaces with inputs, outputs, and launch options.", "source_url": "https://www.gradio.app/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms gradio latest stable version 6.33.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gradio/json","source_tier":"tier2_registry_advisory","version_scope":"6.33.0","observed_at":"2026-12-12"}
 unknowns:
   - "Component APIs (Interface vs Blocks) evolve across majors; pin gradio and rebuild demos against the pinned docs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

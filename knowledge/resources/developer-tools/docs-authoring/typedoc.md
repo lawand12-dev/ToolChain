@@ -35,11 +35,11 @@ software_status:
   note: "Reference generator for TypeScript libraries; output is static HTML (or Markdown via plugins) for docs sites."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.28.20"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official TypeStrong/typedoc repository publishes TypeDoc under the Apache-2.0 licence.", source_url: "https://github.com/TypeStrong/typedoc", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official TypeDoc documentation covers entry points, options, themes, comment conventions, and plugin usage.", source_url: "https://typedoc.org/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms TypeStrong/typedoc latest stable version 0.28.20 (accessed 2026-12-12).","source_url":"https://github.com/TypeStrong/typedoc/releases/tag/v0.28.20","source_tier":"tier2_registry_advisory","version_scope":"0.28.20","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

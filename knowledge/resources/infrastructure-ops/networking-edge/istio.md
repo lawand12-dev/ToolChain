@@ -39,11 +39,11 @@ software_status:
   note: "Istio deploys Envoy sidecar proxies per workload (ambient mode changes this model); the mesh requires a Kubernetes cluster."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.32.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms istio/istio latest stable version 1.32.1 (accessed 2026-12-12)."
+    source_url: https://github.com/istio/istio/releases/tag/1.32.1
+    source_tier: tier2_registry_advisory
+    version_scope: "1.32.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Istio release number is not pinned in this entry; check istio/istio releases and upgrade-path docs before pinning."
 spec:

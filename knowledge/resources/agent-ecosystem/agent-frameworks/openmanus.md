@@ -38,11 +38,11 @@ software_status:
   note: "Open-source autonomous-agent project from FoundationAgents; exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -86,8 +86,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "GitHub latest release confirms FoundationAgents/OpenManus latest stable version 0.3.0 (accessed 2026-12-12)."
+  source_url: https://github.com/FoundationAgents/OpenManus/releases/tag/v0.3.0
+  source_tier: tier2_registry_advisory
+  version_scope: "0.3.0"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Additional plan, pricing, and limit details were not pinned here.
 spec:
   domain: autonomous_agent_framework

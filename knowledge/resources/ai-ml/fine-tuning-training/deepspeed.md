@@ -41,11 +41,11 @@ software_status:
   note: "ZeRO stages partition optimizer/gradient/parameter state across GPUs to train models larger than single-device memory."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.20.3"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "DeepSpeed is Microsoft's MIT-licensed deep-learning optimisation library for distributed training and inference.", "source_url": "https://github.com/deepspeedai/DeepSpeed/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official DeepSpeed documentation covers ZeRO, pipeline parallelism, and installation for distributed training.", "source_url": "https://www.deepspeed.ai/getting-started/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms deepspeed latest stable version 0.20.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deepspeed/json","source_tier":"tier2_registry_advisory","version_scope":"0.20.3","observed_at":"2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; pin the DeepSpeed build matched to your PyTorch/CUDA versions.", "Optimal ZeRO stage and offload settings are workload/hardware specific and must be benchmarked."]
 spec:
   package_ecosystem: "PyPI"

@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.cypress.io"
 external_ids:
+  context7_id: "/cypress-io/cypress"
   purl: "pkg:npm/cypress"
   github_repo: "cypress-io/cypress"
   npm_package: "cypress"

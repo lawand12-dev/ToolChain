@@ -39,11 +39,11 @@ software_status:
   note: "Long-lived Ruby spec framework; rspec-core, rspec-expectations, rspec-mocks ship as coordinated gems."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.14.8"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms rspec/rspec-core latest stable version 2.14.8 (accessed 2026-12-12)."
+    source_url: https://github.com/rspec/rspec-core/releases/tag/v2.14.8
+    source_tier: tier2_registry_advisory
+    version_scope: "2.14.8"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable RSpec gem versions were not pinned in this entry; check official releases before pinning in CI."
   - "Whether the meta-gem version you pin matches rspec-core, rspec-mocks, and rspec-expectations versions needs per-release checks."

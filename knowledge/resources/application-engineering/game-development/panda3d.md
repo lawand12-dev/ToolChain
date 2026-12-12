@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.10.16"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Panda3D is distributed under the BSD-3-Clause license in the panda3d/panda3d repository on GitHub.", source_url: "https://github.com/panda3d/panda3d/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Panda3D documentation covers installation, the ShowBase application, scene graph, collision, lighting, and deployment.", source_url: "https://docs.panda3d.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms panda3d latest stable version 1.10.16 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/panda3d/json","source_tier":"tier2_registry_advisory","version_scope":"1.10.16","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Panda3D releases."
   - "Current Panda3D platform packaging specifics were not pinned here."

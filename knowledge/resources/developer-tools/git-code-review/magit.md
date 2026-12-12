@@ -34,11 +34,11 @@ software_status:
   note: "Flagship Emacs package, actively maintained; requires Emacs 25+ era runtime and Git, typically installed via MELPA."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.7.2"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official magit/magit repository publishes Magit under the GNU General Public License version 3 or later terms.", source_url: "https://github.com/magit/magit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Magit manual at magit.vc documents status buffers, staging, branching, log browsing, and transient command menus.", source_url: "https://magit.vc/manual/magit.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms magit/magit latest stable version 4.7.2 (accessed 2026-12-12).","source_url":"https://github.com/magit/magit/releases/tag/v4.7.2","source_tier":"tier2_registry_advisory","version_scope":"4.7.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check magit.vc or GitHub releases before citing one."
   - "Magit depends on the user's Emacs version and package set (transient, dash, with-editor); pin the full package set for reproducible setups."

@@ -41,11 +41,11 @@ software_status:
   note: "Reference generation library for MusicGen/AudioGen/EnCodec checkpoints; pin model and library revisions together."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The facebookresearch/audiocraft repository is MIT licensed and presents AudioCraft for audio generation.", "source_url": "https://github.com/facebookresearch/audiocraft", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The AudioCraft README documents generating audio with MusicGen/AudioGen models from text prompts.", "source_url": "https://github.com/facebookresearch/audiocraft#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms audiocraft latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/audiocraft/json","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Checkpoint sizes, licences, and generation APIs vary by model (MusicGen/AudioGen/EnCodec); pin audiocraft with the checkpoint."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

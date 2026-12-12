@@ -41,11 +41,11 @@ software_status:
   note: "Model interchange format + checker/converter tooling (onnx Python package); runtimes such as ONNX Runtime execute graphs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.23.2"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The microsoft/onnx repository is MIT licensed and presents ONNX as an open format for ML models.", "source_url": "https://github.com/microsoft/onnx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ONNX documentation introduces the format, graph IR, and Python tooling for working with models.", "source_url": "https://onnx.ai/onnx/intro/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms onnx latest stable version 1.23.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/onnx/json","source_tier":"tier2_registry_advisory","version_scope":"1.23.2","observed_at":"2026-12-12"}
 unknowns:
   - "Opset versions and operator coverage vary by exporter/runtime pair; pin onnx, exporter, runtime, and opset together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

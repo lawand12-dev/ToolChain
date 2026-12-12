@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: "https://pola.rs"
 external_ids:
+  context7_id: "/pola-rs/polars"
   github_repo: pola-rs/polars
 links:
   official_site: "https://pola.rs/"

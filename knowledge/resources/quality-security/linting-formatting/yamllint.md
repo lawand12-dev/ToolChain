@@ -38,11 +38,11 @@ software_status:
   note: "Presets (`default`, `relaxed`) plus `.yamllint.yaml` rules for indentation, truthiness, line length, and documents."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.38.0"
   lts: null
   tracked_majors: []
 fit:
@@ -82,6 +82,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms adrienverge/yamllint latest stable version 1.38.0 (accessed 2026-12-12)."
+    source_url: https://github.com/adrienverge/yamllint/releases/tag/v1.38.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.38.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable yamllint version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Exact only/or-later GPL suffix for your yamllint version should be confirmed in its LICENSE file if licence precision matters."

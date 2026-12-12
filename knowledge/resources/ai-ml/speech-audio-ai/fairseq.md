@@ -41,11 +41,11 @@ software_status:
   note: "fairseq is in maintenance; new sequence-modelling projects should evaluate current Meta/Hugging Face stacks first."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.12.2"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The facebookresearch/fairseq repository is MIT licensed and presents fairseq as a sequence-modelling toolkit for translation, language modelling, and speech.", "source_url": "https://github.com/facebookresearch/fairseq", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "fairseq documentation covers tasks, model architectures, training commands, and generation with pretrained checkpoints.", "source_url": "https://fairseq.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms fairseq latest stable version 0.12.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fairseq/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.2","observed_at":"2026-12-12"}
 unknowns:
   - "Supported torch/CUDA/Python combinations are frozen to older stacks; upstream guidance for successor libraries is not pinned in this record."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

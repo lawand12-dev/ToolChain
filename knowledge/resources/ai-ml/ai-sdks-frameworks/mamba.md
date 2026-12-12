@@ -41,11 +41,11 @@ software_status:
   note: "Reference Mamba/Mamba-2 selective SSM blocks (mamba-ssm package) for PyTorch research and hybrid architectures."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.3.2.post1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The state-spaces/mamba repository is Apache-2.0 licensed and presents the Mamba selective SSM implementation.", "source_url": "https://github.com/state-spaces/mamba", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Mamba README documents installing mamba-ssm and using its blocks in PyTorch models.", "source_url": "https://github.com/state-spaces/mamba#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms mamba-ssm latest stable version 2.3.2.post1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mamba-ssm/json","source_tier":"tier2_registry_advisory","version_scope":"2.3.2.post1","observed_at":"2026-12-12"}
 unknowns:
   - "CUDA/PyTorch pairing and Mamba vs Mamba-2 block support vary by release; pin mamba-ssm with the training stack."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

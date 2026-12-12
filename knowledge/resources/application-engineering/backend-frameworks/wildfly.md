@@ -29,11 +29,11 @@ software_status:
   note: "WildFly releases follow numbered lines tied to Jakarta EE and JDK baselines; exact latest stable is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "42.0.1.Final"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The wildfly/wildfly repository LICENSE.txt on main contains the Apache License, Version 2.0 text.", source_url: "https://github.com/wildfly/wildfly/blob/main/LICENSE.txt", source_tier: tier1_official_primary, version_scope: "main", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WildFly documentation covers server configuration, subsystems, deployment, and administration for the adopted WildFly release.", source_url: "https://docs.wildfly.org/", source_tier: tier1_official_primary, version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms wildfly/wildfly latest stable version 42.0.1.Final (accessed 2026-12-12).","source_url":"https://github.com/wildfly/wildfly/releases/tag/42.0.1.Final","source_tier":"tier2_registry_advisory","version_scope":"42.0.1.Final","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable WildFly release and its Jakarta EE/JDK baseline are not pinned here; check the adopted release's official documentation."
   - "Component and distribution licence files can differ from the main repository text; verify the licence files shipped in the adopted distribution before redistributing it."

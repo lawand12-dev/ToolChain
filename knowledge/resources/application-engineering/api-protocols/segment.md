@@ -15,7 +15,7 @@ maintainer: {name: "Twilio Segment", type: "company", url: "https://segment.com"
 external_ids: {github_repo: "segmentio/analytics-node", npm_package: "@segment/analytics-node"}
 links: {official_site: "https://segment.com", documentation: "https://segment.com/docs", repository: "https://github.com/segmentio/analytics-node", changelog: null, pricing: "https://segment.com/pricing/", security_advisories: null}
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -49,6 +49,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Twilio Segment official documentation describes Sources collecting identify/track/page/screen calls and routing them to connected destinations.", source_url: "https://segment.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Segment official site describes its customer data platform for unifying event data and forwarding it to warehouses and downstream tools.", source_url: "https://segment.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @segment/analytics-node license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@segment%2fanalytics-node","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "MTU/event billing definitions, free-tier allowances, and destination add-on costs change with pricing; check the official pricing page."
   - "Warehouse-native deployment requirements per plan were not pinned in this revision."

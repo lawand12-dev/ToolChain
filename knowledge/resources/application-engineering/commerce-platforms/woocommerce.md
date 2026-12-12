@@ -29,11 +29,11 @@ software_status:
   note: "WooCommerce releases track WordPress and PHP support windows; pin WordPress, WooCommerce, theme, and extension versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "11.3.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "WooCommerce is distributed under the GNU General Public License v3.0 only in the woocommerce/woocommerce repository on GitHub.", source_url: "https://github.com/woocommerce/woocommerce", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WooCommerce developer documentation covers the plugin architecture, hooks, REST API, blocks, extensions, and store customisation on WordPress.", source_url: "https://developer.woocommerce.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms woocommerce/woocommerce latest stable version 11.3.2 (accessed 2026-12-12).","source_url":"https://github.com/woocommerce/woocommerce/releases/tag/11.3.2","source_tier":"tier2_registry_advisory","version_scope":"11.3.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable WooCommerce patch version was not verified in this revision; check official WooCommerce releases."
   - "Paid extension, theme, and Automattic service pricing were not verified in this revision."

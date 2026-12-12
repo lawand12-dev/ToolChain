@@ -29,11 +29,11 @@ software_status:
   note: "The engine and hosted editor follow separate terms and release trains; confirm editor plan terms for commercial publishing."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.24.4"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The playcanvas/engine repository distributes the PlayCanvas engine runtime under the MIT License.", source_url: "https://github.com/playcanvas/engine", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PlayCanvas developer documentation covers the engine, editor, entities and components, scripting, and publishing web builds.", source_url: "https://developer.playcanvas.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms playcanvas latest stable version 2.24.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/playcanvas","source_tier":"tier2_registry_advisory","version_scope":"2.24.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable playcanvas engine version was not verified in this revision; check official PlayCanvas releases."
   - "Hosted editor pricing, seats, and publishing terms were not verified in this revision; check playcanvas.com plans."

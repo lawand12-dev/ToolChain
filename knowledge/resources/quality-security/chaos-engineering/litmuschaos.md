@@ -39,11 +39,11 @@ software_status:
   note: "Install via Helm/Kubectl or OperatorHub; experiments are ChaosEngine/ChaosExperiment CRs with probes/verdicts."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.33.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms litmuschaos/litmus latest stable version 3.33.0 (accessed 2026-12-12)."
+    source_url: https://github.com/litmuschaos/litmus/releases/tag/3.33.0
+    source_tier: tier2_registry_advisory
+    version_scope: "3.33.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable LitmusChaos version was not pinned in this entry; check GitHub releases/charts before pinning."
   - "Experiment library compatibility varies by Kubernetes/operator version; verify per cluster."

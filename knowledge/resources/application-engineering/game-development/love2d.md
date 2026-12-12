@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "11.5"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "LÖVE is distributed under the zlib license in the love2d/love repository on GitHub.", source_url: "https://github.com/love2d/love/blob/HEAD/license.txt", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LÖVE wiki documentation describes love.load, love.update, love.draw, graphics, physics, audio, and input APIs.", source_url: "https://love2d.org/wiki/Main_Page", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms love2d/love latest stable version 11.5 (accessed 2026-12-12).","source_url":"https://github.com/love2d/love/releases/tag/11.5","source_tier":"tier2_registry_advisory","version_scope":"11.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official LÖVE releases."
   - "Mobile and web port efforts and their maintenance status were not pinned in this revision."

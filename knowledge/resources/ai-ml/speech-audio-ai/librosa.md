@@ -25,7 +25,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "ISC"
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -41,11 +41,11 @@ software_status:
   note: "The default Python audio-feature toolbox (load/display/spectrogram/MFCC/chroma/beat) feeding most NumPy/PyTorch audio pipelines."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The librosa/librosa repository presents librosa as a Python library for audio and music signal processing built on NumPy and SciPy.", "source_url": "https://github.com/librosa/librosa", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "librosa documentation covers loading/resampling audio, spectrograms, MFCC/chroma features, tempo, and display helpers.", "source_url": "https://librosa.org/doc/main/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms librosa latest stable version 1.0.1 and license ISC (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/librosa/json","source_tier":"tier2_registry_advisory","version_scope":"1.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact SPDX licence is not asserted in this record; verify the LICENSE file shipped with the pinned librosa release before redistribution."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

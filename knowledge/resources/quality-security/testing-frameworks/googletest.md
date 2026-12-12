@@ -39,11 +39,11 @@ software_status:
   note: "Tests are TEST/TEST_F cases run by a gtest-linked executable; gmock matchers/expectations ship in the same repository."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.18.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms google/googletest latest stable version 1.18.0 (accessed 2026-12-12)."
+    source_url: https://github.com/google/googletest/releases/tag/v1.18.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.18.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable GoogleTest release was not pinned in this entry; check GitHub releases before pinning."
   - "CMake/Bazel integration details and C++ standard floors vary by release; verify the pinned release."

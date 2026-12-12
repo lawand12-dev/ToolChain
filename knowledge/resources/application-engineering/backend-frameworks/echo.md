@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "go", "http-framework", "api-first", "performance"]
 maintainer: {name: "LabStack", type: "company", url: "https://echo.labstack.com"}
-external_ids: {github_repo: "labstack/echo"}
+external_ids: {context7_id: "/labstack/echo", github_repo: "labstack/echo"}
 links: {official_site: "https://echo.labstack.com", documentation: "https://echo.labstack.com/docs/quick-start", repository: "https://github.com/labstack/echo", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.5.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Echo is distributed under the MIT License in the labstack/echo repository on GitHub.", source_url: "https://github.com/labstack/echo/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Echo quick-start documentation covers routing, handlers, middleware, and starting a server.", source_url: "https://echo.labstack.com/docs/quick-start", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms labstack/echo latest stable version 5.5.0 (accessed 2026-12-12).","source_url":"https://github.com/labstack/echo/releases/tag/v5.5.0","source_tier":"tier2_registry_advisory","version_scope":"5.5.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Echo releases."
 spec:

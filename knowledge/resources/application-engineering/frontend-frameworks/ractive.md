@@ -29,11 +29,11 @@ software_status:
   note: "Ractive is a mature maintenance-mode library; check current activity before adopting it for new products."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.4.4"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The ractivejs/ractive repository distributes Ractive under the MIT License.", source_url: "https://github.com/ractivejs/ractive", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Ractive site presents Ractive.js for building reusable JavaScript components with templates and data binding.", source_url: "https://ractivejs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms ractive latest stable version 1.4.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ractive","source_tier":"tier2_registry_advisory","version_scope":"1.4.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable ractive version was not pinned in this revision; check official Ractive releases."
   - "Exact current release activity level was not pinned beyond maintenance status here."

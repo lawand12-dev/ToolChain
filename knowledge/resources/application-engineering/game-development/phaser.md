@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source", "javascript", "typescript", "frontend"]
 maintainer: {name: "Phaser Studio", type: "company", url: "https://phaser.io"}
-external_ids: {npm_package: "phaser", purl: "pkg:npm/phaser", github_repo: "phaserjs/phaser"}
+external_ids: {context7_id: "/phaserjs/phaser", npm_package: "phaser", purl: "pkg:npm/phaser", github_repo: "phaserjs/phaser"}
 links: {official_site: "https://phaser.io", documentation: "https://phaser.io/oss/docs", repository: "https://github.com/phaserjs/phaser", changelog: "https://github.com/phaserjs/phaser/releases", pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Phaser is distributed under the MIT License in the phaserjs/phaser repository on GitHub.", source_url: "https://github.com/phaserjs/phaser/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Phaser documentation introduces installation, scenes, game objects, physics, and the Phaser 3 API for HTML5 games.", source_url: "https://phaser.io/oss/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms phaser latest stable version 4.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/phaser","source_tier":"tier2_registry_advisory","version_scope":"4.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Phaser releases."
   - "Phaser 4 availability and API changes per release were not pinned in this revision."

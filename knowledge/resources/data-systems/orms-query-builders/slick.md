@@ -20,7 +20,7 @@ links:
   documentation: "https://scala-slick.org/doc/3.5.0/"
   repository: "https://github.com/slick/slick"
 license:
-  spdx: null
+  spdx: "BSD-2-Clause"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.6.1"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Slick GitHub repository is the primary source for the Slick Scala database access library.", source_url: https://github.com/slick/slick, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Slick documentation covers table definitions, lifted embedding queries, profiles, and transactions.", source_url: https://scala-slick.org/doc/3.5.0/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms slick/slick latest stable version 3.6.1 and license BSD-2-Clause (accessed 2026-12-12).","source_url":"https://github.com/slick/slick/releases/tag/v3.6.1","source_tier":"tier2_registry_advisory","version_scope":"3.6.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Slick licence was not verified in this record; secondary reports conflict, so licences.spdx is intentionally null."

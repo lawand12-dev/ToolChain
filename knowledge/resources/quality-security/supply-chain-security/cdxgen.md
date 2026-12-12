@@ -29,11 +29,11 @@ software_status:
   note: "Multi-ecosystem SBOM generation (source, containers, OS packages, binaries) emitting CycloneDX JSON/XML and SPDX, with OSV/dependency-track integrations per pinned version."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "13.9.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "CDXGen is released on GitHub under the Apache-2.0 license.", source_url: "https://github.com/CycloneDX/cdxgen", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CDXGen documentation describes supported ecosystems, CLI usage, and SBOM output formats.", source_url: "https://cyclonedx.github.io/cdxgen/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms CycloneDX/cdxgen latest stable version 13.9.0 (accessed 2026-12-12).","source_url":"https://github.com/CycloneDX/cdxgen/releases/tag/v13.9.0","source_tier":"tier2_registry_advisory","version_scope":"13.9.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable CDXGen version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Ecosystem parsers and output details change between releases; verify flags/output schema for the pinned version."

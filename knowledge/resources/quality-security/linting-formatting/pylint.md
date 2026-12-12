@@ -39,11 +39,11 @@ software_status:
   note: "Hundreds of checks (errors, conventions, refactoring, design) with `# pylint: disable` suppressions and plugins."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms pylint-dev/pylint latest stable version 4.2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/pylint-dev/pylint/releases/tag/v4.2.0
+    source_tier: tier2_registry_advisory
+    version_scope: "4.2.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Pylint version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "New or reclassified checks between releases can break --fail-under gates; pin versions and review new warnings on upgrade."

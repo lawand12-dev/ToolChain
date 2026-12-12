@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "ui-styling"
 tags: ["open-source", "css", "frontend", "components", "accessibility"]
 maintainer: {name: "YOOtheme", type: "company", url: "https://yootheme.com"}
-external_ids: {npm_package: "uikit", purl: "pkg:npm/uikit", github_repo: "uikit/uikit"}
+external_ids: {context7_id: "/uikit/uikit", npm_package: "uikit", purl: "pkg:npm/uikit", github_repo: "uikit/uikit"}
 links: {official_site: "https://getuikit.com", documentation: "https://getuikit.com/docs/", repository: "https://github.com/uikit/uikit", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.25.33"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "UIkit is distributed under the MIT License in the uikit/uikit repository.", source_url: "https://github.com/uikit/uikit", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official UIkit documentation covers installation, layout, components, JavaScript options, and theming.", source_url: "https://getuikit.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms uikit latest stable version 3.25.33 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/uikit","source_tier":"tier2_registry_advisory","version_scope":"3.25.33","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official UIkit releases."
   - "UIkit major-version migration specifics were not pinned in this revision."

@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.13.5"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bottle is distributed under the MIT License in the bottlepy/bottle repository and on bottlepy.org.", source_url: "https://bottlepy.org", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Bottle documentation covers routing, views and templates, request data, cookies, file uploads, plugins, deployment, and the built-in server.", source_url: "https://bottlepy.org/docs/dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms bottle latest stable version 0.13.5 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/bottle/json","source_tier":"tier2_registry_advisory","version_scope":"0.13.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Bottle releases."
   - "Supported Python versions per Bottle release were not pinned in this revision."

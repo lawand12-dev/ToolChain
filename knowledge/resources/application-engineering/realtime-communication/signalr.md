@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "11.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "SignalR is distributed under the MIT License in the dotnet/SignalR repository on GitHub.", source_url: "https://github.com/dotnet/SignalR/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Microsoft documentation introduces ASP.NET Core SignalR, hubs, transports, authentication, scale-out, and client libraries.", source_url: "https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @microsoft/signalr latest stable version 11.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@microsoft%2fsignalr","source_tier":"tier2_registry_advisory","version_scope":"11.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official ASP.NET Core releases."
   - "SignalR development now lives in the dotnet/aspnetcore repository; current package ownership was not pinned beyond official docs."

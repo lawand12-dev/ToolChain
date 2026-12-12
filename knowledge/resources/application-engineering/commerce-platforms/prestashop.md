@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.2.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "PrestaShop Core is licensed under OSL-3.0 and PrestaShop Modules under AFL-3.0 in the official PrestaShop/PrestaShop license file.", source_url: "https://github.com/PrestaShop/PrestaShop/blob/develop/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PrestaShop developer documentation covers installation, architecture, back office, modules, themes, and the storefront application.", source_url: "https://devdocs.prestashop.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms PrestaShop/PrestaShop latest stable version 9.2.1 (accessed 2026-12-12).","source_url":"https://github.com/PrestaShop/PrestaShop/releases/tag/9.2.1","source_tier":"tier2_registry_advisory","version_scope":"9.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official PrestaShop releases."
   - "PrestaShop hosting, module marketplace pricing, and supported PHP version ranges were not pinned here."

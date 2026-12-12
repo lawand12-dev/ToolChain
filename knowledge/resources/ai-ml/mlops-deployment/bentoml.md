@@ -41,11 +41,11 @@ software_status:
   note: "Model packaging (Bentos) plus serving runtime with adaptive batching and container/Kubernetes deployment targets."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.4.40"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The bentoml/BentoML repository is Apache-2.0 licensed and describes BentoML for packaging and serving ML models.", "source_url": "https://github.com/bentoml/BentoML", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "BentoML documentation covers defining services, building Bentos, and deploying serving workloads.", "source_url": "https://docs.bentoml.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms bentoml latest stable version 1.4.40 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/bentoml/json","source_tier":"tier2_registry_advisory","version_scope":"1.4.40","observed_at":"2026-12-12"}
 unknowns:
   - "Service-definition APIs changed across BentoML majors (legacy Service vs bentoml.service); pin docs to your major."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

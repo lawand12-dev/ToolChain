@@ -38,11 +38,11 @@ software_status:
   note: "Canonical's snap-packaged distribution; snap channel revisions and bundled Kubernetes versions roll on Canonical's release cadence."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.36"
   lts: null
   tracked_majors: []
 fit:
@@ -89,6 +89,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms canonical/microk8s latest stable version 1.36 (accessed 2026-12-12)."
+    source_url: https://github.com/canonical/microk8s/releases/tag/v1.36
+    source_tier: tier2_registry_advisory
+    version_scope: "1.36"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current snap channel/Kubernetes version mapping is not pinned here; check official MicroK8s docs and snap channels before pinning."
 spec:

@@ -14,6 +14,7 @@ maintainer:
   type: company
   url: "https://dotnet.microsoft.com/"
 external_ids:
+  context7_id: "/dotnet/efcore"
   github_repo: dotnet/efcore
 links:
   official_site: "https://learn.microsoft.com/ef/core/"
@@ -36,11 +37,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "10.0.16"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "EF Core GitHub repository publishes Entity Framework Core under the MIT License.", source_url: "https://github.com/dotnet/efcore", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official EF Core documentation covers DbContext models, LINQ queries, providers, and migrations.", source_url: "https://learn.microsoft.com/en-us/ef/core/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms dotnet/efcore latest stable version 10.0.16 (accessed 2026-12-12).","source_url":"https://github.com/dotnet/efcore/releases/tag/v10.0.16","source_tier":"tier2_registry_advisory","version_scope":"10.0.16","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "EF Core provider support matrices per .NET release were not verified in this record."

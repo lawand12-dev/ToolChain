@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.6.2.26112614"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ren'Py is distributed under the GNU Lesser General Public License in the renpy/renpy repository on GitHub.", source_url: "https://github.com/renpy/renpy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ren'Py documentation covers the scripting language, scenes and images, dialogue and menus, screens, saves, and building distributions.", source_url: "https://www.renpy.org/doc/html/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms renpy/renpy latest stable version 8.6.2.26112614 (accessed 2026-12-12).","source_url":"https://github.com/renpy/renpy/releases/tag/8.6.2.26112614","source_tier":"tier2_registry_advisory","version_scope":"8.6.2.26112614","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Ren'Py version was not verified in this revision; check the official Ren'Py releases."
   - "Web export support and limitations per release were not pinned in this revision."

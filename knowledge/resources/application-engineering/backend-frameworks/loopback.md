@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "LoopBack 4 is distributed under the MIT License in the loopbackio/loopback-next repository on GitHub.", source_url: "https://github.com/loopbackio/loopback-next/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LoopBack 4 documentation covers creating applications, models, controllers, datasources, and OpenAPI output.", source_url: "https://loopback.io/doc/en/lb4/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @loopback/core latest stable version 8.0.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@loopback%2fcore","source_tier":"tier2_registry_advisory","version_scope":"8.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official LoopBack releases."
 spec:

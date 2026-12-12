@@ -35,11 +35,11 @@ software_status:
   note: "Lean 4 is the current language line; releases are frequent and tracked on the official GitHub releases page."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: "4.36.0"
   lts: null
   tracked_majors: []
 fit:
@@ -63,6 +63,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official leanprover/lean4 repository describes Lean 4 as a programming language and theorem prover under the Apache-2.0 licence.", source_url: "https://github.com/leanprover/lean4", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Lean site describes Lean as a functional language compiling to native code whose dependent type system states and proves specifications.", source_url: "https://lean-lang.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms leanprover/lean4 latest stable version 4.36.0 (accessed 2026-12-12).","source_url":"https://github.com/leanprover/lean4/releases/tag/v4.36.0","source_tier":"tier2_registry_advisory","version_scope":"4.36.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Lean 4 minor release was not pinned in this record; check the official releases page before pinning a toolchain version."
   - "Library coverage and long-term maintenance vary across the community Lean ecosystem; verify each package you depend on."

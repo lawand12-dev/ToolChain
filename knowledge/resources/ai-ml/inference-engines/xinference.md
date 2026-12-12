@@ -41,11 +41,11 @@ software_status:
   note: "Multi-model serving/management layer over engines such as vLLM, SGLang, llama.cpp, and Transformers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The xinferenceio/xinference repository is Apache-2.0 licensed and presents Xinference for serving multiple models.", "source_url": "https://github.com/xinferenceio/xinference", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Xinference README documents launching the server and managing models with its CLI/API.", "source_url": "https://github.com/xinferenceio/xinference#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms xinference latest stable version 5.0.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/xinference/json","source_tier":"tier2_registry_advisory","version_scope":"5.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Supported models/engines and engine pairings vary by release; pin xinference with each engine build and model revision."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

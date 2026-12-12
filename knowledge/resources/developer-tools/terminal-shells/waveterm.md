@@ -34,11 +34,11 @@ software_status:
   note: "Block-based terminal that embeds previews, editors, and web widgets next to ordinary shells."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.14.5"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official wavetermdev/waveterm repository publishes Wave Terminal under the Apache License 2.0 terms.", source_url: "https://github.com/wavetermdev/waveterm", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wave Terminal documentation covers blocks, widgets, previews, connections, and the wsh helper.", source_url: "https://docs.waveterm.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms wavetermdev/waveterm latest stable version 0.14.5 (accessed 2026-12-12).","source_url":"https://github.com/wavetermdev/waveterm/releases/tag/v0.14.5","source_tier":"tier2_registry_advisory","version_scope":"0.14.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "AI-assistant features may require a configured model provider; confirm data handling for any enabled provider before use."

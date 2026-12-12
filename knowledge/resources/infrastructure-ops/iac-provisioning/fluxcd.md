@@ -39,11 +39,11 @@ software_status:
   note: "Flux is a modular toolkit (source, kustomize, helm, notification, image-reflector/automation controllers) bootstrapped by the flux CLI."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.10.2"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms fluxcd/flux2 latest stable version 2.10.2 (accessed 2026-12-12)."
+    source_url: https://github.com/fluxcd/flux2/releases/tag/v2.10.2
+    source_tier: tier2_registry_advisory
+    version_scope: "2.10.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Flux release number is not pinned in this entry; check fluxcd/flux2 releases before pinning."
 spec:

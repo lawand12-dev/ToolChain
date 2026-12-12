@@ -36,11 +36,11 @@ software_status:
   note: "Machine-readable specification for asynchronous APIs; protocol-agnostic across brokers and transports via bindings."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.1.0"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official asyncapi/spec repository publishes the Apache-2.0 AsyncAPI specification allowing machine-readable definitions of asynchronous APIs.", source_url: "https://github.com/asyncapi/spec", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official AsyncAPI 3.0.0 specification reference describes message-driven APIs in a protocol-agnostic, machine-readable format with bindings.", source_url: "https://www.asyncapi.com/docs/reference/specification/v3.0.0", source_tier: "tier1_official_primary", version_scope: "3.0.0", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms asyncapi/spec latest stable version 3.1.0 (accessed 2026-12-12).","source_url":"https://github.com/asyncapi/spec/releases/tag/v3.1.0","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Latest stable specification version was not pinned for this record; declare the AsyncAPI version your producers, consumers, and parsers implement."
   - "Parser/generator and protocol-binding support varies by tool and version; pin tool versions and validate documents against your declared spec version."

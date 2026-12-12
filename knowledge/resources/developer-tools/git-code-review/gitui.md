@@ -34,11 +34,11 @@ software_status:
   note: "Actively developed Rust TUI for Git focused on performance in large repositories where GUI clients stall."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.28.1"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official gitui-org/gitui repository publishes gitui under the MIT licence as a blazing-fast terminal UI for Git.", source_url: "https://github.com/gitui-org/gitui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The gitui README documents keybindings, installation, and features such as staging, branching, stashing, and submodules.", source_url: "https://github.com/gitui-org/gitui#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms gitui-org/gitui latest stable version 0.28.1 (accessed 2026-12-12).","source_url":"https://github.com/gitui-org/gitui/releases/tag/v0.28.1","source_tier":"tier2_registry_advisory","version_scope":"0.28.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Keybindings are customisable via key_bindings.ron; shared team setups should pin both version and binding file."

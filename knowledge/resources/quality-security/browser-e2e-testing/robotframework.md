@@ -39,11 +39,11 @@ software_status:
   note: "Libraries (SeleniumLibrary, Browser, requests) provide keywords; suites are .robot files run with the robot command."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.5.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms robotframework/robotframework latest stable version 7.5.1 (accessed 2026-12-12)."
+    source_url: https://github.com/robotframework/robotframework/releases/tag/v7.5.1
+    source_tier: tier2_registry_advisory
+    version_scope: "7.5.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Robot Framework version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Individual library (SeleniumLibrary/Browser) versions are separate projects; pin them per suite."

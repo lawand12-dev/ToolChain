@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.9.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Base UI is distributed under the MIT License in the mui/base-ui repository on GitHub.", source_url: "https://github.com/mui/base-ui/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Base UI documentation covers quick-start installation, primitives, styling hooks, accessibility, and component guides.", source_url: "https://base-ui.com/react/overview/quick-start", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @base-ui/react latest stable version 1.9.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@base-ui%2freact","source_tier":"tier2_registry_advisory","version_scope":"1.9.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Base UI releases."
   - "Base UI migration specifics from MUI Base and Radix-style APIs were not pinned here."

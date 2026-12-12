@@ -41,11 +41,11 @@ software_status:
   note: "Reusable CV plumbing (Detections, trackers, annotators, metrics, dataset conversion) around detector outputs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.33.2"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The roboflow/supervision repository is MIT licensed and presents Supervision computer-vision utilities.", "source_url": "https://github.com/roboflow/supervision", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Supervision README documents Detections, trackers, annotators, and dataset workflows.", "source_url": "https://github.com/roboflow/supervision#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms supervision latest stable version 0.33.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/supervision/json","source_tier":"tier2_registry_advisory","version_scope":"0.33.2","observed_at":"2026-12-12"}
 unknowns:
   - "API surface (Detections/trackers/annotators) evolves across releases; pin supervision with detector framework versions."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

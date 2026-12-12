@@ -33,11 +33,11 @@ software_status:
   note: "Actively developed Rust diff pager; the project describes itself as a syntax-highlighting pager for Git, with an experimental TUI."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.23.0"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dandavison/delta repository publishes delta under the MIT licence as a syntax-highlighting pager for Git.", source_url: "https://github.com/dandavison/delta", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The delta repository README documents installation, Git pager configuration, themes, side-by-side mode, and blame support.", source_url: "https://github.com/dandavison/delta", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms dandavison/delta latest stable version 0.23.0 (accessed 2026-12-12).","source_url":"https://github.com/dandavison/delta/releases/tag/0.23.0","source_tier":"tier2_registry_advisory","version_scope":"0.23.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "delta has no separate documentation site; feature flags and theme names track the versioned README and releases."

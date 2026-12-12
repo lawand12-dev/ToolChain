@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
+license: {spdx: "MIT", status: "unknown", evidence_ids: ["ev-001"]}
 pricing: {model: "unknown", summary: "Licence terms were not recorded for this record; check the project repository before use.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["V", "C"]
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The V website describes V as a compiled programming language for maintaining software with simplicity and safety goals.", "source_url": "https://vlang.io/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The vlang/v repository presents the V compiler, standard library, and VPM package tooling.", "source_url": "https://github.com/vlang/v", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms vlang/v license MIT (accessed 2026-12-12).","source_url":"https://github.com/vlang/v/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: the exact licence terms for V were not verified for this record."
   - "The exact latest stable V release was not recorded; check vlang.io before pinning a toolchain."

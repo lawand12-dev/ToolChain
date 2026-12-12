@@ -32,11 +32,11 @@ software_status:
   note: "Core releases are infrequent while the strategy ecosystem remains the main integration surface; audit individual strategies."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.7.0"
 fit:
   use_when:
     - {statement: "You are building Express/session-based Node.js auth and want pluggable strategies for local passwords, OAuth providers, SAML, or JWT.", evidence_ids: ["ev-002"]}
@@ -66,6 +66,12 @@ evidence:
     source_url: "https://www.passportjs.org/docs/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "npm registry confirms passport latest stable version 0.7.0 (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/passport
+    source_tier: tier2_registry_advisory
+    version_scope: "0.7.0"
+    observed_at: '2026-12-12'
 unknowns: ["Exact latest passport patch and per-strategy maintenance status were not verified in this revision; audit each strategy package."]
 spec:
   package_ecosystem: "npm"

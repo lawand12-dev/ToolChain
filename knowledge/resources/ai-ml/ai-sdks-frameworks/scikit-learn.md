@@ -42,11 +42,11 @@ software_status:
   note: "Reference implementation for classical ML in Python; the 1.x line is the current stable series."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.10.0"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "scikit-learn is distributed under the 3-Clause BSD licence per its GitHub repository and COPYING file.", "source_url": "https://github.com/scikit-learn/scikit-learn/blob/main/COPYING", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official scikit-learn documentation covers supervised/unsupervised learning, pipelines, and model selection utilities.", "source_url": "https://scikit-learn.org/stable/modules/index.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms scikit-learn latest stable version 1.10.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/scikit-learn/json","source_tier":"tier2_registry_advisory","version_scope":"1.10.0","observed_at":"2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; pin the scikit-learn wheel matched to your NumPy/SciPy/Python versions.", "Serialized pipelines are pickle-based; cross-version loading is not guaranteed — retrain or version artifacts explicitly."]
 spec:
   package_ecosystem: "PyPI"

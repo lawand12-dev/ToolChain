@@ -34,11 +34,11 @@ software_status:
   note: "Actively developed Rust shell-history database with optional self-hosted or hosted encrypted sync."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "18.28.0"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official atuinsh/atuin repository publishes Atuin under the MIT licence as a shell-history database written in Rust.", source_url: "https://github.com/atuinsh/atuin", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Atuin's official documentation covers installation, shell integration, the local history database, and optional encrypted sync.", source_url: "https://docs.atuin.sh/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms atuinsh/atuin latest stable version 18.28.0 (accessed 2026-12-12).","source_url":"https://github.com/atuinsh/atuin/releases/tag/v18.28.0","source_tier":"tier2_registry_advisory","version_scope":"18.28.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check atuin.sh or GitHub releases before citing one."
   - "Sync server terms (hosted Atuin Sync vs self-hosted) vary; confirm encryption and retention before enabling sync."

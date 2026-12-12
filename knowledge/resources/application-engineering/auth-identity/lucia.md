@@ -29,11 +29,11 @@ software_status:
   note: "Lucia was deprecated in March 2025; the maintainer points to a single-file auth_session replacement built with Oslo utilities."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.2.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The lucia-auth/lucia repository distributes Lucia under MIT terms and records its March 2025 deprecation.", source_url: "https://github.com/lucia-auth/lucia", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Lucia documentation describes a TypeScript auth library abstracting server-side session handling with your database.", source_url: "https://v3.lucia-auth.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms lucia latest stable version 3.2.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lucia","source_tier":"tier2_registry_advisory","version_scope":"3.2.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact migration path from Lucia v3 to the single-file replacement was not pinned per framework here."
   - "Exact final lucia npm version was not pinned in this revision; check the repository."

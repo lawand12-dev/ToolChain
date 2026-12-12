@@ -29,11 +29,11 @@ software_status:
   note: "OAuth2 Proxy is a daemon you run in front of apps; the identity provider itself stays external."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.15.6"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The oauth2-proxy/oauth2-proxy repository distributes OAuth2 Proxy under the MIT License.", source_url: "https://github.com/oauth2-proxy/oauth2-proxy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official OAuth2 Proxy documentation describes protecting web applications with OAuth2/OIDC as a reverse proxy.", source_url: "https://oauth2-proxy.github.io/oauth2-proxy/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms oauth2-proxy/oauth2-proxy latest stable version 7.15.6 (accessed 2026-12-12).","source_url":"https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.15.6","source_tier":"tier2_registry_advisory","version_scope":"7.15.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable OAuth2 Proxy version was not verified in this revision; check official OAuth2 Proxy releases."
   - "Exact latest stable oauth2-proxy version was not verified in this revision; check the GitHub releases."

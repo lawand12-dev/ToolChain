@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "frontend", "routing", "components"]
 maintainer: {name: "Jeremy Ashkenas", type: "individual", url: "https://backbonejs.org"}
-external_ids: {npm_package: "backbone", purl: "pkg:npm/backbone", github_repo: "jashkenas/backbone"}
+external_ids: {context7_id: "/jashkenas/backbone", npm_package: "backbone", purl: "pkg:npm/backbone", github_repo: "jashkenas/backbone"}
 links: {official_site: "https://backbonejs.org", documentation: "https://backbonejs.org/docs/backbone.html", repository: "https://github.com/jashkenas/backbone", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.6.1"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Backbone.js is distributed under the MIT License in the jashkenas/backbone repository on GitHub.", source_url: "https://github.com/jashkenas/backbone/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Backbone.js documentation describes Models, Views, Collections, events, the Router, and REST sync.", source_url: "https://backbonejs.org/docs/backbone.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms backbone latest stable version 1.6.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/backbone","source_tier":"tier2_registry_advisory","version_scope":"1.6.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Backbone.js releases."
   - "Current release cadence and maintainer activity level were not pinned in this revision."

@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "typescript", "frontend", "performance"]
 maintainer: {name: "iamkun and Day.js contributors", type: "community", url: "https://day.js.org"}
-external_ids: {npm_package: "dayjs", purl: "pkg:npm/dayjs", github_repo: "iamkun/dayjs"}
+external_ids: {context7_id: "/iamkun/dayjs", npm_package: "dayjs", purl: "pkg:npm/dayjs", github_repo: "iamkun/dayjs"}
 links: {official_site: "https://day.js.org", documentation: "https://day.js.org/docs/en/installation", repository: "https://github.com/iamkun/dayjs", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.11.23"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Day.js is distributed under the MIT License in the iamkun/dayjs repository on GitHub.", source_url: "https://github.com/iamkun/dayjs/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Day.js documentation describes a fast, lightweight date library with a Moment-compatible API, plugins, and installation guides.", source_url: "https://day.js.org/docs/en/installation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms dayjs latest stable version 1.11.23 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dayjs","source_tier":"tier2_registry_advisory","version_scope":"1.11.23","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Day.js releases."
   - "Individual plugin maturity and version alignment were not pinned in this revision."

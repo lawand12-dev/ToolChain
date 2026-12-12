@@ -35,11 +35,11 @@ software_status:
   note: "Actively developed modal editor; binary is `hx`, configuration is TOML with no plugin system by design."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "25.07.1"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official helix-editor/helix repository publishes Helix under the MPL-2.0 licence, with binaries named `hx`.", source_url: "https://github.com/helix-editor/helix", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Helix documentation covers keybindings, languages.toml, themes, and built-in language server configuration.", source_url: "https://docs.helix-editor.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms helix-editor/helix latest stable version 25.07.1 (accessed 2026-12-12).","source_url":"https://github.com/helix-editor/helix/releases/tag/25.07.1","source_tier":"tier2_registry_advisory","version_scope":"25.07.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

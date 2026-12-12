@@ -39,11 +39,11 @@ software_status:
   note: "Self-hosted Coolify is the product recorded here; managed Coolify Cloud has separate pricing and operations."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.7.10"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms coollabsio/coolify latest stable version 4.7.10 (accessed 2026-12-12)."
+    source_url: https://github.com/coollabsio/coolify/releases/tag/v4.7.10
+    source_tier: tier2_registry_advisory
+    version_scope: "4.7.10"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Coolify release number is not pinned in this entry; check coollabsio/coolify releases before pinning an upgrade."
 spec:

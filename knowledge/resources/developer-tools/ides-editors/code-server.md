@@ -34,11 +34,11 @@ software_status:
   note: "Maintained by Coder as the open-source core of its remote development workspaces; widely self-hosted on cloud VMs and containers."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.150.0"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official coder/code-server repository publishes code-server under the MIT licence as VS Code running on a remote server.", source_url: "https://github.com/coder/code-server", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official code-server documentation documents code-server's official product/documentation surface.", source_url: "https://www.coder.com/docs/code-server/latest", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms coder/code-server latest stable version 4.150.0 (accessed 2026-12-12).","source_url":"https://github.com/coder/code-server/releases/tag/v4.150.0","source_tier":"tier2_registry_advisory","version_scope":"4.150.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check Coder docs or GitHub releases before citing one."
   - "Extension marketplace availability differs from Microsoft builds; check which extensions your code-server build permits."

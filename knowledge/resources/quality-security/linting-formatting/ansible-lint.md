@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: "https://github.com/ansible/ansible-lint/security/advisories"
 license:
-  spdx: null
+  spdx: "GPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "Runs ansible-core parsing plus rules (syntax, naming, handlers, vars, galaxy metadata) with --fix and profile levels; pairs with ansible-core tooling."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.11.1"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms ansible/ansible-lint latest stable version 26.11.1 and license GPL-3.0 (accessed 2026-12-12)."
+    source_url: https://github.com/ansible/ansible-lint/releases/tag/v26.11.1
+    source_tier: tier2_registry_advisory
+    version_scope: "26.11.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable ansible-lint version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

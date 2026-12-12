@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.6.0"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "LVGL is distributed under the MIT License in the lvgl/lvgl repository.", source_url: "https://github.com/lvgl/lvgl", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LVGL documentation covers getting started, widgets, layouts, styles and themes, input devices, displays, and supported platforms and boards.", source_url: "https://docs.lvgl.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms lvgl/lvgl latest stable version 9.6.0 (accessed 2026-12-12).","source_url":"https://github.com/lvgl/lvgl/releases/tag/v9.6.0","source_tier":"tier2_registry_advisory","version_scope":"9.6.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official LVGL releases."
   - "Recommended memory and framebuffer sizes per board were not pinned in this revision."

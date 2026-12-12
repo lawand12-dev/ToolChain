@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "rust", "http-framework", "api-first", "memory-safe", "performance", "typed"]
 maintainer: {name: "Actix Web contributors", type: "community", url: "https://actix.rs"}
-external_ids: {crates_crate: "actix-web", purl: "pkg:cargo/actix-web", github_repo: "actix/actix-web"}
+external_ids: {context7_id: "/actix/actix-web", crates_crate: "actix-web", purl: "pkg:cargo/actix-web", github_repo: "actix/actix-web"}
 links: {official_site: "https://actix.rs", documentation: "https://docs.rs/actix-web", repository: "https://github.com/actix/actix-web", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT OR Apache-2.0"

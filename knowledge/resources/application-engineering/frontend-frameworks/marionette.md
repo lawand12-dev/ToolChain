@@ -29,11 +29,11 @@ software_status:
   note: "Marionette is maintained for existing Backbone applications; new builds should check current upstream activity."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.1.3"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Marionette.js is distributed under the MIT License in the marionettejs/backbone.marionette repository.", source_url: "https://github.com/marionettejs/backbone.marionette/blob/master/license.txt", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Marionette.js documentation describes Application, Regions, LayoutViews, CompositeViews, Behaviors, and view lifecycles on Backbone.", source_url: "https://marionettejs.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms backbone.marionette latest stable version 4.1.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/backbone.marionette","source_tier":"tier2_registry_advisory","version_scope":"4.1.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the installed backbone.marionette package and official releases."
   - "Current upstream release cadence for backbone.marionette was not pinned in this revision."

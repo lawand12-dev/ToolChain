@@ -39,11 +39,11 @@ software_status:
   note: "AST-based checks (Bxxx); Ruff ships compatible `S` rules, but standalone Bandit supports profiles and baselines."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.9.4"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms PyCQA/bandit latest stable version 1.9.4 (accessed 2026-12-12)."
+    source_url: https://github.com/PyCQA/bandit/releases/tag/1.9.4
+    source_tier: tier2_registry_advisory
+    version_scope: "1.9.4"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Bandit version was not pinned in this entry; check PyPI releases before pinning."
   - "Overlap and parity with Ruff's S rules change per release and should be compared for your rule set."

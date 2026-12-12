@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 OpenZiti project; zrok controller/agent releases roll independently of the Linux/macOS/Windows clients."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.0.12"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms openziti/zrok latest stable version 2.0.12 (accessed 2026-12-12)."
+    source_url: https://github.com/openziti/zrok/releases/tag/v2.0.12
+    source_tier: tier2_registry_advisory
+    version_scope: "2.0.12"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable zrok/OpenZiti release numbers and any hosted-plan limits are not pinned here; check openziti/zrok releases and official docs before pinning agents/controllers."
 spec:

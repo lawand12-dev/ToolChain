@@ -39,11 +39,11 @@ software_status:
   note: "Actively maintained fork based on ultrafunkamsterdam/nodriver; repository was not archived at verification."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.20.1"
   lts: null
   tracked_majors: []
 fit:
@@ -87,8 +87,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "PyPI registry confirms zendriver latest stable version 0.20.1 (accessed 2026-12-12)."
+  source_url: https://pypi.org/pypi/zendriver/json
+  source_tier: tier2_registry_advisory
+  version_scope: "0.20.1"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check PyPI or repository releases.
 - Served-page behaviour against specific bot-detection systems was not pinned here.
 spec:
   package_ecosystem: pypi

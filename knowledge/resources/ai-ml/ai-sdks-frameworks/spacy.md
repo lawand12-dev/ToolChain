@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://explosion.ai"
 external_ids:
+  context7_id: "/explosion/spaCy"
   github_repo: "explosion/spaCy"
   pypi_package: "spacy"
   purl: "pkg:pypi/spacy"
@@ -41,11 +42,11 @@ software_status:
   note: "Production NLP pipelines (tok2vec/textcat trainable components); language models are separate downloads."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.8.21"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The explosion/spaCy repository is MIT licensed and presents spaCy for industrial NLP pipelines.", "source_url": "https://github.com/explosion/spaCy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "spaCy usage documentation covers loading pipelines and running linguistic annotation.", "source_url": "https://spacy.io/usage", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms spacy latest stable version 3.8.21 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/spacy/json","source_tier":"tier2_registry_advisory","version_scope":"3.8.21","observed_at":"2026-12-12"}
 unknowns:
   - "Pretrained language-model package names, sizes, and licences are separate from the MIT library; pin each model package."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

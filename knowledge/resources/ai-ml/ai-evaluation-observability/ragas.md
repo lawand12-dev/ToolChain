@@ -41,11 +41,11 @@ software_status:
   note: "Metric library for RAG/agent evaluation, typically scoring datasets with an LLM judge and embeddings."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.4.4"
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Ragas is licensed Apache-2.0 in its GitHub repository as a library for LLM/RAG evaluation metrics.", "source_url": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Ragas documentation covers metrics such as faithfulness, answer relevancy, and context precision/recall for RAG evaluation.", "source_url": "https://vibrantlabsai.github.io/ragas/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms ragas latest stable version 0.4.4 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ragas/json","source_tier":"tier2_registry_advisory","version_scope":"0.4.4","observed_at":"2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; pin the ragas wheel and judge-model settings in your eval harness.", "Metric implementations and judge prompts evolve between releases; re-baseline scores after upgrades."]
 spec:
   package_ecosystem: "PyPI"

@@ -39,11 +39,11 @@ software_status:
   note: "BSD-3-Clause open-source core with self-hosted and NetBird Cloud deployment options; cloud tiers are separate."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.85.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms netbirdio/netbird latest stable version 0.85.0 (accessed 2026-12-12)."
+    source_url: https://github.com/netbirdio/netbird/releases/tag/v0.85.0
+    source_tier: tier2_registry_advisory
+    version_scope: "0.85.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable NetBird release number is not pinned here; check netbirdio/netbird releases before pinning agents/servers."
 spec:

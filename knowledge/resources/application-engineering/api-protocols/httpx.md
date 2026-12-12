@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source", "python", "api-client"]
 maintainer: {name: "Encode OSS", type: "community", url: "https://www.python-httpx.org"}
-external_ids: {pypi_package: "httpx", purl: "pkg:pypi/httpx", github_repo: "encode/httpx"}
+external_ids: {context7_id: "/encode/httpx", pypi_package: "httpx", purl: "pkg:pypi/httpx", github_repo: "encode/httpx"}
 links: {official_site: "https://www.python-httpx.org", documentation: "https://www.python-httpx.org/quickstart/", repository: "https://github.com/encode/httpx", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "BSD-3-Clause"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.29.0"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "HTTPX is distributed under the BSD 3-Clause License in the encode/httpx repository on GitHub.", source_url: "https://github.com/encode/httpx/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official HTTPX documentation describes a fully featured Python HTTP client with sync and async APIs and HTTP/1.1 and HTTP/2 support.", source_url: "https://www.python-httpx.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms httpx latest stable version 0.29.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/httpx/json","source_tier":"tier2_registry_advisory","version_scope":"0.29.0","observed_at":"2026-12-12"}
 unknowns:
   - "Distinct from tech:httpx-toolkit (the ProjectDiscovery Go httpx probing CLI at projectdiscovery/httpx); this record is the Python HTTPX client library (encode/httpx) and must not be conflated with that pentest tool."
   - "Exact latest stable patch version was not verified in this revision; check the official HTTPX releases."

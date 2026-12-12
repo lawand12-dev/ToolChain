@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream; kpt versions independently of the Kubernetes/KRM function versions in your packages."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms GoogleContainerTools/kpt latest stable version 1.0.1 (accessed 2026-12-12)."
+    source_url: https://github.com/GoogleContainerTools/kpt/releases/tag/v1.0.1
+    source_tier: tier2_registry_advisory
+    version_scope: "1.0.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable kpt release and KRM function versions are not pinned here; check GoogleContainerTools/kpt releases and pin function images in packages."
 spec:

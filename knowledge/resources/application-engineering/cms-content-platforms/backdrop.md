@@ -29,11 +29,11 @@ software_status:
   note: "Backdrop continues the Drupal 7 codebase line independently; pin Backdrop core with its PHP version requirements."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.35.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The backdrop/backdrop repository distributes Backdrop CMS under GPL version 2 or later.", source_url: "https://github.com/backdrop/backdrop", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Backdrop documentation covers installation, content types, views, layouts, and configuration management.", source_url: "https://docs.backdropcms.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms backdrop/backdrop latest stable version 1.35.2 (accessed 2026-12-12).","source_url":"https://github.com/backdrop/backdrop/releases/tag/1.35.2","source_tier":"tier2_registry_advisory","version_scope":"1.35.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Backdrop CMS version was not verified in this revision; check official Backdrop CMS releases."
   - "Exact latest stable Backdrop version was not verified in this revision; check the Backdrop releases."

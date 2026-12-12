@@ -40,11 +40,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "15.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -72,6 +72,7 @@ lock_in:
 evidence:
   - {id: "ev-001", claim: "Official MediatR site states MediatR 13.0.0 and later use a dual RPL-1.5/commercial model, while earlier versions remain under their original MIT/Apache terms.", source_url: "https://mediatr.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official MediatR documentation covers installing MediatR via NuGet, registering handlers, and dispatching requests, commands, queries, and notifications.", source_url: "https://docs.mediatr.io/en/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms LuckyPennySoftware/MediatR latest stable version 15.0.0 (accessed 2026-12-12).","source_url":"https://github.com/LuckyPennySoftware/MediatR/releases/tag/v15.0.0","source_tier":"tier2_registry_advisory","version_scope":"15.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable MediatR version was not verified in this revision; versions.latest_stable is intentionally null."
   - "Current licence entitlement and pricing for a given MediatR version/client were not verified in this record; confirm on mediatr.io before upgrading past 12.x."

@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://pinia.vuejs.org"
 external_ids:
+  context7_id: "/vuejs/pinia"
   npm_package: "pinia"
   purl: "pkg:npm/pinia"
   github_repo: "vuejs/pinia"
@@ -41,11 +42,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.1.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +70,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Pinia is distributed under the MIT License in the vuejs/pinia repository on GitHub.", source_url: "https://github.com/vuejs/pinia/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Pinia describes its purpose, installation, and core APIs at the official site.", source_url: "https://pinia.vuejs.org/introduction.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms pinia latest stable version 4.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pinia","source_tier":"tier2_registry_advisory","version_scope":"4.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

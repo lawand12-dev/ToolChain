@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "fullstack-frameworks"
 tags: ["open-source", "fullstack", "http-framework", "orm", "ssr", "routing"]
 maintainer: {name: "Symfony community", type: "community", url: "https://symfony.com"}
-external_ids: {github_repo: "symfony/symfony"}
+external_ids: {context7_id: "/symfony/symfony", github_repo: "symfony/symfony"}
 links: {official_site: "https://symfony.com", documentation: "https://symfony.com/doc/current/setup.html", repository: "https://github.com/symfony/symfony", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.2.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Symfony is distributed under the MIT License in the symfony/symfony repository on GitHub.", source_url: "https://github.com/symfony/symfony/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Symfony setup documentation covers creating projects, routing, controllers, and configuration.", source_url: "https://symfony.com/doc/current/setup.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms symfony/symfony latest stable version 8.2.1 (accessed 2026-12-12).","source_url":"https://github.com/symfony/symfony/releases/tag/v8.2.1","source_tier":"tier2_registry_advisory","version_scope":"8.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Symfony releases."
   - "Exact current LTS version support window was not pinned in this revision."

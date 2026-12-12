@@ -39,11 +39,11 @@ software_status:
   note: "Cloudflare sandbox SDK running on Workers/container infrastructure; exact service pricing and limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.0.3"
   lts: null
   tracked_majors: []
 fit:
@@ -94,8 +94,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "npm registry confirms @cloudflare/sandbox latest stable version 1.0.3 (accessed 2026-12-12)."
+  source_url: https://registry.npmjs.org/@cloudflare%2fsandbox
+  source_tier: tier2_registry_advisory
+  version_scope: "1.0.3"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Additional plan, pricing, and limit details were not pinned here.
 spec:
   package_ecosystem: npm

@@ -31,11 +31,11 @@ software_status:
   note: "Compose Multiplatform versions track Kotlin and AndroidX Compose releases; pin the Compose compiler/plugin versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.13.0"
 fit:
   use_when:
     - {statement: "You are building Android, iOS, and/or desktop UIs in Kotlin and want to share declarative Compose UI code across targets.", evidence_ids: ["ev-002"]}
@@ -64,7 +64,13 @@ evidence:
     source_url: "https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-getting-started.html"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest Compose Multiplatform version was not verified in this revision; check JetBrains release notes and the Kotlin version matrix."]
+  - id: ev-003
+    claim: "GitHub latest release confirms JetBrains/compose-multiplatform latest stable version 1.13.0 (accessed 2026-12-12)."
+    source_url: https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.13.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.13.0"
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   domain: "cross_platform_ui"
   primary_languages: ["Kotlin"]

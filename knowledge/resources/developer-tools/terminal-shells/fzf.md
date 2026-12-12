@@ -35,11 +35,11 @@ software_status:
   note: "The common fuzzy-selection component behind shell Ctrl-R history search, file pickers, and editor integrations."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.75.0"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official junegunn/fzf repository publishes fzf under the MIT licence.", source_url: "https://github.com/junegunn/fzf", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official fzf project page documents fuzzy matching, previews, shell integration, and options.", source_url: "https://junegunn.github.io/fzf/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms junegunn/fzf latest stable version 0.75.0 (accessed 2026-12-12).","source_url":"https://github.com/junegunn/fzf/releases/tag/v0.75.0","source_tier":"tier2_registry_advisory","version_scope":"0.75.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

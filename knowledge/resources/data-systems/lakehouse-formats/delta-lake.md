@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "4.5.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Delta Lake GitHub repository publishes Delta Lake under the Apache License 2.0.", source_url: "https://github.com/delta-io/delta", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Delta Lake documentation covers transactions, schema enforcement, time travel, and table management.", source_url: "https://docs.delta.io/latest/index.html", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms delta-io/delta latest stable version 4.5.0 (accessed 2026-12-12).","source_url":"https://github.com/delta-io/delta/releases/tag/v4.5.0","source_tier":"tier2_registry_advisory","version_scope":"4.5.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Delta protocol feature support per engine and cloud-service differences were not verified in this record."

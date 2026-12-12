@@ -39,11 +39,11 @@ software_status:
   note: "Core (frontend/backend/query-service) is MIT; some enterprise features are separately licensed. Self-hosting runs the full stack including ClickHouse/Zookeeper."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.154.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms SigNoz/signoz latest stable version 0.154.0 (accessed 2026-12-12)."
+    source_url: https://github.com/SigNoz/signoz/releases/tag/v0.154.0
+    source_tier: tier2_registry_advisory
+    version_scope: "0.154.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current SigNoz Cloud pricing and which features are enterprise-only change over time; check official SigNoz pricing/docs."
   - "Latest stable SigNoz release number is not pinned in this partially verified entry."

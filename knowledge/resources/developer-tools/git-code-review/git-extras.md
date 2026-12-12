@@ -34,11 +34,11 @@ software_status:
   note: "Long-running community collection of Git subcommands, maintained as many small scripts rather than one monolithic tool."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.5.0"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official tj/git-extras repository publishes git-extras under the MIT licence as a collection of Git utility commands.", source_url: "https://github.com/tj/git-extras", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The git-extras README documents its command set, including changelog, effort, squash, and ignore utilities.", source_url: "https://github.com/tj/git-extras#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms tj/git-extras latest stable version 7.5.0 (accessed 2026-12-12).","source_url":"https://github.com/tj/git-extras/releases/tag/7.5.0","source_tier":"tier2_registry_advisory","version_scope":"7.5.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Individual commands vary in maturity and flags; check the installed command help before scripting them in CI."

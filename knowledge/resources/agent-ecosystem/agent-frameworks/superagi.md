@@ -38,11 +38,11 @@ software_status:
   note: "Recorded as maintenance rather than active: ongoing release cadence was not pinned in this verification, so check the repository before committing to it."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.0.14"
   lts: null
   tracked_majors: []
 fit:
@@ -86,8 +86,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "GitHub latest release confirms TransformerOptimus/SuperAGI latest stable version 0.0.14 (accessed 2026-12-12)."
+  source_url: https://github.com/TransformerOptimus/SuperAGI/releases/tag/v0.0.14
+  source_tier: tier2_registry_advisory
+  version_scope: "0.0.14"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Upstream maintenance cadence was not pinned; software_status records maintenance rather than claiming active development.
 spec:
   domain: autonomous_agent_framework

@@ -35,11 +35,11 @@ software_status:
   note: "Rust CLI that maps staged hunks to the commits they belong to and emits fixup! commits for git rebase --autosquash."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.9.0"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official tummychow/git-absorb repository publishes git-absorb under the BSD 3-Clause License.", source_url: "https://github.com/tummychow/git-absorb", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official git-absorb documentation describes automatically identifying safe-to-modify commits, mapping staged hunks to them, and writing fixup! commits for autosquash.", source_url: "https://github.com/tummychow/git-absorb/blob/master/Documentation/git-absorb.adoc", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms tummychow/git-absorb latest stable version 0.9.0 (accessed 2026-12-12).","source_url":"https://github.com/tummychow/git-absorb/releases/tag/0.9.0","source_tier":"tier2_registry_advisory","version_scope":"0.9.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the repository releases before citing one."
   - "Prebuilt binary availability per platform was not pinned here; verify the download route for your operating system before standardising installs."

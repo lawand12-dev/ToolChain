@@ -33,11 +33,11 @@ software_status:
   note: "Connect implementations exist for multiple languages; this entry records the Go implementation and protocol."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.2.0"
 fit:
   use_when:
     - {statement: "You are building Protobuf RPC in Go and want handlers on net/http that also speak gRPC and gRPC-Web for browsers.", evidence_ids: ["ev-002"]}
@@ -68,7 +68,13 @@ evidence:
     source_url: "https://connectrpc.com/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest connect-go version was not verified in this revision; check connectrpc.com docs and Go module releases."]
+  - id: ev-003
+    claim: "GitHub latest release confirms connectrpc/connect-go latest stable version 2.2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/connectrpc/connect-go/releases/tag/v2.2.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.2.0"
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   package_ecosystem: "go"
   package_name: "connectrpc.com/connect"

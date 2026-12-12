@@ -41,11 +41,11 @@ software_status:
   note: "Hardware-optimised inference runtime (IR conversion, OVMS serving, NNCF quantisation) centred on Intel CPU/GPU/NPU targets."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.5.1"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The openvinotoolkit/openvino repository is Apache-2.0 licensed and presents OpenVINO as an inference toolkit for optimising deep-learning models.", "source_url": "https://github.com/openvinotoolkit/openvino", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "OpenVINO documentation covers model conversion to IR, inference on devices, quantisation, and deployment options.", "source_url": "https://docs.openvino.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"PyPI registry confirms openvino latest stable version 2026.5.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/openvino/json","source_tier":"tier2_registry_advisory","version_scope":"2026.5.1","observed_at":"2026-12-12"}
 unknowns:
   - "Supported devices, operators, and conversion paths vary by OpenVINO release; pin runtime, converted IR, and device drivers as one tested set."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

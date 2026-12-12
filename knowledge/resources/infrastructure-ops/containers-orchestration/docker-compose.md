@@ -39,11 +39,11 @@ software_status:
   note: "Compose V2 ships as the docker compose plugin; the standalone docker-compose binary is legacy."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.8.1"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The docker/compose repository publishes Docker Compose under the Apache-2.0 licence.", source_url: "https://github.com/docker/compose", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Compose documentation covers compose.yaml service definitions and the docker compose up/down/logs/ps lifecycle commands.", source_url: "https://docs.docker.com/compose/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms docker/compose latest stable version 5.8.1 (accessed 2026-12-12).","source_url":"https://github.com/docker/compose/releases/tag/v5.8.1","source_tier":"tier2_registry_advisory","version_scope":"5.8.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Compose release was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Profile, override-file, and Compose Spec feature behaviour varies by plugin version; pin the version in CI."

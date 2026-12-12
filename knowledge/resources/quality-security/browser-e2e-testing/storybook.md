@@ -39,11 +39,11 @@ software_status:
   note: "Renderer-specific packages (React, Vue, Angular, web-components) plug into the Storybook core."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "11.0.5"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms storybookjs/storybook latest stable version 11.0.5 (accessed 2026-12-12)."
+    source_url: https://github.com/storybookjs/storybook/releases/tag/v11.0.5
+    source_tier: tier2_registry_advisory
+    version_scope: "11.0.5"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Storybook version was not pinned in this entry; check the current major and renderer compatibility matrix."
   - "Package layout changed across Storybook majors (for example addon package names); verify per-major migration notes."

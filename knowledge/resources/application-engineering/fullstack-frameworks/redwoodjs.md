@@ -29,11 +29,11 @@ software_status:
   note: "Original RedwoodJS framework is winding down after the 2025 split into RedwoodSDK and the renamed GraphQL-framework line; evaluate successors carefully for new apps."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.9.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "RedwoodJS is distributed under the MIT License in the redwoodjs/redwood repository on GitHub.", source_url: "https://github.com/redwoodjs/redwood/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official RedwoodJS quick-start documentation covers creating apps, cells, services, and GraphQL APIs.", source_url: "https://redwoodjs.com/docs/quick-start", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms redwoodjs/redwood latest stable version 8.9.0 (accessed 2026-12-12).","source_url":"https://github.com/redwoodjs/redwood/releases/tag/v8.9.0","source_tier":"tier2_registry_advisory","version_scope":"8.9.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official RedwoodJS releases."
   - "The maintained successor path (RedwoodSDK versus renamed GraphQL line) needs project-specific verification before new adoption."

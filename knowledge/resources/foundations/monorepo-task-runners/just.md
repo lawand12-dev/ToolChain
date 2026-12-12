@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "just reads a justfile of recipes (a command runner, explicitly not a build system): recipes run shell commands but just tracks no file targets."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.59.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You want human-friendly project commands (build/test/lint/deploy) invocable as `just <recipe>` without Make's target/file semantics."
@@ -45,6 +45,7 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "The casey/just repository LICENSE states just is distributed under the CC0 1.0 public domain dedication.", source_url: "https://github.com/casey/just/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The just manual describes just as a handy way to save and run project-specific commands in a justfile, explicitly not a build system.", source_url: "https://just.systems/man/en/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms casey/just latest stable version 1.59.0 (accessed 2026-12-12).","source_url":"https://github.com/casey/just/releases/tag/1.59.0","source_tier":"tier2_registry_advisory","version_scope":"1.59.0","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable just minor was not recorded; check just.systems releases before pinning."
 spec:

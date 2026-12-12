@@ -39,11 +39,11 @@ software_status:
   note: "Maintenance-oriented: still shipped with jQuery-era stacks, while new JS suites usually adopt Jest/Vitest; verify release cadence before adopting."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms qunitjs/qunit latest stable version 3.0.0 (accessed 2026-12-12)."
+    source_url: https://github.com/qunitjs/qunit/releases/tag/3.0.0
+    source_tier: tier2_registry_advisory
+    version_scope: "3.0.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable QUnit version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Current maintenance cadence and Node/browser runner support were not pinned here; verify the pinned major."

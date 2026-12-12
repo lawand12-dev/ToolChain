@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source", "javascript", "typescript", "frontend"]
 maintainer: {name: "Babylon.js contributors", type: "community", url: "https://www.babylonjs.com"}
-external_ids: {npm_package: "@babylonjs/core", purl: "pkg:npm/%40babylonjs/core", github_repo: "BabylonJS/Babylon.js"}
+external_ids: {context7_id: "/BabylonJS/Babylon.js", npm_package: "@babylonjs/core", purl: "pkg:npm/%40babylonjs/core", github_repo: "BabylonJS/Babylon.js"}
 links: {official_site: "https://www.babylonjs.com", documentation: "https://doc.babylonjs.com/", repository: "https://github.com/BabylonJS/Babylon.js", changelog: "https://github.com/BabylonJS/Babylon.js/releases", pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.39.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Babylon.js is distributed under the Apache License 2.0 in the BabylonJS/Babylon.js repository on GitHub.", source_url: "https://github.com/BabylonJS/Babylon.js/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Babylon.js documentation covers the engine, scene graph, cameras, lights, meshes, physics, GUI, and the Inspector.", source_url: "https://doc.babylonjs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @babylonjs/core latest stable version 9.39.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@babylonjs%2fcore","source_tier":"tier2_registry_advisory","version_scope":"9.39.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Babylon.js releases."
   - "WebGPU native module maturity per release was not pinned in this revision."

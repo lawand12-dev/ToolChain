@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "toolchain": {
+      "type": "local",
+      "command": ["node", "apps/mcp-server/dist/index.js"],
+      "environment": { "TOOLCHAIN_PROFILE": "full" },
+      "enabled": true
+    }
+  }
+}

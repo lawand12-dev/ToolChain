@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: "https://diesel.rs"
 external_ids:
+  context7_id: "/diesel-rs/diesel"
   github_repo: diesel-rs/diesel
 links:
   official_site: "https://diesel.rs/"
@@ -36,11 +37,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.4.1"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +68,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Diesel GitHub repository publishes Diesel under Apache-2.0 and MIT license files.", source_url: "https://github.com/diesel-rs/diesel", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Diesel guides cover schema files, queries, relations, transactions, and migrations.", source_url: "https://diesel.rs/guides/getting-started/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms diesel-rs/diesel latest stable version 2.4.1 (accessed 2026-12-12).","source_url":"https://github.com/diesel-rs/diesel/releases/tag/v2.4.1","source_tier":"tier2_registry_advisory","version_scope":"2.4.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Diesel backend feature parity across PostgreSQL, MySQL, and SQLite was not verified in this record."

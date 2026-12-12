@@ -39,11 +39,11 @@ software_status:
   note: "One header (doctest.h) with DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN in a single TU; SUBCASE/TEST_CASE macros mirror Catch2 style."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.5.3"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms doctest/doctest latest stable version 2.5.3 (accessed 2026-12-12)."
+    source_url: https://github.com/doctest/doctest/releases/tag/v2.5.3
+    source_tier: tier2_registry_advisory
+    version_scope: "2.5.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable doctest release was not pinned in this entry; check GitHub releases before pinning."
   - "Feature gaps versus Catch2 (generators, some reporters) vary by release; verify against the pinned header."

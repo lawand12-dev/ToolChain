@@ -34,11 +34,11 @@ software_status:
   note: "The classic interactive top replacement, maintained by the htop-dev community on Linux, macOS, and BSDs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.5.3"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official htop-dev/htop repository publishes htop under GPL-2.0-only terms as an interactive process viewer.", source_url: "https://github.com/htop-dev/htop", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official htop site documents htop's official product/documentation surface.", source_url: "https://htop.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms htop-dev/htop latest stable version 3.5.3 (accessed 2026-12-12).","source_url":"https://github.com/htop-dev/htop/releases/tag/3.5.3","source_tier":"tier2_registry_advisory","version_scope":"3.5.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check htop.dev or GitHub releases before citing one."
   - "Container views depend on host/proc visibility; hidepid and namespaces change what htop can show."

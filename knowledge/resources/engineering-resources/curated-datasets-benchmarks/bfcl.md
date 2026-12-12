@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/ShishirPatil/gorilla"
   changelog: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -35,7 +35,7 @@ software_status:
   note: "Berkeley Function Calling Leaderboard evaluation code and categories maintained inside the Gorilla repository."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The BFCL README in the Gorilla repository documents running Berkeley Function Calling Leaderboard evaluations and partial-eval behaviour.", source_url: "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official ShishirPatil/gorilla repository contains the berkeley-function-call-leaderboard evaluation subproject.", source_url: "https://github.com/ShishirPatil/gorilla", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms ShishirPatil/gorilla license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/ShishirPatil/gorilla/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact licence expression for BFCL code/data was not pinned for this record on 2026-12-11; confirm in the Gorilla repository before redistributing data."
   - "Latest stable BFCL version/category set was not pinned for this record; cite the leaderboard version and categories you scored."

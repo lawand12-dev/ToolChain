@@ -24,7 +24,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "Python natural-language computer interface; exact latest version and license were not pinned here, so no SPDX identifier is claimed."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.4.3"
   lts: null
   tracked_majors: []
 fit:
@@ -87,8 +87,19 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "PyPI registry confirms open-interpreter latest stable version 0.4.3 (accessed 2026-12-12)."
+  source_url: https://pypi.org/pypi/open-interpreter/json
+  source_tier: tier2_registry_advisory
+  version_scope: "0.4.3"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "GitHub latest release confirms openinterpreter/open-interpreter license Apache-2.0 (accessed 2026-12-12)."
+  source_url: https://github.com/openinterpreter/open-interpreter/releases/latest
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check PyPI or repository releases.
 - License SPDX identifier was not pinned here (MIT was not evidenced in this verification), so license.spdx is null rather than guessed.
 spec:
   domain: natural_language_computer_interface

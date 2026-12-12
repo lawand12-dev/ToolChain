@@ -29,11 +29,11 @@ software_status:
   note: "The React and Vue variants are separate packages with separate versions; pin the variant you use."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.66.19"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The arco-design/arco-design repository distributes Arco Design React under the MIT License.", source_url: "https://github.com/arco-design/arco-design", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Arco Design site documents enterprise React components, tokens, and installation of @arco-design/web-react.", source_url: "https://arco.design/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms @arco-design/web-react latest stable version 2.66.19 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@arco-design%2fweb-react","source_tier":"tier2_registry_advisory","version_scope":"2.66.19","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable @arco-design/web-react version was not verified in this revision; check official Arco releases."
   - "Vue variant versioning and feature parity were not pinned in this revision; this record covers the React package."

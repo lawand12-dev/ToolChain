@@ -39,11 +39,11 @@ software_status:
   note: "RLHF framework (async PPO/DPO variants) over vLLM generation, Ray actors, and DeepSpeed training; pin stack per release."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.12.0"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The OpenRLHF/OpenRLHF repository is Apache-2.0 licensed and presents an RLHF framework for LLMs.", "source_url": "https://github.com/OpenRLHF/OpenRLHF", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The OpenRLHF README documents installation and PPO/DPO training launch commands.", "source_url": "https://github.com/OpenRLHF/OpenRLHF#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms OpenRLHF/OpenRLHF latest stable version 0.12.0 (accessed 2026-12-12).","source_url":"https://github.com/OpenRLHF/OpenRLHF/releases/tag/v0.12.0","source_tier":"tier2_registry_advisory","version_scope":"0.12.0","observed_at":"2026-12-12"}
 unknowns:
   - "Supported algorithms, model architectures, and library pins (vLLM/Ray/DeepSpeed/CUDA) vary by release; pin as one stack."
   - "Latest stable version is not asserted here; pin the version from the official releases page at adoption time."

@@ -23,7 +23,7 @@ links:
   pricing: "https://www.netlify.com/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "Hosted platform continuously updated; the Netlify CLI client is open source but the hosting service is proprietary."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms netlify/cli license MIT (accessed 2026-12-12)."
+    source_url: https://github.com/netlify/cli/releases/latest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current pricing, build-minute allowances, and function limits change by plan; check official Netlify pricing docs before budgeting."
 spec:

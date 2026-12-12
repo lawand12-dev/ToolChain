@@ -34,11 +34,11 @@ software_status:
   note: "Actively developed by the TriliumNext community after the original Trilium; server + web UI with local data directory."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.108.1"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official TriliumNext/Trilium repository publishes Trilium Notes under the GNU Affero General Public License v3.", source_url: "https://github.com/TriliumNext/Trilium", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The TriliumNext repository README documents installation, features, and the self-hosted note server.", source_url: "https://github.com/TriliumNext/Trilium#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms TriliumNext/Trilium latest stable version 0.108.1 (accessed 2026-12-12).","source_url":"https://github.com/TriliumNext/Trilium/releases/tag/v0.108.1","source_tier":"tier2_registry_advisory","version_scope":"0.108.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Data lives in Trilium's own store (exportable); plan export/backup before committing a knowledge base to it."

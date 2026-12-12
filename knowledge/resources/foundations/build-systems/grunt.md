@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Mature configuration-driven runner; new projects usually choose Gulp, npm scripts, or a bundler instead."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "1.6.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You inherit or maintain a Gruntfile-based build with many configured plugin tasks, or need declarative task config."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The gruntjs/grunt repository states Grunt is distributed under the MIT License.", "source_url": "https://github.com/gruntjs/grunt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Grunt official documentation describes Grunt as the JavaScript task runner driven by a Gruntfile with plugin tasks.", "source_url": "https://gruntjs.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms gruntjs/grunt latest stable version 1.6.1 (accessed 2026-12-12).","source_url":"https://github.com/gruntjs/grunt/releases/tag/v1.6.1","source_tier":"tier2_registry_advisory","version_scope":"1.6.1","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable Grunt minor was not recorded; check gruntjs.com before pinning plugins."
   - "Maintenance status of specific grunt-contrib plugins on current Node.js was not recorded."

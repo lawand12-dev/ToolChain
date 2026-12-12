@@ -35,11 +35,11 @@ software_status:
   note: "Community code is in the public repository under GPLv3; Ultimate features are commercial additions in the same codebase."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.3.5"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official beekeeper-studio/beekeeper-studio repository states the Community Edition is GPLv3 licensed while Ultimate features are commercial.", source_url: "https://github.com/beekeeper-studio/beekeeper-studio", source_tier: "tier1_official_primary", version_scope: "Community Edition", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Beekeeper Studio documentation covers connections, query editor, table browsing, and supported databases.", source_url: "https://docs.beekeeperstudio.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms beekeeper-studio/beekeeper-studio latest stable version 6.3.5 (accessed 2026-12-12).","source_url":"https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5","source_tier":"tier2_registry_advisory","version_scope":"6.3.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Community versus Ultimate feature boundaries change over time; verify current terms before standardising on Ultimate features."

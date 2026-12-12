@@ -29,11 +29,11 @@ software_status:
   note: "MelonJS is recorded in maintenance-era state for this revision; verify current release activity before starting new long-lived game projects."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "20.19.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "MelonJS is distributed under the MIT License in the melonjs/melonJS repository on GitHub.", source_url: "https://github.com/melonjs/melonJS", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official MelonJS material describes an open-source HTML5 game engine with sprite and entity systems, tilemaps, physics, WebGL and Canvas rendering, and WebAudio support.", source_url: "https://melonjs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"npm registry confirms melonjs latest stable version 20.19.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/melonjs","source_tier":"tier2_registry_advisory","version_scope":"20.19.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable melonjs patch version was not verified in this revision; check official MelonJS releases."
   - "Current release cadence was not pinned beyond the maintenance-era status recorded for this revision."

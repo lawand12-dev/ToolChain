@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "7.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Gel GitHub repository, formerly EdgeDB, publishes the Gel server under the Apache License 2.0.", source_url: https://github.com/geldata/gel, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Gel documentation covers EdgeQL, schema definition, links, computed properties, and the PostgreSQL substrate.", source_url: https://docs.geldata.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms geldata/gel latest stable version 7.0 (accessed 2026-12-12).","source_url":"https://github.com/geldata/gel/releases/tag/v7.0","source_tier":"tier2_registry_advisory","version_scope":"7.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Gel Cloud pricing, instance limits, and EdgeQL compatibility with older EdgeDB releases were not verified in this record."

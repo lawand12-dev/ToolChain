@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "go", "http-framework", "api-first", "performance", "routing"]
 maintainer: {name: "Fiber Contributors", type: "community", url: "https://docs.gofiber.io"}
-external_ids: {github_repo: "gofiber/fiber"}
+external_ids: {context7_id: "/gofiber/fiber", github_repo: "gofiber/fiber"}
 links:
   official_site: "https://docs.gofiber.io"
   documentation: "https://docs.gofiber.io/api/"
@@ -33,11 +33,11 @@ software_status:
   note: "Fiber v2 is widely deployed; check the docs for the current major before starting a project."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.7.0"
 fit:
   use_when:
     - {statement: "You are building Go HTTP APIs and want an Express-style router and middleware chain on top of Fasthttp performance.", evidence_ids: ["ev-002"]}
@@ -67,7 +67,13 @@ evidence:
     source_url: "https://docs.gofiber.io/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest Fiber major and patch version were not verified in this revision; check the official Fiber documentation."]
+  - id: ev-003
+    claim: "GitHub latest release confirms gofiber/fiber latest stable version 3.7.0 (accessed 2026-12-12)."
+    source_url: https://github.com/gofiber/fiber/releases/tag/v3.7.0
+    source_tier: tier2_registry_advisory
+    version_scope: "3.7.0"
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   domain: "http_web_backend"
   primary_languages: ["Go"]

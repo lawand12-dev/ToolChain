@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "PureScript compiles to readable JavaScript and interoperates with TypeScript/JavaScript libraries through FFI modules."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.15.17", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build browser or Node applications where a strongly typed functional language compiling to JavaScript improves correctness."
@@ -45,6 +45,7 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "The purescript/purescript repository LICENSE states PureScript is distributed under the BSD 3-Clause license.", source_url: "https://github.com/purescript/purescript/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The PureScript website describes PureScript as a strongly typed functional language compiling to JavaScript, inspired by Haskell.", source_url: "https://www.purescript.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms purescript/purescript latest stable version 0.15.17 (accessed 2026-12-12).","source_url":"https://github.com/purescript/purescript/releases/tag/v0.15.17","source_tier":"tier2_registry_advisory","version_scope":"0.15.17","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable PureScript minor was not recorded; check purescript.org/npm before pinning."
 spec:
