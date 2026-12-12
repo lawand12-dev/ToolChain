@@ -6,7 +6,7 @@ Product architecture, contributor guides, deployment runbooks, active plans, and
 
 - [`getting-started.md`](getting-started.md): local setup, build, Web UI, Remote and stdio MCP, CLI, and quality gates.
 - [`../README.md`](../README.md): repository overview and quickstart.
-- [`../CATALOG.md`](../CATALOG.md): generated master catalog index across all 9 categories and 3180 verified records.
+- [`../CATALOG.md`](../CATALOG.md): generated master catalog index across all 9 categories and 3226 verified records.
 - [`../DESIGN.md`](../DESIGN.md): editorial visual system, semantic tokens, and accessibility rules.
 
 ## Guides

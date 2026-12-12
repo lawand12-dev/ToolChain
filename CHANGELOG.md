@@ -9,7 +9,7 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Bulk catalog growth (3094 → 3180 records): 4 new subcategories (feature-flags, incident-management, ai-coding-agents, business-intelligence; taxonomy 2.4.0, 85 total), `y-combinator` tag with 50 verified YC startup records and 4 YC collections, and filled thin subcategories (agent memory, fuzzing, accessibility, cloud security)
+- Bulk catalog growth (3094 → 3226 records): 4 new subcategories (feature-flags, incident-management, ai-coding-agents, business-intelligence; taxonomy 2.4.0, 85 total), `y-combinator` tag with 95 verified YC startup records and 5 YC collections, and filled thin subcategories (agent memory, fuzzing, accessibility, cloud security)
 - Spec backfill for 898 library records from npm/PyPI registry metadata (`scripts/backfill-spec.ts`): package, install command, and module formats with tier2 evidence; `no_spec` coverage 1092 → 194 records
 - Catalog quality gate now prints coverage metrics (spec/maintainer/relationships/license/pricing gaps) and the sole-record subcategory warning uses final counts
 - Agent contract resource (`toolchain://contract`): one-read routing table, token budgets, recovery codes, and safety rules

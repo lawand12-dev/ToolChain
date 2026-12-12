@@ -224,7 +224,7 @@ export function PreparePage() {
         </h1>
         <p className="mt-2 max-w-[70ch] text-sm text-[var(--color-text-muted)]">
           Describe your project and constraints or paste an existing repository manifest. ToolChain
-          evaluates all {records.length || 3180} verified catalog records deterministically without
+          evaluates all {records.length || 3226} verified catalog records deterministically without
           hardcoding one winner.
         </p>
         <div
