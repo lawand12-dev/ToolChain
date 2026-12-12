@@ -47,7 +47,7 @@ versions:
   scheme: "semver"
   latest_stable: "0.25.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-04-25"}]
 fit:
   use_when:
     - {"statement": "You are building a chatbot/agent and need rails that steer dialog behaviour, block unsafe inputs, and check outputs.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +70,7 @@ evidence:
   - {"id": "ev-001", "claim": "NVIDIA NeMo Guardrails repository is Apache-2.0 licensed and describes programmable guardrails for LLM chatbots using Colang.", "source_url": "https://github.com/NVIDIA/NeMo-Guardrails", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NeMo Guardrails releases page lists versioned toolkit releases for LLM guardrail runtimes.", "source_url": "https://github.com/NVIDIA/NeMo-Guardrails/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms nemoguardrails latest stable version 0.25.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nemoguardrails/json","source_tier":"tier2_registry_advisory","version_scope":"0.25.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/nemoguardrails/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact config/Colang APIs and supported LLM integrations change per release; pin nemoguardrails and test rail flows."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "ISC"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "Preinstalled on nearly every Unix-like system and container image; libcurl underpins most HTTP clients."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -66,6 +66,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "curl is licensed under its own licence text inspired by MIT/X but not identical to MIT, per the curl copyright page.", source_url: "https://curl.se/docs/copyright.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official curl manual documents transfer options, HTTP behaviour, protocols, authentication, and TLS-related flags.", source_url: "https://curl.se/docs/manpage.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies ISC terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/curl/curl/HEAD/COPYING", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable curl release was not pinned for this record on 2026-12-11; check curl.se/changes.html before citing one."
   - "No single SPDX identifier is claimed: the curl licence is MIT/X-inspired but not identical to MIT; see curl.se/docs/copyright.html."

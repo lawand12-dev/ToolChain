@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.3.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.3.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.3.3", lts: null, tracked_majors: [{"major": "3", "status": "current", "released_at": "2019-06-16"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Fast file-system globbing returning matched file paths as promises or streams."
@@ -45,6 +45,7 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists fast-glob version 3.3.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/fast-glob", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 214,291,641 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/fast-glob", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:glob documented: fast-glob's README includes a node-glob compatibility table mapping node-glob options to fast-glob options for the same glob-matching task.", "source_url": "https://github.com/mrmlnc/fast-glob", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/fast-glob", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

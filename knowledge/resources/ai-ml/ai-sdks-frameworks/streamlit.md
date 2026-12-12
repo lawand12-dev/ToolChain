@@ -48,7 +48,7 @@ versions:
   scheme: "semver"
   latest_stable: "1.68.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2021-10-05"}]
 fit:
   use_when:
     - {"statement": "You want an interactive data app or internal tool as a single Python script, no frontend code.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,7 @@ evidence:
   - {"id": "ev-001", "claim": "The streamlit/streamlit repository is Apache-2.0 licensed and presents Streamlit for Python data apps.", "source_url": "https://github.com/streamlit/streamlit", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Streamlit documentation covers building apps with widgets, charts, and session state.", "source_url": "https://docs.streamlit.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms streamlit latest stable version 1.68.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/streamlit/json","source_tier":"tier2_registry_advisory","version_scope":"1.68.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/streamlit/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Component and caching APIs evolve across releases; pin streamlit and test apps against the pinned version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

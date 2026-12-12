@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.10.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.10.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "7.10.0", lts: null, tracked_majors: [{"major": "7", "status": "current", "released_at": "2020-11-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Azure Service Bus SDK for JavaScript."
@@ -42,6 +42,7 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @azure/service-bus version 7.10.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@azure%2fservice-bus", "source_tier": "tier2_registry_advisory", "version_scope": "7.10.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,119,327 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@azure%2Fservice-bus", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40azure%2Fservice-bus", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

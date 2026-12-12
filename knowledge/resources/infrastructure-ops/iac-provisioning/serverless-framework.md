@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "Historically dual open-source/enterprise terms upstream; exact current SPDX/licence boundary is not pinned here, so check official Serverless license terms before standardising."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12)."
+    source_url: https://raw.githubusercontent.com/serverless/serverless/HEAD/packages/serverless/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current licence/SPDX for the framework versus enterprise components, latest stable release, and provider-plugin support matrix are not pinned here; check official Serverless docs/repo before standardising."
 spec:

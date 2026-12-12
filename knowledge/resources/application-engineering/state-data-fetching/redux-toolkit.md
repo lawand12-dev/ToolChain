@@ -47,7 +47,7 @@ versions:
   scheme: "semver"
   latest_stable: "2.16.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2023-12-04"}]
 fit:
   use_when:
     - {statement: "You need predictable, debuggable client state with DevTools across a large React application.", evidence_ids: ["ev-002"]}
@@ -70,6 +70,7 @@ evidence:
   - {id: "ev-001", claim: "Redux Toolkit is distributed under the MIT License in the reduxjs/redux-toolkit repository on GitHub.", source_url: "https://github.com/reduxjs/redux-toolkit/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Redux Toolkit describes its purpose, installation, and core APIs at the official site.", source_url: "https://redux-toolkit.js.org/introduction/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @reduxjs/toolkit latest stable version 2.16.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@reduxjs%2ftoolkit","source_tier":"tier2_registry_advisory","version_scope":"2.16.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40reduxjs%2Ftoolkit", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

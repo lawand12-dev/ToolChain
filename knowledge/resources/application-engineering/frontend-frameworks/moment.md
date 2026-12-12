@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "2.31.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2013-02-08"}]
 fit:
   use_when:
     - {statement: "You maintain legacy code already built on Moment parsing, locales, and mutable chainable date objects.", evidence_ids: ["ev-002"]}
@@ -57,6 +57,7 @@ evidence:
   - {id: "ev-001", claim: "Moment.js is distributed under the MIT License in the moment/moment repository on GitHub.", source_url: "https://github.com/moment/moment/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Moment.js documentation describes parsing, manipulating, and formatting dates, and the project documents its legacy maintenance status.", source_url: "https://momentjs.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms moment latest stable version 2.31.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/moment","source_tier":"tier2_registry_advisory","version_scope":"2.31.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/moment", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "The Moment team places Moment.js in legacy maintenance mode and recommends alternatives (such as date-fns, Day.js, or native Intl/Date APIs) for new projects; migration scope per codebase was not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check the official Moment.js releases."

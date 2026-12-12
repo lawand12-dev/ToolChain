@@ -45,7 +45,7 @@ versions:
   scheme: semver
   latest_stable: "3.0.3"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-10-12"}]
 fit:
   use_when:
   - statement: Your MCP client or agent needs to manage Azure resources through natural language with the signed-in Azure identity.
@@ -105,6 +105,12 @@ evidence:
   claim: "integrates_with tie to tech:azure documented: Azure MCP Server lets MCP-compatible clients manage Azure resources through natural-language commands using the signed-in Azure identity."
   source_url: https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/
   source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-007
+  claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+  source_url: https://registry.npmjs.org/%40azure%2Fmcp
+  source_tier: tier2_registry_advisory
   version_scope: null
   observed_at: '2026-12-12'
 unknowns:

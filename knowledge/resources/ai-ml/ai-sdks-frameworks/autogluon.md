@@ -47,7 +47,7 @@ versions:
   scheme: "semver"
   latest_stable: "1.6.3"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2023-11-30"}]
 fit:
   use_when:
     - {"statement": "You need a strong tabular/text/image/time-series baseline fast, with automated model selection and ensembling.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,7 @@ evidence:
   - {"id": "ev-001", "claim": "The awslabs/autogluon repository is Apache-2.0 licensed and presents AutoGluon for automated machine learning across modalities.", "source_url": "https://github.com/awslabs/autogluon", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "AutoGluon documentation covers tabular/text/image/time-series predictors, fitting, prediction, and leaderboards.", "source_url": "https://auto.gluon.ai/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms autogluon latest stable version 1.6.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/autogluon/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.3","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/autogluon/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Sub-package installs (tabular/text/timeseries/multimodal) and available model families vary by release; pin the exact autogluon sub-package set."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

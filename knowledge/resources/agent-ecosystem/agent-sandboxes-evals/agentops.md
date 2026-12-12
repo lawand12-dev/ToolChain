@@ -59,7 +59,7 @@ versions:
   scheme: semver
   latest_stable: "0.4.21"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-08-21"}]
 fit:
   use_when:
   - statement: Your LLM agents need traced runs covering prompts, tool calls, latency, cost, and errors for debugging and monitoring.
@@ -115,6 +115,12 @@ evidence:
   source_url: https://pypi.org/pypi/agentops/json
   source_tier: tier2_registry_advisory
   version_scope: "0.4.21"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+  source_url: https://pypi.org/pypi/agentops/json
+  source_tier: tier2_registry_advisory
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Hosted pricing, trace retention periods, and any self-hosting terms were not pinned here.

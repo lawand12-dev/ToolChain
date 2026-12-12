@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "25.8.6"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "25", "status": "current", "released_at": "2026-07-30"}]
 fit:
   use_when:
     - {statement: "You are building a React product inside the Atlassian ecosystem and want its maintained components and tokens.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "The atlassian/atlaskit repository is the source for Atlaskit packages; exact licensing is mixed per package and was not pinned to a single SPDX identifier here.", source_url: "https://github.com/atlassian/atlaskit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Atlaskit site describes Atlaskit React components, tokens, and per-package installation for Atlassian-style interfaces.", source_url: "https://atlaskit.atlassian.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @atlaskit/button latest stable version 25.8.6 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@atlaskit%2fbutton","source_tier":"tier2_registry_advisory","version_scope":"25.8.6","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (25) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40atlaskit%2Fbutton", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence terms applicable to a given Atlaskit package and version were not pinned in this revision."
   - "Exact latest stable patch versions per package were not verified in this revision."

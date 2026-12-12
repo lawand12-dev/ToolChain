@@ -27,7 +27,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Licence split matters: ag-grid-community is MIT; ag-grid-enterprise features are commercially licensed separately."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "37.0.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "37.0.0", lts: null, tracked_majors: [{"major": "37", "status": "current", "released_at": "2026-12-09"}]}
 fit:
   use_when:
     - {statement: "Enterprise dashboards/grids needing fast rendering of large row sets with sorting, filtering, and inline editing in the browser.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,7 @@ evidence:
   - {id: "ev-001", claim: "AG Grid official site describes a free open-source (Community, MIT) data grid library used with React, Angular, Vue, and JavaScript.", source_url: "https://www.ag-grid.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "ag-grid/ag-grid repository and docs describe Community vs Enterprise feature split for the JavaScript data grid.", source_url: "https://www.ag-grid.com/javascript-data-grid/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms ag-grid-community latest stable version 37.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ag-grid-community","source_tier":"tier2_registry_advisory","version_scope":"37.0.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (37) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ag-grid-community", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Current Enterprise pricing tiers and per-developer terms were not pinned; check the official pricing page."
   - "Which advanced features sit in Enterprise vs Community changes per release; verify per feature before adopting."

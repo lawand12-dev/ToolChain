@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "11.2.4"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "11", "status": "current", "released_at": "2026-07-15"}]
 fit:
   use_when:
     - {statement: "You are building an enterprise React app and want a broad component set including data tables, trees, menus, dialogs, and charts.", evidence_ids: ["ev-002"]}
@@ -61,6 +61,7 @@ evidence:
   - {"id":"ev-003","claim":"npm registry confirms primereact latest stable version 11.2.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/primereact","source_tier":"tier2_registry_advisory","version_scope":"11.2.4","observed_at":"2026-12-12"}
   - {"id":"ev-004","claim":"GitHub latest release confirms primefaces/primereact license MIT (accessed 2026-12-12).","source_url":"https://github.com/primefaces/primereact/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Existing MIT-licensed PrimeReact releases remain MIT forever per official repository README, and repository resources show MIT license; version-specific terms should be checked for newer releases. (accessed 2026-12-12).", "source_url": "https://github.com/primefaces/primereact", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-006", "claim": "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/primereact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence terms applicable to a given PrimeReact major, theme, or commercial add-on were not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check official PrimeReact releases."

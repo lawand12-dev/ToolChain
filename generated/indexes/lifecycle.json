@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:55:05.000Z",
+  "generated_at": "2026-12-12T13:56:07.000Z",
   "recently_verified": [
     {
       "id": "mcp:airtable-mcp",
@@ -1646,6 +1646,10 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:curl",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:curl-cffi",
       "last_verified_at": "2026-12-12"
     },
@@ -2742,6 +2746,10 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:gemini-api",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:geopandas",
       "last_verified_at": "2026-12-12"
     },
@@ -3143,6 +3151,10 @@
     },
     {
       "id": "tech:hibernate",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:highlight",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -5062,6 +5074,10 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:oxc",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:oxigraph",
       "last_verified_at": "2026-12-12"
     },
@@ -6619,6 +6635,10 @@
     },
     {
       "id": "tech:serve-static",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:serverless-framework",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9630,10 +9650,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:curl",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:cursor",
       "last_verified_at": "2026-12-11"
     },
@@ -10038,10 +10054,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:gemini-api",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:gemma",
       "last_verified_at": "2026-12-11"
     },
@@ -10263,10 +10275,6 @@
     },
     {
       "id": "tech:highcharts",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:highlight",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11082,10 +11090,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:oxc",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:oxlint",
       "last_verified_at": "2026-12-11"
     },
@@ -11627,10 +11631,6 @@
     },
     {
       "id": "tech:serilog",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:serverless-framework",
       "last_verified_at": "2026-12-11"
     },
     {

@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "1.9.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2025-12-11"}]
 fit:
   use_when:
     - {statement: "Building a React design system that needs unstyled, accessible primitives (buttons, menus, dialogs, selects) with behavior included.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "Base UI is distributed under the MIT License in the mui/base-ui repository on GitHub.", source_url: "https://github.com/mui/base-ui/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Base UI documentation covers quick-start installation, primitives, styling hooks, accessibility, and component guides.", source_url: "https://base-ui.com/react/overview/quick-start", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @base-ui/react latest stable version 1.9.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@base-ui%2freact","source_tier":"tier2_registry_advisory","version_scope":"1.9.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40base-ui%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Base UI releases."
   - "Base UI migration specifics from MUI Base and Radix-style APIs were not pinned here."

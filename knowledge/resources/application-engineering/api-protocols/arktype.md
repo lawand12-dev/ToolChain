@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "3.0.6"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-12-02"}]
 fit:
   use_when:
     - {statement: "You validate untrusted data in TypeScript and want runtime schemas that narrow static types via type() scopes.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "ArkType is distributed under the MIT License in the arktypeio/arktype repository on GitHub.", source_url: "https://github.com/arktypeio/arktype/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ArkType documentation introduces type(), scopes, runtime parsing, and TypeScript type inference for ArkType schemas.", source_url: "https://arktype.io/docs/intro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms arktype latest stable version 3.0.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/arktype","source_tier":"tier2_registry_advisory","version_scope":"3.0.6","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/arktype", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official ArkType releases."
   - "Interop details with specific frameworks (Hono/Fastify/tRPC) were not pinned in this revision."

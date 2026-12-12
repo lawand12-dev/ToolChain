@@ -47,7 +47,7 @@ versions:
   scheme: "semver"
   latest_stable: "2.158.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-10-16"}]
 fit:
   use_when:
     - {"statement": "You need layout-aware PDF/Office conversion into structured Markdown or JSON for RAG/agent ingestion.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +68,7 @@ evidence:
   - {"id": "ev-001", "claim": "Docling is an MIT-licensed open-source toolkit for document conversion from popular formats to LLM-ready structures.", "source_url": "https://github.com/docling-project/docling", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Docling documentation covers supported formats, conversion options, and export formats (Markdown/HTML/JSON/DocTags).", "source_url": "https://docling-project.github.io/docling/usage/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms docling latest stable version 2.158.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/docling/json","source_tier":"tier2_registry_advisory","version_scope":"2.158.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/docling/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; pin the docling wheel and record downloaded model artifacts/licences.", "Conversion fidelity and OCR behaviour vary by document type, language, and model versions; benchmark on your corpus."]
 spec:
   package_ecosystem: "PyPI"

@@ -46,7 +46,7 @@ versions:
   scheme: "semver"
   latest_stable: "8.6.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "8", "status": "current", "released_at": "2026-04-27"}]
 fit:
   use_when:
     - statement: "A Node.js project wants fast concurrent unit tests with a deliberately small API and no configuration file."
@@ -96,6 +96,12 @@ evidence:
     source_url: https://registry.npmjs.org/ava
     source_tier: tier2_registry_advisory
     version_scope: "8.6.0"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/ava
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable AVA version was not pinned in this entry; check avajs.dev releases before pinning."

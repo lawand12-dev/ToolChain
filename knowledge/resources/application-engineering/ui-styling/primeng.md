@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "22.1.6"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "22", "status": "current", "released_at": "2026-07-15"}]
 fit:
   use_when:
     - {statement: "You are building an enterprise Angular app and want a broad component set including data tables, trees, charts, and dialogs.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-002", claim: "Official PrimeNG site at primeng.dev describes 90+ Angular UI components and installation via the primeng npm package.", source_url: "https://primeng.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms primeng latest stable version 22.1.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/primeng","source_tier":"tier2_registry_advisory","version_scope":"22.1.6","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/primefaces/primeng/HEAD/LICENSE.md", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (22) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/primeng", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence terms applicable to a given PrimeNG major/version (community versus LTS) were not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check official PrimeNG releases."

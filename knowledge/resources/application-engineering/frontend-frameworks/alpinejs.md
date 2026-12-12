@@ -47,7 +47,7 @@ versions:
   scheme: "semver"
   latest_stable: "3.17.6"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2021-06-11"}]
 fit:
   use_when:
     - {statement: "You are enhancing server-rendered HTML with dropdowns, toggles, and dialogs without adopting a SPA framework.", evidence_ids: ["ev-002"]}
@@ -71,6 +71,7 @@ evidence:
   - {id: "ev-002", claim: "Official documentation for Alpine.js describes its purpose, installation, and core APIs at the official site.", source_url: "https://alpinejs.dev/start-here", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms alpinejs latest stable version 3.17.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/alpinejs","source_tier":"tier2_registry_advisory","version_scope":"3.17.6","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "alternative_to tie to tech:vue documented: Alpine.js adds declarative reactive behaviour directly in server-rendered markup as a lightweight alternative to a full component framework such as Vue for small interactive enhancements.", "source_url": "https://alpinejs.dev", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/alpinejs", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

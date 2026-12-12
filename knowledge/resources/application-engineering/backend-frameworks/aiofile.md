@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.12.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.12.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.12.3", lts: null, tracked_majors: [{"major": "3", "status": "current", "released_at": "2020-06-25"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Asynchronous file operations."
@@ -42,6 +42,7 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists aiofile version 3.12.3 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/aiofile/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.12.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 106,680,387 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/aiofile", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiofile/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

@@ -38,6 +38,7 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "2.17.5"
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2023-09-15"}]
 fit:
   use_when:
     - {statement: "You are maintaining or building a Remix v2 React application using nested routes, loaders, actions, and form revalidation.", evidence_ids: ["ev-002"]}
@@ -73,6 +74,12 @@ evidence:
     source_url: https://registry.npmjs.org/@remix-run%2freact
     source_tier: tier2_registry_advisory
     version_scope: "2.17.5"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40remix-run%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns: ["Exact latest Remix v2 patch was not verified in this revision; official docs direct new users to React Router v7."]
 spec:

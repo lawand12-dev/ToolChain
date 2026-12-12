@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "0.4.44"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2022-10-08"}]
 fit:
   use_when:
     - {statement: "You build a React design system and want accessible, unstyled primitives you compose and style yourself.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "The ariakit/ariakit packages are distributed under MIT terms, while Plus recipes and app code carry separate licences.", source_url: "https://github.com/ariakit/ariakit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Ariakit site describes an accessible React toolkit with components, styles, and examples for web apps.", source_url: "https://ariakit.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @ariakit/react latest stable version 0.4.44 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@ariakit%2freact","source_tier":"tier2_registry_advisory","version_scope":"0.4.44","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40ariakit%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable @ariakit/react version was not pinned in this revision; check official Ariakit releases."
   - "Exact Ariakit Plus licence terms for paid recipes were not pinned; use only the MIT packages unless licensed."

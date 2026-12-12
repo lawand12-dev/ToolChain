@@ -47,7 +47,7 @@ versions:
   scheme: "semver"
   latest_stable: "0.99.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2020-12-21"}]
 fit:
   use_when:
     - {"statement": "You want portable ML pipelines defined in Python that can move between local and cloud stacks without rewrites.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +70,7 @@ evidence:
   - {"id": "ev-001", "claim": "The zenml-io/zenml repository is Apache-2.0 licensed and presents ZenML for building portable, reproducible ML pipelines.", "source_url": "https://github.com/zenml-io/zenml", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ZenML documentation covers @step/@pipeline workflows, stacks, orchestrators, artifact stores, and experiment trackers.", "source_url": "https://docs.zenml.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms zenml latest stable version 0.99.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/zenml/json","source_tier":"tier2_registry_advisory","version_scope":"0.99.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/zenml/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Stack components, orchestrator integrations, and step/pipeline APIs evolve across majors; pin zenml with your stack configuration and test portability."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

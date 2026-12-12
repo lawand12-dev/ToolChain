@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.5.1", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.5.1", lts: null, tracked_majors: [{"major": "2", "status": "current", "released_at": "2015-05-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Utility for conditionally joining CSS class names from objects, arrays and strings."
@@ -44,6 +44,7 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists classnames version 2.5.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/classnames", "source_tier": "tier2_registry_advisory", "version_scope": "2.5.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 53,178,612 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/classnames", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:clsx documented: The clsx README describes clsx as a faster and smaller drop-in replacement for the classnames module for conditional className construction.", "source_url": "https://github.com/lukeed/clsx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/classnames", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

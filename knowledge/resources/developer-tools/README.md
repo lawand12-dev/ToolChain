@@ -69,7 +69,7 @@ IDEs, editors, terminals, Git/VCS clients, debuggers, docs authoring, and API de
 | [commitizen](./terminal-shells/commitizen.md) | `tech:commitizen` | `developer_tool` | `6.1.0` | `MIT` | active (partially_verified) | Git commit, but play nice with conventions. |
 | [commitlint CLI](./terminal-shells/commitlint-cli.md) | `tech:commitlint-cli` | `developer_tool` | `21.3.0` | `MIT` | active (partially_verified) | Lint your commit messages. |
 | [cross-spawn](./terminal-shells/cross-spawn.md) | `tech:cross-spawn` | `library` | `8.0.0` | `MIT` | active (partially_verified) | Cross platform child_process#spawn and child_process#spawnSync. |
-| [curl](./terminal-shells/curl.md) | `tech:curl` | `developer_tool` | `unknown` | `unknown` | active (partially_verified) | curl command-line URL transfer tool for HTTP and other protocols, used to probe APIs, download files, and script web requests from shell pipelines. |
+| [curl](./terminal-shells/curl.md) | `tech:curl` | `developer_tool` | `unknown` | `ISC` | active (partially_verified) | curl command-line URL transfer tool for HTTP and other protocols, used to probe APIs, download files, and script web requests from shell pipelines. |
 | [cyclopts](./terminal-shells/cyclopts.md) | `tech:cyclopts` | `library` | `5.7.5` | `Apache-2.0` | active (partially_verified) | Intuitive, easy CLIs based on type hints. |
 | [degit](./terminal-shells/degit.md) | `tech:degit` | `developer_tool` | `3.10.1` | `MIT` | active (partially_verified) | Straightforward project scaffolding. |
 | [docopt](./terminal-shells/docopt.md) | `tech:docopt` | `library` | `0.6.2` | `MIT` | active (partially_verified) | Pythonic argument parser, that will make you smile. |

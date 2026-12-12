@@ -48,7 +48,7 @@ versions:
   scheme: "semver"
   latest_stable: "2.61.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2022-08-23"}]
 fit:
   use_when:
     - {"statement": "You need to scale Python data/ML workloads across a cluster without hand-rolling schedulers.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +72,7 @@ evidence:
   - {"id": "ev-001", "claim": "The ray-project/ray repository is Apache-2.0 licensed and describes Ray as a unified framework for scaling AI and Python applications.", "source_url": "https://github.com/ray-project/ray", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Ray documentation covers core tasks/actors plus Data, Train, Tune, and Serve libraries.", "source_url": "https://docs.ray.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms ray latest stable version 2.61.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ray/json","source_tier":"tier2_registry_advisory","version_scope":"2.61.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/ray/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Library APIs (Train/Serve/Data) and the ray[default] extras evolve per release; pin ray extras with your ML stack."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

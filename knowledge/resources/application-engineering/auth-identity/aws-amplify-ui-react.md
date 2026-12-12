@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.15.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.15.8", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.15.8", lts: null, tracked_majors: [{"major": "6", "status": "current", "released_at": "2023-11-14"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: AWS Amplify UI React components for authentication screens."
@@ -42,6 +42,7 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @aws-amplify/ui-react version 6.15.8 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@aws-amplify%2fui-react", "source_tier": "tier2_registry_advisory", "version_scope": "6.15.8", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 656,568 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@aws-amplify/ui-react", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40aws-amplify%2Fui-react", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

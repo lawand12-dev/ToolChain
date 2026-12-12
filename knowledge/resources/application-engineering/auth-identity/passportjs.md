@@ -37,6 +37,7 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.7.0"
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2011-10-08"}]
 fit:
   use_when:
     - {statement: "You are building Express/session-based Node.js auth and want pluggable strategies for local passwords, OAuth providers, SAML, or JWT.", evidence_ids: ["ev-002"]}
@@ -71,6 +72,12 @@ evidence:
     source_url: https://registry.npmjs.org/passport
     source_tier: tier2_registry_advisory
     version_scope: "0.7.0"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/passport
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns: ["Exact latest passport patch and per-strategy maintenance status were not verified in this revision; audit each strategy package."]
 spec:

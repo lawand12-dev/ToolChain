@@ -48,7 +48,7 @@ versions:
   scheme: "semver"
   latest_stable: "1.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2026-07-27"}]
 fit:
   use_when:
     - {"statement": "You need on-device pose/hands/face/gesture or segmentation pipelines on mobile, web, or edge hardware.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +72,7 @@ evidence:
   - {"id": "ev-001", "claim": "The google-ai-edge/mediapipe repository is Apache-2.0 licensed and describes MediaPipe as a framework for on-device ML pipelines.", "source_url": "https://github.com/google-ai-edge/mediapipe", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MediaPipe vision documentation covers Tasks APIs for image and video understanding solutions.", "source_url": "https://developers.google.com/mediapipe/solutions/vision", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms mediapipe latest stable version 1.4.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mediapipe/json","source_tier":"tier2_registry_advisory","version_scope":"1.4.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/mediapipe/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Legacy solutions API vs Tasks API availability varies by platform and mediapipe release; pin the wheel per target platform."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

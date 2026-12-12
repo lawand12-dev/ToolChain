@@ -47,7 +47,7 @@ versions:
   scheme: "semver"
   latest_stable: "0.11.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-03-13"}]
 fit:
   use_when:
     - {"statement": "You need programmatic validation of LLM outputs (schema shape, PII, banned content) inside your Python service.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +70,7 @@ evidence:
   - {"id": "ev-001", "claim": "Guardrails AI repository is MIT-licensed and describes adding guardrails and validation to LLM outputs in Python.", "source_url": "https://github.com/guardrails-ai/guardrails", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Guardrails AI documentation describes Guards, validators, and correction/re-ask flows for LLM outputs.", "source_url": "https://www.guardrailsai.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms guardrails-ai latest stable version 0.11.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/guardrails-ai/json","source_tier":"tier2_registry_advisory","version_scope":"0.11.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/guardrails-ai/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Guard API and validator names changed across major versions; pin the release and confirm the current Guard construction API."
   - "Third-party Hub validators have their own licences and maintenance status and were not asserted here."

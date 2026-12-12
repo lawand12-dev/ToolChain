@@ -48,7 +48,7 @@ versions:
   scheme: "semver"
   latest_stable: "3.10.4"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2015-01-12"}]
 fit:
   use_when:
     - {"statement": "You need classic NLP building blocks: tokenization, stemming, corpora, parsers in Python.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,7 @@ evidence:
   - {"id": "ev-001", "claim": "The nltk/nltk repository is Apache-2.0 licensed and presents NLTK for natural language processing.", "source_url": "https://github.com/nltk/nltk", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The NLTK book/site introduces NLTK tokenizers, corpora, and NLP techniques.", "source_url": "https://www.nltk.org/book/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms nltk latest stable version 3.10.4 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nltk/json","source_tier":"tier2_registry_advisory","version_scope":"3.10.4","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/nltk/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Corpus/data packages are downloaded separately with per-corpus licences; pin nltk_data contents explicitly."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

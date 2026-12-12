@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "1.9.11"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-03-15"}]
 fit:
   use_when:
     - {statement: "Your Python app needs OAuth or OpenID Connect login against providers such as Google.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "The lepture/authlib repository distributes Authlib under the BSD-3-Clause License.", source_url: "https://github.com/lepture/authlib", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Authlib documentation covers OAuth 1.0/2.0, OpenID Connect, JOSE, and framework integrations.", source_url: "https://docs.authlib.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms authlib latest stable version 1.9.11 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/authlib/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.11","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/authlib/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable authlib version was not pinned in this revision; check official Authlib releases."
   - "Exact integration package per framework was not pinned; check the framework guide you follow."

@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "8.0.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "8", "status": "current", "released_at": "2023-01-09"}]
 fit:
   use_when:
     - {statement: "Your Angular app uses RxJS entity stores with Akita queries and immutable updates.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "The datorama/akita repository distributes Akita under the MIT License.", source_url: "https://github.com/datorama/akita", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Akita documentation describes RxJS stores, entity management, and query helpers for Angular and TypeScript.", source_url: "https://datorama.github.io/akita/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @datorama/akita latest stable version 8.0.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@datorama%2fakita","source_tier":"tier2_registry_advisory","version_scope":"8.0.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40datorama%2Fakita", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Akita version was not verified in this revision; check official Akita releases."
   - "Exact latest stable @datorama/akita version was not verified in this revision; check npm and the Akita releases."
