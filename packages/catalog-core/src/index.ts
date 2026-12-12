@@ -142,3 +142,27 @@ export type {
   VersionStatusReport,
 } from "./version.js";
 export { checkVersionStatus, extractMajorVersion, getVersionDelta } from "./version.js";
+export type {
+  LockToolPin,
+  PublisherMatch,
+  PublisherVerdict,
+  ToolCollision,
+  ToolHashFn,
+  ToolLike,
+  ToolNameServer,
+  ToolPinningFinding,
+  ToolPinningFindingCode,
+  VetMcpResult,
+  VetMcpServerOptions,
+  VetMcpVerdict,
+} from "./vet-mcp.js";
+export {
+  canonicalToolFingerprint,
+  canonicalToolJson,
+  checkToolPinning,
+  publisherMatch,
+  sha256Hex,
+  toolFingerprints,
+  toolNameCollisions,
+  vetMcpServer,
+} from "./vet-mcp.js";

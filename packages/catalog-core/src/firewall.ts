@@ -242,7 +242,8 @@ function summarizeAdvisories(
   };
 }
 
-function buildVetting(record: CatalogRecord): Record<string, unknown> | null {
+/** Vetting facts for mcp_server/agent_skill/ai_model records; shared with vet-mcp.ts. */
+export function buildVetting(record: CatalogRecord): Record<string, unknown> | null {
   if (record.kind !== "mcp_server" && record.kind !== "agent_skill" && record.kind !== "ai_model") {
     return null;
   }
