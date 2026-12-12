@@ -7790,6 +7790,10 @@
       }
     ]
   },
+  "tech:acyclic-labs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ada": {
     "outgoing": [
       {
@@ -8191,8 +8195,24 @@
     "outgoing": [],
     "incoming": []
   },
-  "tech:agentmail": {
+  "tech:agent-relay": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:agentmail": {
+    "outgoing": [
+      {
+        "target_id": "tech:resend",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "AgentMail gives AI agents programmatic inboxes via REST, SDKs and MCP, while Resend is a transactional email delivery API for applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:agentops": {
@@ -8223,6 +8243,10 @@
         ]
       }
     ]
+  },
+  "tech:agentweb": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:agno": {
     "outgoing": [
@@ -8257,6 +8281,22 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:agnost": {
+    "outgoing": [
+      {
+        "target_id": "tech:langfuse",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both observe/evaluate LLM agents from traces; Agnost adds whole-conversation judging, eval drafting from production, and PR fixes, Langfuse is broader self-hostable tracing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -8504,7 +8544,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:superglue",
+        "target_id": "tech:airbyte",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "superglue automates ERP integration and migration for systems such as NetSuite, Sage Intacct and SAP, while Airbyte replicates data from APIs, databases and files into warehouses and lakes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:airflow": {
     "outgoing": [
@@ -9757,11 +9810,35 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:poolside",
+        "target_id": "tech:anthropic-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Poolside offers a hosted OpenAI-compatible API for its Laguna coding models, while the Anthropic API is a hosted platform for Claude models via the Messages API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
   },
   "tech:antinuous": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:openai-swarm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Antinuous is a hosted platform running agent swarms on elastic compute for parallel experiments and simulations, while OpenAI Swarm is an archived educational multi-agent orchestration example.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:antlr4-python3-runtime": {
@@ -10486,7 +10563,19 @@
     "incoming": []
   },
   "tech:archil": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:cloudflare-r2",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Archil is an S3-compatible filesystem connecting agents and sandboxes to persistent data with bring-your-own-bucket storage, while Cloudflare R2 is S3-compatible object storage with zero egress fees.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:arco": {
@@ -10513,7 +10602,19 @@
     "incoming": []
   },
   "tech:ardent": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:supabase",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ardent clones Postgres databases for parallel agent testing and lists Supabase among the supported Postgres sources.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:arduino": {
@@ -11189,7 +11290,19 @@
     "incoming": []
   },
   "tech:assistant-ui": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "assistant-ui is a React and TypeScript library distributed as @assistant-ui/react for building AI chat interfaces.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:asterisk": {
@@ -12284,8 +12397,33 @@
     "incoming": []
   },
   "tech:autosana": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:cypress",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Autosana uses AI agents with self-healing tests on cloud browsers and devices, while Cypress is a JavaScript end-to-end testing framework running tests in a real browser.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:spur",
+        "target_id": "tech:autosana",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Spur runs natural-language test intents as agentic end-to-end tests on hosted browsers and real devices, while Autosana runs self-healing AI E2E tests on cloud browsers, emulators and real phones.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:av": {
     "outgoing": [],
@@ -14990,7 +15128,19 @@
     ]
   },
   "tech:better-stack": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:datadog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Better Stack combines logs, traces, metrics, error tracking, uptime and incidents in one suite, while Datadog unifies metrics, logs, APM traces, RUM and security signals.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:uptimerobot",
@@ -15900,6 +16050,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:boxes-dev": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:bpftrace": {
     "outgoing": [
       {
@@ -16340,7 +16494,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:revyl",
+        "target_id": "tech:browserstack",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Revyl provides cloud devices and builds for iOS, Android, web and macOS development and testing, while BrowserStack runs cross-browser and mobile tests on real browsers and devices via hosted grids.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:brunch": {
     "outgoing": [
@@ -17491,7 +17658,19 @@
     "incoming": []
   },
   "tech:cactus-compute": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:ollama",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cactus Compute runs on-device inference locally without a server, while Ollama is a local open-weight LLM runner with an HTTP inference server.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:caddy": {
@@ -18309,6 +18488,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:caution": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cbor2": {
     "outgoing": [],
     "incoming": []
@@ -18993,7 +19176,19 @@
     "incoming": []
   },
   "tech:chargebee": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:paddle",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Chargebee automates subscription billing through external payment gateways, while Paddle is a merchant-of-record platform handling checkout, payments, tax and invoicing itself.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:charles": {
@@ -19979,6 +20174,18 @@
         ]
       },
       {
+        "source_id": "tech:onlook",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Onlook is a visual editor for React and Next.js code with AI assistance from Claude and Codex.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:opencode",
         "target_id": "tech:claude-code",
         "relation": "alternative_to",
@@ -20013,6 +20220,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:wakeshift",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Wakeshift delivers MCP server events to sleeping agents such as Claude Code, Codex and Cursor via typed SDKs or HTTP.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
   },
@@ -20043,7 +20262,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:scale-ai",
+        "target_id": "tech:cleanlab",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Scale AI turns raw data into training and evaluation data for enterprises, while Cleanlab is a Python library for finding label errors, outliers and duplicates in datasets.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:clearml": {
     "outgoing": [
@@ -20892,6 +21124,18 @@
         ]
       },
       {
+        "source_id": "tech:archil",
+        "target_id": "tech:cloudflare-r2",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Archil is an S3-compatible filesystem connecting agents and sandboxes to persistent data with bring-your-own-bucket storage, while Cloudflare R2 is S3-compatible object storage with zero egress fees.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:gcs",
         "target_id": "tech:cloudflare-r2",
         "relation": "alternative_to",
@@ -21603,6 +21847,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:codag": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:code-server": {
@@ -22543,6 +22791,18 @@
         ]
       },
       {
+        "source_id": "tech:executor",
+        "target_id": "tech:composio",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both connect SaaS accounts for agents; Executor additionally lets you modify tools and build apps/automations on the connections, Composio is connector-focused.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:relevance-ai",
         "target_id": "tech:composio",
         "relation": "alternative_to",
@@ -23335,7 +23595,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:ryvn",
+        "target_id": "tech:coolify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ryvn deploys and observes products inside customer clouds from one BYOC control plane, while Coolify is a self-hosted PaaS deploying applications and services to your own servers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:copy-webpack-plugin": {
     "outgoing": [],
@@ -24626,6 +24899,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:current": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cursor": {
     "outgoing": [
       {
@@ -24889,6 +25166,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:autosana",
+        "target_id": "tech:cypress",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Autosana uses AI agents with self-healing tests on cloud browsers and devices, while Cypress is a JavaScript end-to-end testing framework running tests in a real browser.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:karate",
         "target_id": "tech:cypress",
@@ -25298,6 +25587,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:databuddy": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:datadog": {
     "outgoing": [
       {
@@ -25346,6 +25639,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:better-stack",
+        "target_id": "tech:datadog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Better Stack combines logs, traces, metrics, error tracking, uptime and incidents in one suite, while Datadog unifies metrics, logs, APM traces, RUM and security signals.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -27305,8 +27610,33 @@
     "incoming": []
   },
   "tech:dify": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:langflow",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dify is an agent platform with a visual workflow studio and RAG pipelines, while Langflow is a visual Python framework for building agents and flows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:langflow",
+        "target_id": "tech:dify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Langflow is a visual Python framework for building agents and flows, while Dify is an agent platform with a visual workflow studio and RAG pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:digitalocean": {
     "outgoing": [
@@ -30746,8 +31076,33 @@
     ]
   },
   "tech:dynatrace": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:splunk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dynatrace is an APM and observability platform with automated root-cause analysis, while Splunk is a data platform for searching and monitoring machine data at scale.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:splunk",
+        "target_id": "tech:dynatrace",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Splunk searches and monitors machine data at scale, while Dynatrace provides APM and observability with automated root-cause analysis.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:e2b": {
     "outgoing": [
@@ -30945,6 +31300,22 @@
         ]
       }
     ]
+  },
+  "tech:e2e": {
+    "outgoing": [
+      {
+        "target_id": "tech:playwright",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both drive browser end-to-end tests; e2e adds agent goals and cache replay on top of Playwright for web, Playwright alone stays deterministic-only.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:earthly": {
     "outgoing": [
@@ -33269,6 +33640,22 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:executor": {
+    "outgoing": [
+      {
+        "target_id": "tech:composio",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both connect SaaS accounts for agents; Executor additionally lets you modify tools and build apps/automations on the connections, Composio is connector-focused.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:exllamav2": {
     "outgoing": [
       {
@@ -33323,6 +33710,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:expanse": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:expo": {
@@ -34685,7 +35076,20 @@
   },
   "tech:fastmcp": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:manufact",
+        "target_id": "tech:fastmcp",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Manufact offers build presets including FastMCP for Python and TypeScript MCP servers, with Dockerfile stacks and preview MCP URLs for other stacks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:fastq": {
     "outgoing": [
@@ -35423,6 +35827,10 @@
     ],
     "incoming": []
   },
+  "tech:flashdrive": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:flask": {
     "outgoing": [
       {
@@ -35834,6 +36242,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:fluid": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:flutter": {
@@ -38790,6 +39202,23 @@
         ]
       }
     ],
+    "incoming": [
+      {
+        "source_id": "tech:mintlify",
+        "target_id": "tech:gitbook",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mintlify hosts documentation from Git with search, an MCP server and AI writing agents, while GitBook hosts collaborative documentation with Git sync and custom domains.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:gitcafe": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:gitflow": {
@@ -39435,6 +39864,35 @@
         "target_version_range": null,
         "conditions": "Often paired with Gitleaks for dedicated git-history secret detection.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:gitnexus": {
+    "outgoing": [
+      {
+        "target_id": "tech:graphify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both build a code knowledge graph for agents over MCP; GitNexus resolves compiler-grade call chains and blast radius locally, Graphify adds shared memory/wiki/PR review.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:graphify",
+        "target_id": "tech:gitnexus",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both build a code knowledge graph for agents over MCP; Graphify adds shared Memory, wikis, and PR review, GitNexus focuses on resolved call chains and blast radius.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-001"
         ]
@@ -41630,6 +42088,39 @@
     ],
     "incoming": []
   },
+  "tech:graphide": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:graphify": {
+    "outgoing": [
+      {
+        "target_id": "tech:gitnexus",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both build a code knowledge graph for agents over MCP; Graphify adds shared Memory, wikis, and PR review, GitNexus focuses on resolved call chains and blast radius.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:gitnexus",
+        "target_id": "tech:graphify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both build a code knowledge graph for agents over MCP; GitNexus resolves compiler-grade call chains and blast radius locally, Graphify adds shared memory/wiki/PR review.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:graphiti": {
     "outgoing": [
       {
@@ -42767,6 +43258,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:silmaril",
+        "target_id": "tech:guardrails",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both guard LLM/agent inputs and outputs; Silmaril adds runtime identity, agent discovery, and enforcement across agents/MCP/gateways, Guardrails is a validation toolkit.",
+        "status": "conditional",
+        "evidence_ids": [
           "ev-002"
         ]
       }
@@ -44314,6 +44817,10 @@
     ],
     "incoming": []
   },
+  "tech:herdr": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hermes": {
     "outgoing": [
       {
@@ -45173,6 +45680,10 @@
     ],
     "incoming": []
   },
+  "tech:hoplite": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hoppscotch": {
     "outgoing": [
       {
@@ -45476,6 +45987,10 @@
         ]
       }
     ]
+  },
+  "tech:hue": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:huey": {
     "outgoing": [],
@@ -45839,6 +46354,10 @@
     "incoming": []
   },
   "tech:hyperframe": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:hyperprobe": {
     "outgoing": [],
     "incoming": []
   },
@@ -46623,6 +47142,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:interfaze": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:internlm2": {
     "outgoing": [],
     "incoming": []
@@ -46828,6 +47351,10 @@
     "incoming": []
   },
   "tech:isomorphic-git": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:isoquant": {
     "outgoing": [],
     "incoming": []
   },
@@ -52759,8 +53286,33 @@
     "incoming": []
   },
   "tech:langflow": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:dify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Langflow is a visual Python framework for building agents and flows, while Dify is an agent platform with a visual workflow studio and RAG pipelines.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:dify",
+        "target_id": "tech:langflow",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dify is an agent platform with a visual workflow studio and RAG pipelines, while Langflow is a visual Python framework for building agents and flows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:langfuse": {
     "outgoing": [
@@ -52820,6 +53372,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:agnost",
+        "target_id": "tech:langfuse",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both observe/evaluate LLM agents from traces; Agnost adds whole-conversation judging, eval drafting from production, and PR fixes, Langfuse is broader self-hostable tracing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -53688,6 +54252,30 @@
         ]
       },
       {
+        "source_id": "tech:launchdarkly-js-client-sdk",
+        "target_id": "tech:launchdarkly",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LaunchDarkly JS client SDK connects to the LaunchDarkly platform to evaluate browser feature flags.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:launchdarkly-node-server-sdk",
+        "target_id": "tech:launchdarkly",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LaunchDarkly Node server SDK connects to the LaunchDarkly platform to evaluate server-side feature flags.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:openfeature",
         "target_id": "tech:launchdarkly",
         "relation": "alternative_to",
@@ -53728,12 +54316,84 @@
     ]
   },
   "tech:launchdarkly-js-client-sdk": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:launchdarkly",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LaunchDarkly JS client SDK connects to the LaunchDarkly platform to evaluate browser feature flags.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:statsig-js-client",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript client SDKs for evaluating feature flags in the browser.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:statsig-js-client",
+        "target_id": "tech:launchdarkly-js-client-sdk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript client SDKs for evaluating feature flags in the browser.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:launchdarkly-node-server-sdk": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:launchdarkly",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LaunchDarkly Node server SDK connects to the LaunchDarkly platform to evaluate server-side feature flags.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:unleash-client",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Node.js client SDKs for evaluating feature flags in server applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:unleash-client",
+        "target_id": "tech:launchdarkly-node-server-sdk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Node.js client SDKs for evaluating feature flags in server applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:lazygit": {
     "outgoing": [
@@ -54269,8 +54929,33 @@
     "incoming": []
   },
   "tech:librechat": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:open-webui",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LibreChat unifies multiple model providers in one customizable chat interface, while Open WebUI connects any model behind one self-hosted workspace UI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:open-webui",
+        "target_id": "tech:librechat",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Open WebUI connects any model behind one self-hosted workspace UI with chat and RAG, while LibreChat unifies multiple model providers in one customizable interface.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:librosa": {
     "outgoing": [
@@ -54497,7 +55182,19 @@
     "incoming": []
   },
   "tech:lightsprint": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:paradev",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LightSprint is a shared cloud workspace where non-engineers build with agents on a codebase while engineering approves merges, while Paradev is a local-first desktop workspace running CLI coding agents in parallel worktrees.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:lighttpd": {
@@ -54561,11 +55258,35 @@
     "incoming": []
   },
   "tech:limrun": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:revyl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Limrun provides serverless iOS, Android, macOS and Windows machines for agents to build and test native apps, while Revyl provides cloud devices and builds for iOS, Android, web and macOS testing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:lingo-dev": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react-i18next",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lingo.dev runs configurable translation engines via CLI, API, MCP and GitHub App, while react-i18next provides React bindings for i18next translations.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:lingui-core": {
@@ -56585,7 +57306,19 @@
     "incoming": []
   },
   "tech:luminal": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:vllm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Luminal serves models on GPUs through a compiled inference API with per-token pricing, while vLLM is a high-throughput GPU serving engine using PagedAttention and continuous batching.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:lunr": {
@@ -57140,7 +57873,19 @@
     "incoming": []
   },
   "tech:manufact": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:fastmcp",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Manufact offers build presets including FastMCP for Python and TypeScript MCP servers, with Dockerfile stacks and preview MCP URLs for other stacks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:manypkg-cli": {
@@ -58226,6 +58971,18 @@
         ]
       },
       {
+        "source_id": "tech:memory-store",
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both store agent memory retrievable across sessions; MemStore is a team-shared MCP memory with checkin/record/recall, Mem0 is an embeddable memory layer.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:supermemory",
         "target_id": "tech:mem0",
         "relation": "alternative_to",
@@ -58411,6 +59168,22 @@
   },
   "tech:memory-cache": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:memory-store": {
+    "outgoing": [
+      {
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both store agent memory retrievable across sessions; MemStore is a team-shared MCP memory with checkin/record/recall, Mem0 is an embeddable memory layer.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:memray": {
@@ -59180,6 +59953,35 @@
     "incoming": []
   },
   "tech:mintlify": {
+    "outgoing": [
+      {
+        "target_id": "tech:gitbook",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mintlify hosts documentation from Git with search, an MCP server and AI writing agents, while GitBook hosts collaborative documentation with Git sync and custom domains.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:promptless",
+        "target_id": "tech:mintlify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Promptless watches product changes and drafts documentation updates for review, while Mintlify hosts documentation from Git with AI assistant and writing agents.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
+  "tech:mirrors": {
     "outgoing": [],
     "incoming": []
   },
@@ -65615,6 +66417,10 @@
     ],
     "incoming": []
   },
+  "tech:nodus-compute": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:nomad": {
     "outgoing": [
       {
@@ -66619,6 +67425,10 @@
     ],
     "incoming": []
   },
+  "tech:obsessiondb": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:obsidian": {
     "outgoing": [
       {
@@ -67175,6 +67985,18 @@
         ]
       },
       {
+        "source_id": "tech:cactus-compute",
+        "target_id": "tech:ollama",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cactus Compute runs on-device inference locally without a server, while Ollama is a local open-weight LLM runner with an HTTP inference server.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:codellama",
         "target_id": "tech:ollama",
         "relation": "integrates_with",
@@ -67463,6 +68285,10 @@
     ],
     "incoming": []
   },
+  "tech:onecli": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:onefetch": {
     "outgoing": [
       {
@@ -67478,7 +68304,19 @@
     "incoming": []
   },
   "tech:onlook": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Onlook is a visual editor for React and Next.js code with AI assistance from Claude and Codex.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:onnx": {
@@ -67728,8 +68566,33 @@
     "incoming": []
   },
   "tech:open-webui": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:librechat",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Open WebUI connects any model behind one self-hosted workspace UI with chat and RAG, while LibreChat unifies multiple model providers in one customizable interface.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:librechat",
+        "target_id": "tech:open-webui",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LibreChat unifies multiple model providers in one customizable chat interface, while Open WebUI connects any model behind one self-hosted workspace UI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:openai-agents": {
     "outgoing": [],
@@ -68276,7 +69139,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:antinuous",
+        "target_id": "tech:openai-swarm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Antinuous is a hosted platform running agent swarms on elastic compute for parallel experiments and simulations, while OpenAI Swarm is an archived educational multi-agent orchestration example.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:openapi-fetch": {
     "outgoing": [],
@@ -68520,8 +69396,24 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:openwork",
+        "target_id": "tech:opencode",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenWork is a free open-source desktop app built on OpenCode that runs AI agents on local files with any model or provider.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
+  },
+  "tech:opencrawl": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:opencv": {
     "outgoing": [
@@ -68874,6 +69766,10 @@
         ]
       }
     ]
+  },
+  "tech:openhack": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:openhands": {
     "outgoing": [
@@ -70160,8 +71056,33 @@
     ]
   },
   "tech:openwork": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:opencode",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenWork is a free open-source desktop app built on OpenCode that runs AI agents on local files with any model or provider.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:paradev",
+        "target_id": "tech:openwork",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Paradev is a local-first desktop workspace running many CLI coding agents in parallel worktrees, while OpenWork is a desktop app built on OpenCode running agents on local files.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:openwrt": {
     "outgoing": [
@@ -71284,8 +72205,45 @@
     "incoming": []
   },
   "tech:paddle": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:polar",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Paddle is a merchant-of-record billing platform handling checkout, payments, subscriptions and global tax, while Polar is an open-source billing platform and merchant of record handling usage billing and global sales tax.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:chargebee",
+        "target_id": "tech:paddle",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Chargebee automates subscription billing through external payment gateways, while Paddle is a merchant-of-record platform handling checkout, payments, tax and invoicing itself.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:polar",
+        "target_id": "tech:paddle",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Polar is an open-source billing platform and merchant of record for software companies, while Paddle is a merchant-of-record billing platform for SaaS and digital products.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:paddle-paddle-js": {
     "outgoing": [
@@ -71773,6 +72731,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:papaya": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:paradedb": {
     "outgoing": [
       {
@@ -71802,8 +72764,33 @@
     "incoming": []
   },
   "tech:paradev": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:openwork",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Paradev is a local-first desktop workspace running many CLI coding agents in parallel worktrees, while OpenWork is a desktop app built on OpenCode running agents on local files.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:lightsprint",
+        "target_id": "tech:paradev",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "LightSprint is a shared cloud workspace where non-engineers build with agents on a codebase while engineering approves merges, while Paradev is a local-first desktop workspace running CLI coding agents in parallel worktrees.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:paralleldrive-cuid2": {
     "outgoing": [
@@ -74572,6 +75559,18 @@
         ]
       },
       {
+        "source_id": "tech:e2e",
+        "target_id": "tech:playwright",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both drive browser end-to-end tests; e2e adds agent goals and cache replay on top of Playwright for web, Playwright alone stays deterministic-only.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:junit",
         "target_id": "tech:playwright",
         "relation": "alternative_to",
@@ -75189,8 +76188,33 @@
     "incoming": []
   },
   "tech:polar": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:paddle",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Polar is an open-source billing platform and merchant of record for software companies, while Paddle is a merchant-of-record billing platform for SaaS and digital products.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:paddle",
+        "target_id": "tech:polar",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Paddle is a merchant-of-record billing platform handling checkout, payments, subscriptions and global tax, while Polar is an open-source billing platform and merchant of record handling usage billing and global sales tax.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:polardb": {
     "outgoing": [
@@ -75325,7 +76349,19 @@
     "incoming": []
   },
   "tech:poolside": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:anthropic-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Poolside offers a hosted OpenAI-compatible API for its Laguna coding models, while the Anthropic API is a hosted platform for Claude models via the Messages API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:portage": {
@@ -77503,7 +78539,19 @@
     ]
   },
   "tech:probe": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:weights-and-biases",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Probe tracks ML experiments, coding-agent sessions and GPU capacity, while Weights and Biases logs training runs and provides experiment tracking and model management.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:processing": {
@@ -77883,7 +78931,19 @@
     ]
   },
   "tech:promptless": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:mintlify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Promptless watches product changes and drafts documentation updates for review, while Mintlify hosts documentation from Git with AI assistant and writing agents.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:prompts": {
@@ -83616,6 +84676,18 @@
         ]
       },
       {
+        "source_id": "tech:assistant-ui",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "assistant-ui is a React and TypeScript library distributed as @assistant-ui/react for building AI chat interfaces.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:atlaskit",
         "target_id": "tech:react",
         "relation": "requires",
@@ -84629,7 +85701,20 @@
   },
   "tech:react-i18next": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:lingo-dev",
+        "target_id": "tech:react-i18next",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lingo.dev runs configurable translation engines via CLI, API, MCP and GitHub App, while react-i18next provides React bindings for i18next translations.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:react-intl": {
     "outgoing": [],
@@ -85792,8 +86877,45 @@
     "incoming": []
   },
   "tech:relvy": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:superlog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Relvy is an AI debugging workspace investigating alerts, logs and code changes for production incidents, while Superlog scans telemetry for log anomalies and posts vetted issues to Slack.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:superlog",
+        "target_id": "tech:relvy",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Superlog scans telemetry for log anomalies and posts vetted production issues to Slack, while Relvy investigates production incidents from alerts, logs, metrics and recent code changes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:traceroot",
+        "target_id": "tech:relvy",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "traceroot traces AI agent runs and detects production failures with observability and evals, while Relvy investigates production incidents from existing observability stacks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:remark-gfm": {
     "outgoing": [],
@@ -86145,6 +87267,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:agentmail",
+        "target_id": "tech:resend",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "AgentMail gives AI agents programmatic inboxes via REST, SDKs and MCP, while Resend is a transactional email delivery API for applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:mailgun",
         "target_id": "tech:resend",
         "relation": "alternative_to",
@@ -86349,8 +87483,33 @@
     "incoming": []
   },
   "tech:revyl": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:browserstack",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Revyl provides cloud devices and builds for iOS, Android, web and macOS development and testing, while BrowserStack runs cross-browser and mobile tests on real browsers and devices via hosted grids.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:limrun",
+        "target_id": "tech:revyl",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Limrun provides serverless iOS, Android, macOS and Windows machines for agents to build and test native apps, while Revyl provides cloud devices and builds for iOS, Android, web and macOS testing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:rexx": {
     "outgoing": [
@@ -86914,6 +88073,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:routerplus": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:rpgmaker": {
@@ -87731,8 +88894,24 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:thunder-compute",
+        "target_id": "tech:runpod",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Thunder Compute rents persistent SSH GPU instances billed by the minute or second, while RunPod rents on-demand GPUs by the hour for training, inference and ephemeral pods.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
+  },
+  "tech:runware": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:runway": {
     "outgoing": [
@@ -88563,8 +89742,24 @@
       }
     ]
   },
-  "tech:ryvn": {
+  "tech:rystic": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:ryvn": {
+    "outgoing": [
+      {
+        "target_id": "tech:coolify",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ryvn deploys and observes products inside customer clouds from one BYOC control plane, while Coolify is a self-hosted PaaS deploying applications and services to your own servers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:s3-vectors": {
@@ -88983,7 +90178,19 @@
     "incoming": []
   },
   "tech:scale-ai": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:cleanlab",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Scale AI turns raw data into training and evaluation data for enterprises, while Cleanlab is a Python library for finding label errors, outliers and duplicates in datasets.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:scaleway": {
@@ -89627,6 +90834,10 @@
         ]
       }
     ]
+  },
+  "tech:screenpipe": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:scylladb": {
     "outgoing": [
@@ -91290,6 +92501,22 @@
     ],
     "incoming": []
   },
+  "tech:silmaril": {
+    "outgoing": [
+      {
+        "target_id": "tech:guardrails",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both guard LLM/agent inputs and outputs; Silmaril adds runtime identity, agent discovery, and enforcement across agents/MCP/gateways, Guardrails is a validation toolkit.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:simian-army": {
     "outgoing": [
       {
@@ -91350,6 +92577,10 @@
     "incoming": []
   },
   "tech:simplewebauthn-server": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:simulithic": {
     "outgoing": [],
     "incoming": []
   },
@@ -92919,6 +94150,10 @@
     ],
     "incoming": []
   },
+  "tech:sparkles": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:spdx-correct": {
     "outgoing": [],
     "incoming": []
@@ -93251,8 +94486,33 @@
     "incoming": []
   },
   "tech:splunk": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:dynatrace",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Splunk searches and monitors machine data at scale, while Dynatrace provides APM and observability with automated root-cause analysis.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:dynatrace",
+        "target_id": "tech:splunk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Dynatrace is an APM and observability platform with automated root-cause analysis, while Splunk is a data platform for searching and monitoring machine data at scale.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:spock": {
     "outgoing": [
@@ -93521,7 +94781,19 @@
     ]
   },
   "tech:spur": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:autosana",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Spur runs natural-language test intents as agentic end-to-end tests on hosted browsers and real devices, while Autosana runs self-healing AI E2E tests on cloud browsers, emulators and real phones.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:sql": {
@@ -94616,6 +95888,10 @@
     ],
     "incoming": []
   },
+  "tech:stacktrace": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:stagehand": {
     "outgoing": [
       {
@@ -94929,11 +96205,60 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:statsig-js-client",
+        "target_id": "tech:statsig",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Statsig JS client connects to the Statsig feature-flag platform to evaluate feature gates and dynamic configs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:statsig-js-client": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:statsig",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Statsig JS client connects to the Statsig feature-flag platform to evaluate feature gates and dynamic configs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:launchdarkly-js-client-sdk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript client SDKs for evaluating feature flags in the browser.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:launchdarkly-js-client-sdk",
+        "target_id": "tech:statsig-js-client",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript client SDKs for evaluating feature flags in the browser.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:statsmodels": {
     "outgoing": [
@@ -95833,6 +97158,18 @@
         ]
       },
       {
+        "source_id": "tech:ardent",
+        "target_id": "tech:supabase",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ardent clones Postgres databases for parallel agent testing and lists Supabase among the supported Postgres sources.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:cloudflare-r2",
         "target_id": "tech:supabase",
         "relation": "alternative_to",
@@ -95964,12 +97301,49 @@
     "incoming": []
   },
   "tech:superglue": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:airbyte",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "superglue automates ERP integration and migration for systems such as NetSuite, Sage Intacct and SAP, while Airbyte replicates data from APIs, databases and files into warehouses and lakes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:superlog": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:relvy",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Superlog scans telemetry for log anomalies and posts vetted production issues to Slack, while Relvy investigates production incidents from alerts, logs, metrics and recent code changes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:relvy",
+        "target_id": "tech:superlog",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Relvy is an AI debugging workspace investigating alerts, logs and code changes for production incidents, while Superlog scans telemetry for log anomalies and posts vetted issues to Slack.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:supermemory": {
     "outgoing": [
@@ -99776,7 +101150,19 @@
     "incoming": []
   },
   "tech:thunder-compute": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:runpod",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Thunder Compute rents persistent SSH GPU instances billed by the minute or second, while RunPod rents on-demand GPUs by the hour for training, inference and ephemeral pods.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:tidb": {
@@ -99954,6 +101340,10 @@
     "incoming": []
   },
   "tech:tiktoken": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tilion": {
     "outgoing": [],
     "incoming": []
   },
@@ -100494,6 +101884,10 @@
       }
     ]
   },
+  "tech:tolmo": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tomcat": {
     "outgoing": [
       {
@@ -100802,8 +102196,28 @@
     "outgoing": [],
     "incoming": []
   },
-  "tech:traceroot": {
+  "tech:traceforce": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:tracer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:traceroot": {
+    "outgoing": [
+      {
+        "target_id": "tech:relvy",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "traceroot traces AI agent runs and detects production failures with observability and evals, while Relvy investigates production incidents from existing observability stacks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:tracing": {
@@ -104497,11 +105911,59 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:unleash-client",
+        "target_id": "tech:unleash",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Unleash Node client connects to the Unleash feature-flag platform to evaluate flags in server applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:unleash-client": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:unleash",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Unleash Node client connects to the Unleash feature-flag platform to evaluate flags in server applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:launchdarkly-node-server-sdk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Node.js client SDKs for evaluating feature flags in server applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": [
+      {
+        "source_id": "tech:launchdarkly-node-server-sdk",
+        "target_id": "tech:unleash-client",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Node.js client SDKs for evaluating feature flags in server applications.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:unleash",
         "target_id": "tech:unleash-client",
@@ -106270,6 +107732,10 @@
     ],
     "incoming": []
   },
+  "tech:vespin": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:vhdl": {
     "outgoing": [
       {
@@ -107483,6 +108949,18 @@
         ]
       },
       {
+        "source_id": "tech:luminal",
+        "target_id": "tech:vllm",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Luminal serves models on GPUs through a compiled inference API with per-token pricing, while vLLM is a high-throughput GPU serving engine using PagedAttention and continuous batching.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:mistral",
         "target_id": "tech:vllm",
         "relation": "integrates_with",
@@ -107698,6 +109176,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:vorflux": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:vscode": {
@@ -108659,7 +110141,19 @@
     "incoming": []
   },
   "tech:wakeshift": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Wakeshift delivers MCP server events to sleeping agents such as Claude Code, Codex and Cursor via typed SDKs or HTTP.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:waku": {
@@ -109514,7 +111008,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:probe",
+        "target_id": "tech:weights-and-biases",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Probe tracks ML experiments, coding-agent sessions and GPU capacity, while Weights and Biases logs training runs and provides experiment tracking and model management.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:werkzeug": {
     "outgoing": [],
