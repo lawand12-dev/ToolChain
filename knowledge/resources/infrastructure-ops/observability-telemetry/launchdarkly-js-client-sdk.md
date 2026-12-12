@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:launchdarkly-js-client-sdk"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "LaunchDarkly JS Client SDK"
 aliases: []
@@ -37,7 +37,21 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:launchdarkly"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LaunchDarkly JS client SDK connects to the LaunchDarkly platform to evaluate browser feature flags."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:statsig-js-client"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are JavaScript client SDKs for evaluating feature flags in the browser."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @launchdarkly/js-client-sdk version 4.14.7 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@launchdarkly%2fjs-client-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "4.14.7", "observed_at": "2026-12-12"}

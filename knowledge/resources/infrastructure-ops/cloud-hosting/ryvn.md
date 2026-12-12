@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ryvn"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Ryvn"
 aliases: []
@@ -55,7 +55,14 @@ fit:
   tradeoffs:
     - statement: "Deployment/observability without SSH/VPN access into customer environments, traded against a hosted control-plane agent in each customer cloud and sales-gated pricing."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:coolify"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ryvn deploys and observes products inside customer clouds from one BYOC control plane, while Coolify is a self-hosted PaaS deploying applications and services to your own servers."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

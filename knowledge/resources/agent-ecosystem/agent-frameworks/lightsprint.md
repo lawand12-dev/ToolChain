@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lightsprint"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "LightSprint"
 aliases: []
@@ -68,7 +68,14 @@ fit:
   tradeoffs:
     - statement: "Team-wide agent collaboration and guardrails, traded against per-seat pricing plus your own model subscription/API costs."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:paradev"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LightSprint is a shared cloud workspace where non-engineers build with agents on a codebase while engineering approves merges, while Paradev is a local-first desktop workspace running CLI coding agents in parallel worktrees."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

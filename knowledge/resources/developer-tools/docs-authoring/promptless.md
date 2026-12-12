@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:promptless"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Promptless"
 aliases: ["promptless.ai"]
@@ -64,7 +64,14 @@ fit:
   tradeoffs:
     - statement: "Proactive drafting, screenshots, and citations reduce writer busywork, traded against per-page-band pricing and review workload."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:mintlify"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Promptless watches product changes and drafts documentation updates for review, while Mintlify hosts documentation from Git with AI assistant and writing agents."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

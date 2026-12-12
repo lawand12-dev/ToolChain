@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:open-webui"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Open WebUI"
 aliases: ["openwebui"]
@@ -60,7 +60,14 @@ fit:
   tradeoffs:
     - statement: "Self-hosted, model-agnostic UI with data staying on your infrastructure, traded against operating the app/database/model connections yourself and the branding clause."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:librechat"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Open WebUI connects any model behind one self-hosted workspace UI with chat and RAG, while LibreChat unifies multiple model providers in one customizable interface."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null

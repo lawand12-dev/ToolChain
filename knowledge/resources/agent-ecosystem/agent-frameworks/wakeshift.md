@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wakeshift"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Wakeshift"
 aliases: []
@@ -68,7 +68,14 @@ fit:
   tradeoffs:
     - statement: "One integration wakes every agent client, traded against delivery-count billing and trusting the wake layer with event payloads."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:claude-code"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Wakeshift delivers MCP server events to sleeping agents such as Claude Code, Codex and Cursor via typed SDKs or HTTP."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

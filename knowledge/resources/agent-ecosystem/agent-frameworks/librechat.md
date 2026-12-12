@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:librechat"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "LibreChat"
 aliases: []
@@ -60,7 +60,14 @@ fit:
   tradeoffs:
     - statement: "Unified multi-provider workspace with no licence fee, traded against operating auth, database, file/code-interpreter services, and tracking fast-moving pre-releases."
       evidence_ids: ["ev-002", "ev-003"]
-relationships: []
+relationships:
+  - target_id: "tech:open-webui"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LibreChat unifies multiple model providers in one customizable chat interface, while Open WebUI connects any model behind one self-hosted workspace UI."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null

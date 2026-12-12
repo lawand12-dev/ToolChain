@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:antinuous"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Antinuous"
 aliases: []
@@ -71,7 +71,14 @@ fit:
   tradeoffs:
     - statement: "Massively parallel runs and sourced artifacts, traded against weekly usage allowances and provider-list-price inference billing past limits."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:openai-swarm"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Antinuous is a hosted platform running agent swarms on elastic compute for parallel experiments and simulations, while OpenAI Swarm is an archived educational multi-agent orchestration example."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

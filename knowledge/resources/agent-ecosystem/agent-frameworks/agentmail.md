@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:agentmail"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "AgentMail"
 aliases: ["agentmail.to"]
@@ -71,7 +71,14 @@ fit:
   tradeoffs:
     - statement: "Agent-native inboxes and threading, traded against hosted mailbox custody and plan limits on inboxes, sends, and seats."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:resend"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "AgentMail gives AI agents programmatic inboxes via REST, SDKs and MCP, while Resend is a transactional email delivery API for applications."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dify"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Dify"
 aliases: []
@@ -73,7 +73,14 @@ fit:
   tradeoffs:
     - statement: "Full visual agent/RAG platform and cloud-to-self-hosted continuity, traded against modified-license restrictions and platform-operating overhead."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:langflow"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dify is an agent platform with a visual workflow studio and RAG pipelines, while Langflow is a visual Python framework for building agents and flows."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cactus-compute"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Cactus Compute"
 aliases: ["Cactus"]
@@ -59,7 +59,14 @@ fit:
   tradeoffs:
     - statement: "Tiny models fit consumer hardware and run offline, at the cost of capability limits versus large cloud models."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:ollama"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Cactus Compute runs on-device inference locally without a server, while Ollama is a local open-weight LLM runner with an HTTP inference server."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"

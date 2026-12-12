@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:better-stack"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Better Stack"
 aliases: ["BetterStack"]
@@ -62,7 +62,14 @@ fit:
   tradeoffs:
     - statement: "Integrated telemetry plus incident workflow with Sentry-compatible error tracking, traded against region-dependent per-GB pricing and suite lock-in."
       evidence_ids: ["ev-002", "ev-003"]
-relationships: []
+relationships:
+  - target_id: "tech:datadog"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Better Stack combines logs, traces, metrics, error tracking, uptime and incidents in one suite, while Datadog unifies metrics, logs, APM traces, RUM and security signals."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

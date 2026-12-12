@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openwork"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OpenWork"
 aliases: ["OpenWork Labs"]
@@ -69,7 +69,14 @@ fit:
   tradeoffs:
     - statement: "Local-file privacy and provider freedom, traded against BYO-key cost management and optional paid Cloud/Enterprise controls."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:opencode"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OpenWork is a free open-source desktop app built on OpenCode that runs AI agents on local files with any model or provider."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null

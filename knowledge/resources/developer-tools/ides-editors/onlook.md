@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:onlook"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Onlook"
 aliases: ["Onlook"]
@@ -60,7 +60,14 @@ fit:
   tradeoffs:
     - statement: "Designing directly in real code removes handoff drift, traded against a desktop-app workflow and custom-priced team features."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:claude-code"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Onlook is a visual editor for React and Next.js code with AI assistance from Claude and Codex."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:spur"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Spur"
 aliases: []
@@ -55,7 +55,14 @@ fit:
   tradeoffs:
     - statement: "Intent tests that adapt to UI changes with video/step evidence, traded against agent nondeterminism, vendor-hosted execution and demo-based pricing."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:autosana"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Spur runs natural-language test intents as agentic end-to-end tests on hosted browsers and real devices, while Autosana runs self-healing AI E2E tests on cloud browsers, emulators and real phones."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

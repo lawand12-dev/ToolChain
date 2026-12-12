@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dynatrace"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Dynatrace"
 aliases: []
@@ -65,7 +65,14 @@ fit:
   tradeoffs:
     - statement: "Broad observability with included trace/log allowances, traded against annual-commitment budgeting and per-host/per-GiB rate-card consumption."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:splunk"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dynatrace is an APM and observability platform with automated root-cause analysis, while Splunk is a data platform for searching and monitoring machine data at scale."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

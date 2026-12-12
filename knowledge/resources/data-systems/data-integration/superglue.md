@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:superglue"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "superglue"
 aliases: ["Superglue"]
@@ -58,7 +58,14 @@ fit:
   tradeoffs:
     - statement: "Agent-driven migrations cut consultant hours per project, traded against opaque project pricing and enterprise sales engagement."
       evidence_ids: ["ev-003"]
-relationships: []
+relationships:
+  - target_id: "tech:airbyte"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "superglue automates ERP integration and migration for systems such as NetSuite, Sage Intacct and SAP, while Airbyte replicates data from APIs, databases and files into warehouses and lakes."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

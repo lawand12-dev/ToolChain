@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:chargebee"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Chargebee"
 aliases: []
@@ -55,7 +55,14 @@ fit:
   tradeoffs:
     - statement: "Deep subscription/usage billing and finance tooling, traded against volume-based fees plus add-on pricings for CPQ, RevRec, entities and gateway features."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:paddle"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Chargebee automates subscription billing through external payment gateways, while Paddle is a merchant-of-record platform handling checkout, payments, tax and invoicing itself."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

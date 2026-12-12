@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:splunk"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Splunk"
 aliases: []
@@ -55,7 +55,14 @@ fit:
   tradeoffs:
     - statement: "Mature search/analytics and deployment choice (cloud or on-prem), traded against quote-based enterprise contracts and capacity-model complexity."
       evidence_ids: ["ev-002", "ev-003"]
-relationships: []
+relationships:
+  - target_id: "tech:dynatrace"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Splunk searches and monitors machine data at scale, while Dynatrace provides APM and observability with automated root-cause analysis."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

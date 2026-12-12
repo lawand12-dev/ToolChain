@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:paradev"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Paradev"
 aliases: ["ParadevAI"]
@@ -76,7 +76,14 @@ fit:
   tradeoffs:
     - statement: "Parallel agents with per-task worktrees and one review surface, traded against your own agent subscriptions and GB-hour cloud-workspace metering on paid plans."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:openwork"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Paradev is a local-first desktop workspace running many CLI coding agents in parallel worktrees, while OpenWork is a desktop app built on OpenCode running agents on local files."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null

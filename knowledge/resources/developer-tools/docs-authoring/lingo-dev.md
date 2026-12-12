@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lingo-dev"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Lingo.dev"
 aliases: ["lingo.dev"]
@@ -68,7 +68,14 @@ fit:
   tradeoffs:
     - statement: "Engine consistency and quality tooling, traded against per-token infrastructure fees on top of pass-through LLM costs."
       evidence_ids: ["ev-003"]
-relationships: []
+relationships:
+  - target_id: "tech:react-i18next"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lingo.dev runs configurable translation engines via CLI, API, MCP and GitHub App, while react-i18next provides React bindings for i18next translations."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

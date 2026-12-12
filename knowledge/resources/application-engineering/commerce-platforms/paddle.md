@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:paddle"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Paddle"
 aliases: []
@@ -53,7 +53,14 @@ fit:
   tradeoffs:
     - statement: "One all-inclusive 5% + 50c transaction price with no monthly fee, traded against paying that percentage on every transaction at any volume unless custom pricing is negotiated."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:polar"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Paddle is a merchant-of-record billing platform handling checkout, payments, subscriptions and global tax, while Polar is an open-source billing platform and merchant of record handling usage billing and global sales tax."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

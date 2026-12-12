@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:poolside"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Poolside"
 aliases: ["Laguna"]
@@ -57,7 +57,14 @@ fit:
   tradeoffs:
     - statement: "Hosted convenience and self-hostable weights, traded against licenses that vary by model and fast-moving model revisions."
       evidence_ids: ["ev-001", "ev-003"]
-relationships: []
+relationships:
+  - target_id: "tech:anthropic-api"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Poolside offers a hosted OpenAI-compatible API for its Laguna coding models, while the Anthropic API is a hosted platform for Claude models via the Messages API."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

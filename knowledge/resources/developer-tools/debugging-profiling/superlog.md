@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:superlog"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Superlog"
 aliases: []
@@ -68,7 +68,14 @@ fit:
   tradeoffs:
     - statement: "Continuous fingerprinting/anomaly investigation with dedupe against Linear/GitHub/Slack/alerts, traded against per-finding pricing and hosted telemetry retention."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:relvy"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Superlog scans telemetry for log anomalies and posts vetted production issues to Slack, while Relvy investigates production incidents from alerts, logs, metrics and recent code changes."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

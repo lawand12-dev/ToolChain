@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:revyl"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Revyl"
 aliases: []
@@ -66,7 +66,14 @@ fit:
   tradeoffs:
     - statement: "One shared free-minute allowance covers AI usage, builds, and sessions, traded against per-minute overage charges past the allowance."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:browserstack"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Revyl provides cloud devices and builds for iOS, Android, web and macOS development and testing, while BrowserStack runs cross-browser and mobile tests on real browsers and devices via hosted grids."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

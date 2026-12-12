@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mintlify"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Mintlify"
 aliases: []
@@ -66,7 +66,14 @@ fit:
   tradeoffs:
     - statement: "Managed hosting and AI tooling, traded against Pro pricing being steep for small teams and AI features consuming credits."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:gitbook"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Mintlify hosts documentation from Git with search, an MCP server and AI writing agents, while GitBook hosts collaborative documentation with Git sync and custom domains."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

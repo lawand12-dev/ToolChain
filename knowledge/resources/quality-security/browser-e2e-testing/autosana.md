@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:autosana"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Autosana"
 aliases: []
@@ -66,7 +66,14 @@ fit:
   tradeoffs:
     - statement: "Agent-authored flows reduce maintenance, traded against per-AI-step and device-minute usage charges."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:cypress"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Autosana uses AI agents with self-healing tests on cloud browsers and devices, while Cypress is a JavaScript end-to-end testing framework running tests in a real browser."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

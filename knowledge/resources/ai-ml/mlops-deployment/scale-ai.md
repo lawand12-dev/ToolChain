@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:scale-ai"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Scale AI"
 aliases: ["Scale"]
@@ -57,7 +57,14 @@ fit:
   tradeoffs:
     - statement: "Frontier data/eval operations and services, traded against enterprise sales engagement and vendor-operated human-review pipelines."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:cleanlab"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Scale AI turns raw data into training and evaluation data for enterprises, while Cleanlab is a Python library for finding label errors, outliers and duplicates in datasets."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

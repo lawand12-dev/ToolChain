@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:manufact"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Manufact"
 aliases: ["Manufact MCP Cloud", "mcp-use cloud"]
@@ -71,7 +71,14 @@ fit:
   tradeoffs:
     - statement: "One-click deploys, previews, checks, and analytics, traded against usage metering for tool calls, eval runs, publishing runs, and bandwidth."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:fastmcp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Manufact offers build presets including FastMCP for Python and TypeScript MCP servers, with Dockerfile stacks and preview MCP URLs for other stacks."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

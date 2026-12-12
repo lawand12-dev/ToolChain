@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:relvy"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Relvy"
 aliases: ["Relvy AI"]
@@ -53,7 +53,14 @@ fit:
   tradeoffs:
     - statement: "Continuous automated debugging of alerts/logs with guided correction, traded against hosted access to sensitive telemetry and unverified public pricing."
       evidence_ids: ["ev-002", "ev-003"]
-relationships: []
+relationships:
+  - target_id: "tech:superlog"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Relvy is an AI debugging workspace investigating alerts, logs and code changes for production incidents, while Superlog scans telemetry for log anomalies and posts vetted issues to Slack."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

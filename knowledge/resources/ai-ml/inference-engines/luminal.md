@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:luminal"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Luminal"
 aliases: ["Luminal AI"]
@@ -58,7 +58,14 @@ fit:
   tradeoffs:
     - statement: "Compiled serving can be faster/cheaper per token, traded against hosted-model availability and provider rate limits."
       evidence_ids: ["ev-003"]
-relationships: []
+relationships:
+  - target_id: "tech:vllm"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Luminal serves models on GPUs through a compiled inference API with per-token pricing, while vLLM is a high-throughput GPU serving engine using PagedAttention and continuous batching."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

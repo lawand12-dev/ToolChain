@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:thunder-compute"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Thunder Compute"
 aliases: []
@@ -56,7 +56,14 @@ fit:
   tradeoffs:
     - statement: "Simple per-minute GPU pricing and no egress fees, traded against on-demand availability (a GPU type can be sold out)."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:runpod"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Thunder Compute rents persistent SSH GPU instances billed by the minute or second, while RunPod rents on-demand GPUs by the hour for training, inference and ephemeral pods."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

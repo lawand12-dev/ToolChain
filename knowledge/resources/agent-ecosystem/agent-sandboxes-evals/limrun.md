@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:limrun"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Limrun"
 aliases: []
@@ -71,7 +71,14 @@ fit:
   tradeoffs:
     - statement: "Warm native build/test machines with streaming logs, traded against per-minute runtime/build rates that differ by platform and warm/active state."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:revyl"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Limrun provides serverless iOS, Android, macOS and Windows machines for agents to build and test native apps, while Revyl provides cloud devices and builds for iOS, Android, web and macOS testing."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

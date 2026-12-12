@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ardent"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Ardent"
 aliases: ["TryArdent"]
@@ -68,7 +68,14 @@ fit:
   tradeoffs:
     - statement: "Seconds-fast, storage-efficient clones and zero production blast radius, traded against per-CU-hour compute and per-GB-month storage billing."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:supabase"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ardent clones Postgres databases for parallel agent testing and lists Supabase among the supported Postgres sources."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

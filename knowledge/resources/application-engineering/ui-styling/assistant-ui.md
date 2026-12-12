@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:assistant-ui"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "assistant-ui"
 aliases: []
@@ -59,7 +59,14 @@ fit:
   tradeoffs:
     - statement: "Polished chat UX out of the box, traded against adopting its runtime/store model and React 18/19 peer requirements."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "assistant-ui is a React and TypeScript library distributed as @assistant-ui/react for building AI chat interfaces."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"

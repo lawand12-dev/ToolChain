@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:traceroot"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "traceroot"
 aliases: ["TraceRoot", "traceroot-ai"]
@@ -73,7 +73,14 @@ fit:
   tradeoffs:
     - statement: "Full self-hosting and agent-specific debugging, traded against operating the stack and judging which features are Apache-2.0 vs enterprise-licensed."
       evidence_ids: ["ev-004"]
-relationships: []
+relationships:
+  - target_id: "tech:relvy"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "traceroot traces AI agent runs and detects production failures with observability and evals, while Relvy investigates production incidents from existing observability stacks."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null

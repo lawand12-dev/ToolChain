@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:polar"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Polar"
 aliases: ["Polar.sh"]
@@ -71,7 +71,14 @@ fit:
   tradeoffs:
     - statement: "Transparent plan fees that buy down transaction percentages, traded against per-transaction MoR fees on every sale."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:paddle"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Polar is an open-source billing platform and merchant of record for software companies, while Paddle is a merchant-of-record billing platform for SaaS and digital products."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

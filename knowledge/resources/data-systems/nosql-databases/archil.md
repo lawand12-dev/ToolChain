@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:archil"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Archil"
 aliases: []
@@ -69,7 +69,14 @@ fit:
   tradeoffs:
     - statement: "Managed disks and BYO-bucket portability are convenient, traded against monthly-minimum billing and per-GB egress outside Archil ($0.07/GB)."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:cloudflare-r2"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Archil is an S3-compatible filesystem connecting agents and sandboxes to persistent data with bring-your-own-bucket storage, while Cloudflare R2 is S3-compatible object storage with zero egress fees."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

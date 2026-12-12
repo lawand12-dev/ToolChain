@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:probe"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Probe"
 aliases: ["useprobe"]
@@ -68,7 +68,14 @@ fit:
   tradeoffs:
     - statement: "Agent-aware tracking (sessions, rollout inspection, failure triage, GPU capacity) traded against per-team pricing plus storage/AI-credit metering."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:weights-and-biases"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Probe tracks ML experiments, coding-agent sessions and GPU capacity, while Weights and Biases logs training runs and provides experiment tracking and model management."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
