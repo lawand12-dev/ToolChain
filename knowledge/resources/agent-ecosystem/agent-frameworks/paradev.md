@@ -1,10 +1,10 @@
 ---
 schema_version: "2.0.0"
 id: "tech:paradev"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Paradev"
-aliases: ["Superset", "ParadevAI"]
+aliases: ["ParadevAI"]
 summary: "Local-first desktop workspace for running many CLI coding agents in parallel, each in its own Git worktree, with diff/PR review and optional cloud workspaces and automations."
 primary_category: "agent-ecosystem"
 subcategory: "agent-frameworks"
