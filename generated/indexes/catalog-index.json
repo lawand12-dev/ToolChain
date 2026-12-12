@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T18:34:52.000Z",
+  "generated_at": "2026-12-12T18:39:08.000Z",
   "schema_version": "2.0.0",
-  "total_resources": 3141,
+  "total_resources": 3171,
   "items": [
     {
       "id": "mcp:airtable-mcp",
@@ -270,6 +270,27 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "mcp:docs7",
+      "name": "Docs7 MCP",
+      "kind": "mcp_server",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/docs7.md",
+      "tags": [
+        "mcp",
+        "documentation",
+        "version-aware",
+        "read-only",
+        "typescript"
+      ],
+      "summary": "Upstash MCP server giving coding agents current, version-specific library documentation and code examples in context.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "experimental",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "mcp:everything",
@@ -5752,12 +5773,12 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:antinous",
+      "id": "tech:antinuous",
       "name": "Antinuous",
       "kind": "cloud_service",
       "primary_category": "agent-ecosystem",
       "subcategory": "agent-frameworks",
-      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/antinous.md",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/antinuous.md",
       "tags": [
         "managed-saas",
         "free-tier",
@@ -6285,6 +6306,28 @@
       "summary": "Tool-use platform that gives AI agents secure, authenticated access to external services and actions through managed tool infrastructure.",
       "latest_stable": null,
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:archil",
+      "name": "Archil",
+      "kind": "cloud_service",
+      "primary_category": "data-systems",
+      "subcategory": "nosql-databases",
+      "path": "knowledge/resources/data-systems/nosql-databases/archil.md",
+      "tags": [
+        "managed-saas",
+        "object-storage",
+        "database",
+        "api-first",
+        "sandbox",
+        "y-combinator"
+      ],
+      "summary": "High-performance S3-compatible filesystem service connecting AI agents and sandboxes to persistent data, with serverless tool calls, bring-your-own-bucket storage, and sandbox compute.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -6820,6 +6863,28 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:assistant-ui",
+      "name": "assistant-ui",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "ui-styling",
+      "path": "knowledge/resources/application-engineering/ui-styling/assistant-ui.md",
+      "tags": [
+        "open-source",
+        "react",
+        "typescript",
+        "llm-sdk",
+        "components",
+        "y-combinator"
+      ],
+      "summary": "Open-source React/TypeScript library for building production-grade AI chat interfaces, distributed as the npm package @assistant-ui/react under MIT.",
+      "latest_stable": "0.15.40",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:asterisk",
@@ -7381,6 +7446,26 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:autogpt",
+      "name": "AutoGPT",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/autogpt.md",
+      "tags": [
+        "self-hosted",
+        "agent-framework",
+        "workflows",
+        "api-first"
+      ],
+      "summary": "Agent platform and open-source project for building/deploying AI experts and workflows, plus the classic autonomous AutoGPT agent.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:autoprefixer",
       "name": "autoprefixer",
       "kind": "developer_tool",
@@ -7393,6 +7478,29 @@
       "summary": "Parse CSS and add vendor prefixes to CSS rules using values from the Can I Use website.",
       "latest_stable": "10.7.1",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:autosana",
+      "name": "Autosana",
+      "kind": "cloud_service",
+      "primary_category": "quality-security",
+      "subcategory": "browser-e2e-testing",
+      "path": "knowledge/resources/quality-security/browser-e2e-testing/autosana.md",
+      "tags": [
+        "managed-saas",
+        "browser-automation",
+        "e2e-testing",
+        "testing",
+        "mobile",
+        "ci-cd",
+        "y-combinator"
+      ],
+      "summary": "AI-powered E2E testing agents for mobile and web apps that run self-healing tests on cloud browsers, emulators, simulators, and real phones, with CLI/API/MCP automation.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -8789,6 +8897,28 @@
       "summary": "Fast, synchronous SQLite3 bindings for Node with a simple API.",
       "latest_stable": "13.2.0",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:better-stack",
+      "name": "Better Stack",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/better-stack.md",
+      "tags": [
+        "managed-saas",
+        "observability",
+        "incident-management",
+        "error-tracking",
+        "metrics",
+        "free-tier"
+      ],
+      "summary": "Hosted observability suite combining logs, traces, metrics, error tracking, uptime monitoring, incident management and status pages, with a free personal tier and usage or bundle pricing.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -10347,6 +10477,28 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:cactus-compute",
+      "name": "Cactus Compute",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "inference-engines",
+      "path": "knowledge/resources/ai-ml/inference-engines/cactus-compute.md",
+      "tags": [
+        "open-source",
+        "local-inference",
+        "python",
+        "llm",
+        "quantization",
+        "y-combinator"
+      ],
+      "summary": "Apache-2.0 on-device AI inference framework and small models (Needle, Whistle, Mirage) running text, voice, and vision inference locally on consumer hardware without a server.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:caddy",
       "name": "Caddy",
       "kind": "developer_tool",
@@ -11273,6 +11425,26 @@
       "summary": "Universal character encoding detector.",
       "latest_stable": "7.7.0",
       "license_spdx": "0BSD",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:chargebee",
+      "name": "Chargebee",
+      "kind": "cloud_service",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/chargebee.md",
+      "tags": [
+        "managed-saas",
+        "payments",
+        "api-first",
+        "analytics"
+      ],
+      "summary": "Subscription billing platform for recurring revenue workflows covering pricing, invoicing, usage-based billing, payments via external gateways, revenue recognition and retention experiments.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -16746,6 +16918,27 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:dify",
+      "name": "Dify",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/dify.md",
+      "tags": [
+        "source-available",
+        "self-hosted",
+        "agent-framework",
+        "rag",
+        "workflows"
+      ],
+      "summary": "Open-source AI agent/application platform with visual workflow studio, RAG knowledge pipelines, and multi-deployment publishing.",
+      "latest_stable": "1.21.0",
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:digitalocean",
       "name": "DigitalOcean",
       "kind": "cloud_service",
@@ -17972,6 +18165,26 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:dynatrace",
+      "name": "Dynatrace",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/dynatrace.md",
+      "tags": [
+        "managed-saas",
+        "observability",
+        "analytics",
+        "api-first"
+      ],
+      "summary": "Proprietary APM and observability platform covering infrastructure, application, log, RUM and synthetic monitoring with automated root-cause analysis under an annual platform commitment.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:e2b",
@@ -22039,6 +22252,27 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:gbrain",
+      "name": "GBrain",
+      "kind": "cloud_service",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-memory-context",
+      "path": "knowledge/resources/agent-ecosystem/agent-memory-context/gbrain.md",
+      "tags": [
+        "managed-saas",
+        "api-first",
+        "mcp",
+        "memory",
+        "y-combinator"
+      ],
+      "summary": "Hosted team workspace giving every AI (Claude, ChatGPT, Codex, Cursor, terminal) one shared, plain-file memory plus connected accounts and scheduled skills under per-AI permissions.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:gbstudio",
@@ -29894,6 +30128,27 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:langflow",
+      "name": "Langflow",
+      "kind": "library",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/langflow.md",
+      "tags": [
+        "open-source",
+        "python",
+        "agent-framework",
+        "workflows",
+        "rag"
+      ],
+      "summary": "Open-source Python visual framework for building AI agents and flows with drag-and-drop components, APIs, and MCP support.",
+      "latest_stable": "1.14.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:langfuse",
       "name": "Langfuse",
       "kind": "developer_tool",
@@ -30442,6 +30697,27 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:librechat",
+      "name": "LibreChat",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/librechat.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "llm",
+        "mcp",
+        "rag"
+      ],
+      "summary": "Open-source AI chat platform unifying multiple model providers in one customizable interface with agents, tools, memory, and search.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:librosa",
       "name": "librosa",
       "kind": "library",
@@ -30695,6 +30971,27 @@
       "summary": "Serverless cloud compute for agents to build and test native apps on warm iOS, Android, macOS, and Windows machines, simulators, and emulators via CLI, API, and MCP.",
       "latest_stable": null,
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:lingo-dev",
+      "name": "Lingo.dev",
+      "kind": "cloud_service",
+      "primary_category": "developer-tools",
+      "subcategory": "docs-authoring",
+      "path": "knowledge/resources/developer-tools/docs-authoring/lingo-dev.md",
+      "tags": [
+        "managed-saas",
+        "api-first",
+        "cli-first",
+        "llm",
+        "y-combinator"
+      ],
+      "summary": "Localization engineering platform that runs configurable translation engines (LLM models, glossary, rules, brand voice) via CLI, API, MCP, and GitHub App, with pay-as-you-go token pricing.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -31830,6 +32127,28 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:luminal",
+      "name": "Luminal",
+      "kind": "cloud_service",
+      "primary_category": "ai-ml",
+      "subcategory": "inference-engines",
+      "path": "knowledge/resources/ai-ml/inference-engines/luminal.md",
+      "tags": [
+        "managed-saas",
+        "gpu-inference",
+        "llm-api",
+        "compiler",
+        "rust",
+        "y-combinator"
+      ],
+      "summary": "Compiled inference serving API that serves models on GPUs/accelerators with per-token pricing, paired with an open-source Rust inference compiler SDK (dual MIT/Apache-2.0).",
+      "latest_stable": null,
+      "license_spdx": "MIT OR Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:lunr",
@@ -33778,6 +34097,28 @@
       "summary": "Minitest is Ruby's standard test library providing assertions, autorun test discovery, mocks/stubs, benchmarks, and spec-style expectations, bundled with modern Ruby.",
       "latest_stable": "6.1.0",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:mintlify",
+      "name": "Mintlify",
+      "kind": "cloud_service",
+      "primary_category": "developer-tools",
+      "subcategory": "docs-authoring",
+      "path": "knowledge/resources/developer-tools/docs-authoring/mintlify.md",
+      "tags": [
+        "managed-saas",
+        "documentation",
+        "api-first",
+        "mcp",
+        "markdown",
+        "y-combinator"
+      ],
+      "summary": "AI documentation platform that hosts docs from Git (Markdown/MDX) with search, custom domains, an MCP server, and AI assistant/writing agents, on Free/Pro/Enterprise plans.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -37752,6 +38093,26 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:open-webui",
+      "name": "Open WebUI",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/open-webui.md",
+      "tags": [
+        "self-hosted",
+        "llm",
+        "rag",
+        "api-first"
+      ],
+      "summary": "Self-hosted AI interface connecting any model behind one workspace UI with chat, RAG, tools, functions, and admin controls.",
+      "latest_stable": "0.14.0",
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:openai-agents",
       "name": "OpenAI Agents SDK (TS)",
       "kind": "framework",
@@ -39387,6 +39748,25 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:paddle",
+      "name": "Paddle",
+      "kind": "cloud_service",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/paddle.md",
+      "tags": [
+        "managed-saas",
+        "payments",
+        "api-first"
+      ],
+      "summary": "Merchant-of-record billing platform for SaaS and digital products handling checkout, payments, subscriptions, global tax and VAT compliance, fraud protection and invoicing for a per-transaction fee.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:paddle-paddle-js",
       "name": "@paddle/paddle-js",
       "kind": "library",
@@ -39641,6 +40021,27 @@
       "summary": "Postgres search and analytics extension making BM25 text search, vector and hybrid search, filters, facets, and joins fast inside the same database.",
       "latest_stable": "0.28.0",
       "license_spdx": "AGPL-3.0-only",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:paradev",
+      "name": "Paradev",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/paradev.md",
+      "tags": [
+        "desktop",
+        "coding-agent",
+        "cli-first",
+        "mcp",
+        "y-combinator"
+      ],
+      "summary": "Local-first desktop workspace for running many CLI coding agents in parallel, each in its own Git worktree, with diff/PR review and optional cloud workspaces and automations.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -41608,6 +42009,26 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:polar",
+      "name": "Polar",
+      "kind": "cloud_service",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/polar.md",
+      "tags": [
+        "open-source",
+        "managed-saas",
+        "payments",
+        "api-first"
+      ],
+      "summary": "Open-source billing platform and Merchant of Record for software and AI companies handling payments, subscriptions, usage-based billing, credits and global sales tax through one API.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:polardb",
       "name": "PolarDB",
       "kind": "database_engine",
@@ -42473,6 +42894,27 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:probe",
+      "name": "Probe",
+      "kind": "cloud_service",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/probe.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "api-first",
+        "mcp",
+        "y-combinator"
+      ],
+      "summary": "Hosted research platform for the agentic era that tracks ML experiments and coding-agent sessions, inspects failing runs, and shows GPU/compute capacity across teams.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:processing",
@@ -46598,6 +47040,27 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:relvy",
+      "name": "Relvy",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/relvy.md",
+      "tags": [
+        "managed-saas",
+        "observability",
+        "incident-management",
+        "debugging",
+        "y-combinator"
+      ],
+      "summary": "AI debugging workspace for production incidents that connects to existing observability stacks to investigate alerts and logs, find root causes from metrics and recent code changes, and answer follow-up questions in Slack.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:remark-gfm",
       "name": "remark-gfm",
       "kind": "library",
@@ -47071,6 +47534,29 @@
       "summary": "revive is a fast, configurable Go linter that checks Go source against selectable rules (naming, errors, exports) standalone or through golangci-lint.",
       "latest_stable": "1.17.1",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:revyl",
+      "name": "Revyl",
+      "kind": "cloud_service",
+      "primary_category": "quality-security",
+      "subcategory": "browser-e2e-testing",
+      "path": "knowledge/resources/quality-security/browser-e2e-testing/revyl.md",
+      "tags": [
+        "managed-saas",
+        "browser-automation",
+        "e2e-testing",
+        "testing",
+        "mobile",
+        "ci-cd",
+        "y-combinator"
+      ],
+      "summary": "Cloud development and testing platform for iOS, Android, web, and macOS with cloud devices/builds, agent-run verification, and a shared monthly device-minute allowance.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -48024,6 +48510,26 @@
       "summary": "Reactive programming library for JavaScript and TypeScript based on Observables, with operators for composing asynchronous and event-driven streams.",
       "latest_stable": "7.8.2",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:ryvn",
+      "name": "Ryvn",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/ryvn.md",
+      "tags": [
+        "managed-saas",
+        "y-combinator",
+        "ci-cd",
+        "observability"
+      ],
+      "summary": "BYOC deployment platform letting software vendors deploy, update and observe their product inside customer AWS, GCP, Azure or on-prem environments from one control plane, without relying on customer DevOps.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -51435,6 +51941,27 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:splunk",
+      "name": "Splunk",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/splunk.md",
+      "tags": [
+        "managed-saas",
+        "self-hosted",
+        "observability",
+        "analytics",
+        "api-first"
+      ],
+      "summary": "Proprietary data platform for searching, monitoring and analyzing machine data at scale, sold as Splunk Cloud and Enterprise plus security and observability products with quote-based platform pricing.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:spock",
       "name": "Spock",
       "kind": "library",
@@ -51496,6 +52023,27 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:spur",
+      "name": "Spur",
+      "kind": "cloud_service",
+      "primary_category": "quality-security",
+      "subcategory": "browser-e2e-testing",
+      "path": "knowledge/resources/quality-security/browser-e2e-testing/spur.md",
+      "tags": [
+        "managed-saas",
+        "e2e-testing",
+        "browser-automation",
+        "testing",
+        "y-combinator"
+      ],
+      "summary": "AI QA validation infrastructure where natural-language test intents run as agentic end-to-end tests across web, iOS and Android on vendor-hosted browsers and real devices, with no codebase access.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:sql",
@@ -53021,6 +53569,47 @@
       "latest_stable": "0.0.14",
       "license_spdx": "MIT",
       "software_status": "maintenance",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:superglue",
+      "name": "superglue",
+      "kind": "cloud_service",
+      "primary_category": "data-systems",
+      "subcategory": "data-integration",
+      "path": "knowledge/resources/data-systems/data-integration/superglue.md",
+      "tags": [
+        "managed-saas",
+        "api-first",
+        "workflows",
+        "y-combinator"
+      ],
+      "summary": "Enterprise integration and migration agents that automate discovery, data assessment, mapping, migration loads, configuration, and cutover for ERP/business systems such as NetSuite, Sage Intacct, and SAP.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:superlog",
+      "name": "Superlog",
+      "kind": "cloud_service",
+      "primary_category": "developer-tools",
+      "subcategory": "debugging-profiling",
+      "path": "knowledge/resources/developer-tools/debugging-profiling/superlog.md",
+      "tags": [
+        "managed-saas",
+        "api-first",
+        "observability",
+        "debugging",
+        "y-combinator"
+      ],
+      "summary": "Hosted log-anomaly investigator that scans telemetry in real time, deduplicates against already-tracked problems, and posts vetted production issues with root cause to Slack.",
+      "latest_stable": null,
+      "license_spdx": null,
+      "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
@@ -55192,6 +55781,27 @@
       ],
       "summary": "Lightweight REST and GraphQL API client delivered as a Visual Studio Code extension, with collections, environments, and tests inside the editor.",
       "latest_stable": "3.2.7",
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:thunder-compute",
+      "name": "Thunder Compute",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/thunder-compute.md",
+      "tags": [
+        "managed-saas",
+        "gpu-inference",
+        "cli-first",
+        "api-first",
+        "y-combinator"
+      ],
+      "summary": "GPU cloud billed by the minute/second: persistent SSH GPU instances (A6000 to H100) and isolated sandboxes for agents/short jobs, with snapshots and no egress fees.",
+      "latest_stable": null,
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -59218,6 +59828,27 @@
       "summary": "Waitress WSGI server.",
       "latest_stable": "3.0.2",
       "license_spdx": "Zope Public License",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:wakeshift",
+      "name": "Wakeshift",
+      "kind": "cloud_service",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/wakeshift.md",
+      "tags": [
+        "managed-saas",
+        "free-tier",
+        "api-first",
+        "mcp",
+        "y-combinator"
+      ],
+      "summary": "Wake-up layer that delivers MCP server events to sleeping agents (Claude Code, Codex, Cursor, and more) the moment long-running work finishes, via typed SDKs or HTTP.",
+      "latest_stable": null,
+      "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
