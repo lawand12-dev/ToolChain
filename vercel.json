@@ -39,6 +39,15 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
+      "source": "/resources/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
       "source": "/brand/(.*)",
       "headers": [
         {
@@ -55,7 +64,7 @@
         { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Accept" },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+          "value": "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800"
         }
       ]
     },
