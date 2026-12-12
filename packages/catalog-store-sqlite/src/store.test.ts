@@ -608,4 +608,17 @@ describe("searchCatalogWithMeta FTS parity with catalog-core", () => {
     expect(handle.cache?.records).toHaveLength(1);
     db.close();
   });
+
+  it("reuses parsed record identities and FTS/LIKE results across warm searches", () => {
+    const handle: CatalogDb = { db: memDb() };
+    const first = getResource(handle, "tech:alpha");
+    const second = getResource(handle, "tech:alpha");
+    expect(first).not.toBeNull();
+    // Same object identity: core WeakMap caches (prepared/index) stay warm.
+    expect(second).toBe(first);
+
+    const a = searchFts(handle, "alpha", 10);
+    const b = searchFts(handle, "alpha", 10);
+    expect(b).toBe(a);
+  });
 });
