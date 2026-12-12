@@ -46,8 +46,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @hey-api/openapi-ts version 0.99.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@hey-api%2fopenapi-ts", "source_tier": "tier2_registry_advisory", "version_scope": "0.99.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 8,781,125 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@hey-api%2Fopenapi-ts", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to resource:openapi-specification documented: The hey-api README states that openapi-ts accepts any OpenAPI specification and generates TypeScript clients from it.", "source_url": "https://github.com/hey-api/hey-api", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @hey-api/openapi-ts module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40hey-api%2Fopenapi-ts","source_tier":"tier2_registry_advisory","version_scope":"0.99.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@hey-api/openapi-ts"
+  install_command: "npm install @hey-api/openapi-ts"
+  module_formats: ["esm"]
 ---
 
 # @hey-api/openapi-ts

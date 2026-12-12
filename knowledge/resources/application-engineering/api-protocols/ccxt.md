@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists ccxt version 4.5.97 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ccxt/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.5.97", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,577,024 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/ccxt", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms ccxt module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ccxt/json","source_tier":"tier2_registry_advisory","version_scope":"4.5.97","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "ccxt"
+  install_command: "pip install ccxt"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # ccxt

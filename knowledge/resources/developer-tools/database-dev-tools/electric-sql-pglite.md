@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @electric-sql/pglite version 0.6.3 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@electric-sql%2fpglite", "source_tier": "tier2_registry_advisory", "version_scope": "0.6.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 46,689,743 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@electric-sql/pglite", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:postgresql documented: PGlite is a WASM Postgres build that runs Postgres in the browser, Node.js, Bun and Deno with no other dependencies to install.", "source_url": "https://github.com/electric-sql/pglite", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @electric-sql/pglite module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40electric-sql%2Fpglite","source_tier":"tier2_registry_advisory","version_scope":"0.6.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@electric-sql/pglite"
+  install_command: "npm install @electric-sql/pglite"
+  module_formats: ["esm", "cjs"]
 ---
 
 # @electric-sql/pglite

@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @grpc/proto-loader version 0.8.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@grpc%2fproto-loader", "source_tier": "tier2_registry_advisory", "version_scope": "0.8.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 122,503,806 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@grpc/proto-loader", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:grpc-grpc-js documented: The usage example loads a package definition with @grpc/proto-loader and passes it to loadPackageDefinition on @grpc/grpc-js.", "source_url": "https://github.com/grpc/grpc-node/tree/master/packages/proto-loader", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @grpc/proto-loader module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40grpc%2Fproto-loader","source_tier":"tier2_registry_advisory","version_scope":"0.8.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@grpc/proto-loader"
+  install_command: "npm install @grpc/proto-loader"
+  module_formats: ["cjs"]
 ---
 
 # @grpc/proto-loader

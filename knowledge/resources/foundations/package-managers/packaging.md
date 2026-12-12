@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists packaging version 26.4 under license Apache-2.0 OR BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/packaging/json", "source_tier": "tier2_registry_advisory", "version_scope": "26.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,116,655,977 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/packaging", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:python documented: Packaging provides reusable core utilities implementing Python packaging interoperability specifications such as PEP 440.", "source_url": "https://packaging.pypa.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms packaging module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/packaging/json","source_tier":"tier2_registry_advisory","version_scope":"26.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "packaging"
+  install_command: "pip install packaging"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # packaging

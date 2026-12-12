@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists google-api-python-client version 2.204.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/google-api-python-client/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.204.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 130,665,462 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/google-api-python-client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms google-api-python-client module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/google-api-python-client/json","source_tier":"tier2_registry_advisory","version_scope":"2.204.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "google-api-python-client"
+  install_command: "pip install google-api-python-client"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # google-api-python-client

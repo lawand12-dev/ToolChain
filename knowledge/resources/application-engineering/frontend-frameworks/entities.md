@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists entities version 9.0.0 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/entities", "source_tier": "tier2_registry_advisory", "version_scope": "9.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 542,518,340 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/entities", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:htmlparser2 documented: The entities README states that htmlparser2 uses entities to process HTML entities.", "source_url": "https://github.com/fb55/entities", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms entities module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/entities","source_tier":"tier2_registry_advisory","version_scope":"9.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "entities"
+  install_command: "npm install entities"
+  module_formats: ["esm"]
 ---
 
 # entities

@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @hono/node-server version 2.1.11 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@hono%2fnode-server", "source_tier": "tier2_registry_advisory", "version_scope": "2.1.11", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 114,100,886 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@hono%2Fnode-server", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms @hono/node-server module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40hono%2Fnode-server","source_tier":"tier2_registry_advisory","version_scope":"2.1.11","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@hono/node-server"
+  install_command: "npm install @hono/node-server"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Hono Node Server

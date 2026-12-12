@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists biopython version 1.88 under license LicenseRef-Biopython-License-Agreement (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/biopython/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.88", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 5,376,651 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/biopython", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms biopython module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/biopython/json","source_tier":"tier2_registry_advisory","version_scope":"1.88","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "biopython"
+  install_command: "pip install biopython"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # biopython

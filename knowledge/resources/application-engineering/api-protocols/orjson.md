@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists orjson version 3.13.0 under license MPL-2.0 AND (Apache-2.0 OR MIT) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/orjson/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.13.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 238,219,575 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/orjson", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms orjson module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/orjson/json","source_tier":"tier2_registry_advisory","version_scope":"3.13.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "orjson"
+  install_command: "pip install orjson"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # orjson

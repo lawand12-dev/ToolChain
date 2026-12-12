@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @fastify/cors version 11.4.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@fastify%2fcors", "source_tier": "tier2_registry_advisory", "version_scope": "11.4.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 11,444,881 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@fastify%2Fcors", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "requires tie to tech:fastify documented: @fastify/cors enables the use of CORS in a Fastify application and is registered as a Fastify plugin.", "source_url": "https://github.com/fastify/fastify-cors", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @fastify/cors module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40fastify%2Fcors","source_tier":"tier2_registry_advisory","version_scope":"11.4.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@fastify/cors"
+  install_command: "npm install @fastify/cors"
+  module_formats: ["cjs"]
 ---
 
 # @fastify/cors

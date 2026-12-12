@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 338,833,890 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/beautifulsoup4", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:lxml documented: Beautiful Soup documentation lists the lxml parser among its supported third-party parsers and documents installing lxml for XML parsing.", "source_url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/beautifulsoup4/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms beautifulsoup4 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/beautifulsoup4/json","source_tier":"tier2_registry_advisory","version_scope":"4.15.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "beautifulsoup4"
+  install_command: "pip install beautifulsoup4"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # Beautiful Soup

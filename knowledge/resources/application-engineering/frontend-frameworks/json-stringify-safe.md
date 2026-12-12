@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists json-stringify-safe version 5.0.1 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/json-stringify-safe", "source_tier": "tier2_registry_advisory", "version_scope": "5.0.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 56,976,597 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/json-stringify-safe", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms json-stringify-safe module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/json-stringify-safe","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "json-stringify-safe"
+  install_command: "npm install json-stringify-safe"
+  module_formats: ["cjs"]
 ---
 
 # json-stringify-safe

@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 186,139,197 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/clsx", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:classnames documented: The clsx README states clsx also serves as a faster and smaller drop-in replacement for the classnames module.", "source_url": "https://github.com/lukeed/clsx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/clsx", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"npm registry confirms clsx module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/clsx","source_tier":"tier2_registry_advisory","version_scope":"2.1.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "clsx"
+  install_command: "npm install clsx"
+  module_formats: ["esm", "cjs"]
 ---
 
 # clsx

@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists argon2-cffi version 25.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/argon2-cffi/json", "source_tier": "tier2_registry_advisory", "version_scope": "25.1.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 85,235,652 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/argon2-cffi", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (25) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/argon2-cffi/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms argon2-cffi module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/argon2-cffi/json","source_tier":"tier2_registry_advisory","version_scope":"25.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "argon2-cffi"
+  install_command: "pip install argon2-cffi"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # argon2-cffi

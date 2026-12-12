@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists kafka-python version 3.0.13 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/kafka-python/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.13", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 17,901,404 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/kafka-python", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms kafka-python module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/kafka-python/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.13","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "kafka-python"
+  install_command: "pip install kafka-python"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # kafka-python

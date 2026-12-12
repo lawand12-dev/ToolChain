@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists helmet version 9.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/helmet", "source_tier": "tier2_registry_advisory", "version_scope": "9.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 25,894,066 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/helmet", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:express documented: Helmet helps secure Node/Express apps by setting HTTP response headers such as Content-Security-Policy and Strict-Transport-Security as Express middleware.", "source_url": "https://helmetjs.github.io/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms helmet module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/helmet","source_tier":"tier2_registry_advisory","version_scope":"9.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "helmet"
+  install_command: "npm install helmet"
+  module_formats: ["esm", "cjs"]
 ---
 
 # helmet

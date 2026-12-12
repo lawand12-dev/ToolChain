@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @fastify/rate-limit version 11.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@fastify%2frate-limit", "source_tier": "tier2_registry_advisory", "version_scope": "11.3.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 5,782,742 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@fastify%2Frate-limit", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "requires tie to tech:fastify documented: @fastify/rate-limit is a Fastify plugin that applies rate limiting to Fastify routes using the Fastify request object.", "source_url": "https://github.com/fastify/fastify-rate-limit", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @fastify/rate-limit module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40fastify%2Frate-limit","source_tier":"tier2_registry_advisory","version_scope":"11.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@fastify/rate-limit"
+  install_command: "npm install @fastify/rate-limit"
+  module_formats: ["cjs"]
 ---
 
 # @fastify/rate-limit

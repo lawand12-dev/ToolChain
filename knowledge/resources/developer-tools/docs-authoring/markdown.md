@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists markdown version 3.11.4 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/markdown/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.11.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 126,363,824 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/markdown", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms markdown module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/markdown/json","source_tier":"tier2_registry_advisory","version_scope":"3.11.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "markdown"
+  install_command: "pip install markdown"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # Markdown

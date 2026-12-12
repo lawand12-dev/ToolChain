@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists docstring-parser version 0.18.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/docstring-parser/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.18.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 349,527,884 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/docstring-parser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms docstring-parser module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/docstring-parser/json","source_tier":"tier2_registry_advisory","version_scope":"0.18.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "docstring-parser"
+  install_command: "pip install docstring-parser"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # docstring-parser

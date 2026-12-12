@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists geopandas version 1.2.1 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/geopandas/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.2.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 14,263,560 PyPI downloads last month (pypistats.org); named in 2026 geospatial library roundups (docodehere.com, geoapify.com).", "source_url": "https://pypistats.org/packages/geopandas", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms geopandas module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/geopandas/json","source_tier":"tier2_registry_advisory","version_scope":"1.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "geopandas"
+  install_command: "pip install geopandas"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # geopandas

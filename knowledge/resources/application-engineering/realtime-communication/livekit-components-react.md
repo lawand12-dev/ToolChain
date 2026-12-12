@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @livekit/components-react version 2.9.26 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@livekit%2fcomponents-react", "source_tier": "tier2_registry_advisory", "version_scope": "2.9.26", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 3,045,315 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@livekit/components-react", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms @livekit/components-react module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40livekit%2Fcomponents-react","source_tier":"tier2_registry_advisory","version_scope":"2.9.26","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@livekit/components-react"
+  install_command: "npm install @livekit/components-react"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Components React

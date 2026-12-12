@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists dacite version 1.9.3 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dacite/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.9.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 30,237,014 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/dacite", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms dacite module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dacite/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "dacite"
+  install_command: "pip install dacite"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # dacite

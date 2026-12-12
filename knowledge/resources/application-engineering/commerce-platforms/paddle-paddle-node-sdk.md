@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @paddle/paddle-node-sdk version 3.13.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@paddle%2fpaddle-node-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "3.13.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 309,020 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@paddle%2Fpaddle-node-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:paddle-paddle-js documented: The SDK README states that for working with Paddle in the frontend you use Paddle.js while this package works with Paddle Billing on the server side.", "source_url": "https://github.com/PaddleHQ/paddle-node-sdk", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @paddle/paddle-node-sdk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40paddle%2Fpaddle-node-sdk","source_tier":"tier2_registry_advisory","version_scope":"3.13.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@paddle/paddle-node-sdk"
+  install_command: "npm install @paddle/paddle-node-sdk"
+  module_formats: ["esm", "cjs"]
 ---
 
 # @paddle/paddle-node-sdk

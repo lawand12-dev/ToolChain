@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 369,155,836 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/acorn", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/acorn", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "alternative_to tie to tech:espree documented: Acorn is a tiny fast JavaScript parser written completely in JavaScript, while espree is an Esprima-compatible JavaScript parser built on Acorn.", "source_url": "https://github.com/acornjs/acorn", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"npm registry confirms acorn module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/acorn","source_tier":"tier2_registry_advisory","version_scope":"8.19.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "acorn"
+  install_command: "npm install acorn"
+  module_formats: ["esm", "cjs"]
 ---
 
 # acorn

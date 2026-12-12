@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists nest-asyncio version 1.6.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/nest-asyncio/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.6.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 89,342,226 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/nest-asyncio", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms nest-asyncio module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nest-asyncio/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "nest-asyncio"
+  install_command: "pip install nest-asyncio"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # nest-asyncio

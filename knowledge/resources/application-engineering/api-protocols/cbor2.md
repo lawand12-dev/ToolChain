@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists cbor2 version 6.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cbor2/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.3.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 75,191,191 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/cbor2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms cbor2 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cbor2/json","source_tier":"tier2_registry_advisory","version_scope":"6.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "cbor2"
+  install_command: "pip install cbor2"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # cbor2

@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists loguru version 0.8.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/loguru/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.8.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 101,405,731 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/loguru", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms loguru module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/loguru/json","source_tier":"tier2_registry_advisory","version_scope":"0.8.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "loguru"
+  install_command: "pip install loguru"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # loguru

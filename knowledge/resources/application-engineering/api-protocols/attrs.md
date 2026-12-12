@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 983,429,043 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/attrs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (26) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/attrs/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:python documented: Attrs describes itself as a Python-only package hosted on PyPI for classes without boilerplate.", "source_url": "https://www.attrs.org/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms attrs module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/attrs/json","source_tier":"tier2_registry_advisory","version_scope":"26.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "attrs"
+  install_command: "pip install attrs"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # attrs

@@ -48,8 +48,14 @@ evidence:
   - {"id": "ev-004", "claim": "works_with tie to tech:nodejs documented: The node-glob repository describes glob as glob functionality for node.js.", "source_url": "https://github.com/isaacs/node-glob", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Tracked majors (15) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/glob", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-006", "claim": "Tracked majors (15) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/glob", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-007","claim":"npm registry confirms glob module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/glob","source_tier":"tier2_registry_advisory","version_scope":"15.0.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "glob"
+  install_command: "npm install glob"
+  module_formats: ["esm"]
 ---
 
 # glob

@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists mdit-py-plugins version 0.7.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/mdit-py-plugins/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.7.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 78,140,753 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/mdit-py-plugins", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms mdit-py-plugins module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mdit-py-plugins/json","source_tier":"tier2_registry_advisory","version_scope":"0.7.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "mdit-py-plugins"
+  install_command: "pip install mdit-py-plugins"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # mdit-py-plugins

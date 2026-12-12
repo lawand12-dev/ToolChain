@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists multiprocess version 0.70.19 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/multiprocess/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.70.19", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 84,989,479 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/multiprocess", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms multiprocess module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/multiprocess/json","source_tier":"tier2_registry_advisory","version_scope":"0.70.19","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "multiprocess"
+  install_command: "pip install multiprocess"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # multiprocess

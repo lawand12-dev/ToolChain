@@ -46,8 +46,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 868,257,685 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/httpcore", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:python documented: Httpcore is a minimal low-level HTTP client for Python supporting HTTP/1.1 and HTTP/2.", "source_url": "https://www.encode.io/httpcore/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:httpx documented: Encode reports HTTPX integrates against the httpcore package as its low-level HTTP transport.", "source_url": "https://www.encode.io/reports/november-2021", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms httpcore module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/httpcore/json","source_tier":"tier2_registry_advisory","version_scope":"1.0.9","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "httpcore"
+  install_command: "pip install httpcore"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # httpcore

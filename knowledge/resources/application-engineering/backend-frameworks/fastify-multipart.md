@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @fastify/multipart version 10.1.10 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@fastify%2fmultipart", "source_tier": "tier2_registry_advisory", "version_scope": "10.1.10", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 4,967,425 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@fastify%2Fmultipart", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "requires tie to tech:fastify documented: @fastify/multipart is a Fastify plugin whose usage registers multipart handling on a Fastify instance and respects Fastify body limits.", "source_url": "https://github.com/fastify/fastify-multipart", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @fastify/multipart module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40fastify%2Fmultipart","source_tier":"tier2_registry_advisory","version_scope":"10.1.10","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@fastify/multipart"
+  install_command: "npm install @fastify/multipart"
+  module_formats: ["cjs"]
 ---
 
 # @fastify/multipart

@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists aiohttp-retry version 2.9.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/aiohttp-retry/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.9.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 57,515,248 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/aiohttp-retry", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiohttp-retry/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms aiohttp-retry module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/aiohttp-retry/json","source_tier":"tier2_registry_advisory","version_scope":"2.9.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "aiohttp-retry"
+  install_command: "pip install aiohttp-retry"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # aiohttp-retry

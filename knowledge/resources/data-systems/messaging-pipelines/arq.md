@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists arq version 0.28.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/arq/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.28.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 6,590,795 PyPI downloads last month (pypistats.org); workflow territory surfaced via Context.dev web-search (docs.composio.dev providers list).", "source_url": "https://pypistats.org/packages/arq", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/arq/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms arq module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/arq/json","source_tier":"tier2_registry_advisory","version_scope":"0.28.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "arq"
+  install_command: "pip install arq"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # arq

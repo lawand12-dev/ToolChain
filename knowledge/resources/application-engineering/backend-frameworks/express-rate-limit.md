@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists express-rate-limit version 8.7.6 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/express-rate-limit", "source_tier": "tier2_registry_advisory", "version_scope": "8.7.6", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 108,267,034 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/express-rate-limit", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:express documented: express-rate-limit is basic rate-limiting middleware for Express APIs to limit repeated requests to public endpoints.", "source_url": "https://github.com/express-rate-limit/express-rate-limit", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms express-rate-limit module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/express-rate-limit","source_tier":"tier2_registry_advisory","version_scope":"8.7.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "express-rate-limit"
+  install_command: "npm install express-rate-limit"
+  module_formats: ["esm", "cjs"]
 ---
 
 # express-rate-limit

@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists livekit-client version 2.26.3 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/livekit-client", "source_tier": "tier2_registry_advisory", "version_scope": "2.26.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 9,310,536 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/livekit-client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms livekit-client module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/livekit-client","source_tier":"tier2_registry_advisory","version_scope":"2.26.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "livekit-client"
+  install_command: "npm install livekit-client"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Livekit Client

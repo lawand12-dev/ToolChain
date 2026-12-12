@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists ib-insync version 0.9.86 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ib-insync/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.9.86", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 406,149 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/ib-insync", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms ib-insync module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ib-insync/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.86","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "ib-insync"
+  install_command: "pip install ib-insync"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # ib-insync

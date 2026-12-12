@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists moderngl version 5.13.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/moderngl/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.13.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,261,553 PyPI downloads last month (pypistats.org); game-dev territory surfaced via Context.dev web-search (pyglet/moderngl PyPI pages).", "source_url": "https://pypistats.org/packages/moderngl", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms moderngl module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/moderngl/json","source_tier":"tier2_registry_advisory","version_scope":"5.13.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "moderngl"
+  install_command: "pip install moderngl"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # moderngl

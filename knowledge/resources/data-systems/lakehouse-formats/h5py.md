@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists h5py version 3.16.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/h5py/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.16.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 37,900,422 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/h5py", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms h5py module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/h5py/json","source_tier":"tier2_registry_advisory","version_scope":"3.16.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "h5py"
+  install_command: "pip install h5py"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # h5py

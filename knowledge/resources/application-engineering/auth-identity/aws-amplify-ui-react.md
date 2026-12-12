@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @aws-amplify/ui-react version 6.15.8 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@aws-amplify%2fui-react", "source_tier": "tier2_registry_advisory", "version_scope": "6.15.8", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 656,568 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@aws-amplify/ui-react", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40aws-amplify%2Fui-react", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @aws-amplify/ui-react module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40aws-amplify%2Fui-react","source_tier":"tier2_registry_advisory","version_scope":"6.15.8","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@aws-amplify/ui-react"
+  install_command: "npm install @aws-amplify/ui-react"
+  module_formats: ["esm", "cjs"]
 ---
 
 # UI React

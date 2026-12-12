@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists espree version 11.2.0 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/espree", "source_tier": "tier2_registry_advisory", "version_scope": "11.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 240,284,546 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/espree", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "requires tie to tech:acorn documented: Espree's documentation states espree is now built on top of Acorn.", "source_url": "https://github.com/eslint/js/tree/main/packages/espree", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms espree module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/espree","source_tier":"tier2_registry_advisory","version_scope":"11.2.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "espree"
+  install_command: "npm install espree"
+  module_formats: ["esm", "cjs"]
 ---
 
 # espree

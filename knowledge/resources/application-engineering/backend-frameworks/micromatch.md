@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists micromatch version 4.0.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/micromatch", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.8", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 224,486,324 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/micromatch", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:minimatch documented: Micromatch describes itself as a faster drop-in replacement to minimatch for wildcard and glob matching.", "source_url": "https://github.com/micromatch/micromatch", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms micromatch module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/micromatch","source_tier":"tier2_registry_advisory","version_scope":"4.0.8","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "micromatch"
+  install_command: "npm install micromatch"
+  module_formats: ["cjs"]
 ---
 
 # micromatch

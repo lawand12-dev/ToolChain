@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 113,949,514 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/dompurify", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:marked documented: Marked's documentation warns its output HTML is not sanitized and recommends filtering options including DOMPurify for processing potentially unsafe strings.", "source_url": "https://marked.js.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/dompurify", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"npm registry confirms dompurify module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dompurify","source_tier":"tier2_registry_advisory","version_scope":"3.5.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "dompurify"
+  install_command: "npm install dompurify"
+  module_formats: ["esm", "cjs"]
 ---
 
 # DOMPurify

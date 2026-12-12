@@ -46,8 +46,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @bufbuild/protobuf version 2.17.0 under license (Apache-2.0 AND BSD-3-Clause) (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@bufbuild%2fprotobuf", "source_tier": "tier2_registry_advisory", "version_scope": "2.17.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 47,908,392 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@bufbuild%2Fprotobuf", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:bufbuild-protoc-gen-es documented: The repository packages list pairs the @bufbuild/protobuf runtime library with @bufbuild/protoc-gen-es as the standard Protobuf plugin for TypeScript and JavaScript generation.", "source_url": "https://github.com/bufbuild/protobuf-es", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @bufbuild/protobuf module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40bufbuild%2Fprotobuf","source_tier":"tier2_registry_advisory","version_scope":"2.17.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@bufbuild/protobuf"
+  install_command: "npm install @bufbuild/protobuf"
+  module_formats: ["esm", "cjs"]
 ---
 
 # @bufbuild/protobuf

@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists motor version 3.7.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/motor/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.7.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 9,136,428 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/motor", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms motor module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/motor/json","source_tier":"tier2_registry_advisory","version_scope":"3.7.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "motor"
+  install_command: "pip install motor"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # motor

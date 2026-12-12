@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists amqplib version 2.4.4 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/amqplib", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 4,786,468 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/amqplib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/amqplib", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms amqplib module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/amqplib","source_tier":"tier2_registry_advisory","version_scope":"2.4.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "amqplib"
+  install_command: "npm install amqplib"
+  module_formats: ["cjs"]
 ---
 
 # Amqplib

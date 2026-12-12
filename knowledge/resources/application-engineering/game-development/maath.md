@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists maath version 0.10.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/maath", "source_tier": "tier2_registry_advisory", "version_scope": "0.10.8", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 6,965,133 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/maath", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms maath module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/maath","source_tier":"tier2_registry_advisory","version_scope":"0.10.8","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "maath"
+  install_command: "npm install maath"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Maath

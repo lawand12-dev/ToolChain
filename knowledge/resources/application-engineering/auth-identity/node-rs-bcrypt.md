@@ -45,8 +45,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists @node-rs/bcrypt version 2.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@node-rs%2fbcrypt", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 466,827 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@node-rs%2Fbcrypt", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:bcryptjs documented: Both provide bcrypt password hashing for Node.js, with @node-rs/bcrypt listed as the fastest bcrypt implementation in the node-rs packages table per the evidence and the bcryptjs catalog record describing…", "source_url": "https://github.com/napi-rs/node-rs", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms @node-rs/bcrypt module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40node-rs%2Fbcrypt","source_tier":"tier2_registry_advisory","version_scope":"2.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@node-rs/bcrypt"
+  install_command: "npm install @node-rs/bcrypt"
+  module_formats: ["cjs"]
 ---
 
 # @node-rs/bcrypt

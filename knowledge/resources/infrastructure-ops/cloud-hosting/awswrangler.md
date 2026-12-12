@@ -43,8 +43,14 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists awswrangler version 3.18.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/awswrangler/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.18.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 89,679,121 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/awswrangler", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/awswrangler/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"PyPI registry confirms awswrangler module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/awswrangler/json","source_tier":"tier2_registry_advisory","version_scope":"3.18.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "awswrangler"
+  install_command: "pip install awswrangler"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # awswrangler

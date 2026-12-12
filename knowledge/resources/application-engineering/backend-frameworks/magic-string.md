@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists magic-string version 1.4.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/magic-string", "source_tier": "tier2_registry_advisory", "version_scope": "1.4.5", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 427,005,634 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/magic-string", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Magic-string works in both node.js and browser environments, with Node installation via npm.", "source_url": "https://github.com/Rich-Harris/magic-string", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms magic-string module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/magic-string","source_tier":"tier2_registry_advisory","version_scope":"1.4.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "magic-string"
+  install_command: "npm install magic-string"
+  module_formats: ["esm"]
 ---
 
 # magic-string

@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists hosted-git-info version 10.1.1 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/hosted-git-info", "source_tier": "tier2_registry_advisory", "version_scope": "10.1.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 149,967,786 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/hosted-git-info", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms hosted-git-info module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/hosted-git-info","source_tier":"tier2_registry_advisory","version_scope":"10.1.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "hosted-git-info"
+  install_command: "npm install hosted-git-info"
+  module_formats: ["cjs"]
 ---
 
 # hosted-git-info
