@@ -145,11 +145,16 @@ function pinsSection(opts: ContextPackOptions, selected: SelectedPin[]): string 
         .map((c) => [c.record_id as string, c.reason_codes]),
     );
   }
+  const byId = new Map(opts.records.map((r) => [r.id, r]));
   for (const item of selected) {
     const blocked = blocks.get(item.id);
     const suffix = blocked ? ` [firewall block: ${blocked.join(", ")}]` : "";
+    const record = byId.get(item.id);
+    const context7Id = record?.external_ids?.context7_id ?? null;
+    const docsUrl = record?.links?.documentation ?? null;
+    const docs = context7Id ? ` [query-docs ${context7Id}]` : docsUrl ? ` [docs: ${docsUrl}]` : "";
     lines.push(
-      `- ${item.id}@${item.pin ?? "unknown"} — ${item.license_spdx ?? "unknown"}${suffix}`,
+      `- ${item.id}@${item.pin ?? "unknown"} — ${item.license_spdx ?? "unknown"}${suffix}${docs}`,
     );
   }
   return lines.join("\n");

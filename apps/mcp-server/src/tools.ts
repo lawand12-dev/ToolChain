@@ -4,7 +4,10 @@ import type {
   ChangeEventKind,
   DependencyProposal,
   LicensePolicy,
+  LockPinsInput,
   ManifestInput,
+  NeverUseForOptions,
+  PinForOptions,
 } from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
@@ -15,10 +18,13 @@ import {
   checkVersionStatus,
   compareResources,
   conflictsFor,
+  contextPack,
   evaluateDependencyProposals,
   findDependencyPath,
   getVersionDelta,
   maintenanceRiskFor,
+  neverUseFor,
+  pinFor,
   prepareProjectBlueprint,
   recordEdges,
   recordFreshness,
@@ -349,12 +355,36 @@ export function searchResources(source: CatalogSource, args: SearchArgs) {
   });
 }
 
+export type GetDocsHandoffOptions = {
+  installed_versions?: Record<string, string>;
+  installedVersions?: Record<string, string>;
+};
+
+function installedVersionsMap(
+  opts: GetDocsHandoffOptions | Record<string, string>,
+): Record<string, string> {
+  const wrapped = opts as GetDocsHandoffOptions;
+  if (wrapped.installed_versions) return wrapped.installed_versions;
+  if (wrapped.installedVersions) return wrapped.installedVersions;
+  // Bare map form: getDocsHandoffTool(source, ids, { "lib:x": "1.2.3" }).
+  return opts as Record<string, string>;
+}
+
 /**
  * Context7 handoff bundle: everything needed for a follow-up version-scoped
  * docs lookup per record, in one call. Missing ids land in missing_ids;
- * records without a context7_id get an explicit null (docs URL fallback).
+ * records without a context7_id get an explicit null (docs URL fallback)
+ * plus an additive CONTEXT7_ID_MISSING error with a resolve next_action.
+ * `version_for_context7` is the query-ready version (installed/lock pin if
+ * supplied, else recommended, else latest stable, else null = latest),
+ * passed to Context7 as a separate `version` arg in `next_call`.
  */
-export function getDocsHandoffTool(source: CatalogSource, ids: string[]) {
+export function getDocsHandoffTool(
+  source: CatalogSource,
+  ids: string[],
+  opts: GetDocsHandoffOptions | Record<string, string> = {},
+) {
+  const installed = installedVersionsMap(opts);
   const requested = ids.slice(0, 10);
   const items = requested.map((raw) => {
     const { canonicalId, redirectedFrom } = source.resolveId(raw);
@@ -365,15 +395,56 @@ export function getDocsHandoffTool(source: CatalogSource, ids: string[]) {
       : null;
     const tracked = rec.versions?.tracked_majors ?? [];
     const latestStatus = tracked.find((m) => m.major === latestMajor)?.status ?? null;
-    return {
+    const context7Id = rec.external_ids?.context7_id ?? null;
+    const context7IdKind: "website" | "llmstxt" | "github" | "unknown" = !context7Id
+      ? "unknown"
+      : context7Id.startsWith("/websites/")
+        ? "website"
+        : context7Id.includes("llmstxt")
+          ? "llmstxt"
+          : context7Id.startsWith("/")
+            ? "github"
+            : "unknown";
+    const installedRaw = installed[rec.id] ?? installed[raw];
+    const versionForContext7 =
+      (typeof installedRaw === "string" && installedRaw.trim() ? installedRaw.trim() : null) ??
+      rec.versions?.recommended_version ??
+      rec.versions?.latest_stable ??
+      null;
+    const resolveCall = {
+      tool: "resolve-library-id",
+      args: { libraryName: rec.name },
+    };
+    const base = {
       id: rec.id,
       found: true as const,
       resolved_from: redirectedFrom,
-      context7_id: rec.external_ids?.context7_id ?? null,
+      context7_id: context7Id,
+      context7_id_kind: context7IdKind,
       documentation_url: rec.links.documentation ?? null,
       latest_stable: rec.versions?.latest_stable ?? null,
       recommended_version: rec.versions?.recommended_version ?? null,
       latest_major_status: latestStatus,
+      version_for_context7: versionForContext7,
+      next_call: context7Id
+        ? {
+            tool: "query-docs",
+            args: {
+              libraryId: context7Id,
+              ...(versionForContext7 !== null ? { version: versionForContext7 } : {}),
+            },
+          }
+        : resolveCall,
+    };
+    if (context7Id) return base;
+    return {
+      ...base,
+      error: {
+        code: "CONTEXT7_ID_MISSING",
+        message: `${rec.name} (${rec.id}) has no context7_id in the catalog; resolve it before querying docs.`,
+        retryable: false,
+        next_action: resolveCall,
+      },
     };
   });
   return {
@@ -1071,6 +1142,60 @@ export function checkDependenciesTool(
     generatedAt: new Date().toISOString().slice(0, 10),
   });
   return { checks, receipt };
+}
+
+/** Deterministic catalog pin for one record, with manifest snippet and firewall verdict. */
+export function pinForTool(source: CatalogSource, opts: PinForOptions = {}) {
+  return pinFor(source.records, {
+    ...opts,
+    id: opts.id ? source.resolveId(opts.id).canonicalId : opts.id,
+    compatibleWith: opts.compatibleWith
+      ? source.resolveId(opts.compatibleWith).canonicalId
+      : opts.compatibleWith,
+  });
+}
+
+/** Records in a pool that catalog facts block adopting (deprecated, EOL, CVSS >= 9). */
+export function neverUseForTool(source: CatalogSource, opts: NeverUseForOptions = {}) {
+  return neverUseFor(source.records, {
+    ...opts,
+    stackIds: opts.stackIds?.map((id) => source.resolveId(id).canonicalId),
+  });
+}
+
+function resolveLockPinIds(source: CatalogSource, lockPins: LockPinsInput): LockPinsInput {
+  const resolve = (id: string) => source.resolveId(id).canonicalId;
+  if (Array.isArray(lockPins)) {
+    return lockPins.map((item) =>
+      typeof item === "string" ? resolve(item) : { ...item, id: resolve(item.id) },
+    );
+  }
+  return Object.fromEntries(
+    Object.entries(lockPins).map(([id, version]) => [resolve(id), version]),
+  );
+}
+
+/** Budgeted Markdown context pack: never-use, pins, compatibility, pitfalls, unknowns. */
+export function contextPackTool(
+  source: CatalogSource,
+  opts: {
+    task: string;
+    stackIds?: string[];
+    lockPins?: LockPinsInput;
+    budgetTokens?: number;
+    licensePolicy?: LicensePolicy;
+  },
+) {
+  return contextPack({
+    records: source.records,
+    playbooks: source.playbooks,
+    collections: source.collections,
+    task: opts.task,
+    stackIds: opts.stackIds?.map((id) => source.resolveId(id).canonicalId),
+    lockPins: opts.lockPins ? resolveLockPinIds(source, opts.lockPins) : opts.lockPins,
+    budgetTokens: opts.budgetTokens,
+    licensePolicy: opts.licensePolicy,
+  });
 }
 
 /** Compact upgrade plan for an installed version, with tracked breaking changes. */

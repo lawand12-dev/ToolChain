@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
 import { createRateLimiter, GET, getClientIp, POST, rateLimitPerMinFromEnv, STATUS } from "./http";
 
-// These transport tests exercise the full 18-tool surface via the env opt-in;
+// These transport tests exercise the full 21-tool surface via the env opt-in;
 // remote HTTP now defaults to the slim core profile (see the STATUS default
 // test below; core registration is also covered in register.test.ts).
 process.env["TOOLCHAIN_PROFILE"] = "full";
@@ -66,7 +66,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(body.ok).toBe(true);
     expect(body.catalog_version).toBe(pkg.version);
     expect(body.records).toBeGreaterThan(0);
-    expect(body.tools).toBe(18);
+    expect(body.tools).toBe(21);
     expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
   });
 
@@ -116,11 +116,11 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("keeps the tools/list payload inside its context budget", async () => {
     const res = await POST(rpc("tools/list", {}, 2));
     const text = await res.text();
-    expect(JSON.parse(text).result.tools).toHaveLength(18);
+    expect(JSON.parse(text).result.tools).toHaveLength(21);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    // Measured ~18.6 KB after check_dependencies (18th tool, full profile).
+    // Measured ~21.0 KB after pin_for/never_use_for/context_pack (21 tools, full profile).
     // Re-measure tools/list before raising again.
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(19_500);
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(21_500);
   });
 
   it("annotates every tool read-only/idempotent/closed-world and declares outputSchemas on main tools", async () => {
@@ -136,7 +136,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       };
     };
     const tools = json.result?.tools ?? [];
-    expect(tools).toHaveLength(18);
+    expect(tools).toHaveLength(21);
     for (const tool of tools) {
       expect(tool.annotations).toEqual({
         readOnlyHint: true,

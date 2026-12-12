@@ -23,14 +23,18 @@ import {
   changesSinceTool,
   checkCompatibilityTool,
   compareResourcesTool,
+  contextPackTool,
   coverageFor,
   evidenceRefs,
   getCollectionTool,
   getCompatibilityTool,
+  getDocsHandoffTool,
   getPlaybookTool,
   getResource,
   getResources,
   listTaxonomyTool,
+  neverUseForTool,
+  pinForTool,
   prepareProjectBlueprintTool,
   searchResources,
 } from "./tools";
@@ -462,5 +466,238 @@ describe("mcp tools v2", () => {
     expect("body" in full && full.body.length).toBeGreaterThan(0);
     const missing = getPlaybookTool(source, { slug: "nope" });
     expect("found" in missing && missing.found === false).toBe(true);
+  });
+
+  it("pin_for, never_use_for, and context_pack wrap the core helpers", () => {
+    const clean = makeTestRecord({
+      id: "lib:clean-tool",
+      name: "Clean Tool",
+      primary_category: "testing-quality",
+      subcategory: "testing-frameworks",
+      categories: ["testing-quality"],
+      license: { spdx: "MIT", status: "verified", evidence_ids: [] },
+      external_ids: { npm_package: "clean-tool-pkg" },
+      versions: {
+        scheme: "semver",
+        latest_stable: "2.1.0",
+        recommended_version: "2.1.0",
+        tracked_majors: [{ major: "2", status: "current" }],
+      },
+    });
+    const old = makeTestRecord({
+      id: "lib:old-tool",
+      name: "Old Tool",
+      primary_category: "testing-quality",
+      subcategory: "testing-frameworks",
+      categories: ["testing-quality"],
+      lifecycle: { status: "deprecated", checked_at: "2026-11-30" },
+    });
+    const pinSource = jsonSource({
+      records: [clean, old],
+      taxonomy: [],
+      collections: [],
+      playbooks: [],
+      redirects: new Map(),
+      redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+      skillMarkdown: "",
+    });
+    const pin = pinForTool(pinSource, { id: "lib:clean-tool" });
+    expect(pin.status).toBe("pass");
+    expect(JSON.parse(pin.manifest_snippet ?? "{}")).toEqual({ "clean-tool-pkg": "2.1.0" });
+
+    const never = neverUseForTool(pinSource, { stackIds: ["lib:clean-tool"] });
+    expect(never.items.map((i) => i.id)).toEqual(["lib:old-tool"]);
+
+    const pack = contextPackTool(pinSource, {
+      task: "TypeScript testing project",
+      stackIds: ["lib:clean-tool"],
+      lockPins: { "lib:clean-tool": "2.1.0" },
+    });
+    expect(pack.included_sections[0]).toBe("never-use");
+    expect(pack.selected_ids).toEqual(["lib:clean-tool"]);
+    expect(pack.pack_markdown).toContain("lib:clean-tool@2.1.0");
+  });
+
+  it("get_docs_handoff resolves version_for_context7 precedence and next_call shapes", () => {
+    const withId = makeTestRecord({
+      id: "lib:with-id",
+      name: "With Id",
+      external_ids: { context7_id: "/acme/with-id" },
+      links: { official_site: "https://example.com", documentation: "https://example.com/docs" },
+      versions: {
+        scheme: "semver",
+        latest_stable: "2.2.0",
+        recommended_version: "2.1.0",
+        tracked_majors: [{ major: "2", status: "current" }],
+      },
+    });
+    const withoutId = makeTestRecord({
+      id: "lib:without-id",
+      name: "Without Id",
+      versions: {
+        scheme: "semver",
+        latest_stable: "1.3.0",
+        recommended_version: "1.2.0",
+        tracked_majors: [{ major: "1", status: "current" }],
+      },
+    });
+    const unversioned = makeTestRecord({
+      id: "lib:unversioned",
+      name: "Unversioned",
+      versions: { scheme: "unversioned", latest_stable: null },
+    });
+    const handoffSource = jsonSource({
+      records: [withId, withoutId, unversioned],
+      taxonomy: [],
+      collections: [],
+      playbooks: [],
+      redirects: new Map(),
+      redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+      skillMarkdown: "",
+    });
+
+    const out = getDocsHandoffTool(
+      handoffSource,
+      ["lib:with-id", "lib:without-id", "lib:unversioned", "lib:missing"],
+      {
+        installed_versions: { "lib:with-id": "^2.0.0" },
+      },
+    );
+    expect(out.count).toBe(4);
+    expect(out.missing_ids).toEqual(["lib:missing"]);
+
+    const [a, b, c, missing] = out.items;
+    // Installed/lock version wins over recommended/latest; separate version arg.
+    expect(a?.found).toBe(true);
+    if (a?.found) {
+      expect(a.version_for_context7).toBe("^2.0.0");
+      expect(a.next_call).toEqual({
+        tool: "query-docs",
+        args: { libraryId: "/acme/with-id", version: "^2.0.0" },
+      });
+      expect(a).not.toHaveProperty("error");
+    }
+    // No context7_id: recommended wins, resolve next_call + additive error shape.
+    expect(b?.found).toBe(true);
+    if (b?.found) {
+      expect(b.version_for_context7).toBe("1.2.0");
+      expect(b.context7_id).toBeNull();
+      expect(b.next_call).toEqual({
+        tool: "resolve-library-id",
+        args: { libraryName: "Without Id" },
+      });
+      const bError = (b as { error?: { code: string; message: string } }).error;
+      expect(bError).toMatchObject({
+        code: "CONTEXT7_ID_MISSING",
+        retryable: false,
+        next_action: { tool: "resolve-library-id", args: { libraryName: "Without Id" } },
+      });
+      expect(typeof bError?.message).toBe("string");
+    }
+    // No versions anywhere: null (= latest for Context7), still resolve-first.
+    expect(c?.found).toBe(true);
+    if (c?.found) {
+      expect(c.version_for_context7).toBeNull();
+      expect(c.next_call.tool).toBe("resolve-library-id");
+    }
+    expect(missing).toEqual({ id: "lib:missing", found: false });
+
+    // Without installed_versions, recommended beats latest_stable; camelCase alias works.
+    const plain = getDocsHandoffTool(handoffSource, ["lib:with-id"], {
+      installedVersions: { "lib:with-id": "2.0.9" },
+    });
+    const [p] = plain.items;
+    if (p?.found) expect(p.version_for_context7).toBe("2.0.9");
+    const catalog = getDocsHandoffTool(handoffSource, ["lib:with-id"]);
+    const [d] = catalog.items;
+    if (d?.found) {
+      expect(d.version_for_context7).toBe("2.1.0");
+      if (d.next_call.tool === "query-docs")
+        expect((d.next_call.args as { version?: string }).version).toBe("2.1.0");
+    }
+  });
+
+  it("get_docs_handoff: context7_id_kind, latest fallback, version omitted when null", () => {
+    const kindSource = jsonSource({
+      records: [
+        makeTestRecord({
+          id: "lib:website-docs",
+          name: "Website Docs",
+          external_ids: { context7_id: "/websites/example-docs" },
+          versions: {
+            scheme: "semver",
+            latest_stable: "3.0.0",
+            recommended_version: "2.5.0",
+            tracked_majors: [{ major: "3", status: "current" }],
+          },
+        }),
+        makeTestRecord({
+          id: "lib:llms-docs",
+          name: "Llms Docs",
+          external_ids: { context7_id: "/llmstxt/acme/docs" },
+          versions: {
+            scheme: "semver",
+            latest_stable: "1.0.0",
+            tracked_majors: [{ major: "1", status: "current" }],
+          },
+        }),
+        makeTestRecord({
+          id: "lib:github-docs",
+          name: "Github Docs",
+          external_ids: { context7_id: "/acme/github-docs" },
+          versions: {
+            scheme: "semver",
+            latest_stable: "4.2.0",
+            tracked_majors: [{ major: "4", status: "current" }],
+          },
+        }),
+        makeTestRecord({
+          id: "lib:no-version-docs",
+          name: "No Version Docs",
+          external_ids: { context7_id: "/acme/no-version-docs" },
+        }),
+        makeTestRecord({ id: "lib:no-id-kind", name: "No Id Kind" }),
+      ],
+      taxonomy: [],
+      collections: [],
+      playbooks: [],
+      redirects: new Map(),
+      redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+      skillMarkdown: "",
+    });
+    const out = getDocsHandoffTool(kindSource, [
+      "lib:website-docs",
+      "lib:llms-docs",
+      "lib:github-docs",
+      "lib:no-version-docs",
+      "lib:no-id-kind",
+    ]);
+    const [website, llms, github, noVersion, noId] = out.items;
+    if (website?.found) {
+      expect(website.context7_id_kind).toBe("website");
+      expect(website.version_for_context7).toBe("2.5.0");
+    }
+    if (llms?.found) expect(llms.context7_id_kind).toBe("llmstxt");
+    if (github?.found) {
+      // No recommended_version: latest_stable is the fallback.
+      expect(github.context7_id_kind).toBe("github");
+      expect(github.version_for_context7).toBe("4.2.0");
+      expect(github.next_call).toEqual({
+        tool: "query-docs",
+        args: { libraryId: "/acme/github-docs", version: "4.2.0" },
+      });
+    }
+    if (noVersion?.found) {
+      expect(noVersion.context7_id_kind).toBe("github");
+      expect(noVersion.version_for_context7).toBeNull();
+      expect(noVersion.next_call).toEqual({
+        tool: "query-docs",
+        args: { libraryId: "/acme/no-version-docs" },
+      });
+      if (noVersion.next_call.tool === "query-docs") {
+        expect("version" in noVersion.next_call.args).toBe(false);
+      }
+    }
+    if (noId?.found) expect(noId.context7_id_kind).toBe("unknown");
   });
 });

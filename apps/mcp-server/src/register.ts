@@ -29,6 +29,7 @@ import {
   checkCompatibilityTool,
   checkDependenciesTool,
   compareResourcesTool,
+  contextPackTool,
   evidenceRefs,
   getCollectionTool,
   getCompatibilityTool,
@@ -38,6 +39,8 @@ import {
   getResources,
   getVersionDeltaTool,
   listTaxonomyTool,
+  neverUseForTool,
+  pinForTool,
   prepareProjectBlueprintTool,
   resolveEntityTool,
   searchFilterHash,
@@ -72,9 +75,8 @@ export const CORE_TOOL_NAMES = [
 ] as const;
 
 /**
- * Every tool the full profile registers. `check_compatibility` is appended
- * here (deduped) so the fingerprint and profile filter stay correct whether
- * or not catalog-core has adopted it into `MCP_TOOL_NAMES` yet.
+ * Every tool the full profile registers: `MCP_TOOL_NAMES` from catalog-core
+ * (deduped against `check_compatibility` for safety).
  */
 export const ALL_TOOL_NAMES: readonly string[] = [
   ...new Set<string>([...MCP_TOOL_NAMES, "check_compatibility"]),
@@ -722,15 +724,18 @@ export function registerTools(
   registerTool(
     "get_docs_handoff",
     {
-      description: "Context7 handoff bundle per record: context7_id, docs URL, and versions.",
+      description: "Context7 handoff: context7_id, version_for_context7, docs URL, next_call.",
       inputSchema: {
         ids: z.array(z.string()).min(1).max(10),
+        installed_versions: z.record(z.string(), z.string()).optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
-      const out = getDocsHandoffTool(source, args.ids);
+      const out = getDocsHandoffTool(source, args.ids, {
+        installed_versions: args.installed_versions,
+      });
       return { ...finish(out, catalog, args.max_tokens) };
     },
   );
@@ -762,6 +767,103 @@ export function registerTools(
       const out = checkDependenciesTool(source, args.proposals, {
         licensePolicy: args.license_policy,
         maxCvssBlock: args.max_cvss_block,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "pin_for",
+    {
+      description: "Catalog pin + manifest snippet for one record, firewall-gated.",
+      inputSchema: {
+        id: z.string().optional(),
+        name: z.string().optional(),
+        license_policy: z.enum(["permissive-only", "no-copyleft", "any"]).optional(),
+        compatible_with: z.string().optional(),
+        max_cvss_block: z.number().min(0).max(10).optional(),
+        desired_version: z.string().optional(),
+        range_style: z.enum(["exact", "catalog"]).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = pinForTool(source, {
+        id: args.id,
+        name: args.name,
+        licensePolicy: args.license_policy,
+        compatibleWith: args.compatible_with,
+        maxCvssBlock: args.max_cvss_block,
+        desiredVersion: args.desired_version,
+        rangeStyle: args.range_style,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "never_use_for",
+    {
+      description: "Deprecated/EOL/critical-CVSS records to avoid in a pool.",
+      inputSchema: {
+        stack_ids: z.array(z.string()).optional(),
+        category: z.string().optional(),
+        subcategory: z.string().optional(),
+        query: z.string().optional(),
+        limit: z.number().int().min(1).max(50).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = neverUseForTool(source, {
+        stackIds: args.stack_ids,
+        category: args.category,
+        subcategory: args.subcategory,
+        query: args.query,
+        limit: args.limit,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "context_pack",
+    {
+      description: "Budgeted Markdown brief: never-use, pins, compat, pitfalls.",
+      inputSchema: {
+        task: z.string().min(1),
+        stack_ids: z.array(z.string()).optional(),
+        lock_pins: z
+          .union([
+            z.record(z.string(), z.string()),
+            z.array(
+              z.union([
+                z.string(),
+                z.looseObject({
+                  id: z.string(),
+                  version: z.string().optional(),
+                  pinned_version: z.string().optional(),
+                  pin: z.string().optional(),
+                }),
+              ]),
+            ),
+          ])
+          .optional(),
+        budget_tokens: z.number().int().min(0).max(20000).optional(),
+        license_policy: z.enum(["permissive-only", "no-copyleft", "any"]).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = contextPackTool(source, {
+        task: args.task,
+        stackIds: args.stack_ids,
+        lockPins: args.lock_pins,
+        budgetTokens: args.budget_tokens,
+        licensePolicy: args.license_policy,
       });
       return { ...finish(out, catalog, args.max_tokens) };
     },

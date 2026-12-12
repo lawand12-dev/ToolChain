@@ -12,7 +12,7 @@ Answer from payloads only. Never invent versions, licenses, or prices.
 Cite links and keep \`unknowns\` visible.
 
 Profiles: both transports default to the 5-tool core profile (search/get/compare/select/audit);
-set TOOLCHAIN_PROFILE=full for all 18 tools.
+set TOOLCHAIN_PROFILE=full for all 21 tools.
 
 ## Route first
 
@@ -35,6 +35,9 @@ set TOOLCHAIN_PROFILE=full for all 18 tools.
 | Known problem patterns | \`get_playbook\` |
 | New project blueprint | \`prepare_project_blueprint\` |
 | Curated stack | \`get_collection\` |
+| Pin one record | \`pin_for\` (snippet + firewall verdict) |
+| Records to avoid | \`never_use_for\` |
+| Budgeted task brief | \`context_pack\` |
 
 ## Budget rules
 
