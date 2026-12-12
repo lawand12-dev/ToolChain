@@ -16,6 +16,14 @@ import type { LicensePolicy } from "./firewall.js";
 import type { StackConflict } from "./impact.js";
 import { detectStackConflicts } from "./impact.js";
 import type { RepoPolicy } from "./policy.js";
+import {
+  buildCycloneDxBom,
+  buildSpdxDocument,
+  type CycloneDxBom,
+  type SbomDirectness,
+  type SbomRootComponentInput,
+  type SpdxDocument,
+} from "./sbom.js";
 import type { VersionStatusReport } from "./version.js";
 import { checkVersionStatus } from "./version.js";
 
@@ -70,9 +78,16 @@ export type ResolvedDependencyAudit = {
   /** Package-native PURL built from the declared name (e.g. `pkg:npm/react-dom@19.0.0`). */
   package_purl: string | null;
   osv_ecosystem: string | null;
-  advisories: { id: string; severity: string | null }[];
+  advisories: {
+    id: string;
+    severity: string | null;
+    fixed_in?: string | null;
+    url?: string | null;
+  }[];
   max_advisory_severity: string | null;
   version_check: VersionStatusReport;
+  /** Whether the package is declared directly or only pulled in by a lockfile graph. */
+  directness?: SbomDirectness;
 };
 
 export type AdvisoryFinding = {
@@ -140,6 +155,13 @@ export type AuditProjectManifestsOptions = {
   lockJson?: string;
   licensePolicy?: LicensePolicy;
   policy?: RepoPolicy;
+  /** Injectable clock for deterministic audit/SBOM timestamps (tests). */
+  now?: () => Date | string;
+  /** Optional SBOM producer and root application metadata. */
+  sbom?: {
+    tool?: { name?: string | null; version?: string | null; vendor?: string | null };
+    rootComponent?: SbomRootComponentInput | null;
+  };
 };
 
 export type ProjectAuditReport = {
@@ -148,7 +170,12 @@ export type ProjectAuditReport = {
   manifests_parsed: { kind: ManifestKind; dependency_count: number }[];
   resolved_dependencies: ResolvedDependencyAudit[];
   advisory_findings: AdvisoryFinding[];
-  unresolved_packages: { package_name: string; spec: string; ecosystem: string }[];
+  unresolved_packages: {
+    package_name: string;
+    spec: string;
+    ecosystem: string;
+    directness?: SbomDirectness;
+  }[];
   eol_or_outdated: ResolvedDependencyAudit[];
   license_alerts: LicenseAlert[];
   lock_findings: LockDriftFinding[];
@@ -159,6 +186,16 @@ export type ProjectAuditReport = {
     domain: string;
     matched_resource_ids: string[];
   }[];
+  /**
+   * CRA-grade SBOM evidence: CycloneDX 1.6 with metadata, resolved and
+   * unresolved components, dependency graph, and vulnerabilities; plus an
+   * SPDX 2.3 JSON document. The legacy `cyclonedx_bom` field below is kept
+   * unchanged for existing consumers.
+   */
+  sbom: {
+    cyclonedx: CycloneDxBom;
+    spdx: SpdxDocument;
+  };
   cyclonedx_bom: {
     bomFormat: "CycloneDX";
     specVersion: "1.6";
@@ -2125,6 +2162,141 @@ export function checkLockDrift(
   return findings;
 }
 
+/**
+ * Derive npm directness from a package-lock graph. Root dependency maps prove
+ * direct declarations; nested `node_modules/.../node_modules/...` paths prove
+ * transitive placement. Hoisted transitive entries that appear only at the top
+ * level stay unknown rather than being guessed.
+ */
+function derivePackageLockDirectness(content: string): Map<string, SbomDirectness> {
+  const out = new Map<string, SbomDirectness>();
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return out;
+  let lock: unknown;
+  try {
+    lock = JSON.parse(content);
+  } catch {
+    return out;
+  }
+  if (!lock || typeof lock !== "object" || Array.isArray(lock)) return out;
+  const record = lock as Record<string, unknown>;
+  const set = (name: string, value: SbomDirectness): void => {
+    const key = name.trim().toLowerCase();
+    if (!key) return;
+    const existing = out.get(key) ?? "unknown";
+    out.set(key, mergeAuditDirectness(existing, value));
+  };
+
+  const packages = record["packages"];
+  if (packages && typeof packages === "object" && !Array.isArray(packages)) {
+    const rootRaw = (packages as Record<string, unknown>)[""];
+    if (rootRaw && typeof rootRaw === "object" && !Array.isArray(rootRaw)) {
+      const root = rootRaw as Record<string, unknown>;
+      for (const section of [
+        "dependencies",
+        "devDependencies",
+        "peerDependencies",
+        "optionalDependencies",
+      ]) {
+        const deps = root[section];
+        if (!deps || typeof deps !== "object" || Array.isArray(deps)) continue;
+        for (const name of Object.keys(deps as Record<string, unknown>)) set(name, "direct");
+      }
+    }
+    for (const path of Object.keys(packages as Record<string, unknown>)) {
+      if (path === "") continue;
+      const marker = "node_modules/";
+      const last = path.lastIndexOf(marker);
+      if (last < 0) continue;
+      const name = path.slice(last + marker.length).trim();
+      if (!name) continue;
+      if (path.indexOf(marker) !== last) set(name, "transitive");
+    }
+    return out;
+  }
+
+  const visit = (deps: unknown, depth: number): void => {
+    if (!deps || typeof deps !== "object" || Array.isArray(deps)) return;
+    for (const [name, entry] of Object.entries(deps as Record<string, unknown>)) {
+      set(name, depth === 0 ? "direct" : "transitive");
+      if (entry && typeof entry === "object" && !Array.isArray(entry)) {
+        visit((entry as Record<string, unknown>)["dependencies"], depth + 1);
+      }
+    }
+  };
+  visit(record["dependencies"], 0);
+  return out;
+}
+
+const DIRECTNESS_RANK: Record<SbomDirectness, number> = {
+  unknown: 0,
+  transitive: 1,
+  direct: 2,
+};
+
+function mergeAuditDirectness(a: SbomDirectness, b: SbomDirectness): SbomDirectness {
+  return DIRECTNESS_RANK[a] >= DIRECTNESS_RANK[b] ? a : b;
+}
+
+function dependencyDirectness(
+  dep: ParsedDependency,
+  lockDirectness: ReadonlyMap<string, SbomDirectness>,
+): SbomDirectness {
+  if (!LOCKFILE_KINDS.has(dep.source_manifest)) return "direct";
+  if (dep.source_manifest === "package-lock.json") {
+    return lockDirectness.get(dep.package_name.trim().toLowerCase()) ?? "unknown";
+  }
+  return "unknown";
+}
+
+/** Root application name/version from a single package.json, when unambiguous. */
+function deriveAuditRootComponent(inputs: readonly ManifestInput[]): SbomRootComponentInput | null {
+  const candidates = new Map<string, string | null>();
+  for (const input of inputs) {
+    const content = input.content;
+    if (!content || content.length > MAX_MANIFEST_CONTENT_LENGTH) continue;
+    const isPackageJson =
+      input.filename === "package.json" ||
+      input.kind === "package.json" ||
+      (input.filename === undefined &&
+        input.kind === undefined &&
+        detectManifestKind(input) === "package.json");
+    if (!isPackageJson) continue;
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(content);
+    } catch {
+      continue;
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) continue;
+    const record = parsed as Record<string, unknown>;
+    const rawName = record["name"];
+    if (typeof rawName !== "string" || !rawName.trim()) continue;
+    const rawVersion = record["version"];
+    const version = typeof rawVersion === "string" && rawVersion.trim() ? rawVersion.trim() : null;
+    const name = rawName.trim();
+    if (!candidates.has(name)) candidates.set(name, version);
+  }
+  if (candidates.size !== 1) return null;
+  const [entry] = [...candidates.entries()];
+  if (!entry) return null;
+  return {
+    type: "application",
+    name: entry[0],
+    ...(entry[1] ? { version: entry[1] } : {}),
+  };
+}
+
+function resolveAuditClock(now?: () => Date | string): Date {
+  if (!now) return new Date();
+  try {
+    const value = now();
+    const date = value instanceof Date ? value : new Date(value);
+    return Number.isNaN(date.getTime()) ? new Date() : date;
+  } catch {
+    return new Date();
+  }
+}
+
 /** Audit one or more project manifests against verified ToolChain catalog records and playbooks. */
 export function auditProjectManifests(
   records: CatalogRecord[],
@@ -2135,14 +2307,47 @@ export function auditProjectManifests(
   const lookup = buildPackageLookup(records);
   const manifestsParsed: { kind: ManifestKind; dependency_count: number }[] = [];
   const allDeps: ParsedDependency[] = [];
+  const lockDirectness = new Map<string, SbomDirectness>();
 
   for (const input of inputs) {
     const parsed = parseManifestInput(input);
     manifestsParsed.push({ kind: parsed.kind, dependency_count: parsed.deps.length });
     allDeps.push(...parsed.deps);
+    if (parsed.kind === "package-lock.json" && input.content) {
+      for (const [name, directness] of derivePackageLockDirectness(input.content)) {
+        lockDirectness.set(
+          name,
+          mergeAuditDirectness(lockDirectness.get(name) ?? "unknown", directness),
+        );
+      }
+    }
   }
 
-  type UnresolvedPackage = { package_name: string; spec: string; ecosystem: string };
+  const directnessByEcosystem = new Map<string, SbomDirectness>();
+  for (const dep of allDeps) {
+    const key = `${dep.ecosystem}:${dep.package_name.trim().toLowerCase()}`;
+    directnessByEcosystem.set(
+      key,
+      mergeAuditDirectness(
+        directnessByEcosystem.get(key) ?? "unknown",
+        dependencyDirectness(dep, lockDirectness),
+      ),
+    );
+  }
+  const directnessFor = (ecosystem: string, packageName: string): SbomDirectness => {
+    const name = packageName.trim().toLowerCase();
+    return mergeAuditDirectness(
+      directnessByEcosystem.get(`${ecosystem}:${name}`) ?? "unknown",
+      directnessByEcosystem.get(`unknown:${name}`) ?? "unknown",
+    );
+  };
+
+  type UnresolvedPackage = {
+    package_name: string;
+    spec: string;
+    ecosystem: string;
+    directness: SbomDirectness;
+  };
   const resolvedByPackage = new Map<string, ResolvedDependencyAudit>();
   const resolvedKeyByName = new Map<string, string>();
   const unresolvedByPackage = new Map<string, UnresolvedPackage>();
@@ -2163,6 +2368,7 @@ export function auditProjectManifests(
           package_name: dep.package_name,
           spec: dep.spec,
           ecosystem: dep.ecosystem,
+          directness: directnessFor(dep.ecosystem, dep.package_name),
         });
         if (!unresolvedKeyByName.has(nameLower)) unresolvedKeyByName.set(nameLower, ownKey);
       }
@@ -2206,9 +2412,12 @@ export function auditProjectManifests(
       advisories: (rec.security?.advisories ?? []).map((a) => ({
         id: a.id,
         severity: a.severity ?? null,
+        ...(a.fixed_in ? { fixed_in: a.fixed_in } : {}),
+        ...(a.url ? { url: a.url } : {}),
       })),
       max_advisory_severity: maxAdvisorySeverity(rec),
       version_check: versionCheck,
+      directness: directnessFor(dep.ecosystem, dep.package_name),
     });
     if (!resolvedKeyByName.has(nameLower)) resolvedKeyByName.set(nameLower, ownKey);
   }
@@ -2331,9 +2540,24 @@ export function auditProjectManifests(
 
   const lockFindings = opts.lockJson !== undefined ? checkLockDrift(resolved, opts.lockJson) : [];
 
+  const clock = resolveAuditClock(opts.now);
+  const timestamp = clock.toISOString();
+  const rootComponent = opts.sbom?.rootComponent ?? deriveAuditRootComponent(inputs);
+  const sbomInput = {
+    timestamp,
+    tool: opts.sbom?.tool,
+    rootComponent,
+    resolved,
+    unresolved,
+  };
+  const sbom = {
+    cyclonedx: buildCycloneDxBom(sbomInput),
+    spdx: buildSpdxDocument({ ...sbomInput, name: rootComponent?.name }),
+  };
+
   return {
     schema_version: "1.0.0",
-    audited_at: new Date().toISOString().slice(0, 10),
+    audited_at: timestamp.slice(0, 10),
     manifests_parsed: manifestsParsed,
     resolved_dependencies: resolved,
     advisory_findings: advisoryFindings,
@@ -2343,6 +2567,7 @@ export function auditProjectManifests(
     lock_findings: lockFindings,
     stack_conflicts: stackConflicts,
     recommended_playbooks: recommendedPlaybooks,
+    sbom,
     cyclonedx_bom: {
       bomFormat: "CycloneDX",
       specVersion: "1.6",

@@ -354,6 +354,123 @@ describe("manifest repo auditing", () => {
     expect(md).toContain("Session Hardening");
   });
 
+  it("emits CRA-grade CycloneDX and SPDX evidence with an injectable clock", () => {
+    const fixed = new Date("2026-12-12T09:30:00.000Z");
+    const vulnerableReact = makeTestRecord({
+      id: "tech:react",
+      name: "React",
+      kind: "library",
+      subcategory: "frontend-frameworks",
+      external_ids: { purl: "pkg:npm/react" },
+      license: { spdx: "MIT", status: "verified", evidence_ids: ["e1"] },
+      versions: { scheme: "semver", latest_stable: "19.2.6" },
+      security: {
+        advisories: [
+          {
+            id: "CVE-2026-0001",
+            severity: "high",
+            fixed_in: "19.0.1",
+            url: "https://osv.dev/CVE-2026-0001",
+          },
+        ],
+      },
+    });
+    const records = [...RECORDS.filter((record) => record.id !== "tech:react"), vulnerableReact];
+    const inputs = [
+      {
+        filename: "package.json",
+        content: JSON.stringify({
+          name: "demo-app",
+          version: "1.2.3",
+          dependencies: { react: "^19.0.0", "untracked-internal-lib": "1.0.0" },
+        }),
+      },
+    ];
+    const options = { now: () => fixed };
+
+    const report = auditProjectManifests(records, PLAYBOOKS, inputs, options);
+
+    expect(report.audited_at).toBe("2026-12-12");
+    expect(report.sbom.cyclonedx.metadata.timestamp).toBe(fixed.toISOString());
+    expect(report.sbom.cyclonedx.metadata.component).toMatchObject({
+      type: "application",
+      name: "demo-app",
+      version: "1.2.3",
+    });
+    expect(report.sbom.cyclonedx.components).toHaveLength(2);
+    expect(
+      report.sbom.cyclonedx.components.find((c) => c.name === "untracked-internal-lib")?.version,
+    ).toBe("unknown");
+    expect(report.sbom.cyclonedx.vulnerabilities?.[0]).toMatchObject({
+      id: "CVE-2026-0001",
+      ratings: [{ severity: "high" }],
+      recommendation: expect.stringContaining("19.0.1"),
+    });
+    expect(report.sbom.cyclonedx.dependencies?.[0]?.dependsOn).toContain(
+      "urn:toolchain:unresolved:npm:untracked-internal-lib",
+    );
+
+    expect(report.sbom.spdx.spdxVersion).toBe("SPDX-2.3");
+    expect(report.sbom.spdx.packages.map((pkg) => pkg.name).sort()).toEqual([
+      "demo-app",
+      "react",
+      "untracked-internal-lib",
+    ]);
+
+    // The legacy field stays resolved-only and unchanged for existing consumers.
+    expect(report.cyclonedx_bom.components.map((component) => component.name)).toEqual(["react"]);
+
+    const again = auditProjectManifests(records, PLAYBOOKS, inputs, options);
+    expect(again.sbom).toEqual(report.sbom);
+  });
+
+  it("derives directness from the package-lock graph and marks unproven entries unknown", () => {
+    const fixed = new Date("2026-12-12T09:30:00.000Z");
+    const report = auditProjectManifests(
+      RECORDS,
+      PLAYBOOKS,
+      [
+        {
+          filename: "package.json",
+          content: JSON.stringify({ name: "lock-app", version: "9.0.0" }),
+        },
+        {
+          filename: "package-lock.json",
+          content: JSON.stringify({
+            lockfileVersion: 3,
+            packages: {
+              "": {
+                name: "lock-app",
+                version: "9.0.0",
+                dependencies: { ioredis: "^5.4.0" },
+              },
+              "node_modules/ioredis": { version: "5.4.0" },
+              "node_modules/react-router": { version: "6.28.0" },
+              "node_modules/react-router/node_modules/react": { version: "18.3.1" },
+            },
+          }),
+        },
+      ],
+      { now: () => fixed },
+    );
+
+    const directness = (name: string) =>
+      report.sbom.cyclonedx.components
+        .find((component) => component.name === name)
+        ?.properties.find((property) => property.name === "toolchain:directness")?.value;
+
+    expect(directness("ioredis")).toBe("direct");
+    expect(directness("react")).toBe("transitive");
+    expect(directness("react-router")).toBe("unknown");
+    expect(report.sbom.cyclonedx.metadata.component).toMatchObject({ name: "lock-app" });
+    expect(report.sbom.cyclonedx.dependencies).toEqual([
+      {
+        ref: "urn:toolchain:root:lock-app",
+        dependsOn: ["pkg:npm/ioredis@5.4.0"],
+      },
+    ]);
+  });
+
   it("applies repo policy license_policy to license alerts, with explicit override", () => {
     const mplRecord = makeTestRecord({
       id: "tech:mpl-tool",
