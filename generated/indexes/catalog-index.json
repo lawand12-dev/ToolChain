@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:43:16.000Z",
+  "generated_at": "2026-12-12T14:44:14.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3094,
   "items": [
@@ -15501,7 +15501,7 @@
       ],
       "summary": "Decorators for Humans.",
       "latest_stable": "5.3.2",
-      "license_spdx": null,
+      "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -42470,7 +42470,7 @@
       ],
       "summary": "Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208).",
       "latest_stable": "0.6.5",
-      "license_spdx": null,
+      "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -42504,7 +42504,7 @@
       ],
       "summary": "Python style guide checker.",
       "latest_stable": "2.15.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -43735,7 +43735,7 @@
       ],
       "summary": "Python bindings for the QuantLib library.",
       "latest_stable": "1.44",
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -44349,7 +44349,7 @@
       ],
       "summary": "Distributed document database providing ACID transactions, LINQ and RQL queries, indexes, and cluster replication for application data.",
       "latest_stable": "7.2.11",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -47491,7 +47491,7 @@
       ],
       "summary": "Meta's scalable version-control client (command `sl`) with commit-cloud sync, fast large-repo operations, and Git-repository compatibility.",
       "latest_stable": "0.2.20261103-145137+6282ac56",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -56874,7 +56874,7 @@
       ],
       "summary": "Java web framework and web-component set combining server-side Flow views with framework-agnostic Vaadin components for enterprise business applications.",
       "latest_stable": "25.3.9",
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"

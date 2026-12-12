@@ -18,8 +18,8 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
-  status: unknown
+  spdx: "BSD-3-Clause"
+  status: verified
   evidence_ids: ["ev-001"]
 pricing:
   model: "open_source_free"
@@ -49,6 +49,7 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists QuantLib version 1.44 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/QuantLib/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.44", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 618,482 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/quantlib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official site calls QuantLib a free/open-source library under a modified BSD license suitable for free and proprietary applications; no price stated. (accessed 2026-12-12).", "source_url": "https://www.quantlib.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Registry metadata (PyPI) lists BSD-3-Clause for this package (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/QuantLib/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

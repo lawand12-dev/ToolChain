@@ -250,7 +250,7 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | [Tamagui](./ui-styling/tamagui.md) | `tech:tamagui` | `library` | `3.3.3` | `MIT` | active (partially_verified) | Universal React UI library and compiler that lets one styled component codebase render optimized native-quality UI on web and mobile. |
 | [UIkit](./ui-styling/uikit.md) | `tech:uikit` | `library` | `3.25.33` | `MIT` | active (partially_verified) | Lightweight modular front-end framework from YOOtheme providing HTML and JavaScript components for responsive websites and web interfaces. |
 | [USWDS](./ui-styling/uswds.md) | `tech:uswds` | `library` | `2.14.0` | `MIT` | active (partially_verified) | United States federal design system providing accessible HTML, CSS, and JavaScript components, design tokens, and implementation guidance for government websites. |
-| [Vaadin](./ui-styling/vaadin.md) | `tech:vaadin` | `library` | `25.3.9` | `unknown` | active (partially_verified) | Java web framework and web-component set combining server-side Flow views with framework-agnostic Vaadin components for enterprise business applications. |
+| [Vaadin](./ui-styling/vaadin.md) | `tech:vaadin` | `library` | `25.3.9` | `Apache-2.0` | active (partially_verified) | Java web framework and web-component set combining server-side Flow views with framework-agnostic Vaadin components for enterprise business applications. |
 | [Vuetify](./ui-styling/vuetify.md) | `tech:vuetify` | `library` | `4.4.0` | `MIT` | active (partially_verified) | Vue 3 component framework providing Material Design UI components, theming, and composables for building responsive web applications. |
 
 ## State & Data Fetching (`state-data-fetching/`)
@@ -346,7 +346,7 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | [Cron](./backend-frameworks/cron.md) | `tech:cron` | `library` | `4.4.2` | `MIT` | active (partially_verified) | Cron parser and scheduler for Node.js jobs. |
 | [Cron Parser](./backend-frameworks/cron-parser.md) | `tech:cron-parser` | `library` | `5.10.7` | `MIT` | active (partially_verified) | Cron expression parser yielding next occurrence dates. |
 | [dacite](./backend-frameworks/dacite.md) | `tech:dacite` | `library` | `1.9.3` | `MIT` | active (partially_verified) | Simple creation of data classes from dictionaries. |
-| [decorator](./backend-frameworks/decorator.md) | `tech:decorator` | `library` | `5.3.2` | `unknown` | active (partially_verified) | Decorators for Humans. |
+| [decorator](./backend-frameworks/decorator.md) | `tech:decorator` | `library` | `5.3.2` | `BSD-2-Clause` | active (partially_verified) | Decorators for Humans. |
 | [Deprecated](./backend-frameworks/deprecated.md) | `tech:deprecated` | `library` | `3.0.1` | `MIT` | active (partially_verified) | Python @deprecated decorator to deprecate old python classes, functions or methods. |
 | [deprecation](./backend-frameworks/deprecation.md) | `tech:deprecation` | `library` | `2.1.0` | `Apache-2.0` | active (partially_verified) | A library to handle automated deprecations. |
 | [dill](./backend-frameworks/dill.md) | `tech:dill` | `library` | `0.4.1` | `BSD License` | active (partially_verified) | serialize all of Python. |
@@ -464,7 +464,7 @@ Frontend, backend, full-stack, mobile, and desktop frameworks, UI libraries, API
 | [postcss-nested](./backend-frameworks/postcss-nested.md) | `tech:postcss-nested` | `library` | `9.0.1` | `MIT` | active (partially_verified) | PostCSS plugin to unwrap nested rules like how Sass does it. |
 | [psutil](./backend-frameworks/psutil.md) | `tech:psutil` | `library` | `7.2.2` | `BSD-3-Clause` | active (partially_verified) | Cross-platform lib for process and system monitoring. |
 | [py4j](./backend-frameworks/py4j.md) | `tech:py4j` | `library` | `0.10.9.9` | `BSD License` | active (partially_verified) | Enables Python programs to dynamically access arbitrary Java objects. |
-| [pyasn1](./backend-frameworks/pyasn1.md) | `tech:pyasn1` | `library` | `0.6.5` | `unknown` | active (partially_verified) | Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208). |
+| [pyasn1](./backend-frameworks/pyasn1.md) | `tech:pyasn1` | `library` | `0.6.5` | `BSD-2-Clause` | active (partially_verified) | Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208). |
 | [pyperclip](./backend-frameworks/pyperclip.md) | `tech:pyperclip` | `library` | `1.11.0` | `BSD License` | active (partially_verified) | A cross-platform clipboard module for Python. |
 | [pyproject-hooks](./backend-frameworks/pyproject-hooks.md) | `tech:pyproject-hooks` | `library` | `1.3.3` | `MIT` | active (partially_verified) | Wrappers to call pyproject.toml-based build backend hooks. |
 | [Pyramid (Python)](./backend-frameworks/pyramid.md) | `tech:pyramid` | `framework` | `2.1` | `BSD-3-Clause` | active (partially_verified) | Python web framework emphasizing small, composable components for building everything from minimal services to large applications with explicit configuration. |

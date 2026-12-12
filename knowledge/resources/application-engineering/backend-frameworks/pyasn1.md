@@ -18,8 +18,8 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
-  status: unknown
+  spdx: "BSD-2-Clause"
+  status: verified
   evidence_ids: ["ev-001"]
 pricing:
   model: "open_source_free"
@@ -49,6 +49,7 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pyasn1 version 0.6.5 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pyasn1/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.6.5", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 497,720,007 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pyasn1", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Official pricing page states: Repo describes a free and open source ASN.1 implementation distributed under 2-clause BSD license terms, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/pyasn1/pyasn1", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Registry metadata (PyPI) lists BSD-2-Clause for this package (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pyasn1/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
