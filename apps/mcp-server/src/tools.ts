@@ -5,12 +5,18 @@ import type {
   DependencyProposal,
   LicensePolicy,
   LockPinsInput,
+  LockToolPin,
   ManifestInput,
+  McpConfigEntry,
   NeverUseForOptions,
   PinForOptions,
+  ToolLike,
+  ToolNameServer,
+  VerifyCompletionInput,
 } from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
+  auditMcpConfigs,
   auditProjectManifests,
   buildPreflightReceipt,
   buildUpgradePlan,
@@ -32,6 +38,8 @@ import {
   revisitTriggersFor,
   selectStack,
   traverseCompatibilityGraph,
+  verifyCompletion,
+  vetMcpServer,
 } from "@toolchain/catalog-core";
 import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema/kinds";
 import { canonicalJson } from "@toolchain/catalog-schema/security";
@@ -1184,6 +1192,11 @@ export function contextPackTool(
     lockPins?: LockPinsInput;
     budgetTokens?: number;
     licensePolicy?: LicensePolicy;
+    taskTitle?: string;
+    requirements?: string[];
+    acceptanceCriteria?: string[];
+    tokenBudget?: number;
+    tokensUsed?: number;
   },
 ) {
   return contextPack({
@@ -1195,6 +1208,80 @@ export function contextPackTool(
     lockPins: opts.lockPins ? resolveLockPinIds(source, opts.lockPins) : opts.lockPins,
     budgetTokens: opts.budgetTokens,
     licensePolicy: opts.licensePolicy,
+    task_title: opts.taskTitle,
+    requirements: opts.requirements,
+    acceptance_criteria: opts.acceptanceCriteria,
+    token_budget: opts.tokenBudget,
+    tokens_used: opts.tokensUsed,
+  });
+}
+
+/** Static vetting for one MCP server: publisher match, collisions, schema-drift pins. */
+export function vetMcpTool(
+  source: CatalogSource,
+  opts: {
+    id?: string;
+    name?: string;
+    configuredTools?: ToolLike[];
+    pinnedTools?: LockToolPin[];
+    peerServers?: ToolNameServer[];
+  } = {},
+) {
+  return vetMcpServer(source.records, {
+    ...opts,
+    id: opts.id ? source.resolveId(opts.id).canonicalId : opts.id,
+  });
+}
+
+/**
+ * Evidence checklist for an agent's completion claims; unknown never passes.
+ * Accepts the loose wire shape and casts to the strict core input: the core
+ * parser is defensive and reports malformed evidence instead of throwing.
+ */
+export function verifyCompletionTool(
+  source: CatalogSource,
+  input: {
+    claims: string[];
+    lock?: unknown;
+    policy?: VerifyCompletionInput["policy"];
+    audit?: unknown;
+    checks?: { id: string; status: string; detail?: string; evidence?: unknown }[];
+  },
+) {
+  let lock = input.lock;
+  if (lock && typeof lock === "object" && Array.isArray((lock as { pins?: unknown }).pins)) {
+    const pins = (lock as { pins: { id: string }[] }).pins;
+    lock = {
+      ...(lock as Record<string, unknown>),
+      pins: pins.map((pin) => ({ ...pin, id: source.resolveId(pin.id).canonicalId })),
+    };
+  }
+  return verifyCompletion({ ...input, lock } as VerifyCompletionInput);
+}
+
+/** Audit MCP client config contents against the catalog; secrets are masked. */
+export function auditMcpConfigsTool(
+  source: CatalogSource,
+  entries: McpConfigEntry[],
+  opts: { cwd?: string } = {},
+) {
+  return auditMcpConfigs(entries, {
+    cwd: opts.cwd,
+    vetServer: (name) => {
+      const canonicalId = source.resolveId(name).canonicalId;
+      const byId = source.records.find((record) => record.id === canonicalId);
+      const lowered = name.toLowerCase();
+      const rec =
+        byId ??
+        source.records.find(
+          (record) =>
+            record.kind === "mcp_server" &&
+            (record.name.toLowerCase() === lowered ||
+              record.id.toLowerCase().endsWith(`:${lowered}`) ||
+              (record.aliases ?? []).some((alias) => alias.toLowerCase() === lowered)),
+        );
+      return rec ? { known: true, record_id: rec.id } : { known: false };
+    },
   });
 }
 

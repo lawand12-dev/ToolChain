@@ -30,6 +30,9 @@ export const MCP_TOOL_NAMES = [
   "pin_for",
   "never_use_for",
   "context_pack",
+  "vet_mcp",
+  "verify_completion",
+  "audit_mcp_configs",
 ] as const;
 
 export const MCP_PROMPT_NAMES = ["audit-stack", "prepare-project", "compare-candidates"] as const;

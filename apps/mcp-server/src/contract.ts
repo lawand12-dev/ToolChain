@@ -12,7 +12,7 @@ Answer from payloads only. Never invent versions, licenses, or prices.
 Cite links and keep \`unknowns\` visible.
 
 Profiles: both transports default to the 5-tool core profile (search/get/compare/select/audit);
-set TOOLCHAIN_PROFILE=full for all 21 tools.
+set TOOLCHAIN_PROFILE=full for all 24 tools.
 
 ## Route first
 
@@ -38,6 +38,9 @@ set TOOLCHAIN_PROFILE=full for all 21 tools.
 | Pin one record | \`pin_for\` (snippet + firewall verdict) |
 | Records to avoid | \`never_use_for\` |
 | Budgeted task brief | \`context_pack\` |
+| Vet one MCP server | \`vet_mcp\` (publisher/collisions/schema drift) |
+| Check done-claims | \`verify_completion\` (evidence checklist) |
+| Audit MCP client configs | \`audit_mcp_configs\` (secrets masked) |
 
 ## Budget rules
 

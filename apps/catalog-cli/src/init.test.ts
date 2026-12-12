@@ -91,7 +91,7 @@ describe("agent install presets", () => {
     expect(result.files.some((file) => file.path === ".agents/toolchain/SKILL.md")).toBe(true);
   });
 
-  it("keeps the SKILL template on the 21-tool surface and lean", () => {
+  it("keeps the SKILL template on the 24-tool surface and lean", () => {
     const skill = agentInstall("claude").files.find((file) =>
       file.path.endsWith("SKILL.md"),
     )?.content;

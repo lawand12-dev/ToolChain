@@ -47,13 +47,13 @@ describe("tool profile registration", () => {
     expect(resolveToolProfile({}, "full")).toBe("full");
     expect(resolveToolProfile({ TOOLCHAIN_PROFILE: "core" }, "full")).toBe("core");
     expect(toolNamesForProfile("core")).toEqual([...CORE_TOOL_NAMES]);
-    expect(toolNamesForProfile("full")).toHaveLength(21);
+    expect(toolNamesForProfile("full")).toHaveLength(24);
   });
 
-  it("registers all 21 tools under TOOLCHAIN_PROFILE=full, including check_compatibility", () => {
+  it("registers all 24 tools under TOOLCHAIN_PROFILE=full, including check_compatibility", () => {
     const { server, tools, resources, prompts } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
-    expect(tools).toHaveLength(21);
+    expect(tools).toHaveLength(24);
     expect(tools).toContain("pin_for");
     expect(tools).toContain("never_use_for");
     expect(tools).toContain("context_pack");
@@ -65,7 +65,7 @@ describe("tool profile registration", () => {
   it("annotates every tool read-only/idempotent/closed-world", () => {
     const { server, tools, configs } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
-    expect(tools).toHaveLength(21);
+    expect(tools).toHaveLength(24);
     for (const name of tools) {
       expect(configs.get(name)?.["annotations"]).toEqual({
         readOnlyHint: true,

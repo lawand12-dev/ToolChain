@@ -20,6 +20,7 @@ import { catalogMeta } from "./catalog-meta";
 import { jsonSource } from "./source";
 import { sqliteSource } from "./source-sqlite";
 import {
+  auditMcpConfigsTool,
   changesSinceTool,
   checkCompatibilityTool,
   compareResourcesTool,
@@ -37,6 +38,8 @@ import {
   pinForTool,
   prepareProjectBlueprintTool,
   searchResources,
+  verifyCompletionTool,
+  vetMcpTool,
 } from "./tools";
 
 let c: CatalogDb;
@@ -516,6 +519,74 @@ describe("mcp tools v2", () => {
     expect(pack.included_sections[0]).toBe("never-use");
     expect(pack.selected_ids).toEqual(["lib:clean-tool"]);
     expect(pack.pack_markdown).toContain("lib:clean-tool@2.1.0");
+  });
+
+  it("vet_mcp reports unknown for an unresolvable server, never safe", () => {
+    const empty = jsonSource({
+      records: [],
+      taxonomy: [],
+      collections: [],
+      playbooks: [],
+      redirects: new Map(),
+      redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+      skillMarkdown: "",
+    });
+    const out = vetMcpTool(empty, { name: "nope-mcp" });
+    expect(out.record_id).toBeNull();
+    expect(out.verdict).toBe("unknown");
+  });
+
+  it("verify_completion aggregates evidence and resolves lock pin ids", () => {
+    const empty = jsonSource({
+      records: [makeTestRecord({ id: "lib:a", name: "A" })],
+      taxonomy: [],
+      collections: [],
+      playbooks: [],
+      redirects: new Map([["alias-a", "lib:a"]]),
+      redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+      skillMarkdown: "",
+    });
+    const out = verifyCompletionTool(empty, {
+      claims: ["all tests pass"],
+      lock: { pins: [{ id: "alias-a", version: "1.0.0" }] },
+      checks: [{ id: "tests", status: "pass" }],
+    });
+    expect(out.unverified_claims).toEqual([]);
+    // No audit evidence supplied, so the verdict stays unknown, never pass.
+    expect(out.status).toBe("unknown");
+
+    const failed = verifyCompletionTool(empty, {
+      claims: ["tests pass"],
+      checks: [{ id: "tests", status: "fail" }],
+    });
+    expect(failed.status).toBe("fail");
+  });
+
+  it("audit_mcp_configs masks secrets and flags unknown servers", () => {
+    const empty = jsonSource({
+      records: [],
+      taxonomy: [],
+      collections: [],
+      playbooks: [],
+      redirects: new Map(),
+      redirectsRegistry: { schema_version: "1.0.0", redirects: [] },
+      skillMarkdown: "",
+    });
+    const secret = "ghp_supersecretvalue1234";
+    const out = auditMcpConfigsTool(empty, [
+      {
+        path: ".mcp.json",
+        content: JSON.stringify({
+          mcpServers: {
+            mystery: { command: "npx", args: ["mystery-mcp"], env: { GITHUB_TOKEN: secret } },
+          },
+        }),
+      },
+    ]);
+    const codes = out.findings.map((finding) => finding.code);
+    expect(codes).toContain("plaintext-secret");
+    expect(codes).toContain("unknown-server");
+    expect(JSON.stringify(out)).not.toContain(secret);
   });
 
   it("get_docs_handoff resolves version_for_context7 precedence and next_call shapes", () => {

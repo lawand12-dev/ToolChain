@@ -24,6 +24,7 @@ import {
 } from "./payload";
 import type { CatalogSource } from "./source";
 import {
+  auditMcpConfigsTool,
   auditProjectManifestTool,
   changesSinceTool,
   checkCompatibilityTool,
@@ -47,6 +48,8 @@ import {
   searchResources,
   selectStackTool,
   upgradePlanTool,
+  verifyCompletionTool,
+  vetMcpTool,
   withState,
 } from "./tools";
 
@@ -853,6 +856,11 @@ export function registerTools(
           .optional(),
         budget_tokens: z.number().int().min(0).max(20000).optional(),
         license_policy: z.enum(["permissive-only", "no-copyleft", "any"]).optional(),
+        task_title: z.string().optional(),
+        requirements: z.array(z.string()).optional(),
+        acceptance_criteria: z.array(z.string()).optional(),
+        token_budget: z.number().int().min(0).optional(),
+        tokens_used: z.number().int().min(0).optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
@@ -864,7 +872,115 @@ export function registerTools(
         lockPins: args.lock_pins,
         budgetTokens: args.budget_tokens,
         licensePolicy: args.license_policy,
+        taskTitle: args.task_title,
+        requirements: args.requirements,
+        acceptanceCriteria: args.acceptance_criteria,
+        tokenBudget: args.token_budget,
+        tokensUsed: args.tokens_used,
       });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "vet_mcp",
+    {
+      description:
+        "Static vetting for one MCP server: publisher match, tool-name collisions, schema-drift pins. Unknown is never safe.",
+      inputSchema: {
+        id: z.string().optional(),
+        name: z.string().optional(),
+        configured_tools: z
+          .array(
+            z.looseObject({
+              name: z.string(),
+              description: z.string().optional(),
+              inputSchema: z.unknown().optional(),
+              annotations: z.unknown().optional(),
+            }),
+          )
+          .optional(),
+        pinned_tools: z
+          .array(z.looseObject({ name: z.string(), fingerprint: z.string() }))
+          .optional(),
+        peer_servers: z
+          .array(z.looseObject({ id: z.string(), tools: z.array(z.string()) }))
+          .optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = vetMcpTool(source, {
+        id: args.id,
+        name: args.name,
+        configuredTools: args.configured_tools,
+        pinnedTools: args.pinned_tools,
+        peerServers: args.peer_servers,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "verify_completion",
+    {
+      description:
+        "Check an agent's done-claims against lock/policy/audit/checks evidence. Missing evidence is unknown, never pass.",
+      inputSchema: {
+        claims: z.array(z.string()).min(1).max(20),
+        lock: z.unknown().optional(),
+        policy: z
+          .looseObject({
+            license_policy: z.string().optional(),
+            allowed_registries: z.array(z.string()).optional(),
+            blocked_packages: z.array(z.string()).optional(),
+          })
+          .optional(),
+        audit: z.unknown().optional(),
+        checks: z
+          .array(
+            z.looseObject({
+              id: z.string(),
+              status: z.enum(["pass", "fail", "skip", "unknown"]),
+              detail: z.string().optional(),
+              evidence: z.unknown().optional(),
+            }),
+          )
+          .optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = verifyCompletionTool(source, {
+        claims: args.claims,
+        lock: args.lock,
+        policy: args.policy,
+        audit: args.audit,
+        checks: args.checks,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "audit_mcp_configs",
+    {
+      description:
+        "Audit MCP client config contents for plaintext secrets, shell commands, unpinned servers. Secrets masked, names only.",
+      inputSchema: {
+        configs: z
+          .array(z.looseObject({ path: z.string(), content: z.string() }))
+          .min(1)
+          .max(20),
+        cwd: z.string().optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = auditMcpConfigsTool(source, args.configs, { cwd: args.cwd });
       return { ...finish(out, catalog, args.max_tokens) };
     },
   );
