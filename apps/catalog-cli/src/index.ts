@@ -29,6 +29,7 @@ import {
   prepareProjectBlueprint,
   resolveEntity,
   traverseCompatibilityGraph,
+  verifyCompletion,
 } from "@toolchain/catalog-core";
 import type { RedirectsRegistry } from "@toolchain/catalog-schema";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
@@ -511,6 +512,105 @@ program
       out(formatAuditMarkdown(report));
     }
   });
+
+program
+  .command("verify-completion")
+  .description(
+    "Verify an agent's done-claims against lock/policy/audit/checks evidence (exit 0 pass, 1 fail, 2 unknown)",
+  )
+  .option("--claims <path>", "Claims file: one completion claim per line (# comments allowed)")
+  .option("--lock <path>", "Path to toolchain.lock.json (raw StackLock JSON)")
+  .option("--policy <path>", "Path to .toolchain/policy.json repo policy (JSON)")
+  .option("--audit <path>", "Path to an audit report JSON (catalog audit --format json output)")
+  .option("--checks <path>", "Path to checks JSON: [{id, status: pass|fail|skip|unknown}]")
+  .option("--format <fmt>", "Output format: human | json", "human")
+  .action(
+    (opts: {
+      claims?: string;
+      lock?: string;
+      policy?: string;
+      audit?: string;
+      checks?: string;
+      format: string;
+    }) => {
+      const fail = (msg: string) => {
+        process.stderr.write(`${msg}\n`);
+        process.exitCode = 1;
+      };
+      const readJson = (label: string, path: string): unknown => {
+        try {
+          return JSON.parse(readFileSync(path, "utf8")) as unknown;
+        } catch {
+          fail(`Cannot read ${label} JSON: ${path}`);
+          return undefined;
+        }
+      };
+
+      if (!opts.claims || !existsSync(opts.claims)) {
+        fail("--claims <path> is required and must exist (one claim per line)");
+        return;
+      }
+      const claims = readFileSync(opts.claims, "utf8")
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l && !l.startsWith("#"));
+      if (claims.length === 0) {
+        fail(`No claims found in ${opts.claims}`);
+        return;
+      }
+
+      let lock: string | undefined;
+      if (opts.lock) {
+        if (!existsSync(opts.lock)) return fail(`Lock file not found: ${opts.lock}`);
+        lock = readFileSync(opts.lock, "utf8");
+      }
+      let policy: RepoPolicy | undefined;
+      if (opts.policy) {
+        const loaded = loadRepoPolicyFile(opts.policy);
+        if (loaded === null) return fail(`Invalid policy file: ${opts.policy}`);
+        policy = loaded;
+      }
+      let audit: unknown;
+      if (opts.audit) {
+        if (!existsSync(opts.audit)) return fail(`Audit report not found: ${opts.audit}`);
+        audit = readJson("audit", opts.audit);
+        if (process.exitCode === 1) return;
+      }
+      let checks: unknown;
+      if (opts.checks) {
+        if (!existsSync(opts.checks)) return fail(`Checks file not found: ${opts.checks}`);
+        checks = readJson("checks", opts.checks);
+        if (process.exitCode === 1) return;
+      }
+
+      const result = verifyCompletion({
+        claims,
+        ...(lock !== undefined ? { lock } : {}),
+        ...(policy !== undefined
+          ? {
+              policy: {
+                license_policy: policy.license_policy,
+                allowed_registries: policy.allowed_registries,
+              },
+            }
+          : {}),
+        ...(audit !== undefined ? { audit: audit as never } : {}),
+        ...(checks !== undefined ? { checks: checks as never } : {}),
+      });
+
+      if (opts.format === "json") {
+        out(json(result));
+      } else {
+        const lines = [
+          `verify-completion: ${result.status} (${result.score.passed} pass, ${result.score.failed} fail, ${result.score.unknown} unknown)`,
+          ...result.items.map((i) => `  [${i.status}] ${i.id}: ${i.detail}`),
+          ...result.unverified_claims.map((c) => `  unverified claim: ${c}`),
+        ];
+        out(lines.join("\n"));
+      }
+      process.exitCode = result.status === "pass" ? 0 : result.status === "fail" ? 1 : 2;
+    },
+  );
 
 program
   .command("check")
