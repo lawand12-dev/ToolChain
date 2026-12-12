@@ -4008,7 +4008,20 @@
   },
   "resource:json-schema-specification": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:apidevtools-json-schema-ref-parser",
+        "target_id": "resource:json-schema-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes parsing, resolving and dereferencing JSON Schema $ref pointers, which operates on documents defined by the JSON Schema specification.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "resource:kernelbench": {
     "outgoing": [
@@ -5115,6 +5128,18 @@
         "conditions": "Dredd validates an HTTP implementation against OpenAPI descriptions conforming to the OpenAPI Specification.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hey-api-openapi-ts",
+        "target_id": "resource:openapi-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The hey-api README states that openapi-ts accepts any OpenAPI specification and generates TypeScript clients from it.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -7786,14 +7811,85 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:adonisjs-auth",
+        "target_id": "tech:adonisjs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes this package as the Official Authentication package for AdonisJS, so it is configured inside an AdonisJS application.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:adonisjs-lucid",
+        "target_id": "tech:adonisjs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes Lucid as the AdonisJS SQL ORM.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:adonisjs-auth": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:adonisjs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes this package as the Official Authentication package for AdonisJS, so it is configured inside an AdonisJS application.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:adonisjs-lucid": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:adonisjs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes Lucid as the AdonisJS SQL ORM.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository states that Lucid supports PostgreSQL, MySQL, MSSQL, Redshift, SQLite and many more databases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:sqlite",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository states that Lucid supports PostgreSQL, MySQL, MSSQL, Redshift, SQLite and many more databases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:adyen": {
@@ -8777,6 +8873,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:aws-sdk-client-bedrock-runtime",
+        "target_id": "tech:amazon-bedrock",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The client README states that it describes the API operations for running inference using Amazon Bedrock models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:azure-openai",
         "target_id": "tech:amazon-bedrock",
         "relation": "alternative_to",
@@ -8871,7 +8979,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:aws-sdk-client-s3",
+        "target_id": "tech:amazon-s3",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The client README describes the AWS SDK for JavaScript S3 Client and notes that Amazon S3 supports the REST API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:aws-sdk-s3-request-presigner",
+        "target_id": "tech:amazon-s3",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package provides a signature V4 presigner that generates signed URLs for S3 operations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:amplitude": {
     "outgoing": [
@@ -9307,7 +9440,30 @@
     ]
   },
   "tech:anthropic-ai-sdk": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:anthropic-api",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes access to Anthropic's language model APIs in TypeScript through this official SDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:openai-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official SDK-backed hosted LLM APIs, with this SDK providing TypeScript access to Anthropic models per the evidence and the OpenAI API catalog record describing a hosted multimodal LLM platform with official TypeScript and…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:anthropic-api": {
@@ -9369,6 +9525,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:anthropic-ai-sdk",
+        "target_id": "tech:anthropic-api",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes access to Anthropic's language model APIs in TypeScript through this official SDK.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -9649,7 +9817,19 @@
     "incoming": []
   },
   "tech:apidevtools-json-schema-ref-parser": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "resource:json-schema-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes parsing, resolving and dereferencing JSON Schema $ref pointers, which operates on documents defined by the JSON Schema specification.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:apify": {
@@ -11399,6 +11579,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:auth0-nextjs-auth0",
+        "target_id": "tech:auth0",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes this package as the Next.js SDK for signing in with Auth0.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:authentik",
         "target_id": "tech:auth0",
         "relation": "alternative_to",
@@ -11495,7 +11687,30 @@
     "incoming": []
   },
   "tech:auth0-nextjs-auth0": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:auth0",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes this package as the Next.js SDK for signing in with Auth0.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The SDK is built for Next.js applications, as shown by its Next.js SDK description and topics.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:authelia": {
@@ -12049,6 +12264,18 @@
         ]
       },
       {
+        "source_id": "tech:aws-sdk-credential-providers",
+        "target_id": "tech:aws",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The credential-providers package supplies AWS credentials such as temporary STS credentials and ini profiles for use by AWS SDK service clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:boto3",
         "target_id": "tech:aws",
         "relation": "integrates_with",
@@ -12094,6 +12321,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:pulumi-aws",
+        "target_id": "tech:aws",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @pulumi/aws package provides a strongly-typed means to create cloud applications that create and interact closely with AWS resources.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -12329,7 +12568,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:azure-functions",
+        "target_id": "tech:aws-lambda",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are serverless function platforms, with @azure/functions authoring functions for the Azure Functions runtime per the evidence and the AWS Lambda catalog record describing event-driven functions without provisioning servers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:aws-sam": {
     "outgoing": [
@@ -12359,19 +12611,125 @@
     "incoming": []
   },
   "tech:aws-sdk-client-bedrock-runtime": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:amazon-bedrock",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The client README states that it describes the API operations for running inference using Amazon Bedrock models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:vertex-ai",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are managed foundation-model platforms reached through an official SDK client, with this client running Amazon Bedrock inference per the evidence and the Vertex AI catalog record describing Google Cloud managed API access to Gemini…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:aws-sdk-client-s3": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:amazon-s3",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The client README describes the AWS SDK for JavaScript S3 Client and notes that Amazon S3 supports the REST API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:google-cloud-storage",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official Node.js object-storage client libraries, with this package providing the S3 client per the evidence and the Google Cloud Storage client catalog record describing the Cloud Storage Client Library for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:aws-sdk-s3-request-presigner",
+        "target_id": "tech:aws-sdk-client-s3",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package README shows generating a presigned URL from an S3Client and command imported from @aws-sdk/client-s3.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:google-cloud-storage",
+        "target_id": "tech:aws-sdk-client-s3",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official Node.js object-storage client libraries, with @google-cloud/storage creating Google Cloud Storage buckets per the evidence and the S3 client catalog record describing the AWS SDK for JavaScript S3 Client.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:aws-sdk-credential-providers": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:aws",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The credential-providers package supplies AWS credentials such as temporary STS credentials and ini profiles for use by AWS SDK service clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:aws-sdk-s3-request-presigner": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:aws-sdk-client-s3",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package README shows generating a presigned URL from an S3Client and command imported from @aws-sdk/client-s3.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:amazon-s3",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package provides a signature V4 presigner that generates signed URLs for S3 operations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:awswrangler": {
@@ -12813,6 +13171,18 @@
         ]
       },
       {
+        "source_id": "tech:azure-functions",
+        "target_id": "tech:azure",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes the Node.js programming model for the Azure Functions runtime on Microsoft Azure.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:azure-keyvault",
         "target_id": "tech:azure",
         "relation": "works_with",
@@ -12822,6 +13192,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:azure-service-bus",
+        "target_id": "tech:azure",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The client library sends and receives messages to and from Azure Service Bus queues and topics.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -12892,12 +13274,48 @@
     "incoming": []
   },
   "tech:azure-functions": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:azure",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes the Node.js programming model for the Azure Functions runtime on Microsoft Azure.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:aws-lambda",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are serverless function platforms, with @azure/functions authoring functions for the Azure Functions runtime per the evidence and the AWS Lambda catalog record describing event-driven functions without provisioning servers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:azure-identity": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:azure-keyvault-secrets",
+        "target_id": "tech:azure-identity",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The examples authenticate with a DefaultAzureCredential credential object, matching the Azure Identity catalog record that provides credential implementations for Azure SDK libraries.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:azure-keyvault": {
     "outgoing": [
@@ -12924,10 +13342,46 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:azure-keyvault-secrets",
+        "target_id": "tech:azure-keyvault",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Secret client is the primary interface to interact with the Azure Key Vault API to create, read, update and delete secrets.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:azure-keyvault-secrets": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:azure-keyvault",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Secret client is the primary interface to interact with the Azure Key Vault API to create, read, update and delete secrets.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:azure-identity",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The examples authenticate with a DefaultAzureCredential credential object, matching the Azure Identity catalog record that provides credential implementations for Azure SDK libraries.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:azure-openai": {
@@ -12960,7 +13414,30 @@
     "incoming": []
   },
   "tech:azure-service-bus": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:azure",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The client library sends and receives messages to and from Azure Service Bus queues and topics.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:rabbitmq",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are message brokers for queue and topic style messaging, with this client sending and receiving Azure Service Bus queue and topic messages per the evidence and the RabbitMQ catalog record describing a multi-protocol message broker…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:azure-storage-blob": {
@@ -13711,7 +14188,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:node-rs-bcrypt",
+        "target_id": "tech:bcryptjs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide bcrypt password hashing for Node.js, with @node-rs/bcrypt listed as the fastest bcrypt implementation in the node-rs packages table per the evidence and the bcryptjs catalog record describing pure-JavaScript bcrypt password…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:beam": {
     "outgoing": [
@@ -14173,7 +14663,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:duckdb-node-api",
+        "target_id": "tech:better-sqlite3",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Node bindings for embedded SQL engines, with @duckdb/node-api binding DuckDB per the evidence and the better-sqlite3 catalog record describing fast synchronous SQLite3 bindings for Node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:bevy": {
     "outgoing": [
@@ -15110,7 +15613,20 @@
   },
   "tech:braintree-web": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:paddle-paddle-js",
+        "target_id": "tech:braintree-web",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are client-side payment checkout integrations, with Paddle.js exposing Checkout.open() to open a Paddle checkout per the evidence and the Braintree Web catalog record describing a library for client-side payment processing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:braintrust": {
     "outgoing": [
@@ -15667,15 +16183,123 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:bufbuild-protobuf",
+        "target_id": "tech:buf",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository states that its generation works with the Buf CLI as well as protoc.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:bufbuild-protoc-gen-es",
+        "target_id": "tech:buf",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository states that the generated code workflow works with the Buf CLI as well as protoc.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:bufbuild-protobuf": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:bufbuild-protoc-gen-es",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository packages list pairs the @bufbuild/protobuf runtime library with @bufbuild/protoc-gen-es as the standard Protobuf plugin for TypeScript and JavaScript generation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:buf",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository states that its generation works with the Buf CLI as well as protoc.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:protobufjs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript and TypeScript Protocol Buffers runtimes, with @bufbuild/protobuf serializing messages to the Protobuf wire format per the evidence and the protobufjs catalog record describing Protocol Buffers for JavaScript and…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:bufbuild-protoc-gen-es",
+        "target_id": "tech:bufbuild-protobuf",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes @bufbuild/protoc-gen-es as the standard Protobuf plugin for TypeScript and JavaScript generation for the @bufbuild/protobuf runtime listed alongside it.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:bufbuild-protoc-gen-es": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:bufbuild-protobuf",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes @bufbuild/protoc-gen-es as the standard Protobuf plugin for TypeScript and JavaScript generation for the @bufbuild/protobuf runtime listed alongside it.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:buf",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository states that the generated code workflow works with the Buf CLI as well as protoc.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:bufbuild-protobuf",
+        "target_id": "tech:bufbuild-protoc-gen-es",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository packages list pairs the @bufbuild/protobuf runtime library with @bufbuild/protoc-gen-es as the standard Protobuf plugin for TypeScript and JavaScript generation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:build": {
     "outgoing": [],
@@ -21612,6 +22236,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:confluentinc-kafka-javascript",
+        "target_id": "tech:confluent",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes the client as a JavaScript client for Apache Kafka and the Confluent Platform.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:kinesis",
         "target_id": "tech:confluent",
         "relation": "alternative_to",
@@ -21650,7 +22286,41 @@
     "incoming": []
   },
   "tech:confluentinc-kafka-javascript": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:kafka",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes confluent-kafka-javascript as Confluent's JavaScript client for Apache Kafka based on librdkafka.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:confluent",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes the client as a JavaScript client for Apache Kafka and the Confluent Platform.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:kafkajs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript Apache Kafka clients, with this client providing an API compatible with KafkaJS to streamline migrations per the evidence and the KafkaJS catalog record describing a modern Apache Kafka client for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:conjur": {
@@ -21725,10 +22395,46 @@
   },
   "tech:connectrpc-connect": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:connectrpc-connect-node",
+        "target_id": "tech:connectrpc-connect",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The examples pair createClient from @connectrpc/connect with createConnectTransport from @connectrpc/connect-node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:connectrpc-connect-node": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:connectrpc-connect",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The examples pair createClient from @connectrpc/connect with createConnectTransport from @connectrpc/connect-node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:grpc",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The createGrpcTransport helper lets clients running on Node.js talk to a server with the gRPC protocol.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:consola": {
@@ -25281,6 +25987,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:deno-shim-deno",
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @deno/shim-deno package provides the Deno namespace shim for Deno-first programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:deno-test",
         "target_id": "tech:deno",
         "relation": "works_with",
@@ -25322,7 +26040,30 @@
     "incoming": []
   },
   "tech:deno-shim-deno": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository provides shims for the Deno namespace that are useful for running Deno-first programs on Node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @deno/shim-deno package provides the Deno namespace shim for Deno-first programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:deno-test": {
@@ -27149,6 +27890,18 @@
         ]
       },
       {
+        "source_id": "tech:pulumi-docker",
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Docker Pulumi resource package provides multi-language access to Docker resources and building images.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:py-spy",
         "target_id": "tech:docker",
         "relation": "works_with",
@@ -28928,6 +29681,18 @@
         ]
       },
       {
+        "source_id": "tech:duckdb-node-api",
+        "target_id": "tech:duckdb",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes Node bindings to the DuckDB C API plus a friendly API for using DuckDB in Node applications, published as @duckdb/node-api.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:ducklake",
         "target_id": "tech:duckdb",
         "relation": "works_with",
@@ -29060,7 +29825,30 @@
     ]
   },
   "tech:duckdb-node-api": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:duckdb",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes Node bindings to the DuckDB C API plus a friendly API for using DuckDB in Node applications, published as @duckdb/node-api.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:better-sqlite3",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Node bindings for embedded SQL engines, with @duckdb/node-api binding DuckDB per the evidence and the better-sqlite3 catalog record describing fast synchronous SQLite3 bindings for Node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:ducklake": {
@@ -29919,10 +30707,46 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:electric-sql-pglite",
+        "target_id": "tech:electric",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PGlite is published by ElectricSQL in the electric-sql repository as its WASM Postgres TypeScript client library.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:electric-sql-pglite": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PGlite is a WASM Postgres build that runs Postgres in the browser, Node.js, Bun and Deno with no other dependencies to install.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:electric",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PGlite is published by ElectricSQL in the electric-sql repository as its WASM Postgres TypeScript client library.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:electrode": {
@@ -31827,6 +32651,18 @@
         ]
       },
       {
+        "source_id": "tech:opentelemetry-instrumentation-express",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The instrumentation hooks the incoming Express.js request and current Express route handler to create spans.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:restify",
         "target_id": "tech:express",
         "relation": "alternative_to",
@@ -32725,6 +33561,66 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:fastify-cors",
+        "target_id": "tech:fastify",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@fastify/cors enables the use of CORS in a Fastify application and is registered as a Fastify plugin.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:fastify-multipart",
+        "target_id": "tech:fastify",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@fastify/multipart is a Fastify plugin whose usage registers multipart handling on a Fastify instance and respects Fastify body limits.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:fastify-rate-limit",
+        "target_id": "tech:fastify",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@fastify/rate-limit is a Fastify plugin that applies rate limiting to Fastify routes using the Fastify request object.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:fastify-static",
+        "target_id": "tech:fastify",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@fastify/static is a Fastify plugin for serving static files from a configured root directory.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:fastify-swagger",
+        "target_id": "tech:fastify",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@fastify/swagger is a Fastify plugin that must be registered before Fastify routes so route schemas are discovered.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:pino",
         "target_id": "tech:fastify",
         "relation": "works_with",
@@ -32737,23 +33633,94 @@
     ]
   },
   "tech:fastify-cors": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:fastify",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@fastify/cors enables the use of CORS in a Fastify application and is registered as a Fastify plugin.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:fastify-multipart": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:fastify",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@fastify/multipart is a Fastify plugin whose usage registers multipart handling on a Fastify instance and respects Fastify body limits.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:fastify-rate-limit": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:fastify",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@fastify/rate-limit is a Fastify plugin that applies rate limiting to Fastify routes using the Fastify request object.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:fastify-static": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:fastify",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@fastify/static is a Fastify plugin for serving static files from a configured root directory.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:fastify-swagger": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:fastify",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@fastify/swagger is a Fastify plugin that must be registered before Fastify routes so route schemas are discovered.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:swagger",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The plugin serves Swagger/OpenAPI schemas generated from route schemas, matching the Swagger tooling catalog record covering Swagger UI and OpenAPI utilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:fastjsonschema": {
@@ -35384,6 +36351,18 @@
         "evidence_ids": [
           "ev-003"
         ]
+      },
+      {
+        "source_id": "tech:pulumi-gcp",
+        "target_id": "tech:gcp",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Google Cloud Platform resource provider for Pulumi lets you use GCP resources in Pulumi cloud programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ]
   },
@@ -35443,6 +36422,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "fsspec documents accessing GCS through its ecosystem of filesystem implementations such as gcsfs installed as an optional dependency.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:google-cloud-storage",
+        "target_id": "tech:gcs",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The quickstart uses the Google Cloud client library to create a GCS bucket with the Storage client.",
         "status": "verified",
         "evidence_ids": [
           "ev-003"
@@ -35664,6 +36655,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:google-genai",
+        "target_id": "tech:gemini-api",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Google Gen AI JavaScript SDK is designed for building applications powered by Gemini through the Gemini Developer API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
       {
         "source_id": "tech:vertex-ai",
         "target_id": "tech:gemini-api",
@@ -38672,16 +39675,122 @@
     "incoming": []
   },
   "tech:google-cloud-storage": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:gcs",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The quickstart uses the Google Cloud client library to create a GCS bucket with the Storage client.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:aws-sdk-client-s3",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official Node.js object-storage client libraries, with @google-cloud/storage creating Google Cloud Storage buckets per the evidence and the S3 client catalog record describing the AWS SDK for JavaScript S3 Client.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:aws-sdk-client-s3",
+        "target_id": "tech:google-cloud-storage",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official Node.js object-storage client libraries, with this package providing the S3 client per the evidence and the Google Cloud Storage client catalog record describing the Cloud Storage Client Library for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:google-cloud-vertexai": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:vertex-ai",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "This official Vertex AI Node.js client calls Gemini platform models, with the repository now presenting the Gemini platform SDK formerly known as Vertex AI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:google-genai",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository shows prompt types from the Gen AI SDK @google/genai and calling models.generateContent() with the Gen AI SDK configured for Vertex AI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:google-genai": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:gemini-api",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Google Gen AI JavaScript SDK is designed for building applications powered by Gemini through the Gemini Developer API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:vertex-ai",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The SDK also supports the Gemini platform formerly called Vertex AI using Google Cloud credentials with a project and location.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:openai-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official SDKs for hosted LLM APIs, with this SDK supporting the Gemini Developer API per the evidence and the OpenAI API catalog record describing a hosted multimodal LLM platform with official SDKs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:google-cloud-vertexai",
+        "target_id": "tech:google-genai",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository shows prompt types from the Gen AI SDK @google/genai and calling models.generateContent() with the Gen AI SDK configured for Vertex AI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:googleapis": {
     "outgoing": [],
@@ -39926,6 +41035,18 @@
         ]
       },
       {
+        "source_id": "tech:connectrpc-connect-node",
+        "target_id": "tech:grpc",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The createGrpcTransport helper lets clients running on Node.js talk to a server with the gRPC protocol.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:evans",
         "target_id": "tech:grpc",
         "relation": "works_with",
@@ -39973,6 +41094,30 @@
         "conditions": "grpc-gateway proxies HTTP requests to a gRPC service.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:grpc-grpc-js",
+        "target_id": "tech:grpc",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@grpc/grpc-js is the pure JavaScript gRPC client installed for Node.js gRPC applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:grpc-proto-loader",
+        "target_id": "tech:grpc",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package is the gRPC Protobuf Loader for loading .proto files into gRPC applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -40051,12 +41196,84 @@
     "incoming": []
   },
   "tech:grpc-grpc-js": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:grpc",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@grpc/grpc-js is the pure JavaScript gRPC client installed for Node.js gRPC applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:grpc-proto-loader",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The README recommends using @grpc/proto-loader for .proto files and loading the resulting package definition into @grpc/grpc-js with loadPackageDefinition.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:grpc-proto-loader",
+        "target_id": "tech:grpc-grpc-js",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The usage example loads a package definition with @grpc/proto-loader and passes it to loadPackageDefinition on @grpc/grpc-js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:grpc-proto-loader": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:grpc-grpc-js",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The usage example loads a package definition with @grpc/proto-loader and passes it to loadPackageDefinition on @grpc/grpc-js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:grpc",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package is the gRPC Protobuf Loader for loading .proto files into gRPC applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:grpc-grpc-js",
+        "target_id": "tech:grpc-proto-loader",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The README recommends using @grpc/proto-loader for .proto files and loading the resulting package definition into @grpc/grpc-js with loadPackageDefinition.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:grpcurl": {
     "outgoing": [
@@ -42094,7 +43311,41 @@
     "incoming": []
   },
   "tech:hey-api-openapi-ts": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "resource:openapi-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The hey-api README states that openapi-ts accepts any OpenAPI specification and generates TypeScript clients from it.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The README lists TanStack Query hooks among the plugins generated by openapi-ts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:openapi-typescript",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both generate TypeScript from OpenAPI schemas, with hey-api openapi-ts described as a TypeScript code generator per the evidence and the openapi-typescript catalog record describing conversion of OpenAPI 3.0 and 3.1 schemas to TypeScript.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:heygen": {
@@ -42542,6 +43793,18 @@
         ]
       },
       {
+        "source_id": "tech:hono-zod-validator",
+        "target_id": "tech:hono",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package is described as Zod validator middleware for Hono applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:zod",
         "target_id": "tech:hono",
         "relation": "works_with",
@@ -42560,7 +43823,30 @@
     "incoming": []
   },
   "tech:hono-zod-validator": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:hono",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package is described as Zod validator middleware for Hono applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:zod",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The usage example writes validation schemas with Zod and passes them to zValidator from @hono/zod-validator.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:hoppscotch": {
@@ -42868,7 +44154,30 @@
     "incoming": []
   },
   "tech:huggingface-transformers": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:transformers",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run pretrained transformer models through a pipeline API, with Transformers.js described as functionally equivalent to the Hugging Face transformers Python library per the evidence and the Transformers catalog record describing…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:xenova-transformers",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both bring Transformers into the browser in JavaScript, with this library running pretrained models directly in the browser per the evidence and the Xenova Transformers catalog record describing the same browser Transformers.js function.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:hugo": {
@@ -46262,6 +47571,18 @@
         ]
       },
       {
+        "source_id": "tech:confluentinc-kafka-javascript",
+        "target_id": "tech:kafka",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes confluent-kafka-javascript as Confluent's JavaScript client for Apache Kafka based on librdkafka.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:druid",
         "target_id": "tech:kafka",
         "relation": "works_with",
@@ -46449,7 +47770,20 @@
   },
   "tech:kafkajs": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:confluentinc-kafka-javascript",
+        "target_id": "tech:kafkajs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript Apache Kafka clients, with this client providing an API compatible with KafkaJS to streamline migrations per the evidence and the KafkaJS catalog record describing a modern Apache Kafka client for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:kamal": {
     "outgoing": [
@@ -49076,6 +50410,18 @@
         ]
       },
       {
+        "source_id": "tech:pulumi-kubernetes",
+        "target_id": "tech:kubernetes",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Pulumi Kubernetes provider deploys Kubernetes resources from YAML manifests and Helm charts using kubeconfig credentials.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:rabbitmq",
         "target_id": "tech:kubernetes",
         "relation": "works_with",
@@ -49573,6 +50919,18 @@
         ]
       },
       {
+        "source_id": "tech:langchain-langgraph",
+        "target_id": "tech:langchain",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository states that LangChain provides integrations and composable components while the LangGraph library enables agent orchestration on top of them.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:langchain4j",
         "target_id": "tech:langchain",
         "relation": "alternative_to",
@@ -49636,14 +50994,73 @@
   },
   "tech:langchain-core": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:langchain-openai",
+        "target_id": "tech:langchain-core",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package README states that this package, along with the main LangChain package, depends on @langchain/core and that all packages should share the same instance.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:langchain-langgraph": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:langchain",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository states that LangChain provides integrations and composable components while the LangGraph library enables agent orchestration on top of them.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:langgraph",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are LangGraph low-level orchestration frameworks for stateful agents, with the JavaScript package described as a low-level orchestration framework for building stateful agents per the evidence and the LangGraph catalog record…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:langchain-openai": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:openai-api",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package contains LangChain.js integrations for OpenAI through their SDK, including ChatOpenAI for interfacing with OpenAI models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:langchain-core",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package README states that this package, along with the main LangChain package, depends on @langchain/core and that all packages should share the same instance.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:langchain4j": {
@@ -50048,6 +51465,18 @@
         "source_version_range": ">=1.0",
         "target_version_range": null,
         "conditions": "LangChain agents run on LangGraph's stateful graph runtime with checkpointing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:langchain-langgraph",
+        "target_id": "tech:langgraph",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are LangGraph low-level orchestration frameworks for stateful agents, with the JavaScript package described as a low-level orchestration framework for building stateful agents per the evidence and the LangGraph catalog record…",
         "status": "verified",
         "evidence_ids": [
           "ev-003"
@@ -51038,7 +52467,30 @@
     "incoming": []
   },
   "tech:libsql-client": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:turso",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The README states that @libsql/client works with remote Turso databases and shows creating a Turso client with a sync URL and auth token.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:sqlite",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide SQLite-compatible embedded data access from JavaScript, with @libsql/client working offline with embedded replicas and remote Turso per the evidence and the SQLite catalog record describing a self-contained embedded ACID…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:lightgbm": {
@@ -57838,6 +59290,18 @@
         ]
       },
       {
+        "source_id": "tech:planetscale-database",
+        "target_id": "tech:mysql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The driver connects to a PlanetScale MySQL-compatible host and executes SQL such as select 1 from dual through its connect() API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:polardb",
         "target_id": "tech:mysql",
         "relation": "alternative_to",
@@ -58142,7 +59606,19 @@
     "incoming": []
   },
   "tech:napi-rs-canvas": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@napi-rs/canvas is a Canvas implementation for Node.js shown creating a canvas with createCanvas in Node usage examples.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:narwhals": {
@@ -58608,7 +60084,30 @@
     "incoming": []
   },
   "tech:neondatabase-serverless": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@neondatabase/serverless is Neon's PostgreSQL driver for JavaScript and TypeScript and a drop-in replacement for node-postgres.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:planetscale-database",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are serverless and edge JavaScript database drivers, with the Neon driver using https and WebSockets in place of TCP for Postgres per the evidence and the PlanetScale database catalog record describing a Fetch API-compatible…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:neovim": {
@@ -58865,6 +60364,18 @@
         ]
       },
       {
+        "source_id": "tech:nestjs-swagger",
+        "target_id": "tech:nestjs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@nestjs/swagger is described as the OpenAPI Swagger module for the Nest framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:sails",
         "target_id": "tech:nestjs",
         "relation": "alternative_to",
@@ -58891,7 +60402,30 @@
     "incoming": []
   },
   "tech:nestjs-swagger": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nestjs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@nestjs/swagger is described as the OpenAPI Swagger module for the Nest framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:swagger",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The module generates OpenAPI documentation with a Swagger document explorer, matching the Swagger tooling catalog record covering OpenAPI and Swagger utilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:netbeans": {
@@ -58958,14 +60492,63 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:netlify-blobs",
+        "target_id": "tech:netlify",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Netlify Primitives packages table lists @netlify/blobs as the TypeScript client for Netlify Blobs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:netlify-functions",
+        "target_id": "tech:netlify",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes JavaScript and TypeScript utilities for Netlify Functions and refers readers to the Netlify Functions documentation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:netlify-blobs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:netlify",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Netlify Primitives packages table lists @netlify/blobs as the TypeScript client for Netlify Blobs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:netlify-functions": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:netlify",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes JavaScript and TypeScript utilities for Netlify Functions and refers readers to the Netlify Functions documentation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:networkx": {
@@ -59226,6 +60809,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:auth0-nextjs-auth0",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The SDK is built for Next.js applications, as shown by its Next.js SDK description and topics.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -60289,7 +61884,30 @@
     "incoming": []
   },
   "tech:node-rs-bcrypt": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bcryptjs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide bcrypt password hashing for Node.js, with @node-rs/bcrypt listed as the fastest bcrypt implementation in the node-rs packages table per the evidence and the bcryptjs catalog record describing pure-JavaScript bcrypt password…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@node-rs/bcrypt is presented among Node.js bindings to Rust crates in the napi-rs node-rs repository.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:nodeenv": {
@@ -60589,6 +62207,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:deno-shim-deno",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository provides shims for the Deno namespace that are useful for running Deno-first programs on Node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -60894,6 +62524,18 @@
         ]
       },
       {
+        "source_id": "tech:napi-rs-canvas",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@napi-rs/canvas is a Canvas implementation for Node.js shown creating a canvas with createCanvas in Node usage examples.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:nestjs",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -60903,6 +62545,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:node-rs-bcrypt",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@node-rs/bcrypt is presented among Node.js bindings to Rust crates in the napi-rs node-rs repository.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -60940,6 +62594,30 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:opentelemetry-auto-instrumentations-node",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Auto instrumentation is enabled for a Node application by requiring @opentelemetry/auto-instrumentations-node/register in NODE_OPTIONS before starting node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:opentelemetry-instrumentation-http",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The HTTP instrumentation filters tracing of incoming and outgoing Node.js HTTP requests through its hooks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -62460,15 +64138,112 @@
     "incoming": []
   },
   "tech:octokit-core": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:octokit-plugin-paginate-rest",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@octokit/core is the extendable client whose Plugin API lets plugins add new methods to an Octokit instance, which is how the paginate plugin adds octokit.paginate().",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:octokit-plugin-paginate-rest",
+        "target_id": "tech:octokit-core",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The paginate plugin adds an octokit.paginate() method accepting the same parameters as octokit.request on an Octokit client.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:octokit-rest",
+        "target_id": "tech:octokit-core",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@octokit/rest provides an Octokit client with named rest endpoint methods such as octokit.rest.repos.listForOrg, extending the extendable @octokit/core client described in the catalog.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:octokit-plugin-paginate-rest": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:octokit-core",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The paginate plugin adds an octokit.paginate() method accepting the same parameters as octokit.request on an Octokit client.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:octokit-core",
+        "target_id": "tech:octokit-plugin-paginate-rest",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@octokit/core is the extendable client whose Plugin API lets plugins add new methods to an Octokit instance, which is how the paginate plugin adds octokit.paginate().",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:octokit-rest",
+        "target_id": "tech:octokit-plugin-paginate-rest",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Octokit REST client packages, with @octokit/rest exposing octokit.rest endpoint methods per the evidence and the paginate plugin catalog record describing pagination of REST API endpoint responses on the same client.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:octokit-rest": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:octokit-core",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@octokit/rest provides an Octokit client with named rest endpoint methods such as octokit.rest.repos.listForOrg, extending the extendable @octokit/core client described in the catalog.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:octokit-plugin-paginate-rest",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are Octokit REST client packages, with @octokit/rest exposing octokit.rest endpoint methods per the evidence and the paginate plugin catalog record describing pagination of REST API endpoint responses on the same client.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:odata": {
@@ -63434,6 +65209,18 @@
         ]
       },
       {
+        "source_id": "tech:anthropic-ai-sdk",
+        "target_id": "tech:openai-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official SDK-backed hosted LLM APIs, with this SDK providing TypeScript access to Anthropic models per the evidence and the OpenAI API catalog record describing a hosted multimodal LLM platform with official TypeScript and…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:anthropic-api",
         "target_id": "tech:openai-api",
         "relation": "alternative_to",
@@ -63544,6 +65331,18 @@
         ]
       },
       {
+        "source_id": "tech:google-genai",
+        "target_id": "tech:openai-api",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official SDKs for hosted LLM APIs, with this SDK supporting the Gemini Developer API per the evidence and the OpenAI API catalog record describing a hosted multimodal LLM platform with official SDKs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:groq",
         "target_id": "tech:openai-api",
         "relation": "alternative_to",
@@ -63565,6 +65364,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:langchain-openai",
+        "target_id": "tech:openai-api",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package contains LangChain.js integrations for OpenAI through their SDK, including ChatOpenAI for interfacing with OpenAI models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -63740,7 +65551,20 @@
   },
   "tech:openapi-typescript": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:hey-api-openapi-ts",
+        "target_id": "tech:openapi-typescript",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both generate TypeScript from OpenAPI schemas, with hey-api openapi-ts described as a TypeScript code generator per the evidence and the openapi-typescript catalog record describing conversion of OpenAPI 3.0 and 3.1 schemas to TypeScript.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:openbao": {
     "outgoing": [
@@ -65049,6 +66873,42 @@
         ]
       },
       {
+        "source_id": "tech:opentelemetry-auto-instrumentations-node",
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The module auto-instruments Node applications to capture OpenTelemetry telemetry from popular libraries and frameworks without code changes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:opentelemetry-instrumentation-express",
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenTelemetry Express Instrumentation automatically collects trace data and exports it to a backend of choice for observability.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:opentelemetry-instrumentation-http",
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package provides OpenTelemetry HTTP and HTTPS instrumentation for Node.js applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:parseable",
         "target_id": "tech:opentelemetry",
         "relation": "works_with",
@@ -65185,15 +67045,84 @@
     "incoming": []
   },
   "tech:opentelemetry-auto-instrumentations-node": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The module auto-instruments Node applications to capture OpenTelemetry telemetry from popular libraries and frameworks without code changes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Auto instrumentation is enabled for a Node application by requiring @opentelemetry/auto-instrumentations-node/register in NODE_OPTIONS before starting node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:opentelemetry-instrumentation-express": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenTelemetry Express Instrumentation automatically collects trace data and exports it to a backend of choice for observability.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The instrumentation hooks the incoming Express.js request and current Express route handler to create spans.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:opentelemetry-instrumentation-http": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:opentelemetry",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package provides OpenTelemetry HTTP and HTTPS instrumentation for Node.js applications.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The HTTP instrumentation filters tracing of incoming and outgoing Node.js HTTP requests through its hooks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:opentofu": {
@@ -66391,11 +68320,59 @@
     "incoming": []
   },
   "tech:paddle-paddle-js": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:braintree-web",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are client-side payment checkout integrations, with Paddle.js exposing Checkout.open() to open a Paddle checkout per the evidence and the Braintree Web catalog record describing a library for client-side payment processing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:paddle-paddle-node-sdk",
+        "target_id": "tech:paddle-paddle-js",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The SDK README states that for working with Paddle in the frontend you use Paddle.js while this package works with Paddle Billing on the server side.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:paddle-paddle-node-sdk": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:paddle-paddle-js",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The SDK README states that for working with Paddle in the frontend you use Paddle.js while this package works with Paddle Billing on the server side.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:paypal-paypal-server-sdk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are server-side SDKs for payment platform APIs, with this package integrating Paddle Billing in server-side JavaScript per the evidence and the PayPal server SDK catalog record describing a SDK for interacting with the PayPal REST…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:paddlepaddle": {
@@ -66800,7 +68777,19 @@
     "incoming": []
   },
   "tech:paralleldrive-cuid2": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:uuid",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both generate unique identifiers, with Cuid2 presented as a collision-resistant ID generator designed around modern requirements differing from UUIDs per the evidence and the uuid catalog record describing RFC 4122 generation utilities…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:paramiko": {
@@ -67244,11 +69233,49 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:paypal-paypal-server-sdk",
+        "target_id": "tech:paypal",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are PayPal server SDKs for Node.js backends, with this TypeScript SDK providing Orders, Payments and Subscriptions controllers for the PayPal REST APIs per the evidence and the PayPal catalog record describing a server SDK library…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:paypal-paypal-server-sdk": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:paypal",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are PayPal server SDKs for Node.js backends, with this TypeScript SDK providing Orders, Payments and Subscriptions controllers for the PayPal REST APIs per the evidence and the PayPal catalog record describing a server SDK library…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:paddle-paddle-node-sdk",
+        "target_id": "tech:paypal-paypal-server-sdk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are server-side SDKs for payment platform APIs, with this package integrating Paddle Billing in server-side JavaScript per the evidence and the PayPal server SDK catalog record describing a SDK for interacting with the PayPal REST…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:paypal-react-paypal-js": {
     "outgoing": [],
@@ -68654,6 +70681,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:pinecone-database-pinecone",
+        "target_id": "tech:pinecone",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The TypeScript SDK quickstart creates an index, adds vectors with embeddings and queries them with index.query().",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:s3-vectors",
         "target_id": "tech:pinecone",
         "relation": "alternative_to",
@@ -68676,7 +70715,19 @@
     ]
   },
   "tech:pinecone-database-pinecone": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pinecone",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The TypeScript SDK quickstart creates an index, adds vectors with embeddings and queries them with index.query().",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:pinia": {
@@ -69048,11 +71099,60 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:planetscale-database",
+        "target_id": "tech:planetscale",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package is a Fetch API-compatible PlanetScale Vitess/MySQL database driver for serverless and edge platforms.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:planetscale-database": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:planetscale",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The package is a Fetch API-compatible PlanetScale Vitess/MySQL database driver for serverless and edge platforms.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:mysql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The driver connects to a PlanetScale MySQL-compatible host and executes SQL such as select 1 from dual through its connect() API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:neondatabase-serverless",
+        "target_id": "tech:planetscale-database",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are serverless and edge JavaScript database drivers, with the Neon driver using https and WebSockets in place of TCP for Postgres per the evidence and the PlanetScale database catalog record describing a Fetch API-compatible…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:platformdirs": {
     "outgoing": [],
@@ -70222,6 +72322,18 @@
         ]
       },
       {
+        "source_id": "tech:adonisjs-lucid",
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository states that Lucid supports PostgreSQL, MySQL, MSSQL, Redshift, SQLite and many more databases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:airbyte",
         "target_id": "tech:postgresql",
         "relation": "works_with",
@@ -70455,6 +72567,18 @@
         "conditions": "Electric replicates from PostgreSQL using logical replication slots configured on the source database.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:electric-sql-pglite",
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "PGlite is a WASM Postgres build that runs Postgres in the browser, Node.js, Bun and Deno with no other dependencies to install.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -70777,6 +72901,18 @@
         "conditions": "Neon exposes standard PostgreSQL wire compatibility through its hosted endpoints.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:neondatabase-serverless",
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@neondatabase/serverless is Neon's PostgreSQL driver for JavaScript and TypeScript and a drop-in replacement for node-postgres.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -72629,7 +74765,20 @@
   },
   "tech:protobufjs": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:bufbuild-protobuf",
+        "target_id": "tech:protobufjs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript and TypeScript Protocol Buffers runtimes, with @bufbuild/protobuf serializing messages to the Protobuf wire format per the evidence and the protobufjs catalog record describing Protocol Buffers for JavaScript and…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:prowler": {
     "outgoing": [
@@ -72948,6 +75097,54 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:pulumi-aws",
+        "target_id": "tech:pulumi",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The AWS resource provider for Pulumi lets you use AWS resources in Pulumi cloud programs after installing the Pulumi CLI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:pulumi-docker",
+        "target_id": "tech:pulumi",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Docker resource provider for Pulumi lets you manage Docker resources in Pulumi cloud programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:pulumi-gcp",
+        "target_id": "tech:pulumi",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The GCP package is a Pulumi resource package installed with npm install @pulumi/gcp for use in Pulumi programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:pulumi-kubernetes",
+        "target_id": "tech:pulumi",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@pulumi/kubernetes is installed as a Pulumi resource provider for deploying Kubernetes resources from Pulumi programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:terraform",
         "target_id": "tech:pulumi",
         "relation": "alternative_to",
@@ -72962,19 +75159,111 @@
     ]
   },
   "tech:pulumi-aws": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:aws",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The @pulumi/aws package provides a strongly-typed means to create cloud applications that create and interact closely with AWS resources.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:pulumi",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The AWS resource provider for Pulumi lets you use AWS resources in Pulumi cloud programs after installing the Pulumi CLI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:pulumi-docker": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:docker",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Docker Pulumi resource package provides multi-language access to Docker resources and building images.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:pulumi",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Docker resource provider for Pulumi lets you manage Docker resources in Pulumi cloud programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:pulumi-gcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:gcp",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Google Cloud Platform resource provider for Pulumi lets you use GCP resources in Pulumi cloud programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:pulumi",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The GCP package is a Pulumi resource package installed with npm install @pulumi/gcp for use in Pulumi programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:pulumi-kubernetes": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Pulumi Kubernetes provider deploys Kubernetes resources from YAML manifests and Helm charts using kubeconfig credentials.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:pulumi",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@pulumi/kubernetes is installed as a Pulumi resource provider for deploying Kubernetes resources from Pulumi programs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:puppeteer": {
@@ -77015,6 +79304,18 @@
         ]
       },
       {
+        "source_id": "tech:azure-service-bus",
+        "target_id": "tech:rabbitmq",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are message brokers for queue and topic style messaging, with this client sending and receiving Azure Service Bus queue and topic messages per the evidence and the RabbitMQ catalog record describing a multi-protocol message broker…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:beanstalkd",
         "target_id": "tech:rabbitmq",
         "relation": "alternative_to",
@@ -77457,7 +79758,30 @@
     "incoming": []
   },
   "tech:rainbow-me-rainbowkit": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:wagmi",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The RainbowKit repository states that it is built on top of wagmi and viem and scaffolds RainbowKit with wagmi apps.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:viem",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The RainbowKit repository states that it is built on top of wagmi and viem for wallet connection in React dapps.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:raku": {
@@ -81102,6 +83426,30 @@
         ]
       },
       {
+        "source_id": "tech:rollup-plugin-commonjs",
+        "target_id": "tech:rollup",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Rollup Plugins repository lists the commonjs plugin as converting CommonJS modules to ES6 for Rollup bundles.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:rollup-pluginutils",
+        "target_id": "tech:rollup",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@rollup/pluginutils provides utility functions commonly used by Rollup plugins, including createFilter for deciding which modules a Rollup plugin operates on.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:webpack",
         "target_id": "tech:rollup",
         "relation": "alternative_to",
@@ -81116,7 +83464,19 @@
     ]
   },
   "tech:rollup-plugin-commonjs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:rollup",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Rollup Plugins repository lists the commonjs plugin as converting CommonJS modules to ES6 for Rollup bundles.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:rollup-plugin-dts": {
@@ -81128,7 +83488,19 @@
     "incoming": []
   },
   "tech:rollup-pluginutils": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:rollup",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "@rollup/pluginutils provides utility functions commonly used by Rollup plugins, including createFilter for deciding which modules a Rollup plugin operates on.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:rpgmaker": {
@@ -87944,6 +90316,18 @@
         ]
       },
       {
+        "source_id": "tech:adonisjs-lucid",
+        "target_id": "tech:sqlite",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository states that Lucid supports PostgreSQL, MySQL, MSSQL, Redshift, SQLite and many more databases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:arrow",
         "target_id": "tech:sqlite",
         "relation": "alternative_to",
@@ -88097,6 +90481,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:libsql-client",
+        "target_id": "tech:sqlite",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide SQLite-compatible embedded data access from JavaScript, with @libsql/client working offline with embedded replicas and remote Turso per the evidence and the SQLite catalog record describing a self-contained embedded ACID…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -90245,7 +92641,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:fastify-swagger",
+        "target_id": "tech:swagger",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The plugin serves Swagger/OpenAPI schemas generated from route schemas, matching the Swagger tooling catalog record covering Swagger UI and OpenAPI utilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:nestjs-swagger",
+        "target_id": "tech:swagger",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The module generates OpenAPI documentation with a Swagger document explorer, matching the Swagger tooling catalog record covering OpenAPI and Swagger utilities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:swagger-ui-express": {
     "outgoing": [],
@@ -91505,6 +93926,18 @@
         "conditions": "TanStack Query supplies cached async data that ECharts instances render and update reactively in dashboards.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hey-api-openapi-ts",
+        "target_id": "tech:tanstack-query",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The README lists TanStack Query hooks among the plugins generated by openapi-ts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -94970,6 +97403,18 @@
         ]
       },
       {
+        "source_id": "tech:huggingface-transformers",
+        "target_id": "tech:transformers",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run pretrained transformer models through a pipeline API, with Transformers.js described as functionally equivalent to the Hugging Face transformers Python library per the evidence and the Transformers catalog record describing…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:hunyuan",
         "target_id": "tech:transformers",
         "relation": "works_with",
@@ -96227,7 +98672,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:libsql-client",
+        "target_id": "tech:turso",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The README states that @libsql/client works with remote Turso databases and shows creating a Turso client with a sync URL and auth token.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:tus-js-client": {
     "outgoing": [],
@@ -98369,6 +100827,18 @@
         "evidence_ids": [
           "ev-003"
         ]
+      },
+      {
+        "source_id": "tech:paralleldrive-cuid2",
+        "target_id": "tech:uuid",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both generate unique identifiers, with Cuid2 presented as a collision-resistant ID generator designed around modern requirements differing from UUIDs per the evidence and the uuid catalog record describing RFC 4122 generation utilities…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ]
   },
@@ -99542,6 +102012,42 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:aws-sdk-client-bedrock-runtime",
+        "target_id": "tech:vertex-ai",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are managed foundation-model platforms reached through an official SDK client, with this client running Amazon Bedrock inference per the evidence and the Vertex AI catalog record describing Google Cloud managed API access to Gemini…",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:google-cloud-vertexai",
+        "target_id": "tech:vertex-ai",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "This official Vertex AI Node.js client calls Gemini platform models, with the repository now presenting the Gemini platform SDK formerly known as Vertex AI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:google-genai",
+        "target_id": "tech:vertex-ai",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The SDK also supports the Gemini platform formerly called Vertex AI using Google Cloud credentials with a project and location.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:veo",
         "target_id": "tech:vertex-ai",
         "relation": "works_with",
@@ -99688,7 +102194,20 @@
   },
   "tech:viem": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:rainbow-me-rainbowkit",
+        "target_id": "tech:viem",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The RainbowKit repository states that it is built on top of wagmi and viem for wallet connection in React dapps.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:vim": {
     "outgoing": [
@@ -101943,7 +104462,20 @@
   },
   "tech:wagmi": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:rainbow-me-rainbowkit",
+        "target_id": "tech:wagmi",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The RainbowKit repository states that it is built on top of wagmi and viem and scaffolds RainbowKit with wagmi apps.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:wagmi-core": {
     "outgoing": [],
@@ -104129,7 +106661,20 @@
   },
   "tech:xenova-transformers": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:huggingface-transformers",
+        "target_id": "tech:xenova-transformers",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both bring Transformers into the browser in JavaScript, with this library running pretrained models directly in the browser per the evidence and the Xenova Transformers catalog record describing the same browser Transformers.js function.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:xgboost": {
     "outgoing": [
@@ -105277,6 +107822,18 @@
         "conditions": "Zod uses chained schema builders; ArkType uses composable type strings/scopes with built-in narrowing.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hono-zod-validator",
+        "target_id": "tech:zod",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The usage example writes validation schemas with Zod and passes them to zValidator from @hono/zod-validator.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {

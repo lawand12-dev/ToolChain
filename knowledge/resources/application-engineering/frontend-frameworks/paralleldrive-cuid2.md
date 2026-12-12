@@ -38,7 +38,7 @@ fit:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
 relationships:
-  - {"target_id": "tech:uuid", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both generate unique identifiers, with Cuid2 presented as a collision-resistant ID generator designed around modern requirements differing from UUIDs per the evidence and the uuid catalog record describing RFC 4122 generation utilities for versions 1, 3, 4, 5 and 6.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:uuid", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both generate unique identifiers, with Cuid2 presented as a collision-resistant ID generator designed around modern requirements differing from UUIDs per the evidence and the uuid catalog record describing RFC 4122 generation utilities…", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @paralleldrive/cuid2 version 3.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@paralleldrive%2fcuid2", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.0", "observed_at": "2026-12-12"}

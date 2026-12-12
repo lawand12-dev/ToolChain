@@ -39,7 +39,7 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:azure", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The client library sends and receives messages to and from Azure Service Bus queues and topics.", "status": "verified", "evidence_ids": ["ev-004"]}
-  - {"target_id": "tech:rabbitmq", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are message brokers for queue and topic style messaging, with this client sending and receiving Azure Service Bus queue and topic messages per the evidence and the RabbitMQ catalog record describing a multi-protocol message broker with exchange-based routing.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:rabbitmq", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are message brokers for queue and topic style messaging, with this client sending and receiving Azure Service Bus queue and topic messages per the evidence and the RabbitMQ catalog record describing a multi-protocol message broker…", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @azure/service-bus version 7.10.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@azure%2fservice-bus", "source_tier": "tier2_registry_advisory", "version_scope": "7.10.0", "observed_at": "2026-12-12"}
