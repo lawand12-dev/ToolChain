@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ToolChain — free visual canvas</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:24px;background:#fff;color:#111}
+h1{background:#ffd43b;display:inline-block;padding:10px 18px;border-radius:10px}
+.sub{color:#444} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px}
+.box{border:2px solid #111;border-radius:12px;padding:14px;min-height:110px}
+.box b{display:block;margin-bottom:6px}
+.blue{background:#a5d8ff}.green{background:#b2f2bb}.purple{background:#d0bfff}
+.orange{background:#ffe8cc}.red{background:#ffc9c9}.yellow{background:#fff3bf}
+.arrow{text-align:center;font-size:22px}.note{max-width:1100px;color:#333}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<h1>ToolChain — FREE visual canvas (drawn by AI, editable by you)</h1>
+<p class="sub">Free editable version: <code>toolchain-canvas.excalidraw.json</code> — open free at excalidraw.com.
+Text version: <code>toolchain-architecture.md</code> (Mermaid, MIT/free).</p>
+<div class="grid">
+<div class="box green"><b>1. User + AI agent</b>OpenCode / Claude / Cursor asks: search, pin, check dependencies.</div>
+<div class="box blue"><b>2. ToolChain MCP server</b>Core 7 tools · full 24 tools · stdio + HTTP · Rust hook gate (~30 ms).</div>
+<div class="box purple"><b>3. Catalog core (TypeScript)</b>Firewall · pin_for · never_use_for · SBOM · verify_completion · vet_mcp · context_pack.</div>
+<div class="box green"><b>4. Catalog CLI</b>search · check · audit · verify-completion (exit 0 pass / 1 fail / 2 unknown).</div>
+<div class="box orange"><b>5. Catalog data — 3,094 records</b>SQLite FTS search · <code>knowledge/</code> Markdown source · generated catalog.json + sqlite.</div>
+<div class="box red"><b>6. Evidence (outside)</b>npm / PyPI / GitHub registries · Context.dev · Context7 (shared quota exhausted).</div>
+<div class="box yellow"><b>Free canvas tools — verdict</b><b>Excalidraw</b> = best free agent canvas (OSS MCP MIT, this file).<br><b>diagrams.net</b> = best free human formal diagrams.<br><b>Mermaid</b> MIT/free = firewall <b>pass</b>, best in repo.<br><b>Canva</b> = free human editor only; agent API needs paid seat. Figma MCP pricing unknown.</div>
+<div class="box blue"><b>7. Publish</b>toolchain.run on Vercel (website paused) · downloads via GitHub Release <code>catalog-latest</code> (free egress). npm publish: not yet, needs approval.</div>
+<div class="box red"><b>Gaps / needs (honest)</b>576 versions null · 436 licenses null · 980 records no relationships · 2,648 no tracked majors · ~1,357 Context7 ids missing.<br><b>Bug found today:</b> MCP bundled sqlite = 2,100 records ≠ 3,094 in repo. Fix: rebuild MCP dist.</div>
+</div>
+<p class="note">Flow: Agent → MCP (7 core / 24 full) → catalog-core firewall + pins → SQLite catalog (3,094) → CLI / GitHub Release. Evidence flows in from registries + Context.dev; absence of evidence = <code>unknown</code>, never “pass”.</p>
+</body></html>
