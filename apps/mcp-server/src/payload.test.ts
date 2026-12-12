@@ -59,6 +59,19 @@ describe("payload contract", () => {
     );
   });
 
+  it("never writes through __proto__/constructor path segments", () => {
+    const hostile = { spec: JSON.parse('{"__proto__":{"polluted":"yes"}}') as unknown, id: "a" };
+    const out = projectFields(hostile, ["id", "spec.__proto__.polluted"]) as Record<
+      string,
+      unknown
+    >;
+    expect(({} as Record<string, unknown>)["polluted"]).toBeUndefined();
+    expect(JSON.stringify(out)).not.toContain("polluted");
+    expect(() => projectFields(hostile, ["spec.constructor.name"])).toThrow(
+      UnknownProjectionFieldError,
+    );
+  });
+
   it("projects list items and keeps metadata", () => {
     const out = projectFields({ items: [{ id: "a", name: "A", noise: 1 }], meta: { total: 1 } }, [
       "id",

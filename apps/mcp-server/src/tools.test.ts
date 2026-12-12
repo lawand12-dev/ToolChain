@@ -38,6 +38,7 @@ import {
   pinForTool,
   prepareProjectBlueprintTool,
   searchResources,
+  suggestIds,
   verifyCompletionTool,
   vetMcpTool,
 } from "./tools";
@@ -165,6 +166,14 @@ beforeAll(() => {
 afterAll(() => c.db.close());
 
 describe("mcp tools v2", () => {
+  it("suggestIds caps typo rescue for overlong unknown ids (CPU DoS guard)", () => {
+    const huge = "x".repeat(5000);
+    const started = Date.now();
+    expect(suggestIds(source, huge)).toEqual([]);
+    expect(Date.now() - started).toBeLessThan(1000);
+    expect(suggestIds(source, "tech:alpha")).toContain("tech:alpha");
+  });
+
   it("list_taxonomy returns categories, subcategories, and counts", () => {
     const out = listTaxonomyTool(source, "quality-security");
     expect(out.total_resources).toBe(2);

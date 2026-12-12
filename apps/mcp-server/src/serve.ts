@@ -27,11 +27,29 @@ const server = createServer(async (req, res) => {
       res.end();
       return;
     }
+    // Cap the self-hosted request body (1 MiB): unauthenticated clients must
+    // not be able to OOM the process by streaming an unbounded body.
+    const MAX_BODY_BYTES = 1024 * 1024;
     const chunks: Buffer[] = [];
-    for await (const chunk of req) chunks.push(Buffer.from(chunk));
+    let bodyBytes = 0;
+    for await (const chunk of req) {
+      bodyBytes += chunk.length;
+      if (bodyBytes > MAX_BODY_BYTES) {
+        res.writeHead(413, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: "payload_too_large" }));
+        req.destroy();
+        return;
+      }
+      chunks.push(Buffer.from(chunk));
+    }
+    // Rate-limit identity must come from the socket, not client-supplied
+    // forwarding headers (which any client can rotate to dodge the limiter).
+    const headers = { ...req.headers };
+    delete headers["cf-connecting-ip"];
+    headers["x-forwarded-for"] = req.socket.remoteAddress ?? "";
     const request = new Request(url, {
       method: req.method,
-      headers: req.headers as HeadersInit,
+      headers: headers as HeadersInit,
       body: chunks.length > 0 ? Buffer.concat(chunks) : undefined,
     });
     const response = await POST(request);

@@ -44,7 +44,7 @@ import {
 import { CANONICAL_KINDS_V2 } from "@toolchain-run/catalog-schema/kinds";
 import { canonicalJson } from "@toolchain-run/catalog-schema/security";
 import { satisfiesVersionRange } from "@toolchain-run/catalog-schema/semver";
-import type { CollectionManifest } from "@toolchain-run/catalog-schema/types";
+import type { CatalogRecord, CollectionManifest } from "@toolchain-run/catalog-schema/types";
 import { buildSearchPayload } from "./cards";
 import { catalogMeta } from "./catalog-meta";
 import type { CatalogSource } from "./source";
@@ -122,7 +122,7 @@ function leanFit(
 export function evidenceRefs(source: CatalogSource, ids: string[]) {
   const refs: Record<string, { claim: string; source_url: string; observed_at: string }> = {};
   for (const id of ids) {
-    const record = source.records.find((candidate) => candidate.id === id);
+    const record = recordById(source, id);
     for (const item of record?.evidence ?? []) {
       refs[item.id] = {
         claim: item.claim,
@@ -152,6 +152,33 @@ export function readPath(record: unknown, path: string): unknown {
  */
 const asOfCache = new WeakMap<CatalogSource, string>();
 
+const byIdCache = new WeakMap<CatalogSource, Map<string, CatalogRecord>>();
+const subcategoryCountCache = new WeakMap<CatalogSource, Map<string, number>>();
+
+/** O(1) record lookup cached per source; replaces per-call linear scans. */
+export function recordById(source: CatalogSource, id: string): CatalogRecord | undefined {
+  let byId = byIdCache.get(source);
+  if (!byId) {
+    byId = new Map(source.records.map((record) => [record.id, record]));
+    byIdCache.set(source, byId);
+  }
+  return byId.get(id);
+}
+
+function subcategoryCounts(source: CatalogSource): Map<string, number> {
+  let counts = subcategoryCountCache.get(source);
+  if (!counts) {
+    counts = new Map();
+    for (const record of source.records) {
+      if (record.subcategory) {
+        counts.set(record.subcategory, (counts.get(record.subcategory) ?? 0) + 1);
+      }
+    }
+    subcategoryCountCache.set(source, counts);
+  }
+  return counts;
+}
+
 /** Snapshot date = latest lifecycle check in the catalog (deterministic, cached per source). */
 export function catalogAsOf(source: CatalogSource): string {
   const cached = asOfCache.get(source);
@@ -167,11 +194,9 @@ export function catalogAsOf(source: CatalogSource): string {
 }
 
 export function coverageFor(source: CatalogSource, id: string, asOf?: string) {
-  const record = source.records.find((candidate) => candidate.id === id);
+  const record = recordById(source, id);
   const subcategory = record?.subcategory ?? null;
-  const siblings = subcategory
-    ? source.records.filter((candidate) => candidate.subcategory === subcategory).length
-    : 0;
+  const siblings = subcategory ? (subcategoryCounts(source).get(subcategory) ?? 0) : 0;
   const freshness = record ? recordFreshness(record, asOf ?? catalogAsOf(source)) : null;
   return {
     subcategory,
@@ -218,7 +243,10 @@ export function suggestIds(source: CatalogSource, query: string, limit = 5): str
   }
   if (hits.length >= limit) return hits;
   // Typo rescue: nearest keys by edit distance, threshold scales with length.
+  // Length cap: edit distance is O(|target| x |part|) per record, so an
+  // unbounded unknown id would burn seconds of CPU per request (DoS).
   const target = q.split(/[:\s]+/).pop() ?? q;
+  if (target.length > 64) return hits;
   const threshold = target.length >= 5 ? 2 : 1;
   const ranked: { id: string; distance: number }[] = [];
   for (const record of source.records) {
@@ -231,6 +259,9 @@ export function suggestIds(source: CatalogSource, query: string, limit = 5): str
     let best = Infinity;
     for (const key of keys) {
       for (const part of key.split(/[^a-z0-9]+/).filter(Boolean)) {
+        // Length-difference bound: distance >= |len diff|, so parts outside
+        // the threshold band can never qualify.
+        if (Math.abs(part.length - target.length) > threshold) continue;
         best = Math.min(best, editDistance(target, part));
       }
     }
@@ -396,7 +427,7 @@ export function getDocsHandoffTool(
   const requested = ids.slice(0, 10);
   const items = requested.map((raw) => {
     const { canonicalId, redirectedFrom } = source.resolveId(raw);
-    const rec = source.records.find((r) => r.id === canonicalId) ?? null;
+    const rec = recordById(source, canonicalId) ?? null;
     if (!rec) return { id: raw, found: false as const };
     const latestMajor = rec.versions?.latest_stable
       ? rec.versions.latest_stable.replace(/^v/i, "").split(".")[0]
@@ -473,7 +504,7 @@ export function getResource(
       ? { detail: "section", section: sectionOrOpts }
       : (sectionOrOpts ?? {});
   const { canonicalId, redirectedFrom } = source.resolveId(id);
-  const rec = source.records.find((r) => r.id === canonicalId) ?? null;
+  const rec = recordById(source, canonicalId) ?? null;
   if (!rec) {
     return {
       found: false as const,
@@ -783,7 +814,7 @@ export function getCompatibilityTool(
   } = {},
 ) {
   const { canonicalId, redirectedFrom } = source.resolveId(id);
-  const rec = source.records.find((r) => r.id === canonicalId);
+  const rec = recordById(source, canonicalId);
   if (!rec) return { found: false as const, id, error: `not found: ${id}` };
 
   if (opts.impactEvent) {
@@ -897,8 +928,8 @@ export function checkCompatibilityTool(
 ) {
   const a = source.resolveId(aId);
   const b = source.resolveId(bId);
-  const recA = source.records.find((r) => r.id === a.canonicalId);
-  const recB = source.records.find((r) => r.id === b.canonicalId);
+  const recA = recordById(source, a.canonicalId);
+  const recB = recordById(source, b.canonicalId);
   const checkedVersions = {
     a: opts.aVersion ?? recA?.versions?.latest_stable ?? null,
     b: opts.bVersion ?? recB?.versions?.latest_stable ?? null,
@@ -1088,7 +1119,7 @@ export function getCollectionTool(source: CatalogSource, slug?: string) {
   const col = source.collections.find((candidate) => candidate.slug === slug);
   if (!col) return { found: false as const, slug, error: `collection not found: ${slug}` };
   const members = col.members.map((member) => {
-    const rec = source.records.find((r) => r.id === member.id);
+    const rec = recordById(source, member.id);
     return {
       id: member.id,
       role: member.role,
@@ -1269,7 +1300,7 @@ export function auditMcpConfigsTool(
     cwd: opts.cwd,
     vetServer: (name) => {
       const canonicalId = source.resolveId(name).canonicalId;
-      const byId = source.records.find((record) => record.id === canonicalId);
+      const byId = recordById(source, canonicalId);
       const lowered = name.toLowerCase();
       const rec =
         byId ??
@@ -1313,7 +1344,7 @@ export function getVersionDeltaTool(
   opts: { from: string; to?: string | null },
 ) {
   const { canonicalId, redirectedFrom } = source.resolveId(id);
-  const rec = source.records.find((r) => r.id === canonicalId) ?? null;
+  const rec = recordById(source, canonicalId) ?? null;
   if (!rec) {
     return {
       found: false as const,
@@ -1348,7 +1379,7 @@ export function getPlaybookTool(
       return { found: false as const, slug: opts.slug, error: `playbook not found: ${opts.slug}` };
     const detail = opts.detail ?? "summary";
     const relatedIds = pb.related_resource_ids.map((rid) => {
-      const rec = source.records.find((r) => r.id === rid);
+      const rec = recordById(source, rid);
       return {
         id: rid,
         name: rec?.name ?? null,
