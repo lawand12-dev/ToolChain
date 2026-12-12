@@ -30,6 +30,7 @@
     "build:mcp": "npm run build:packages && npm run build:catalog && npm run build --workspace=@toolchain/mcp-server && npm run build --workspace=@toolchain/catalog-cli",
     "build:mcpb": "node scripts/build-mcpb.mjs",
     "build:catalog": "npx tsx scripts/build-catalog.ts && npx tsx scripts/build-sqlite.mjs && node scripts/build-site-data.js && node scripts/build-static-site.js && node scripts/build-downloads.js && node scripts/build-llms-txt.js",
+    "build:firewall-db": "node scripts/build-firewall-db.mjs",
     "validate": "npx tsx scripts/build-catalog.ts && npx tsx scripts/validate-references.ts",
     "check:config": "node scripts/check-vercel-config.mjs",
     "verify:routes": "node scripts/verify-web-routes.mjs",
