@@ -290,7 +290,7 @@ Measured, not estimated from prose — `tools/list` byte counts are live schema 
 | Metric                                                   | Value                                                                                               |
 | :------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
 | MCP tools exposed                                        | **24** read-only tools in the full profile, **7** in core (+ 3 prompts, 7 URI templates)            |
-| `tools/list` schema size (ToolChain, live)               | **24,464 bytes** full profile (~6,116 tokens); default core = 7 tools, 10,212 bytes (~2,553 tokens) |
+| `tools/list` schema size (ToolChain, live)               | **24,842 bytes** full profile (~6,211 tokens); default core = 7 tools, 10,590 bytes (~2,648 tokens) |
 | `tools/list` schema size (Context7, for comparison)      | 2 tools, ~985 tokens — leaner schema, but docs retrieval only; see positioning above                |
 | Progressive retrieval vs full-catalog dump (benchmark)   | **99.99%** payload reduction (`scripts/benchmark-scenarios.ts`, scenario 7)                         |
 | `search_resources`, `limit=5` (`npm run report:tokens`)  | 2,946 bytes, **~737 tokens** slim card (5,266 bytes with `detail: "full"`)                          |
