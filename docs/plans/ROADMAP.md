@@ -31,7 +31,7 @@ Live research across developer directories and MCP registries (Context7, Smither
 | ----------------------------------------------- | ------ | --------------------------------------------------------------------- |
 | `main` matches production                       | ✅     | Production is built from `main`; PRs merge through CI                 |
 | SPA deep links (`/compare`, `/choices`)         | ✅     | Catch-all rewrite plus `npm run check:config` and route smoke tests   |
-| Tests, coverage, typecheck, validation          | ✅     | 602 tests, 3226 records validated                                     |
+| Tests, coverage, typecheck, validation          | ✅     | 605 tests, 3226 records validated                                     |
 | Security automation                             | ✅     | Secret scan, `npm audit`, Dependabot, CodeQL                          |
 | Docs match shipped counts and routes            | ✅     | README, docs hub, getting started, roadmap, security policy           |
 | Git tag + GitHub release                        | ⏳     | Tag `v2.1.0` after the launch PR merges                               |
