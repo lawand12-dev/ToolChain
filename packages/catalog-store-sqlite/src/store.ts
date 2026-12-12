@@ -348,28 +348,60 @@ function ftsSegments(query: string | undefined): string[] | null {
 }
 
 /**
- * Records for FTS5 candidate ids, or null to fall back to a full scan.
- * Cold-search fast path: fetch at most `max(limit * 20, 1000)` bm25 ids and
- * load only those records, instead of JSON-parsing + tokenizing the whole
- * catalog on the first search. The 1000 floor keeps broad-query totals and
- * pagination past the old 200 cap reachable; only queries matching more
- * than the cap can still truncate. Null (full scan) when the query is not a
- * plain-token query, the FTS table is absent (legacy DBs), FTS returns no
- * ids, or exact full-candidate semantics are required: facets count over
+ * Ids whose stored JSON contains any segment as a substring. Core
+ * `candidateRecords` accepts a record when a whole `[a-z0-9]+` word in any
+ * candidate field equals a segment; such a word necessarily appears as a
+ * substring of the JSON text, so this is a superset of the core candidate
+ * set for plain-token queries (false positives from non-candidate fields
+ * such as evidence are removed by the candidate gate after loading).
+ * Segments are `[a-z0-9]+`, so LIKE wildcards cannot occur; SQLite LIKE is
+ * ASCII case-insensitive, matching the lowercased segments. Returns null
+ * when the query cannot run (e.g. no `json` column), forcing a full scan.
+ */
+function jsonSubstringIds(c: CatalogDb, segments: string[]): string[] | null {
+  const condition = segments.map(() => "json LIKE ?").join(" OR ");
+  try {
+    const rows = stmt(c, `SELECT id FROM resources WHERE ${condition}`).all(
+      ...segments.map((s) => `%${s}%`),
+    ) as { id: string }[];
+    return rows.map((r) => r.id);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Records for a plain-token query subset, or null to fall back to a full scan.
+ * Cold-search fast path: FTS5 bm25 ids (at most `max(limit * 20, 1000)`)
+ * unioned with `jsonSubstringIds` — FTS alone misses records whose whole
+ * token appears only in non-FTS candidate fields (aliases, tags,
+ * subcategory, fit, external_ids), which core candidates include. The
+ * union is a superset of the core candidate set, so running the shared
+ * candidate/filter/rank pipeline over the loaded subset reproduces core
+ * results exactly. Only the subset records are JSON-parsed/tokenized.
+ * Null (full scan) when the query is not a plain-token query, the FTS
+ * table is absent (legacy DBs), FTS returns no ids, the subset exceeds the
+ * cap, or exact full-candidate semantics are required: facets count over
  * the full candidate set, and `compatibleWith`/`notCompatibleWith` filters
  * look the needle record up inside the candidate set.
  */
 function ftsSubsetRecords(c: CatalogDb, filters: SearchFilters): CatalogRecord[] | null {
   if (filters.facets || filters.compatibleWith || filters.notCompatibleWith) return null;
-  if (!ftsSegments(filters.query) || !tableExists(c, "resources_fts")) return null;
+  const segments = ftsSegments(filters.query);
+  if (!segments || !tableExists(c, "resources_fts")) return null;
   const cap = Math.max((filters.limit ?? 5) * 20, 1000);
-  let ids: string[];
+  let ftsIds: string[];
   try {
-    ids = searchFts(c, filters.query ?? "", cap);
+    // Fetch one past the cap so truncation is detectable.
+    ftsIds = searchFts(c, filters.query ?? "", cap + 1);
   } catch {
     return null;
   }
-  if (ids.length === 0) return null;
+  if (ftsIds.length === 0 || ftsIds.length > cap) return null;
+  const supplementIds = jsonSubstringIds(c, segments);
+  if (!supplementIds) return null;
+  const ids = [...new Set([...ftsIds, ...supplementIds])];
+  if (ids.length > cap) return null;
   const subset = ids.flatMap((id) => {
     const record = getResource(c, id);
     return record ? [record] : [];
@@ -384,9 +416,11 @@ function ftsSubsetRecords(c: CatalogDb, filters: SearchFilters): CatalogRecord[]
  * filters + deterministic ranking. A present query must produce an actual
  * match; otherwise unrelated records would be returned in catalog order.
  *
- * Plain-token queries take the FTS5 candidate path: bm25 candidate ids load
- * only a subset of records, then the same candidate/filter/rank pipeline as
- * the JSON transport runs on that subset (hard filters included). Symbol,
+ * Plain-token queries take the FTS5 candidate path: bm25 ids unioned with
+ * JSON-substring ids load only a superset of the core candidates, then the
+ * same candidate gate/filter/rank pipeline as the JSON transport runs on
+ * that subset (hard filters included), reproducing core results exactly.
+ * Symbol,
  * scoped, filter-only, and zero-FTS-hit queries fall back to the full scan
  * over all records, preserving JSON-source parity and zero-hit diagnostics.
  */

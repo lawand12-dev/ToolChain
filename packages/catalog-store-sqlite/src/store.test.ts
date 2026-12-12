@@ -436,6 +436,87 @@ describe("searchCatalogWithMeta FTS parity with catalog-core", () => {
     db.close();
   });
 
+  it("postgres-like parity: non-FTS-field whole-token matches kept, substring-only excluded", () => {
+    const db = new DatabaseSync(":memory:");
+    db.exec(`PRAGMA foreign_keys = ON;${SCHEMA_SQL}`);
+    const base = { summary: "friendly helper tool", categories: ["tooling"] };
+    const records = [
+      makeTestRecord({
+        ...base,
+        id: "tech:alias-only",
+        name: "Alias Only Tool",
+        aliases: ["postgres"],
+      }),
+      makeTestRecord({
+        ...base,
+        id: "tech:body-substring",
+        name: "Body Substring Tool",
+        summary: "postgresql friendly helper",
+        _body: "postgresql internals explained",
+      }),
+      makeTestRecord({
+        ...base,
+        id: "tech:body-whole",
+        name: "Body Whole Tool",
+        _body: "postgres internals explained",
+      }),
+      makeTestRecord({
+        ...base,
+        id: "tech:external-only",
+        name: "External Only Tool",
+        external_ids: { npm_package: "postgres" },
+      }),
+      makeTestRecord({
+        ...base,
+        id: "tech:filler",
+        name: "Filler Tool",
+        summary: "unrelated helper",
+      }),
+      makeTestRecord({
+        ...base,
+        id: "tech:fit-only",
+        name: "Fit Only Tool",
+        fit: { use_when: [{ statement: "store data in postgres today", evidence_ids: ["ev-1"] }] },
+      }),
+      makeTestRecord({
+        ...base,
+        id: "tech:name-substring",
+        name: "PostgreSQL Tool",
+        aliases: ["PostgreSQL"],
+      }),
+      makeTestRecord({
+        ...base,
+        id: "tech:subcat-only",
+        name: "Subcat Only Tool",
+        subcategory: "postgres",
+      }),
+      makeTestRecord({ ...base, id: "tech:tag-only", name: "Tag Only Tool", tags: ["postgres"] }),
+    ];
+    db.exec("BEGIN");
+    for (const r of records) for (const s of insertsForRecord(r)) db.exec(s);
+    db.exec("COMMIT");
+    db.exec(FTS_POPULATE_SQL);
+
+    const handle: CatalogDb = { db };
+    const filters = { query: "postgres", limit: 10 };
+    const sqlite = searchCatalogWithMeta(handle, filters);
+    const core = searchResourcesWithMeta(records, filters);
+    expect(parityShape(sqlite as ParityResult)).toEqual(parityShape(core));
+    // alias/tag/fit/body whole-token records rank-match; subcategory and
+    // external_ids records are core candidates but rank-miss (no rank field),
+    // and substring-only records are excluded by the candidate gate.
+    expect(sqlite.total).toBe(4);
+    expect(sqlite.items.map((i) => i.record.id).sort()).toEqual([
+      "tech:alias-only",
+      "tech:body-whole",
+      "tech:fit-only",
+      "tech:tag-only",
+    ]);
+    // Subset path taken (FTS + JSON-substring superset), not a full scan.
+    expect(handle.cache?.records).toBeUndefined();
+    db.close();
+  });
+
   it("plain-token search falls back to a full scan on a legacy DB without FTS", () => {
     const db = new DatabaseSync(":memory:");
     db.exec("CREATE TABLE resources (id TEXT PRIMARY KEY, json TEXT NOT NULL);");
