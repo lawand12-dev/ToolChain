@@ -391,7 +391,9 @@ describe("manifest repo auditing", () => {
     const report = auditProjectManifests(records, PLAYBOOKS, inputs, options);
 
     expect(report.audited_at).toBe("2026-12-12");
-    expect(report.sbom.cyclonedx.metadata.timestamp).toBe(fixed.toISOString());
+    // SBOM timestamps are second-precision (fractional seconds dropped) so
+    // repeated audits in the same second are byte-identical across transports.
+    expect(report.sbom.cyclonedx.metadata.timestamp).toBe("2026-12-12T09:30:00Z");
     expect(report.sbom.cyclonedx.metadata.component).toMatchObject({
       type: "application",
       name: "demo-app",

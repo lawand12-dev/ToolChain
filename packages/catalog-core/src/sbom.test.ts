@@ -7,7 +7,7 @@ import {
   type SbomResolvedDependencyInput,
 } from "./sbom.js";
 
-const TIMESTAMP = "2026-12-12T09:30:00.000Z";
+const TIMESTAMP = "2026-12-12T09:30:00Z";
 
 function baseInput(): BuildSbomInput {
   return {

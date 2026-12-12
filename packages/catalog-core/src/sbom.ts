@@ -307,7 +307,10 @@ function fnv1aHex(value: string): string {
 }
 
 function normalizeTimestamp(value: string): string {
-  return text(value) ?? DEFAULT_TIMESTAMP;
+  // Second precision, matching SPDX: two audits in the same second must
+  // produce byte-identical SBOMs (transport parity), so fractional seconds
+  // from the audit clock are dropped instead of leaking into metadata.
+  return spdxTimestamp(value);
 }
 
 function spdxTimestamp(value: string): string {
