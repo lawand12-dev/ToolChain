@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeTestRecord } from "./make-test-record";
-import { rankResources } from "./rank";
+import { classifyMatch, rankResources } from "./rank";
 
 describe("rankResources", () => {
   it("returns neutral relevance for an empty query", () => {
@@ -119,5 +119,79 @@ describe("rankResources", () => {
     const a = makeTestRecord({ id: "aa", name: "Same" });
     const b = makeTestRecord({ id: "bb", name: "Same" });
     expect(rankResources([b, a], "same").map((x) => x.record.id)).toEqual(["aa", "bb"]);
+  });
+});
+
+describe("classifyMatch", () => {
+  it("labels exact when the normalized query equals the name", () => {
+    const record = makeTestRecord({ id: "a", name: "React Router" });
+    expect(classifyMatch(record, "  React   Router ")).toBe("exact");
+  });
+
+  it("labels exact on alias equality and all-token name coverage", () => {
+    const aliased = makeTestRecord({
+      id: "a",
+      name: "Nebula Interface",
+      aliases: ["NebulaJS"],
+    });
+    expect(classifyMatch(aliased, "nebulajs")).toBe("exact");
+
+    const named = makeTestRecord({ id: "b", name: "React Router" });
+    expect(classifyMatch(named, "router react")).toBe("exact");
+  });
+
+  it("labels strong when all tokens appear in tags, categories, or fit", () => {
+    const tagged = makeTestRecord({
+      id: "a",
+      name: "Toolbox",
+      tags: ["embeddings"],
+      categories: ["data-storage"],
+    });
+    expect(classifyMatch(tagged, "embeddings")).toBe("strong");
+    expect(classifyMatch(tagged, "data storage")).toBe("strong");
+
+    const fitted = makeTestRecord({
+      id: "b",
+      name: "Similarity Helper",
+      summary: "A helper.",
+      fit: {
+        use_when: [{ statement: "You need vector similarity search", evidence_ids: ["ev-1"] }],
+        avoid_when: [],
+        tradeoffs: [],
+      },
+    });
+    expect(classifyMatch(fitted, "vector similarity")).toBe("strong");
+  });
+
+  it("labels weak for body-only, summary-only, and mixed low-signal matches", () => {
+    const bodyOnly = makeTestRecord({
+      id: "a",
+      name: "Alpha",
+      summary: "Plain tool",
+      _body: "zephyr internals",
+    });
+    expect(classifyMatch(bodyOnly, "zephyr")).toBe("weak");
+
+    const summaryOnly = makeTestRecord({
+      id: "b",
+      name: "Beta",
+      summary: "zephyr helper",
+    });
+    expect(classifyMatch(summaryOnly, "zephyr")).toBe("weak");
+
+    const mixed = makeTestRecord({
+      id: "c",
+      name: "Gamma",
+      summary: "helper",
+      tags: ["embeddings"],
+      _body: "zephyr internals",
+    });
+    expect(classifyMatch(mixed, "embeddings zephyr")).toBe("weak");
+  });
+
+  it("returns null for empty and stopword-only queries", () => {
+    const record = makeTestRecord({ id: "a", name: "Alpha" });
+    expect(classifyMatch(record, "")).toBeNull();
+    expect(classifyMatch(record, "the and of")).toBeNull();
   });
 });

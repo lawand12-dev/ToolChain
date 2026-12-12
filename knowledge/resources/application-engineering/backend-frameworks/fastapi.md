@@ -24,6 +24,7 @@ external_ids:
   github_repo: "fastapi/fastapi"
   pypi_package: "fastapi"
   wikidata_qid: "Q98070261"
+  context7_id: "/websites/fastapi_tiangolo"
 links:
   official_site: "https://fastapi.tiangolo.com"
   documentation: "https://fastapi.tiangolo.com/tutorial/"

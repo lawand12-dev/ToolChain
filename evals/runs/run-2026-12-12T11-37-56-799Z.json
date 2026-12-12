@@ -1,0 +1,4232 @@
+{
+  "summary": {
+    "run_id": "run-2026-12-12T11-37-56-799Z",
+    "queries": 190,
+    "with_expectations": 190,
+    "judged": 3,
+    "recall_at_5": 0.963,
+    "mrr": 0.879,
+    "tokens_per_query_avg": 1178,
+    "tokens_per_query_p95": 1846,
+    "note": "Honest baseline. Not a claim of improvement. expected_tools may reference records not in this small catalog."
+  },
+  "detail": [
+    {
+      "id": "q-001",
+      "returned": [
+        "tech:vitest",
+        "tech:cargo-test",
+        "tech:ctest",
+        "tech:typescript-compiler",
+        "tech:nextest"
+      ],
+      "expected": [
+        "vitest"
+      ],
+      "expected_ids": [
+        "tech:vitest"
+      ],
+      "rank": 1,
+      "tokens_est": 1047,
+      "unknowns_exposed": false,
+      "judgment": {
+        "judgment": "relevant",
+        "run_id": "run-template"
+      }
+    },
+    {
+      "id": "q-002",
+      "returned": [
+        "tech:authjs",
+        "tech:lucia",
+        "tech:better-auth",
+        "tech:oslo",
+        "tech:vercel-ai-sdk"
+      ],
+      "expected": [
+        "better-auth"
+      ],
+      "expected_ids": [
+        "tech:better-auth"
+      ],
+      "rank": 3,
+      "tokens_est": 1544,
+      "unknowns_exposed": true,
+      "judgment": {
+        "judgment": "relevant",
+        "run_id": "run-template"
+      }
+    },
+    {
+      "id": "q-003",
+      "returned": [
+        "tech:opengauss",
+        "tech:mysql",
+        "tech:postgresql",
+        "tech:sqlite",
+        "tech:firebird"
+      ],
+      "expected": [
+        "postgresql",
+        "sqlite"
+      ],
+      "expected_ids": [
+        "tech:postgresql",
+        "tech:sqlite"
+      ],
+      "rank": 3,
+      "tokens_est": 1994,
+      "unknowns_exposed": true,
+      "judgment": {
+        "judgment": "relevant",
+        "run_id": "run-template"
+      }
+    },
+    {
+      "id": "q-004",
+      "returned": [
+        "tech:context-dev",
+        "tech:scrapingbee",
+        "tech:apify",
+        "tech:firecrawl",
+        "tech:ragflow"
+      ],
+      "expected": [
+        "firecrawl",
+        "context-dev"
+      ],
+      "expected_ids": [
+        "tech:firecrawl",
+        "tech:context-dev"
+      ],
+      "rank": 1,
+      "tokens_est": 1114,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-005",
+      "returned": [
+        "tech:nextjs",
+        "tech:waku",
+        "tech:hydrogen",
+        "tech:remix",
+        "tech:tanstack-start"
+      ],
+      "expected": [
+        "nextjs",
+        "astro"
+      ],
+      "expected_ids": [
+        "tech:nextjs",
+        "tech:astro"
+      ],
+      "rank": 1,
+      "tokens_est": 1185,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-006",
+      "returned": [
+        "tech:react-router",
+        "tech:tanstack-router",
+        "tech:react-hook-form",
+        "tech:primereact",
+        "tech:react"
+      ],
+      "expected": [
+        "react-router",
+        "tanstack-router"
+      ],
+      "expected_ids": [
+        "tech:react-router",
+        "tech:tanstack-router"
+      ],
+      "rank": 1,
+      "tokens_est": 1050,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-007",
+      "returned": [
+        "mcp:microsoft-playwright",
+        "mcp:puppeteer",
+        "mcp:github-mcp-server",
+        "mcp:cloudflare",
+        "mcp:chrome-devtools-mcp"
+      ],
+      "expected": [
+        "microsoft-playwright",
+        "github-mcp-server"
+      ],
+      "expected_ids": [
+        "mcp:microsoft-playwright",
+        "mcp:github-mcp-server"
+      ],
+      "rank": 1,
+      "tokens_est": 1206,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-008",
+      "returned": [
+        "skill:addyosmani-agent-skills",
+        "skill:agent-skills-for-context-engineering",
+        "skill:voltagent-awesome-agent-skills",
+        "skill:vercel-agent-skills",
+        "skill:samber-ponytail"
+      ],
+      "expected": [
+        "samber-caveman",
+        "samber-ponytail"
+      ],
+      "expected_ids": [
+        "skill:samber-caveman",
+        "skill:samber-ponytail"
+      ],
+      "rank": 5,
+      "tokens_est": 1892,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-009",
+      "returned": [
+        "tech:valkey",
+        "tech:memcached",
+        "tech:redis",
+        "tech:keydb",
+        "tech:dragonfly"
+      ],
+      "expected": [
+        "valkey",
+        "redis"
+      ],
+      "expected_ids": [
+        "tech:valkey",
+        "tech:redis"
+      ],
+      "rank": 1,
+      "tokens_est": 1111,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-010",
+      "returned": [
+        "tech:mikro-orm",
+        "tech:drizzle-orm",
+        "tech:sqlalchemy",
+        "tech:prisma",
+        "tech:typeorm"
+      ],
+      "expected": [
+        "drizzle-orm",
+        "prisma"
+      ],
+      "expected_ids": [
+        "tech:drizzle-orm",
+        "tech:prisma"
+      ],
+      "rank": 2,
+      "tokens_est": 1886,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-011",
+      "returned": [
+        "tech:typescript-compiler",
+        "tech:eslint",
+        "tech:oxlint",
+        "tech:biome",
+        "tech:revive"
+      ],
+      "expected": [
+        "biome"
+      ],
+      "expected_ids": [
+        "tech:biome"
+      ],
+      "rank": 4,
+      "tokens_est": 1618,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-012",
+      "returned": [
+        "tech:ruff",
+        "tech:pyrefly",
+        "tech:black",
+        "tech:sqlfluff",
+        "tech:rust-analyzer"
+      ],
+      "expected": [
+        "ruff"
+      ],
+      "expected_ids": [
+        "tech:ruff"
+      ],
+      "rank": 1,
+      "tokens_est": 930,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-013",
+      "returned": [
+        "tech:npm",
+        "tech:bun",
+        "tech:swiftpm",
+        "tech:fpm",
+        "tech:pnpm"
+      ],
+      "expected": [
+        "bun"
+      ],
+      "expected_ids": [
+        "tech:bun"
+      ],
+      "rank": 2,
+      "tokens_est": 1837,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-014",
+      "returned": [
+        "tech:pnpm",
+        "tech:npm",
+        "tech:swiftpm",
+        "tech:fpm",
+        "tech:lerna"
+      ],
+      "expected": [
+        "pnpm"
+      ],
+      "expected_ids": [
+        "tech:pnpm"
+      ],
+      "rank": 1,
+      "tokens_est": 1113,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-015",
+      "returned": [
+        "tech:uv",
+        "tech:pip",
+        "tech:conda",
+        "tech:swiftpm",
+        "tech:fpm"
+      ],
+      "expected": [
+        "uv"
+      ],
+      "expected_ids": [
+        "tech:uv"
+      ],
+      "rank": 1,
+      "tokens_est": 1067,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-016",
+      "returned": [
+        "tech:vite",
+        "tech:esbuild",
+        "tech:brunch",
+        "tech:spin",
+        "tech:stack"
+      ],
+      "expected": [
+        "vite"
+      ],
+      "expected_ids": [
+        "tech:vite"
+      ],
+      "rank": 1,
+      "tokens_est": 950,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-017",
+      "returned": [
+        "tech:esbuild",
+        "tech:rolldown",
+        "tech:turbopack",
+        "tech:go-modules",
+        "tech:swc"
+      ],
+      "expected": [
+        "esbuild"
+      ],
+      "expected_ids": [
+        "tech:esbuild"
+      ],
+      "rank": 1,
+      "tokens_est": 912,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-018",
+      "returned": [
+        "tech:moon",
+        "tech:lage",
+        "tech:wireit",
+        "tech:turborepo",
+        "tech:lerna"
+      ],
+      "expected": [
+        "nx",
+        "turborepo"
+      ],
+      "expected_ids": [
+        "tech:nx",
+        "tech:turborepo"
+      ],
+      "rank": 4,
+      "tokens_est": 1590,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-019",
+      "returned": [
+        "tech:cypress",
+        "tech:playwright",
+        "tech:cef",
+        "tech:puppeteer",
+        "tech:selenium"
+      ],
+      "expected": [
+        "playwright"
+      ],
+      "expected_ids": [
+        "tech:playwright"
+      ],
+      "rank": 2,
+      "tokens_est": 1901,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-020",
+      "returned": [
+        "tech:mocha",
+        "tech:pytest",
+        "tech:vitest",
+        "tech:ctest",
+        "tech:cargo-test"
+      ],
+      "expected": [
+        "jest",
+        "vitest"
+      ],
+      "expected_ids": [
+        "tech:jest",
+        "tech:vitest"
+      ],
+      "rank": 3,
+      "tokens_est": 1604,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-021",
+      "returned": [
+        "tech:opentelemetry",
+        "tech:vercel-ai-sdk",
+        "tech:tracing",
+        "tech:whylogs",
+        "tech:paypal"
+      ],
+      "expected": [
+        "opentelemetry"
+      ],
+      "expected_ids": [
+        "tech:opentelemetry"
+      ],
+      "rank": 1,
+      "tokens_est": 782,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-022",
+      "returned": [
+        "tech:prometheus",
+        "tech:victoriametrics",
+        "tech:uptrace",
+        "tech:datadog",
+        "tech:chronosphere"
+      ],
+      "expected": [
+        "prometheus"
+      ],
+      "expected_ids": [
+        "tech:prometheus"
+      ],
+      "rank": 1,
+      "tokens_est": 933,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-023",
+      "returned": [
+        "tech:sentry",
+        "tech:highlight",
+        "tech:agentops",
+        "mcp:sentry-mcp",
+        "tech:anyhow"
+      ],
+      "expected": [
+        "sentry"
+      ],
+      "expected_ids": [
+        "tech:sentry"
+      ],
+      "rank": 1,
+      "tokens_est": 907,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-024",
+      "returned": [
+        "tech:posthog",
+        "tech:openfeature",
+        "tech:growthbook",
+        "tech:amplitude",
+        "tech:mixpanel"
+      ],
+      "expected": [
+        "posthog"
+      ],
+      "expected_ids": [
+        "tech:posthog"
+      ],
+      "rank": 1,
+      "tokens_est": 1140,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-025",
+      "returned": [
+        "tech:arize-phoenix",
+        "tech:langfuse",
+        "tech:openllm",
+        "tech:promptfoo",
+        "tech:mlflow"
+      ],
+      "expected": [
+        "langfuse"
+      ],
+      "expected_ids": [
+        "tech:langfuse"
+      ],
+      "rank": 2,
+      "tokens_est": 1847,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-026",
+      "returned": [
+        "tech:pinecone",
+        "tech:qdrant",
+        "tech:pgvector",
+        "tech:vald",
+        "tech:chroma"
+      ],
+      "expected": [
+        "qdrant",
+        "pgvector"
+      ],
+      "expected_ids": [
+        "tech:qdrant",
+        "tech:pgvector"
+      ],
+      "rank": 2,
+      "tokens_est": 1719,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-027",
+      "returned": [
+        "tech:meilisearch",
+        "tech:opensearch",
+        "tech:manticoresearch",
+        "tech:elasticsearch",
+        "tech:typesense"
+      ],
+      "expected": [
+        "meilisearch",
+        "typesense"
+      ],
+      "expected_ids": [
+        "tech:meilisearch",
+        "tech:typesense"
+      ],
+      "rank": 1,
+      "tokens_est": 1235,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-028",
+      "returned": [
+        "tech:dgraph",
+        "tech:memgraph",
+        "tech:janusgraph",
+        "tech:neo4j",
+        "tech:nebulagraph"
+      ],
+      "expected": [
+        "neo4j",
+        "memgraph"
+      ],
+      "expected_ids": [
+        "tech:neo4j",
+        "tech:memgraph"
+      ],
+      "rank": 2,
+      "tokens_est": 1819,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-029",
+      "returned": [
+        "tech:starrocks",
+        "tech:pinot",
+        "tech:duckdb",
+        "tech:sap-hana",
+        "tech:clickhouse"
+      ],
+      "expected": [
+        "clickhouse"
+      ],
+      "expected_ids": [
+        "tech:clickhouse"
+      ],
+      "rank": 5,
+      "tokens_est": 1533,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-030",
+      "returned": [
+        "tech:sqlite",
+        "tech:duckdb",
+        "tech:turso",
+        "tech:realm",
+        "tech:mysql"
+      ],
+      "expected": [
+        "duckdb"
+      ],
+      "expected_ids": [
+        "tech:duckdb"
+      ],
+      "rank": 2,
+      "tokens_est": 1787,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-031",
+      "returned": [
+        "tech:containerd",
+        "tech:devcontainers",
+        "tech:kubernetes",
+        "tech:nerdctl",
+        "tech:apptainer"
+      ],
+      "expected": [
+        "kubernetes"
+      ],
+      "expected_ids": [
+        "tech:kubernetes"
+      ],
+      "rank": 3,
+      "tokens_est": 1582,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-032",
+      "returned": [
+        "tech:containerd",
+        "tech:buildah",
+        "tech:devcontainers",
+        "tech:buildx",
+        "tech:crio"
+      ],
+      "expected": [
+        "docker",
+        "containerd",
+        "buildah"
+      ],
+      "expected_ids": [
+        "tech:docker",
+        "tech:containerd",
+        "tech:buildah"
+      ],
+      "rank": 1,
+      "tokens_est": 1042,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-033",
+      "returned": [
+        "tech:opentofu",
+        "tech:code-server",
+        "tech:codeql",
+        "tech:terraform",
+        "tech:maas"
+      ],
+      "expected": [
+        "opentofu"
+      ],
+      "expected_ids": [
+        "tech:opentofu"
+      ],
+      "rank": 1,
+      "tokens_est": 928,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-034",
+      "returned": [
+        "tech:1password",
+        "tech:github-actions",
+        "tech:teamcity",
+        "tech:woodpecker-ci",
+        "tech:gitlab-ci"
+      ],
+      "expected": [
+        "github-actions"
+      ],
+      "expected_ids": [
+        "tech:github-actions"
+      ],
+      "rank": 2,
+      "tokens_est": 1697,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-035",
+      "returned": [
+        "tech:gitleaks",
+        "tech:magit",
+        "tech:tig",
+        "tech:git-cliff",
+        "tech:git-bug"
+      ],
+      "expected": [
+        "gitleaks"
+      ],
+      "expected_ids": [
+        "tech:gitleaks"
+      ],
+      "rank": 1,
+      "tokens_est": 889,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-036",
+      "returned": [
+        "tech:osv-scanner",
+        "tech:openvas",
+        "tech:retirejs",
+        "tech:grype",
+        "tech:syft"
+      ],
+      "expected": [
+        "trivy",
+        "osv-scanner"
+      ],
+      "expected_ids": [
+        "tech:trivy",
+        "tech:osv-scanner"
+      ],
+      "rank": 1,
+      "tokens_est": 1093,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-037",
+      "returned": [
+        "tech:pmd",
+        "tech:staticcheck",
+        "tech:codeql",
+        "tech:infer",
+        "tech:semgrep"
+      ],
+      "expected": [
+        "semgrep"
+      ],
+      "expected_ids": [
+        "tech:semgrep"
+      ],
+      "rank": 5,
+      "tokens_est": 1826,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-038",
+      "returned": [
+        "tech:wails",
+        "tech:nwjs",
+        "tech:photino",
+        "tech:quasar",
+        "tech:ultralight"
+      ],
+      "expected": [
+        "tauri",
+        "electron",
+        "wails",
+        "qt"
+      ],
+      "expected_ids": [
+        "tech:tauri",
+        "tech:electron",
+        "tech:wails",
+        "tech:qt"
+      ],
+      "rank": 1,
+      "tokens_est": 1211,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-039",
+      "returned": [
+        "tech:titanium",
+        "tech:kotlin-multiplatform",
+        "tech:compose-multiplatform",
+        "tech:qt",
+        "tech:nativescript"
+      ],
+      "expected": [
+        "expo",
+        "flutter",
+        "compose-multiplatform"
+      ],
+      "expected_ids": [
+        "tech:expo",
+        "tech:flutter",
+        "tech:compose-multiplatform"
+      ],
+      "rank": 3,
+      "tokens_est": 1988,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-040",
+      "returned": [
+        "tech:anthropic-api",
+        "tech:deepseek-api",
+        "tech:replicate",
+        "tech:openai-api",
+        "tech:moonshot"
+      ],
+      "expected": [
+        "anthropic-api"
+      ],
+      "expected_ids": [
+        "tech:anthropic-api"
+      ],
+      "rank": 1,
+      "tokens_est": 1082,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-041",
+      "returned": [
+        "tech:vercel-ai-sdk",
+        "tech:cloudflare-sandbox",
+        "tech:stagehand",
+        "tech:paypal",
+        "tech:langchain4j"
+      ],
+      "expected": [
+        "vercel-ai-sdk"
+      ],
+      "expected_ids": [
+        "tech:vercel-ai-sdk"
+      ],
+      "rank": 1,
+      "tokens_est": 982,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-042",
+      "returned": [
+        "tech:mcp-agent",
+        "tech:openai-agents-sdk",
+        "tech:atomic-agents",
+        "tech:voltagent",
+        "tech:livekit-agents"
+      ],
+      "expected": [
+        "langgraph",
+        "pydantic-ai",
+        "atomic-agents",
+        "strands-agents"
+      ],
+      "expected_ids": [
+        "tech:langgraph",
+        "tech:pydantic-ai",
+        "tech:atomic-agents",
+        "tech:strands-agents"
+      ],
+      "rank": 3,
+      "tokens_est": 1878,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-043",
+      "returned": [
+        "tech:text-generation-inference",
+        "tech:triton",
+        "tech:cerebras",
+        "tech:xinference",
+        "tech:vllm"
+      ],
+      "expected": [
+        "vllm",
+        "ollama"
+      ],
+      "expected_ids": [
+        "tech:vllm",
+        "tech:ollama"
+      ],
+      "rank": 5,
+      "tokens_est": 1822,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-044",
+      "returned": [
+        "tech:langgraph",
+        "tech:temporal",
+        "tech:superagi",
+        "tech:ruby-on-rails",
+        "tech:kafka"
+      ],
+      "expected": [
+        "temporal"
+      ],
+      "expected_ids": [
+        "tech:temporal"
+      ],
+      "rank": 2,
+      "tokens_est": 1656,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-045",
+      "returned": [
+        "tech:ent",
+        "tech:arktype",
+        "tech:typedoc",
+        "tech:trpc",
+        "tech:inertia"
+      ],
+      "expected": [
+        "trpc"
+      ],
+      "expected_ids": [
+        "tech:trpc"
+      ],
+      "rank": 4,
+      "tokens_est": 1605,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-046",
+      "returned": [
+        "tech:tailwindcss",
+        "tech:purecss",
+        "tech:bulma",
+        "tech:bootstrap",
+        "tech:uikit"
+      ],
+      "expected": [
+        "tailwindcss"
+      ],
+      "expected_ids": [
+        "tech:tailwindcss"
+      ],
+      "rank": 1,
+      "tokens_est": 1102,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-047",
+      "returned": [
+        "tech:mobx",
+        "tech:legend-state",
+        "tech:jotai",
+        "tech:zustand",
+        "tech:nanostores"
+      ],
+      "expected": [
+        "zustand"
+      ],
+      "expected_ids": [
+        "tech:zustand"
+      ],
+      "rank": 4,
+      "tokens_est": 1663,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-048",
+      "returned": [
+        "tech:frontegg",
+        "tech:workos",
+        "tech:kinde",
+        "tech:backdrop",
+        "tech:fusionauth"
+      ],
+      "expected": [
+        "clerk",
+        "better-auth",
+        "auth0",
+        "workos"
+      ],
+      "expected_ids": [
+        "tech:clerk",
+        "tech:better-auth",
+        "tech:auth0",
+        "tech:workos"
+      ],
+      "rank": 2,
+      "tokens_est": 1526,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-049",
+      "returned": [
+        "mcp:oraios-serena",
+        "mcp:github-mcp-server",
+        "mcp:atlassian-mcp",
+        "mcp:notion",
+        "mcp:cloudflare"
+      ],
+      "expected": [
+        "oraios-serena"
+      ],
+      "expected_ids": [
+        "mcp:oraios-serena"
+      ],
+      "rank": 1,
+      "tokens_est": 1083,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-050",
+      "returned": [
+        "mcp:cloudflare",
+        "mcp:upstash-context7",
+        "mcp:atlassian-mcp",
+        "mcp:shopify-mcp",
+        "mcp:kubernetes-mcp-server"
+      ],
+      "expected": [
+        "upstash-context7"
+      ],
+      "expected_ids": [
+        "mcp:upstash-context7"
+      ],
+      "rank": 2,
+      "tokens_est": 1778,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-051",
+      "returned": [
+        "tech:codesandbox-sdk",
+        "tech:e2b",
+        "tech:codesandbox",
+        "tech:vercel-sandbox",
+        "tech:daytona"
+      ],
+      "expected": [
+        "e2b"
+      ],
+      "expected_ids": [
+        "tech:e2b"
+      ],
+      "rank": 2,
+      "tokens_est": 1693,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-052",
+      "returned": [
+        "tech:open-instruct",
+        "tech:peft",
+        "tech:openrlhf",
+        "tech:ms-swift",
+        "tech:axolotl"
+      ],
+      "expected": [
+        "unsloth",
+        "axolotl"
+      ],
+      "expected_ids": [
+        "tech:unsloth",
+        "tech:axolotl"
+      ],
+      "rank": 5,
+      "tokens_est": 1754,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-053",
+      "returned": [
+        "tech:ghostty",
+        "tech:kitty",
+        "tech:wezterm",
+        "tech:st",
+        "tech:windows-terminal"
+      ],
+      "expected": [
+        "ghostty"
+      ],
+      "expected_ids": [
+        "tech:ghostty"
+      ],
+      "rank": 1,
+      "tokens_est": 1023,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-054",
+      "returned": [
+        "tech:ripgrep",
+        "tech:codeql",
+        "tech:opencode",
+        "tech:claude-code",
+        "tech:code-server"
+      ],
+      "expected": [
+        "ripgrep"
+      ],
+      "expected_ids": [
+        "tech:ripgrep"
+      ],
+      "rank": 1,
+      "tokens_est": 892,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-055",
+      "returned": [
+        "tech:mkdocs-material",
+        "tech:astro-starlight",
+        "tech:docusaurus",
+        "tech:astro",
+        "tech:play-framework"
+      ],
+      "expected": [
+        "astro-starlight"
+      ],
+      "expected_ids": [
+        "tech:astro-starlight"
+      ],
+      "rank": 2,
+      "tokens_est": 1762,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-056",
+      "returned": [
+        "resource:owasp-asvs",
+        "resource:owasp-top-10",
+        "tech:standard",
+        "tech:orca-security",
+        "tech:owasp-zap"
+      ],
+      "expected": [
+        "owasp-asvs"
+      ],
+      "expected_ids": [
+        "resource:owasp-asvs"
+      ],
+      "rank": 1,
+      "tokens_est": 995,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-057",
+      "returned": [
+        "resource:mcp-specification",
+        "mcp:chrome-devtools-mcp",
+        "mcp:gcp-mcp",
+        "mcp:aws-mcp",
+        "mcp:cloudflare"
+      ],
+      "expected": [
+        "mcp-specification"
+      ],
+      "expected_ids": [
+        "resource:mcp-specification"
+      ],
+      "rank": 1,
+      "tokens_est": 1059,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-058",
+      "returned": [
+        "resource:agents-md",
+        "tech:pi-coding-agent",
+        "resource:copilot-instructions",
+        "resource:agentskills-spec",
+        "tech:swe-agent"
+      ],
+      "expected": [
+        "agents-md"
+      ],
+      "expected_ids": [
+        "resource:agents-md"
+      ],
+      "rank": 1,
+      "tokens_est": 1197,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-059",
+      "returned": [
+        "tech:gh-cli",
+        "tech:codeql",
+        "tech:pr-agent",
+        "tech:thunder-client",
+        "tech:semgrep"
+      ],
+      "expected": [
+        "gh-cli"
+      ],
+      "expected_ids": [
+        "tech:gh-cli"
+      ],
+      "rank": 1,
+      "tokens_est": 1142,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-060",
+      "returned": [
+        "tech:mistral",
+        "tech:qwen",
+        "tech:deepseek",
+        "tech:kimi",
+        "tech:gpt-oss"
+      ],
+      "expected": [
+        "qwen",
+        "deepseek"
+      ],
+      "expected_ids": [
+        "tech:qwen",
+        "tech:deepseek"
+      ],
+      "rank": 2,
+      "tokens_est": 2032,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-061",
+      "returned": [
+        "tech:cargo",
+        "tech:swiftpm",
+        "tech:fpm",
+        "tech:npm",
+        "tech:apk"
+      ],
+      "expected": [
+        "cargo"
+      ],
+      "expected_ids": [
+        "tech:cargo"
+      ],
+      "rank": 1,
+      "tokens_est": 1158,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-062",
+      "returned": [
+        "tech:rolldown",
+        "tech:vite",
+        "tech:swc",
+        "tech:oxc",
+        "tech:rollup"
+      ],
+      "expected": [
+        "rolldown"
+      ],
+      "expected_ids": [
+        "tech:rolldown"
+      ],
+      "rank": 1,
+      "tokens_est": 1072,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-063",
+      "returned": [
+        "tech:preact",
+        "tech:tamagui",
+        "tech:chakra-ui",
+        "tech:primereact",
+        "tech:fluentui"
+      ],
+      "expected": [
+        "preact"
+      ],
+      "expected_ids": [
+        "tech:preact"
+      ],
+      "rank": 1,
+      "tokens_est": 960,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-064",
+      "returned": [
+        "tech:xstate",
+        "tech:legend-state",
+        "tech:ark-ui",
+        "tech:mobx",
+        "tech:pinia"
+      ],
+      "expected": [
+        "xstate"
+      ],
+      "expected_ids": [
+        "tech:xstate"
+      ],
+      "rank": 1,
+      "tokens_est": 1007,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-065",
+      "returned": [
+        "tech:koa",
+        "tech:express",
+        "tech:actix-web",
+        "tech:tsed",
+        "tech:adonisjs"
+      ],
+      "expected": [
+        "koa"
+      ],
+      "expected_ids": [
+        "tech:koa"
+      ],
+      "rank": 1,
+      "tokens_est": 1158,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-066",
+      "returned": [
+        "tech:django",
+        "tech:web2py",
+        "tech:falcon",
+        "tech:pyramid",
+        "tech:bottle"
+      ],
+      "expected": [
+        "django"
+      ],
+      "expected_ids": [
+        "tech:django"
+      ],
+      "rank": 1,
+      "tokens_est": 1190,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-067",
+      "returned": [
+        "tech:neon",
+        "tech:postgresql",
+        "tech:pgvector",
+        "tech:polardb",
+        "tech:opengauss"
+      ],
+      "expected": [
+        "neon"
+      ],
+      "expected_ids": [
+        "tech:neon"
+      ],
+      "rank": 1,
+      "tokens_est": 958,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-068",
+      "returned": [
+        "tech:openrouter",
+        "tech:helicone",
+        "tech:novita",
+        "tech:replicate",
+        "tech:huggingface"
+      ],
+      "expected": [
+        "openrouter"
+      ],
+      "expected_ids": [
+        "tech:openrouter"
+      ],
+      "rank": 1,
+      "tokens_est": 916,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-069",
+      "returned": [
+        "tech:mastra",
+        "tech:openai-agents-sdk",
+        "tech:voltagent",
+        "tech:strands-agents",
+        "tech:mcp-agent"
+      ],
+      "expected": [
+        "mastra"
+      ],
+      "expected_ids": [
+        "tech:mastra"
+      ],
+      "rank": 1,
+      "tokens_est": 1470,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-070",
+      "returned": [
+        "tech:codesandbox-sdk",
+        "tech:daytona",
+        "tech:runloop",
+        "tech:e2b",
+        "tech:codesandbox"
+      ],
+      "expected": [
+        "daytona"
+      ],
+      "expected_ids": [
+        "tech:daytona"
+      ],
+      "rank": 2,
+      "tokens_est": 1756,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-071",
+      "returned": [
+        "tech:kind",
+        "tech:k3d",
+        "tech:rancher-desktop",
+        "tech:minikube",
+        "tech:lens"
+      ],
+      "expected": [
+        "kind"
+      ],
+      "expected_ids": [
+        "tech:kind"
+      ],
+      "rank": 1,
+      "tokens_est": 1152,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-072",
+      "returned": [
+        "tech:argo-cd",
+        "tech:codefresh",
+        "tech:spinnaker",
+        "tech:akamai",
+        "tech:gke"
+      ],
+      "expected": [
+        "argo-cd"
+      ],
+      "expected_ids": [
+        "tech:argo-cd"
+      ],
+      "rank": 1,
+      "tokens_est": 1058,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-073",
+      "returned": [
+        "tech:k6",
+        "tech:bats",
+        "tech:lighthouse",
+        "tech:soapui",
+        "tech:httpie"
+      ],
+      "expected": [
+        "k6"
+      ],
+      "expected_ids": [
+        "tech:k6"
+      ],
+      "rank": 1,
+      "tokens_est": 932,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-074",
+      "returned": [
+        "tech:cosign",
+        "tech:sigstore",
+        "tech:syft",
+        "tech:devcontainers",
+        "tech:osv-scanner"
+      ],
+      "expected": [
+        "sigstore",
+        "cosign"
+      ],
+      "expected_ids": [
+        "tech:sigstore",
+        "tech:cosign"
+      ],
+      "rank": 1,
+      "tokens_est": 1131,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-075",
+      "returned": [
+        "tech:fzf",
+        "tech:warp",
+        "tech:windows-terminal",
+        "tech:forgit",
+        "tech:subfinder"
+      ],
+      "expected": [
+        "fzf"
+      ],
+      "expected_ids": [
+        "tech:fzf"
+      ],
+      "rank": 1,
+      "tokens_est": 986,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-076",
+      "returned": [
+        "tech:deepspeed",
+        "tech:pytorch",
+        "tech:lightning",
+        "tech:nemo-framework",
+        "tech:deepface"
+      ],
+      "expected": [
+        "pytorch"
+      ],
+      "expected_ids": [
+        "tech:pytorch"
+      ],
+      "rank": 2,
+      "tokens_est": 1501,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-077",
+      "returned": [
+        "tech:apollo-server",
+        "tech:graphql-yoga",
+        "tech:postgraphile",
+        "tech:trpc",
+        "tech:bandit-server"
+      ],
+      "expected": [
+        "apollo-server"
+      ],
+      "expected_ids": [
+        "tech:apollo-server"
+      ],
+      "rank": 1,
+      "tokens_est": 981,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-078",
+      "returned": [
+        "tech:lean",
+        "tech:haskell",
+        "tech:purescript",
+        "tech:odin",
+        "tech:c3"
+      ],
+      "expected": [
+        "haskell"
+      ],
+      "expected_ids": [
+        "tech:haskell"
+      ],
+      "rank": 2,
+      "tokens_est": 1796,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-079",
+      "returned": [
+        "tech:meson",
+        "tech:ninja",
+        "tech:buck2",
+        "tech:cmake",
+        "tech:esbuild"
+      ],
+      "expected": [
+        "meson",
+        "ninja",
+        "buck2"
+      ],
+      "expected_ids": [
+        "tech:meson",
+        "tech:ninja",
+        "tech:buck2"
+      ],
+      "rank": 1,
+      "tokens_est": 966,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-080",
+      "returned": [
+        "tech:elysia",
+        "tech:actix-web",
+        "tech:adonisjs",
+        "tech:web2py",
+        "tech:foal"
+      ],
+      "expected": [
+        "elysia"
+      ],
+      "expected_ids": [
+        "tech:elysia"
+      ],
+      "rank": 1,
+      "tokens_est": 1073,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-081",
+      "returned": [
+        "tech:symfony",
+        "tech:laravel",
+        "tech:slim",
+        "tech:cakephp",
+        "tech:tanstack-start"
+      ],
+      "expected": [
+        "symfony"
+      ],
+      "expected_ids": [
+        "tech:symfony"
+      ],
+      "rank": 1,
+      "tokens_est": 1085,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-082",
+      "returned": [
+        "tech:spanner",
+        "tech:oceanbase",
+        "tech:cockroachdb",
+        "tech:cosmosdb",
+        "tech:ravendb"
+      ],
+      "expected": [
+        "spanner"
+      ],
+      "expected_ids": [
+        "tech:spanner"
+      ],
+      "rank": 1,
+      "tokens_est": 1233,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-083",
+      "returned": [
+        "tech:gorm",
+        "tech:zap-go",
+        "tech:tortoise-orm",
+        "tech:ent",
+        "tech:typeorm"
+      ],
+      "expected": [
+        "gorm"
+      ],
+      "expected_ids": [
+        "tech:gorm"
+      ],
+      "rank": 1,
+      "tokens_est": 866,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-084",
+      "returned": [
+        "tech:perplexity",
+        "tech:azure-ai-search",
+        "tech:vectara",
+        "tech:cohere-api",
+        "tech:openai-api"
+      ],
+      "expected": [
+        "perplexity"
+      ],
+      "expected_ids": [
+        "tech:perplexity"
+      ],
+      "rank": 1,
+      "tokens_est": 948,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-085",
+      "returned": [
+        "tech:keras",
+        "tech:tensorflow",
+        "tech:deepspeed",
+        "tech:deepface",
+        "tech:lightning"
+      ],
+      "expected": [
+        "keras"
+      ],
+      "expected_ids": [
+        "tech:keras"
+      ],
+      "rank": 1,
+      "tokens_est": 891,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-086",
+      "returned": [
+        "tech:openai-agents-sdk",
+        "tech:letta",
+        "tech:strands-agents",
+        "tech:livekit-agents",
+        "tech:atomic-agents"
+      ],
+      "expected": [
+        "letta"
+      ],
+      "expected_ids": [
+        "tech:letta"
+      ],
+      "rank": 2,
+      "tokens_est": 1846,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-087",
+      "returned": [
+        "tech:datadog",
+        "tech:signoz",
+        "tech:instana",
+        "tech:chronosphere",
+        "tech:newrelic"
+      ],
+      "expected": [
+        "datadog"
+      ],
+      "expected_ids": [
+        "tech:datadog"
+      ],
+      "rank": 1,
+      "tokens_est": 1162,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-088",
+      "returned": [
+        "tech:nmap",
+        "tech:osv-scanner",
+        "tech:nuclei",
+        "tech:httpx-toolkit",
+        "tech:bats"
+      ],
+      "expected": [
+        "nmap"
+      ],
+      "expected_ids": [
+        "tech:nmap"
+      ],
+      "rank": 1,
+      "tokens_est": 922,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-089",
+      "returned": [
+        "tech:detox",
+        "tech:maestro",
+        "tech:react-native",
+        "tech:solito",
+        "tech:react-hook-form"
+      ],
+      "expected": [
+        "detox",
+        "maestro"
+      ],
+      "expected_ids": [
+        "tech:detox",
+        "tech:maestro"
+      ],
+      "rank": 1,
+      "tokens_est": 1148,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-090",
+      "returned": [
+        "tech:hugo",
+        "tech:quartz",
+        "tech:vuepress",
+        "tech:antora",
+        "tech:eleventy"
+      ],
+      "expected": [
+        "hugo"
+      ],
+      "expected_ids": [
+        "tech:hugo"
+      ],
+      "rank": 1,
+      "tokens_est": 1281,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-091",
+      "returned": [
+        "tech:unity",
+        "tech:cryengine",
+        "tech:stride",
+        "tech:unreal",
+        "tech:playcanvas"
+      ],
+      "expected": [
+        "unity"
+      ],
+      "expected_ids": [
+        "tech:unity"
+      ],
+      "rank": 1,
+      "tokens_est": 1171,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-092",
+      "returned": [
+        "tech:strapi",
+        "tech:payload",
+        "tech:contentful",
+        "tech:statamic",
+        "tech:webiny"
+      ],
+      "expected": [
+        "strapi",
+        "payload"
+      ],
+      "expected_ids": [
+        "tech:strapi",
+        "tech:payload"
+      ],
+      "rank": 1,
+      "tokens_est": 1038,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-093",
+      "returned": [
+        "tech:livekit-agents",
+        "tech:webrtc",
+        "tech:livekit",
+        "tech:agora",
+        "tech:pipecat"
+      ],
+      "expected": [
+        "livekit",
+        "webrtc"
+      ],
+      "expected_ids": [
+        "tech:livekit",
+        "tech:webrtc"
+      ],
+      "rank": 2,
+      "tokens_est": 1600,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-094",
+      "returned": [
+        "tech:risingwave",
+        "tech:materialize",
+        "tech:mysql",
+        "tech:sqlite",
+        "tech:starrocks"
+      ],
+      "expected": [
+        "materialize",
+        "risingwave"
+      ],
+      "expected_ids": [
+        "tech:materialize",
+        "tech:risingwave"
+      ],
+      "rank": 1,
+      "tokens_est": 970,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-095",
+      "returned": [
+        "tech:delta-lake",
+        "tech:trino",
+        "tech:ducklake",
+        "tech:iceberg",
+        "tech:paimon"
+      ],
+      "expected": [
+        "iceberg",
+        "delta-lake"
+      ],
+      "expected_ids": [
+        "tech:iceberg",
+        "tech:delta-lake"
+      ],
+      "rank": 1,
+      "tokens_est": 1161,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-096",
+      "returned": [
+        "tech:ultralytics",
+        "tech:opencv",
+        "tech:supervision",
+        "tech:mmdetection",
+        "tech:detectron2"
+      ],
+      "expected": [
+        "opencv",
+        "ultralytics"
+      ],
+      "expected_ids": [
+        "tech:opencv",
+        "tech:ultralytics"
+      ],
+      "rank": 1,
+      "tokens_est": 975,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-097",
+      "returned": [
+        "tech:elevenlabs",
+        "tech:faster-whisper",
+        "tech:speechbrain",
+        "resource:wikitext",
+        "tech:piper"
+      ],
+      "expected": [
+        "faster-whisper",
+        "elevenlabs"
+      ],
+      "expected_ids": [
+        "tech:faster-whisper",
+        "tech:elevenlabs"
+      ],
+      "rank": 1,
+      "tokens_est": 822,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-098",
+      "returned": [
+        "tech:browserbase",
+        "tech:stagehand",
+        "tech:hyperbrowser",
+        "tech:anchor-browser",
+        "tech:taiko"
+      ],
+      "expected": [
+        "stagehand",
+        "browserbase"
+      ],
+      "expected_ids": [
+        "tech:stagehand",
+        "tech:browserbase"
+      ],
+      "rank": 1,
+      "tokens_est": 1198,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-099",
+      "returned": [
+        "tech:freertos",
+        "tech:zephyr",
+        "tech:esp-idf",
+        "tech:mongoose-c",
+        "tech:ecos"
+      ],
+      "expected": [
+        "zephyr",
+        "freertos",
+        "esp-idf"
+      ],
+      "expected_ids": [
+        "tech:zephyr",
+        "tech:freertos",
+        "tech:esp-idf"
+      ],
+      "rank": 1,
+      "tokens_est": 860,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-100",
+      "returned": [
+        "tech:axe-core",
+        "tech:jsx-a11y",
+        "tech:go-testing",
+        "tech:pact",
+        "tech:mstest"
+      ],
+      "expected": [
+        "axe-core"
+      ],
+      "expected_ids": [
+        "tech:axe-core"
+      ],
+      "rank": 1,
+      "tokens_est": 893,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-101",
+      "returned": [
+        "tech:chaos-mesh",
+        "tech:chaosblade",
+        "tech:toxiproxy",
+        "tech:litmuschaos",
+        "tech:chaos-monkey"
+      ],
+      "expected": [
+        "chaos-mesh",
+        "toxiproxy"
+      ],
+      "expected_ids": [
+        "tech:chaos-mesh",
+        "tech:toxiproxy"
+      ],
+      "rank": 1,
+      "tokens_est": 1021,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-102",
+      "returned": [
+        "tech:tableplus",
+        "tech:dbeaver",
+        "tech:datagrip",
+        "tech:sqlectron",
+        "tech:heidisql"
+      ],
+      "expected": [
+        "dbeaver",
+        "datagrip"
+      ],
+      "expected_ids": [
+        "tech:dbeaver",
+        "tech:datagrip"
+      ],
+      "rank": 2,
+      "tokens_est": 1858,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-103",
+      "returned": [
+        "tech:ada",
+        "tech:odin",
+        "tech:c3",
+        "tech:rust",
+        "tech:carbon-lang"
+      ],
+      "expected": [
+        "ada"
+      ],
+      "expected_ids": [
+        "tech:ada"
+      ],
+      "rank": 1,
+      "tokens_est": 1103,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-104",
+      "returned": [
+        "tech:quickjs",
+        "tech:spidermonkey",
+        "tech:javascriptcore",
+        "tech:v8",
+        "tech:duktape"
+      ],
+      "expected": [
+        "v8",
+        "spidermonkey"
+      ],
+      "expected_ids": [
+        "tech:v8",
+        "tech:spidermonkey"
+      ],
+      "rank": 2,
+      "tokens_est": 1555,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-105",
+      "returned": [
+        "tech:keystone",
+        "tech:strapi",
+        "tech:grav",
+        "tech:contentful",
+        "tech:statamic"
+      ],
+      "expected": [
+        "grav",
+        "keystone"
+      ],
+      "expected_ids": [
+        "tech:grav",
+        "tech:keystone"
+      ],
+      "rank": 1,
+      "tokens_est": 1035,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-106",
+      "returned": [
+        "tech:pubnub",
+        "tech:ably",
+        "tech:centrifugo",
+        "tech:pusher",
+        "tech:signalr"
+      ],
+      "expected": [
+        "pubnub",
+        "centrifugo"
+      ],
+      "expected_ids": [
+        "tech:pubnub",
+        "tech:centrifugo"
+      ],
+      "rank": 1,
+      "tokens_est": 1016,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-107",
+      "returned": [
+        "tech:redshift",
+        "tech:bigquery",
+        "tech:snowflake",
+        "mcp:snowflake-mcp",
+        "tech:teradata"
+      ],
+      "expected": [
+        "snowflake",
+        "bigquery",
+        "redshift"
+      ],
+      "expected_ids": [
+        "tech:snowflake",
+        "tech:bigquery",
+        "tech:redshift"
+      ],
+      "rank": 1,
+      "tokens_est": 976,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-108",
+      "returned": [
+        "tech:hibernate",
+        "tech:doctrine",
+        "tech:efcore",
+        "tech:propel",
+        "tech:typeorm"
+      ],
+      "expected": [
+        "hibernate",
+        "efcore",
+        "doctrine"
+      ],
+      "expected_ids": [
+        "tech:hibernate",
+        "tech:efcore",
+        "tech:doctrine"
+      ],
+      "rank": 1,
+      "tokens_est": 1017,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-109",
+      "returned": [
+        "tech:beam",
+        "tech:flink",
+        "tech:spark",
+        "tech:bytewax",
+        "tech:risingwave"
+      ],
+      "expected": [
+        "spark",
+        "beam",
+        "flink"
+      ],
+      "expected_ids": [
+        "tech:spark",
+        "tech:beam",
+        "tech:flink"
+      ],
+      "rank": 1,
+      "tokens_est": 1136,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-110",
+      "returned": [
+        "tech:flux",
+        "tech:stable-diffusion",
+        "tech:stable-audio",
+        "tech:text-generation-inference",
+        "tech:minimax"
+      ],
+      "expected": [
+        "stable-diffusion",
+        "flux"
+      ],
+      "expected_ids": [
+        "tech:stable-diffusion",
+        "tech:flux"
+      ],
+      "rank": 1,
+      "tokens_est": 1026,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-111",
+      "returned": [
+        "tech:jan",
+        "tech:localai",
+        "tech:koboldcpp",
+        "tech:mlc-llm",
+        "tech:vllm"
+      ],
+      "expected": [
+        "koboldcpp",
+        "localai"
+      ],
+      "expected_ids": [
+        "tech:koboldcpp",
+        "tech:localai"
+      ],
+      "rank": 2,
+      "tokens_est": 1585,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-112",
+      "returned": [
+        "tech:hyperbrowser",
+        "tech:browserbase",
+        "tech:anchor-browser",
+        "tech:openai-agents-sdk",
+        "tech:akamai"
+      ],
+      "expected": [
+        "anchor-browser",
+        "hyperbrowser",
+        "browserbase"
+      ],
+      "expected_ids": [
+        "tech:anchor-browser",
+        "tech:hyperbrowser",
+        "tech:browserbase"
+      ],
+      "rank": 1,
+      "tokens_est": 1019,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-113",
+      "returned": [
+        "tech:chaos-mesh",
+        "tech:gremlin",
+        "tech:chaosblade",
+        "tech:litmuschaos",
+        "tech:chaos-monkey"
+      ],
+      "expected": [
+        "gremlin",
+        "chaos-mesh"
+      ],
+      "expected_ids": [
+        "tech:gremlin",
+        "tech:chaos-mesh"
+      ],
+      "rank": 1,
+      "tokens_est": 1156,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-114",
+      "returned": [
+        "tech:mongodb-compass",
+        "tech:sqlite-browser",
+        "tech:tableplus",
+        "tech:chrome-devtools",
+        "tech:dbgate"
+      ],
+      "expected": [
+        "redis-insight",
+        "mongodb-compass",
+        "sqlite-browser"
+      ],
+      "expected_ids": [
+        "tech:redis-insight",
+        "tech:mongodb-compass",
+        "tech:sqlite-browser"
+      ],
+      "rank": 1,
+      "tokens_est": 1071,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-115",
+      "returned": [
+        "tech:pascal",
+        "tech:smalltalk",
+        "tech:lisp",
+        "tech:apl",
+        "tech:objective-c"
+      ],
+      "expected": [
+        "smalltalk",
+        "lisp",
+        "pascal"
+      ],
+      "expected_ids": [
+        "tech:smalltalk",
+        "tech:lisp",
+        "tech:pascal"
+      ],
+      "rank": 1,
+      "tokens_est": 763,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-116",
+      "returned": [
+        "tech:javascriptcore",
+        "tech:quickjs",
+        "tech:duktape",
+        "resource:javascript-info",
+        "resource:javascript30"
+      ],
+      "expected": [
+        "duktape",
+        "javascriptcore",
+        "quickjs"
+      ],
+      "expected_ids": [
+        "tech:duktape",
+        "tech:javascriptcore",
+        "tech:quickjs"
+      ],
+      "rank": 1,
+      "tokens_est": 847,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-117",
+      "returned": [
+        "tech:winget",
+        "tech:chocolatey",
+        "tech:scoop",
+        "tech:swiftpm",
+        "tech:npm"
+      ],
+      "expected": [
+        "chocolatey",
+        "winget",
+        "scoop"
+      ],
+      "expected_ids": [
+        "tech:chocolatey",
+        "tech:winget",
+        "tech:scoop"
+      ],
+      "rank": 1,
+      "tokens_est": 943,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-118",
+      "returned": [
+        "tech:asterisk",
+        "tech:freeswitch",
+        "tech:piper",
+        "tech:coolify",
+        "tech:maas"
+      ],
+      "expected": [
+        "freeswitch",
+        "asterisk"
+      ],
+      "expected_ids": [
+        "tech:freeswitch",
+        "tech:asterisk"
+      ],
+      "rank": 1,
+      "tokens_est": 787,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-119",
+      "returned": [
+        "tech:rocksdb",
+        "tech:lmdb",
+        "tech:leveldb",
+        "tech:berkeley-db",
+        "tech:valkey"
+      ],
+      "expected": [
+        "rocksdb",
+        "leveldb",
+        "lmdb"
+      ],
+      "expected_ids": [
+        "tech:rocksdb",
+        "tech:leveldb",
+        "tech:lmdb"
+      ],
+      "rank": 1,
+      "tokens_est": 1013,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-120",
+      "returned": [
+        "tech:rq",
+        "tech:sidekiq",
+        "tech:celery",
+        "tech:bullmq",
+        "tech:dramatiq"
+      ],
+      "expected": [
+        "celery",
+        "sidekiq",
+        "rq"
+      ],
+      "expected_ids": [
+        "tech:celery",
+        "tech:sidekiq",
+        "tech:rq"
+      ],
+      "rank": 1,
+      "tokens_est": 979,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-121",
+      "returned": [
+        "tech:parler-tts",
+        "tech:kokoro",
+        "tech:coqui-tts",
+        "tech:moonshine",
+        "tech:speechbrain"
+      ],
+      "expected": [
+        "kokoro",
+        "parler-tts"
+      ],
+      "expected_ids": [
+        "tech:kokoro",
+        "tech:parler-tts"
+      ],
+      "rank": 1,
+      "tokens_est": 1067,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-122",
+      "returned": [
+        "tech:diffusers",
+        "tech:stable-diffusion",
+        "tech:flux",
+        "tech:stable-audio",
+        "tech:fluxcd"
+      ],
+      "expected": [
+        "diffusers",
+        "stable-diffusion"
+      ],
+      "expected_ids": [
+        "tech:diffusers",
+        "tech:stable-diffusion"
+      ],
+      "rank": 1,
+      "tokens_est": 984,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-123",
+      "returned": [
+        "tech:livekit-agents",
+        "tech:openai-agents-sdk",
+        "tech:pipecat",
+        "tech:strands-agents",
+        "tech:crewai"
+      ],
+      "expected": [
+        "livekit-agents",
+        "pipecat"
+      ],
+      "expected_ids": [
+        "tech:livekit-agents",
+        "tech:pipecat"
+      ],
+      "rank": 1,
+      "tokens_est": 1286,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-124",
+      "returned": [
+        "tech:equinix-metal",
+        "tech:latitude",
+        "tech:ibm-cloud",
+        "tech:ovh",
+        "tech:vultr"
+      ],
+      "expected": [
+        "latitude",
+        "equinix-metal"
+      ],
+      "expected_ids": [
+        "tech:latitude",
+        "tech:equinix-metal"
+      ],
+      "rank": 1,
+      "tokens_est": 1112,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-125",
+      "returned": [
+        "tech:metasploit",
+        "tech:ffuf",
+        "tech:nmap",
+        "tech:burp",
+        "tech:socket"
+      ],
+      "expected": [
+        "metasploit",
+        "ffuf",
+        "nmap"
+      ],
+      "expected_ids": [
+        "tech:metasploit",
+        "tech:ffuf",
+        "tech:nmap"
+      ],
+      "rank": 1,
+      "tokens_est": 977,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-126",
+      "returned": [
+        "tech:trilium",
+        "tech:obsidian",
+        "tech:logseq",
+        "tech:tiddlywiki",
+        "tech:wikijs"
+      ],
+      "expected": [
+        "obsidian",
+        "logseq",
+        "trilium"
+      ],
+      "expected_ids": [
+        "tech:obsidian",
+        "tech:logseq",
+        "tech:trilium"
+      ],
+      "rank": 1,
+      "tokens_est": 1025,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-127",
+      "returned": [
+        "tech:scheme",
+        "tech:lisp",
+        "tech:j",
+        "tech:guile",
+        "tech:pascal"
+      ],
+      "expected": [
+        "scheme"
+      ],
+      "expected_ids": [
+        "tech:scheme"
+      ],
+      "rank": 1,
+      "tokens_est": 860,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-128",
+      "returned": [
+        "tech:luajit",
+        "tech:lua",
+        "tech:terra",
+        "tech:iar",
+        "tech:onnx-runtime"
+      ],
+      "expected": [
+        "luajit",
+        "lua"
+      ],
+      "expected_ids": [
+        "tech:luajit",
+        "tech:lua"
+      ],
+      "rank": 1,
+      "tokens_est": 929,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-129",
+      "returned": [
+        "tech:govuk-frontend",
+        "tech:carbon",
+        "tech:uswds",
+        "tech:fluentui",
+        "tech:ant-design"
+      ],
+      "expected": [
+        "carbon",
+        "govuk-frontend",
+        "uswds"
+      ],
+      "expected_ids": [
+        "tech:carbon",
+        "tech:govuk-frontend",
+        "tech:uswds"
+      ],
+      "rank": 1,
+      "tokens_est": 1248,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-130",
+      "returned": [
+        "tech:tide",
+        "tech:salvo",
+        "tech:warp-rs",
+        "tech:actix-web",
+        "tech:poem"
+      ],
+      "expected": [
+        "warp-rs",
+        "tide",
+        "salvo"
+      ],
+      "expected_ids": [
+        "tech:warp-rs",
+        "tech:tide",
+        "tech:salvo"
+      ],
+      "rank": 1,
+      "tokens_est": 1307,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-131",
+      "returned": [
+        "tech:zoom",
+        "tech:100ms",
+        "tech:daily",
+        "tech:webrtc",
+        "tech:picovoice"
+      ],
+      "expected": [
+        "zoom",
+        "daily",
+        "100ms"
+      ],
+      "expected_ids": [
+        "tech:zoom",
+        "tech:daily",
+        "tech:100ms"
+      ],
+      "rank": 1,
+      "tokens_est": 1034,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-132",
+      "returned": [
+        "tech:ravendb",
+        "tech:xtdb",
+        "tech:datomic",
+        "tech:singlestore",
+        "tech:arangodb"
+      ],
+      "expected": [
+        "datomic",
+        "xtdb",
+        "ravendb"
+      ],
+      "expected_ids": [
+        "tech:datomic",
+        "tech:xtdb",
+        "tech:ravendb"
+      ],
+      "rank": 1,
+      "tokens_est": 878,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-133",
+      "returned": [
+        "tech:quartz-scheduler",
+        "tech:hangfire",
+        "tech:masstransit",
+        "tech:wolverine",
+        "tech:sidekiq"
+      ],
+      "expected": [
+        "hangfire",
+        "quartz-scheduler",
+        "masstransit"
+      ],
+      "expected_ids": [
+        "tech:hangfire",
+        "tech:quartz-scheduler",
+        "tech:masstransit"
+      ],
+      "rank": 1,
+      "tokens_est": 1045,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-134",
+      "returned": [
+        "tech:coreweave",
+        "tech:runpod",
+        "tech:lambda-labs",
+        "tech:cerebras",
+        "tech:aws-lambda"
+      ],
+      "expected": [
+        "lambda-labs",
+        "coreweave",
+        "runpod"
+      ],
+      "expected_ids": [
+        "tech:lambda-labs",
+        "tech:coreweave",
+        "tech:runpod"
+      ],
+      "rank": 1,
+      "tokens_est": 984,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-135",
+      "returned": [
+        "tech:nltk",
+        "tech:spacy",
+        "tech:stagehand",
+        "tech:text-generation-inference",
+        "tech:browser-use"
+      ],
+      "expected": [
+        "spacy",
+        "nltk"
+      ],
+      "expected_ids": [
+        "tech:spacy",
+        "tech:nltk"
+      ],
+      "rank": 1,
+      "tokens_est": 907,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-136",
+      "returned": [
+        "tech:grounding-dino",
+        "tech:clip",
+        "tech:mmdetection",
+        "tech:supervision",
+        "tech:opencv"
+      ],
+      "expected": [
+        "grounding-dino",
+        "clip"
+      ],
+      "expected_ids": [
+        "tech:grounding-dino",
+        "tech:clip"
+      ],
+      "rank": 1,
+      "tokens_est": 948,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-137",
+      "returned": [
+        "tech:knockout",
+        "tech:angularjs",
+        "tech:backbone",
+        "tech:marionette",
+        "tech:moment"
+      ],
+      "expected": [
+        "angularjs",
+        "backbone",
+        "knockout"
+      ],
+      "expected_ids": [
+        "tech:angularjs",
+        "tech:backbone",
+        "tech:knockout"
+      ],
+      "rank": 1,
+      "tokens_est": 771,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-138",
+      "returned": [
+        "tech:scrapingbee",
+        "tech:apify",
+        "tech:hyperbrowser",
+        "tech:browserless",
+        "tech:bright-data"
+      ],
+      "expected": [
+        "browserless",
+        "apify",
+        "scrapingbee"
+      ],
+      "expected_ids": [
+        "tech:browserless",
+        "tech:apify",
+        "tech:scrapingbee"
+      ],
+      "rank": 1,
+      "tokens_est": 1185,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-139",
+      "returned": [
+        "tech:gdscript",
+        "tech:lua",
+        "tech:groovy",
+        "tech:tcl",
+        "tech:php"
+      ],
+      "expected": [
+        "gdscript"
+      ],
+      "expected_ids": [
+        "tech:gdscript"
+      ],
+      "rank": 1,
+      "tokens_est": 857,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-140",
+      "returned": [
+        "tech:cobol",
+        "tech:c3",
+        "tech:chapel",
+        "tech:odin",
+        "tech:carbon-lang"
+      ],
+      "expected": [
+        "cobol"
+      ],
+      "expected_ids": [
+        "tech:cobol"
+      ],
+      "rank": 1,
+      "tokens_est": 1012,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-141",
+      "returned": [
+        "tech:ark-ui",
+        "tech:heroui",
+        "tech:vaadin",
+        "tech:skeleton",
+        "tech:base-ui"
+      ],
+      "expected": [
+        "skeleton",
+        "heroui",
+        "ark-ui",
+        "base-ui"
+      ],
+      "expected_ids": [
+        "tech:skeleton",
+        "tech:heroui",
+        "tech:ark-ui",
+        "tech:base-ui"
+      ],
+      "rank": 1,
+      "tokens_est": 1191,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-142",
+      "returned": [
+        "tech:falcon",
+        "tech:loco",
+        "tech:actix-web",
+        "tech:moleculer",
+        "tech:axum"
+      ],
+      "expected": [
+        "falcon",
+        "moleculer",
+        "loco"
+      ],
+      "expected_ids": [
+        "tech:falcon",
+        "tech:moleculer",
+        "tech:loco"
+      ],
+      "rank": 1,
+      "tokens_est": 1091,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-143",
+      "returned": [
+        "tech:sap-hana",
+        "tech:oracle",
+        "tech:db2",
+        "tech:teradata",
+        "tech:mssql"
+      ],
+      "expected": [
+        "oracle",
+        "db2",
+        "mssql",
+        "sap-hana"
+      ],
+      "expected_ids": [
+        "tech:oracle",
+        "tech:db2",
+        "tech:mssql",
+        "tech:sap-hana"
+      ],
+      "rank": 1,
+      "tokens_est": 1049,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-144",
+      "returned": [
+        "tech:hibernate",
+        "tech:mybatis",
+        "tech:jdbi",
+        "tech:typeorm",
+        "tech:slick"
+      ],
+      "expected": [
+        "mybatis",
+        "jdbi",
+        "hibernate"
+      ],
+      "expected_ids": [
+        "tech:mybatis",
+        "tech:jdbi",
+        "tech:hibernate"
+      ],
+      "rank": 1,
+      "tokens_est": 991,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-145",
+      "returned": [
+        "tech:xgboost",
+        "tech:catboost",
+        "tech:lightgbm",
+        "tech:scikit-learn",
+        "tech:interpret"
+      ],
+      "expected": [
+        "xgboost",
+        "lightgbm",
+        "catboost"
+      ],
+      "expected_ids": [
+        "tech:xgboost",
+        "tech:lightgbm",
+        "tech:catboost"
+      ],
+      "rank": 1,
+      "tokens_est": 927,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-146",
+      "returned": [
+        "tech:coqui-tts",
+        "tech:kokoro",
+        "tech:bark",
+        "tech:parler-tts",
+        "tech:moonshine"
+      ],
+      "expected": [
+        "coqui-tts",
+        "bark",
+        "kokoro"
+      ],
+      "expected_ids": [
+        "tech:coqui-tts",
+        "tech:bark",
+        "tech:kokoro"
+      ],
+      "rank": 1,
+      "tokens_est": 1134,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-147",
+      "returned": [
+        "mcp:databricks-mcp",
+        "mcp:snowflake-mcp",
+        "mcp:gcp-mcp",
+        "mcp:oracle-mcp",
+        "mcp:cloudflare"
+      ],
+      "expected": [
+        "oracle-mcp",
+        "snowflake-mcp",
+        "databricks-mcp"
+      ],
+      "expected_ids": [
+        "mcp:oracle-mcp",
+        "mcp:snowflake-mcp",
+        "mcp:databricks-mcp"
+      ],
+      "rank": 1,
+      "tokens_est": 1061,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-148",
+      "returned": [
+        "tech:lens",
+        "tech:k9s",
+        "tech:rancher-desktop",
+        "tech:windows-terminal",
+        "tech:thunder-client"
+      ],
+      "expected": [
+        "lens",
+        "k9s"
+      ],
+      "expected_ids": [
+        "tech:lens",
+        "tech:k9s"
+      ],
+      "rank": 1,
+      "tokens_est": 991,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-149",
+      "returned": [
+        "tech:binary-ninja",
+        "tech:ida-pro",
+        "tech:ghidra",
+        "tech:radare2",
+        "tech:oauth2-proxy"
+      ],
+      "expected": [
+        "ghidra",
+        "radare2",
+        "ida-pro",
+        "binary-ninja"
+      ],
+      "expected_ids": [
+        "tech:ghidra",
+        "tech:radare2",
+        "tech:ida-pro",
+        "tech:binary-ninja"
+      ],
+      "rank": 1,
+      "tokens_est": 1119,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-150",
+      "returned": [
+        "tech:psalm",
+        "tech:staticcheck",
+        "tech:phpstan",
+        "tech:swiftlint",
+        "tech:codeql"
+      ],
+      "expected": [
+        "swiftlint",
+        "phpstan",
+        "psalm"
+      ],
+      "expected_ids": [
+        "tech:swiftlint",
+        "tech:phpstan",
+        "tech:psalm"
+      ],
+      "rank": 1,
+      "tokens_est": 1018,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-151",
+      "returned": [
+        "tech:assembly",
+        "tech:rust",
+        "tech:c3",
+        "tech:chapel",
+        "tech:zig"
+      ],
+      "expected": [
+        "assembly"
+      ],
+      "expected_ids": [
+        "tech:assembly"
+      ],
+      "rank": 1,
+      "tokens_est": 1032,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-152",
+      "returned": [
+        "tech:tcl",
+        "tech:awk",
+        "tech:perl",
+        "tech:ruby",
+        "tech:rexx"
+      ],
+      "expected": [
+        "awk",
+        "tcl"
+      ],
+      "expected_ids": [
+        "tech:awk",
+        "tech:tcl"
+      ],
+      "rank": 1,
+      "tokens_est": 854,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-153",
+      "returned": [
+        "tech:pyramid",
+        "tech:bottle",
+        "tech:cherrypy",
+        "tech:tornado",
+        "tech:web2py"
+      ],
+      "expected": [
+        "bottle",
+        "cherrypy",
+        "tornado",
+        "pyramid"
+      ],
+      "expected_ids": [
+        "tech:bottle",
+        "tech:cherrypy",
+        "tech:tornado",
+        "tech:pyramid"
+      ],
+      "rank": 1,
+      "tokens_est": 1159,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-154",
+      "returned": [
+        "tech:beego",
+        "tech:macaron",
+        "tech:revel",
+        "tech:martini",
+        "tech:echo"
+      ],
+      "expected": [
+        "revel",
+        "beego",
+        "macaron",
+        "martini"
+      ],
+      "expected_ids": [
+        "tech:revel",
+        "tech:beego",
+        "tech:macaron",
+        "tech:martini"
+      ],
+      "rank": 1,
+      "tokens_est": 1229,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-155",
+      "returned": [
+        "tech:saleor",
+        "tech:medusa",
+        "tech:shopify",
+        "tech:woocommerce",
+        "resource:nextjs-commerce"
+      ],
+      "expected": [
+        "medusa",
+        "saleor",
+        "shopify",
+        "woocommerce"
+      ],
+      "expected_ids": [
+        "tech:medusa",
+        "tech:saleor",
+        "tech:shopify",
+        "tech:woocommerce"
+      ],
+      "rank": 1,
+      "tokens_est": 1092,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-156",
+      "returned": [
+        "tech:parquet",
+        "tech:orc",
+        "tech:iceberg",
+        "tech:delta-lake",
+        "tech:ducklake"
+      ],
+      "expected": [
+        "parquet",
+        "orc"
+      ],
+      "expected_ids": [
+        "tech:parquet",
+        "tech:orc"
+      ],
+      "rank": 1,
+      "tokens_est": 1062,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-157",
+      "returned": [
+        "tech:autogluon",
+        "tech:flaml",
+        "tech:neuralprophet",
+        "tech:prophet",
+        "tech:darts"
+      ],
+      "expected": [
+        "autogluon",
+        "flaml",
+        "prophet"
+      ],
+      "expected_ids": [
+        "tech:autogluon",
+        "tech:flaml",
+        "tech:prophet"
+      ],
+      "rank": 1,
+      "tokens_est": 853,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-158",
+      "returned": [
+        "tech:sherpa-onnx",
+        "tech:speechbrain",
+        "tech:whisper-cpp",
+        "tech:faster-whisper",
+        "tech:whisper"
+      ],
+      "expected": [
+        "whisper-cpp",
+        "sherpa-onnx"
+      ],
+      "expected_ids": [
+        "tech:whisper-cpp",
+        "tech:sherpa-onnx"
+      ],
+      "rank": 1,
+      "tokens_est": 1014,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-159",
+      "returned": [
+        "tech:heygen",
+        "tech:synthesia",
+        "tech:luma",
+        "tech:runway",
+        "tech:hedra"
+      ],
+      "expected": [
+        "runway",
+        "luma",
+        "heygen",
+        "synthesia"
+      ],
+      "expected_ids": [
+        "tech:runway",
+        "tech:luma",
+        "tech:heygen",
+        "tech:synthesia"
+      ],
+      "rank": 1,
+      "tokens_est": 997,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-160",
+      "returned": [
+        "tech:orca-security",
+        "tech:prisma-cloud",
+        "tech:aqua-security",
+        "tech:wiz",
+        "tech:gcp"
+      ],
+      "expected": [
+        "wiz",
+        "orca-security",
+        "aqua-security",
+        "prisma-cloud"
+      ],
+      "expected_ids": [
+        "tech:wiz",
+        "tech:orca-security",
+        "tech:aqua-security",
+        "tech:prisma-cloud"
+      ],
+      "rank": 1,
+      "tokens_est": 1218,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-161",
+      "returned": [
+        "skill:agent-skills-for-context-engineering",
+        "tech:mem0",
+        "tech:zep",
+        "tech:hermes-agent",
+        "mcp:memory"
+      ],
+      "expected": [
+        "mem0",
+        "zep"
+      ],
+      "expected_ids": [
+        "tech:mem0",
+        "tech:zep"
+      ],
+      "rank": 2,
+      "tokens_est": 1602,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-162",
+      "returned": [
+        "tech:serverless-framework",
+        "tech:aws-sam",
+        "tech:chalice",
+        "tech:sst",
+        "tech:aws-cdk"
+      ],
+      "expected": [
+        "serverless-framework",
+        "chalice",
+        "aws-sam"
+      ],
+      "expected_ids": [
+        "tech:serverless-framework",
+        "tech:chalice",
+        "tech:aws-sam"
+      ],
+      "rank": 1,
+      "tokens_est": 1112,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-163",
+      "returned": [
+        "tech:truffleruby",
+        "tech:artichoke",
+        "tech:jruby",
+        "tech:mruby",
+        "tech:rubygems"
+      ],
+      "expected": [
+        "truffleruby",
+        "artichoke"
+      ],
+      "expected_ids": [
+        "tech:truffleruby",
+        "tech:artichoke"
+      ],
+      "rank": 1,
+      "tokens_est": 769,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-164",
+      "returned": [
+        "tech:vapor",
+        "tech:kitura",
+        "tech:hummingbird",
+        "tech:swiftui",
+        "tech:actix-web"
+      ],
+      "expected": [
+        "vapor",
+        "hummingbird",
+        "kitura"
+      ],
+      "expected_ids": [
+        "tech:vapor",
+        "tech:hummingbird",
+        "tech:kitura"
+      ],
+      "rank": 1,
+      "tokens_est": 1093,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-165",
+      "returned": [
+        "tech:mailgun",
+        "tech:sendgrid",
+        "tech:postmark",
+        "tech:resend",
+        "tech:deepseek-api"
+      ],
+      "expected": [
+        "sendgrid",
+        "mailgun",
+        "postmark"
+      ],
+      "expected_ids": [
+        "tech:sendgrid",
+        "tech:mailgun",
+        "tech:postmark"
+      ],
+      "rank": 1,
+      "tokens_est": 1204,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-166",
+      "returned": [
+        "tech:paypal",
+        "tech:braintree",
+        "tech:adyen",
+        "tech:stripe-node",
+        "tech:vercel-ai-sdk"
+      ],
+      "expected": [
+        "paypal",
+        "braintree",
+        "adyen"
+      ],
+      "expected_ids": [
+        "tech:paypal",
+        "tech:braintree",
+        "tech:adyen"
+      ],
+      "rank": 1,
+      "tokens_est": 1078,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-167",
+      "returned": [
+        "tech:highcharts",
+        "tech:echarts",
+        "tech:chart-js",
+        "tech:threejs",
+        "tech:rxjs"
+      ],
+      "expected": [
+        "echarts",
+        "chart-js",
+        "highcharts"
+      ],
+      "expected_ids": [
+        "tech:echarts",
+        "tech:chart-js",
+        "tech:highcharts"
+      ],
+      "rank": 1,
+      "tokens_est": 1082,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-168",
+      "returned": [
+        "tech:tiptap",
+        "tech:lexical",
+        "tech:quill",
+        "tech:headless-ui",
+        "tech:robotframework"
+      ],
+      "expected": [
+        "tiptap",
+        "quill",
+        "lexical"
+      ],
+      "expected_ids": [
+        "tech:tiptap",
+        "tech:quill",
+        "tech:lexical"
+      ],
+      "rank": 1,
+      "tokens_est": 1042,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-169",
+      "returned": [
+        "tech:pinot",
+        "tech:druid",
+        "tech:starrocks",
+        "tech:doris",
+        "tech:dgraph"
+      ],
+      "expected": [
+        "pinot",
+        "druid"
+      ],
+      "expected_ids": [
+        "tech:pinot",
+        "tech:druid"
+      ],
+      "rank": 1,
+      "tokens_est": 1068,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-170",
+      "returned": [
+        "tech:isabelle",
+        "tech:coq",
+        "tech:lean",
+        "tech:dafny",
+        "tech:tlaplus"
+      ],
+      "expected": [
+        "coq",
+        "isabelle",
+        "tlaplus",
+        "dafny"
+      ],
+      "expected_ids": [
+        "tech:coq",
+        "tech:isabelle",
+        "tech:tlaplus",
+        "tech:dafny"
+      ],
+      "rank": 1,
+      "tokens_est": 899,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-171",
+      "returned": [
+        "tech:mojo",
+        "tech:chapel",
+        "tech:python",
+        "tech:nim",
+        "tech:terra"
+      ],
+      "expected": [
+        "chapel",
+        "mojo"
+      ],
+      "expected_ids": [
+        "tech:chapel",
+        "tech:mojo"
+      ],
+      "rank": 1,
+      "tokens_est": 896,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-172",
+      "returned": [
+        "tech:smol",
+        "tech:async-std",
+        "tech:glommio",
+        "tech:tokio",
+        "tech:dotnet-runtime"
+      ],
+      "expected": [
+        "tokio",
+        "smol",
+        "async-std",
+        "glommio"
+      ],
+      "expected_ids": [
+        "tech:tokio",
+        "tech:smol",
+        "tech:async-std",
+        "tech:glommio"
+      ],
+      "rank": 1,
+      "tokens_est": 1087,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-173",
+      "returned": [
+        "tech:cakephp",
+        "tech:yii",
+        "tech:codeigniter",
+        "tech:laminas",
+        "tech:slim"
+      ],
+      "expected": [
+        "codeigniter",
+        "cakephp",
+        "laminas",
+        "yii"
+      ],
+      "expected_ids": [
+        "tech:codeigniter",
+        "tech:cakephp",
+        "tech:laminas",
+        "tech:yii"
+      ],
+      "rank": 1,
+      "tokens_est": 1069,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-174",
+      "returned": [
+        "tech:javalin",
+        "tech:helidon",
+        "tech:vertx",
+        "tech:sparkjava",
+        "tech:play-framework"
+      ],
+      "expected": [
+        "vertx",
+        "helidon",
+        "javalin"
+      ],
+      "expected_ids": [
+        "tech:vertx",
+        "tech:helidon",
+        "tech:javalin"
+      ],
+      "rank": 1,
+      "tokens_est": 1030,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-175",
+      "returned": [
+        "tech:lodash",
+        "tech:date-fns",
+        "tech:ramda",
+        "tech:govuk-frontend",
+        "tech:dayjs"
+      ],
+      "expected": [
+        "lodash",
+        "ramda",
+        "date-fns",
+        "dayjs"
+      ],
+      "expected_ids": [
+        "tech:lodash",
+        "tech:ramda",
+        "tech:date-fns",
+        "tech:dayjs"
+      ],
+      "rank": 1,
+      "tokens_est": 931,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-176",
+      "returned": [
+        "tech:httpx",
+        "tech:undici",
+        "tech:requests",
+        "tech:axios",
+        "tech:aiohttp"
+      ],
+      "expected": [
+        "axios",
+        "undici",
+        "requests",
+        "httpx"
+      ],
+      "expected_ids": [
+        "tech:axios",
+        "tech:undici",
+        "tech:requests",
+        "tech:httpx"
+      ],
+      "rank": 1,
+      "tokens_est": 1113,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-177",
+      "returned": [
+        "tech:go-fuzz",
+        "tech:jazzer",
+        "tech:oss-fuzz",
+        "tech:libfuzzer",
+        "tech:aflplusplus"
+      ],
+      "expected": [
+        "libfuzzer",
+        "aflplusplus",
+        "oss-fuzz",
+        "jazzer"
+      ],
+      "expected_ids": [
+        "tech:libfuzzer",
+        "tech:aflplusplus",
+        "tech:oss-fuzz",
+        "tech:jazzer"
+      ],
+      "rank": 2,
+      "tokens_est": 1655,
+      "unknowns_exposed": true,
+      "judgment": null
+    },
+    {
+      "id": "q-178",
+      "returned": [
+        "tech:maas",
+        "tech:ipxe",
+        "tech:foreman",
+        "tech:talos",
+        "tech:openbmc"
+      ],
+      "expected": [
+        "maas",
+        "foreman",
+        "ipxe",
+        "talos"
+      ],
+      "expected_ids": [
+        "tech:maas",
+        "tech:foreman",
+        "tech:ipxe",
+        "tech:talos"
+      ],
+      "rank": 1,
+      "tokens_est": 989,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-179",
+      "returned": [
+        "tech:sanic",
+        "tech:dropwizard",
+        "tech:starlette",
+        "tech:javalin",
+        "tech:sparkjava"
+      ],
+      "expected": [
+        "dropwizard",
+        "starlette",
+        "sanic"
+      ],
+      "expected_ids": [
+        "tech:dropwizard",
+        "tech:starlette",
+        "tech:sanic"
+      ],
+      "rank": 1,
+      "tokens_est": 1069,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-180",
+      "returned": [
+        "tech:aws-lambda",
+        "tech:aws",
+        "tech:s3-vectors",
+        "tech:amazon-s3",
+        "tech:amazon-ec2"
+      ],
+      "expected": [
+        "amazon-s3",
+        "amazon-ec2",
+        "aws-lambda"
+      ],
+      "expected_ids": [
+        "tech:amazon-s3",
+        "tech:amazon-ec2",
+        "tech:aws-lambda"
+      ],
+      "rank": 1,
+      "tokens_est": 990,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-181",
+      "returned": [
+        "resource:coco",
+        "resource:open-images",
+        "resource:imagenet",
+        "resource:wmt",
+        "resource:techempower-benchmarks"
+      ],
+      "expected": [
+        "open-images",
+        "coco",
+        "wmt",
+        "imagenet"
+      ],
+      "expected_ids": [
+        "resource:open-images",
+        "resource:coco",
+        "resource:wmt",
+        "resource:imagenet"
+      ],
+      "rank": 1,
+      "tokens_est": 1115,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-182",
+      "returned": [
+        "tech:yup",
+        "tech:ajv",
+        "tech:joi",
+        "tech:winston",
+        "tech:pino"
+      ],
+      "expected": [
+        "yup",
+        "joi",
+        "ajv",
+        "winston",
+        "pino"
+      ],
+      "expected_ids": [
+        "tech:yup",
+        "tech:joi",
+        "tech:ajv",
+        "tech:winston",
+        "tech:pino"
+      ],
+      "rank": 1,
+      "tokens_est": 1010,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-183",
+      "returned": [
+        "tech:anyhow",
+        "tech:tracing",
+        "tech:serde",
+        "tech:statsmodels",
+        "tech:cleanlab"
+      ],
+      "expected": [
+        "serde",
+        "anyhow",
+        "tracing"
+      ],
+      "expected_ids": [
+        "tech:serde",
+        "tech:anyhow",
+        "tech:tracing"
+      ],
+      "rank": 1,
+      "tokens_est": 872,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-184",
+      "returned": [
+        "tech:zap-go",
+        "tech:logrus",
+        "tech:viper",
+        "tech:go-testing",
+        "tech:guava"
+      ],
+      "expected": [
+        "zap-go",
+        "logrus",
+        "viper"
+      ],
+      "expected_ids": [
+        "tech:zap-go",
+        "tech:logrus",
+        "tech:viper"
+      ],
+      "rank": 1,
+      "tokens_est": 1001,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-185",
+      "returned": [
+        "tech:docker-compose",
+        "tech:docker",
+        "tech:containerd",
+        "tech:kubectl",
+        "tech:k3d"
+      ],
+      "expected": [
+        "docker-compose",
+        "kubectl"
+      ],
+      "expected_ids": [
+        "tech:docker-compose",
+        "tech:kubectl"
+      ],
+      "rank": 1,
+      "tokens_est": 1224,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-186",
+      "returned": [
+        "tech:rsync",
+        "tech:curl",
+        "tech:wget",
+        "tech:grpcurl",
+        "tech:openssh"
+      ],
+      "expected": [
+        "curl",
+        "wget",
+        "rsync",
+        "openssh"
+      ],
+      "expected_ids": [
+        "tech:curl",
+        "tech:wget",
+        "tech:rsync",
+        "tech:openssh"
+      ],
+      "rank": 1,
+      "tokens_est": 988,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-187",
+      "returned": [
+        "tech:ffmpeg",
+        "tech:imagemagick",
+        "tech:processing",
+        "tech:chrome-devtools",
+        "tech:gperftools"
+      ],
+      "expected": [
+        "ffmpeg",
+        "imagemagick"
+      ],
+      "expected_ids": [
+        "tech:ffmpeg",
+        "tech:imagemagick"
+      ],
+      "rank": 1,
+      "tokens_est": 891,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-188",
+      "returned": [
+        "tech:jetty",
+        "tech:tomcat",
+        "tech:apache-http",
+        "tech:undertow",
+        "tech:whatweb"
+      ],
+      "expected": [
+        "apache-http",
+        "tomcat",
+        "jetty"
+      ],
+      "expected_ids": [
+        "tech:apache-http",
+        "tech:tomcat",
+        "tech:jetty"
+      ],
+      "rank": 1,
+      "tokens_est": 1084,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-189",
+      "returned": [
+        "tech:openssl",
+        "tech:dojo",
+        "tech:redux-toolkit",
+        "tech:oslo",
+        "tech:mongoose-c"
+      ],
+      "expected": [
+        "openssl"
+      ],
+      "expected_ids": [
+        "tech:openssl"
+      ],
+      "rank": 1,
+      "tokens_est": 865,
+      "unknowns_exposed": false,
+      "judgment": null
+    },
+    {
+      "id": "q-190",
+      "returned": [
+        "tech:civetweb",
+        "tech:mongoose-c",
+        "tech:lighttpd",
+        "tech:bandit-server",
+        "tech:ws"
+      ],
+      "expected": [
+        "mongoose-c",
+        "civetweb",
+        "lighttpd"
+      ],
+      "expected_ids": [
+        "tech:mongoose-c",
+        "tech:civetweb",
+        "tech:lighttpd"
+      ],
+      "rank": 1,
+      "tokens_est": 1131,
+      "unknowns_exposed": false,
+      "judgment": null
+    }
+  ]
+}

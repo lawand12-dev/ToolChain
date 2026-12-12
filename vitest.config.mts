@@ -9,6 +9,7 @@ export default defineConfig({
       "apps/*/src/**/*.test.ts",
       "apps/*/src/**/*.test.tsx",
       "scripts/**/*.test.mjs",
+      "scripts/**/*.test.ts",
     ],
     coverage: {
       provider: "v8",

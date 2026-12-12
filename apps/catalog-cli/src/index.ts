@@ -10,6 +10,7 @@ import type {
   LicensePolicy,
   ManifestInput,
   ModelTaskClass,
+  RepoPolicy,
 } from "@toolchain/catalog-core";
 import {
   analyzeChangeImpact,
@@ -24,6 +25,7 @@ import {
   fitModelsForTask,
   formatAuditMarkdown,
   formatBlueprintMarkdown,
+  parseRepoPolicy,
   prepareProjectBlueprint,
   resolveEntity,
   traverseCompatibilityGraph,
@@ -90,6 +92,24 @@ function json(value: unknown): string {
 
 function out(text: string): void {
   process.stdout.write(`${text}\n`);
+}
+
+/**
+ * Load a `.toolchain/policy.json` repo policy file (JSON only in v1).
+ * Returns null after writing to stderr when the file is missing or invalid;
+ * the caller aborts with exit code 1, mirroring `--lock` handling.
+ */
+function loadRepoPolicyFile(path: string): RepoPolicy | null {
+  if (!existsSync(path)) {
+    process.stderr.write(`Policy file not found: ${path}\n`);
+    return null;
+  }
+  const { policy, errors } = parseRepoPolicy(readFileSync(path, "utf8"));
+  if (errors.length > 0) {
+    for (const error of errors) process.stderr.write(`Policy error (${path}): ${error}\n`);
+    return null;
+  }
+  return policy;
 }
 
 const CLI_VERSION: string = pkg.version;
@@ -429,7 +449,12 @@ program
   )
   .argument("[target]", "Directory or manifest file to audit", ".")
   .option("--format <fmt>", "Output format: md | json | cyclonedx", "md")
-  .action((target: string, opts: { format: string }) => {
+  .option("--lock <path>", "Path to toolchain.lock.json; report StackLock drift findings")
+  .option(
+    "--policy <path>",
+    "Path to .toolchain/policy.json repo policy (JSON); license alerts follow policy.license_policy",
+  )
+  .action((target: string, opts: { format: string; lock?: string; policy?: string }) => {
     if (!existsSync(target)) {
       process.stderr.write(`Target not found: ${target}\n`);
       process.exitCode = 1;
@@ -454,8 +479,29 @@ program
       process.exitCode = 1;
       return;
     }
+    let lockJson: string | undefined;
+    if (opts.lock) {
+      if (!existsSync(opts.lock)) {
+        process.stderr.write(`Lock file not found: ${opts.lock}\n`);
+        process.exitCode = 1;
+        return;
+      }
+      lockJson = readFileSync(opts.lock, "utf8");
+    }
+    let repoPolicy: RepoPolicy | undefined;
+    if (opts.policy) {
+      const loaded = loadRepoPolicyFile(opts.policy);
+      if (loaded === null) {
+        process.exitCode = 1;
+        return;
+      }
+      repoPolicy = loaded;
+    }
     const c = db();
-    const report = auditProjectManifests(allRecords(c), storeListPlaybooks(c), inputs);
+    const report = auditProjectManifests(allRecords(c), storeListPlaybooks(c), inputs, {
+      ...(lockJson !== undefined ? { lockJson } : {}),
+      ...(repoPolicy !== undefined ? { policy: repoPolicy } : {}),
+    });
     c.db.close();
     if (opts.format === "cyclonedx") {
       out(json(report.cyclonedx_bom));
@@ -470,14 +516,30 @@ program
   .command("check")
   .description("Firewall-check proposed dependencies (name[@version]) against the verified catalog")
   .argument("<proposals...>", "Package names, ids, or name@version proposals")
-  .option("--policy <policy>", "License policy: permissive-only | no-copyleft | any", "no-copyleft")
+  .option(
+    "--policy <policy>",
+    "License policy: permissive-only | no-copyleft | any (explicit wins over --policy-file)",
+  )
+  .option(
+    "--policy-file <path>",
+    "Path to .toolchain/policy.json repo policy (JSON); --policy here is the license enum, so the file flag is --policy-file",
+  )
   .option("--format <fmt>", "Output format: human | json", "human")
-  .action((proposals: string[], opts: { policy: string; format: string }) => {
+  .action((proposals: string[], opts: { policy?: string; policyFile?: string; format: string }) => {
     const policies: LicensePolicy[] = ["permissive-only", "no-copyleft", "any"];
-    if (!policies.includes(opts.policy as LicensePolicy)) {
+    if (opts.policy && !policies.includes(opts.policy as LicensePolicy)) {
       process.stderr.write(`Invalid --policy: ${opts.policy}\n`);
       process.exitCode = 1;
       return;
+    }
+    let repoPolicy: RepoPolicy | undefined;
+    if (opts.policyFile) {
+      const loaded = loadRepoPolicyFile(opts.policyFile);
+      if (loaded === null) {
+        process.exitCode = 1;
+        return;
+      }
+      repoPolicy = loaded;
     }
     const parsed = proposals.map((raw) => {
       const at = raw.lastIndexOf("@");
@@ -487,7 +549,8 @@ program
     });
     const c = db();
     const checks = evaluateDependencyProposals(allRecords(c), parsed, {
-      licensePolicy: opts.policy as LicensePolicy,
+      ...(opts.policy ? { licensePolicy: opts.policy as LicensePolicy } : {}),
+      ...(repoPolicy !== undefined ? { policy: repoPolicy } : {}),
     });
     const receipt = buildPreflightReceipt(checks);
     c.db.close();

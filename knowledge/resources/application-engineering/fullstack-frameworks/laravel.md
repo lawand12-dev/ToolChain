@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "fullstack-frameworks"
 tags: ["open-source", "fullstack", "http-framework", "orm", "routing", "ssr"]
 maintainer: {name: "Laravel Contributors", type: "community", url: "https://laravel.com"}
-external_ids: {github_repo: "laravel/framework"}
+external_ids: {github_repo: "laravel/framework", context7_id: "/laravel/framework"}
 links:
   official_site: "https://laravel.com"
   documentation: "https://laravel.com/docs"

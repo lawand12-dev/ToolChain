@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "python", "http-framework", "api-first", "routing"]
 maintainer: {name: "Pallets", type: "community", url: "https://palletsprojects.com"}
-external_ids: {pypi_package: "Flask", purl: "pkg:pypi/flask", github_repo: "pallets/flask"}
+external_ids: {pypi_package: "Flask", purl: "pkg:pypi/flask", github_repo: "pallets/flask", context7_id: "/pallets/flask"}
 links:
   official_site: "https://flask.palletsprojects.com"
   documentation: "https://flask.palletsprojects.com/en/stable/"

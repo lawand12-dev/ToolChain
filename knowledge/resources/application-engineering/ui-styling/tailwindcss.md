@@ -24,6 +24,7 @@ external_ids:
   purl: "pkg:npm/tailwindcss"
   github_repo: "tailwindlabs/tailwindcss"
   wikidata_qid: "Q102348288"
+  context7_id: "/tailwindlabs/tailwindcss.com"
 links:
   official_site: "https://tailwindcss.com"
   documentation: "https://tailwindcss.com/docs"

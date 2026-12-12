@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "desktop-frameworks"
 tags: ["open-source", "cross-platform", "desktop", "mobile", "webassembly"]
 maintainer: {name: "Godot contributors", type: "community", url: "https://godotengine.org"}
-external_ids: {github_repo: "godotengine/godot"}
+external_ids: {github_repo: "godotengine/godot", context7_id: "/godotengine/godot"}
 links: {official_site: "https://godotengine.org", documentation: "https://docs.godotengine.org/en/stable/getting_started/introduction_to_godot.html", repository: "https://github.com/godotengine/godot", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

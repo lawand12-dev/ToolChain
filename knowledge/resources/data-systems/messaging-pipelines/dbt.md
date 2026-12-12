@@ -14,6 +14,7 @@ maintainer:
   url: "https://www.getdbt.com"
 external_ids:
   github_repo: dbt-labs/dbt-core
+  context7_id: /dbt-labs/dbt
 links:
   official_site: "https://www.getdbt.com"
   documentation: "https://docs.getdbt.com"

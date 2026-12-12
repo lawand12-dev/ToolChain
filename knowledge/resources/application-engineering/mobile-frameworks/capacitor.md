@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "mobile-frameworks"
 tags: ["open-source", "mobile", "typescript", "javascript", "cross-platform"]
 maintainer: {name: "Ionic", type: "company", url: "https://ionic.io"}
-external_ids: {npm_package: "@capacitor/core", purl: "pkg:npm/%40capacitor/core", github_repo: "ionic-team/capacitor"}
+external_ids: {npm_package: "@capacitor/core", purl: "pkg:npm/%40capacitor/core", github_repo: "ionic-team/capacitor", context7_id: "/ionic-team/capacitor"}
 links:
   official_site: "https://capacitorjs.com"
   documentation: "https://capacitorjs.com/docs/getting-started"

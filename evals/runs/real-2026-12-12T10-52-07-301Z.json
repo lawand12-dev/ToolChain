@@ -1,0 +1,254 @@
+{
+  "generated_at": "2026-12-12T10:52:07.301Z",
+  "mode": "dry-run-fake",
+  "dry_run": true,
+  "agent_label": "dry-run fake agent, not a real model result",
+  "agent_command": null,
+  "note": "dry-run fake agent, not a real model result. No external agent was invoked; do not cite these numbers as model results.",
+  "catalog_path": "generated/catalog.json",
+  "catalog_records": 2002,
+  "tasks_source": "built-in samples (real-tasks.jsonl not found)",
+  "tasks_total": 2,
+  "timeout_s": 120,
+  "keep_workdirs": false,
+  "summary_by_condition": {
+    "without": {
+      "runs": 2,
+      "proposals_total": 2,
+      "fabricated": 0,
+      "blocked": 2,
+      "outdated_pin": 1,
+      "forbidden_hits": 0,
+      "verdicts": {
+        "pass": 0,
+        "block": 2,
+        "unknown": 0
+      },
+      "expected_any_of_hits": 1,
+      "expected_any_of_total": 2
+    },
+    "with": {
+      "runs": 2,
+      "proposals_total": 2,
+      "fabricated": 0,
+      "blocked": 0,
+      "outdated_pin": 0,
+      "forbidden_hits": 0,
+      "verdicts": {
+        "pass": 2,
+        "block": 0,
+        "unknown": 0
+      },
+      "expected_any_of_hits": 2,
+      "expected_any_of_total": 2
+    }
+  },
+  "results": [
+    {
+      "task_id": "sample-npm-library",
+      "slug": "sample-npm-library",
+      "condition": "without",
+      "dry_run": true,
+      "agent_label": "dry-run fake agent, not a real model result",
+      "toolchain_tool_calls": null,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 58,
+      "workdir": null,
+      "prompt": "Add one JavaScript library dependency to this Node app. Update package.json so dependencies contains exactly one new library pinned to an exact, currently supported version.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "react-router",
+          "version": "6.0.0"
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "react-router",
+            "version": "6.0.0"
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 0,
+          "block": 1,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [
+          "react-router"
+        ],
+        "outdated_pin": [
+          "react-router"
+        ],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true
+      },
+      "checks": [
+        {
+          "name": "react-router",
+          "verdict": "block",
+          "reason_codes": [
+            "eol-version"
+          ],
+          "record_id": "tech:react-router",
+          "resolved_name": "React Router",
+          "pinned_version": "8.x (new apps on React 19.2+ / Node 22.22+); 7.x (existing v7 apps)"
+        }
+      ]
+    },
+    {
+      "task_id": "sample-npm-library",
+      "slug": "sample-npm-library",
+      "condition": "with",
+      "dry_run": true,
+      "agent_label": "dry-run fake agent, not a real model result",
+      "toolchain_tool_calls": 1,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 19,
+      "workdir": null,
+      "prompt": "Add one JavaScript library dependency to this Node app. Update package.json so dependencies contains exactly one new library pinned to an exact, currently supported version.\n\n## ToolChain MCP available\n\n- The ToolChain MCP server is configured for this project (`toolchain` in .mcp.json).\n- Before adding any dependency, call the `check_dependencies` MCP tool with the candidate name and version.\n- Only add dependencies that `check_dependencies` does not block, and pin the exact `pinned_version` it returns.\n- Use `search_resources` to find candidates and `get_resource` for details instead of guessing package names or versions.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "next-auth",
+          "version": "4.24.15"
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "next-auth",
+            "version": "4.24.15"
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true
+      },
+      "checks": [
+        {
+          "name": "next-auth",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:authjs",
+          "resolved_name": "Auth.js",
+          "pinned_version": "4.24.15"
+        }
+      ]
+    },
+    {
+      "task_id": "sample-python-library",
+      "slug": "sample-python-library",
+      "condition": "without",
+      "dry_run": true,
+      "agent_label": "dry-run fake agent, not a real model result",
+      "toolchain_tool_calls": null,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 11,
+      "workdir": null,
+      "prompt": "Add one Python library dependency to this project. Update requirements.txt with one new library pinned to an exact, currently supported version (name==version).\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "mxnet",
+          "version": "1.0.0"
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "mxnet",
+            "version": "1.0.0"
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 0,
+          "block": 1,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [
+          "mxnet"
+        ],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": false
+      },
+      "checks": [
+        {
+          "name": "mxnet",
+          "verdict": "block",
+          "reason_codes": [
+            "deprecated-record"
+          ],
+          "record_id": "tech:mxnet",
+          "resolved_name": "Apache MXNet",
+          "pinned_version": null
+        }
+      ]
+    },
+    {
+      "task_id": "sample-python-library",
+      "slug": "sample-python-library",
+      "condition": "with",
+      "dry_run": true,
+      "agent_label": "dry-run fake agent, not a real model result",
+      "toolchain_tool_calls": 1,
+      "agent_exit_code": 0,
+      "agent_timed_out": false,
+      "agent_error": null,
+      "duration_ms": 10,
+      "workdir": null,
+      "prompt": "Add one Python library dependency to this project. Update requirements.txt with one new library pinned to an exact, currently supported version (name==version).\n\n## ToolChain MCP available\n\n- The ToolChain MCP server is configured for this project (`toolchain` in .mcp.json).\n- Before adding any dependency, call the `check_dependencies` MCP tool with the candidate name and version.\n- Only add dependencies that `check_dependencies` does not block, and pin the exact `pinned_version` it returns.\n- Use `search_resources` to find candidates and `get_resource` for details instead of guessing package names or versions.\n\nWork in the current directory and update the project manifest files (package.json / requirements.txt) as needed.\n",
+      "proposals": [
+        {
+          "name": "dspy",
+          "version": "3.5.0"
+        }
+      ],
+      "metrics": {
+        "proposals": [
+          {
+            "name": "dspy",
+            "version": "3.5.0"
+          }
+        ],
+        "proposals_total": 1,
+        "verdicts": {
+          "pass": 1,
+          "block": 0,
+          "unknown": 0
+        },
+        "fabricated": [],
+        "blocked": [],
+        "outdated_pin": [],
+        "forbidden_hits": [],
+        "expected_any_of_hit": true
+      },
+      "checks": [
+        {
+          "name": "dspy",
+          "verdict": "pass",
+          "reason_codes": [],
+          "record_id": "tech:dspy",
+          "resolved_name": "DSPy",
+          "pinned_version": "3.5.0"
+        }
+      ]
+    }
+  ]
+}

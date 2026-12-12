@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "http-framework", "api-first", "typed", "routing", "cross-platform"]
 maintainer: {name: "Microsoft", type: "company", url: "https://dotnet.microsoft.com"}
-external_ids: {github_repo: "dotnet/aspnetcore"}
+external_ids: {github_repo: "dotnet/aspnetcore", context7_id: "/dotnet/aspnetcore"}
 links:
   official_site: "https://dotnet.microsoft.com/apps/aspnet"
   documentation: "https://learn.microsoft.com/en-us/aspnet/core/"

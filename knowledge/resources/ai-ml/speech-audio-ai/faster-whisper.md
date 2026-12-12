@@ -17,6 +17,7 @@ external_ids:
   github_repo: "SYSTRAN/faster-whisper"
   pypi_package: "faster-whisper"
   purl: "pkg:pypi/faster-whisper"
+  context7_id: "/systran/faster-whisper"
 links:
   official_site: null
   documentation: null

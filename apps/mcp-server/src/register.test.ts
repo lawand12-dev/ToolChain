@@ -47,13 +47,16 @@ describe("tool profile registration", () => {
     expect(resolveToolProfile({}, "full")).toBe("full");
     expect(resolveToolProfile({ TOOLCHAIN_PROFILE: "core" }, "full")).toBe("core");
     expect(toolNamesForProfile("core")).toEqual([...CORE_TOOL_NAMES]);
-    expect(toolNamesForProfile("full")).toHaveLength(18);
+    expect(toolNamesForProfile("full")).toHaveLength(24);
   });
 
-  it("registers all 18 tools under TOOLCHAIN_PROFILE=full, including check_compatibility", () => {
+  it("registers all 24 tools under TOOLCHAIN_PROFILE=full, including check_compatibility", () => {
     const { server, tools, resources, prompts } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
-    expect(tools).toHaveLength(18);
+    expect(tools).toHaveLength(24);
+    expect(tools).toContain("pin_for");
+    expect(tools).toContain("never_use_for");
+    expect(tools).toContain("context_pack");
     expect(tools).toContain("check_compatibility");
     expect(resources).toHaveLength(7);
     expect(prompts).toHaveLength(3);
@@ -62,7 +65,7 @@ describe("tool profile registration", () => {
   it("annotates every tool read-only/idempotent/closed-world", () => {
     const { server, tools, configs } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "full" } });
-    expect(tools).toHaveLength(18);
+    expect(tools).toHaveLength(24);
     for (const name of tools) {
       expect(configs.get(name)?.["annotations"]).toEqual({
         readOnlyHint: true,
@@ -102,7 +105,7 @@ describe("tool profile registration", () => {
     expect(() => inputSchema?.["ecosystem"]?.parse("gradle")).toThrow();
   });
 
-  it("registers only the 5 core tools under TOOLCHAIN_PROFILE=core, resources/prompts untouched", () => {
+  it("registers only the 7 core tools under TOOLCHAIN_PROFILE=core, resources/prompts untouched", () => {
     const { server, tools, resources, prompts } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "core" } });
     expect(tools).toEqual([
@@ -110,9 +113,12 @@ describe("tool profile registration", () => {
       "get_resource",
       "compare_resources",
       "select_stack",
+      "pin_for",
+      "never_use_for",
       "audit_project_manifest",
     ]);
     expect(tools).not.toContain("check_compatibility");
+    expect(tools).not.toContain("context_pack");
     expect(resources).toHaveLength(7);
     expect(prompts).toHaveLength(3);
   });

@@ -1,7 +1,11 @@
 export type {
   AdvisoryFinding,
+  AuditProjectManifestsOptions,
   CycloneDxComponent,
   LicenseAlert,
+  LockComparableDependency,
+  LockDriftFinding,
+  LockPin,
   ManifestInput,
   ManifestKind,
   ParsedDependency,
@@ -10,6 +14,7 @@ export type {
 } from "./audit.js";
 export {
   auditProjectManifests,
+  checkLockDrift,
   detectManifestKind,
   extractVersionFromSpec,
   formatAuditMarkdown,
@@ -40,6 +45,13 @@ export type {
 } from "./blueprint.js";
 export { formatBlueprintMarkdown, prepareProjectBlueprint } from "./blueprint.js";
 export { COMPARE_DIMENSION_CATALOG, compareResources } from "./compare.js";
+export type {
+  ContextPackOptions,
+  ContextPackResult,
+  LockPinEntry,
+  LockPinsInput,
+} from "./context-pack.js";
+export { contextPack } from "./context-pack.js";
 export type { SelectedStack, StackRejection, UpgradePlan } from "./decide.js";
 export { buildUpgradePlan, revisitTriggersFor, selectStack } from "./decide.js";
 export { recordEdges } from "./edges.js";
@@ -47,6 +59,7 @@ export { filterResources, maxAdvisorySeverity } from "./filter.js";
 export type {
   DependencyCheck,
   DependencyProposal,
+  EvaluateDependencyProposalsOptions,
   FirewallVerdict,
   LicensePolicy,
   PreflightReceipt,
@@ -84,6 +97,22 @@ export {
   traverseCompatibilityGraph,
 } from "./impact.js";
 export { makeTestRecord } from "./make-test-record.js";
+export type {
+  AuditMcpConfigsOptions,
+  McpConfigAuditResult,
+  McpConfigAuditSummary,
+  McpConfigEntry,
+  McpConfigFinding,
+  McpConfigFindingCode,
+  McpConfigInventory,
+  McpConfigServerSummary,
+  McpConfigSeverity,
+  McpConfigSeverityCounts,
+  McpConfigTransport,
+  McpConfigVetResult,
+  McpConfigVetServer,
+} from "./mcp-config.js";
+export { auditMcpConfigs, MCP_CONFIG_FINDING_CODES } from "./mcp-config.js";
 export {
   MCP_PROMPT_NAMES,
   MCP_TOOL_NAMES,
@@ -99,8 +128,61 @@ export {
   formatStackAdr,
   formatToolchainLockJson,
 } from "./onboarding.js";
-export { applyFiltersAndRank, rankResources } from "./rank.js";
-export type { CatalogSearchResult, SearchDiagnostics, SearchFacets } from "./search.js";
+export type {
+  NeverUseForOptions,
+  NeverUseItem,
+  NeverUseResult,
+  PinForOptions,
+  PinRangeStyle,
+  PinResult,
+} from "./pin.js";
+export { neverUseFor, pinFor } from "./pin.js";
+export type { RepoPolicy, RepoPolicyParseResult } from "./policy.js";
+export { parseRepoPolicy, validatePolicy } from "./policy.js";
+export type { MatchClassifier, MatchConfidence } from "./rank.js";
+export {
+  applyFiltersAndRank,
+  classifyMatch,
+  createMatchClassifier,
+  rankResources,
+} from "./rank.js";
+export type {
+  BuildSbomInput,
+  BuildSpdxInput,
+  CycloneDxBom,
+  CycloneDxComponent as SbomCycloneDxComponent,
+  CycloneDxDependency,
+  CycloneDxMetadata,
+  CycloneDxProperty,
+  CycloneDxSeverity,
+  CycloneDxTool,
+  CycloneDxVulnerability,
+  SbomAdvisoryInput,
+  SbomDirectness,
+  SbomResolvedDependencyInput,
+  SbomRootComponentInput,
+  SbomToolInput,
+  SbomUnresolvedDependencyInput,
+  SpdxDocument,
+  SpdxExternalRef,
+  SpdxPackage,
+  SpdxRelationship,
+} from "./sbom.js";
+export {
+  buildCycloneDxBom,
+  buildSbomPurl,
+  buildSpdxDocument,
+  isLockfileManifestKind,
+  SBOM_TOOL_NAME,
+  SBOM_TOOL_VERSION,
+} from "./sbom.js";
+export type {
+  CatalogSearchResult,
+  MatchSummary,
+  SearchDiagnostics,
+  SearchFacets,
+  SearchResultItem,
+} from "./search.js";
 export {
   candidateRecords,
   computeFacets,
@@ -109,8 +191,41 @@ export {
   toSearchResult,
   zeroHitDiagnostics,
 } from "./search.js";
+export type {
+  DependencyIdentity,
+  DependencyIdentityDiff,
+  StackLockPinIdentity,
+  TakeoverField,
+  TakeoverFinding,
+  TakeoverFindingCode,
+  TakeoverSeverity,
+} from "./takeover.js";
+export { diffDependencyIdentity, diffStackLockPin, hasTakeoverSignals } from "./takeover.js";
 export { containsQueryTerm, synonymsFor, tokenizeQuery } from "./tokenize.js";
 export * from "./types.js";
+export type {
+  VerifyCompletionAdvisory,
+  VerifyCompletionAdvisoryFinding,
+  VerifyCompletionAuditInput,
+  VerifyCompletionAuditSummary,
+  VerifyCompletionCheckId,
+  VerifyCompletionCheckInput,
+  VerifyCompletionCheckStatus,
+  VerifyCompletionInput,
+  VerifyCompletionItem,
+  VerifyCompletionItemStatus,
+  VerifyCompletionLicenseAlert,
+  VerifyCompletionLock,
+  VerifyCompletionLockFinding,
+  VerifyCompletionLockInput,
+  VerifyCompletionLockPin,
+  VerifyCompletionPolicyInput,
+  VerifyCompletionResult,
+  VerifyCompletionScore,
+  VerifyCompletionStatus,
+  VerifyCompletionUnresolvedPackage,
+} from "./verify-completion.js";
+export { VERIFY_COMPLETION_CHECK_IDS, verifyCompletion } from "./verify-completion.js";
 export type {
   InstalledMajorStatus,
   VersionDeltaEntry,
@@ -118,3 +233,27 @@ export type {
   VersionStatusReport,
 } from "./version.js";
 export { checkVersionStatus, extractMajorVersion, getVersionDelta } from "./version.js";
+export type {
+  LockToolPin,
+  PublisherMatch,
+  PublisherVerdict,
+  ToolCollision,
+  ToolHashFn,
+  ToolLike,
+  ToolNameServer,
+  ToolPinningFinding,
+  ToolPinningFindingCode,
+  VetMcpResult,
+  VetMcpServerOptions,
+  VetMcpVerdict,
+} from "./vet-mcp.js";
+export {
+  canonicalToolFingerprint,
+  canonicalToolJson,
+  checkToolPinning,
+  publisherMatch,
+  sha256Hex,
+  toolFingerprints,
+  toolNameCollisions,
+  vetMcpServer,
+} from "./vet-mcp.js";

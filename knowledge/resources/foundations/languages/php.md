@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Mainstream execution is server-side via PHP-FPM/mod_php; CLI SAPIs also exist."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "8.6.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build traditional server-rendered web applications or CMS-backed sites (WordPress, Drupal, Laravel) on shared or PHP-FPM hosting."
@@ -43,8 +43,8 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The php/php-src repository LICENSE states PHP is licensed under the PHP License version 3.01.", "source_url": "https://github.com/php/php-src/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official PHP manual documents PHP as a server-side scripting language embedded in HTML and run on the web server.", "source_url": "https://www.php.net/docs.php", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-unknowns:
-  - "The exact latest stable PHP minor release was not recorded; check php.net/downloads before pinning an interpreter version."
+  - {"id": "ev-003", "claim": "The official php.net releases page lists PHP 8.6.0 (released 19 Nov 2026) as the latest stable PHP release.", "source_url": "https://www.php.net/releases/", "source_tier": "tier1_official_primary", "version_scope": "8.6.0", "observed_at": "2026-12-12"}
+unknowns: []
 spec:
   paradigms: ["imperative", "object-oriented", "functional", "procedural"]
   typing_discipline: "dynamic, weak/gradual with declared scalar types and strict_types mode"
@@ -95,7 +95,7 @@ echo "Hello from PHP\n";
 - Disable dangerous functions in shared hosting and review `php.ini` (`expose_php`, error display) before production.
 
 ## Version notes
-- PHP follows major.minor release trains with security backports; exact latest stable minor was not recorded (see unknowns).
+- PHP follows major.minor release trains with security backports; latest stable is PHP 8.6.0 (released 19 Nov 2026, per php.net/releases/).
 - Honor each minor series end-of-life date; frameworks increasingly require a recent minor.
 
 ## Sources and unknowns
@@ -103,5 +103,4 @@ echo "Hello from PHP\n";
 | :--- | :--- | :--- | :--- |
 | `ev-001` | The php/php-src repository LICENSE states PHP is licensed under the PHP License version 3.01. | github.com/php/php-src/blob/master/LICENSE | 2026-12-11 |
 | `ev-002` | The official PHP manual documents PHP as a server-side scripting language embedded in HTML and run on the web server. | www.php.net/docs.php | 2026-12-11 |
-
-**Unknowns:** The exact latest stable PHP minor release was not recorded; check php.net/downloads before pinning an interpreter version.
+| `ev-003` | The official php.net releases page lists PHP 8.6.0 (released 19 Nov 2026) as the latest stable PHP release. | www.php.net/releases/ | 2026-12-12 |

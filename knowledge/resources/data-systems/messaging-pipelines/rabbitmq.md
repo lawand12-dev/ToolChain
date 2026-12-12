@@ -15,6 +15,7 @@ maintainer:
   url: "https://www.rabbitmq.com"
 external_ids:
   github_repo: "rabbitmq/rabbitmq-server"
+  context7_id: "/rabbitmq/rabbitmq-server"
 links:
   official_site: "https://www.rabbitmq.com"
   documentation: "https://www.rabbitmq.com/docs"

@@ -18,7 +18,7 @@ Best for immediate setup across Claude Code, Cursor, Codex, OpenCode, and VS Cod
 
 ### Exposed read-only tools
 
-1. `list_taxonomy(category?, detail?)`: 9 categories, 60 subcategories, counts, and 12 kinds. Slugs only by default; `detail: "full"` adds labels and descriptions.
+1. `list_taxonomy(category?, detail?)`: 9 categories, 81 subcategories, counts, and 12 kinds. Slugs only by default; `detail: "full"` adds labels and descriptions.
 2. `search_resources(query?, category?, subcategory?, kind?, tags?, license_spdx?, compatible_with?, limit?, cursor?, fields?)`: hard filters first, deterministic ranking, compact Layer 1 cards with match reasons and `meta.next_cursor`.
 3. `get_resource(id, detail?, section?, software_version?, installed_version?, include_evidence?)`: `summary` (default), `sections` (names + one-line hints), `section`, or `full`; redirects resolve automatically.
 4. `get_resources(ids, detail?, section?, include_evidence?)`: batch fetch up to 10 IDs in one call; unknown IDs return in `missing_ids`.
@@ -95,7 +95,7 @@ Every artifact is rebuilt automatically and served with permissive CORS on `tool
 
 `catalog init --agent <target> --write` (preview without `--write`) emits the
 right file per host. Remote-first is the default everywhere:
-`https://toolchain.run/api/mcp` needs no install and serves all 15 tools
+`https://toolchain.run/api/mcp` needs no install and serves core tools by default (5); full profile 18 on request
 (including `check_compatibility`). Use stdio only when offline/air-gapped:
 `npx @toolchain/mcp-server` (command `npx`, args `["-y", "@toolchain/mcp-server"]`).
 
@@ -119,14 +119,14 @@ One-command setup per target:
 npx -p @toolchain/catalog-cli catalog init --agent vscode --write    # or windsurf | gemini | copilot | zed | claude | cursor | codex | opencode | generic
 ```
 
-Token-sensitive hosts: the remote endpoint always serves the full 15-tool
-profile, so prefer it and lean on `max_tokens`, `limit: 5`, `fields`, and
-batch `search_resources` (`queries: [...]`, 1-5). Set
-`TOOLCHAIN_PROFILE=core` only on local stdio deployments (`npx
-@toolchain/mcp-server`) where you want the slim 5-tool surface
-(`search_resources`, `get_resource`, `compare_resources`,
-`audit_project_manifest`, `select_stack`) — clients configured for core must
-not call the other 10 tools.
+Token-sensitive hosts: the remote endpoint defaults to the slim 5-tool core
+profile (`search_resources`, `get_resource`, `compare_resources`,
+`audit_project_manifest`, `select_stack`), so lean on `max_tokens`,
+`limit: 5`, `fields`, and batch `search_resources` (`queries: [...]`, 1-5).
+The server is built once, so there is no per-request profile switching:
+deployment operators opt into the full 18-tool profile with
+`TOOLCHAIN_PROFILE=full`. Clients configured for core must not call
+the other tools.
 
 `audit_project_manifest` accepts `package.json`, `pyproject.toml`,
 `Cargo.toml`, `go.mod`, `requirements.txt`, `Pipfile`, `Pipfile.lock`,

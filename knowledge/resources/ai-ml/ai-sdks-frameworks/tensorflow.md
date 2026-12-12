@@ -17,6 +17,7 @@ external_ids:
   github_repo: "tensorflow/tensorflow"
   pypi_package: "tensorflow"
   purl: "pkg:pypi/tensorflow"
+  context7_id: "/tensorflow/tensorflow"
 links:
   official_site: "https://www.tensorflow.org"
   documentation: "https://www.tensorflow.org/guide"

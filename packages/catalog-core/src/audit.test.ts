@@ -2,6 +2,7 @@ import type { PlaybookRecord } from "@toolchain/catalog-schema/types";
 import { describe, expect, it } from "vitest";
 import {
   auditProjectManifests,
+  checkLockDrift,
   detectManifestKind,
   extractVersionFromSpec,
   formatAuditMarkdown,
@@ -351,6 +352,166 @@ describe("manifest repo auditing", () => {
     expect(md).toContain("tech:react-router");
     expect(md).toContain("version_range_mismatch");
     expect(md).toContain("Session Hardening");
+  });
+
+  it("emits CRA-grade CycloneDX and SPDX evidence with an injectable clock", () => {
+    const fixed = new Date("2026-12-12T09:30:00.000Z");
+    const vulnerableReact = makeTestRecord({
+      id: "tech:react",
+      name: "React",
+      kind: "library",
+      subcategory: "frontend-frameworks",
+      external_ids: { purl: "pkg:npm/react" },
+      license: { spdx: "MIT", status: "verified", evidence_ids: ["e1"] },
+      versions: { scheme: "semver", latest_stable: "19.2.6" },
+      security: {
+        advisories: [
+          {
+            id: "CVE-2026-0001",
+            severity: "high",
+            fixed_in: "19.0.1",
+            url: "https://osv.dev/CVE-2026-0001",
+          },
+        ],
+      },
+    });
+    const records = [...RECORDS.filter((record) => record.id !== "tech:react"), vulnerableReact];
+    const inputs = [
+      {
+        filename: "package.json",
+        content: JSON.stringify({
+          name: "demo-app",
+          version: "1.2.3",
+          dependencies: { react: "^19.0.0", "untracked-internal-lib": "1.0.0" },
+        }),
+      },
+    ];
+    const options = { now: () => fixed };
+
+    const report = auditProjectManifests(records, PLAYBOOKS, inputs, options);
+
+    expect(report.audited_at).toBe("2026-12-12");
+    // SBOM timestamps are second-precision (fractional seconds dropped) so
+    // repeated audits in the same second are byte-identical across transports.
+    expect(report.sbom.cyclonedx.metadata.timestamp).toBe("2026-12-12T09:30:00Z");
+    expect(report.sbom.cyclonedx.metadata.component).toMatchObject({
+      type: "application",
+      name: "demo-app",
+      version: "1.2.3",
+    });
+    expect(report.sbom.cyclonedx.components).toHaveLength(2);
+    expect(
+      report.sbom.cyclonedx.components.find((c) => c.name === "untracked-internal-lib")?.version,
+    ).toBe("unknown");
+    expect(report.sbom.cyclonedx.vulnerabilities?.[0]).toMatchObject({
+      id: "CVE-2026-0001",
+      ratings: [{ severity: "high" }],
+      recommendation: expect.stringContaining("19.0.1"),
+    });
+    expect(report.sbom.cyclonedx.dependencies?.[0]?.dependsOn).toContain(
+      "urn:toolchain:unresolved:npm:untracked-internal-lib",
+    );
+
+    expect(report.sbom.spdx.spdxVersion).toBe("SPDX-2.3");
+    expect(report.sbom.spdx.packages.map((pkg) => pkg.name).sort()).toEqual([
+      "demo-app",
+      "react",
+      "untracked-internal-lib",
+    ]);
+
+    // The legacy field stays resolved-only and unchanged for existing consumers.
+    expect(report.cyclonedx_bom.components.map((component) => component.name)).toEqual(["react"]);
+
+    const again = auditProjectManifests(records, PLAYBOOKS, inputs, options);
+    expect(again.sbom).toEqual(report.sbom);
+  });
+
+  it("derives directness from the package-lock graph and marks unproven entries unknown", () => {
+    const fixed = new Date("2026-12-12T09:30:00.000Z");
+    const report = auditProjectManifests(
+      RECORDS,
+      PLAYBOOKS,
+      [
+        {
+          filename: "package.json",
+          content: JSON.stringify({ name: "lock-app", version: "9.0.0" }),
+        },
+        {
+          filename: "package-lock.json",
+          content: JSON.stringify({
+            lockfileVersion: 3,
+            packages: {
+              "": {
+                name: "lock-app",
+                version: "9.0.0",
+                dependencies: { ioredis: "^5.4.0" },
+              },
+              "node_modules/ioredis": { version: "5.4.0" },
+              "node_modules/react-router": { version: "6.28.0" },
+              "node_modules/react-router/node_modules/react": { version: "18.3.1" },
+            },
+          }),
+        },
+      ],
+      { now: () => fixed },
+    );
+
+    const directness = (name: string) =>
+      report.sbom.cyclonedx.components
+        .find((component) => component.name === name)
+        ?.properties.find((property) => property.name === "toolchain:directness")?.value;
+
+    expect(directness("ioredis")).toBe("direct");
+    expect(directness("react")).toBe("transitive");
+    expect(directness("react-router")).toBe("unknown");
+    expect(report.sbom.cyclonedx.metadata.component).toMatchObject({ name: "lock-app" });
+    expect(report.sbom.cyclonedx.dependencies).toEqual([
+      {
+        ref: "urn:toolchain:root:lock-app",
+        dependsOn: ["pkg:npm/ioredis@5.4.0"],
+      },
+    ]);
+  });
+
+  it("applies repo policy license_policy to license alerts, with explicit override", () => {
+    const mplRecord = makeTestRecord({
+      id: "tech:mpl-tool",
+      name: "MPL Tool",
+      kind: "library",
+      license: { spdx: "MPL-2.0", status: "verified", evidence_ids: ["e1"] },
+      versions: { scheme: "semver", latest_stable: "1.0.0" },
+    });
+    const records = [...RECORDS, mplRecord];
+    const inputs = [{ dependencies: { ioredis: "5.4.0", "mpl-tool": "1.0.0" } }];
+
+    // Legacy default: AGPL alerts, MPL does not.
+    const legacy = auditProjectManifests(records, PLAYBOOKS, inputs);
+    expect(legacy.license_alerts.map((l) => l.resource_id)).toEqual(["tech:redis"]);
+
+    // permissive-only: both AGPL (warning) and MPL (info) alert.
+    const permissive = auditProjectManifests(records, PLAYBOOKS, inputs, {
+      policy: { license_policy: "permissive-only" },
+    });
+    expect(permissive.license_alerts.map((l) => l.resource_id).sort()).toEqual([
+      "tech:mpl-tool",
+      "tech:redis",
+    ]);
+    expect(
+      permissive.license_alerts.find((l) => l.resource_id === "tech:mpl-tool")?.detail,
+    ).toContain("permissive-only");
+
+    // any: no license alerts.
+    const anyPolicy = auditProjectManifests(records, PLAYBOOKS, inputs, {
+      policy: { license_policy: "any" },
+    });
+    expect(anyPolicy.license_alerts).toEqual([]);
+
+    // Explicit licensePolicy overrides the repo policy.
+    const overridden = auditProjectManifests(records, PLAYBOOKS, inputs, {
+      policy: { license_policy: "permissive-only" },
+      licensePolicy: "any",
+    });
+    expect(overridden.license_alerts).toEqual([]);
   });
 
   it("audits structured dependency maps directly and handles malformed/empty manifests", () => {
@@ -950,5 +1111,112 @@ describe("manifest repo auditing", () => {
     const fooDeps = report.resolved_dependencies.filter((d) => d.package_name === "foo");
     expect(fooDeps.length).toBeGreaterThan(0);
     expect(fooDeps.every((d) => d.resource_id === "lib:foo")).toBe(true);
+  });
+});
+
+describe("StackLock drift (checkLockDrift)", () => {
+  const lockText = (pins: unknown[]) =>
+    JSON.stringify({ schema_version: "2.0.0", generated_at: "2026-12-12T00:00:00.000Z", pins });
+  const depsOf = (dependencies: Record<string, string>) =>
+    parsePackageJsonManifest(JSON.stringify({ dependencies }));
+
+  it("reports no finding when the installed version matches the pin", () => {
+    const findings = checkLockDrift(
+      depsOf({ react: "^19.2.6" }),
+      lockText([
+        { id: "tech:react", name: "React", pinned_version: "19.2.6", latest_stable: "19.2.6" },
+      ]),
+    );
+    expect(findings).toEqual([]);
+  });
+
+  it("flags a version mismatch against the pin (matched by id suffix)", () => {
+    const findings = checkLockDrift(
+      depsOf({ react: "^18.2.0" }),
+      lockText([{ id: "tech:react", name: "React", pinned_version: "19.2.6" }]),
+    );
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.code).toBe("lock-version-mismatch");
+    expect(findings[0]?.severity).toBe("error");
+    expect(findings[0]?.package_name).toBe("react");
+    expect(findings[0]?.resource_id).toBe("tech:react");
+    expect(findings[0]?.detail).toContain("18.2.0");
+    expect(findings[0]?.detail).toContain("19.2.6");
+  });
+
+  it("flags a dependency with no pin", () => {
+    const findings = checkLockDrift(
+      depsOf({ react: "19.2.6", "react-router": "6.28.0" }),
+      lockText([{ id: "tech:react", pinned_version: "19.2.6" }]),
+    );
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.code).toBe("lock-pin-missing");
+    expect(findings[0]?.package_name).toBe("react-router");
+  });
+
+  it("flags a pin with a null version as unpinned instead of inventing a version", () => {
+    const findings = checkLockDrift(
+      depsOf({ react: "19.2.6" }),
+      lockText([{ id: "tech:react", pinned_version: null, latest_stable: null }]),
+    );
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.code).toBe("lock-unpinned");
+    expect(findings[0]?.resource_id).toBe("tech:react");
+  });
+
+  it("matches resolved dependencies by record id and range pins like 16.x by prefix", () => {
+    const byRecordId = checkLockDrift(
+      [{ package_name: "ioredis", normalized_version: "5.4.0", resource_id: "tech:redis" }],
+      lockText([{ id: "tech:redis", pinned_version: "8.8.1" }]),
+    );
+    expect(byRecordId).toHaveLength(1);
+    expect(byRecordId[0]?.code).toBe("lock-version-mismatch");
+    expect(byRecordId[0]?.resource_id).toBe("tech:redis");
+
+    const rangePin = lockText([{ id: "tech:nextjs", pinned_version: "16.x" }]);
+    expect(checkLockDrift(depsOf({ next: "16.4.6" }), rangePin)).toEqual([]);
+    const belowRange = checkLockDrift(depsOf({ next: "15.1.0" }), rangePin);
+    expect(belowRange[0]?.code).toBe("lock-version-mismatch");
+  });
+
+  it("returns a lock-invalid finding for malformed lock JSON instead of throwing", () => {
+    const findings = checkLockDrift(depsOf({ react: "19.2.6" }), "{ not json");
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.code).toBe("lock-invalid");
+    expect(findings[0]?.severity).toBe("error");
+
+    const noPins = checkLockDrift(depsOf({ react: "19.2.6" }), JSON.stringify({}));
+    expect(noPins[0]?.code).toBe("lock-invalid");
+  });
+
+  it("wires lock drift into auditProjectManifests via the lockJson option", () => {
+    const inputs = [
+      {
+        filename: "package.json",
+        content: JSON.stringify({
+          dependencies: { react: "^19.2.6", ioredis: "^5.4.0" },
+        }),
+      },
+    ];
+    const lockJson = lockText([
+      { id: "tech:react", pinned_version: "19.2.6" },
+      { id: "tech:redis", pinned_version: "8.8.1" },
+    ]);
+
+    const report = auditProjectManifests(RECORDS, PLAYBOOKS, inputs, { lockJson });
+    expect(report.summary.lock_drift_count).toBe(1);
+    expect(report.lock_findings).toHaveLength(1);
+    expect(report.lock_findings[0]?.code).toBe("lock-version-mismatch");
+    expect(report.lock_findings[0]?.resource_id).toBe("tech:redis");
+    expect(formatAuditMarkdown(report)).toContain("StackLock Drift");
+
+    const unlocked = auditProjectManifests(RECORDS, PLAYBOOKS, inputs);
+    expect(unlocked.lock_findings).toEqual([]);
+    expect(unlocked.summary.lock_drift_count).toBe(0);
+    expect(formatAuditMarkdown(unlocked)).not.toContain("StackLock Drift");
+
+    const invalid = auditProjectManifests(RECORDS, PLAYBOOKS, inputs, { lockJson: "{nope" });
+    expect(invalid.lock_findings[0]?.code).toBe("lock-invalid");
+    expect(invalid.summary.lock_drift_count).toBe(1);
   });
 });

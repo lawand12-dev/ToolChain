@@ -1,6 +1,6 @@
 # @toolchain/mcp-server
 
-Read-only MCP server over the compiled ToolChain catalog. It exposes 18 tools in the full profile (5 in the default stdio core profile), 3 prompts, and 7 URI resource templates over two transports with identical schemas: local **stdio** (offline, reads `generated/catalog.sqlite`) and hosted **Streamable HTTP** at `https://toolchain.run/api/mcp` (zero install).
+Read-only MCP server over the compiled ToolChain catalog. It exposes 24 tools in the full profile (7 in the default stdio core profile), 3 prompts, and 7 URI resource templates over two transports with identical schemas: local **stdio** (offline, reads `generated/catalog.sqlite`) and hosted **Streamable HTTP** at `https://toolchain.run/api/mcp` (zero install).
 
 Requirements: Node.js **>= 22.13** and npm 10+.
 
@@ -42,7 +42,7 @@ Local stdio from a checkout:
 
 ## Tools
 
-All 18 tools are read-only (`readOnlyHint: true`, `destructiveHint: false`). Descriptions match `src/register.ts`.
+All 24 tools are read-only (`readOnlyHint: true`, `destructiveHint: false`). Descriptions match `src/register.ts`.
 
 | Tool                        | Description                                                                                                       |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -62,7 +62,7 @@ All 18 tools are read-only (`readOnlyHint: true`, `destructiveHint: false`). Des
 | `audit_project_manifest`    | Audit manifests for EOL, licenses, and conflicts. `only='problems'` drops the SBOM.                               |
 | `check_compatibility`       | Binary verdict for an A↔B pair (true/false, or null = no direct edge), optionally at given versions.              |
 
-`search_resources` also accepts `queries` (1–5 batch questions in one call, grouped results). Set `TOOLCHAIN_PROFILE=core` to register only the 5 everyday tools (`search_resources`, `get_resource`, `compare_resources`, `select_stack`, `audit_project_manifest`) — recommended for token-sensitive clients. Audit formats: `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `requirements.txt`, `Pipfile(.lock)`, `Gemfile`, `pom.xml`, and lockfiles (`package-lock.json`, `yarn.lock`, `Cargo.lock`, `go.sum`, `poetry.lock`).
+`search_resources` also accepts `queries` (1–5 batch questions in one call, grouped results). Set `TOOLCHAIN_PROFILE=core` to register only the 7 everyday tools (`search_resources`, `get_resource`, `compare_resources`, `select_stack`, `audit_project_manifest`, `pin_for`, `never_use_for`) — recommended for token-sensitive clients. Audit formats: `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `requirements.txt`, `Pipfile(.lock)`, `Gemfile`, `pom.xml`, and lockfiles (`package-lock.json`, `yarn.lock`, `Cargo.lock`, `go.sum`, `poetry.lock`).
 
 Payload shaping: most tools accept `fields` (projection), `state`, and `max_tokens` (500-20000; whole items are dropped with a `truncated` marker, never mid-text cuts). Every payload carries `tokens_est` and `catalog.version`.
 

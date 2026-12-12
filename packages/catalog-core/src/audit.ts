@@ -12,8 +12,18 @@
  */
 import type { CatalogRecord, PlaybookRecord } from "@toolchain/catalog-schema/types";
 import { maxAdvisorySeverity } from "./filter.js";
+import type { LicensePolicy } from "./firewall.js";
 import type { StackConflict } from "./impact.js";
 import { detectStackConflicts } from "./impact.js";
+import type { RepoPolicy } from "./policy.js";
+import {
+  buildCycloneDxBom,
+  buildSpdxDocument,
+  type CycloneDxBom,
+  type SbomDirectness,
+  type SbomRootComponentInput,
+  type SpdxDocument,
+} from "./sbom.js";
 import type { VersionStatusReport } from "./version.js";
 import { checkVersionStatus } from "./version.js";
 
@@ -68,9 +78,16 @@ export type ResolvedDependencyAudit = {
   /** Package-native PURL built from the declared name (e.g. `pkg:npm/react-dom@19.0.0`). */
   package_purl: string | null;
   osv_ecosystem: string | null;
-  advisories: { id: string; severity: string | null }[];
+  advisories: {
+    id: string;
+    severity: string | null;
+    fixed_in?: string | null;
+    url?: string | null;
+  }[];
   max_advisory_severity: string | null;
   version_check: VersionStatusReport;
+  /** Whether the package is declared directly or only pulled in by a lockfile graph. */
+  directness?: SbomDirectness;
 };
 
 export type AdvisoryFinding = {
@@ -98,15 +115,70 @@ export type CycloneDxComponent = {
   licenses?: { license: { id: string } }[];
 };
 
+/** One pin from a StackLock (`toolchain.lock.json`) manifest. */
+export type LockPin = {
+  id: string;
+  name?: string;
+  kind?: string;
+  pinned_version?: string | null;
+  latest_stable?: string | null;
+  license_spdx?: string | null;
+  evidence_ids?: string[];
+};
+
+/**
+ * A dependency checked against StackLock pins. `ParsedDependency` satisfies
+ * this (name matching only); `ResolvedDependencyAudit` also carries
+ * `resource_id`, which pins match by id first.
+ */
+export type LockComparableDependency = {
+  package_name: string;
+  normalized_version?: string | null;
+  resource_id?: string;
+  record_id?: string;
+};
+
+export type LockDriftFinding = {
+  code: "lock-pin-missing" | "lock-version-mismatch" | "lock-unpinned" | "lock-invalid";
+  severity: "error" | "warning";
+  package_name: string;
+  resource_id: string | null;
+  detail: string;
+};
+
+/**
+ * Optional audit inputs. `lockJson` is raw StackLock v2 (or v1) JSON text.
+ * `licensePolicy` overrides `policy.license_policy`; with neither set, the
+ * legacy copyleft/source-available alerts apply unchanged.
+ */
+export type AuditProjectManifestsOptions = {
+  lockJson?: string;
+  licensePolicy?: LicensePolicy;
+  policy?: RepoPolicy;
+  /** Injectable clock for deterministic audit/SBOM timestamps (tests). */
+  now?: () => Date | string;
+  /** Optional SBOM producer and root application metadata. */
+  sbom?: {
+    tool?: { name?: string | null; version?: string | null; vendor?: string | null };
+    rootComponent?: SbomRootComponentInput | null;
+  };
+};
+
 export type ProjectAuditReport = {
   schema_version: "1.0.0";
   audited_at: string;
   manifests_parsed: { kind: ManifestKind; dependency_count: number }[];
   resolved_dependencies: ResolvedDependencyAudit[];
   advisory_findings: AdvisoryFinding[];
-  unresolved_packages: { package_name: string; spec: string; ecosystem: string }[];
+  unresolved_packages: {
+    package_name: string;
+    spec: string;
+    ecosystem: string;
+    directness?: SbomDirectness;
+  }[];
   eol_or_outdated: ResolvedDependencyAudit[];
   license_alerts: LicenseAlert[];
+  lock_findings: LockDriftFinding[];
   stack_conflicts: StackConflict[];
   recommended_playbooks: {
     slug: string;
@@ -114,6 +186,16 @@ export type ProjectAuditReport = {
     domain: string;
     matched_resource_ids: string[];
   }[];
+  /**
+   * CRA-grade SBOM evidence: CycloneDX 1.6 with metadata, resolved and
+   * unresolved components, dependency graph, and vulnerabilities; plus an
+   * SPDX 2.3 JSON document. The legacy `cyclonedx_bom` field below is kept
+   * unchanged for existing consumers.
+   */
+  sbom: {
+    cyclonedx: CycloneDxBom;
+    spdx: SpdxDocument;
+  };
   cyclonedx_bom: {
     bomFormat: "CycloneDX";
     specVersion: "1.6";
@@ -130,10 +212,38 @@ export type ProjectAuditReport = {
     license_alert_count: number;
     advisory_count: number;
     playbook_count: number;
+    lock_drift_count: number;
   };
 };
 
 const COPYLEFT_OR_SOURCE_AVAILABLE = ["AGPL", "GPL", "SSPL", "BSL", "FSL", "EUPL", "LGPL"];
+
+/** Mirrors the firewall permissive set (tokenized on non-[A-Z0-9.-]). */
+const PERMISSIVE_SPDX_TOKENS = new Set([
+  "MIT",
+  "MIT-0",
+  "BSD-1-CLAUSE",
+  "BSD-2-CLAUSE",
+  "BSD-3-CLAUSE",
+  "APACHE-2.0",
+  "ISC",
+  "0BSD",
+  "UNLICENSE",
+  "CC0-1.0",
+]);
+
+function isPermissiveSpdxAudit(spdx: string): boolean {
+  const tokens = spdx
+    .toUpperCase()
+    .split(/[^A-Z0-9.-]+/)
+    .filter((t) => t !== "" && t !== "OR" && t !== "AND" && t !== "WITH");
+  return tokens.length > 0 && tokens.every((t) => PERMISSIVE_SPDX_TOKENS.has(t));
+}
+
+function isCopyleftSpdxAudit(spdx: string): boolean {
+  const up = spdx.toUpperCase();
+  return up.includes("AGPL") || up.includes("GPL") || up.includes("SSPL");
+}
 
 /** Lockfiles carry exact resolved versions, which beat range specs with no extracted version. */
 const LOCKFILE_KINDS = new Set<ManifestKind>([
@@ -1876,23 +1986,368 @@ function buildPackageLookup(records: CatalogRecord[]): Map<string, CatalogRecord
   return map;
 }
 
+function normalizeLockName(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-");
+}
+
+function lockPinSuffix(id: string): string {
+  const idx = id.indexOf(":");
+  return idx >= 0 ? id.slice(idx + 1) : id;
+}
+
+/** Parse StackLock JSON text into pins; malformed input yields an error string, never a throw. */
+function parseLockPins(lockJsonText: string): { pins: LockPin[] } | { error: string } {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(lockJsonText);
+  } catch {
+    return { error: "lock JSON is not valid JSON" };
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return { error: "lock JSON must be an object with a pins array" };
+  }
+  const rawPins = (parsed as Record<string, unknown>)["pins"];
+  if (!Array.isArray(rawPins)) {
+    return { error: "lock JSON must be an object with a pins array" };
+  }
+  const pins: LockPin[] = [];
+  for (const raw of rawPins) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const entry = raw as Record<string, unknown>;
+    if (typeof entry["id"] !== "string" || !entry["id"].trim()) continue;
+    const str = (key: string): string | undefined =>
+      typeof entry[key] === "string" && (entry[key] as string).trim()
+        ? (entry[key] as string).trim()
+        : undefined;
+    pins.push({
+      id: (entry["id"] as string).trim(),
+      ...(str("name") ? { name: str("name") } : {}),
+      ...(str("kind") ? { kind: str("kind") } : {}),
+      pinned_version: str("pinned_version") ?? null,
+      latest_stable: str("latest_stable") ?? null,
+      license_spdx: str("license_spdx") ?? null,
+      evidence_ids: Array.isArray(entry["evidence_ids"])
+        ? (entry["evidence_ids"] as unknown[]).filter((e): e is string => typeof e === "string")
+        : [],
+    });
+  }
+  return { pins };
+}
+
+/** Strip range operators / leading `v` so `"^19.2.6"` and `"v19.2.6"` compare as `19.2.6`. */
+function normalizeLockVersion(version: string): string {
+  const first = version.trim().split(/\s+/)[0] ?? "";
+  return first.replace(/^[<>=~^!]+/, "").replace(/^v(?=\d)/i, "");
+}
+
+/**
+ * Segment-wise match: every pinned segment must equal the installed one,
+ * stopping successfully at a wildcard (`16.x`) or end of the pin (`19.2`
+ * also covers `19.2.6`). Catalog pins may be ranges like `16.x`.
+ */
+function lockVersionMatches(pinned: string, installed: string): boolean {
+  const pinnedSegs = normalizeLockVersion(pinned).split(".");
+  const installedSegs = normalizeLockVersion(installed).split(".");
+  for (let i = 0; i < pinnedSegs.length; i += 1) {
+    const seg = pinnedSegs[i] ?? "";
+    if (seg === "x" || seg === "X" || seg === "*" || seg === "") return true;
+    if (seg !== installedSegs[i]) return false;
+  }
+  return true;
+}
+
+function findLockPin(dep: LockComparableDependency, pins: LockPin[]): LockPin | undefined {
+  const recordId = dep.resource_id ?? dep.record_id;
+  if (recordId) {
+    const byId = pins.find((p) => p.id === recordId);
+    if (byId) return byId;
+  }
+  const packageLower = dep.package_name.trim().toLowerCase();
+  const aliasId = WELL_KNOWN_PACKAGE_ALIASES[packageLower];
+  if (aliasId) {
+    const byAlias = pins.find((p) => p.id === aliasId);
+    if (byAlias) return byAlias;
+  }
+  const targets = new Set<string>([
+    normalizeLockName(dep.package_name),
+    normalizeLockName(packageLower.split("/").pop() ?? packageLower),
+  ]);
+  return pins.find(
+    (p) =>
+      targets.has(normalizeLockName(p.id)) ||
+      targets.has(normalizeLockName(lockPinSuffix(p.id))) ||
+      (p.name ? targets.has(normalizeLockName(p.name)) : false),
+  );
+}
+
+/**
+ * Check dependencies against StackLock pins (pure; never throws).
+ *
+ * Every supplied dependency must have a pin: matched first by
+ * `resource_id`/`record_id`, then by the well-known package aliases, then
+ * by normalized name against the pin id suffix / full id / pin name.
+ * Pins with no matching dependency are not findings (blueprints also pin
+ * MCP servers and agent skills, which never appear in package manifests).
+ * Malformed lock JSON yields a single `lock-invalid` finding, mirroring
+ * the manifest parsers' never-throw behavior.
+ */
+export function checkLockDrift(
+  deps: readonly LockComparableDependency[],
+  lockJsonText: string,
+): LockDriftFinding[] {
+  const parsed = parseLockPins(lockJsonText);
+  if ("error" in parsed) {
+    return [
+      {
+        code: "lock-invalid",
+        severity: "error",
+        package_name: "",
+        resource_id: null,
+        detail: `Invalid StackLock: ${parsed.error}.`,
+      },
+    ];
+  }
+  const findings: LockDriftFinding[] = [];
+  const seen = new Set<string>();
+  for (const dep of deps) {
+    const dedupeKey = dep.resource_id ?? dep.record_id ?? dep.package_name.trim().toLowerCase();
+    if (seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+    const pin = findLockPin(dep, parsed.pins);
+    const installed = dep.normalized_version?.trim() ? dep.normalized_version.trim() : null;
+    if (!pin) {
+      findings.push({
+        code: "lock-pin-missing",
+        severity: "warning",
+        package_name: dep.package_name,
+        resource_id:
+          dep.resource_id ??
+          dep.record_id ??
+          WELL_KNOWN_PACKAGE_ALIASES[dep.package_name.trim().toLowerCase()] ??
+          null,
+        detail: `${dep.package_name} has no pin in toolchain.lock.json; add a pin or regenerate the lock.`,
+      });
+      continue;
+    }
+    const pinned = pin.pinned_version?.trim() ? pin.pinned_version.trim() : null;
+    if (!pinned) {
+      findings.push({
+        code: "lock-unpinned",
+        severity: "warning",
+        package_name: dep.package_name,
+        resource_id: pin.id,
+        detail: `${pin.id} is locked without a version (pinned_version is null); version drift cannot be verified.`,
+      });
+    } else if (!installed) {
+      findings.push({
+        code: "lock-unpinned",
+        severity: "warning",
+        package_name: dep.package_name,
+        resource_id: pin.id,
+        detail: `${dep.package_name} (${pin.id}) declares no concrete version; cannot verify against pin ${pinned}.`,
+      });
+    } else if (!lockVersionMatches(pinned, installed)) {
+      findings.push({
+        code: "lock-version-mismatch",
+        severity: "error",
+        package_name: dep.package_name,
+        resource_id: pin.id,
+        detail: `${dep.package_name} (${pin.id}) is ${installed} but toolchain.lock.json pins ${pinned}.`,
+      });
+    }
+  }
+  return findings;
+}
+
+/**
+ * Derive npm directness from a package-lock graph. Root dependency maps prove
+ * direct declarations; nested `node_modules/.../node_modules/...` paths prove
+ * transitive placement. Hoisted transitive entries that appear only at the top
+ * level stay unknown rather than being guessed.
+ */
+function derivePackageLockDirectness(content: string): Map<string, SbomDirectness> {
+  const out = new Map<string, SbomDirectness>();
+  if (content.length > MAX_MANIFEST_CONTENT_LENGTH) return out;
+  let lock: unknown;
+  try {
+    lock = JSON.parse(content);
+  } catch {
+    return out;
+  }
+  if (!lock || typeof lock !== "object" || Array.isArray(lock)) return out;
+  const record = lock as Record<string, unknown>;
+  const set = (name: string, value: SbomDirectness): void => {
+    const key = name.trim().toLowerCase();
+    if (!key) return;
+    const existing = out.get(key) ?? "unknown";
+    out.set(key, mergeAuditDirectness(existing, value));
+  };
+
+  const packages = record["packages"];
+  if (packages && typeof packages === "object" && !Array.isArray(packages)) {
+    const rootRaw = (packages as Record<string, unknown>)[""];
+    if (rootRaw && typeof rootRaw === "object" && !Array.isArray(rootRaw)) {
+      const root = rootRaw as Record<string, unknown>;
+      for (const section of [
+        "dependencies",
+        "devDependencies",
+        "peerDependencies",
+        "optionalDependencies",
+      ]) {
+        const deps = root[section];
+        if (!deps || typeof deps !== "object" || Array.isArray(deps)) continue;
+        for (const name of Object.keys(deps as Record<string, unknown>)) set(name, "direct");
+      }
+    }
+    for (const path of Object.keys(packages as Record<string, unknown>)) {
+      if (path === "") continue;
+      const marker = "node_modules/";
+      const last = path.lastIndexOf(marker);
+      if (last < 0) continue;
+      const name = path.slice(last + marker.length).trim();
+      if (!name) continue;
+      if (path.indexOf(marker) !== last) set(name, "transitive");
+    }
+    return out;
+  }
+
+  const visit = (deps: unknown, depth: number): void => {
+    if (!deps || typeof deps !== "object" || Array.isArray(deps)) return;
+    for (const [name, entry] of Object.entries(deps as Record<string, unknown>)) {
+      set(name, depth === 0 ? "direct" : "transitive");
+      if (entry && typeof entry === "object" && !Array.isArray(entry)) {
+        visit((entry as Record<string, unknown>)["dependencies"], depth + 1);
+      }
+    }
+  };
+  visit(record["dependencies"], 0);
+  return out;
+}
+
+const DIRECTNESS_RANK: Record<SbomDirectness, number> = {
+  unknown: 0,
+  transitive: 1,
+  direct: 2,
+};
+
+function mergeAuditDirectness(a: SbomDirectness, b: SbomDirectness): SbomDirectness {
+  return DIRECTNESS_RANK[a] >= DIRECTNESS_RANK[b] ? a : b;
+}
+
+function dependencyDirectness(
+  dep: ParsedDependency,
+  lockDirectness: ReadonlyMap<string, SbomDirectness>,
+): SbomDirectness {
+  if (!LOCKFILE_KINDS.has(dep.source_manifest)) return "direct";
+  if (dep.source_manifest === "package-lock.json") {
+    return lockDirectness.get(dep.package_name.trim().toLowerCase()) ?? "unknown";
+  }
+  return "unknown";
+}
+
+/** Root application name/version from a single package.json, when unambiguous. */
+function deriveAuditRootComponent(inputs: readonly ManifestInput[]): SbomRootComponentInput | null {
+  const candidates = new Map<string, string | null>();
+  for (const input of inputs) {
+    const content = input.content;
+    if (!content || content.length > MAX_MANIFEST_CONTENT_LENGTH) continue;
+    const isPackageJson =
+      input.filename === "package.json" ||
+      input.kind === "package.json" ||
+      (input.filename === undefined &&
+        input.kind === undefined &&
+        detectManifestKind(input) === "package.json");
+    if (!isPackageJson) continue;
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(content);
+    } catch {
+      continue;
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) continue;
+    const record = parsed as Record<string, unknown>;
+    const rawName = record["name"];
+    if (typeof rawName !== "string" || !rawName.trim()) continue;
+    const rawVersion = record["version"];
+    const version = typeof rawVersion === "string" && rawVersion.trim() ? rawVersion.trim() : null;
+    const name = rawName.trim();
+    if (!candidates.has(name)) candidates.set(name, version);
+  }
+  if (candidates.size !== 1) return null;
+  const [entry] = [...candidates.entries()];
+  if (!entry) return null;
+  return {
+    type: "application",
+    name: entry[0],
+    ...(entry[1] ? { version: entry[1] } : {}),
+  };
+}
+
+function resolveAuditClock(now?: () => Date | string): Date {
+  if (!now) return new Date();
+  try {
+    const value = now();
+    const date = value instanceof Date ? value : new Date(value);
+    return Number.isNaN(date.getTime()) ? new Date() : date;
+  } catch {
+    return new Date();
+  }
+}
+
 /** Audit one or more project manifests against verified ToolChain catalog records and playbooks. */
 export function auditProjectManifests(
   records: CatalogRecord[],
   playbooks: PlaybookRecord[],
   inputs: ManifestInput[],
+  opts: AuditProjectManifestsOptions = {},
 ): ProjectAuditReport {
   const lookup = buildPackageLookup(records);
   const manifestsParsed: { kind: ManifestKind; dependency_count: number }[] = [];
   const allDeps: ParsedDependency[] = [];
+  const lockDirectness = new Map<string, SbomDirectness>();
 
   for (const input of inputs) {
     const parsed = parseManifestInput(input);
     manifestsParsed.push({ kind: parsed.kind, dependency_count: parsed.deps.length });
     allDeps.push(...parsed.deps);
+    if (parsed.kind === "package-lock.json" && input.content) {
+      for (const [name, directness] of derivePackageLockDirectness(input.content)) {
+        lockDirectness.set(
+          name,
+          mergeAuditDirectness(lockDirectness.get(name) ?? "unknown", directness),
+        );
+      }
+    }
   }
 
-  type UnresolvedPackage = { package_name: string; spec: string; ecosystem: string };
+  const directnessByEcosystem = new Map<string, SbomDirectness>();
+  for (const dep of allDeps) {
+    const key = `${dep.ecosystem}:${dep.package_name.trim().toLowerCase()}`;
+    directnessByEcosystem.set(
+      key,
+      mergeAuditDirectness(
+        directnessByEcosystem.get(key) ?? "unknown",
+        dependencyDirectness(dep, lockDirectness),
+      ),
+    );
+  }
+  const directnessFor = (ecosystem: string, packageName: string): SbomDirectness => {
+    const name = packageName.trim().toLowerCase();
+    return mergeAuditDirectness(
+      directnessByEcosystem.get(`${ecosystem}:${name}`) ?? "unknown",
+      directnessByEcosystem.get(`unknown:${name}`) ?? "unknown",
+    );
+  };
+
+  type UnresolvedPackage = {
+    package_name: string;
+    spec: string;
+    ecosystem: string;
+    directness: SbomDirectness;
+  };
   const resolvedByPackage = new Map<string, ResolvedDependencyAudit>();
   const resolvedKeyByName = new Map<string, string>();
   const unresolvedByPackage = new Map<string, UnresolvedPackage>();
@@ -1913,6 +2368,7 @@ export function auditProjectManifests(
           package_name: dep.package_name,
           spec: dep.spec,
           ecosystem: dep.ecosystem,
+          directness: directnessFor(dep.ecosystem, dep.package_name),
         });
         if (!unresolvedKeyByName.has(nameLower)) unresolvedKeyByName.set(nameLower, ownKey);
       }
@@ -1956,9 +2412,12 @@ export function auditProjectManifests(
       advisories: (rec.security?.advisories ?? []).map((a) => ({
         id: a.id,
         severity: a.severity ?? null,
+        ...(a.fixed_in ? { fixed_in: a.fixed_in } : {}),
+        ...(a.url ? { url: a.url } : {}),
       })),
       max_advisory_severity: maxAdvisorySeverity(rec),
       version_check: versionCheck,
+      directness: directnessFor(dep.ecosystem, dep.package_name),
     });
     if (!resolvedKeyByName.has(nameLower)) resolvedKeyByName.set(nameLower, ownKey);
   }
@@ -1985,30 +2444,61 @@ export function auditProjectManifests(
   // license_spdx via the linked resource.
   const licenseAlerts: LicenseAlert[] = [];
   const alertedResourceIds = new Set<string>();
+  const effectiveLicensePolicy = opts.licensePolicy ?? opts.policy?.license_policy;
   for (const dep of resolved) {
     if (alertedResourceIds.has(dep.resource_id)) continue;
     const rec = byId.get(dep.resource_id);
     const spdx = dep.license_spdx ?? "";
-    const tokens = spdx
-      .toUpperCase()
-      .split(/[^A-Z0-9]+/)
-      .filter(Boolean);
-    const copyleftToken = tokens.find((tok) =>
-      COPYLEFT_OR_SOURCE_AVAILABLE.some((p) => tok.startsWith(p)),
-    );
-    if (spdx && copyleftToken) {
+    if (!spdx) continue;
+
+    let alert: { severity: LicenseAlert["severity"]; detail: string } | null = null;
+    if (effectiveLicensePolicy === "any") {
+      alert = null;
+    } else if (effectiveLicensePolicy === "permissive-only") {
+      if (!isPermissiveSpdxAudit(spdx)) {
+        alert = {
+          severity: isCopyleftSpdxAudit(spdx) ? "warning" : "info",
+          detail: `${dep.resource_name} is licensed under ${spdx}; license violates permissive-only policy.`,
+        };
+      }
+    } else if (effectiveLicensePolicy === "no-copyleft") {
+      if (isCopyleftSpdxAudit(spdx)) {
+        alert = {
+          severity: "warning",
+          detail: `${dep.resource_name} is licensed under ${spdx}; review source-available or copyleft terms.`,
+        };
+      }
+    } else {
+      // Legacy behavior (no license policy set): alert on copyleft /
+      // source-available tokens, warning for AGPL/GPL/SSPL, info otherwise.
+      const tokens = spdx
+        .toUpperCase()
+        .split(/[^A-Z0-9]+/)
+        .filter(Boolean);
+      const copyleftToken = tokens.find((tok) =>
+        COPYLEFT_OR_SOURCE_AVAILABLE.some((p) => tok.startsWith(p)),
+      );
+      if (copyleftToken) {
+        alert = {
+          severity:
+            copyleftToken.startsWith("AGPL") ||
+            copyleftToken.startsWith("GPL") ||
+            copyleftToken.startsWith("SSPL")
+              ? "warning"
+              : "info",
+          detail: `${dep.resource_name} is licensed under ${spdx}; review source-available or copyleft terms.`,
+        };
+      }
+    }
+
+    if (alert) {
       alertedResourceIds.add(dep.resource_id);
       licenseAlerts.push({
         resource_id: dep.resource_id,
         resource_name: dep.resource_name,
         license_spdx: spdx,
-        severity:
-          copyleftToken.startsWith("AGPL") ||
-          copyleftToken.startsWith("GPL") ||
-          copyleftToken.startsWith("SSPL")
-            ? "warning"
-            : "info",
-        detail: `${dep.resource_name} is licensed under ${spdx}; review source-available or copyleft terms.`,
+        severity: alert.severity,
+        detail: alert.detail,
         evidence_ids: rec?.license?.evidence_ids ?? [],
       });
     }
@@ -2048,17 +2538,36 @@ export function auditProjectManifests(
     };
   });
 
+  const lockFindings = opts.lockJson !== undefined ? checkLockDrift(resolved, opts.lockJson) : [];
+
+  const clock = resolveAuditClock(opts.now);
+  const timestamp = clock.toISOString();
+  const rootComponent = opts.sbom?.rootComponent ?? deriveAuditRootComponent(inputs);
+  const sbomInput = {
+    timestamp,
+    tool: opts.sbom?.tool,
+    rootComponent,
+    resolved,
+    unresolved,
+  };
+  const sbom = {
+    cyclonedx: buildCycloneDxBom(sbomInput),
+    spdx: buildSpdxDocument({ ...sbomInput, name: rootComponent?.name }),
+  };
+
   return {
     schema_version: "1.0.0",
-    audited_at: new Date().toISOString().slice(0, 10),
+    audited_at: timestamp.slice(0, 10),
     manifests_parsed: manifestsParsed,
     resolved_dependencies: resolved,
     advisory_findings: advisoryFindings,
     unresolved_packages: unresolved,
     eol_or_outdated: eolOrOutdated,
     license_alerts: licenseAlerts,
+    lock_findings: lockFindings,
     stack_conflicts: stackConflicts,
     recommended_playbooks: recommendedPlaybooks,
+    sbom,
     cyclonedx_bom: {
       bomFormat: "CycloneDX",
       specVersion: "1.6",
@@ -2076,6 +2585,7 @@ export function auditProjectManifests(
       license_alert_count: licenseAlerts.length,
       advisory_count: advisoryFindings.length,
       playbook_count: recommendedPlaybooks.length,
+      lock_drift_count: lockFindings.length,
     },
   };
 }
@@ -2130,6 +2640,17 @@ export function formatAuditMarkdown(report: ProjectAuditReport): string {
     lines.push("## License & Copyleft Review", "");
     for (const l of report.license_alerts) {
       lines.push(`- **${l.resource_name}** (\`${l.license_spdx}\`): ${l.detail}`);
+    }
+    lines.push("");
+  }
+
+  if (report.lock_findings.length > 0) {
+    lines.push("## StackLock Drift (toolchain.lock.json)", "");
+    for (const f of report.lock_findings) {
+      const target = f.resource_id ? ` (\`${f.resource_id}\`)` : "";
+      lines.push(
+        `- **[${f.severity.toUpperCase()}] ${f.code}** ${f.package_name}${target}: ${f.detail}`,
+      );
     }
     lines.push("");
   }

@@ -18,9 +18,14 @@ export type PreparedRecord = {
   aliasesLower: string[];
   catsLower: string[];
   tagsLower: string[];
+  subcategoryLower: string;
   fitTextLower: string;
   bodyLower: string;
   docFreqHaystack: string;
+  /** Name + aliases, joined for whole-query identity checks. */
+  matchIdentityText: string;
+  /** Name, aliases, tags, categories, subcategory, and fit statements. */
+  matchHighSignalText: string;
   candidateWords: Set<string>;
 };
 
@@ -37,6 +42,10 @@ export function preparedRecord(record: CatalogRecord): PreparedRecord {
     .join(" ")
     .toLowerCase();
   const bodyLower = (record._body ?? "").toLowerCase();
+  const aliasesLower = (record.aliases ?? []).map((a) => a.toLowerCase());
+  const catsLower = record.categories.map((c) => c.toLowerCase());
+  const tagsLower = (record.tags ?? []).map((t) => t.toLowerCase());
+  const subcategoryLower = (record.subcategory ?? "").toLowerCase();
   const candidateText = [
     nameLower,
     summaryLower,
@@ -54,16 +63,75 @@ export function preparedRecord(record: CatalogRecord): PreparedRecord {
     nameLower,
     summaryLower,
     idLower: record.id.toLowerCase(),
-    aliasesLower: (record.aliases ?? []).map((a) => a.toLowerCase()),
-    catsLower: record.categories.map((c) => c.toLowerCase()),
-    tagsLower: (record.tags ?? []).map((t) => t.toLowerCase()),
+    aliasesLower,
+    catsLower,
+    tagsLower,
+    subcategoryLower,
     fitTextLower,
     bodyLower,
     docFreqHaystack: [nameLower, summaryLower, fitTextLower, bodyLower].join(" "),
+    matchIdentityText: [nameLower, ...aliasesLower].join(" "),
+    matchHighSignalText: [
+      nameLower,
+      ...aliasesLower,
+      ...catsLower,
+      ...tagsLower,
+      subcategoryLower,
+      fitTextLower,
+    ].join(" "),
     candidateWords: new Set(candidateText.match(/[a-z0-9]+/g) ?? []),
   };
   preparedCache.set(record, prepared);
   return prepared;
+}
+
+/** Additive confidence label: how directly a query matches a record. */
+export type MatchConfidence = "exact" | "strong" | "weak";
+
+/** Classify one record for one query; null when the query has no usable tokens. */
+export type MatchClassifier = (record: CatalogRecord) => MatchConfidence | null;
+
+function containsAllTokens(haystack: string, tokens: string[]): boolean {
+  return tokens.every((token) => containsQueryTerm(haystack, token));
+}
+
+/**
+ * Build a reusable classifier for one query. Token presence uses the same
+ * `containsQueryTerm` semantics as ranking, so a label never contradicts
+ * `fit.matchedFields`.
+ *
+ * - exact: normalized query equals the name or an alias, or every query token
+ *   appears in the name/alias identity text.
+ * - strong: every token appears in high-signal descriptive fields (name,
+ *   aliases, tags, categories, subcategory, fit statements).
+ * - weak: matched only through low-signal fields (summary, body, id, external
+ *   ids), or only through the ranker's synonym rescue.
+ * - null: no usable query tokens (empty, stopword-only, or filter-only).
+ */
+export function createMatchClassifier(query: string | undefined): MatchClassifier {
+  const tokens = tokenizeQuery(query ?? "");
+  if (tokens.length === 0) return () => null;
+  const normalizedQuery = tokens.join(" ");
+  return (record) => {
+    const prep = preparedRecord(record);
+    if (
+      prep.nameLower === normalizedQuery ||
+      prep.aliasesLower.includes(normalizedQuery) ||
+      containsAllTokens(prep.matchIdentityText, tokens)
+    ) {
+      return "exact";
+    }
+    if (containsAllTokens(prep.matchHighSignalText, tokens)) return "strong";
+    return "weak";
+  };
+}
+
+/** Classify a single record; prefer `createMatchClassifier` in loops. */
+export function classifyMatch(
+  record: CatalogRecord,
+  query: string | undefined,
+): MatchConfidence | null {
+  return createMatchClassifier(query)(record);
 }
 
 type TokenSpec = { term: string; display: string; weight: number };

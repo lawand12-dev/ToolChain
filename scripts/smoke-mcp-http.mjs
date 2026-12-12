@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
  * Smoke-tests the exact bundled Vercel HTTP MCP handler (api/mcp.mjs) in plain Node.js.
- * Verifies GET is refused, POST tools/list (all 18 tools), and POST tools/call.
+ * Verifies GET is refused, the default 7-tool core profile, a search call, then the
+ * 24-tool full profile (via TOOLCHAIN_PROFILE=full) with a get_playbook call.
+ * The handler resolves the profile per request, so flipping env between calls works.
  */
+delete process.env["TOOLCHAIN_PROFILE"];
 const mod = await import("../api/mcp.mjs");
 
 const getRes = await mod.GET();
@@ -10,77 +13,86 @@ if (getRes.status !== 405) {
   throw new Error(`GET /api/mcp should be 405, got HTTP ${getRes.status}`);
 }
 
-const listReq = new Request("https://toolchain.run/api/mcp", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json, text/event-stream",
-  },
-  body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
-});
-const listRes = await mod.POST(listReq);
-if (listRes.status !== 200) {
-  throw new Error(`POST tools/list failed: HTTP ${listRes.status} ${await listRes.text()}`);
+async function listTools(id) {
+  const res = await mod.POST(
+    new Request("https://toolchain.run/api/mcp", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id, method: "tools/list", params: {} }),
+    }),
+  );
+  if (res.status !== 200) {
+    throw new Error(`POST tools/list failed: HTTP ${res.status} ${await res.text()}`);
+  }
+  const json = await res.json();
+  return (json.result?.tools ?? []).map((t) => t.name);
 }
-const listJson = await listRes.json();
-const toolNames = (listJson.result?.tools ?? []).map((t) => t.name);
+
+const coreTools = await listTools(1);
+const expectedCore = [
+  "search_resources",
+  "get_resource",
+  "compare_resources",
+  "select_stack",
+  "audit_project_manifest",
+  "pin_for",
+  "never_use_for",
+];
 if (
-  toolNames.length !== 18 ||
-  !toolNames.includes("check_compatibility") ||
-  !toolNames.includes("get_playbook") ||
-  !toolNames.includes("resolve_entity") ||
-  !toolNames.includes("select_stack") ||
-  !toolNames.includes("upgrade_plan") ||
-  !toolNames.includes("get_resources") ||
-  !toolNames.includes("audit_project_manifest")
+  coreTools.length !== expectedCore.length ||
+  !expectedCore.every((name) => coreTools.includes(name))
 ) {
   throw new Error(
-    `Expected 18 tools including resolve_entity & audit_project_manifest from tools/list, got ${toolNames.length}`,
+    `Expected default core tools ${expectedCore.join(", ")}, got ${coreTools.length}: ${coreTools.join(", ")}`,
   );
 }
 
-const callReq = new Request("https://toolchain.run/api/mcp", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json, text/event-stream",
-  },
-  body: JSON.stringify({
-    jsonrpc: "2.0",
-    id: 2,
-    method: "tools/call",
-    params: { name: "search_resources", arguments: { query: "postgresql", limit: 3 } },
-  }),
-});
-const callRes = await mod.POST(callReq);
-if (callRes.status !== 200) {
-  throw new Error(`POST tools/call failed: HTTP ${callRes.status} ${await callRes.text()}`);
-}
-const callJson = await callRes.json();
-if (callJson.error || callJson.result?.isError) {
-  throw new Error(`POST tools/call returned error: ${JSON.stringify(callJson)}`);
-}
-
-const pbReq = new Request("https://toolchain.run/api/mcp", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json, text/event-stream",
-  },
-  body: JSON.stringify({
-    jsonrpc: "2.0",
-    id: 3,
-    method: "tools/call",
-    params: { name: "get_playbook", arguments: { slug: "multi-tenant-rls" } },
-  }),
-});
-const pbRes = await mod.POST(pbReq);
-if (pbRes.status !== 200) {
-  throw new Error(`POST get_playbook failed: HTTP ${pbRes.status}`);
-}
-const pbJson = await pbRes.json();
-if (pbJson.error || pbJson.result?.isError) {
-  throw new Error(`POST get_playbook returned error: ${JSON.stringify(pbJson)}`);
+async function callTool(id, name, args) {
+  const res = await mod.POST(
+    new Request("https://toolchain.run/api/mcp", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id,
+        method: "tools/call",
+        params: { name, arguments: args },
+      }),
+    }),
+  );
+  if (res.status !== 200) {
+    throw new Error(`POST tools/call ${name} failed: HTTP ${res.status} ${await res.text()}`);
+  }
+  const json = await res.json();
+  if (json.error || json.result?.isError) {
+    throw new Error(`POST tools/call ${name} returned error: ${JSON.stringify(json)}`);
+  }
 }
 
-process.stdout.write(`HTTP MCP smoke OK (${toolNames.length} tools verified)\n`);
+await callTool(2, "search_resources", { query: "postgresql", limit: 3 });
+
+process.env["TOOLCHAIN_PROFILE"] = "full";
+const fullTools = await listTools(3);
+if (
+  fullTools.length !== 24 ||
+  !fullTools.includes("resolve_entity") ||
+  !fullTools.includes("get_playbook") ||
+  !fullTools.includes("vet_mcp")
+) {
+  throw new Error(
+    `Expected full profile with 24 tools including resolve_entity & vet_mcp, got ${fullTools.length}`,
+  );
+}
+
+await callTool(4, "get_playbook", { slug: "multi-tenant-rls" });
+
+delete process.env["TOOLCHAIN_PROFILE"];
+process.stdout.write(
+  `HTTP MCP smoke OK (core ${coreTools.length} tools, full ${fullTools.length} tools verified)\n`,
+);

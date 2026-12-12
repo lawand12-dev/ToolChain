@@ -22,6 +22,7 @@ maintainer:
 external_ids:
   github_repo: apache/kafka
   purl: pkg:github/apache/kafka@4.4.0
+  context7_id: /apache/kafka
 links:
   official_site: https://kafka.apache.org
   documentation: https://kafka.apache.org/documentation/

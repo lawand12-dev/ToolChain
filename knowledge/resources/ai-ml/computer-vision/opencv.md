@@ -17,6 +17,7 @@ external_ids:
   github_repo: "opencv/opencv"
   pypi_package: "opencv-python"
   purl: "pkg:pypi/opencv-python"
+  context7_id: "/opencv/opencv"
 links:
   official_site: "https://opencv.org"
   documentation: "https://docs.opencv.org/4.x/"

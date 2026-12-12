@@ -24,11 +24,13 @@ import {
 } from "./payload";
 import type { CatalogSource } from "./source";
 import {
+  auditMcpConfigsTool,
   auditProjectManifestTool,
   changesSinceTool,
   checkCompatibilityTool,
   checkDependenciesTool,
   compareResourcesTool,
+  contextPackTool,
   evidenceRefs,
   getCollectionTool,
   getCompatibilityTool,
@@ -38,12 +40,16 @@ import {
   getResources,
   getVersionDeltaTool,
   listTaxonomyTool,
+  neverUseForTool,
+  pinForTool,
   prepareProjectBlueprintTool,
   resolveEntityTool,
   searchFilterHash,
   searchResources,
   selectStackTool,
   upgradePlanTool,
+  verifyCompletionTool,
+  vetMcpTool,
   withState,
 } from "./tools";
 
@@ -69,12 +75,13 @@ export const CORE_TOOL_NAMES = [
   "compare_resources",
   "audit_project_manifest",
   "select_stack",
+  "pin_for",
+  "never_use_for",
 ] as const;
 
 /**
- * Every tool the full profile registers. `check_compatibility` is appended
- * here (deduped) so the fingerprint and profile filter stay correct whether
- * or not catalog-core has adopted it into `MCP_TOOL_NAMES` yet.
+ * Every tool the full profile registers: `MCP_TOOL_NAMES` from catalog-core
+ * (deduped against `check_compatibility` for safety).
  */
 export const ALL_TOOL_NAMES: readonly string[] = [
   ...new Set<string>([...MCP_TOOL_NAMES, "check_compatibility"]),
@@ -84,9 +91,9 @@ export type ToolchainProfile = "core" | "full";
 
 /**
  * Resolve the tool profile from the environment. `TOOLCHAIN_PROFILE=full|core`
- * always wins. Without env, the transport decides: stdio defaults to the slim
- * core profile (~half the tools/list schema bytes), remote HTTP to full
- * (remote clients cannot set env).
+ * always wins. Without env, the transport decides: both stdio and remote HTTP
+ * default to the slim core profile (~half the tools/list schema bytes);
+ * `TOOLCHAIN_PROFILE=full` opts into the full profile.
  */
 export function resolveToolProfile(
   env: Record<string, string | undefined> = process.env,
@@ -722,15 +729,18 @@ export function registerTools(
   registerTool(
     "get_docs_handoff",
     {
-      description: "Context7 handoff bundle per record: context7_id, docs URL, and versions.",
+      description: "Context7 handoff: context7_id, version_for_context7, docs URL, next_call.",
       inputSchema: {
         ids: z.array(z.string()).min(1).max(10),
+        installed_versions: z.record(z.string(), z.string()).optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
-      const out = getDocsHandoffTool(source, args.ids);
+      const out = getDocsHandoffTool(source, args.ids, {
+        installed_versions: args.installed_versions,
+      });
       return { ...finish(out, catalog, args.max_tokens) };
     },
   );
@@ -763,6 +773,216 @@ export function registerTools(
         licensePolicy: args.license_policy,
         maxCvssBlock: args.max_cvss_block,
       });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "pin_for",
+    {
+      description: "Catalog pin + manifest snippet for one record, firewall-gated.",
+      inputSchema: {
+        id: z.string().optional(),
+        name: z.string().optional(),
+        license_policy: z.enum(["permissive-only", "no-copyleft", "any"]).optional(),
+        compatible_with: z.string().optional(),
+        max_cvss_block: z.number().min(0).max(10).optional(),
+        desired_version: z.string().optional(),
+        range_style: z.enum(["exact", "catalog"]).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = pinForTool(source, {
+        id: args.id,
+        name: args.name,
+        licensePolicy: args.license_policy,
+        compatibleWith: args.compatible_with,
+        maxCvssBlock: args.max_cvss_block,
+        desiredVersion: args.desired_version,
+        rangeStyle: args.range_style,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "never_use_for",
+    {
+      description: "Deprecated/EOL/critical-CVSS records to avoid in a pool.",
+      inputSchema: {
+        stack_ids: z.array(z.string()).optional(),
+        category: z.string().optional(),
+        subcategory: z.string().optional(),
+        query: z.string().optional(),
+        limit: z.number().int().min(1).max(50).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = neverUseForTool(source, {
+        stackIds: args.stack_ids,
+        category: args.category,
+        subcategory: args.subcategory,
+        query: args.query,
+        limit: args.limit,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "context_pack",
+    {
+      description: "Budgeted Markdown brief: never-use, pins, compat, pitfalls.",
+      inputSchema: {
+        task: z.string().min(1),
+        stack_ids: z.array(z.string()).optional(),
+        lock_pins: z
+          .union([
+            z.record(z.string(), z.string()),
+            z.array(
+              z.union([
+                z.string(),
+                z.looseObject({
+                  id: z.string(),
+                  version: z.string().optional(),
+                  pinned_version: z.string().optional(),
+                  pin: z.string().optional(),
+                }),
+              ]),
+            ),
+          ])
+          .optional(),
+        budget_tokens: z.number().int().min(0).max(20000).optional(),
+        license_policy: z.enum(["permissive-only", "no-copyleft", "any"]).optional(),
+        task_title: z.string().optional(),
+        requirements: z.array(z.string()).optional(),
+        acceptance_criteria: z.array(z.string()).optional(),
+        token_budget: z.number().int().min(0).optional(),
+        tokens_used: z.number().int().min(0).optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = contextPackTool(source, {
+        task: args.task,
+        stackIds: args.stack_ids,
+        lockPins: args.lock_pins,
+        budgetTokens: args.budget_tokens,
+        licensePolicy: args.license_policy,
+        taskTitle: args.task_title,
+        requirements: args.requirements,
+        acceptanceCriteria: args.acceptance_criteria,
+        tokenBudget: args.token_budget,
+        tokensUsed: args.tokens_used,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "vet_mcp",
+    {
+      description:
+        "Static vetting for one MCP server: publisher match, tool-name collisions, schema-drift pins. Unknown is never safe.",
+      inputSchema: {
+        id: z.string().optional(),
+        name: z.string().optional(),
+        configured_tools: z
+          .array(
+            z.looseObject({
+              name: z.string(),
+              description: z.string().optional(),
+              inputSchema: z.unknown().optional(),
+              annotations: z.unknown().optional(),
+            }),
+          )
+          .optional(),
+        pinned_tools: z
+          .array(z.looseObject({ name: z.string(), fingerprint: z.string() }))
+          .optional(),
+        peer_servers: z
+          .array(z.looseObject({ id: z.string(), tools: z.array(z.string()) }))
+          .optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = vetMcpTool(source, {
+        id: args.id,
+        name: args.name,
+        configuredTools: args.configured_tools,
+        pinnedTools: args.pinned_tools,
+        peerServers: args.peer_servers,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "verify_completion",
+    {
+      description:
+        "Check an agent's done-claims against lock/policy/audit/checks evidence. Missing evidence is unknown, never pass.",
+      inputSchema: {
+        claims: z.array(z.string()).min(1).max(20),
+        lock: z.unknown().optional(),
+        policy: z
+          .looseObject({
+            license_policy: z.string().optional(),
+            allowed_registries: z.array(z.string()).optional(),
+            blocked_packages: z.array(z.string()).optional(),
+          })
+          .optional(),
+        audit: z.unknown().optional(),
+        checks: z
+          .array(
+            z.looseObject({
+              id: z.string(),
+              status: z.enum(["pass", "fail", "skip", "unknown"]),
+              detail: z.string().optional(),
+              evidence: z.unknown().optional(),
+            }),
+          )
+          .optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = verifyCompletionTool(source, {
+        claims: args.claims,
+        lock: args.lock,
+        policy: args.policy,
+        audit: args.audit,
+        checks: args.checks,
+      });
+      return { ...finish(out, catalog, args.max_tokens) };
+    },
+  );
+
+  registerTool(
+    "audit_mcp_configs",
+    {
+      description:
+        "Audit MCP client config contents for plaintext secrets, shell commands, unpinned servers. Secrets masked, names only.",
+      inputSchema: {
+        configs: z
+          .array(z.looseObject({ path: z.string(), content: z.string() }))
+          .min(1)
+          .max(20),
+        cwd: z.string().optional(),
+        max_tokens: z.number().int().min(500).max(20000).optional(),
+      },
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    async (args) => {
+      const out = auditMcpConfigsTool(source, args.configs, { cwd: args.cwd });
       return { ...finish(out, catalog, args.max_tokens) };
     },
   );
@@ -919,7 +1139,7 @@ export function registerTools(
     "taxonomy",
     "toolchain://taxonomy",
     {
-      description: "Complete 9-category / 60-subcategory engineering taxonomy with live counts.",
+      description: "Complete 9-category / 81-subcategory engineering taxonomy with live counts.",
       mimeType: "application/json",
     },
     async (uri) => ({

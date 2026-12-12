@@ -3,8 +3,9 @@ import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
 import { createRateLimiter, GET, getClientIp, POST, rateLimitPerMinFromEnv, STATUS } from "./http";
 
-// These transport tests exercise the full 15-tool surface; the slim core
-// profile is the runtime default and is covered in register.test.ts.
+// These transport tests exercise the full 24-tool surface via the env opt-in;
+// remote HTTP now defaults to the slim core profile (see the STATUS default
+// test below; core registration is also covered in register.test.ts).
 process.env["TOOLCHAIN_PROFILE"] = "full";
 
 // The HTTP transport reads the generated catalog artifacts. CI builds them
@@ -65,8 +66,22 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(body.ok).toBe(true);
     expect(body.catalog_version).toBe(pkg.version);
     expect(body.records).toBeGreaterThan(0);
-    expect(body.tools).toBe(18);
+    expect(body.tools).toBe(24);
     expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
+  });
+
+  it("STATUS defaults to the 7-tool core profile on remote HTTP without env opt-in", async () => {
+    const previous = process.env["TOOLCHAIN_PROFILE"];
+    delete process.env["TOOLCHAIN_PROFILE"];
+    try {
+      const res = await STATUS();
+      expect(res.status).toBe(200);
+      const body = (await res.json()) as { tools: number };
+      expect(body.tools).toBe(7);
+    } finally {
+      if (previous === undefined) delete process.env["TOOLCHAIN_PROFILE"];
+      else process.env["TOOLCHAIN_PROFILE"] = previous;
+    }
   });
 
   it("refuses GET with 405 instead of faking an SSE stream", async () => {
@@ -101,11 +116,12 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
   it("keeps the tools/list payload inside its context budget", async () => {
     const res = await POST(rpc("tools/list", {}, 2));
     const text = await res.text();
-    expect(JSON.parse(text).result.tools).toHaveLength(18);
+    expect(JSON.parse(text).result.tools).toHaveLength(24);
     // Tool definitions are paid on every session, so they carry a hard budget.
-    // Measured ~18.6 KB after check_dependencies (18th tool, full profile).
-    // Re-measure tools/list before raising again.
-    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(19_500);
+    // Measured 24,288 bytes after vet_mcp/verify_completion/audit_mcp_configs
+    // (24 tools, full profile; core profile stays 5 tools). Re-measure
+    // tools/list before raising again.
+    expect(Buffer.byteLength(text, "utf8")).toBeLessThan(25_000);
   });
 
   it("annotates every tool read-only/idempotent/closed-world and declares outputSchemas on main tools", async () => {
@@ -121,7 +137,7 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
       };
     };
     const tools = json.result?.tools ?? [];
-    expect(tools).toHaveLength(18);
+    expect(tools).toHaveLength(24);
     for (const tool of tools) {
       expect(tool.annotations).toEqual({
         readOnlyHint: true,

@@ -54,6 +54,10 @@ describe("prepareProjectBlueprint", () => {
 
     const dbLayer = bp.layers.find((l) => l.layer === "database_storage");
     expect(dbLayer?.candidates.some((c) => c.id === "tech:postgresql")).toBe(true);
+    const pgCandidate = dbLayer?.candidates.find((c) => c.id === "tech:postgresql");
+    expect(pgCandidate?.evidence_ids.length).toBeGreaterThan(0);
+    expect(bp.mcp_servers.every((c) => Array.isArray(c.evidence_ids))).toBe(true);
+    expect(bp.agent_skills.every((c) => Array.isArray(c.evidence_ids))).toBe(true);
     expect(bp.mcp_servers.length).toBeGreaterThan(0);
     expect(bp.agent_skills.length).toBeGreaterThan(0);
     expect(bp.unresolved_decisions.length).toBeGreaterThan(0);

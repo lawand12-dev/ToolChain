@@ -17,6 +17,7 @@ external_ids:
   crates_crate: "axum"
   purl: "pkg:cargo/axum"
   github_repo: "tokio-rs/axum"
+  context7_id: "/tokio-rs/axum"
 links:
   official_site: "https://docs.rs/axum"
   documentation: "https://docs.rs/axum/latest/axum/"

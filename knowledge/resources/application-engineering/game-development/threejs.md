@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source", "javascript", "typescript", "frontend", "performance"]
 maintainer: {name: "Three.js contributors", type: "community", url: "https://threejs.org"}
-external_ids: {npm_package: "three", purl: "pkg:npm/three", github_repo: "mrdoob/three"}
+external_ids: {npm_package: "three", purl: "pkg:npm/three", github_repo: "mrdoob/three", context7_id: "/mrdoob/three.js"}
 links: {official_site: "https://threejs.org", documentation: "https://threejs.org/manual/", repository: "https://github.com/mrdoob/three", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
