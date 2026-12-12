@@ -337,10 +337,13 @@ function parityShape(result: ParityResult) {
     returned: result.returned,
     has_more: result.has_more,
     query: result.query,
+    match_summary: result.match_summary,
+    weak_only: result.weak_only,
     items: result.items.map((i) => ({
       id: i.record.id,
       relevance: i.relevance,
       fit: i.fit,
+      match: i.match ?? null,
     })),
     diagnostics: result.diagnostics ?? null,
   };
@@ -515,8 +518,78 @@ describe("searchCatalogWithMeta FTS parity with catalog-core", () => {
       "tech:fit-only",
       "tech:tag-only",
     ]);
+    expect(Object.fromEntries(sqlite.items.map((i) => [i.record.id, i.match]))).toEqual({
+      "tech:alias-only": "exact",
+      "tech:body-whole": "weak",
+      "tech:fit-only": "strong",
+      "tech:tag-only": "strong",
+    });
+    expect(sqlite.match_summary).toEqual({ exact: 1, strong: 2, weak: 1 });
+    expect(sqlite.weak_only).toBe(false);
     // Subset path taken (FTS + JSON-substring superset), not a full scan.
     expect(handle.cache?.records).toBeUndefined();
+    db.close();
+  });
+
+  it("SQLite labels body-only weak hits and weak_only exactly like catalog-core", () => {
+    const db = new DatabaseSync(":memory:");
+    db.exec(`PRAGMA foreign_keys = ON;${SCHEMA_SQL}`);
+    const records = [
+      makeTestRecord({
+        id: "tech:strong-tag",
+        name: "Wind Kit",
+        tags: ["zephyr"],
+        summary: "helper kit",
+        categories: ["data"],
+      }),
+      makeTestRecord({
+        id: "tech:weak-body",
+        name: "Quiet Tool",
+        summary: "quiet helper",
+        _body: "zephyr internals with quasar traces",
+      }),
+      makeTestRecord({
+        id: "tech:weak-summary",
+        name: "Plain Tool",
+        summary: "zephyr friendly helper with quasar notes",
+      }),
+    ];
+    db.exec("BEGIN");
+    for (const r of records) for (const s of insertsForRecord(r)) db.exec(s);
+    db.exec("COMMIT");
+    db.exec(FTS_POPULATE_SQL);
+
+    const handle: CatalogDb = { db };
+    const sqlite = searchCatalogWithMeta(handle, { query: "zephyr", limit: 5 });
+    const core = searchResourcesWithMeta(records, { query: "zephyr", limit: 5 });
+    expect(parityShape(sqlite as ParityResult)).toEqual(parityShape(core));
+    expect(sqlite.items.map((i) => i.record.id)).toEqual([
+      "tech:strong-tag",
+      "tech:weak-summary",
+      "tech:weak-body",
+    ]);
+    expect(sqlite.match_summary).toEqual({ exact: 0, strong: 1, weak: 2 });
+    expect(sqlite.weak_only).toBe(false);
+    expect(handle.cache?.records).toBeUndefined();
+
+    const weakOnly = searchCatalogWithMeta(handle, { query: "quasar", limit: 5 });
+    const coreWeakOnly = searchResourcesWithMeta(records, { query: "quasar", limit: 5 });
+    expect(parityShape(weakOnly as ParityResult)).toEqual(parityShape(coreWeakOnly));
+    expect(weakOnly.items.every((i) => i.match === "weak")).toBe(true);
+    expect(weakOnly.match_summary).toEqual({ exact: 0, strong: 0, weak: 2 });
+    expect(weakOnly.weak_only).toBe(true);
+    db.close();
+  });
+
+  it("omits match labels for filter-only listings", () => {
+    const { db } = parityFixture();
+    const handle: CatalogDb = { db };
+    const result = searchCatalogWithMeta(handle, { category: "data-storage", limit: 5 });
+    expect(result.total).toBe(1);
+    expect(result.items[0]?.match).toBeUndefined();
+    expect(result.items[0] && "match" in result.items[0]).toBe(false);
+    expect(result.match_summary).toEqual({ exact: 0, strong: 0, weak: 0 });
+    expect(result.weak_only).toBe(false);
     db.close();
   });
 

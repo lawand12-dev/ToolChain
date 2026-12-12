@@ -420,6 +420,8 @@ function ftsSubsetRecords(c: CatalogDb, filters: SearchFilters): CatalogRecord[]
  * JSON-substring ids load only a superset of the core candidates, then the
  * same candidate gate/filter/rank pipeline as the JSON transport runs on
  * that subset (hard filters included), reproducing core results exactly.
+ * Both paths finish in the shared `toSearchResult`, which derives the
+ * `match` labels and `match_summary` from the same helper as catalog-core.
  * Symbol,
  * scoped, filter-only, and zero-FTS-hit queries fall back to the full scan
  * over all records, preserving JSON-source parity and zero-hit diagnostics.

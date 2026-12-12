@@ -1,16 +1,35 @@
 import { filterResources } from "./filter.js";
-import { preparedRecord, rankResources } from "./rank.js";
+import type { MatchConfidence } from "./rank.js";
+import { createMatchClassifier, preparedRecord, rankResources } from "./rank.js";
 import { tokenizeQuery } from "./tokenize.js";
 import type { CatalogRecord, ScoredRecord, SearchFilters } from "./types.js";
 
+/**
+ * A ranked item with an additive confidence label. `match` is omitted for
+ * no-query/filter-only listings so callers never mistake catalog order for
+ * relevance.
+ */
+export type SearchResultItem = ScoredRecord & { match?: MatchConfidence };
+
+/** Counts by confidence over every query-matched record, before the limit. */
+export type MatchSummary = {
+  exact: number;
+  strong: number;
+  weak: number;
+};
+
 /** Search results plus pagination metadata shared by every transport. */
 export type CatalogSearchResult = {
-  items: ScoredRecord[];
+  items: SearchResultItem[];
   /** Number of records that matched before the limit was applied. */
   total: number;
   returned: number;
   has_more: boolean;
   query: string | null;
+  /** Confidence counts over the pre-limit matched set; all zero without a query. */
+  match_summary: MatchSummary;
+  /** True when results exist but none are exact or strong (all weak). */
+  weak_only: boolean;
   /** Present only on zero hits: which single relaxation would recover results. */
   diagnostics?: SearchDiagnostics;
   /** Present when requested: value counts over the query-matched set. */
@@ -167,14 +186,24 @@ export function toSearchResult(
 ): CatalogSearchResult {
   const hasQuery = Boolean(filters.query?.trim());
   const matched = hasQuery ? ranked.filter((item) => item.fit.matchedFields.length > 0) : ranked;
+  const classify = createMatchClassifier(filters.query);
+  const matchSummary: MatchSummary = { exact: 0, strong: 0, weak: 0 };
+  const labelled: SearchResultItem[] = matched.map((item) => {
+    const match = classify(item.record);
+    if (!match) return item;
+    matchSummary[match] += 1;
+    return { ...item, match };
+  });
   const limit = Math.max(0, filters.limit ?? 5);
-  const items = matched.slice(0, limit);
+  const items = labelled.slice(0, limit);
   return {
     items,
     total: matched.length,
     returned: items.length,
     has_more: matched.length > items.length,
     query: filters.query?.trim() || null,
+    match_summary: matchSummary,
+    weak_only: matchSummary.weak > 0 && matchSummary.exact === 0 && matchSummary.strong === 0,
   };
 }
 
@@ -195,6 +224,6 @@ export function searchResourcesWithMeta(
 export function searchResources(
   records: CatalogRecord[],
   filters: SearchFilters = {},
-): ScoredRecord[] {
+): SearchResultItem[] {
   return searchResourcesWithMeta(records, filters).items;
 }
