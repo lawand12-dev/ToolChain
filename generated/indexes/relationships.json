@@ -7591,6 +7591,14 @@
     ],
     "incoming": []
   },
+  "tech:acorn": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:acorn-walk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:actionlint": {
     "outgoing": [
       {
@@ -8361,6 +8369,10 @@
     ],
     "incoming": []
   },
+  "tech:ajv-formats": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:akamai": {
     "outgoing": [
       {
@@ -9113,6 +9125,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:ansi-styles": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ansible": {
     "outgoing": [
       {
@@ -9241,6 +9257,10 @@
         ]
       }
     ]
+  },
+  "tech:anthropic-ai-sdk": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:anthropic-api": {
     "outgoing": [
@@ -9578,6 +9598,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:apidevtools-json-schema-ref-parser": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:apify": {
@@ -10077,6 +10101,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:arg": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:argcomplete": {
@@ -11707,6 +11735,10 @@
     ],
     "incoming": []
   },
+  "tech:autoprefixer": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:av": {
     "outgoing": [],
     "incoming": []
@@ -12240,6 +12272,22 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:aws-sdk-client-bedrock-runtime": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aws-sdk-client-s3": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aws-sdk-credential-providers": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aws-sdk-s3-request-presigner": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:awswrangler": {
@@ -12866,6 +12914,10 @@
       }
     ]
   },
+  "tech:babel-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:babyagi": {
     "outgoing": [
       {
@@ -13381,6 +13433,10 @@
         ]
       }
     ]
+  },
+  "tech:basic-auth": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:bat": {
     "outgoing": [],
@@ -14038,6 +14094,10 @@
     ],
     "incoming": []
   },
+  "tech:bignumber-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:bigquery": {
     "outgoing": [
       {
@@ -14557,6 +14617,10 @@
     ],
     "incoming": []
   },
+  "tech:body-parser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:boltcms": {
     "outgoing": [
       {
@@ -14839,6 +14903,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:boxen": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:bpftrace": {
@@ -15880,6 +15948,10 @@
     ],
     "incoming": []
   },
+  "tech:bundle-name": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:burp": {
     "outgoing": [
       {
@@ -16240,6 +16312,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:cac": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cacheable": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:cachecontrol": {
@@ -17287,6 +17367,10 @@
     ],
     "incoming": []
   },
+  "tech:chai": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:chakra-ui": {
     "outgoing": [
       {
@@ -17809,6 +17893,10 @@
       }
     ]
   },
+  "tech:cheerio": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cherrypy": {
     "outgoing": [
       {
@@ -17884,6 +17972,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:chokidar": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:chroma": {
@@ -18097,6 +18189,10 @@
     ],
     "incoming": []
   },
+  "tech:citty": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:citus": {
     "outgoing": [
       {
@@ -18150,6 +18246,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:cjs-module-lexer": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:clang": {
@@ -18865,6 +18965,10 @@
       }
     ]
   },
+  "tech:cli-spinners": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:click": {
     "outgoing": [
       {
@@ -19261,6 +19365,10 @@
       }
     ]
   },
+  "tech:cliui": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:clojure": {
     "outgoing": [
       {
@@ -19312,6 +19420,10 @@
         ]
       }
     ]
+  },
+  "tech:clone-deep": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:cloud-sql": {
     "outgoing": [
@@ -20870,6 +20982,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:colorette": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:colorlog": {
     "outgoing": [],
     "incoming": []
@@ -20977,6 +21093,10 @@
     ],
     "incoming": []
   },
+  "tech:compare-versions": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:compose-multiplatform": {
     "outgoing": [
       {
@@ -21057,6 +21177,10 @@
       }
     ]
   },
+  "tech:compression": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:conan": {
     "outgoing": [
       {
@@ -21113,6 +21237,10 @@
     ],
     "incoming": []
   },
+  "tech:concurrently": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:conda": {
     "outgoing": [
       {
@@ -21149,6 +21277,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:conf": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:confident-ai": {
@@ -21378,6 +21510,10 @@
         ]
       }
     ]
+  },
+  "tech:consola": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:construct3": {
     "outgoing": [
@@ -21669,6 +21805,10 @@
     ],
     "incoming": []
   },
+  "tech:cookie": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:coolify": {
     "outgoing": [
       {
@@ -21836,6 +21976,10 @@
     ],
     "incoming": []
   },
+  "tech:cors": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cosign": {
     "outgoing": [
       {
@@ -21946,6 +22090,10 @@
         ]
       }
     ]
+  },
+  "tech:cosmiconfig": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:cosmosdb": {
     "outgoing": [
@@ -22584,6 +22732,14 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:cross-env": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cross-spawn": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:crossplane": {
     "outgoing": [
       {
@@ -22609,6 +22765,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:crossws": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:cryengine": {
@@ -22677,7 +22837,15 @@
     ],
     "incoming": []
   },
+  "tech:css-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cssselect2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:csv-parse": {
     "outgoing": [],
     "incoming": []
   },
@@ -23148,6 +23316,10 @@
     "incoming": []
   },
   "tech:d3": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:d3-dsv": {
     "outgoing": [],
     "incoming": []
   },
@@ -23983,6 +24155,10 @@
     ],
     "incoming": []
   },
+  "tech:debounce": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:debug": {
     "outgoing": [
       {
@@ -24003,7 +24179,19 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:decimal-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:decorator": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dedent": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:deep-equal": {
     "outgoing": [],
     "incoming": []
   },
@@ -24240,6 +24428,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:deepmerge": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:deepseek": {
@@ -24524,6 +24716,10 @@
         ]
       }
     ]
+  },
+  "tech:default-browser": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:defold": {
     "outgoing": [
@@ -25093,6 +25289,10 @@
       }
     ]
   },
+  "tech:devalue": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:devcontainers": {
     "outgoing": [
       {
@@ -25201,6 +25401,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:devtools-protocol": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:dgraph": {
@@ -27478,6 +27682,10 @@
       }
     ]
   },
+  "tech:dot-prop": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:dotenv": {
     "outgoing": [
       {
@@ -27492,6 +27700,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:dotenv-expand": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:dotnet-maui": {
@@ -29186,6 +29398,10 @@
     ],
     "incoming": []
   },
+  "tech:ejs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:elasticsearch": {
     "outgoing": [
       {
@@ -29327,6 +29543,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:electric-sql-pglite": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:electrode": {
@@ -29973,6 +30193,14 @@
     ],
     "incoming": []
   },
+  "tech:emittery": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:empathic": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:emscripten": {
     "outgoing": [
       {
@@ -30013,6 +30241,14 @@
       }
     ]
   },
+  "tech:enhanced-resolve": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:enquirer": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ent": {
     "outgoing": [
       {
@@ -30034,6 +30270,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:entities": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:env-paths": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:envoy": {
@@ -30304,6 +30548,10 @@
     ],
     "incoming": []
   },
+  "tech:es-module-lexer": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:esbuild": {
     "outgoing": [
       {
@@ -30390,6 +30638,18 @@
         ]
       }
     ]
+  },
+  "tech:escape-html": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:escape-string-regexp": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:escodegen": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:eslint": {
     "outgoing": [
@@ -30501,6 +30761,18 @@
       }
     ]
   },
+  "tech:eslint-config-prettier": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-import": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-react": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:esp-idf": {
     "outgoing": [
       {
@@ -30544,6 +30816,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:espree": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:esprima": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:etcd": {
@@ -30650,6 +30930,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:eventemitter3": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:evergreen": {
@@ -30828,6 +31112,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:exceljs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:exchange-calendars": {
@@ -31472,6 +31760,14 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:fast-csv": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fast-deep-equal": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:fast-glob": {
     "outgoing": [
       {
@@ -31511,6 +31807,10 @@
         ]
       }
     ]
+  },
+  "tech:fast-xml-parser": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:fastapi": {
     "outgoing": [
@@ -32008,6 +32308,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:fastq": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:faust": {
     "outgoing": [
       {
@@ -32201,6 +32505,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:figures": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:filelock": {
@@ -32788,6 +33096,10 @@
     "incoming": []
   },
   "tech:flatbuffers": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:flatted": {
     "outgoing": [],
     "incoming": []
   },
@@ -34937,6 +35249,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:get-port": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:gevent": {
     "outgoing": [],
     "incoming": []
@@ -35305,6 +35621,10 @@
         ]
       }
     ]
+  },
+  "tech:giget": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:gin": {
     "outgoing": [
@@ -36754,6 +37074,18 @@
       }
     ]
   },
+  "tech:global-modules": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:global-prefix": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:globby": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:glommio": {
     "outgoing": [
       {
@@ -37815,7 +38147,19 @@
     ],
     "incoming": []
   },
+  "tech:google-auth-library": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:google-cloud-aiplatform": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:google-cloud-storage": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:google-genai": {
     "outgoing": [],
     "incoming": []
   },
@@ -38018,6 +38362,10 @@
       }
     ]
   },
+  "tech:got": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:govuk-frontend": {
     "outgoing": [
       {
@@ -38180,6 +38528,10 @@
         ]
       }
     ]
+  },
+  "tech:graceful-fs": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:gradio": {
     "outgoing": [
@@ -39158,6 +39510,14 @@
     ],
     "incoming": []
   },
+  "tech:grpc-grpc-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:grpc-proto-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:grpcurl": {
     "outgoing": [
       {
@@ -39681,6 +40041,10 @@
     ],
     "incoming": []
   },
+  "tech:handlebars": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hangfire": {
     "outgoing": [
       {
@@ -39777,6 +40141,10 @@
         ]
       }
     ]
+  },
+  "tech:happy-dom": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:haproxy": {
     "outgoing": [
@@ -40180,6 +40548,10 @@
       }
     ]
   },
+  "tech:hast-util-to-html": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hasura": {
     "outgoing": [
       {
@@ -40450,6 +40822,10 @@
         ]
       }
     ]
+  },
+  "tech:he": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:headlamp": {
     "outgoing": [
@@ -41331,6 +41707,10 @@
     ],
     "incoming": []
   },
+  "tech:highlight-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hnswlib": {
     "outgoing": [
       {
@@ -41676,7 +42056,15 @@
       }
     ]
   },
+  "tech:hosted-git-info": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hpack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:htmlparser2": {
     "outgoing": [],
     "incoming": []
   },
@@ -41692,6 +42080,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:http-proxy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:http-proxy-middleware": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:httpcore": {
@@ -42351,6 +42747,10 @@
     ],
     "incoming": []
   },
+  "tech:idb": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:idris": {
     "outgoing": [
       {
@@ -42399,6 +42799,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ignore": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:imagemagick": {
@@ -42485,6 +42889,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:import-meta-resolve": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:importlib-metadata": {
@@ -42692,6 +43100,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ini": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:inquirer": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:insightface": {
@@ -43000,6 +43416,10 @@
     "incoming": []
   },
   "tech:ipython": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:is-installed-globally": {
     "outgoing": [],
     "incoming": []
   },
@@ -44352,6 +44772,10 @@
       }
     ]
   },
+  "tech:jose": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:joserfc": {
     "outgoing": [],
     "incoming": []
@@ -44467,6 +44891,14 @@
       }
     ]
   },
+  "tech:js-cookie": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:js-yaml": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:jsdom": {
     "outgoing": [
       {
@@ -44481,6 +44913,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:json-schema": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:json-schema-traverse": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:json-stringify-safe": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:jsonnet": {
@@ -45537,6 +45981,10 @@
       }
     ]
   },
+  "tech:katex": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:kedro": {
     "outgoing": [
       {
@@ -45832,6 +46280,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:keyv": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:kibana": {
@@ -46156,6 +46608,10 @@
     ],
     "incoming": []
   },
+  "tech:kleur": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:knex": {
     "outgoing": [
       {
@@ -46209,6 +46665,10 @@
         ]
       }
     ]
+  },
+  "tech:knip": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:knockout": {
     "outgoing": [
@@ -50023,6 +50483,10 @@
     ],
     "incoming": []
   },
+  "tech:lilconfig": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:lime": {
     "outgoing": [
       {
@@ -51409,6 +51873,10 @@
     ],
     "incoming": []
   },
+  "tech:log-symbols": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:logrus": {
     "outgoing": [
       {
@@ -51675,6 +52143,10 @@
         ]
       }
     ]
+  },
+  "tech:lru-cache": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:ltrace": {
     "outgoing": [
@@ -52191,6 +52663,10 @@
     ],
     "incoming": []
   },
+  "tech:magic-string": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:magit": {
     "outgoing": [
       {
@@ -52372,6 +52848,10 @@
         ]
       }
     ]
+  },
+  "tech:make-dir": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:mako": {
     "outgoing": [],
@@ -52587,6 +53067,10 @@
     "incoming": []
   },
   "tech:markdown": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:markdown-it": {
     "outgoing": [],
     "incoming": []
   },
@@ -53013,6 +53497,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:mdast-util-from-markdown": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mdbook": {
@@ -53595,6 +54083,10 @@
       }
     ]
   },
+  "tech:memoize-one": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:memray": {
     "outgoing": [],
     "incoming": []
@@ -53624,6 +54116,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:meow": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mercurial": {
@@ -53875,6 +54371,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:micromark": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:micromatch": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:micronaut": {
@@ -54202,6 +54706,10 @@
     ],
     "incoming": []
   },
+  "tech:minimist": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:minitest": {
     "outgoing": [
       {
@@ -54449,6 +54957,10 @@
       }
     ]
   },
+  "tech:mitt": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mixpanel": {
     "outgoing": [
       {
@@ -54538,6 +55050,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:mkdirp": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mkdocs-material": {
@@ -55849,6 +56365,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:msgpackr": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:msrest": {
     "outgoing": [],
     "incoming": []
@@ -56795,6 +57315,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:napi-rs-canvas": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:narwhals": {
@@ -58868,6 +59392,14 @@
       }
     ]
   },
+  "tech:node-fetch": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:node-forge": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:nodeenv": {
     "outgoing": [],
     "incoming": []
@@ -59817,6 +60349,10 @@
     ],
     "incoming": []
   },
+  "tech:normalize-package-data": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:notepad-plus-plus": {
     "outgoing": [
       {
@@ -59980,6 +60516,14 @@
         ]
       }
     ]
+  },
+  "tech:npm-normalize-package-bin": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:npm-package-arg": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:nsq": {
     "outgoing": [
@@ -61007,6 +61551,18 @@
     ],
     "incoming": []
   },
+  "tech:octokit-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:octokit-plugin-paginate-rest": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:octokit-rest": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:odata": {
     "outgoing": [
       {
@@ -61055,6 +61611,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ofetch": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:oh-my-posh": {
@@ -61658,6 +62218,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:open": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:open-instruct": {
@@ -62816,6 +63380,10 @@
         ]
       }
     ]
+  },
+  "tech:openid-client": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:openj9": {
     "outgoing": [
@@ -64743,6 +65311,26 @@
     ],
     "incoming": []
   },
+  "tech:p-limit": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:p-map": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:p-queue": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:p-retry": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:p-timeout": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pa11y": {
     "outgoing": [
       {
@@ -65243,6 +65831,14 @@
     ],
     "incoming": []
   },
+  "tech:papaparse": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:paralleldrive-cuid2": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:paramiko": {
     "outgoing": [],
     "incoming": []
@@ -65376,6 +65972,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:parse5": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:parseable": {
@@ -65568,6 +66168,10 @@
       }
     ]
   },
+  "tech:path-to-regexp": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pathspec": {
     "outgoing": [],
     "incoming": []
@@ -65659,6 +66263,10 @@
     "incoming": []
   },
   "tech:pdf-lib": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pdfjs-dist": {
     "outgoing": [],
     "incoming": []
   },
@@ -66934,6 +67542,10 @@
     ],
     "incoming": []
   },
+  "tech:picocolors": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:picomatch": {
     "outgoing": [],
     "incoming": [
@@ -67105,6 +67717,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:pino-pretty": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:pinot": {
@@ -68448,6 +69064,18 @@
     "incoming": []
   },
   "tech:postcss": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:postcss-import": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:postcss-load-config": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:postcss-nested": {
     "outgoing": [],
     "incoming": []
   },
@@ -70426,6 +71054,10 @@
     ],
     "incoming": []
   },
+  "tech:prismjs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:privy": {
     "outgoing": [
       {
@@ -70836,6 +71468,10 @@
       }
     ]
   },
+  "tech:prompts": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:propel": {
     "outgoing": [
       {
@@ -70927,7 +71563,23 @@
       }
     ]
   },
+  "tech:prosemirror-model": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:prosemirror-state": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:prosemirror-view": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:protobuf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:protobufjs": {
     "outgoing": [],
     "incoming": []
   },
@@ -77316,6 +77968,10 @@
       }
     ]
   },
+  "tech:react-redux": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:react-router": {
     "outgoing": [
       {
@@ -77377,6 +78033,10 @@
       }
     ]
   },
+  "tech:read-pkg": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:readability-lxml": {
     "outgoing": [],
     "incoming": []
@@ -77425,6 +78085,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:recast": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:recharts": {
@@ -78040,6 +78704,10 @@
       }
     ]
   },
+  "tech:redux-thunk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:redux-toolkit": {
     "outgoing": [
       {
@@ -78138,6 +78806,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:remark-gfm": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:remark-parse": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:remix": {
@@ -78690,6 +79366,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:rfdc": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:rhino": {
     "outgoing": [
       {
@@ -79154,6 +79834,14 @@
         ]
       }
     ]
+  },
+  "tech:rollup-plugin-commonjs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rollup-pluginutils": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:rpgmaker": {
     "outgoing": [
@@ -79898,6 +80586,10 @@
         ]
       }
     ]
+  },
+  "tech:run-applescript": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:runloop": {
     "outgoing": [
@@ -80834,6 +81526,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:safe-stable-stringify": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:safetensors": {
     "outgoing": [],
     "incoming": []
@@ -81103,6 +81799,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:sax": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sbcl": {
     "outgoing": [
       {
@@ -81238,6 +81938,10 @@
     "incoming": []
   },
   "tech:schema": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:schema-utils": {
     "outgoing": [],
     "incoming": []
   },
@@ -82722,6 +83426,10 @@
     ],
     "incoming": []
   },
+  "tech:serialize-javascript": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:serilog": {
     "outgoing": [
       {
@@ -82754,6 +83462,10 @@
     ],
     "incoming": []
   },
+  "tech:serve-static": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:serverless-framework": {
     "outgoing": [
       {
@@ -82779,6 +83491,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:set-cookie-parser": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:setuptools": {
@@ -83509,6 +84225,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:sinonjs-fake-timers": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:skaffold": {
     "outgoing": [
       {
@@ -83827,6 +84547,10 @@
     ],
     "incoming": []
   },
+  "tech:slugify": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:smalltalk": {
     "outgoing": [
       {
@@ -83872,6 +84596,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:smol-toml": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:smolagents": {
@@ -84903,6 +85631,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:spdx-correct": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:spdx-expression-parse": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:spdx-license-ids": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:spec-kit": {
@@ -86305,6 +87045,10 @@
       }
     ]
   },
+  "tech:srvx": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sse-starlette": {
     "outgoing": [],
     "incoming": []
@@ -87275,6 +88019,18 @@
     ],
     "incoming": []
   },
+  "tech:string-width": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:stringify-object": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:strip-ansi": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:stripe-node": {
     "outgoing": [
       {
@@ -87764,6 +88520,10 @@
       }
     ]
   },
+  "tech:superagent": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:superagi": {
     "outgoing": [
       {
@@ -87778,6 +88538,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:supertest": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:supertokens": {
@@ -87848,6 +88612,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:supports-color": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:surrealdb": {
@@ -89357,6 +90125,10 @@
       }
     ]
   },
+  "tech:tanstack-react-virtual": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tanstack-router": {
     "outgoing": [
       {
@@ -89540,6 +90312,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:tapable": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:tarantool": {
@@ -90214,6 +90990,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:terminal-link": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:terminusdb": {
     "outgoing": [
       {
@@ -90883,6 +91663,10 @@
     ],
     "incoming": []
   },
+  "tech:terser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:testcafe": {
     "outgoing": [
       {
@@ -90948,6 +91732,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:testing-library-dom": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:testing-library-jest-dom": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:testing-library-user-event": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:testng": {
@@ -91041,6 +91837,10 @@
         ]
       }
     ]
+  },
+  "tech:text-table": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:text-unidecode": {
     "outgoing": [],
@@ -92216,6 +93016,10 @@
     ],
     "incoming": []
   },
+  "tech:tough-cookie": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tox": {
     "outgoing": [
       {
@@ -92935,6 +93739,10 @@
     ],
     "incoming": []
   },
+  "tech:tree-kill": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:trilium": {
     "outgoing": [
       {
@@ -93584,6 +94392,14 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:ts-jest": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ts-node": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tsed": {
     "outgoing": [
       {
@@ -93605,6 +94421,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:tslib": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:tsoa": {
@@ -93865,6 +94685,10 @@
     ],
     "incoming": []
   },
+  "tech:tweetnacl": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:twilio": {
     "outgoing": [
       {
@@ -94027,6 +94851,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:type-fest": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:typedb": {
@@ -95059,6 +95887,18 @@
     ],
     "incoming": []
   },
+  "tech:typescript-eslint": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:typescript-eslint-eslint-plugin": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:typescript-eslint-parser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:typesense": {
     "outgoing": [
       {
@@ -95489,6 +96329,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:unenv": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:unified": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:unity": {
@@ -96266,6 +97114,18 @@
         ]
       }
     ]
+  },
+  "tech:valibot": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:validate-npm-package-name": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:validator": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:validators": {
     "outgoing": [],
@@ -97721,6 +98581,10 @@
         ]
       }
     ]
+  },
+  "tech:vite-node": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:vitepress": {
     "outgoing": [
@@ -99760,6 +100624,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:watchpack": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:waterline": {
     "outgoing": [
       {
@@ -100386,6 +101254,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:which": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:whisper": {
     "outgoing": [
       {
@@ -100603,6 +101475,10 @@
         ]
       }
     ]
+  },
+  "tech:why-is-node-running": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:whylogs": {
     "outgoing": [
@@ -101356,6 +102232,14 @@
     ],
     "incoming": []
   },
+  "tech:wrap-ansi": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:write-file-atomic": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ws": {
     "outgoing": [
       {
@@ -101638,6 +102522,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:xml2js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:xmltodict": {
     "outgoing": [],
     "incoming": []
@@ -101756,6 +102644,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:yaml": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:yamllint": {
@@ -101935,6 +102827,10 @@
         ]
       }
     ]
+  },
+  "tech:yoctocolors": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:yugabytedb": {
     "outgoing": [

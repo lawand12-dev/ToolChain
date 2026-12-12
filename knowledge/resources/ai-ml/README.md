@@ -10,6 +10,9 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [@anthropic-ai/sdk](./model-providers/anthropic-ai-sdk.md) | `tech:anthropic-ai-sdk` | `library` | `1.20.0` | `Apache-2.0` | active (partially_verified) | The official TypeScript library for the Anthropic API. |
+| [@aws-sdk/client-bedrock-runtime](./model-providers/aws-sdk-client-bedrock-runtime.md) | `tech:aws-sdk-client-bedrock-runtime` | `library` | `3.1189.0` | `Apache-2.0` | active (partially_verified) | AWS SDK for JavaScript Bedrock Runtime Client for Node.js, Browser and React Native. |
+| [@google/genai](./model-providers/google-genai.md) | `tech:google-genai` | `library` | `3.9.0` | `Apache-2.0` | active (partially_verified) | [![NPM Downloads](https://img.shields.io/npm/dw/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai) [![Node. |
 | [AI21 Labs](./model-providers/ai21.md) | `tech:ai21` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | AI21 Labs hosted API for its Jamba and Jurassic model families with enterprise text-generation and summarization endpoints. |
 | [Amazon Bedrock](./model-providers/amazon-bedrock.md) | `tech:amazon-bedrock` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | AWS managed service providing access to foundation models from AWS and third parties via Converse and InvokeModel APIs with IAM-based authentication. |
 | [Anthropic Claude API](./model-providers/anthropic-api.md) | `tech:anthropic-api` | `cloud_service` | `2.16.0` | `MIT` | active (verified) | Hosted frontier AI platform for Claude models featuring the Messages API, extended thinking, prompt caching, tool use, and MCP integration. |
@@ -120,11 +123,13 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 | [Apache MXNet](./ai-sdks-frameworks/mxnet.md) | `tech:mxnet` | `library` | `1.9.1` | `Apache-2.0` | archived (partially_verified) | Apache-2.0 archived deep-learning framework for training/deploying neural networks; legacy projects only, not new work. |
 | [astropy](./ai-sdks-frameworks/astropy.md) | `tech:astropy` | `library` | `8.0.3` | `BSD-3-Clause` | active (partially_verified) | Astronomy and astrophysics core library. |
 | [AutoGluon](./ai-sdks-frameworks/autogluon.md) | `tech:autogluon` | `library` | `1.6.3` | `Apache-2.0` | active (partially_verified) | Apache-2.0 AWS AutoML toolkit for tabular, text, image, and time-series prediction with automated model selection and ensembling. |
+| [bignumber.js](./ai-sdks-frameworks/bignumber-js.md) | `tech:bignumber-js` | `library` | `11.1.5` | `MIT` | active (partially_verified) | A library for arbitrary-precision decimal and non-decimal arithmetic. |
 | [biopython](./ai-sdks-frameworks/biopython.md) | `tech:biopython` | `library` | `1.88` | `LicenseRef-Biopython-License-Agreement` | active (partially_verified) | Freely available tools for computational molecular biology. |
 | [Candle](./ai-sdks-frameworks/candle.md) | `tech:candle` | `library` | `unknown` | `MIT` | active (partially_verified) | Minimal Rust ML framework from Hugging Face for running and training transformer models with CPU/GPU support and safetensors loading. |
 | [CatBoost](./ai-sdks-frameworks/catboost.md) | `tech:catboost` | `library` | `1.2.10` | `Apache-2.0` | active (partially_verified) | Apache-2.0 gradient-boosting library from Yandex for tabular ML with strong native categorical-feature handling, CPU/GPU. |
 | [cloudpickle](./ai-sdks-frameworks/cloudpickle.md) | `tech:cloudpickle` | `library` | `3.1.3` | `BSD-3-Clause` | active (partially_verified) | Pickler class to extend the standard pickle.Pickler functionality. |
 | [Darts (Unit8)](./ai-sdks-frameworks/darts.md) | `tech:darts` | `library` | `0.48.1` | `Apache-2.0` | active (partially_verified) | Apache-2.0 Python time-series forecasting library from Unit8 with a unified API for classical, machine-learning, and deep-learning forecasters. |
+| [decimal.js](./ai-sdks-frameworks/decimal-js.md) | `tech:decimal-js` | `library` | `10.6.0` | `MIT` | active (partially_verified) | An arbitrary-precision Decimal type for JavaScript. |
 | [DendroPy](./ai-sdks-frameworks/dendropy.md) | `tech:dendropy` | `library` | `5.1.3` | `BSD License` | active (partially_verified) | A Python library for phylogenetics and phylogenetic computing: reading, writing, simulation, processing and manipulation of phylogenetic trees (phylogenies) and characters. |
 | [DSPy](./ai-sdks-frameworks/dspy.md) | `tech:dspy` | `library` | `3.5.0` | `MIT` | active (verified) | Stanford Python framework programming LLMs with typed signatures and optimizers that compile prompts/weights against metrics. |
 | [ete3](./ai-sdks-frameworks/ete3.md) | `tech:ete3` | `library` | `3.1.3` | `GNU General Public License (GPL)` | active (partially_verified) | A Python Environment for (phylogenetic) Tree Exploration. |
@@ -256,6 +261,7 @@ Foundation models, model APIs, inference engines, ML/AI SDKs, RAG/web retrieval,
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [@napi-rs/canvas](./computer-vision/napi-rs-canvas.md) | `tech:napi-rs-canvas` | `library` | `1.2.1` | `MIT` | active (partially_verified) | Canvas for Node.js with skia backend. |
 | [Albumentations](./computer-vision/albumentations.md) | `tech:albumentations` | `library` | `2.0.8` | `MIT` | active (partially_verified) | MIT Python library for fast image/video data augmentation with composable transforms for training pipelines. |
 | [BLIP](./computer-vision/blip.md) | `tech:blip` | `library` | `unknown` | `BSD-3-Clause` | maintenance (partially_verified) | Salesforce vision-language research library for image captioning, visual question answering, and image-text retrieval. |
 | [cellpose](./computer-vision/cellpose.md) | `tech:cellpose` | `library` | `4.2.1.1` | `BSD License` | active (partially_verified) | Anatomical segmentation algorithm. |
