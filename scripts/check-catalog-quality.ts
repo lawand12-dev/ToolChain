@@ -121,6 +121,32 @@ for (const file of ["evals/queries.jsonl", "evals/tasks.jsonl"]) {
   }
 }
 
+// Docs-count drift guard: shipped counts live in these files, so stale
+// numbers there fail the gate instead of quietly misleading agents.
+const docsStalePatterns: (string | RegExp)[] = [
+  "288 verified",
+  "60-subcategory",
+  "60 subcategories",
+  /\b15 tools\b/,
+  /\b17 tools\b/,
+];
+for (const file of [
+  "docs/plans/ROADMAP.md",
+  "docs/README.md",
+  "apps/mcp-server/src/skill.ts",
+  "apps/mcp-server/src/contract.ts",
+  "apps/mcp-server/src/register.ts",
+]) {
+  if (!existsSync(file)) continue;
+  for (const [index, line] of readFileSync(file, "utf8").split("\n").entries()) {
+    if (line.includes("archive/")) continue;
+    for (const pattern of docsStalePatterns) {
+      const hit = typeof pattern === "string" ? line.includes(pattern) : pattern.test(line);
+      if (hit) errors.push(`docs drift ${file}:${index + 1}: stale count "${String(pattern)}"`);
+    }
+  }
+}
+
 process.stdout.write(`records ${records.length}, aliases ${aliasOwners.size}\n`);
 process.stdout.write(`errors   ${errors.length}\n`);
 for (const error of errors) process.stdout.write(`  ERROR ${error}\n`);

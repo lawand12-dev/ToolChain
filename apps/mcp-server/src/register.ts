@@ -84,9 +84,9 @@ export type ToolchainProfile = "core" | "full";
 
 /**
  * Resolve the tool profile from the environment. `TOOLCHAIN_PROFILE=full|core`
- * always wins. Without env, the transport decides: stdio defaults to the slim
- * core profile (~half the tools/list schema bytes), remote HTTP to full
- * (remote clients cannot set env).
+ * always wins. Without env, the transport decides: both stdio and remote HTTP
+ * default to the slim core profile (~half the tools/list schema bytes);
+ * `TOOLCHAIN_PROFILE=full` opts into the full profile.
  */
 export function resolveToolProfile(
   env: Record<string, string | undefined> = process.env,
@@ -919,7 +919,7 @@ export function registerTools(
     "taxonomy",
     "toolchain://taxonomy",
     {
-      description: "Complete 9-category / 60-subcategory engineering taxonomy with live counts.",
+      description: "Complete 9-category / 81-subcategory engineering taxonomy with live counts.",
       mimeType: "application/json",
     },
     async (uri) => ({

@@ -3,8 +3,9 @@ import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
 import { createRateLimiter, GET, getClientIp, POST, rateLimitPerMinFromEnv, STATUS } from "./http";
 
-// These transport tests exercise the full 15-tool surface; the slim core
-// profile is the runtime default and is covered in register.test.ts.
+// These transport tests exercise the full 18-tool surface via the env opt-in;
+// remote HTTP now defaults to the slim core profile (see the STATUS default
+// test below; core registration is also covered in register.test.ts).
 process.env["TOOLCHAIN_PROFILE"] = "full";
 
 // The HTTP transport reads the generated catalog artifacts. CI builds them
@@ -67,6 +68,20 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(body.records).toBeGreaterThan(0);
     expect(body.tools).toBe(18);
     expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
+  });
+
+  it("STATUS defaults to the 5-tool core profile on remote HTTP without env opt-in", async () => {
+    const previous = process.env["TOOLCHAIN_PROFILE"];
+    delete process.env["TOOLCHAIN_PROFILE"];
+    try {
+      const res = await STATUS();
+      expect(res.status).toBe(200);
+      const body = (await res.json()) as { tools: number };
+      expect(body.tools).toBe(5);
+    } finally {
+      if (previous === undefined) delete process.env["TOOLCHAIN_PROFILE"];
+      else process.env["TOOLCHAIN_PROFILE"] = previous;
+    }
   });
 
   it("refuses GET with 405 instead of faking an SSE stream", async () => {

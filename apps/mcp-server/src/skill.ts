@@ -10,7 +10,7 @@ description: Query the read-only ToolChain engineering catalog progressively wit
 
 # ToolChain Catalog Research Skill
 
-Remote-first (\`https://toolchain.run/api/mcp\`; stdio: \`npx @toolchain/mcp-server\`). 15 tools; \`TOOLCHAIN_PROFILE=core\` (stdio) exposes only 5. Read \`structuredContent\` when present.
+Remote-first (\`https://toolchain.run/api/mcp\`; stdio: \`npx @toolchain/mcp-server\`). Core tools by default (5); full profile 18 on request (\`TOOLCHAIN_PROFILE=full\`). Read \`structuredContent\` when present.
 
 1. Call \`list_taxonomy\` (Layer 0) or \`resolve_entity\` when an identifier or domain is ambiguous.
 2. Call \`search_resources\` (Layer 1) with hard filters (\`category\`, \`subcategory\`, \`kind\`, \`tags\`, \`license_spdx\`); batch up to 5 questions via \`queries: [...]\`.

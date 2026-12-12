@@ -216,8 +216,11 @@ function buildHttpMcpServer(): McpServer {
     capabilities: { tools: {}, resources: {}, prompts: {}, completions: {} },
     instructions: SERVER_INSTRUCTIONS,
   });
+  // Remote HTTP defaults to the core profile. The server is built once per
+  // request handler, so there is no per-request profile switching; operators
+  // opt into the full profile by setting TOOLCHAIN_PROFILE=full (env wins).
   registerTools(server, jsonSource(loadData()), {
-    profile: resolveToolProfile(process.env, "full"),
+    profile: resolveToolProfile(process.env, "core"),
   });
   return server;
 }
@@ -254,7 +257,7 @@ export async function STATUS(): Promise<Response> {
         ok: true,
         catalog_version: SERVER_INFO.version,
         records: data.records.length,
-        tools: toolNamesForProfile(resolveToolProfile(process.env, "full")).length,
+        tools: toolNamesForProfile(resolveToolProfile(process.env, "core")).length,
         generated_at: new Date().toISOString(),
       }),
       {
