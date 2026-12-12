@@ -37,11 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:kafka", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The repository describes confluent-kafka-javascript as Confluent's JavaScript client for Apache Kafka based on librdkafka.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:confluent", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The repository describes the client as a JavaScript client for Apache Kafka and the Confluent Platform.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:kafkajs", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are JavaScript Apache Kafka clients, with this client providing an API compatible with KafkaJS to streamline migrations per the evidence and the KafkaJS catalog record describing a modern Apache Kafka client for Node.js.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @confluentinc/kafka-javascript version 1.11.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@confluentinc%2fkafka-javascript", "source_tier": "tier2_registry_advisory", "version_scope": "1.11.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,814,604 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@confluentinc%2Fkafka-javascript", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "integrates_with tie to tech:kafka documented: The repository describes confluent-kafka-javascript as Confluent's JavaScript client for Apache Kafka based on librdkafka.", "source_url": "https://github.com/confluentinc/confluent-kafka-javascript", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

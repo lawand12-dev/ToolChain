@@ -37,12 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:azure", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The client library sends and receives messages to and from Azure Service Bus queues and topics.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:rabbitmq", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are message brokers for queue and topic style messaging, with this client sending and receiving Azure Service Bus queue and topic messages per the evidence and the RabbitMQ catalog record describing a multi-protocol message broker with exchange-based routing.", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @azure/service-bus version 7.10.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@azure%2fservice-bus", "source_tier": "tier2_registry_advisory", "version_scope": "7.10.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,119,327 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@azure%2Fservice-bus", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40azure%2Fservice-bus", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "integrates_with tie to tech:azure documented: The client library sends and receives messages to and from Azure Service Bus queues and topics.", "source_url": "https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/servicebus/service-bus/README.md", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

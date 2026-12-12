@@ -37,11 +37,14 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:transformers", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both run pretrained transformer models through a pipeline API, with Transformers.js described as functionally equivalent to the Hugging Face transformers Python library per the evidence and the Transformers catalog record describing pretrained models for text, vision and audio behind pipeline APIs.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:xenova-transformers", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both bring Transformers into the browser in JavaScript, with this library running pretrained models directly in the browser per the evidence and the Xenova Transformers catalog record describing the same browser Transformers.js function.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @huggingface/transformers version 4.3.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@huggingface%2ftransformers", "source_tier": "tier2_registry_advisory", "version_scope": "4.3.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 4,831,056 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@huggingface%2Ftransformers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "alternative_to tie to tech:transformers documented: Both run pretrained transformer models through a pipeline API, with Transformers.js described as functionally equivalent to the Hugging Face transformers Python library per the evidence and the…", "source_url": "https://github.com/huggingface/transformers.js", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---
