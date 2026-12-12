@@ -39,11 +39,11 @@ software_status:
   note: "The standard Kubernetes CLI; client/server version skew is supported within one minor version."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.37.4"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The kubernetes/kubectl repository publishes kubectl under the Apache-2.0 licence as part of the Kubernetes project.", source_url: "https://github.com/kubernetes/kubectl", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official kubectl documentation covers get/describe/logs/exec/apply/port-forward commands against clusters via kubeconfig contexts.", source_url: "https://kubernetes.io/docs/reference/kubectl/quick-reference/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.37.4 confirmed via Official Kubernetes download channel dl.k8s.io/release/stable.txt = v1.37.4 (kubectl ships version-locked to the Kubernetes release). (accessed 2026-12-12).", "source_url": "https://dl.k8s.io/release/stable.txt", "source_tier": "tier1_official_primary", "version_scope": "1.37.4", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable kubectl release was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Supported client/server version skew is one minor version; pin kubectl minor to your cluster version in CI."

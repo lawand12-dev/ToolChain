@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "32.1.3"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Manticore Search GitHub LICENSE publishes the search database under GPL version 3.", source_url: "https://github.com/manticoresoftware/manticoresearch/blob/main/LICENSE", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Manticore manual describes SQL-created indexes, full-text and vector search, and real-time indexing.", source_url: "https://manual.manticoresearch.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 32.1.3 confirmed via Official GitHub manticoresoftware/manticoresearch release 'Manticore Search 32.1.3' (2026-11-20). (accessed 2026-12-12).", "source_url": "https://github.com/manticoresoftware/manticoresearch/releases/tag/release-32.1.3", "source_tier": "tier1_official_primary", "version_scope": "32.1.3", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact GPL obligations for a specific distribution model were not verified in this record."

@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 open-source core; hosted Quickwit Cloud is a separate commercial service."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.9.3"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 0.9.3 confirmed via Official GitHub quickwit-oss/quickwit release v0.9.3 (quickwit.io links this repo as the official one; the record's quickwit/quickwit repo carries no tags). (accessed 2026-12-12)."
+    source_url: https://github.com/quickwit-oss/quickwit/releases/tag/v0.9.3
+    source_tier: tier1_official_primary
+    version_scope: "0.9.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Quickwit release number is not pinned here; check quickwit/quickwit releases before pinning images/binaries."
 spec:

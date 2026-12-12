@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ultralight is offered as a commercial SDK on ultralightjs.com, so no single SPDX identifier is claimed in this record.", source_url: "https://ultralightjs.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ultralight site presents Ultralight as a lightweight, high-performance HTML renderer built for game and app developers.", source_url: "https://ultralightjs.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.3.0 confirmed via Official GitHub ultralight-ux/Ultralight tags: highest release tag v1.3.0 (no GitHub Releases published; ultralightjs.com exposes no version string to curl). (accessed 2026-12-12).", "source_url": "https://github.com/ultralight-ux/Ultralight/tags", "source_tier": "tier1_official_primary", "version_scope": "1.3.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable SDK version was not verified in this revision; check the official Ultralight downloads."
   - "Current commercial pricing and license tiers were not verified in this revision."

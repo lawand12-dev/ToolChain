@@ -68,6 +68,7 @@ evidence:
   - {id: ev-001, claim: "Apache Parquet GitHub repository publishes the Parquet format specification under the Apache License 2.0.", source_url: "https://github.com/apache/parquet-format", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Parquet documentation describes the columnar format, encodings, compression, and FileMetaData.", source_url: "https://parquet.apache.org/documentation/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.14.0 confirmed via GitHub releases/latest redirects to tag apache-parquet-format-2.14.0 in official apache/parquet-format repo. (accessed 2026-12-12).", "source_url": "https://github.com/apache/parquet-format/releases/tag/apache-parquet-format-2.14.0", "source_tier": "tier1_official_primary", "version_scope": "2.14.0", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 2.14.0 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12).", "source_url": "https://github.com/apache/parquet-format/releases/tag/apache-parquet-format-2.14.0", "source_tier": "tier1_official_primary", "version_scope": "2.14.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Reader support for newer encodings and statistics features varies by engine and was not verified in this record."
@@ -114,7 +115,7 @@ print(pq.read_table("orders.parquet").to_pylist())
 - Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
 
 ## Version notes
-- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+- Exact latest stable version is not verified in this record (`versions.latest_stable: "2.14.0"`); pin versions from official release notes.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

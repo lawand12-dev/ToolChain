@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:38:02.000Z",
+  "generated_at": "2026-12-12T14:38:21.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3094,
   "items": [
@@ -29102,11 +29102,11 @@
         "yaml"
       ],
       "summary": "Apache-2.0 official Kubernetes command-line client for applying manifests, inspecting workloads, exec-ing into pods, and streaming logs from a terminal.",
-      "latest_stable": null,
+      "latest_stable": "1.37.4",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:kubeflow",
@@ -29244,7 +29244,7 @@
         "javascript"
       ],
       "summary": "Microsoft's monorepo task runner running npm/pnpm workspace scripts in dependency order with local caching and affected-package filtering.",
-      "latest_stable": null,
+      "latest_stable": "2.17.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -29511,7 +29511,7 @@
         "llm"
       ],
       "summary": "LangWatch hosted and self-hostable platform for LLM tracing, evaluation, guardrails, and monitoring of AI apps.",
-      "latest_stable": null,
+      "latest_stable": "4.0.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -30089,11 +30089,11 @@
         "reverse-proxy"
       ],
       "summary": "Lightweight BSD-licensed web server daemon optimised for high-performance environments, serving static content and FastCGI/CGI backends with auth, compression, and URL rewriting at low memory and CPU cost.",
-      "latest_stable": null,
+      "latest_stable": "1.4.85",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:lightweight-charts",
@@ -30182,11 +30182,11 @@
         "metrics"
       ],
       "summary": "Ultralight Kubernetes service mesh with a Rust micro-proxy sidecar providing mutual TLS, retries, timeouts, and golden signals by default with a minimal control plane.",
-      "latest_stable": null,
+      "latest_stable": "2.14.10",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:linkify-it-py",
@@ -31162,7 +31162,7 @@
         "cross-platform"
       ],
       "summary": "Package manager for Lua modules installing rockspec-defined packages with compiled extensions and versioned dependency resolution.",
-      "latest_stable": null,
+      "latest_stable": "3.13.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -31182,11 +31182,11 @@
         "embedded"
       ],
       "summary": "Java full-text search library providing inverted indexes, analyzers, scoring, and faceted search embedded in applications.",
-      "latest_stable": null,
+      "latest_stable": "10.6.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:lucia",
@@ -31369,11 +31369,11 @@
         "security"
       ],
       "summary": "Canonical bare-metal provisioning platform that discovers, commissions, and deploys physical servers with cloud-style workflows, APIs, and infrastructure-as-code integrations.",
-      "latest_stable": null,
+      "latest_stable": "3.8.1",
       "license_spdx": "AGPL-3.0-only",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:maath",
@@ -31447,11 +31447,11 @@
         "ci-cd"
       ],
       "summary": "Maestro is an open-source mobile testing tool that runs declarative YAML flows against iOS, Android, and web apps with built-in waiting and assertions.",
-      "latest_stable": null,
+      "latest_stable": "2.13.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mage-build",
@@ -31644,11 +31644,11 @@
         "gpl"
       ],
       "summary": "Open-source search database providing full-text, vector, and hybrid search with real-time indexing and a SQL interface.",
-      "latest_stable": null,
+      "latest_stable": "32.1.3",
       "license_spdx": "GPL-3.0-only",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mantine",
@@ -31852,11 +31852,11 @@
         "ci-cd"
       ],
       "summary": "markdownlint-cli2 is a CLI wrapper around the markdownlint ruleset that lints Markdown files with project configuration and glob-based file selection.",
-      "latest_stable": null,
+      "latest_stable": "0.24.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:marked",
@@ -43907,11 +43907,11 @@
         "api-first"
       ],
       "summary": "Distributed full-text search engine indexing log, trace, and document data on object storage with a REST search API, designed for affordable log analytics at scale.",
-      "latest_stable": null,
+      "latest_stable": "0.9.3",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:quill",
@@ -46121,11 +46121,11 @@
         "testing"
       ],
       "summary": "Offline-first API client for REST, GraphQL, and other HTTP workflows that keeps requests, environments, and collections locally without an account.",
-      "latest_stable": null,
+      "latest_stable": "0.42.0",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:restify",
@@ -56242,11 +56242,11 @@
         "embedded"
       ],
       "summary": "Lightweight high-performance HTML renderer SDK for embedding web UI in games and native desktop applications with a small footprint.",
-      "latest_stable": null,
+      "latest_stable": "1.3.0",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ultralytics",
@@ -58041,11 +58041,11 @@
         "javascript"
       ],
       "summary": "Vue-powered static site generator for documentation sites, pre-rendering Markdown with Vue components, themes, and Vite or Webpack builds for project documentation.",
-      "latest_stable": null,
+      "latest_stable": "1.9.10",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:vuetify",
@@ -59612,7 +59612,7 @@
         "open-source"
       ],
       "summary": "Archived Microsoft mobile platform that built native iOS and Android apps from C# and XAML, now discontinued and replaced by .NET MAUI for new development.",
-      "latest_stable": null,
+      "latest_stable": "5.0.0-sr17",
       "license_spdx": "MIT",
       "software_status": "archived",
       "verification_status": "partially_verified",

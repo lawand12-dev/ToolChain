@@ -39,11 +39,11 @@ software_status:
   note: "Flows are declarative YAML with built-in waits; the CLI drives simulators, emulators, devices, or browsers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.13.0"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 2.13.0 confirmed via Official GitHub mobile-dev-inc/Maestro latest release 'CLI 2.13.0' (2026-11-27). (accessed 2026-12-12)."
+    source_url: https://github.com/mobile-dev-inc/maestro/releases/tag/cli-2.13.0
+    source_tier: tier1_official_primary
+    version_scope: "2.13.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Maestro version was not pinned in this entry; check GitHub releases before pinning."
   - "Device-farm/cloud execution setup and pricing are separate from the open-source CLI and need per-vendor checks."

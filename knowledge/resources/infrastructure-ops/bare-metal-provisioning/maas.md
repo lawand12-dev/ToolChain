@@ -39,11 +39,11 @@ software_status:
   note: "AGPL-3.0 upstream from Canonical; MAAS versions independently of the operating-system images it deploys to machines."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.8.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "master"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 3.8.1 confirmed via GitHub canonical/maas tags: highest plain semver tag is 3.8.1 (3.7.6 maintenance tag appears newer by tag date on the tags page; 3.8.1 is the highest version). (accessed 2026-12-12)."
+    source_url: https://github.com/canonical/maas/tags
+    source_tier: tier1_official_primary
+    version_scope: "3.8.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable MAAS release and supported Ubuntu/OS image versions are not pinned here; check official MAAS releases and documentation before pinning a controller version."
 spec:

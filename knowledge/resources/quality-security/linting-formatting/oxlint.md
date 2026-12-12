@@ -96,6 +96,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "1.97.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Latest stable version 1.97.0 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12)."
+    source_url: https://www.npmjs.com/package/oxlint
+    source_tier: tier1_official_primary
+    version_scope: "1.97.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Oxlint version was not pinned in this entry; check oxc releases before pinning."
   - "Type-aware linting availability and rule parity with ESLint plugins change quickly and need per-version checks."
@@ -155,7 +161,7 @@ npx oxlint .
 
 ## Version notes
 - Not pinned here; Oxlint releases move quickly, so pin an exact version in package.json.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+- Latest stable version is not pinned in this entry (`latest_stable: "1.97.0"`); verify the current release on the official releases/documentation page before pinning in CI.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

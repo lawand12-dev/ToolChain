@@ -68,6 +68,7 @@ evidence:
   - {id: ev-001, claim: "Apache Pinot GitHub repository publishes Pinot under the Apache License 2.0.", source_url: "https://github.com/apache/pinot", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Pinot documentation describes a real-time distributed OLAP datastore ingesting streaming and batch data for low-latency analytics.", source_url: "https://docs.pinot.apache.org/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.6.0 confirmed via Apache CDN pinot listing: sole current distribution directory apache-pinot-1.6.0 dated 2026-10-28 (GitHub release-1.6.0 agrees). (accessed 2026-12-12).", "source_url": "https://dlcdn.apache.org/pinot/apache-pinot-1.6.0/", "source_tier": "tier1_official_primary", "version_scope": "1.6.0", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 1.6.0 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12).", "source_url": "https://github.com/apache/pinot/releases/tag/release-1.6.0", "source_tier": "tier1_official_primary", "version_scope": "1.6.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed Pinot offerings, cloud pricing, and Kafka connector version compatibility were not verified in this record."
@@ -120,7 +121,7 @@ SELECT customer_id, SUM(amount) AS total FROM orders WHERE event_time >= NOW() -
 - Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
 
 ## Version notes
-- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+- Exact latest stable version is not verified in this record (`versions.latest_stable: "1.6.0"`); pin versions from official release notes.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

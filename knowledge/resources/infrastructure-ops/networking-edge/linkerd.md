@@ -39,11 +39,11 @@ software_status:
   note: "Linkerd's data plane is the Rust linkerd2-proxy sidecar; the control plane is deliberately small compared with Istio."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.14.10"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 2.14.10 confirmed via GitHub linkerd/linkerd2 release stable-2.14.10 (highest stable-* tag; the newer edge-26.12.x releases are the edge/preview train, not stable). (accessed 2026-12-12)."
+    source_url: https://github.com/linkerd/linkerd2/releases/tag/stable-2.14.10
+    source_tier: tier1_official_primary
+    version_scope: "2.14.10"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Linkerd release (stable vs edge channels) is not pinned in this entry; check linkerd/linkerd2 releases before pinning."
 spec:

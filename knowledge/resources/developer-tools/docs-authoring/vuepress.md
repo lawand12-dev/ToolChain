@@ -34,11 +34,11 @@ software_status:
   note: "VuePress 2 builds on Vite; the v1 line used Webpack — pin your major and bundler per project upstream guidance."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.9.10"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official vuepress/core repository publishes VuePress under the MIT licence terms.", source_url: "https://github.com/vuepress/core", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official VuePress documentation covers getting started, Markdown and Vue components, themes, and deployment.", source_url: "https://vuepress.vuejs.org/guide/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.9.10 confirmed via npm registry vuepress latest = 1.9.10 (v1 stable line); vuepress/core v2 line is still at 2.0.0-rc.33, a release candidate excluded from latest stable. (accessed 2026-12-12).", "source_url": "https://www.npmjs.com/package/vuepress", "source_tier": "tier1_official_primary", "version_scope": "1.9.10", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number and v1-versus-v2 line were not pinned as one record on 2026-12-11; check vuepress.vuejs.org for your major."
   - "Theme and plugin licences vary; confirm terms for any theme package you adopt."

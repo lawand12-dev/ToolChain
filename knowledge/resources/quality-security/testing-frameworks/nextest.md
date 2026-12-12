@@ -96,6 +96,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "0.9.152"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Latest stable version 0.9.152 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12)."
+    source_url: https://crates.io/crates/cargo-nextest
+    source_tier: tier1_official_primary
+    version_scope: "0.9.152"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable cargo-nextest version was not pinned in this entry; check GitHub releases before pinning in CI."
   - "Filter expressions and profiles interact with your workspace layout; verify them against your repository before adopting."
@@ -151,7 +157,7 @@ Use `cargo nextest list` to preview discovered tests before running them.
 
 ## Version notes
 - cargo-nextest releases frequently alongside Rust editions; pin a version and re-check filters after upgrades.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+- Latest stable version is not pinned in this entry (`latest_stable: "0.9.152"`); verify the current release on the official releases/documentation page before pinning in CI.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

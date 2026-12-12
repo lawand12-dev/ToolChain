@@ -96,6 +96,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "6.1.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Latest stable version 6.1.0 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12)."
+    source_url: https://rubygems.org/gems/minitest
+    source_tier: tier1_official_primary
+    version_scope: "6.1.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Minitest version was not pinned in this entry; check RubyGems/GitHub releases before pinning."
   - "Plugin gem splits (minitest-spec, minitest-mock, minitest-autorun) vary by major; verify the pinned major's gems."
@@ -152,7 +158,7 @@ Run suites with `ruby -Itest` or `bin/rails test` in Rails projects; load `minit
 
 ## Version notes
 - Minitest majors change bundled gems and defaults; verify plugin gems for the pinned major before upgrading.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+- Latest stable version is not pinned in this entry (`latest_stable: "6.1.0"`); verify the current release on the official releases/documentation page before pinning in CI.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
