@@ -21,7 +21,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Proprietary Apple product distributed through the App Store and Apple developer downloads; no SPDX licence applies."
   status: "unknown"
 platforms: ["macos"]
@@ -31,11 +31,11 @@ software_status:
   note: "Apple's proprietary macOS-only IDE; required toolchain for native Apple platform development and submission."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "27.2"
   tracked_majors: []
 fit:
   use_when:
@@ -55,6 +55,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "Apple's official Xcode page describes the IDE, Swift/Objective-C support, interface builders, simulators, and distribution tooling under Apple's proprietary terms.", source_url: "https://developer.apple.com/xcode/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Apple's official Xcode documentation covers projects, schemes, debugging, testing, and distribution workflows.", source_url: "https://developer.apple.com/documentation/xcode", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 27.2 confirmed via Official Apple Xcode 27.2 release notes page; release-notes index lists 27.2 as newest under Xcode 27. Xcode 27.3 appears only as RC on Apple news/releases page. See caveats. (accessed 2026-12-12).", "source_url": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes", "source_tier": "tier1_official_primary", "version_scope": "27.2", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Xcode is listed as Free on the official Apple App Store page (Mac only). (accessed 2026-12-12).", "source_url": "https://apps.apple.com/us/app/xcode/id497799835", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Xcode version number was not pinned for this record on 2026-12-11; version identifiers move with macOS SDK releases."
   - "Apple Developer Program fees and App Store terms were not verified for this record."

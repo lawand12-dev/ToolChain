@@ -34,9 +34,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "usage_based"
+  summary: "MIT SDK in record programs CodeSandbox sandboxes; underlying cloud sandboxes are billed via CodeSandbox paid workspace/VM unit pricing on official pricing page (SDK code vs sandbox usage ambiguity)."
+  status: verified
 platforms:
 - cloud
 languages:
@@ -115,6 +115,12 @@ evidence:
   claim: "npm registry confirms @codesandbox/sdk license MIT (accessed 2026-12-12)."
   source_url: https://registry.npmjs.org/@codesandbox%2fsdk
   source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official pricing page states: MIT SDK in record programs CodeSandbox sandboxes; underlying cloud sandboxes are billed via CodeSandbox paid workspace/VM unit pricing on official pricing page (SDK code vs sandbox usage ambiguity). (accessed 2026-12-12)."
+  source_url: https://codesandbox.io/pricing
+  source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
 unknowns:

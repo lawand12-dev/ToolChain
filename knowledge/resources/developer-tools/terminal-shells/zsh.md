@@ -34,11 +34,11 @@ software_status:
   note: "Default interactive shell on macOS; POSIX-mode compatible enough for most scripts, richer interactively than Bash."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.9.2"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official zsh-users/zsh repository publishes Zsh under MIT-style licence terms for the shell code.", source_url: "https://github.com/zsh-users/zsh", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Zsh documentation covers options, completion, scripting, and interactive features of the shell.", source_url: "https://zsh.sourceforge.io/Doc/Release/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 5.9.2 confirmed via Official Zsh SourceForge files page: 'Download Latest Version zsh-5.9.2.tar.xz'; newest folder 5.9.2 (2026-07-12). (accessed 2026-12-12).", "source_url": "https://sourceforge.net/projects/zsh/files/zsh/", "source_tier": "tier1_official_primary", "version_scope": "5.9.2", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages move independently."
   - "Third-party frameworks (Oh My Zsh, Prezto) carry their own licences and update behaviour; vet them separately."

@@ -32,9 +32,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Free plan $0/mo; Developer $20/mo then $0.12/browser hr and Startup $99/mo then $0.10/browser hr, Scale custom, per official pricing page."
+  status: verified
 platforms:
 - cloud
 languages:
@@ -46,7 +46,7 @@ software_status:
   note: Hosted cloud browser service; exact pricing, plans, and session limits were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -102,6 +102,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Free plan $0/mo; Developer $20/mo then $0.12/browser hr and Startup $99/mo then $0.10/browser hr, Scale custom, per official pricing page. (accessed 2026-12-12)."
+  source_url: https://www.browserbase.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact Browserbase pricing, plan limits, concurrency, and regions were not pinned here.
 - Service license terms for the hosted offering were not verified from a LICENSE file; recorded as unknown.

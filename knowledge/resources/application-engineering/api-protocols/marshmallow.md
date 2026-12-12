@@ -37,11 +37,13 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:pydantic", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Marshmallow validates, deserializes, and serializes Python objects to primitives for formats such as JSON, overlapping Pydantic's data-validation role with schema classes instead of typed models.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists marshmallow version 4.4.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/marshmallow/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.4.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 93,284,881 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/marshmallow", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "alternative_to tie to tech:pydantic documented: Marshmallow validates, deserializes, and serializes Python objects to primitives for formats such as JSON, overlapping Pydantic's data-validation role with schema classes instead of typed models.", "source_url": "https://marshmallow.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

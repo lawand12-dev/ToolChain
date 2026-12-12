@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.11"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Authentik core is distributed under the MIT License in the goauthentik/authentik repository on GitHub.", source_url: "https://github.com/goauthentik/authentik/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Authentik documentation covers installation, providers/flows, and integrating applications.", source_url: "https://docs.goauthentik.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2026.11 confirmed via Official authentik docs releases index: newest release notes heading '2026.11'. See caveats (calver-style). (accessed 2026-12-12).", "source_url": "https://docs.goauthentik.io/releases/", "source_tier": "tier1_official_primary", "version_scope": "2026.11", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Authentik releases."
   - "Exact enterprise-edition feature/licensing boundary was not pinned in this revision."

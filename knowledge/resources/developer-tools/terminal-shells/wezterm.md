@@ -35,11 +35,11 @@ software_status:
   note: "Actively maintained GPU terminal with Lua configuration; also usable as a multiplexer over SSH domains."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "20240203-110809-5046fc22"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official wez/wezterm repository publishes WezTerm under the MIT licence.", source_url: "https://github.com/wez/wezterm", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WezTerm documentation describes the Lua configuration file, key bindings, panes, and multiplexing domains.", source_url: "https://wezterm.org/config/files.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 20240203-110809-5046fc22 confirmed via Official WezTerm GitHub releases (repo moved from wez/wezterm): top release 20240203-110809-5046fc22. See caveats (date+hash version). (accessed 2026-12-12).", "source_url": "https://github.com/wezterm/wezterm/releases", "source_tier": "tier1_official_primary", "version_scope": "20240203-110809-5046fc22", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

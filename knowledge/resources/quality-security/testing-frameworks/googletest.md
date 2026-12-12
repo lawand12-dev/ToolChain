@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://google.github.io/googletest/"
 external_ids:
+  context7_id: "/google/googletest"
   github_repo: "google/googletest"
 links:
   official_site: "https://google.github.io/googletest/"

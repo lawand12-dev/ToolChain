@@ -13,7 +13,7 @@ maintainer: {name: "PrimeTek Informatics", type: "company", url: "https://primen
 external_ids: {npm_package: "primeng", purl: "pkg:npm/primeng", github_repo: "primefaces/primeng"}
 links: {official_site: "https://primeng.dev", documentation: null, repository: "https://github.com/primefaces/primeng", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: "MIT"
   status: "verified"
   evidence_ids: ["ev-001"]
 pricing:
@@ -57,6 +57,7 @@ evidence:
   - {id: "ev-001", claim: "PrimeNG repository LICENSE.md distinguishes PrimeNG Community terms from a separate LTS licence (primefaces/primeng).", source_url: "https://github.com/primefaces/primeng/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PrimeNG site at primeng.dev describes 90+ Angular UI components and installation via the primeng npm package.", source_url: "https://primeng.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms primeng latest stable version 22.1.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/primeng","source_tier":"tier2_registry_advisory","version_scope":"22.1.6","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/primefaces/primeng/HEAD/LICENSE.md", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence terms applicable to a given PrimeNG major/version (community versus LTS) were not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check official PrimeNG releases."

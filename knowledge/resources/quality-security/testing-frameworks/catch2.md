@@ -39,11 +39,11 @@ software_status:
   note: "Catch2 v3 splits library into a compiled target linked via CMake (Catch2::Catch2WithMain); test registration uses TEST_CASE/SECTION macros."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.16.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 3.16.0 confirmed via Official Catch2 GitHub releases (catch2/Catch2 redirects to catchorg/Catch2): top release v3.16.0. (accessed 2026-12-12)."
+    source_url: https://github.com/catchorg/Catch2/releases
+    source_tier: tier1_official_primary
+    version_scope: "3.16.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Catch2 version was not pinned in this entry; check GitHub releases before pinning."
   - "v2-to-v3 migration changes (compiled library, renamed macros/reporters) must be verified per pinned major."

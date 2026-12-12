@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.bentoml.com"
 external_ids:
+  context7_id: "/bentoml/BentoML"
   github_repo: "bentoml/BentoML"
   pypi_package: "bentoml"
   purl: "pkg:pypi/bentoml"

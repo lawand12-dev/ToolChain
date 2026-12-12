@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://github.com/speechbrain"
 external_ids:
+  context7_id: "/speechbrain/speechbrain"
   github_repo: "speechbrain/speechbrain"
   pypi_package: "speechbrain"
   purl: "pkg:pypi/speechbrain"

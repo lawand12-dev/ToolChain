@@ -42,11 +42,11 @@ software_status:
   note: "Reference implementation and checkpoints (tiny to large) for Whisper speech recognition; faster-whisper is the optimized runtime."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "20250625"
   lts: null
   tracked_majors: []
 fit:
@@ -70,6 +70,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The openai/whisper repository is MIT licensed and presents Whisper for robust speech recognition.", "source_url": "https://github.com/openai/whisper", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Whisper README documents loading models and transcribing audio with translation options.", "source_url": "https://github.com/openai/whisper#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 20250625 confirmed via PyPI openai-whisper release history: latest release 20250625 (Jun 25, 2025). See caveats (date version, not semver). (accessed 2026-12-12).", "source_url": "https://pypi.org/project/openai-whisper/", "source_tier": "tier1_official_primary", "version_scope": "20250625", "observed_at": "2026-12-12"}
 unknowns:
   - "Checkpoint quality/speed tradeoffs (tiny-base-small-medium-large) and language coverage vary by size; benchmark the pinned size on your audio."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -19,7 +19,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: "https://github.com/projectdiscovery/httpx/security/advisories"
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "MIT", "status": "verified", "evidence_ids": ["ev-001"]}
 pricing: {"model": "free", "summary": "Open-source ProjectDiscovery probing tool; no SPDX licence is pinned for httpx here.", "status": "unknown", "evidence_ids": ["ev-001", "ev-002"]}
 platforms: ["linux", "macos", "windows"]
 languages: ["Go"]
@@ -59,6 +59,7 @@ evidence:
   - {"id": "ev-001", "claim": "ProjectDiscovery httpx is published on GitHub as an open-source probing tool; no SPDX licence is pinned for it here.", "source_url": "https://github.com/projectdiscovery/httpx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official ProjectDiscovery documentation describes httpx probing flags, outputs, and usage.", "source_url": "https://docs.projectdiscovery.io/tools/httpx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms projectdiscovery/httpx latest stable version 1.13.1 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/projectdiscovery/httpx/releases/tag/v1.13.1","source_tier":"tier2_registry_advisory","version_scope":"1.13.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "GitHub repository license metadata lists MIT for this project (accessed 2026-12-12).", "source_url": "https://github.com/projectdiscovery/httpx", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable httpx version was not pinned in this entry; check GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

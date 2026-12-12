@@ -22,7 +22,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Open-source project from Meta; the exact licence expression for all components was not verified for this record."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -32,11 +32,11 @@ software_status:
   note: "Mercurial-compatible client evolved at Meta; `sl` works on Sapling-native and Git-backed repositories with commit cloud."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.2.20261103-145137+6282ac56"
   tracked_majors: []
 fit:
   use_when:
@@ -57,6 +57,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "Meta's official Sapling site (sapling-scm.com) describes Sapling as a scalable version-control system and links its documentation and source.", source_url: "https://sapling-scm.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sapling documentation covers installation, basic `sl` workflows, commit cloud, and Git-backed repositories.", source_url: "https://sapling-scm.com/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.2.20261103-145137+6282ac56 confirmed via Official Sapling GitHub releases (facebook/sapling redirects to meta/sapling): '0.2.20261103-145137+6282ac56 Latest'. See caveats (continuous-build version). (accessed 2026-12-12).", "source_url": "https://github.com/meta/sapling/releases", "source_tier": "tier1_official_primary", "version_scope": "0.2.20261103-145137+6282ac56", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Meta Sapling main project is GPL-2.0 licensed per official repository (website/ISL MIT); free to use, with some library subprojects under different licences. (accessed 2026-12-12).", "source_url": "https://github.com/facebook/sapling", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11."
   - "Licence expression was left unknown and unpinned in this record because the component mix was not verified on 2026-12-11; confirm in the official repository LICENSE before redistributing."

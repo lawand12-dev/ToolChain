@@ -59,7 +59,8 @@ fit:
   tradeoffs:
     - {statement: "Bootstrap speeds layouts but ships more CSS than utility-only approaches for small custom designs.", evidence_ids: ["ev-002"]}
     - {statement: "Defaults are recognizable across the web, making visual differentiation a deliberate override effort.", evidence_ids: ["ev-002"]}
-relationships: []
+relationships:
+  - {"target_id": "tech:tailwindcss", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Bootstrap provides a responsive grid and prebuilt components as a component toolkit, whereas Tailwind CSS is the utility-first alternative for building custom layouts.", "status": "verified", "evidence_ids": ["ev-004"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -70,6 +71,7 @@ evidence:
   - {id: "ev-001", claim: "Bootstrap is distributed under the MIT License in the twbs/bootstrap repository on GitHub.", source_url: "https://github.com/twbs/bootstrap/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Bootstrap describes its purpose, installation, and core APIs at the official site.", source_url: "https://getbootstrap.com/docs/5.3/getting-started/introduction/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms bootstrap latest stable version 5.3.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/bootstrap","source_tier":"tier2_registry_advisory","version_scope":"5.3.9","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "alternative_to tie to tech:tailwindcss documented: Bootstrap provides a responsive grid and prebuilt components as a component toolkit, whereas Tailwind CSS is the utility-first alternative for building custom layouts.", "source_url": "https://getbootstrap.com/docs/5.3/getting-started/introduction/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

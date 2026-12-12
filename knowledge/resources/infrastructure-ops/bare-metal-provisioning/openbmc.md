@@ -27,7 +27,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Exact licence and pricing terms are not pinned in this record; check the OpenBMC repository and official site before adopting vendor builds."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -93,6 +93,12 @@ evidence:
     source_url: https://github.com/openbmc/openbmc/releases/tag/2.18.0
     source_tier: tier2_registry_advisory
     version_scope: "2.18.0"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Official pricing page states: OpenBMC distribution source is publicly available to clone from official repository with LICENSE file in repo; individual component licences vary across the Yocto/systemd stack. (accessed 2026-12-12)."
+    source_url: https://github.com/openbmc/openbmc
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns:
   - "Latest stable OpenBMC release is not pinned here; check official OpenBMC release notes/wiki and pin the BMC image per platform/vendor build."

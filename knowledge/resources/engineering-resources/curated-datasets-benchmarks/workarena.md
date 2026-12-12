@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/ServiceNow/WorkArena"
   changelog: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -35,7 +35,7 @@ software_status:
   note: "Research benchmark asking how capable web agents are at solving common knowledge-work tasks in ServiceNow."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official ServiceNow/WorkArena repository publishes WorkArena, asking how capable web agents are at solving common knowledge-work tasks.", source_url: "https://github.com/ServiceNow/WorkArena", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official WorkArena project site presents the benchmark and its web-agent tasks in ServiceNow environments.", source_url: "https://servicenow.github.io/WorkArena/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/ServiceNow/WorkArena/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence/access terms for task data and code were not pinned for this record on 2026-12-11; confirm in the repository before redistributing tasks."
   - "Exact task set/count varies by release; cite the repository commit and task configuration you evaluated on."

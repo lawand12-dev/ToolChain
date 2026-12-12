@@ -31,9 +31,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Hosted MCP follows Airtable account permissions with no separate MCP price shown; Airtable has a Free plan (500 AI credits/editor/month) and paid per-seat Team/Business/Enterprise plans per official pricing page."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -43,7 +43,7 @@ software_status:
   note: Official Airtable-hosted MCP server; MCP permissions mirror the connected user's Airtable permission level.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -99,6 +99,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Hosted MCP follows Airtable account permissions with no separate MCP price shown; Airtable has a Free plan (500 AI credits/editor/month) and paid per-seat Team/Business/Enterprise plans per official pricing page. (accessed…"
+  source_url: https://www.airtable.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact remote endpoint URL and per-client connection steps were not pinned during this verification.
 - The full tool list, rate limits, and batch limits per plan were not pinned here.

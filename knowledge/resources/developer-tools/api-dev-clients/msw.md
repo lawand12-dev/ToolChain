@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://mswjs.io"
 external_ids:
+  context7_id: "/mswjs/msw"
   github_repo: "mswjs/msw"
 links:
   official_site: "https://mswjs.io"

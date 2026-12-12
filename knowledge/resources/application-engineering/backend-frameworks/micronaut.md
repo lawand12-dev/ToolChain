@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.3.1"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Micronaut is distributed under the Apache-2.0 License in the micronaut-core/micronaut-core repository on GitHub.", source_url: "https://github.com/micronaut-core/micronaut-core/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Micronaut documentation covers the guide, HTTP server, DI, and configuration.", source_url: "https://docs.micronaut.io/latest/guide/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 5.3.1 confirmed via Maven Central io.micronaut:micronaut-core-bom page: artifact version 5.3.1, POM sets micronaut.core.version 5.3.1. (accessed 2026-12-12).", "source_url": "https://central.sonatype.com/artifact/io.micronaut/micronaut-core-bom", "source_tier": "tier1_official_primary", "version_scope": "5.3.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Micronaut releases."
 spec:

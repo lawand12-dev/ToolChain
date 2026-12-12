@@ -37,11 +37,11 @@ software_status:
   note: "NSE scripting engine (`--script`) extends scans from port discovery to vulnerability and misconfiguration checks."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.993"
   lts: null
   tracked_majors: []
 fit:
@@ -81,6 +81,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 7.993 confirmed via Official Nmap download page: 'Latest stable release self-installer: nmap-7.993-setup.exe' / nmap-7.993.tar.bz2. (accessed 2026-12-12)."
+    source_url: https://nmap.org/download
+    source_tier: tier1_official_primary
+    version_scope: "7.993"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Nmap version was not pinned in this entry; check nmap.org before pinning in images."
   - "No SPDX identifier is recorded because the Nmap Public License is custom; confirm its redistribution terms for your use."

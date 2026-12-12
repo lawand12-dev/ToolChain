@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://suno.com"
 external_ids:
+  context7_id: "/suno-ai/bark"
   github_repo: "suno-ai/bark"
 links:
   official_site: null
@@ -39,7 +40,7 @@ software_status:
   note: "Suno Bark reference implementation (pretrained transformers); treat as maintenance/reference code, pin git revision and assets."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"

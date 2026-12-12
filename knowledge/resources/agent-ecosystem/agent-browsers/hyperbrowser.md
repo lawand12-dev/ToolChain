@@ -31,9 +31,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Free plan $0 with 5,000 credits; Startup at $30 and Scale $100/month with 100,000 credits, Enterprise on request; browser usage $0.10/hour, per official pricing page."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -43,7 +43,7 @@ software_status:
   note: Hosted cloud browser API for agents and scrapers; exact pricing tiers and limits were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -99,6 +99,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Free plan $0 with 5,000 credits; Startup at $30 and Scale $100/month with 100,000 credits, Enterprise on request; browser usage $0.10/hour, per official pricing page. (accessed 2026-12-12)."
+  source_url: https://www.hyperbrowser.ai/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact pricing, free-tier limits, and session quotas were not pinned during this verification.
 - SDK languages and package names were not pinned here.

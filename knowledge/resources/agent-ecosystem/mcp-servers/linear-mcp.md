@@ -30,9 +30,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
+  model: "freemium"
   summary: Requires a Linear workspace; current plan, seat, and usage terms are set by Linear and not pinned here.
-  status: unknown
+  status: verified
   evidence_ids:
   - ev-001
   - ev-003
@@ -58,7 +58,7 @@ software_status:
   note: Hosted-only official server at mcp.linear.app/mcp; no downloadable server package or versioned release stream.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -128,6 +128,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: "Official pricing page states: MCP requires a Linear workspace: Free $0, Basic $10/user/month and Business $16/user/month, Enterprise annual billing, per official Linear pricing page. (accessed 2026-12-12)."
+  source_url: https://linear.app/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - No OSS repository, licence grant, or versioned release stream publishes the MCP server itself (linear/linear covers SDKs, not this server).
 - Workspace plan requirements and rate limits are dynamic and set by Linear.

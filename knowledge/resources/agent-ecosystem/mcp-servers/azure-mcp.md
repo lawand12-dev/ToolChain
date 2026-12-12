@@ -28,9 +28,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "MIT-licensed Azure MCP server code per official repository; repository was archived 2026-02-06 in scraped page, so successor location needs checking before adoption."
+  status: verified
 platforms: [linux, macos, windows, cloud]
 languages: []
 software_status:
@@ -60,7 +60,10 @@ fit:
   tradeoffs:
   - statement: One official connector for many Azure services, at the cost of granting the local server your Azure credentials and accepting a broad tool surface.
     evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:azure", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "Azure MCP Server lets MCP-compatible clients manage Azure resources through natural-language commands using the signed-in Azure identity.", "status": "verified", "evidence_ids": ["ev-006"]}
+  - {"target_id": "tech:github-copilot", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Microsoft Learn documents connecting GitHub Copilot and other MCP-compatible clients to the Azure MCP Server.", "status": "verified", "evidence_ids": ["ev-006"]}
+  - {"target_id": "mcp:gcp-mcp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are official cloud-provider MCP servers for managing cloud resources through an MCP client, Azure MCP for Microsoft Azure and GCP MCP for Google Cloud.", "status": "verified", "evidence_ids": ["ev-006"]}
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -91,6 +94,18 @@ evidence:
   source_url: https://registry.npmjs.org/@azure%2fmcp
   source_tier: tier2_registry_advisory
   version_scope: "3.0.3"
+  observed_at: '2026-12-12'
+- id: ev-005
+  claim: "Official pricing page states: MIT-licensed Azure MCP server code per official repository; repository was archived 2026-02-06 in scraped page, so successor location needs checking before adoption. (accessed 2026-12-12)."
+  source_url: https://github.com/Azure/azure-mcp
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-006
+  claim: "integrates_with tie to tech:azure documented: Azure MCP Server lets MCP-compatible clients manage Azure resources through natural-language commands using the signed-in Azure identity."
+  source_url: https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/
+  source_tier: tier1_official_primary
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - The full tool list, server modes, and per-tool mutation behaviour were not pinned beyond official documentation references.

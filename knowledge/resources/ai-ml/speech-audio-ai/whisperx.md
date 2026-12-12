@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://github.com/m-bain/whisperx"
 external_ids:
+  context7_id: "/m-bain/whisperx"
   github_repo: "m-bain/whisperx"
   pypi_package: "whisperx"
   purl: "pkg:pypi/whisperx"

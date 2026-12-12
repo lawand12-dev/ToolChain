@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.deque.com"
 external_ids:
+  context7_id: "/dequelabs/axe-core"
   github_repo: "dequelabs/axe-core"
 links:
   official_site: "https://www.deque.com/axe/"

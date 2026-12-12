@@ -58,7 +58,7 @@ https://toolchain.run/server.json
 https://toolchain.run/llms.txt
 https://toolchain.run/catalog.json
 https://toolchain.run/indexes/catalog-index.json
-https://toolchain.run/downloads/latest/catalog.sqlite
+https://github.com/lawand12-dev/ToolChain/releases/download/catalog-latest/catalog.sqlite
 https://toolchain.run/schemas/v2.0.0/resource.base.schema.json`,
   },
 };

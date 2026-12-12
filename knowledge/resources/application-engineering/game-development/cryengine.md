@@ -16,7 +16,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "CRYENGINE source is available under the CRYENGINE license agreement from Crytek; exact current commercial/revenue terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -28,7 +28,7 @@ software_status:
   note: "CRYENGINE is treated as maintenance-stage here; verify current Crytek release, licensing, and platform support before committing new large projects."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "CRYENGINE is presented by Crytek at cryengine.com as its source-available 3D engine under the CRYENGINE license agreement, so no SPDX identifier is claimed in this record.", source_url: "https://www.cryengine.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CRYENGINE documentation covers installation, Sandbox, entities/components, rendering, physics, animation, and building games.", source_url: "https://docs.cryengine.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Use CRYENGINE for free; 5% royalty applies when you ship a project, with first $5K annual revenue per project royalty-free, per official Crytek homepage. (accessed 2026-12-12).", "source_url": "https://www.cryengine.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable engine release was not verified in this revision; check official CRYENGINE releases."
   - "Current CRYENGINE licensing/revenue terms and platform support horizon were not pinned beyond maintenance status."

@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "WordPress is distributed under the GNU General Public License v2 or later in the WordPress/WordPress repository on GitHub.", source_url: "https://github.com/WordPress/WordPress/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WordPress developer documentation covers themes, plugins, the REST API, hooks, and site development.", source_url: "https://developer.wordpress.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 7.2 confirmed via Official WordPress download page: 'Download WordPress 7.2'. (accessed 2026-12-12).", "source_url": "https://wordpress.org/download/", "source_tier": "tier1_official_primary", "version_scope": "7.2", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official WordPress releases."
   - "Hosted WordPress.com plan terms differ from self-hosted wordpress.org software and were not verified here."

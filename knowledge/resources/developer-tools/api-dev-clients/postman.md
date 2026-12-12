@@ -21,7 +21,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Proprietary product with free and paid tiers; exact current plan terms were not verified for this record."
   status: "unknown"
 platforms: ["linux", "macos", "windows", "browser"]
@@ -31,7 +31,7 @@ software_status:
   note: "Established API client; collections historically cloud-synced, which is the trade-off Git-native clients react against."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Postman's official pages describe its API platform and clients under proprietary terms; no single SPDX licence covers the product.", source_url: "https://www.postman.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Postman learning documentation covers requests, collections, environments, scripts, and Newman CLI runs.", source_url: "https://learning.postman.com/docs/introduction/overview/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Free plan $0; Solo, Team and Enterprise are per user/month billed annually (amounts not in scraped highlights), per official pricing page. (accessed 2026-12-12).", "source_url": "https://www.postman.com/pricing/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11."
   - "Current free versus paid plan boundaries were not verified for this record; check postman.com/pricing before standardising."

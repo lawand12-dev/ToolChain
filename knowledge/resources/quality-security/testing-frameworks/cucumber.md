@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://cucumber.io"
 external_ids:
+  context7_id: "/cucumber/cucumber-js"
   github_repo: "cucumber/cucumber-js"
 links:
   official_site: "https://cucumber.io"

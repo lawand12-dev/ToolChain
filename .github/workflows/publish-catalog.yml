@@ -1,0 +1,28 @@
+name: Publish catalog release
+
+# Manual only: uploads the downloadable catalog artifacts (sqlite + JSON)
+# to the rolling GitHub Release `catalog-latest`, whose free egress keeps
+# big-file downloads off metered Vercel bandwidth. Site/API stay on Vercel.
+# Run after merging catalog changes you want downloadable.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run build:catalog
+      - run: node scripts/publish-catalog-release.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TOOLCHAIN_SIGNING_PRIVATE_KEY: ${{ secrets.TOOLCHAIN_SIGNING_PRIVATE_KEY }}

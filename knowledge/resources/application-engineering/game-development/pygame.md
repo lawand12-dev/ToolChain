@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source", "python", "desktop", "cross-platform", "frontend"]
 maintainer: {name: "Pygame contributors", type: "community", url: "https://www.pygame.org"}
-external_ids: {pypi_package: "pygame", purl: "pkg:pypi/pygame", github_repo: "pygame/pygame"}
+external_ids: {context7_id: "/pygame/pygame", pypi_package: "pygame", purl: "pkg:pypi/pygame", github_repo: "pygame/pygame"}
 links: {official_site: "https://www.pygame.org", documentation: "https://www.pygame.org/docs", repository: "https://github.com/pygame/pygame", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "LGPL-2.1-or-later"

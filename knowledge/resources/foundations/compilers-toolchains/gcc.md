@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Reference compiler mirrored at github.com/gcc-mirror/gcc; ships as gcc/g++ drivers on most Linux toolchains."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "16.2", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You compile native C/C++ (or Fortran/Ada) for Linux/embedded targets and need mature optimisation, wide architecture support, and cross-compilers."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The gcc-mirror/gcc COPYING file is the GNU General Public License v3 text under which GCC sources are distributed.", "source_url": "https://github.com/gcc-mirror/gcc/blob/trunk/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official GCC documentation describes GCC as the GNU Compiler Collection supporting C, C++, Objective-C, Fortran, Ada, D, and Go.", "source_url": "https://gcc.gnu.org/onlinedocs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 16.2 confirmed via Official GCC releases page timeline and homepage Supported Releases list GCC 16.2 as the newest supported release series (16.2 released 2026-08-07; 17.0 is development). (accessed 2026-12-12).", "source_url": "https://gcc.gnu.org/releases.html", "source_tier": "tier1_official_primary", "version_scope": "16.2", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable GCC major/minor release was not recorded; check gcc.gnu.org/releases.html before pinning a toolchain version."
 spec:

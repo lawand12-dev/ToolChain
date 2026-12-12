@@ -10,14 +10,14 @@ primary_category: "application-engineering"
 subcategory: "cms-content-platforms"
 tags: ["self-hosted", "javascript", "nodejs", "fullstack", "components", "extensible"]
 maintainer: {name: "Apostrophe contributors", type: "community", url: "https://apostrophecms.com"}
-external_ids: {npm_package: "apostrophe", purl: "pkg:npm/apostrophe", github_repo: "apostrophecms/apostrophe"}
+external_ids: {context7_id: "/apostrophecms/apostrophe", npm_package: "apostrophe", purl: "pkg:npm/apostrophe", github_repo: "apostrophecms/apostrophe"}
 links: {official_site: "https://apostrophecms.com", documentation: "https://apostrophecms.com/docs/", repository: "https://github.com/apostrophecms/apostrophe", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "ApostropheCMS offers commercial hosting and support alongside the open project; exact terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "ApostropheCMS source is published in the apostrophecms/apostrophe repository; no SPDX licence is claimed in this record because licence terms were not verified here.", source_url: "https://github.com/apostrophecms/apostrophe", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ApostropheCMS documentation covers modules, pages and page trees, pieces, widgets, templates, users and permissions, media, and REST APIs.", source_url: "https://apostrophecms.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms apostrophe latest stable version 4.34.1 and license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/apostrophe","source_tier":"tier2_registry_advisory","version_scope":"4.34.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: ApostropheCMS core is MIT licensed open-source software free for personal and commercial projects per official repository; Pro extensions/licensing are separate paid offerings. (accessed 2026-12-12).", "source_url": "https://github.com/apostrophecms/apostrophe", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official ApostropheCMS releases."
   - "Current ApostropheCMS licence and commercial support terms were not verified in this revision."

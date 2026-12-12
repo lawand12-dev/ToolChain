@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "usage_based"
+  summary: "Managed MCP runs on Databricks usage-based pricing (pricing based on compute usage; e.g. Data Warehousing starting at $0.22/DBU), per official Databricks pricing page."
+  status: verified
 platforms: [cloud]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Databricks Managed MCP servers entered Public Preview in January 2026 per Databricks release notes; exact workspace endpoints and tools were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -58,7 +58,8 @@ fit:
   tradeoffs:
   - statement: Managed Databricks MCPs inherit workspace governance, at the cost of Databricks-specific hosting, preview status, and configuration.
     evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:databricks", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "Databricks-provided MCPs in the system.ai schema are Unity Catalog securables invoked through Unity Gateway in a Databricks workspace.", "status": "verified", "evidence_ids": ["ev-004"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -78,6 +79,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Managed MCP runs on Databricks usage-based pricing (pricing based on compute usage; e.g. Data Warehousing starting at $0.22/DBU), per official Databricks pricing page. (accessed 2026-12-12)."
+  source_url: https://www.databricks.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "integrates_with tie to tech:databricks documented: Databricks-provided MCPs in the system.ai schema are Unity Catalog securables invoked through Unity Gateway in a Databricks workspace."
+  source_url: https://docs.databricks.com/aws/en/agents/mcp-tools/built-in-mcp-services
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - The full tool list, exact workspace endpoints, and per-tool mutation behaviour were not pinned beyond official documentation references.

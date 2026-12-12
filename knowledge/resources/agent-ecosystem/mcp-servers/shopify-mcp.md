@@ -34,9 +34,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "Local Dev MCP server runs locally and does not require authentication (and no store authentication per record) per official Shopify docs; ISC-licensed package per record licence."
+  status: verified
 platforms:
 - linux
 - macos
@@ -110,6 +110,12 @@ evidence:
   source_url: https://registry.npmjs.org/@shopify%2fdev-mcp
   source_tier: tier2_registry_advisory
   version_scope: "1.19.7"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official pricing page states: Local Dev MCP server runs locally and does not require authentication (and no store authentication per record) per official Shopify docs; ISC-licensed package per record licence. (accessed 2026-12-12)."
+  source_url: https://shopify.dev/docs/apps/build/devmcp
+  source_tier: tier1_official_primary
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Exact current tool list and whether any validation tools write files were not pinned beyond the docs summary here.

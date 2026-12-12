@@ -39,11 +39,11 @@ software_status:
   note: "Self-hosted ML platform on Kubernetes; component scope (Pipelines vs full platform) depends on the chosen install profile."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.10.0"
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The kubeflow/kubeflow repository is Apache-2.0 licensed and describes Kubeflow as a Kubernetes-native ML platform.", "source_url": "https://github.com/kubeflow/kubeflow", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Kubeflow documentation covers Pipelines, Notebooks, and platform installation on Kubernetes.", "source_url": "https://www.kubeflow.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 26.10.0 confirmed via Kubeflow manifests releases redirect to kubeflow/community-distribution releases: 'Kubeflow Community Distribution 26.10.0 Latest'. (accessed 2026-12-12).", "source_url": "https://github.com/kubeflow/community-distribution/releases", "source_tier": "tier1_official_primary", "version_scope": "26.10.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Component versions and install profiles differ per Kubeflow release; pin the full manifest set for one release together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

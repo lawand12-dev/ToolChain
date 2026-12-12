@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Free $0/month plan; Pro $18/month billed annually ($25 monthly) and Team $55/member/month billed annually ($60 monthly), per official StackBlitz pricing page."
+  status: verified
 platforms: [cloud, browser]
 languages: [JavaScript, TypeScript]
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted StackBlitz platform powered by WebContainers running Node.js in the browser; exact pricing and limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -98,6 +98,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: "Official pricing page states: Free $0/month plan; Pro $18/month billed annually ($25 monthly) and Team $55/member/month billed annually ($60 monthly), per official StackBlitz pricing page. (accessed 2026-12-12)."
+  source_url: https://stackblitz.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Exact pricing, plan limits, and sign-in methods were not pinned here.

@@ -14,6 +14,7 @@ maintainer:
   type: "individual"
   url: "https://github.com/ageitgey"
 external_ids:
+  context7_id: "/ageitgey/face_recognition"
   github_repo: "ageitgey/face_recognition"
   pypi_package: "face-recognition"
   purl: "pkg:pypi/face-recognition"

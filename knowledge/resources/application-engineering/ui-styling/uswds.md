@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "ui-styling"
 tags: ["open-source", "javascript", "css", "frontend", "components", "accessibility"]
 maintainer: {name: "USWDS team", type: "community", url: "https://designsystem.digital.gov"}
-external_ids: {npm_package: "uswds", purl: "pkg:npm/uswds", github_repo: "uswds/uswds"}
+external_ids: {context7_id: "/uswds/uswds", npm_package: "uswds", purl: "pkg:npm/uswds", github_repo: "uswds/uswds"}
 links: {official_site: "https://designsystem.digital.gov", documentation: "https://designsystem.digital.gov/documentation/", repository: "https://github.com/uswds/uswds", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

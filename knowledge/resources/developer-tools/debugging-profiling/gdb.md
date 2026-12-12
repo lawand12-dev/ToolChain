@@ -33,11 +33,11 @@ software_status:
   note: "The standard native debugger on Linux; macOS increasingly steers native debugging to LLDB/Xcode."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "18.1"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The GNU project page at sourceware.org describes GDB and links its documentation; GDB is distributed under GPLv3-or-later terms in its COPYING file.", source_url: "https://www.sourceware.org/gdb/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GDB documentation covers breakpoints, core files, remote debugging, and the GDB/MI machine interface.", source_url: "https://sourceware.org/gdb/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 18.1 confirmed via Official GDB download page: 'The most recent release (GDB 18.1)'. (accessed 2026-12-12).", "source_url": "https://www.sourceware.org/gdb/download/", "source_tier": "tier1_official_primary", "version_scope": "18.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro and sourceware releases move independently."
   - "macOS support status varies by architecture and macOS version; verify LLDB versus gdb availability on the target Mac."

@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "http-framework", "api-first", "routing"]
 maintainer: {name: "Slim PHP Contributors", type: "community", url: "https://www.slimframework.com"}
-external_ids: {github_repo: "slimphp/Slim"}
+external_ids: {context7_id: "/slimphp/Slim", github_repo: "slimphp/Slim"}
 links: {official_site: "https://www.slimframework.com", documentation: "https://www.slimframework.com/docs/v4/", repository: "https://github.com/slimphp/Slim", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

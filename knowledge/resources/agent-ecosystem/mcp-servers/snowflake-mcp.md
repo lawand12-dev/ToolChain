@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "usage_based"
+  summary: "Managed MCP runs on Snowflake consumption-based pricing: pay only for storage/compute used, with Optimized Storage list price $23.00/TB/month, per official Snowflake pricing page."
+  status: verified
 platforms: [cloud]
 languages: ["SQL"]
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Snowflake-managed MCP server (general availability announced in Snowflake release notes, Nov 2025); exact per-account endpoints and pricing were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -85,6 +85,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Managed MCP runs on Snowflake consumption-based pricing: pay only for storage/compute used, with Optimized Storage list price $23.00/TB/month, per official Snowflake pricing page. (accessed 2026-12-12)."
+  source_url: https://www.snowflake.com/en/pricing-options/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Per-account endpoint URLs and the full tool list depend on account configuration and were not pinned here.

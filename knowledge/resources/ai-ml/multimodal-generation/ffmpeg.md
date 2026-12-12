@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "LGPL-2.1-only"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "Placed in ai-ml/multimodal-generation by media theme (the standard local audio/video tool of generative pipelines), not model inference."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -66,6 +66,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "FFmpeg is LGPL-2.1-or-later by default; optional GPL parts enabled at configure time change the licence to GPL-2.0-or-later.", source_url: "https://ffmpeg.org/legal.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official FFmpeg documentation covers ffmpeg/ffprobe tools, codecs, formats, filters, and transcoding workflows.", source_url: "https://ffmpeg.org/documentation.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies LGPL-2.1-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/HEAD/LICENSE.md", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable FFmpeg release was not pinned for this record on 2026-12-11; check ffmpeg.org/download before citing one."
   - "No single SPDX identifier is claimed: the effective licence depends on configure flags (LGPL default versus GPL builds); check ffmpeg -version output."

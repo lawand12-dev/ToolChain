@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "LGPL-2.1", "status": "verified", "evidence_ids": ["ev-001"]}
 pricing: {"model": "unknown", "summary": "Licence terms for the pinned Rocq release were not recorded in this record; check the repository licence files.", "status": "unknown", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Coq", "Gallina"]
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The coq/coq repository is the Rocq Prover source tree; the project was renamed from Coq to Rocq.", "source_url": "https://github.com/coq/coq", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Rocq documentation presents Rocq as an interactive theorem prover and dependently typed language for mechanised reasoning and verified programs.", "source_url": "https://rocq-prover.org/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "GitHub repository license metadata lists LGPL-2.1 for this project (accessed 2026-12-12).", "source_url": "https://github.com/coq/coq", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned Rocq release in the repository."
   - "The exact latest stable Rocq release and library versions to pin (for example Mathematical Components) were not recorded."

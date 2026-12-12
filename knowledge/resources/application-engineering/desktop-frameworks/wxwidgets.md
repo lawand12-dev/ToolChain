@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "desktop-frameworks"
 tags: ["open-source", "desktop", "cross-platform", "components"]
 maintainer: {name: "wxWidgets Contributors", type: "community", url: "https://www.wxwidgets.org"}
-external_ids: {github_repo: "wxWidgets/wxWidgets"}
+external_ids: {context7_id: "/wxWidgets/wxWidgets", github_repo: "wxWidgets/wxWidgets"}
 links:
   official_site: "https://www.wxwidgets.org"
   documentation: "https://docs.wxwidgets.org/stable/"

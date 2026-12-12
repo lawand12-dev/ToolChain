@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Start free with Free Mode (up to 60 projects); paid tiers shown at $20/mo ($18/mo billed annually) and $100/mo ($90/mo billed annually), per official Replit pricing page."
+  status: verified
 platforms: [cloud, browser]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted Replit development and agent platform; exact pricing, compute limits, and deployment terms were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -92,6 +92,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Start free with Free Mode (up to 60 projects); paid tiers shown at $20/mo ($18/mo billed annually) and $100/mo ($90/mo billed annually), per official Replit pricing page. (accessed 2026-12-12)."
+  source_url: https://replit.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Additional plan, pricing, compute limit, and deployment terms were not pinned here.

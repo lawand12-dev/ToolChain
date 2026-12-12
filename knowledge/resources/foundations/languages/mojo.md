@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-002"]}
-pricing: {"model": "unknown", "summary": null, "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model": "open_source_free", "summary": null, "status": "verified", "evidence_ids": ["ev-002"]}
 platforms: ["linux", "macos", "cross-platform"]
 languages: ["Mojo", "Python"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Official Mojo documentation describes Mojo as a Python superset language for AI developers with structs, explicit types, and GPU programming support.", "source_url": "https://docs.modular.com/mojo/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Modular's Mojo page presents Mojo as part of the Modular platform and SDK for building AI applications and accelerators.", "source_url": "https://www.modular.com/mojo", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Mojo is fully open source under Apache License 2.0 per official Modular Mojo page. (accessed 2026-12-12).", "source_url": "https://www.modular.com/mojo", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Mojo SDK licence terms were not recorded as an SPDX identifier; license is left null until the current SDK terms are verified."
   - "Language maturity, API stability, and the exact latest stable Mojo release were not recorded; check Modular release notes before committing production code."

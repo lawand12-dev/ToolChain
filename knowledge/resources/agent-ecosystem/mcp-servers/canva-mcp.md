@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Remote MCP requires a Canva account; Canva Free is US$0/month and Pro is US$18/month for one person, Enterprise contact sales, per official pricing page."
+  status: verified
 platforms: [cloud]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Official Canva-hosted remote MCP server (AI Connector) using OAuth bearer tokens; capabilities depend on the connected account and assistant."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -58,7 +58,8 @@ fit:
   tradeoffs:
   - statement: Rich design generation and editing in chat, at the cost of vendor hosting, OAuth scopes including content write, and account-dependent availability.
     evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "mcp:figma-mcp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are official MCP servers that give AI assistants access to a design tool, Canva MCP for searching and editing Canva designs and Figma MCP for design-file context and canvas tools.", "status": "verified", "evidence_ids": ["ev-004"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -78,6 +79,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Remote MCP requires a Canva account; Canva Free is US$0/month and Pro is US$18/month for one person, Enterprise contact sales, per official pricing page. (accessed 2026-12-12)."
+  source_url: https://www.canva.com/pricing/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "alternative_to tie to mcp:figma-mcp documented: Both are official MCP servers that give AI assistants access to a design tool, Canva MCP for searching and editing Canva designs and Figma MCP for design-file context and canvas tools."
+  source_url: https://www.canva.com/ai-connector/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - The full tool list and per-assistant capability differences were not pinned beyond official documentation references.

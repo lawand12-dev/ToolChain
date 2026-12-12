@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Designed to close the two-language problem: one fast language for prototyping and production numerics."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.13.5", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You write numerical, scientific, or data-heavy code and want Python-like productivity with compiler speed from type inference and multiple dispatch."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The JuliaLang/julia repository LICENSE.md states Julia is distributed under the MIT License.", "source_url": "https://github.com/JuliaLang/julia/blob/master/LICENSE.md", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Julia documentation describes Julia as a high-level, high-performance dynamic language for technical computing using multiple dispatch.", "source_url": "https://docs.julialang.org/en/v1/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.13.5 confirmed via Official Julia downloads page: 'The current stable release is Julia 1.13.5 (December 10, 2026)'; LTS is 1.10.14. (accessed 2026-12-12).", "source_url": "https://julialang.org/downloads/", "source_tier": "tier1_official_primary", "version_scope": "1.13.5", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Julia minor release was not recorded; check julialang.org/downloads before pinning a version."
 spec:

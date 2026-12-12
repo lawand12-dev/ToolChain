@@ -24,7 +24,7 @@ license:
   status: "verified"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "GPL-3.0 core with commercial premium editions; exact edition boundaries were not pinned here."
   status: "unknown"
 platforms: ["linux", "macos", "windows", "browser"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "The official dbgate/dbgate repository publishes DbGate's core under the GNU General Public License version 3 in its LICENSE file.", source_url: "https://github.com/dbgate/dbgate", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official DbGate site documents its cross-platform web and desktop database management features across SQL and NoSQL engines.", source_url: "https://dbgate.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms dbgate/dbgate latest stable version 7.3.7 (accessed 2026-12-12).","source_url":"https://github.com/dbgate/dbgate/releases/tag/v7.3.7","source_tier":"tier2_registry_advisory","version_scope":"7.3.7","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Open-source DbGate database client; Premium plan is $12/month or $120/year for individual professionals with cloud features, per official site. (accessed 2026-12-12).", "source_url": "https://dbgate.io/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check dbgate.io before citing one."
   - "Premium edition feature boundaries were not pinned here; check dbgate.io licensing before standardising on paid features."

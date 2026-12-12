@@ -12,7 +12,7 @@ primary_category: "application-engineering"
 subcategory: "commerce-platforms"
 tags: ["payments", "api-first", "typescript", "javascript", "nodejs"]
 maintainer: {name: "Adyen", type: "company", url: "https://www.adyen.com"}
-external_ids: {github_repo: "Adyen/adyen-node-api-library", npm_package: "@adyen/api-library"}
+external_ids: {context7_id: "/Adyen/adyen-node-api-library", github_repo: "Adyen/adyen-node-api-library", npm_package: "@adyen/api-library"}
 links: {official_site: "https://www.adyen.com", documentation: "https://docs.adyen.com/development-resources/libraries/", repository: "https://github.com/Adyen/adyen-node-api-library", changelog: null, pricing: "https://www.adyen.com/pricing", security_advisories: null}
 license:
   spdx: "MIT"

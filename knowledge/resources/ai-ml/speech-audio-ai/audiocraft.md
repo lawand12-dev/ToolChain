@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://ai.meta.com"
 external_ids:
+  context7_id: "/facebookresearch/audiocraft"
   github_repo: "facebookresearch/audiocraft"
   pypi_package: "audiocraft"
   purl: "pkg:pypi/audiocraft"

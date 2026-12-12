@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Pure-Python tool that generates Ninja (default), Visual Studio, or Xcode backends."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.12.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build native C/C++/Rust projects portably and want readable build definitions, fast reconfiguration, and first-class tests/benchmarks."
@@ -46,6 +46,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The mesonbuild/meson repository COPYING file states Meson is distributed under the Apache License 2.0.", "source_url": "https://github.com/mesonbuild/meson/blob/main/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Meson getting-started documentation describes Meson as a build system designed to be both fast and user-friendly using Ninja as backend.", "source_url": "https://mesonbuild.com/Getting-started.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.12.1 confirmed via Official Meson GitHub releases: '1.12.1 Latest' with meson-1.12.1.tar.gz. (accessed 2026-12-12).", "source_url": "https://github.com/mesonbuild/meson/releases", "source_tier": "tier1_official_primary", "version_scope": "1.12.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Meson release minor was not recorded; check mesonbuild.com/Release-notes before pinning a minimum version."
 spec:

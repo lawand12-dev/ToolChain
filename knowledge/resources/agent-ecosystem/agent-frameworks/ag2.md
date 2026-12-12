@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: https://www.ag2.ai
 external_ids:
+  context7_id: "/ag2ai/ag2"
   github_repo: ag2ai/ag2
   pypi_package: ag2
 links:

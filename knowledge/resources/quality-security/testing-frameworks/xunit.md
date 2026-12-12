@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://xunit.net"
 external_ids:
+  context7_id: "/xunit/xunit"
   github_repo: "xunit/xunit"
 links:
   official_site: "https://xunit.net"
@@ -39,11 +40,11 @@ software_status:
   note: "xUnit v2 packages remain common; v3 uses new package names, so check the major you scaffold."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.9.3"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +84,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 2.9.3 confirmed via NuGet xunit (v2) package page: version 2.9.3, 'only updated for security issues. All future feature work has moved onto v3.' See caveats. (accessed 2026-12-12)."
+    source_url: https://www.nuget.org/packages/xunit
+    source_tier: tier1_official_primary
+    version_scope: "2.9.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable xUnit.net version was not pinned in this entry; check official releases before pinning in CI."
   - "Whether to adopt xUnit v2 packages or the v3 package line needs a per-project migration check."

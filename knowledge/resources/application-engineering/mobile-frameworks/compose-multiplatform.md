@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "mobile-frameworks"
 tags: ["open-source", "mobile", "desktop", "cross-platform", "components", "typed"]
 maintainer: {name: "JetBrains", type: "company", url: "https://www.jetbrains.com"}
-external_ids: {github_repo: "JetBrains/compose-multiplatform"}
+external_ids: {context7_id: "/JetBrains/compose-multiplatform", github_repo: "JetBrains/compose-multiplatform"}
 links:
   official_site: "https://www.jetbrains.com/kotlin-multiplatform/"
   documentation: "https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-getting-started.html"

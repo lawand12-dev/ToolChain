@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "http-framework", "embedded"]
 maintainer: {name: "Plug Contributors", type: "community", url: "https://github.com/elixir-plug/plug"}
-external_ids: {github_repo: "elixir-plug/plug"}
+external_ids: {context7_id: "/elixir-plug/plug", github_repo: "elixir-plug/plug"}
 links: {official_site: null, documentation: "https://hexdocs.pm/plug/", repository: "https://github.com/elixir-plug/plug", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
@@ -29,7 +29,7 @@ software_status:
   note: "Plug is a specification/library: a web server adapter maps it to servers such as Bandit or Cowboy in Phoenix or custom deployments."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"

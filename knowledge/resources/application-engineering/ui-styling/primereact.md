@@ -17,7 +17,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Confirm PrimeReact core and any commercial add-on or theme terms for your exact version before production use."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -60,6 +60,7 @@ evidence:
   - {id: "ev-002", claim: "The official PrimeReact site at primereact.org describes a broad React UI component library and installation via the primereact npm package.", source_url: "https://primereact.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms primereact latest stable version 11.2.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/primereact","source_tier":"tier2_registry_advisory","version_scope":"11.2.4","observed_at":"2026-12-12"}
   - {"id":"ev-004","claim":"GitHub latest release confirms primefaces/primereact license MIT (accessed 2026-12-12).","source_url":"https://github.com/primefaces/primereact/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-005", "claim": "Official pricing page states: Existing MIT-licensed PrimeReact releases remain MIT forever per official repository README, and repository resources show MIT license; version-specific terms should be checked for newer releases. (accessed 2026-12-12).", "source_url": "https://github.com/primefaces/primereact", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence terms applicable to a given PrimeReact major, theme, or commercial add-on were not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check official PrimeReact releases."

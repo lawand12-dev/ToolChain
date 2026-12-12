@@ -34,11 +34,11 @@ software_status:
   note: "Maintained successor to Sequel Pro for macOS, focused on MySQL and MariaDB administration and everyday query work."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.1.0"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Sequel-Ace/Sequel-Ace repository publishes Sequel Ace under MIT licence terms in its LICENSE file.", source_url: "https://github.com/Sequel-Ace/Sequel-Ace", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sequel Ace site documents it as a MySQL and MariaDB database management application for macOS.", source_url: "https://sequel-ace.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 6.1.0 confirmed via Official Sequel Ace GitHub releases: '6.1.0 (20117) Latest'. Bonus find beyond the first-50 ranked workable set. (accessed 2026-12-12).", "source_url": "https://github.com/Sequel-Ace/Sequel-Ace/releases", "source_tier": "tier1_official_primary", "version_scope": "6.1.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check sequel-ace.com before citing one."
   - "The Homebrew cask is community maintained rather than official; prefer GitHub releases or the Mac App Store build."

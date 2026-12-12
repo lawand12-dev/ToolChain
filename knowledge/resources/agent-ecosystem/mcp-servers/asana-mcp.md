@@ -31,9 +31,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Hosted MCP requires an Asana account; Starter is $10.99/user/month billed annually ($13.49 billed monthly), with Advanced/Enterprise above, per official Asana pricing page."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -43,7 +43,7 @@ software_status:
   note: Official Asana MCP V2 server at https://mcp.asana.com/v2/mcp; the separate Command MCP server is not this record.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -99,6 +99,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Hosted MCP requires an Asana account; Starter is $10.99/user/month billed annually ($13.49 billed monthly), with Advanced/Enterprise above, per official Asana pricing page. (accessed 2026-12-12)."
+  source_url: https://asana.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact V2 tool reference per client and plan was not pinned during this verification.
 - Workspace admin app-block behaviour and any MCP-specific pricing were not pinned here.

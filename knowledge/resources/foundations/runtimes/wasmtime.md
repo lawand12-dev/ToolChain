@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Implements Wasm core, WASI, and the Component Model."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "51.0.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You embed or run untrusted/sandboxed WebAssembly components, build plugin systems, or run WASI workloads with capability-based permissions."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The bytecodealliance/wasmtime repository LICENSE states Wasmtime is distributed under the Apache License 2.0.", "source_url": "https://github.com/bytecodealliance/wasmtime/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Wasmtime docs describe Wasmtime as a standalone runtime for WebAssembly, WASI, and the Component Model by the Bytecode Alliance.", "source_url": "https://docs.wasmtime.dev/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 51.0.1 confirmed via Official Wasmtime GitHub releases include v51.0.1 (highest version series). See caveats re same-day backport releases. (accessed 2026-12-12).", "source_url": "https://github.com/bytecodealliance/wasmtime/releases", "source_tier": "tier1_official_primary", "version_scope": "51.0.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Wasmtime release minor version was not recorded; check wasmtime.dev/releases before pinning."
 spec:

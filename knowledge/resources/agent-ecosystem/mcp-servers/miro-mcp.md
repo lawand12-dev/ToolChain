@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "MCP requires a Miro account; Free plan has unlimited members with 3 editable boards, Starter $8/member/month billed yearly, Business $20/member/month billed yearly and Enterprise custom, per official pricing page."
+  status: verified
 platforms: [cloud]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Official Miro-hosted remote MCP server using OAuth 2.1; it respects existing Miro board permissions and workspace MCP controls."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -58,7 +58,9 @@ fit:
   tradeoffs:
   - statement: Remote board access in one connector, at the cost of vendor hosting, OAuth consent, and workspace admin MCP controls.
     evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:cursor", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Miro's MCP documentation says the server bridges AI agents including Cursor directly with Miro boards.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:claude-code", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Miro's MCP documentation lists Claude Code among the AI agents bridged directly with Miro boards.", "status": "verified", "evidence_ids": ["ev-004"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -78,6 +80,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: MCP requires a Miro account; Free plan has unlimited members with 3 editable boards, Starter $8/member/month billed yearly, Business $20/member/month billed yearly and Enterprise custom, per official pricing page. (accessed…"
+  source_url: https://miro.com/pricing/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "works_with tie to tech:cursor documented: Miro's MCP documentation says the server bridges AI agents including Cursor directly with Miro boards."
+  source_url: https://developers.miro.com/docs/miro-mcp
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - The full tool list and per-tool mutation behaviour were not pinned beyond official documentation references.

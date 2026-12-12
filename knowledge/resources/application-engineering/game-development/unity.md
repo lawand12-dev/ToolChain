@@ -28,11 +28,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.3"
   lts: null
   tracked_majors: []
 fit:
@@ -55,6 +55,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Unity describes its engine and editor on the official Unity site under proprietary licence terms; no single SPDX licence expression applies.", source_url: "https://unity.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Unity documentation covers the Editor, MonoBehaviour scripting in C#, scenes, and building projects for target platforms.", source_url: "https://docs.unity.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 6.3 confirmed via Official Unity 6 support page: Unity 6.3 LTS is the current LTS release (supported until Dec 2027). See caveats in version-research.md. (accessed 2026-12-12).", "source_url": "https://unity.com/releases/unity-6/support", "source_tier": "tier1_official_primary", "version_scope": "6.3", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable editor version was not verified in this revision; check Unity Hub or the official Unity releases."
   - "Exact current Personal, Pro, and Enterprise licence thresholds and prices were not verified in this revision."

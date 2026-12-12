@@ -32,7 +32,30 @@
     "incoming": []
   },
   "mcp:atlassian-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:confluence",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Atlassian MCP tools read, write, and search Confluence pages under the signed-in user's permissions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The official README describes connecting the Atlassian MCP server to Claude, ChatGPT, Cursor, VS Code, and other AI tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:aws-mcp": {
@@ -63,8 +86,55 @@
     "incoming": []
   },
   "mcp:azure-mcp": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:azure",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Azure MCP Server lets MCP-compatible clients manage Azure resources through natural-language commands using the signed-in Azure identity.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:github-copilot",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Microsoft Learn documents connecting GitHub Copilot and other MCP-compatible clients to the Azure MCP Server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "mcp:gcp-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official cloud-provider MCP servers for managing cloud resources through an MCP client, Azure MCP for Microsoft Azure and GCP MCP for Google Cloud.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "mcp:gcp-mcp",
+        "target_id": "mcp:azure-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official cloud-provider MCP servers for managing cloud resources through an MCP client, GCP MCP for Google Cloud and Azure MCP for Microsoft Azure.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "mcp:brave-search": {
     "outgoing": [
@@ -83,7 +153,19 @@
     "incoming": []
   },
   "mcp:canva-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "mcp:figma-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official MCP servers that give AI assistants access to a design tool, Canva MCP for searching and editing Canva designs and Figma MCP for design-file context and canvas tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:chrome-devtools-mcp": {
@@ -201,7 +283,19 @@
     "incoming": []
   },
   "mcp:databricks-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:databricks",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Databricks-provided MCPs in the system.ai schema are Unity Catalog securables invoked through Unity Gateway in a Databricks workspace.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:datadog-mcp": {
@@ -304,7 +398,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "mcp:canva-mcp",
+        "target_id": "mcp:figma-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official MCP servers that give AI assistants access to a design tool, Canva MCP for searching and editing Canva designs and Figma MCP for design-file context and canvas tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "mcp:filesystem": {
     "outgoing": [
@@ -394,8 +501,55 @@
     "incoming": []
   },
   "mcp:gcp-mcp": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:gcp",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The gcloud MCP server enables AI assistants to interact with the Google Cloud environment using the gcloud CLI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:gcloud",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server interacts with Google Cloud via the gcloud CLI using natural-language prompts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "mcp:azure-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official cloud-provider MCP servers for managing cloud resources through an MCP client, GCP MCP for Google Cloud and Azure MCP for Microsoft Azure.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "mcp:azure-mcp",
+        "target_id": "mcp:gcp-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official cloud-provider MCP servers for managing cloud resources through an MCP client, Azure MCP for Microsoft Azure and GCP MCP for Google Cloud.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "mcp:git": {
     "outgoing": [
@@ -553,7 +707,19 @@
     "incoming": []
   },
   "mcp:google-workspace-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "mcp:notion",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official hosted MCP servers for workspace knowledge, Google Workspace MCP for Gmail, Drive, Docs and Calendar and Notion MCP for pages and databases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:hubspot-mcp": {
@@ -868,7 +1034,30 @@
     ]
   },
   "mcp:miro-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Miro's MCP documentation says the server bridges AI agents including Cursor directly with Miro boards.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Miro's MCP documentation lists Claude Code among the AI agents bridged directly with Miro boards.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:mongodb-mcp-server": {
@@ -958,6 +1147,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "mcp:google-workspace-mcp",
+        "target_id": "mcp:notion",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official hosted MCP servers for workspace knowledge, Google Workspace MCP for Gmail, Drive, Docs and Calendar and Notion MCP for pages and databases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -1208,7 +1409,19 @@
     "incoming": []
   },
   "mcp:slack-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Slack MCP authentication relies on OAuth 2.0 Authorization Server Metadata discovery per the MCP spec for MCP clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:snowflake-mcp": {
@@ -4284,6 +4497,18 @@
         ]
       },
       {
+        "source_id": "mcp:slack-mcp",
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Slack MCP authentication relies on OAuth 2.0 Authorization Server Metadata discovery per the MCP spec for MCP clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "mcp:storytold-craft-anything",
         "target_id": "resource:mcp-specification",
         "relation": "requires",
@@ -7243,6 +7468,10 @@
     ],
     "incoming": []
   },
+  "tech:11ty-eleventy": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:1password": {
     "outgoing": [
       {
@@ -7364,6 +7593,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:acorn": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:acorn-walk": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:actionlint": {
@@ -7551,6 +7788,14 @@
     ],
     "incoming": []
   },
+  "tech:adonisjs-auth": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:adonisjs-lucid": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:adyen": {
     "outgoing": [
       {
@@ -7572,6 +7817,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:adyen-adyen-web": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:aerospike": {
@@ -7726,6 +7975,10 @@
         ]
       }
     ]
+  },
+  "tech:agenda": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:agentops": {
     "outgoing": [
@@ -7951,6 +8204,26 @@
       }
     ]
   },
+  "tech:aiobotocore": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiocache": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiofile": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiofiles": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiogram": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:aiohttp": {
     "outgoing": [
       {
@@ -7972,6 +8245,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:aiohttp-retry": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiomysql": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiosqlite": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:airbyte": {
@@ -8102,6 +8387,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ajv-formats": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:akamai": {
@@ -8342,6 +8631,10 @@
       }
     ]
   },
+  "tech:algoliasearch": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:alibaba": {
     "outgoing": [
       {
@@ -8431,7 +8724,19 @@
     ]
   },
   "tech:alpinejs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:vue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alpine.js adds declarative reactive behaviour directly in server-rendered markup as a lightweight alternative to a full component framework such as Vue for small interactive enhancements.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:amazon-bedrock": {
@@ -8607,6 +8912,26 @@
         ]
       }
     ]
+  },
+  "tech:amplitude-analytics-browser": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:amplitude-analytics-node": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:amqp": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:amqp-connection-manager": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:amqplib": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:analogjs": {
     "outgoing": [
@@ -8799,6 +9124,10 @@
       }
     ]
   },
+  "tech:angular-cli": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:angular-material": {
     "outgoing": [
       {
@@ -8834,6 +9163,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:animejs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:anndata": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ansi-styles": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ansible": {
@@ -8965,6 +9306,10 @@
       }
     ]
   },
+  "tech:anthropic-ai-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:anthropic-api": {
     "outgoing": [
       {
@@ -9088,6 +9433,10 @@
         ]
       }
     ]
+  },
+  "tech:antlr4-python3-runtime": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:antora": {
     "outgoing": [
@@ -9299,6 +9648,10 @@
     ],
     "incoming": []
   },
+  "tech:apidevtools-json-schema-ref-parser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:apify": {
     "outgoing": [
       {
@@ -9397,6 +9750,10 @@
         ]
       }
     ]
+  },
+  "tech:apollo-client": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:apollo-server": {
     "outgoing": [
@@ -9798,6 +10155,14 @@
     ],
     "incoming": []
   },
+  "tech:arg": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:argcomplete": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:argo-cd": {
     "outgoing": [
       {
@@ -9915,6 +10280,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:argon2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:argon2-cffi": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ariakit": {
@@ -10166,6 +10539,10 @@
     ],
     "incoming": []
   },
+  "tech:arq": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:arrow": {
     "outgoing": [
       {
@@ -10188,6 +10565,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:datasets",
+        "target_id": "tech:arrow",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hugging Face datasets documents processing datasets backed by the Apache Arrow format with zero-copy reads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
       {
         "source_id": "tech:parquet",
         "target_id": "tech:arrow",
@@ -10250,6 +10639,10 @@
     ],
     "incoming": []
   },
+  "tech:artillery": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:asciidoctor": {
     "outgoing": [
       {
@@ -10271,6 +10664,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:asgiref": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:aspnet-core": {
@@ -10616,6 +11013,18 @@
       }
     ]
   },
+  "tech:astropy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:asttokens": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:async-mutex": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:async-profiler": {
     "outgoing": [
       {
@@ -10690,6 +11099,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:async-timeout": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:asyncpg": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:atlaskit": {
@@ -10801,6 +11218,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:attrs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:atuin": {
@@ -11068,6 +11489,14 @@
         ]
       }
     ]
+  },
+  "tech:auth0-auth0-react": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:auth0-nextjs-auth0": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:authelia": {
     "outgoing": [
@@ -11378,6 +11807,14 @@
     ],
     "incoming": []
   },
+  "tech:autoprefixer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:av": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ava": {
     "outgoing": [
       {
@@ -11461,6 +11898,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:await-to-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:awk": {
@@ -11608,6 +12049,18 @@
         ]
       },
       {
+        "source_id": "tech:boto3",
+        "target_id": "tech:aws",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Boto3 requires AWS account authentication credentials via IAM or the AWS CLI before making calls to AWS services.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:chalice",
         "target_id": "tech:aws",
         "relation": "works_with",
@@ -11716,6 +12169,14 @@
         ]
       }
     ]
+  },
+  "tech:aws-amplify": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aws-amplify-ui-react": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:aws-cdk": {
     "outgoing": [
@@ -11895,6 +12356,26 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:aws-sdk-client-bedrock-runtime": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aws-sdk-client-s3": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aws-sdk-credential-providers": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aws-sdk-s3-request-presigner": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:awswrangler": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:axe-core": {
@@ -12195,7 +12676,19 @@
     ]
   },
   "tech:axum": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:tokio",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Axum is designed to work with Tokio and its required-dependencies example installs tokio with full features alongside axum and tower.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:actix-web",
@@ -12297,6 +12790,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:azure-mcp",
+        "target_id": "tech:azure",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Azure MCP Server lets MCP-compatible clients manage Azure resources through natural-language commands using the signed-in Azure identity.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:azure-cli",
         "target_id": "tech:azure",
         "relation": "works_with",
@@ -12382,6 +12887,18 @@
     ],
     "incoming": []
   },
+  "tech:azure-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:azure-functions": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:azure-identity": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:azure-keyvault": {
     "outgoing": [
       {
@@ -12407,6 +12924,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:azure-keyvault-secrets": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:azure-openai": {
@@ -12436,6 +12957,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:azure-service-bus": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:azure-storage-blob": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:babel": {
@@ -12488,6 +13017,10 @@
         ]
       }
     ]
+  },
+  "tech:babel-loader": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:babyagi": {
     "outgoing": [
@@ -12634,6 +13167,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:backoff": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:baichuan": {
@@ -13001,6 +13538,10 @@
       }
     ]
   },
+  "tech:basic-auth": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:bat": {
     "outgoing": [],
     "incoming": [
@@ -13152,8 +13693,24 @@
       }
     ]
   },
-  "tech:bcryptjs": {
+  "tech:bcrypt": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:bcryptjs": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "bcrypt.js is a pure-JavaScript bcrypt implementation whose documented compatibility notes cover the C++ binding on Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:beam": {
@@ -13225,9 +13782,38 @@
     ],
     "incoming": []
   },
-  "tech:beautifulsoup4": {
+  "tech:beartype": {
     "outgoing": [],
     "incoming": []
+  },
+  "tech:beautifulsoup4": {
+    "outgoing": [
+      {
+        "target_id": "tech:lxml",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Beautiful Soup documentation lists the lxml parser among its supported third-party parsers and documents installing lxml for XML parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:lxml",
+        "target_id": "tech:beautifulsoup4",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "lxml documentation includes a BeautifulSoup parser section integrating lxml with Beautiful Soup parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:beego": {
     "outgoing": [
@@ -13563,7 +14149,30 @@
     ]
   },
   "tech:better-sqlite3": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "better-sqlite3 installation requires a currently supported Node.js version.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:sqlite",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "better-sqlite3 is a synchronous SQLite3 library for Node.js with transaction support and a simple API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:bevy": {
@@ -13587,6 +14196,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:big-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:bignumber-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:bigquery": {
@@ -13622,6 +14239,10 @@
         ]
       }
     ]
+  },
+  "tech:billiard": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:binary-ninja": {
     "outgoing": [
@@ -13772,6 +14393,18 @@
       }
     ]
   },
+  "tech:biopython": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:bip32": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:bip39": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:bird": {
     "outgoing": [
       {
@@ -13784,6 +14417,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:bitcoinjs-lib": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:bitwarden": {
@@ -13881,6 +14518,10 @@
     ],
     "incoming": []
   },
+  "tech:bleach": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:blender": {
     "outgoing": [
       {
@@ -13937,6 +14578,10 @@
         ]
       }
     ]
+  },
+  "tech:blinker": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:blip": {
     "outgoing": [
@@ -14092,6 +14737,10 @@
     ],
     "incoming": []
   },
+  "tech:body-parser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:boltcms": {
     "outgoing": [
       {
@@ -14192,8 +14841,24 @@
       }
     ]
   },
-  "tech:bootstrap": {
+  "tech:boolean-py": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:bootstrap": {
+    "outgoing": [
+      {
+        "target_id": "tech:tailwindcss",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bootstrap provides a responsive grid and prebuilt components as a component toolkit, whereas Tailwind CSS is the utility-first alternative for building custom layouts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:bulma",
@@ -14317,8 +14982,24 @@
       }
     ]
   },
-  "tech:boto3": {
+  "tech:botbuilder-core": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:boto3": {
+    "outgoing": [
+      {
+        "target_id": "tech:aws",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Boto3 requires AWS account authentication credentials via IAM or the AWS CLI before making calls to AWS services.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:bottle": {
@@ -14342,6 +15023,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:bottleneck": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:boxen": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:bpftrace": {
@@ -14368,6 +15057,10 @@
         ]
       }
     ]
+  },
+  "tech:bracex": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:brackets": {
     "outgoing": [
@@ -14413,6 +15106,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:braintree-web": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:braintrust": {
@@ -14507,6 +15204,14 @@
         ]
       }
     ]
+  },
+  "tech:brotli": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:browser-image-compression": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:browser-use": {
     "outgoing": [
@@ -14964,6 +15669,18 @@
     ],
     "incoming": []
   },
+  "tech:bufbuild-protobuf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:bufbuild-protoc-gen-es": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:build": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:buildah": {
     "outgoing": [
       {
@@ -15168,6 +15885,10 @@
     ],
     "incoming": []
   },
+  "tech:bull": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:bullmq": {
     "outgoing": [
       {
@@ -15369,6 +16090,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:bundle-name": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:bunyan": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:burp": {
@@ -15733,6 +16462,22 @@
     ],
     "incoming": []
   },
+  "tech:cac": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cacheable": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cachecontrol": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cachetools": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:caddy": {
     "outgoing": [
       {
@@ -15893,6 +16638,10 @@
     ],
     "incoming": []
   },
+  "tech:caio": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cakephp": {
     "outgoing": [
       {
@@ -15939,6 +16688,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:camera-controls": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:candle": {
@@ -16297,6 +17050,10 @@
     ],
     "incoming": []
   },
+  "tech:cartopy": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:casdoor": {
     "outgoing": [
       {
@@ -16418,6 +17175,10 @@
       }
     ]
   },
+  "tech:cassandra-driver": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:catboost": {
     "outgoing": [
       {
@@ -16498,6 +17259,18 @@
         ]
       }
     ]
+  },
+  "tech:cattrs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cbor2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ccxt": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:cdk8s": {
     "outgoing": [
@@ -16696,6 +17469,14 @@
       }
     ]
   },
+  "tech:cellpose": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:centrifuge": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:centrifugo": {
     "outgoing": [
       {
@@ -16744,6 +17525,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:chai": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:chakra-ui": {
@@ -17109,6 +17894,10 @@
     ],
     "incoming": []
   },
+  "tech:chardet": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:charles": {
     "outgoing": [
       {
@@ -17264,6 +18053,10 @@
       }
     ]
   },
+  "tech:cheerio": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cherrypy": {
     "outgoing": [
       {
@@ -17341,6 +18134,10 @@
     ],
     "incoming": []
   },
+  "tech:chokidar": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:chroma": {
     "outgoing": [
       {
@@ -17377,6 +18174,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:chroma-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:chromatic": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:chrome-devtools": {
@@ -17552,6 +18357,10 @@
     ],
     "incoming": []
   },
+  "tech:citty": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:citus": {
     "outgoing": [
       {
@@ -17605,6 +18414,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:cjs-module-lexer": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:clang": {
@@ -17833,17 +18646,81 @@
     ],
     "incoming": []
   },
-  "tech:class-validator": {
+  "tech:class-transformer": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:class-validator": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "class-validator states it works on both browser and node.js platforms for decorator-based validation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:class-variance-authority": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:tailwindcss",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The CVA installation guide includes a Tailwind CSS section for configuring Tailwind IntelliSense and handling style conflicts with variant classes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:tailwind-merge",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The CVA guide shows resolving style conflicts by wrapping cva variants output with tailwind-merge's twMerge.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:classnames": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:clsx",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The clsx README describes clsx as a faster and smaller drop-in replacement for the classnames module for conditional className construction.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:clsx",
+        "target_id": "tech:classnames",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The clsx README states clsx also serves as a faster and smaller drop-in replacement for the classnames module.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:claude-code": {
     "outgoing": [
@@ -17883,6 +18760,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:miro-mcp",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Miro's MCP documentation lists Claude Code among the AI agents bridged directly with Miro boards.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
       {
         "source_id": "mcp:storytold-craft-anything",
         "target_id": "tech:claude-code",
@@ -18248,7 +19137,27 @@
       }
     ]
   },
+  "tech:cli-spinners": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:click": {
+    "outgoing": [
+      {
+        "target_id": "tech:typer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Click is a composable Python CLI creation kit, and Typer is the alternative Python CLI builder that reuses Click under the hood.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:click-plugins": {
     "outgoing": [],
     "incoming": []
   },
@@ -18535,6 +19444,14 @@
       }
     ]
   },
+  "tech:clickhouse-connect": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:clickhouse-driver": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:clip": {
     "outgoing": [
       {
@@ -18620,6 +19537,10 @@
       }
     ]
   },
+  "tech:cliui": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:clojure": {
     "outgoing": [
       {
@@ -18671,6 +19592,10 @@
         ]
       }
     ]
+  },
+  "tech:clone-deep": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:cloud-sql": {
     "outgoing": [
@@ -19051,6 +19976,10 @@
       }
     ]
   },
+  "tech:cloudflare-workers-types": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cloudflared": {
     "outgoing": [
       {
@@ -19091,6 +20020,10 @@
       }
     ]
   },
+  "tech:cloudpickle": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cloudstack": {
     "outgoing": [
       {
@@ -19119,8 +20052,33 @@
     "incoming": []
   },
   "tech:clsx": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:classnames",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The clsx README states clsx also serves as a faster and smaller drop-in replacement for the classnames module.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:classnames",
+        "target_id": "tech:clsx",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The clsx README describes clsx as a faster and smaller drop-in replacement for the classnames module for conditional className construction.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:cmake": {
     "outgoing": [],
@@ -19354,6 +20312,10 @@
         ]
       }
     ]
+  },
+  "tech:cobe": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:cobol": {
     "outgoing": [
@@ -20104,6 +21066,10 @@
     ],
     "incoming": []
   },
+  "tech:cohere-ai": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cohere-api": {
     "outgoing": [
       {
@@ -20156,6 +21122,10 @@
       }
     ]
   },
+  "tech:coinbase-wallet-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:colima": {
     "outgoing": [
       {
@@ -20196,6 +21166,22 @@
       }
     ]
   },
+  "tech:colorama": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:colord": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:colorette": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:colorlog": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:comet": {
     "outgoing": [
       {
@@ -20230,6 +21216,22 @@
     "incoming": []
   },
   "tech:commander": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Commander.js is presented as node.js command-line interfaces made easy, with subcommands run via node shebangs and options.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:commitizen": {
     "outgoing": [],
     "incoming": []
   },
@@ -20260,6 +21262,10 @@
     ],
     "incoming": []
   },
+  "tech:commitlint-cli": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:commix": {
     "outgoing": [
       {
@@ -20285,6 +21291,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:commonmark": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:compare-versions": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:compose-multiplatform": {
@@ -20367,6 +21381,14 @@
       }
     ]
   },
+  "tech:compression": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:compressorjs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:conan": {
     "outgoing": [
       {
@@ -20423,6 +21445,10 @@
     ],
     "incoming": []
   },
+  "tech:concurrently": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:conda": {
     "outgoing": [
       {
@@ -20459,6 +21485,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:conf": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:confident-ai": {
@@ -20527,6 +21557,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:atlassian-mcp",
+        "target_id": "tech:confluence",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Atlassian MCP tools read, write, and search Confluence pages under the signed-in user's permissions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:notion",
         "target_id": "tech:confluence",
         "relation": "alternative_to",
@@ -20592,6 +21634,22 @@
     ]
   },
   "tech:confluent-kafka": {
+    "outgoing": [
+      {
+        "target_id": "tech:kafka",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "confluent-kafka-python provides Producer, Consumer, and AdminClient compatible with all Apache Kafka brokers >= 0.8.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:confluentinc-kafka-javascript": {
     "outgoing": [],
     "incoming": []
   },
@@ -20665,6 +21723,18 @@
       }
     ]
   },
+  "tech:connectrpc-connect": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:connectrpc-connect-node": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:consola": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:construct3": {
     "outgoing": [
       {
@@ -20686,6 +21756,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:constructs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:consul": {
@@ -20826,6 +21900,10 @@
       }
     ]
   },
+  "tech:contentful-management": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:context-dev": {
     "outgoing": [
       {
@@ -20901,6 +21979,10 @@
       }
     ]
   },
+  "tech:contextily": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:contiki-ng": {
     "outgoing": [
       {
@@ -20951,6 +22033,14 @@
     ],
     "incoming": []
   },
+  "tech:cookie": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cookie-parser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:coolify": {
     "outgoing": [
       {
@@ -20976,6 +22066,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:copy-webpack-plugin": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:coq": {
@@ -21032,6 +22126,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:coral-xyz-anchor": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:cordova": {
@@ -21116,6 +22214,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:cors": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:cosign": {
@@ -21228,6 +22330,10 @@
         ]
       }
     ]
+  },
+  "tech:cosmiconfig": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:cosmosdb": {
     "outgoing": [
@@ -21667,6 +22773,10 @@
     ],
     "incoming": []
   },
+  "tech:crawlee": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:crewai": {
     "outgoing": [
       {
@@ -21858,6 +22968,30 @@
     ],
     "incoming": []
   },
+  "tech:cron": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cron-parser": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:croniter": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cropperjs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cross-env": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cross-spawn": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:crossplane": {
     "outgoing": [
       {
@@ -21885,6 +23019,10 @@
     ],
     "incoming": []
   },
+  "tech:crossws": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cryengine": {
     "outgoing": [
       {
@@ -21908,8 +23046,24 @@
     ],
     "incoming": []
   },
-  "tech:cryptography": {
+  "tech:crypto-js": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:cryptography": {
+    "outgoing": [
+      {
+        "target_id": "tech:openssl",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Building cryptography from source on Linux or macOS requires OpenSSL headers or the openssl@3 package alongside a C and Rust compiler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:crystal": {
@@ -21937,6 +23091,26 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:cspell": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:css-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cssnano": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cssselect2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:csv-parse": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ctest": {
@@ -22101,6 +23275,10 @@
     ],
     "incoming": []
   },
+  "tech:culori": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:curl": {
     "outgoing": [
       {
@@ -22115,6 +23293,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:curl-cffi": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:currency-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:cursor": {
@@ -22155,6 +23341,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:atlassian-mcp",
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The official README describes connecting the Atlassian MCP server to Claude, ChatGPT, Cursor, VS Code, and other AI tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "mcp:figma-mcp",
         "target_id": "tech:cursor",
         "relation": "works_with",
@@ -22188,6 +23386,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "mcp:miro-mcp",
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Miro's MCP documentation says the server bridges AI agents including Cursor directly with Miro boards.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -22267,6 +23477,10 @@
     ],
     "incoming": []
   },
+  "tech:cyclopts": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cypress": {
     "outgoing": [
       {
@@ -22342,6 +23556,14 @@
       }
     ]
   },
+  "tech:cython": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cytoscape": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:d": {
     "outgoing": [
       {
@@ -22370,6 +23592,14 @@
     "incoming": []
   },
   "tech:d3": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:d3-dsv": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dacite": {
     "outgoing": [],
     "incoming": []
   },
@@ -22429,6 +23659,10 @@
         ]
       }
     ]
+  },
+  "tech:daft": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:dagger": {
     "outgoing": [
@@ -22503,6 +23737,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:daily-co-daily-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:daisyui": {
@@ -22636,6 +23874,10 @@
     ],
     "incoming": []
   },
+  "tech:dask": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:databricks": {
     "outgoing": [
       {
@@ -22666,6 +23908,23 @@
         ]
       }
     ],
+    "incoming": [
+      {
+        "source_id": "mcp:databricks-mcp",
+        "target_id": "tech:databricks",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Databricks-provided MCPs in the system.ai schema are Unity Catalog securables invoked through Unity Gateway in a Databricks workspace.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
+  },
+  "tech:databricks-sdk": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:datadog": {
@@ -22744,6 +24003,14 @@
       }
     ]
   },
+  "tech:datadog-browser-logs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:datadog-browser-rum": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:datagrip": {
     "outgoing": [
       {
@@ -22768,7 +24035,19 @@
     "incoming": []
   },
   "tech:datasets": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:arrow",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hugging Face datasets documents processing datasets backed by the Apache Arrow format with zero-copy reads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:date-fns": {
@@ -22783,6 +24062,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:date-fns-tz": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:datomic": {
@@ -23164,7 +24447,59 @@
     ],
     "incoming": []
   },
+  "tech:dd-trace": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:debounce": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:debug": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The debug package is a JavaScript debugging utility modelled after Node.js core debugging that works in Node.js and web browsers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:debugpy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:decimal-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:deck-gl-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:deck-gl-layers": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:decorator": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dedent": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:deep-equal": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:deepdiff": {
     "outgoing": [],
     "incoming": []
   },
@@ -23372,6 +24707,10 @@
       }
     ]
   },
+  "tech:deepgram-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:deepinfra": {
     "outgoing": [
       {
@@ -23397,6 +24736,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:deepmerge": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:deepseek": {
@@ -23682,6 +25025,10 @@
       }
     ]
   },
+  "tech:default-browser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:defold": {
     "outgoing": [
       {
@@ -23716,6 +25063,14 @@
         ]
       }
     ]
+  },
+  "tech:defusedxml": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:degit": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:delta": {
     "outgoing": [
@@ -23794,6 +25149,10 @@
         ]
       }
     ]
+  },
+  "tech:deltalake": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:delve": {
     "outgoing": [
@@ -23880,6 +25239,10 @@
       }
     ]
   },
+  "tech:dendropy": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:deno": {
     "outgoing": [
       {
@@ -23956,6 +25319,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:deno-shim-deno": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:deno-test": {
@@ -24037,6 +25404,10 @@
       }
     ]
   },
+  "tech:depcheck": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:dependabot": {
     "outgoing": [
       {
@@ -24077,6 +25448,10 @@
       }
     ]
   },
+  "tech:dependency-cruiser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:depot": {
     "outgoing": [
       {
@@ -24102,6 +25477,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:deprecated": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:deprecation": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:deps-dev": {
@@ -24230,6 +25613,10 @@
       }
     ]
   },
+  "tech:devalue": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:devcontainers": {
     "outgoing": [
       {
@@ -24338,6 +25725,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:devtools-protocol": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dexie": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:dgraph": {
@@ -24515,6 +25910,10 @@
       }
     ]
   },
+  "tech:dill": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:directus": {
     "outgoing": [
       {
@@ -24565,6 +25964,22 @@
     ],
     "incoming": []
   },
+  "tech:discord-py": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:distlib": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:distro": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dj-database-url": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:django": {
     "outgoing": [
       {
@@ -24596,6 +26011,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:djangorestframework",
+        "target_id": "tech:django",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Django REST Framework requirements list Django (5.2, 6.0, 6.1) as required, with matching Python versions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
       {
         "source_id": "tech:pyramid",
         "target_id": "tech:django",
@@ -24629,6 +26056,30 @@
     ]
   },
   "tech:djangorestframework": {
+    "outgoing": [
+      {
+        "target_id": "tech:django",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Django REST Framework requirements list Django (5.2, 6.0, 6.1) as required, with matching Python versions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:dlt": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dnd-kit-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dnd-kit-sortable": {
     "outgoing": [],
     "incoming": []
   },
@@ -24707,6 +26158,10 @@
         ]
       }
     ]
+  },
+  "tech:dnspython": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:docker": {
     "outgoing": [
@@ -26032,6 +27487,10 @@
     ],
     "incoming": []
   },
+  "tech:dockerode": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:docling": {
     "outgoing": [
       {
@@ -26073,6 +27532,10 @@
       }
     ]
   },
+  "tech:docopt": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:docsify": {
     "outgoing": [
       {
@@ -26094,6 +27557,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:docstring-parser": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:doctest": {
@@ -26147,6 +27614,10 @@
         ]
       }
     ]
+  },
+  "tech:doctoc": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:doctrine": {
     "outgoing": [
@@ -26348,6 +27819,14 @@
       }
     ]
   },
+  "tech:docutils": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:docx": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:doit": {
     "outgoing": [
       {
@@ -26449,8 +27928,33 @@
     "incoming": []
   },
   "tech:dompurify": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:marked",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marked's documentation warns its output HTML is not sanitized and recommends filtering options including DOMPurify for processing potentially unsafe strings.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:marked",
+        "target_id": "tech:dompurify",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marked documentation recommends DOMPurify among filtering options to sanitize marked output HTML against XSS when processing unsafe strings.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:doppler": {
     "outgoing": [
@@ -26526,7 +28030,27 @@
       }
     ]
   },
+  "tech:dot-prop": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:dotenv": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "dotenv loads environment variables from .env files into process.env for nodejs projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:dotenv-expand": {
     "outgoing": [],
     "incoming": []
   },
@@ -26788,6 +28312,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:dprint": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:draco3d": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:draft-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:dragonfly": {
@@ -27523,6 +29059,10 @@
       }
     ]
   },
+  "tech:duckdb-node-api": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ducklake": {
     "outgoing": [
       {
@@ -27580,6 +29120,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:durationpy": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:dvc": {
@@ -27915,6 +29459,10 @@
     ],
     "incoming": []
   },
+  "tech:eas-cli": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:easyocr": {
     "outgoing": [
       {
@@ -27965,6 +29513,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:echarts-for-react": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:echo": {
@@ -28218,6 +29770,14 @@
     ],
     "incoming": []
   },
+  "tech:ejs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:elastic-elasticsearch": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:elasticsearch": {
     "outgoing": [
       {
@@ -28359,6 +29919,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:electric-sql-pglite": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:electrode": {
@@ -28548,6 +30112,10 @@
         ]
       }
     ]
+  },
+  "tech:electron-builder": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:element-plus": {
     "outgoing": [
@@ -28939,6 +30507,10 @@
       }
     ]
   },
+  "tech:email-validator": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:emberjs": {
     "outgoing": [
       {
@@ -29001,6 +30573,14 @@
     ],
     "incoming": []
   },
+  "tech:emittery": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:empathic": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:emscripten": {
     "outgoing": [
       {
@@ -29041,6 +30621,14 @@
       }
     ]
   },
+  "tech:enhanced-resolve": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:enquirer": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ent": {
     "outgoing": [
       {
@@ -29062,6 +30650,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:entities": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:env-paths": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:envoy": {
@@ -29332,6 +30928,10 @@
     ],
     "incoming": []
   },
+  "tech:es-module-lexer": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:esbuild": {
     "outgoing": [
       {
@@ -29418,6 +31018,18 @@
         ]
       }
     ]
+  },
+  "tech:escape-html": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:escape-string-regexp": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:escodegen": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:eslint": {
     "outgoing": [
@@ -29529,6 +31141,54 @@
       }
     ]
   },
+  "tech:eslint-config-airbnb": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-config-prettier": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-import": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-n": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-promise": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-react": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-security": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-sonarjs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-svelte": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-tailwindcss": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-unicorn": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:eslint-plugin-vue": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:esp-idf": {
     "outgoing": [
       {
@@ -29572,6 +31232,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:espree": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:esprima": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:etcd": {
@@ -29618,6 +31286,14 @@
         ]
       }
     ]
+  },
+  "tech:ete3": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ethers": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:evans": {
     "outgoing": [
@@ -29674,6 +31350,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:eventemitter3": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:evergreen": {
@@ -29854,7 +31534,31 @@
     ],
     "incoming": []
   },
+  "tech:exceljs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:exchange-calendars": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:execa": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Execa executes shell and external commands from Node, built on top of the child_process core module.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:execnet": {
     "outgoing": [],
     "incoming": []
   },
@@ -30019,6 +31723,10 @@
       }
     ]
   },
+  "tech:expo-vector-icons": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:express": {
     "outgoing": [
       {
@@ -30040,6 +31748,18 @@
         "conditions": "Express is Node.js middleware-first minimalism; Elysia is Bun-first with integrated typing/validation.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:express-rate-limit",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "express-rate-limit is basic rate-limiting middleware for Express APIs to limit repeated requests to public endpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -30073,6 +31793,18 @@
         ]
       },
       {
+        "source_id": "tech:helmet",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Helmet helps secure Node/Express apps by setting HTTP response headers such as Content-Security-Policy and Strict-Transport-Security as Express middleware.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:loopback",
         "target_id": "tech:express",
         "relation": "works_with",
@@ -30080,6 +31812,18 @@
         "conditions": "LoopBack 4 can serve HTTP through Express under its server component.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:multer",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Multer's README usage example mounts multer upload middleware on an Express app for multipart/form-data file uploads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -30125,6 +31869,26 @@
     ]
   },
   "tech:express-rate-limit": {
+    "outgoing": [
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "express-rate-limit is basic rate-limiting middleware for Express APIs to limit repeated requests to public endpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:express-session": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:express-validator": {
     "outgoing": [],
     "incoming": []
   },
@@ -30172,6 +31936,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:fabric": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:face-recognition": {
@@ -30346,6 +32114,14 @@
     ],
     "incoming": []
   },
+  "tech:fake-useragent": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:faker": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:faker-js-faker": {
     "outgoing": [],
     "incoming": []
@@ -30420,7 +32196,55 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:fast-csv": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fast-deep-equal": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:fast-glob": {
+    "outgoing": [
+      {
+        "target_id": "tech:glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob's README includes a node-glob compatibility table mapping node-glob options to fast-glob options for the same glob-matching task.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:picomatch",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob states it uses picomatch for pattern matching and braces for brace expansion.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:glob",
+        "target_id": "tech:fast-glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob documents compatibility with node-glob option-by-option, positioning it as an alternative file-system globbing library for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
+  },
+  "tech:fast-xml-parser": {
     "outgoing": [],
     "incoming": []
   },
@@ -30912,6 +32736,38 @@
       }
     ]
   },
+  "tech:fastify-cors": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fastify-multipart": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fastify-rate-limit": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fastify-static": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fastify-swagger": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fastjsonschema": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fastmcp": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fastq": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:faust": {
     "outgoing": [
       {
@@ -31107,6 +32963,30 @@
     ],
     "incoming": []
   },
+  "tech:figures": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:file-saver": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:filelock": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:final-form": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fiona": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fire": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:firebase": {
     "outgoing": [
       {
@@ -31131,6 +33011,14 @@
         ]
       }
     ]
+  },
+  "tech:firebase-admin": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:firebase-tools": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:firebird": {
     "outgoing": [
@@ -31453,6 +33341,10 @@
     ],
     "incoming": []
   },
+  "tech:flags": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:flake8": {
     "outgoing": [
       {
@@ -31612,6 +33504,18 @@
         ]
       },
       {
+        "source_id": "tech:jinja2",
+        "target_id": "tech:flask",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flask documentation states Flask leverages Jinja as its template engine and that Jinja must be installed to run Flask itself.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:pyramid",
         "target_id": "tech:flask",
         "relation": "alternative_to",
@@ -31662,6 +33566,22 @@
         ]
       }
     ]
+  },
+  "tech:flask-sqlalchemy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:flatbuffers": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:flatpickr": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:flatted": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:flexsearch": {
     "outgoing": [
@@ -32348,6 +34268,14 @@
     ],
     "incoming": []
   },
+  "tech:folium": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fonttools": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:foot": {
     "outgoing": [
       {
@@ -32419,6 +34347,22 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:formatjs-intl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:formidable": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:formik": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:formkit-auto-animate": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:forth": {
@@ -32852,7 +34796,19 @@
     "incoming": []
   },
   "tech:fs-extra": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fs-extra adds file system methods missing from the native Node.js fs module, uses graceful-fs, and is a drop-in replacement for fs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:fsharp": {
@@ -32908,6 +34864,30 @@
     ]
   },
   "tech:fsspec": {
+    "outgoing": [
+      {
+        "target_id": "tech:gcs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fsspec documents accessing GCS through its ecosystem of filesystem implementations such as gcsfs installed as an optional dependency.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:fullcalendar-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fullcalendar-react": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fuse-js": {
     "outgoing": [],
     "incoming": []
   },
@@ -33307,7 +35287,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "mcp:gcp-mcp",
+        "target_id": "tech:gcloud",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server interacts with Google Cloud via the gcloud CLI using natural-language prompts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:gcp": {
     "outgoing": [
@@ -33324,6 +35317,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:gcp-mcp",
+        "target_id": "tech:gcp",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The gcloud MCP server enables AI assistants to interact with the Google Cloud environment using the gcloud CLI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
       {
         "source_id": "tech:gcloud",
         "target_id": "tech:gcp",
@@ -33366,6 +35371,18 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:google-auth",
+        "target_id": "tech:gcp",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "google-auth is the Google authentication library for Python providing Application Default Credentials and Google Compute Engine credentials to authenticate to Google APIs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ]
@@ -33418,7 +35435,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:fsspec",
+        "target_id": "tech:gcs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fsspec documents accessing GCS through its ecosystem of filesystem implementations such as gcsfs installed as an optional dependency.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:gdb": {
     "outgoing": [
@@ -33723,6 +35753,18 @@
     ],
     "incoming": []
   },
+  "tech:geopandas": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:get-port": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:gevent": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:gh-cli": {
     "outgoing": [
       {
@@ -33865,6 +35907,10 @@
         ]
       }
     ]
+  },
+  "tech:gh-pages": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:ghc": {
     "outgoing": [
@@ -34087,6 +36133,10 @@
         ]
       }
     ]
+  },
+  "tech:giget": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:gin": {
     "outgoing": [
@@ -35198,6 +37248,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:azure-mcp",
+        "target_id": "tech:github-copilot",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Microsoft Learn documents connecting GitHub Copilot and other MCP-compatible clients to the Azure MCP Server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "resource:copilot-instructions",
         "target_id": "tech:github-copilot",
         "relation": "works_with",
@@ -35318,6 +37380,10 @@
         ]
       }
     ]
+  },
+  "tech:gitpython": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:gitui": {
     "outgoing": [
@@ -35469,6 +37535,66 @@
     "incoming": []
   },
   "tech:glob": {
+    "outgoing": [
+      {
+        "target_id": "tech:fast-glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob documents compatibility with node-glob option-by-option, positioning it as an alternative file-system globbing library for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The node-glob repository describes glob as glob functionality for node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:fast-glob",
+        "target_id": "tech:glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob's README includes a node-glob compatibility table mapping node-glob options to fast-glob options for the same glob-matching task.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:minimatch",
+        "target_id": "tech:glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "minimatch is a JavaScript glob-pattern matcher for brace expansion and globstar matching without file-system traversal, unlike the glob library which matches files.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
+  },
+  "tech:global-modules": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:global-prefix": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:globby": {
     "outgoing": [],
     "incoming": []
   },
@@ -35486,6 +37612,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:gltf-transform-core": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:gluon": {
@@ -36513,7 +38643,51 @@
       }
     ]
   },
+  "tech:google-api-python-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:google-auth": {
+    "outgoing": [
+      {
+        "target_id": "tech:gcp",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "google-auth is the Google authentication library for Python providing Application Default Credentials and Google Compute Engine credentials to authenticate to Google APIs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:google-auth-library": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:google-cloud-aiplatform": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:google-cloud-storage": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:google-cloud-vertexai": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:google-genai": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:googleapis": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:googlemaps-js-api-loader": {
     "outgoing": [],
     "incoming": []
   },
@@ -36716,6 +38890,10 @@
       }
     ]
   },
+  "tech:got": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:govuk-frontend": {
     "outgoing": [
       {
@@ -36878,6 +39056,10 @@
         ]
       }
     ]
+  },
+  "tech:graceful-fs": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:gradio": {
     "outgoing": [
@@ -37108,6 +39290,10 @@
     ],
     "incoming": []
   },
+  "tech:granian": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:granite": {
     "outgoing": [
       {
@@ -37285,6 +39471,18 @@
       }
     ]
   },
+  "tech:graphql-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:graphql-http": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:graphql-tag": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:graphql-yoga": {
     "outgoing": [
       {
@@ -37415,6 +39613,10 @@
     ],
     "incoming": []
   },
+  "tech:greenlet": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:gremlin": {
     "outgoing": [
       {
@@ -37454,6 +39656,10 @@
         ]
       }
     ]
+  },
+  "tech:griffelib": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:groovy": {
     "outgoing": [
@@ -37568,6 +39774,10 @@
         ]
       }
     ]
+  },
+  "tech:groq-sdk": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:grounding-dino": {
     "outgoing": [
@@ -37840,6 +40050,14 @@
     ],
     "incoming": []
   },
+  "tech:grpc-grpc-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:grpc-proto-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:grpcurl": {
     "outgoing": [
       {
@@ -37966,7 +40184,19 @@
     ]
   },
   "tech:gsap": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GSAP's React guide provides the useGSAP hook from @gsap/react for cleanup of GSAP animations in React components.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:gtk": {
@@ -38253,6 +40483,14 @@
     ],
     "incoming": []
   },
+  "tech:h11": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:h2": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:h2ogpt": {
     "outgoing": [
       {
@@ -38278,6 +40516,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:h3": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:h3-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:h5py": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:hack": {
@@ -38333,6 +40583,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:handlebars": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:hangfire": {
@@ -38431,6 +40685,10 @@
         ]
       }
     ]
+  },
+  "tech:happy-dom": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:haproxy": {
     "outgoing": [
@@ -38834,6 +41092,10 @@
       }
     ]
   },
+  "tech:hast-util-to-html": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hasura": {
     "outgoing": [
       {
@@ -38855,6 +41117,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:hatchling": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:haxeflixel": {
@@ -39100,6 +41366,10 @@
         ]
       }
     ]
+  },
+  "tech:he": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:headlamp": {
     "outgoing": [
@@ -39528,7 +41798,19 @@
     ]
   },
   "tech:helmet": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Helmet helps secure Node/Express apps by setting HTTP response headers such as Content-Security-Policy and Strict-Transport-Security as Express middleware.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:helmfile": {
@@ -39811,6 +42093,10 @@
     ],
     "incoming": []
   },
+  "tech:hey-api-openapi-ts": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:heygen": {
     "outgoing": [
       {
@@ -39967,6 +42253,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:highlight-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:hnswlib": {
@@ -40265,6 +42555,14 @@
       }
     ]
   },
+  "tech:hono-node-server": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:hono-zod-validator": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hoppscotch": {
     "outgoing": [
       {
@@ -40314,6 +42612,38 @@
       }
     ]
   },
+  "tech:hosted-git-info": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:hot-shots": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:howler": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:hpack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:html-webpack-plugin": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:html2canvas": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:htmlhint": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:htmlparser2": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:htop": {
     "outgoing": [
       {
@@ -40326,6 +42656,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:http-proxy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:http-proxy-middleware": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:httpcore": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:httpie": {
@@ -40377,6 +42719,14 @@
     ],
     "incoming": []
   },
+  "tech:httplib2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:httptools": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:httpx": {
     "outgoing": [
       {
@@ -40389,6 +42739,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:httpx-sse": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:httpx-toolkit": {
@@ -40452,6 +42806,10 @@
       }
     ]
   },
+  "tech:huey": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:huggingface": {
     "outgoing": [
       {
@@ -40504,6 +42862,14 @@
         ]
       }
     ]
+  },
+  "tech:huggingface-hub": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:huggingface-transformers": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:hugo": {
     "outgoing": [
@@ -40632,6 +42998,10 @@
     ],
     "incoming": []
   },
+  "tech:hydra-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hydrogen": {
     "outgoing": [
       {
@@ -40653,6 +43023,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:hygen": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:hyper": {
@@ -40728,6 +43102,10 @@
     ],
     "incoming": []
   },
+  "tech:hypercorn": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hyperdx": {
     "outgoing": [
       {
@@ -40766,6 +43144,10 @@
     ],
     "incoming": []
   },
+  "tech:hyperframe": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hypothesis": {
     "outgoing": [
       {
@@ -40793,6 +43175,10 @@
     ],
     "incoming": []
   },
+  "tech:i18next": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:iar": {
     "outgoing": [
       {
@@ -40818,6 +43204,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ib-insync": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ibm-cloud": {
@@ -40945,6 +43335,14 @@
     ],
     "incoming": []
   },
+  "tech:idb": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:idb-keyval": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:idris": {
     "outgoing": [
       {
@@ -40995,6 +43393,10 @@
     ],
     "incoming": []
   },
+  "tech:ignore": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:imagemagick": {
     "outgoing": [
       {
@@ -41037,7 +43439,19 @@
     ]
   },
   "tech:immer": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:redux-toolkit",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Redux Toolkit's createReducer automatically uses the immer library to let reducers write simpler immutable updates with mutative code.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:immich": {
@@ -41067,6 +43481,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:import-meta-resolve": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:importlib-metadata": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:importlib-resources": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:inertia": {
@@ -41268,6 +43694,18 @@
     ],
     "incoming": []
   },
+  "tech:ini": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:inngest": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:inquirer": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:insightface": {
     "outgoing": [
       {
@@ -41384,6 +43822,10 @@
     ],
     "incoming": []
   },
+  "tech:instructor": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:intellij-idea": {
     "outgoing": [
       {
@@ -41419,6 +43861,10 @@
       }
     ]
   },
+  "tech:interactjs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:internlm2": {
     "outgoing": [],
     "incoming": []
@@ -41450,6 +43896,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:invoke": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:io-ts": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ionic-framework": {
@@ -41523,7 +43977,19 @@
     ]
   },
   "tech:ioredis": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ioredis supports Redis >= 2.6.12 and is completely compatible with Redis 7.x as a Redis client for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:ipxe": {
@@ -41553,6 +44019,14 @@
     ],
     "incoming": []
   },
+  "tech:ipython": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:is-installed-globally": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:isabelle": {
     "outgoing": [
       {
@@ -41578,6 +44052,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:isodate": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:isomorphic-git": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:isort": {
@@ -41658,6 +44140,14 @@
         ]
       }
     ]
+  },
+  "tech:itemloaders": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:itsdangerous": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:j": {
     "outgoing": [
@@ -42513,6 +45003,10 @@
       }
     ]
   },
+  "tech:jedi": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:jenkins": {
     "outgoing": [
       {
@@ -42673,6 +45167,10 @@
       }
     ]
   },
+  "tech:jest-extended": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:jetpack-compose": {
     "outgoing": [
       {
@@ -42729,6 +45227,26 @@
     "incoming": []
   },
   "tech:jinja2": {
+    "outgoing": [
+      {
+        "target_id": "tech:flask",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flask documentation states Flask leverages Jinja as its template engine and that Jinja must be installed to run Flask itself.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:jmespath": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:joblib": {
     "outgoing": [],
     "incoming": []
   },
@@ -42866,6 +45384,14 @@
       }
     ]
   },
+  "tech:jose": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:joserfc": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:jotai": {
     "outgoing": [
       {
@@ -42977,7 +45503,55 @@
       }
     ]
   },
+  "tech:js-cookie": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:js-joda-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:js-yaml": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:jsbarcode": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:jsdom": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "jsdom is a pure-JavaScript implementation of the WHATWG DOM and HTML standards for use with Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:jshint": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:json-schema": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:json-schema-traverse": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:json-stringify-safe": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:json2csv": {
     "outgoing": [],
     "incoming": []
   },
@@ -43006,6 +45580,22 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:jsonpatch": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:jsonpath-ng": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:jsonpointer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:jsonref": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:jsonrpc": {
@@ -43042,7 +45632,27 @@
       }
     ]
   },
+  "tech:jsonschema": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:jsonwebtoken": {
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "node-jsonwebtoken is a JsonWebToken implementation for node.js for signing and verifying JWTs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:jspdf": {
     "outgoing": [],
     "incoming": []
   },
@@ -43640,6 +46250,18 @@
         ]
       },
       {
+        "source_id": "tech:confluent-kafka",
+        "target_id": "tech:kafka",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "confluent-kafka-python provides Producer, Consumer, and AdminClient compatible with all Apache Kafka brokers >= 0.8.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:druid",
         "target_id": "tech:kafka",
         "relation": "works_with",
@@ -43821,6 +46443,14 @@
       }
     ]
   },
+  "tech:kafka-python": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:kafkajs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:kamal": {
     "outgoing": [
       {
@@ -43953,6 +46583,10 @@
     ],
     "incoming": []
   },
+  "tech:karma": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:kate": {
     "outgoing": [
       {
@@ -43986,6 +46620,10 @@
         ]
       }
     ]
+  },
+  "tech:katex": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:kedro": {
     "outgoing": [
@@ -44248,6 +46886,10 @@
     ],
     "incoming": []
   },
+  "tech:keyring": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:keystone": {
     "outgoing": [
       {
@@ -44280,6 +46922,10 @@
     ],
     "incoming": []
   },
+  "tech:keyv": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:kibana": {
     "outgoing": [
       {
@@ -44305,6 +46951,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:kill-port": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:kimi": {
@@ -44602,6 +47252,10 @@
     ],
     "incoming": []
   },
+  "tech:kleur": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:knex": {
     "outgoing": [
       {
@@ -44655,6 +47309,10 @@
         ]
       }
     ]
+  },
+  "tech:knip": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:knockout": {
     "outgoing": [
@@ -44838,6 +47496,10 @@
         ]
       }
     ]
+  },
+  "tech:konva": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:kotest": {
     "outgoing": [
@@ -46610,6 +49272,10 @@
       }
     ]
   },
+  "tech:kubernetes-client-node": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:kubevirt": {
     "outgoing": [
       {
@@ -46967,6 +49633,18 @@
         ]
       }
     ]
+  },
+  "tech:langchain-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:langchain-langgraph": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:langchain-openai": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:langchain4j": {
     "outgoing": [
@@ -47797,6 +50475,10 @@
       }
     ]
   },
+  "tech:lark": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:latitude": {
     "outgoing": [
       {
@@ -47853,6 +50535,14 @@
         ]
       }
     ]
+  },
+  "tech:launchdarkly-js-client-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:launchdarkly-node-server-sdk": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:lazygit": {
     "outgoing": [
@@ -48143,6 +50833,14 @@
       }
     ]
   },
+  "tech:less": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:less-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:letta": {
     "outgoing": [
       {
@@ -48292,6 +50990,10 @@
     ],
     "incoming": []
   },
+  "tech:libphonenumber-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:librosa": {
     "outgoing": [
       {
@@ -48329,6 +51031,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:libsodium-wrappers": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:libsql-client": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:lightgbm": {
@@ -48465,6 +51175,14 @@
     ],
     "incoming": []
   },
+  "tech:lightweight-charts": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:lilconfig": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:lime": {
     "outgoing": [
       {
@@ -48494,6 +51212,10 @@
     ],
     "incoming": []
   },
+  "tech:lingui-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:linkerd": {
     "outgoing": [
       {
@@ -48519,6 +51241,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:linkify-it-py": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:linode": {
@@ -48630,7 +51356,30 @@
     ]
   },
   "tech:lit": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lit documentation says Lit components are standard web components comparable to building apps with a framework like React, while embracing the browser native component model.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lit documentation compares building highly interactive apps with Lit components to doing so with a framework like Vue, while minimizing lock-in to a framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:omi",
@@ -48685,6 +51434,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:litellm": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:litgpt": {
@@ -48948,6 +51701,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:livekit-client": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:livekit-components-react": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:livewire": {
@@ -49597,6 +52358,10 @@
       }
     ]
   },
+  "tech:llvmlite": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:lm-studio": {
     "outgoing": [
       {
@@ -49763,6 +52528,10 @@
     ],
     "incoming": []
   },
+  "tech:localforage": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:loco": {
     "outgoing": [
       {
@@ -49814,6 +52583,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:log-symbols": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:log4js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:logrus": {
@@ -49945,6 +52722,10 @@
       }
     ]
   },
+  "tech:loguru": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:loki": {
     "outgoing": [
       {
@@ -50045,6 +52826,14 @@
     ],
     "incoming": []
   },
+  "tech:lottie-react-native": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:lottie-web": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:love2d": {
     "outgoing": [
       {
@@ -50078,6 +52867,10 @@
         ]
       }
     ]
+  },
+  "tech:lru-cache": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:ltrace": {
     "outgoing": [
@@ -50323,6 +53116,22 @@
     "incoming": []
   },
   "tech:lucide-react": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lucide provides a React component library where each icon is a standalone React component rendering an inline SVG.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:luigi": {
     "outgoing": [],
     "incoming": []
   },
@@ -50400,7 +53209,19 @@
     ]
   },
   "tech:luxon": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:moment",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Luxon is the immutable, Intl-based date-time library for JavaScript from the moment organisation, positioned as the modern alternative to the mutable Moment.js API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:lvgl": {
@@ -50418,6 +53239,35 @@
     "incoming": []
   },
   "tech:lxml": {
+    "outgoing": [
+      {
+        "target_id": "tech:beautifulsoup4",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "lxml documentation includes a BeautifulSoup parser section integrating lxml with Beautiful Soup parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:beautifulsoup4",
+        "target_id": "tech:lxml",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Beautiful Soup documentation lists the lxml parser among its supported third-party parsers and documents installing lxml for XML parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
+  },
+  "tech:lz4": {
     "outgoing": [],
     "incoming": []
   },
@@ -50448,6 +53298,10 @@
     ],
     "incoming": []
   },
+  "tech:maath": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:macaron": {
     "outgoing": [
       {
@@ -50469,6 +53323,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:madge": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:maestro": {
@@ -50535,6 +53393,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:magic-string": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:magit": {
@@ -50719,6 +53581,14 @@
       }
     ]
   },
+  "tech:make-dir": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mako": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mamba": {
     "outgoing": [
       {
@@ -50809,6 +53679,10 @@
     ],
     "incoming": []
   },
+  "tech:manypkg-cli": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mapbox": {
     "outgoing": [
       {
@@ -50830,6 +53704,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:maplibre-gl": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mariadb": {
@@ -50928,6 +53806,22 @@
     ],
     "incoming": []
   },
+  "tech:markdown": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:markdown-it": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:markdown-it-py": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:markdownify": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:markdownlint": {
     "outgoing": [
       {
@@ -50945,8 +53839,33 @@
     "incoming": []
   },
   "tech:marked": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:dompurify",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marked documentation recommends DOMPurify among filtering options to sanitize marked output HTML against XSS when processing unsafe strings.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:dompurify",
+        "target_id": "tech:marked",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marked's documentation warns its output HTML is not sanitized and recommends filtering options including DOMPurify for processing potentially unsafe strings.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:marker": {
     "outgoing": [
@@ -50991,6 +53910,10 @@
     ],
     "incoming": []
   },
+  "tech:markupsafe": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:marqo": {
     "outgoing": [
       {
@@ -51015,7 +53938,19 @@
     "incoming": []
   },
   "tech:marshmallow": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pydantic",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marshmallow validates, deserializes, and serializes Python objects to primitives for formats such as JSON, overlapping Pydantic's data-validation role with schema classes instead of typed models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:martini": {
@@ -51039,6 +53974,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:mashumaro": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:masstransit": {
@@ -51168,6 +54107,10 @@
     ],
     "incoming": []
   },
+  "tech:mathjax-full": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:matlab": {
     "outgoing": [
       {
@@ -51196,7 +54139,19 @@
     "incoming": []
   },
   "tech:matplotlib": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:numpy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Matplotlib's pyplot tutorial states that generally you will use numpy arrays and all sequences are converted to numpy arrays internally.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:maven": {
@@ -51264,6 +54219,14 @@
     ],
     "incoming": []
   },
+  "tech:mccabe": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mcp": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mcp-agent": {
     "outgoing": [
       {
@@ -51278,6 +54241,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:mcp-proxy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mcp-remote": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mdast-util-from-markdown": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mdbook": {
@@ -51323,6 +54298,14 @@
         ]
       }
     ]
+  },
+  "tech:mdit-py-plugins": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mdxeditor-editor": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:mediapipe": {
     "outgoing": [
@@ -51391,6 +54374,10 @@
         ]
       }
     ]
+  },
+  "tech:mediapipe-tasks-vision": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:mediasoup": {
     "outgoing": [
@@ -51856,6 +54843,18 @@
       }
     ]
   },
+  "tech:memoize-one": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:memory-cache": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:memray": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mender": {
     "outgoing": [
       {
@@ -51881,6 +54880,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:meow": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mercurial": {
@@ -51938,6 +54941,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:meshoptimizer": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:meson": {
@@ -52132,6 +55139,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:micromark": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:micromatch": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:micronaut": {
@@ -52359,6 +55374,10 @@
       }
     ]
   },
+  "tech:mini-css-extract-plugin": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:minicpm": {
     "outgoing": [
       {
@@ -52427,7 +55446,19 @@
     "incoming": []
   },
   "tech:minimatch": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "minimatch is a JavaScript glob-pattern matcher for brace expansion and globstar matching without file-system traversal, unlike the glob library which matches files.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:minimax": {
@@ -52445,6 +55476,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:minimist": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:minisearch": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:minitest": {
@@ -52629,6 +55668,18 @@
     ],
     "incoming": []
   },
+  "tech:mistralai": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mistralai-mistralai": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mistune": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mithril": {
     "outgoing": [
       {
@@ -52686,6 +55737,10 @@
       }
     ]
   },
+  "tech:mitt": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mixpanel": {
     "outgoing": [
       {
@@ -52738,6 +55793,10 @@
       }
     ]
   },
+  "tech:mixpanel-browser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mixtral": {
     "outgoing": [
       {
@@ -52775,6 +55834,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:mjml": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mkdirp": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mkdocs-material": {
@@ -53222,6 +56289,10 @@
     ],
     "incoming": []
   },
+  "tech:mmh3": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mobx": {
     "outgoing": [
       {
@@ -53361,6 +56432,26 @@
     ],
     "incoming": []
   },
+  "tech:modelcontextprotocol-client": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:modelcontextprotocol-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:modelcontextprotocol-server": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:moderngl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:moderngl-window": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mojo": {
     "outgoing": [
       {
@@ -53423,7 +56514,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:luxon",
+        "target_id": "tech:moment",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Luxon is the immutable, Intl-based date-time library for JavaScript from the moment organisation, positioned as the modern alternative to the mutable Moment.js API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:mongodb": {
     "outgoing": [
@@ -53567,6 +56671,18 @@
         ]
       },
       {
+        "source_id": "tech:mongoose",
+        "target_id": "tech:mongodb",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose getting-started states to have MongoDB and Node.js installed before connecting Mongoose to a MongoDB database.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:orientdb",
         "target_id": "tech:mongodb",
         "relation": "alternative_to",
@@ -53643,8 +56759,35 @@
     ],
     "incoming": []
   },
-  "tech:mongoose": {
+  "tech:mongodb-memory-server": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:mongoose": {
+    "outgoing": [
+      {
+        "target_id": "tech:mongodb",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose getting-started states to have MongoDB and Node.js installed before connecting Mongoose to a MongoDB database.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose is documented as elegant MongoDB object modeling for Node.js with schema-based modeling, casting, and validation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:mongoose-c": {
@@ -53848,6 +56991,14 @@
     ],
     "incoming": []
   },
+  "tech:more-itertools": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:morgan": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:motherduck": {
     "outgoing": [
       {
@@ -53872,6 +57023,26 @@
     "incoming": []
   },
   "tech:motion": {
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Motion for React, previously Framer Motion, is a React animation library whose motion components extend React's event system.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:motor": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mplfinance": {
     "outgoing": [],
     "incoming": []
   },
@@ -53914,6 +57085,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:mqtt-packet": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mruby": {
@@ -53992,6 +57167,22 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:msal": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:msgpack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:msgpackr": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:msrest": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mssql": {
@@ -54213,7 +57404,27 @@
       }
     ]
   },
+  "tech:mui-x-data-grid": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:multer": {
+    "outgoing": [
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Multer's README usage example mounts multer upload middleware on an Express app for multipart/form-data file uploads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:multiformats": {
     "outgoing": [],
     "incoming": []
   },
@@ -54242,6 +57453,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:multiprocess": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mxnet": {
@@ -54571,6 +57786,18 @@
         ]
       },
       {
+        "source_id": "tech:mysql2",
+        "target_id": "tech:mysql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "mysql2 is a MySQL client for Node.js that is mostly API-compatible with Node MySQL and supports MySQL server features such as prepared statements.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:oceanbase",
         "target_id": "tech:mysql",
         "relation": "alternative_to",
@@ -54734,7 +57961,27 @@
       }
     ]
   },
+  "tech:mysql-connector-python": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mysql2": {
+    "outgoing": [
+      {
+        "target_id": "tech:mysql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "mysql2 is a MySQL client for Node.js that is mostly API-compatible with Node MySQL and supports MySQL server features such as prepared statements.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:mysten-sui": {
     "outgoing": [],
     "incoming": []
   },
@@ -54847,7 +58094,19 @@
     ]
   },
   "tech:nanoid": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:uuid",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nano ID's README highlights short IDs using a larger alphabet than UUID, reducing ID size from 36 to 21 symbols, as an alternative unique-ID generator.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:nanostores": {
@@ -54882,6 +58141,14 @@
     ],
     "incoming": []
   },
+  "tech:napi-rs-canvas": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:narwhals": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:nativescript": {
     "outgoing": [
       {
@@ -54912,6 +58179,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:nativewind": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:nats": {
@@ -55309,6 +58580,10 @@
       }
     ]
   },
+  "tech:neo4j-driver": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:neon": {
     "outgoing": [
       {
@@ -55330,6 +58605,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:neondatabase-serverless": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:neovim": {
@@ -55535,6 +58814,10 @@
       }
     ]
   },
+  "tech:nest-asyncio": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:nestjs": {
     "outgoing": [
       {
@@ -55603,6 +58886,14 @@
       }
     ]
   },
+  "tech:nestjs-cli": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:nestjs-swagger": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:netbeans": {
     "outgoing": [
       {
@@ -55667,6 +58958,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:netlify-blobs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:netlify-functions": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:networkx": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:neuralprophet": {
@@ -55772,6 +59075,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:next-intl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:nextcord": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:nextest": {
@@ -56299,6 +59610,10 @@
       }
     ]
   },
+  "tech:nextra": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:nginx": {
     "outgoing": [
       {
@@ -56704,6 +60019,22 @@
       }
     ]
   },
+  "tech:nitropack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:nivo-bar": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:nivo-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:nivo-line": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:nix": {
     "outgoing": [],
     "incoming": [
@@ -56937,6 +60268,34 @@
       }
     ]
   },
+  "tech:nock": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:node-cache": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:node-cron": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:node-fetch": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:node-forge": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:node-rs-bcrypt": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:nodeenv": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:nodejs": {
     "outgoing": [
       {
@@ -57127,6 +60486,30 @@
         ]
       },
       {
+        "source_id": "tech:bcryptjs",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "bcrypt.js is a pure-JavaScript bcrypt implementation whose documented compatibility notes cover the C++ binding on Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:better-sqlite3",
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "better-sqlite3 installation requires a currently supported Node.js version.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:braintree",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -57149,6 +60532,30 @@
         ]
       },
       {
+        "source_id": "tech:class-validator",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "class-validator states it works on both browser and node.js platforms for decorator-based validation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:commander",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Commander.js is presented as node.js command-line interfaces made easy, with subcommands run via node shebangs and options.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:cypress",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -57161,6 +60568,18 @@
         ]
       },
       {
+        "source_id": "tech:debug",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The debug package is a JavaScript debugging utility modelled after Node.js core debugging that works in Node.js and web browsers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:deno",
         "target_id": "tech:nodejs",
         "relation": "alternative_to",
@@ -57170,6 +60589,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:dotenv",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "dotenv loads environment variables from .env files into process.env for nodejs projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -57197,6 +60628,18 @@
         ]
       },
       {
+        "source_id": "tech:execa",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Execa executes shell and external commands from Node, built on top of the child_process core module.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:express",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -57219,6 +60662,18 @@
         ]
       },
       {
+        "source_id": "tech:fs-extra",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fs-extra adds file system methods missing from the native Node.js fs module, uses graceful-fs, and is a drop-in replacement for fs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:ghost",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -57226,6 +60681,18 @@
         "conditions": "Ghost runs on Node.js and is installed and updated with the Ghost-CLI npm tooling or in containers.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:glob",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The node-glob repository describes glob as glob functionality for node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -57294,6 +60761,30 @@
         "conditions": "Joi is an npm validation library used in Node.js services and browsers; server code validates payloads before handling.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:jsdom",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "jsdom is a pure-JavaScript implementation of the WHATWG DOM and HTML standards for use with Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:jsonwebtoken",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "node-jsonwebtoken is a JsonWebToken implementation for node.js for signing and verifying JWTs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -57386,6 +60877,18 @@
         "relation": "works_with",
         "status": "verified",
         "conditions": "Moleculer services run as Node.js processes coordinated through a Moleculer broker.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mongoose",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose is documented as elegant MongoDB object modeling for Node.js with schema-based modeling, casting, and validation.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -57738,6 +61241,10 @@
     ],
     "incoming": []
   },
+  "tech:normalize-package-data": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:notepad-plus-plus": {
     "outgoing": [
       {
@@ -57901,6 +61408,18 @@
         ]
       }
     ]
+  },
+  "tech:npm-normalize-package-bin": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:npm-package-arg": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:npm-run-all": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:nsq": {
     "outgoing": [
@@ -58099,6 +61618,14 @@
     ],
     "incoming": []
   },
+  "tech:numba": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:numeral": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:numpy": {
     "outgoing": [
       {
@@ -58163,6 +61690,18 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:matplotlib",
+        "target_id": "tech:numpy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Matplotlib's pyplot tutorial states that generally you will use numpy arrays and all sequences are converted to numpy arrays internally.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -58538,6 +62077,14 @@
     ],
     "incoming": []
   },
+  "tech:oauth4webapi": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:oauthlib": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:objection": {
     "outgoing": [
       {
@@ -58611,6 +62158,10 @@
         ]
       }
     ]
+  },
+  "tech:observablehq-plot": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:observe": {
     "outgoing": [
@@ -58908,6 +62459,18 @@
     ],
     "incoming": []
   },
+  "tech:octokit-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:octokit-plugin-paginate-rest": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:octokit-rest": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:odata": {
     "outgoing": [
       {
@@ -58958,6 +62521,10 @@
     ],
     "incoming": []
   },
+  "tech:ofetch": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:oh-my-posh": {
     "outgoing": [
       {
@@ -58997,6 +62564,10 @@
       }
     ]
   },
+  "tech:okta-okta-auth-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:okteto": {
     "outgoing": [
       {
@@ -59022,6 +62593,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ol": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ollama": {
@@ -59335,6 +62910,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:omegaconf": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:omi": {
     "outgoing": [
       {
@@ -59557,6 +63136,10 @@
     ],
     "incoming": []
   },
+  "tech:open": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:open-instruct": {
     "outgoing": [
       {
@@ -59600,6 +63183,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:openai-agents": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:openai-agents-sdk": {
@@ -60109,6 +63696,10 @@
     ],
     "incoming": []
   },
+  "tech:openapi-fetch": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:openapi-generator": {
     "outgoing": [
       {
@@ -60142,6 +63733,14 @@
         ]
       }
     ]
+  },
+  "tech:openapi-pydantic": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:openapi-typescript": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:openbao": {
     "outgoing": [
@@ -60710,6 +64309,10 @@
       }
     ]
   },
+  "tech:openid-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:openj9": {
     "outgoing": [
       {
@@ -61036,6 +64639,10 @@
       }
     ]
   },
+  "tech:opensearch-project-opensearch": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:openshift": {
     "outgoing": [
       {
@@ -61110,7 +64717,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:cryptography",
+        "target_id": "tech:openssl",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Building cryptography from source on Linux or macOS requires OpenSSL headers or the openssl@3 package alongside a C and Rust compiler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:openstack": {
     "outgoing": [
@@ -61560,6 +65180,22 @@
       }
     ]
   },
+  "tech:opentelemetry-api": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:opentelemetry-auto-instrumentations-node": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:opentelemetry-instrumentation-express": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:opentelemetry-instrumentation-http": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:opentofu": {
     "outgoing": [
       {
@@ -61875,6 +65511,10 @@
     ],
     "incoming": []
   },
+  "tech:oracledb": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:orbstack": {
     "outgoing": [
       {
@@ -61998,6 +65638,10 @@
     ],
     "incoming": []
   },
+  "tech:orjson": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:orleans": {
     "outgoing": [
       {
@@ -62019,6 +65663,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ormsgpack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:orval": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ory": {
@@ -62300,6 +65952,14 @@
         ]
       }
     ]
+  },
+  "tech:otplib": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:outlines": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:overmind": {
     "outgoing": [
@@ -62607,6 +66267,26 @@
     ],
     "incoming": []
   },
+  "tech:p-limit": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:p-map": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:p-queue": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:p-retry": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:p-timeout": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pa11y": {
     "outgoing": [
       {
@@ -62708,6 +66388,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:paddle-paddle-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:paddle-paddle-node-sdk": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:paddlepaddle": {
@@ -63076,6 +66764,10 @@
       }
     ]
   },
+  "tech:pandocfilters": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pants": {
     "outgoing": [
       {
@@ -63101,6 +66793,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:papaparse": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:paralleldrive-cuid2": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:paramiko": {
@@ -63238,6 +66938,10 @@
     ],
     "incoming": []
   },
+  "tech:parse5": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:parseable": {
     "outgoing": [
       {
@@ -63263,6 +66967,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:parsel": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:parso": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:particle": {
@@ -63386,6 +67098,26 @@
       }
     ]
   },
+  "tech:passport-facebook": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:passport-github": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:passport-google-oauth20": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:passport-jwt": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:passport-local": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:passportjs": {
     "outgoing": [
       {
@@ -63419,6 +67151,14 @@
         ]
       }
     ]
+  },
+  "tech:path-to-regexp": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pathspec": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:patronus": {
     "outgoing": [
@@ -63506,7 +67246,31 @@
     ],
     "incoming": []
   },
+  "tech:paypal-paypal-server-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:paypal-react-paypal-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pdf-lib": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pdfjs-dist": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pdfmake": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pdfminer-six": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pdfplumber": {
     "outgoing": [],
     "incoming": []
   },
@@ -63841,6 +67605,22 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:pexpect": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pg-mem": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pg-promise": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pg8000": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:pgadmin": {
@@ -64186,6 +67966,10 @@
         ]
       }
     ]
+  },
+  "tech:phonenumbers": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:photino": {
     "outgoing": [
@@ -64762,9 +68546,26 @@
     ],
     "incoming": []
   },
-  "tech:picomatch": {
+  "tech:picocolors": {
     "outgoing": [],
     "incoming": []
+  },
+  "tech:picomatch": {
+    "outgoing": [],
+    "incoming": [
+      {
+        "source_id": "tech:fast-glob",
+        "target_id": "tech:picomatch",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob states it uses picomatch for pattern matching and braces for brace expansion.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:picovoice": {
     "outgoing": [
@@ -64874,6 +68675,10 @@
       }
     ]
   },
+  "tech:pinecone-database-pinecone": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pinia": {
     "outgoing": [
       {
@@ -64922,6 +68727,10 @@
     ],
     "incoming": []
   },
+  "tech:pino-pretty": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pinot": {
     "outgoing": [
       {
@@ -64952,6 +68761,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:pint": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:pip": {
@@ -65210,6 +69023,10 @@
       }
     ]
   },
+  "tech:pkgroll": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:planetscale": {
     "outgoing": [
       {
@@ -65231,6 +69048,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:planetscale-database": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:platformdirs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:platformio": {
@@ -65633,6 +69458,10 @@
       }
     ]
   },
+  "tech:playwright-stealth": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:please": {
     "outgoing": [
       {
@@ -65674,7 +69503,15 @@
     ],
     "incoming": []
   },
+  "tech:plop": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:plotly": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:plotly-js": {
     "outgoing": [],
     "incoming": []
   },
@@ -65711,6 +69548,10 @@
         ]
       }
     ]
+  },
+  "tech:plumbum": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:pmd": {
     "outgoing": [
@@ -66087,6 +69928,10 @@
       }
     ]
   },
+  "tech:poetry-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:polardb": {
     "outgoing": [
       {
@@ -66140,6 +69985,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:polka": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:polly": {
@@ -66242,7 +70091,27 @@
     ],
     "incoming": []
   },
+  "tech:portkey-ai": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:postcss": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:postcss-import": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:postcss-load-config": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:postcss-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:postcss-nested": {
     "outgoing": [],
     "incoming": []
   },
@@ -67489,6 +71358,10 @@
       }
     ]
   },
+  "tech:posthog-node": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:postman": {
     "outgoing": [
       {
@@ -67557,6 +71430,10 @@
     ],
     "incoming": []
   },
+  "tech:postprocessing": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:powershell": {
     "outgoing": [
       {
@@ -67571,6 +71448,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:pptxgenjs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:pr-agent": {
@@ -67918,6 +71799,10 @@
       }
     ]
   },
+  "tech:prettytable": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:primeng": {
     "outgoing": [
       {
@@ -68217,6 +72102,10 @@
     ],
     "incoming": []
   },
+  "tech:prismjs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:privy": {
     "outgoing": [
       {
@@ -68315,6 +72204,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:procrastinate": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:prolog": {
@@ -68495,6 +72388,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:prompt-toolkit": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:promptfoo": {
     "outgoing": [
       {
@@ -68619,6 +72516,10 @@
       }
     ]
   },
+  "tech:prompts": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:propel": {
     "outgoing": [
       {
@@ -68710,7 +72611,23 @@
       }
     ]
   },
+  "tech:prosemirror-model": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:prosemirror-state": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:prosemirror-view": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:protobuf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:protobufjs": {
     "outgoing": [],
     "incoming": []
   },
@@ -68881,7 +72798,19 @@
     ],
     "incoming": []
   },
+  "tech:psutil": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:psycopg": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:psycopg2-binary": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ptyprocess": {
     "outgoing": [],
     "incoming": []
   },
@@ -69031,6 +72960,22 @@
         ]
       }
     ]
+  },
+  "tech:pulumi-aws": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pulumi-docker": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pulumi-gcp": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pulumi-kubernetes": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:puppeteer": {
     "outgoing": [
@@ -69230,6 +73175,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:py-key-value-aio": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:py-spy": {
     "outgoing": [
       {
@@ -69291,6 +73240,26 @@
       }
     ]
   },
+  "tech:py4j": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyasn1": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pybedtools": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pycodestyle": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pycryptodome": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pydantic": {
     "outgoing": [
       {
@@ -69327,7 +73296,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:marshmallow",
+        "target_id": "tech:pydantic",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marshmallow validates, deserializes, and serializes Python objects to primitives for formats such as JSON, overlapping Pydantic's data-validation role with schema classes instead of typed models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:pydantic-ai": {
     "outgoing": [
@@ -69455,6 +73437,18 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:pydeck": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pydeseq2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyfiglet": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pygame": {
     "outgoing": [
       {
@@ -69509,7 +73503,23 @@
       }
     ]
   },
+  "tech:pygame-ce": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyglet": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pygments": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyiceberg": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyinstrument": {
     "outgoing": [],
     "incoming": []
   },
@@ -69561,7 +73571,55 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:pymssql": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pymupdf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pymysql": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pynacl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyogrio": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyopengl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyopenssl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyparsing": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pypdf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pypdfium2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyperclip": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyproj": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyproject-hooks": {
     "outgoing": [],
     "incoming": []
   },
@@ -69748,6 +73806,14 @@
       }
     ]
   },
+  "tech:pysam": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytelegrambotapi": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pytest": {
     "outgoing": [
       {
@@ -69820,6 +73886,30 @@
         ]
       }
     ]
+  },
+  "tech:pytest-asyncio": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytest-cov": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytest-json-ctrf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytest-mock": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytest-timeout": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytest-xdist": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:pythia": {
     "outgoing": [
@@ -71329,11 +75419,39 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:python-docx": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:python-dotenv": {
     "outgoing": [],
     "incoming": []
   },
+  "tech:python-json-logger": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:python-multipart": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:python-pptx": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:python-slugify": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:python-socketio": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:python-telegram-bot": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytokens": {
     "outgoing": [],
     "incoming": []
   },
@@ -71890,6 +76008,10 @@
       }
     ]
   },
+  "tech:pytz": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pyxel": {
     "outgoing": [
       {
@@ -71914,6 +76036,10 @@
     "incoming": []
   },
   "tech:pyyaml": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyzmq": {
     "outgoing": [],
     "incoming": []
   },
@@ -72142,6 +76268,10 @@
       }
     ]
   },
+  "tech:qdrant-js-client-rest": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:qmake": {
     "outgoing": [
       {
@@ -72167,6 +76297,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:qr-code-styling": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:qrcode": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:qs": {
@@ -72226,6 +76364,10 @@
         ]
       }
     ]
+  },
+  "tech:quantlib": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:quarkus": {
     "outgoing": [
@@ -72392,6 +76534,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:questionary": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:quickjs": {
@@ -73310,6 +77456,10 @@
     ],
     "incoming": []
   },
+  "tech:rainbow-me-rainbowkit": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:raku": {
     "outgoing": [
       {
@@ -73455,6 +77605,18 @@
     ],
     "incoming": []
   },
+  "tech:rapidfuzz": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rasterio": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rate-limiter-flexible": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ravendb": {
     "outgoing": [
       {
@@ -73541,6 +77703,14 @@
         ]
       }
     ]
+  },
+  "tech:razorpay": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rdkit": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:rds": {
     "outgoing": [
@@ -73998,6 +78168,18 @@
         ]
       },
       {
+        "source_id": "tech:gsap",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GSAP's React guide provides the useGSAP hook from @gsap/react for cleanup of GSAP animations in React components.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:headless-ui",
         "target_id": "tech:react",
         "relation": "requires",
@@ -74154,6 +78336,18 @@
         ]
       },
       {
+        "source_id": "tech:lit",
+        "target_id": "tech:react",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lit documentation says Lit components are standard web components comparable to building apps with a framework like React, while embracing the browser native component model.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:livewire",
         "target_id": "tech:react",
         "relation": "alternative_to",
@@ -74161,6 +78355,18 @@
         "conditions": "React builds client-side component UIs in JavaScript; Livewire drives reactive UIs from server-side PHP components.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:lucide-react",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lucide provides a React component library where each icon is a standalone React component rendering an inline SVG.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -74213,6 +78419,18 @@
         "conditions": "MobX integrates with React via mobx-react-lite observer components.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:motion",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Motion for React, previously Framer Motion, is a React animation library whose motion components extend React's event system.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -74653,6 +78871,10 @@
     ],
     "incoming": []
   },
+  "tech:react-beautiful-dnd": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:react-bootstrap": {
     "outgoing": [
       {
@@ -74676,6 +78898,34 @@
     ],
     "incoming": []
   },
+  "tech:react-chartjs-2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-data-grid": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-dropzone": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-easy-crop": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-email-components": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-final-form": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-google-maps-api": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:react-hook-form": {
     "outgoing": [
       {
@@ -74697,6 +78947,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:react-i18next": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-intl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-konva": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:react-native": {
@@ -74834,6 +79096,118 @@
       }
     ]
   },
+  "tech:react-native-appsflyer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-async-storage-async-storage": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-calendars": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-community-cli": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-community-netinfo": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-device-info": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-fs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-gesture-handler": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-keychain": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-maps": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-mmkv": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-paper": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-permissions": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-reanimated": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-safe-area-context": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-screens": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-svg": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-webview": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-native-worklets": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-navigation-bottom-tabs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-navigation-drawer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-navigation-native": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-navigation-native-stack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-navigation-stack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-pdf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-pdf-renderer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-qr-code": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-redux": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:react-router": {
     "outgoing": [
       {
@@ -74895,6 +79269,42 @@
       }
     ]
   },
+  "tech:react-spring-core": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-spring-web": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-three-drei": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-three-fiber": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-three-postprocessing": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-virtualized": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:react-window": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:read-pkg": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:readability-lxml": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:readme": {
     "outgoing": [
       {
@@ -74939,6 +79349,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:recast": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:recharts": {
@@ -75199,6 +79613,18 @@
         "conditions": "Both serve cached data over a network; Ignite adds SQL tables and distributed transactions colocated with compute.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ioredis",
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ioredis supports Redis >= 2.6.12 and is completely compatible with Redis 7.x as a Redis client for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -75494,6 +79920,10 @@
       }
     ]
   },
+  "tech:redshift-connector": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:redux": {
     "outgoing": [
       {
@@ -75538,6 +79968,14 @@
       }
     ]
   },
+  "tech:redux-persist": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:redux-thunk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:redux-toolkit": {
     "outgoing": [
       {
@@ -75551,6 +79989,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:immer",
+        "target_id": "tech:redux-toolkit",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Redux Toolkit's createReducer automatically uses the immer library to let reducers write simpler immutable updates with mutative code.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
       {
         "source_id": "tech:redux",
         "target_id": "tech:redux-toolkit",
@@ -75595,6 +80045,22 @@
     ],
     "incoming": []
   },
+  "tech:regex": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rehype-raw": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rehype-sanitize": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:release-it": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:relevance-ai": {
     "outgoing": [
       {
@@ -75620,6 +80086,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:remark-gfm": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:remark-parse": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:remix": {
@@ -75852,6 +80326,10 @@
     ],
     "incoming": []
   },
+  "tech:reportlab": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:requests": {
     "outgoing": [
       {
@@ -75864,6 +80342,22 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:requests-aws4auth": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:requests-file": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:requests-oauthlib": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:requests-toolbelt": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:rescript": {
@@ -75961,6 +80455,10 @@
         ]
       }
     ]
+  },
+  "tech:responses": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:restfox": {
     "outgoing": [
@@ -76144,6 +80642,14 @@
     ],
     "incoming": []
   },
+  "tech:rfc3339-validator": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rfdc": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:rhino": {
     "outgoing": [
       {
@@ -76172,6 +80678,14 @@
     "incoming": []
   },
   "tech:rich": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rich-click": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rich-rst": {
     "outgoing": [],
     "incoming": []
   },
@@ -76243,6 +80757,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:rioxarray": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ripgrep": {
@@ -76597,6 +81115,22 @@
       }
     ]
   },
+  "tech:rollup-plugin-commonjs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rollup-plugin-dts": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rollup-plugin-visualizer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rollup-pluginutils": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:rpgmaker": {
     "outgoing": [
       {
@@ -76702,6 +81236,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:rsa": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:rspack": {
@@ -76825,6 +81363,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ruamel-yaml": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:rubocop": {
@@ -77332,6 +81874,10 @@
         ]
       }
     ]
+  },
+  "tech:run-applescript": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:runloop": {
     "outgoing": [
@@ -78264,6 +82810,18 @@
     ],
     "incoming": []
   },
+  "tech:s3fs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:safe-stable-stringify": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:safetensors": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sails": {
     "outgoing": [
       {
@@ -78458,6 +83016,10 @@
     ],
     "incoming": []
   },
+  "tech:sanity-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sap-hana": {
     "outgoing": [
       {
@@ -78526,6 +83088,14 @@
     ]
   },
   "tech:sass": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:sass-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:sax": {
     "outgoing": [],
     "incoming": []
   },
@@ -78619,6 +83189,10 @@
       }
     ]
   },
+  "tech:scalar-api-reference": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:scaleway": {
     "outgoing": [
       {
@@ -78658,6 +83232,18 @@
         ]
       }
     ]
+  },
+  "tech:scanpy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:schema": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:schema-utils": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:schemathesis": {
     "outgoing": [
@@ -79124,6 +83710,10 @@
     ],
     "incoming": []
   },
+  "tech:scramp": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:scrapfly": {
     "outgoing": [
       {
@@ -79179,6 +83769,10 @@
         ]
       }
     ]
+  },
+  "tech:scrapling": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:scrapy": {
     "outgoing": [
@@ -79346,6 +83940,10 @@
       }
     ]
   },
+  "tech:secretstorage": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:segment": {
     "outgoing": [
       {
@@ -79367,6 +83965,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:segment-analytics-next": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:segment-anything": {
@@ -79451,6 +84053,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:selectolax": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:selenium": {
@@ -79992,6 +84598,18 @@
       }
     ]
   },
+  "tech:sentry-browser": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:sentry-nextjs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:sentry-react": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:seq": {
     "outgoing": [
       {
@@ -80097,6 +84715,10 @@
       }
     ]
   },
+  "tech:sequelize-cli": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:serde": {
     "outgoing": [
       {
@@ -80122,6 +84744,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:serialize-javascript": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:serialport-parser-readline": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:serilog": {
@@ -80156,6 +84786,10 @@
     ],
     "incoming": []
   },
+  "tech:serve-static": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:serverless-framework": {
     "outgoing": [
       {
@@ -80181,6 +84815,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:set-cookie-parser": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:setuptools": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:setuptools-scm": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:sfml": {
@@ -80453,6 +85099,10 @@
     ],
     "incoming": []
   },
+  "tech:shapely": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sharp": {
     "outgoing": [],
     "incoming": []
@@ -80542,6 +85192,22 @@
     ],
     "incoming": []
   },
+  "tech:shopify-flash-list": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:shopify-shopify-api": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:short-unique-id": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:showdown": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sidekiq": {
     "outgoing": [
       {
@@ -80601,6 +85267,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:sigma": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:signalr": {
@@ -80773,6 +85443,18 @@
     ],
     "incoming": []
   },
+  "tech:simple-git": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:simplewebauthn-browser": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:simplewebauthn-server": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sinatra": {
     "outgoing": [
       {
@@ -80840,6 +85522,10 @@
     ],
     "incoming": []
   },
+  "tech:sinclair-typebox": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:singer": {
     "outgoing": [
       {
@@ -80896,6 +85582,10 @@
     "incoming": []
   },
   "tech:sinon": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:sinonjs-fake-timers": {
     "outgoing": [],
     "incoming": []
   },
@@ -81127,6 +85817,22 @@
     ],
     "incoming": []
   },
+  "tech:slack-bolt": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:slack-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:slate": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:slate-react": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:slick": {
     "outgoing": [
       {
@@ -81209,6 +85915,10 @@
     ],
     "incoming": []
   },
+  "tech:slugify": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:smalltalk": {
     "outgoing": [
       {
@@ -81236,6 +85946,10 @@
     ],
     "incoming": []
   },
+  "tech:smart-open": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:smol": {
     "outgoing": [
       {
@@ -81250,6 +85964,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:smol-toml": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:smolagents": {
@@ -81399,6 +86117,10 @@
         ]
       }
     ]
+  },
+  "tech:snowflake-connector-python": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:snyk-cli": {
     "outgoing": [
@@ -81693,6 +86415,14 @@
       }
     ]
   },
+  "tech:socket-io-client": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:sockjs-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:soketi": {
     "outgoing": [
       {
@@ -81723,6 +86453,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:solana-wallet-adapter-base": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:solana-web3-js": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:solar-10-7b": {
@@ -82085,6 +86823,18 @@
     ],
     "incoming": []
   },
+  "tech:sortablejs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:sortedcontainers": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:soupsieve": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:spacelift": {
     "outgoing": [
       {
@@ -82269,6 +87019,22 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:spdx-correct": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:spdx-expression-parse": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:spdx-license-ids": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:speakeasy": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:spec-kit": {
@@ -83014,6 +87780,10 @@
       }
     ]
   },
+  "tech:sqlalchemy-utils": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sqlboiler": {
     "outgoing": [
       {
@@ -83110,6 +87880,10 @@
     ],
     "incoming": []
   },
+  "tech:sqlglot": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sqlite": {
     "outgoing": [
       {
@@ -83197,6 +87971,18 @@
         "conditions": "Both embed storage in applications; SQLite provides a relational SQL database file while Berkeley DB provides key-value access methods.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:better-sqlite3",
+        "target_id": "tech:sqlite",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "better-sqlite3 is a synchronous SQLite3 library for Node.js with transaction support and a simple API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -83493,6 +88279,10 @@
       }
     ]
   },
+  "tech:sqlmesh": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sqlmodel": {
     "outgoing": [
       {
@@ -83514,6 +88304,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:sqlparse": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:sqlx": {
@@ -83642,6 +88436,14 @@
         ]
       }
     ]
+  },
+  "tech:srvx": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:sse-starlette": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:sst": {
     "outgoing": [
@@ -83927,6 +88729,10 @@
     ],
     "incoming": []
   },
+  "tech:standard-version": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:starcoder-2": {
     "outgoing": [
       {
@@ -84176,6 +88982,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:statsig-js-client": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:statsmodels": {
@@ -84609,6 +89419,18 @@
     ],
     "incoming": []
   },
+  "tech:string-width": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:stringify-object": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:strip-ansi": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:stripe-node": {
     "outgoing": [
       {
@@ -84688,6 +89510,14 @@
       }
     ]
   },
+  "tech:stripe-react-stripe-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:stripe-stripe-js": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:strongswan": {
     "outgoing": [
       {
@@ -84751,6 +89581,10 @@
     ],
     "incoming": []
   },
+  "tech:stryker-mutator-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:stunnel": {
     "outgoing": [
       {
@@ -84778,6 +89612,10 @@
     ],
     "incoming": []
   },
+  "tech:style-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:styled-components": {
     "outgoing": [
       {
@@ -84793,6 +89631,14 @@
     "incoming": []
   },
   "tech:stylelint": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:stylelint-config-standard": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:stylus": {
     "outgoing": [],
     "incoming": []
   },
@@ -85098,6 +89944,14 @@
       }
     ]
   },
+  "tech:supabase-ssr": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:superagent": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:superagi": {
     "outgoing": [
       {
@@ -85112,6 +89966,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:superstruct": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:supertest": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:supertokens": {
@@ -85182,6 +90044,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:supports-color": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:surrealdb": {
@@ -85381,6 +90247,10 @@
     ],
     "incoming": []
   },
+  "tech:swagger-ui-express": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:swc": {
     "outgoing": [
       {
@@ -85420,6 +90290,14 @@
         ]
       }
     ]
+  },
+  "tech:swc-cli": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:swc-jest": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:swe-agent": {
     "outgoing": [
@@ -85787,6 +90665,10 @@
     ],
     "incoming": []
   },
+  "tech:swr": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:syft": {
     "outgoing": [
       {
@@ -85961,6 +90843,14 @@
       }
     ]
   },
+  "tech:sympy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:syncpack": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:synthesia": {
     "outgoing": [
       {
@@ -86061,6 +90951,14 @@
     ],
     "incoming": []
   },
+  "tech:ta": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ta-lib": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tabby": {
     "outgoing": [
       {
@@ -86117,6 +91015,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:tables": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tabulate": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:taiko": {
@@ -86214,7 +91120,20 @@
   },
   "tech:tailwind-merge": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:class-variance-authority",
+        "target_id": "tech:tailwind-merge",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The CVA guide shows resolving style conflicts by wrapping cva variants output with tailwind-merge's twMerge.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:tailwindcss": {
     "outgoing": [
@@ -86278,6 +91197,18 @@
         ]
       },
       {
+        "source_id": "tech:bootstrap",
+        "target_id": "tech:tailwindcss",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bootstrap provides a responsive grid and prebuilt components as a component toolkit, whereas Tailwind CSS is the utility-first alternative for building custom layouts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:bulma",
         "target_id": "tech:tailwindcss",
         "relation": "alternative_to",
@@ -86285,6 +91216,18 @@
         "conditions": "Tailwind composes utilities in markup; Bulma provides semantic component classes out of the box.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:class-variance-authority",
+        "target_id": "tech:tailwindcss",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The CVA installation guide includes a Tailwind CSS section for configuring Tailwind IntelliSense and handling style conflicts with variant classes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -86634,6 +91577,10 @@
       }
     ]
   },
+  "tech:tanstack-react-virtual": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tanstack-router": {
     "outgoing": [
       {
@@ -86819,6 +91766,10 @@
     ],
     "incoming": []
   },
+  "tech:tapable": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tarantool": {
     "outgoing": [
       {
@@ -86876,6 +91827,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:taskiq": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:tauri": {
@@ -87120,6 +92075,10 @@
     ],
     "incoming": []
   },
+  "tech:tedious": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tekton": {
     "outgoing": [
       {
@@ -87270,6 +92229,18 @@
       }
     ]
   },
+  "tech:temporalio": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:temporalio-client": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:temporalio-worker": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:temurin": {
     "outgoing": [
       {
@@ -87418,6 +92389,10 @@
       }
     ]
   },
+  "tech:tensorflow-tfjs": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tensorrt-llm": {
     "outgoing": [
       {
@@ -87477,6 +92452,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:termcolor": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:terminal-link": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:terminusdb": {
@@ -88148,6 +93131,14 @@
     ],
     "incoming": []
   },
+  "tech:terser": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:terser-webpack-plugin": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:testcafe": {
     "outgoing": [
       {
@@ -88188,6 +93179,14 @@
       }
     ]
   },
+  "tech:testcontainers": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:testcontainers-postgresql": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:testify": {
     "outgoing": [
       {
@@ -88213,6 +93212,34 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:testing-library-angular": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:testing-library-dom": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:testing-library-jest-dom": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:testing-library-react": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:testing-library-svelte": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:testing-library-user-event": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:testing-library-vue": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:testng": {
@@ -88306,6 +93333,18 @@
         ]
       }
     ]
+  },
+  "tech:text-table": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:text-unidecode": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:textlint": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:textual": {
     "outgoing": [],
@@ -88416,6 +93455,10 @@
     ],
     "incoming": []
   },
+  "tech:threadpoolctl": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:threadx": {
     "outgoing": [
       {
@@ -88441,6 +93484,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:three-mesh-bvh": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:three-stdlib": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:threejs": {
@@ -88748,6 +93799,10 @@
     ],
     "incoming": []
   },
+  "tech:tiktoken": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tilix": {
     "outgoing": [
       {
@@ -88856,6 +93911,22 @@
         ]
       }
     ]
+  },
+  "tech:tinycolor2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tinycss2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tinyhttp-app": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tinymce-tinymce-react": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:tiptap": {
     "outgoing": [
@@ -89058,6 +94129,10 @@
       }
     ]
   },
+  "tech:together": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:together-ai": {
     "outgoing": [
       {
@@ -89197,6 +94272,10 @@
       }
     ]
   },
+  "tech:tokenizers": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tokio": {
     "outgoing": [
       {
@@ -89236,6 +94315,18 @@
         ]
       },
       {
+        "source_id": "tech:axum",
+        "target_id": "tech:tokio",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Axum is designed to work with Tokio and its required-dependencies example installs tokio with full features alongside axum and tower.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:tracing",
         "target_id": "tech:tokio",
         "relation": "works_with",
@@ -89270,6 +94361,26 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:toml": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tomli": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tomli-w": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tomlkit": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:toolz": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:torchaudio": {
@@ -89425,6 +94536,10 @@
     ],
     "incoming": []
   },
+  "tech:tough-cookie": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tox": {
     "outgoing": [
       {
@@ -89572,6 +94687,14 @@
         ]
       }
     ]
+  },
+  "tech:trafilatura": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:traitlets": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:transformers": {
     "outgoing": [
@@ -90136,6 +95259,14 @@
     ],
     "incoming": []
   },
+  "tech:tree-kill": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:trigger-dev-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:trilium": {
     "outgoing": [
       {
@@ -90233,6 +95364,10 @@
         ]
       }
     ]
+  },
+  "tech:trio": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:triton": {
     "outgoing": [
@@ -90777,6 +95912,26 @@
     ],
     "incoming": []
   },
+  "tech:truststore": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ts-jest": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ts-loader": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ts-node": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ts-prune": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tsed": {
     "outgoing": [
       {
@@ -90800,6 +95955,10 @@
     ],
     "incoming": []
   },
+  "tech:tslib": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tsoa": {
     "outgoing": [
       {
@@ -90821,6 +95980,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:tsup": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:tsx": {
@@ -91035,6 +96198,14 @@
       }
     ]
   },
+  "tech:turf-turf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:turndown": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:turso": {
     "outgoing": [
       {
@@ -91056,6 +96227,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:tus-js-client": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tweenjs-tween-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tweetnacl": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:twilio": {
@@ -91142,6 +96325,10 @@
       }
     ]
   },
+  "tech:twisted": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:txtai": {
     "outgoing": [
       {
@@ -91218,6 +96405,10 @@
     ],
     "incoming": []
   },
+  "tech:type-fest": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:typedb": {
     "outgoing": [
       {
@@ -91250,7 +96441,19 @@
     ],
     "incoming": []
   },
+  "tech:typedload": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:typedoc": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:typegoose-typegoose": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:typeguard": {
     "outgoing": [],
     "incoming": []
   },
@@ -91278,6 +96481,35 @@
     "incoming": []
   },
   "tech:typer": {
+    "outgoing": [],
+    "incoming": [
+      {
+        "source_id": "tech:click",
+        "target_id": "tech:typer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Click is a composable Python CLI creation kit, and Typer is the alternative Python CLI builder that reuses Click under the hood.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
+  },
+  "tech:types-express": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:types-node": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:types-react": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:types-react-dom": {
     "outgoing": [],
     "incoming": []
   },
@@ -92227,6 +97459,18 @@
     ],
     "incoming": []
   },
+  "tech:typescript-eslint": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:typescript-eslint-eslint-plugin": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:typescript-eslint-parser": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:typesense": {
     "outgoing": [
       {
@@ -92368,6 +97612,10 @@
     ],
     "incoming": []
   },
+  "tech:tzlocal": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:uikit": {
     "outgoing": [
       {
@@ -92389,6 +97637,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ujson": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ulid": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ultralight": {
@@ -92583,6 +97839,14 @@
     ],
     "incoming": []
   },
+  "tech:unbuild": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:uncalled-for": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:underscore": {
     "outgoing": [
       {
@@ -92629,6 +97893,10 @@
     ],
     "incoming": []
   },
+  "tech:undetected-chromedriver": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:undici": {
     "outgoing": [
       {
@@ -92641,6 +97909,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:unenv": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:unified": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:unity": {
@@ -92757,6 +98033,14 @@
         ]
       }
     ]
+  },
+  "tech:unleash-client": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:unplugin": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:unreal": {
     "outgoing": [
@@ -92935,6 +98219,10 @@
     ],
     "incoming": []
   },
+  "tech:uppy-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:upstash": {
     "outgoing": [
       {
@@ -92956,6 +98244,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:upstash-redis": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:uptrace": {
@@ -92983,6 +98275,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:uritemplate": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:urllib3": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:urql": {
@@ -93057,7 +98357,20 @@
   },
   "tech:uuid": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:nanoid",
+        "target_id": "tech:uuid",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nano ID's README highlights short IDs using a larger alphabet than UUID, reducing ID size from 36 to 21 symbols, as an alternative unique-ID generator.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:uv": {
     "outgoing": [
@@ -93195,6 +98508,10 @@
     ]
   },
   "tech:uvicorn": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:uvloop": {
     "outgoing": [],
     "incoming": []
   },
@@ -93393,6 +98710,22 @@
         ]
       }
     ]
+  },
+  "tech:valibot": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:validate-npm-package-name": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:validator": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:validators": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:valkey": {
     "outgoing": [
@@ -93693,6 +99026,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:vega": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:vega-embed": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:vega-lite": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:velox": {
@@ -94021,6 +99366,10 @@
       }
     ]
   },
+  "tech:vercel-analytics": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:vercel-sandbox": {
     "outgoing": [
       {
@@ -94046,6 +99395,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:vercel-speed-insights": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:verilator": {
@@ -94325,6 +99678,18 @@
     ],
     "incoming": []
   },
+  "tech:victory": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:victory-native": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:viem": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:vim": {
     "outgoing": [
       {
@@ -94360,6 +99725,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:virtua": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:virtualenv": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:vis-network": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:visual-basic": {
@@ -94410,6 +99787,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:visx-responsive": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:visx-scale": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:visx-shape": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:vite": {
@@ -94840,6 +100229,22 @@
         ]
       }
     ]
+  },
+  "tech:vite-node": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:vite-plugin-pwa": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:vitejs-plugin-react": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:vitejs-plugin-vue": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:vitepress": {
     "outgoing": [
@@ -96082,6 +101487,10 @@
       }
     ]
   },
+  "tech:vscode-vsce": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:vue": {
     "outgoing": [
       {
@@ -96139,6 +101548,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:alpinejs",
+        "target_id": "tech:vue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alpine.js adds declarative reactive behaviour directly in server-rendered markup as a lightweight alternative to a full component framework such as Vue for small interactive enhancements.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -96201,6 +101622,18 @@
         "conditions": "Vue provides actively maintained reactivity and components; Knockout is the legacy observables-and-bindings approach.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:lit",
+        "target_id": "tech:vue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lit documentation compares building highly interactive apps with Lit components to doing so with a framework like Vue, while minimizing lock-in to a framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -96341,6 +101774,10 @@
       }
     ]
   },
+  "tech:vue-i18n": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:vuepress": {
     "outgoing": [
       {
@@ -96473,6 +101910,10 @@
       }
     ]
   },
+  "tech:w3lib": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:wafw00f": {
     "outgoing": [
       {
@@ -96498,6 +101939,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:wagmi": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:wagmi-core": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:wails": {
@@ -96539,6 +101988,14 @@
         ]
       }
     ]
+  },
+  "tech:wait-on": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:waitress": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:waku": {
     "outgoing": [
@@ -96839,6 +102296,18 @@
     ],
     "incoming": []
   },
+  "tech:watchdog": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:watchfiles": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:watchpack": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:waterline": {
     "outgoing": [
       {
@@ -96950,6 +102419,14 @@
     ],
     "incoming": []
   },
+  "tech:wcmatch": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:wcwidth": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:weaviate": {
     "outgoing": [
       {
@@ -96986,6 +102463,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:web-vitals": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:web2py": {
@@ -97196,6 +102677,18 @@
       }
     ]
   },
+  "tech:webpack-cli": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:webpack-dev-server": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:webpack-merge": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:webrtc": {
     "outgoing": [
       {
@@ -97240,6 +102733,10 @@
         ]
       }
     ]
+  },
+  "tech:websocket-client": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:websockets": {
     "outgoing": [],
@@ -97304,6 +102801,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:werkzeug": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:wezterm": {
@@ -97444,6 +102945,14 @@
         ]
       }
     ]
+  },
+  "tech:wheel": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:which": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:whisper": {
     "outgoing": [
@@ -97662,6 +103171,10 @@
         ]
       }
     ]
+  },
+  "tech:why-is-node-running": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:whylogs": {
     "outgoing": [
@@ -98415,6 +103928,14 @@
     ],
     "incoming": []
   },
+  "tech:wrap-ansi": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:write-file-atomic": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ws": {
     "outgoing": [
       {
@@ -98448,6 +103969,10 @@
         ]
       }
     ]
+  },
+  "tech:wsproto": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:wxwidgets": {
     "outgoing": [
@@ -98536,6 +104061,10 @@
     ],
     "incoming": []
   },
+  "tech:xarray": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:xbps": {
     "outgoing": [
       {
@@ -98597,6 +104126,10 @@
         ]
       }
     ]
+  },
+  "tech:xenova-transformers": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:xgboost": {
     "outgoing": [
@@ -98679,6 +104212,26 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:xlrd": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:xlsx": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:xlsxwriter": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:xml2js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:xmltodict": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:xstate": {
@@ -98770,6 +104323,14 @@
       }
     ]
   },
+  "tech:xxhash": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:xyflow-react": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:yaak": {
     "outgoing": [
       {
@@ -98791,6 +104352,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:yaml": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:yamllint": {
@@ -98891,6 +104456,10 @@
     ],
     "incoming": []
   },
+  "tech:yfinance": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:yi-1-5": {
     "outgoing": [],
     "incoming": []
@@ -98925,6 +104494,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:yjs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:yo": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:yocto": {
@@ -98966,6 +104543,10 @@
         ]
       }
     ]
+  },
+  "tech:yoctocolors": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:yugabytedb": {
     "outgoing": [
@@ -99054,6 +104635,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:zarr": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:zed": {
@@ -99574,6 +105159,10 @@
     ],
     "incoming": []
   },
+  "tech:zilliz-milvus2-sdk-node": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:zipkin": {
     "outgoing": [
       {
@@ -99862,6 +105451,10 @@
         ]
       }
     ]
+  },
+  "tech:zstandard": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:zustand": {
     "outgoing": [

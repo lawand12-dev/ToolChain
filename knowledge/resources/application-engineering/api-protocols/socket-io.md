@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source", "javascript", "nodejs", "messaging", "api-first"]
 maintainer: {name: "Socket.IO Contributors", type: "community", url: "https://socket.io"}
-external_ids: {npm_package: "socket.io", purl: "pkg:npm/socket.io", github_repo: "socketio/socket.io"}
+external_ids: {context7_id: "/socketio/socket.io", npm_package: "socket.io", purl: "pkg:npm/socket.io", github_repo: "socketio/socket.io"}
 links:
   official_site: "https://socket.io"
   documentation: "https://socket.io/docs/v4/"

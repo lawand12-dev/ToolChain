@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Free $0/mo with 1,000 units; Prototyping $25/mo, Starter $140/mo and Scale $350/mo with per-unit overages, per official pricing page."
+  status: verified
 platforms: [cloud]
 languages: ["TypeScript", "Python"]
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted Browserless service with self-hostable components; exact plan pricing, concurrency limits, and regions were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -85,6 +85,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Free $0/mo with 1,000 units; Prototyping $25/mo, Starter $140/mo and Scale $350/mo with per-unit overages, per official pricing page. (accessed 2026-12-12)."
+  source_url: https://www.browserless.io/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Additional plan, pricing, and limit details were not pinned here.

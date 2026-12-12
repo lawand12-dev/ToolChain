@@ -12,7 +12,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "frontend", "typescript", "react", "javascript"]
 maintainer: {name: "AG Grid (Niall Crosby / AG Grid Ltd)", type: "company", url: "https://www.ag-grid.com"}
-external_ids: {github_repo: "ag-grid/ag-grid", npm_package: "ag-grid-community", purl: "pkg:npm/ag-grid-community"}
+external_ids: {context7_id: "/ag-grid/ag-grid", github_repo: "ag-grid/ag-grid", npm_package: "ag-grid-community", purl: "pkg:npm/ag-grid-community"}
 links: {official_site: "https://www.ag-grid.com", documentation: "https://www.ag-grid.com/javascript-data-grid/", repository: "https://github.com/ag-grid/ag-grid", changelog: null, pricing: "https://www.ag-grid.com/pricing/", security_advisories: null}
 license:
   spdx: "MIT"

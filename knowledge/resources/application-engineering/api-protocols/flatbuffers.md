@@ -1,0 +1,93 @@
+---
+schema_version: "2.0.0"
+id: "tech:flatbuffers"
+record_revision: 1
+kind: "library"
+name: "flatbuffers"
+aliases: []
+summary: "The FlatBuffers serialization format for Python."
+primary_category: "application-engineering"
+subcategory: "api-protocols"
+tags: ["python"]
+external_ids: {pypi_package: "flatbuffers", github_repo: "google/flatbuffers"}
+links:
+  official_site: "https://google.github.io/flatbuffers/"
+  documentation: null
+  repository: "https://github.com/google/flatbuffers"
+  changelog: null
+  pricing: null
+  security_advisories: null
+license:
+  spdx: null
+  status: unknown
+  evidence_ids: ["ev-001"]
+pricing:
+  model: unknown
+  summary: null
+  status: unknown
+platforms: []
+languages: []
+software_status:
+  state: active
+  replaced_by: null
+  note: "Listed on the PyPI registry at version 26.12.11 (accessed 2026-12-12); maintenance cadence not independently verified."
+verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "26.12.11", lts: null, tracked_majors: []}
+fit:
+  use_when:
+    - statement: "You are working on a pypi project and need: The FlatBuffers serialization format for Python."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "License terms are unverified in this record; check the registry page before adopting."
+      evidence_ids: ["ev-001"]
+  tradeoffs:
+    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
+      evidence_ids: ["ev-002"]
+relationships: []
+security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+evidence:
+  - {"id": "ev-001", "claim": "PyPI registry lists flatbuffers version 26.12.11 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/flatbuffers/json", "source_tier": "tier2_registry_advisory", "version_scope": "26.12.11", "observed_at": "2026-12-12"}
+  - {"id": "ev-002", "claim": "Demand evidence: 171,445,037 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/flatbuffers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+unknowns:
+  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+  - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
+---
+
+# flatbuffers
+
+## Overview
+The FlatBuffers serialization format for Python.
+
+## When to use
+- You are working on a pypi project and need: The FlatBuffers serialization format for Python.
+
+## When to avoid
+- License terms are unverified in this record; check the registry page before adopting.
+
+## Installation and setup
+```bash
+pip install flatbuffers
+```
+
+## Configuration and usage
+See the upstream documentation at https://google.github.io/flatbuffers/; this record intentionally does not reproduce upstream API documentation.
+
+## Limitations and trade-offs
+- High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+- Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
+- License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption.
+
+## Security and trust
+- Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.
+- Verify license terms on the registry page before adoption in production.
+
+## Version notes
+- Latest stable recorded at creation: 26.12.11 (registry accessed 2026-12-12).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | PyPI registry lists flatbuffers version 26.12.11 (accessed 2026-12-12); license terms were not captured as SPDX in this record. | pypi.org/pypi/flatbuffers/json | 2026-12-12 |
+| `ev-002` | Demand evidence: 171,445,037 PyPI downloads last month (pypistats.org, fetched 2026-12-12). | pypistats.org/packages/flatbuffers | 2026-12-12 |
+
+**Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited. License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption.

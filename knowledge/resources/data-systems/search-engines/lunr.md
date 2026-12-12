@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.3.9"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Lunr.js GitHub repository publishes the client-side search library under the MIT License.", source_url: "https://github.com/lunrjs/lunr.js", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Lunr.js documentation describes building indexes and querying fields from JavaScript.", source_url: "https://lunrjs.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.3.9 confirmed via npm registry lunr package page: version 2.3.9 shown as current (public, 64 versions). (accessed 2026-12-12).", "source_url": "https://www.npmjs.com/package/lunr", "source_tier": "tier1_official_primary", "version_scope": "2.3.9", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Lunr.js release line and maintenance cadence were not verified in this record."

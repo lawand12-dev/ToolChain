@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/in-toto/in-toto"
   changelog: "https://github.com/in-toto/in-toto/releases"
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -60,6 +60,7 @@ evidence:
   - {id: "ev-001", claim: "The official in-toto/in-toto repository publishes the in-toto attestation framework implementation.", source_url: "https://github.com/in-toto/in-toto", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official in-toto website presents in-toto as a framework for securing software supply chains with attestations.", source_url: "https://in-toto.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms in-toto/in-toto latest stable version 3.1.0 (accessed 2026-12-12).","source_url":"https://github.com/in-toto/in-toto/releases/tag/v3.1.0","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/in-toto/in-toto/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for specification and implementation was not pinned for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable specification/framework version was not pinned for this record; declare the in-toto version your producers/verifiers implement."

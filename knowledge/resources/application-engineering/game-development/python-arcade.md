@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source", "python", "desktop", "cross-platform"]
 maintainer: {name: "Arcade contributors", type: "community", url: "https://api.arcade.academy"}
-external_ids: {pypi_package: "arcade", purl: "pkg:pypi/arcade", github_repo: "pythonarcade/arcade"}
+external_ids: {context7_id: "/pythonarcade/arcade", pypi_package: "arcade", purl: "pkg:pypi/arcade", github_repo: "pythonarcade/arcade"}
 links: {official_site: "https://api.arcade.academy", documentation: null, repository: "https://github.com/pythonarcade/arcade", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

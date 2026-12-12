@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://github.com/doctest/doctest"
 external_ids:
+  context7_id: "/doctest/doctest"
   github_repo: "doctest/doctest"
 links:
   official_site: null

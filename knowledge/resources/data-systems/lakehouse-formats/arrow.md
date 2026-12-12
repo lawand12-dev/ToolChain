@@ -14,6 +14,7 @@ maintainer:
   type: foundation
   url: "https://arrow.apache.org"
 external_ids:
+  context7_id: "/apache/arrow"
   github_repo: apache/arrow
 links:
   official_site: "https://arrow.apache.org/"
@@ -36,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver

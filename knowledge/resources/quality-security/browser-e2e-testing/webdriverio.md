@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://webdriver.io"
 external_ids:
+  context7_id: "/webdriverio/webdriverio"
   github_repo: "webdriverio/webdriverio"
 links:
   official_site: "https://webdriver.io"

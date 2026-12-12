@@ -35,9 +35,9 @@ software_status:
   note: "Verification-aware language with LSP-based tooling, IDE plugins, and compilers to several mainstream targets."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "4.11.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - {statement: "You need code whose correctness against explicit pre/postconditions and loop invariants is machine-checked before compilation, not only tested.", evidence_ids: ["ev-002"]}
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dafny-lang/dafny repository states Dafny is a verification-ready language licensed under MIT and compiles to C#, Go, Python, Java, or JavaScript.", source_url: "https://github.com/dafny-lang/dafny", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Dafny site describes a verification-aware language with native specifications, a static verifier, compilers, IDE plugins, and an LSP language server.", source_url: "https://dafny.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.11.0 confirmed via Official Dafny GitHub releases: 'Dafny 4.11.0 Latest' (v4.11.0). (accessed 2026-12-12).", "source_url": "https://github.com/dafny-lang/dafny/releases", "source_tier": "tier1_official_primary", "version_scope": "4.11.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Dafny release minor was not pinned in this record; check the official releases before pinning a toolchain version."
   - "Which compile targets are fully supported varies by release; confirm the target list for your pinned Dafny version."

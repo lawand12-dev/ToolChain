@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://github.com/vibrantlabsai/ragas"
 external_ids:
+  context7_id: "/vibrantlabsai/ragas"
   github_repo: "vibrantlabsai/ragas"
   pypi_package: "ragas"
   purl: "pkg:pypi/ragas"

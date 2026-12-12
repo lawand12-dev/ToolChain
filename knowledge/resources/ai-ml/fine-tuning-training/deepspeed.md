@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.deepspeed.ai"
 external_ids:
+  context7_id: "/deepspeedai/DeepSpeed"
   github_repo: "deepspeedai/DeepSpeed"
   pypi_package: "deepspeed"
   purl: "pkg:pypi/deepspeed"

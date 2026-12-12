@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Successor to Yum; libdnf5 backs DNF5 on Fedora/RHEL-family systems."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "5.4.9.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You provision Fedora/RHEL-family hosts and images, installing RPMs and package groups from signed repositories."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The rpm-software-management/dnf repository LICENSE states DNF is distributed under the GNU General Public License version 2.", "source_url": "https://github.com/rpm-software-management/dnf/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official DNF5 documentation describes DNF as the RPM-package-based package manager for Fedora-family distributions.", "source_url": "https://dnf5.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 5.4.9.0 confirmed via Official DNF5 GitHub releases: '5.4.9.0 Latest' (released 03 Dec). (accessed 2026-12-12).", "source_url": "https://github.com/rpm-software-management/dnf5/releases", "source_tier": "tier1_official_primary", "version_scope": "5.4.9.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable DNF/libdnf minor was not recorded; check dnf5.readthedocs.io releases before scripting output formats."
 spec:

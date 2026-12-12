@@ -19,8 +19,8 @@ links:
   documentation: "https://docs.timescale.com/"
   repository: "https://github.com/timescale/timescaledb"
 license:
-  spdx: null
-  status: unknown
+  spdx: "Apache-2.0"
+  status: verified
   evidence_ids: ["ev-001"]
 pricing:
   model: freemium
@@ -66,6 +66,7 @@ evidence:
   - {id: ev-001, claim: "TimescaleDB GitHub repository is a primary source for the PostgreSQL time-series extension.", source_url: "https://github.com/timescale/timescaledb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Timescale documentation describes hypertables, compression, continuous aggregates, and retention policies.", source_url: "https://docs.timescale.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms timescale/timescaledb latest stable version 2.32.3 (accessed 2026-12-12).","source_url":"https://github.com/timescale/timescaledb/releases/tag/2.32.3","source_tier":"tier2_registry_advisory","version_scope":"2.32.3","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/timescale/timescaledb/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact TimescaleDB licensing boundaries between community and enterprise features were not verified in this record."

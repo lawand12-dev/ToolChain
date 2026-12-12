@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "LGPL-3.0-only", "status": "verified", "evidence_ids": ["ev-001"]}
 pricing: {"model": "unknown", "summary": "Dual licence terms were not pinned to a single SPDX identifier in this record; check the repository licence files for your release.", "status": "unknown", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Verilog", "SystemVerilog", "C++"]
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The verilator/verilator repository is the home of Verilator, converting Verilog and SystemVerilog designs into C++ or SystemC models.", "source_url": "https://github.com/verilator/verilator", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Verilator documentation describes verilating designs into C++ models for fast cycle-based simulation and linting.", "source_url": "https://verilator.org/guide/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies LGPL-3.0-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/verilator/verilator/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: Verilator dual licence terms were not pinned in this record; confirm them for your release."
   - "The exact latest stable Verilator release and the SystemVerilog feature subset your design needs were not recorded."

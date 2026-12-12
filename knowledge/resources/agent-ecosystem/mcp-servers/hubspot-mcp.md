@@ -31,9 +31,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Remote MCP requires a HubSpot account; Marketing Hub pricing shows Free tools, Starter $7/mo, Professional $800/mo and Enterprise $3,600/mo in official table."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -43,7 +43,7 @@ software_status:
   note: Official HubSpot remote MCP server in public beta per HubSpot changelog; tool availability varies by subscription and permissions.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -99,6 +99,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Remote MCP requires a HubSpot account; Marketing Hub pricing shows Free tools, Starter $7/mo, Professional $800/mo and Enterprise $3,600/mo in official table. (accessed 2026-12-12)."
+  source_url: https://www.hubspot.com/pricing/marketing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact remote endpoint URL per connector and transport details were not pinned here.
 - Per-subscription tool availability, scopes, and any MCP pricing were not pinned here.

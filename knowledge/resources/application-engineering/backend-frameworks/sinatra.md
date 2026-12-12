@@ -29,11 +29,11 @@ software_status:
   note: "Modern Sinatra runs on Rack; a Rack server such as Puma/Rackup is configured alongside it."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.2.2"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sinatra is distributed under the MIT License in the sinatra/sinatra repository on GitHub.", source_url: "https://github.com/sinatra/sinatra", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sinatra documentation covers routes, filters, helpers, templates, settings, and running Sinatra applications on Rack.", source_url: "https://sinatrarb.com/documentation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.2.2 confirmed via RubyGems sinatra gem page versions list: 4.2.2 first (November 17, 2026), above 4.2.1. (accessed 2026-12-12).", "source_url": "https://rubygems.org/gems/sinatra", "source_tier": "tier1_official_primary", "version_scope": "4.2.2", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Sinatra version was not verified in this revision; check the official Sinatra releases."
   - "Exact recommended Rack server pairing for the adopted Sinatra release was not pinned in this revision."

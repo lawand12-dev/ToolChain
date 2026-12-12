@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Free tier to learn and experiment; paid workspace/VM credit pricing shown on official CodeSandbox pricing page (VM units priced per hour in highlights)."
+  status: verified
 platforms: [cloud, browser]
 languages: [JavaScript, TypeScript]
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted CodeSandbox cloud IDE platform; exact pricing, resource limits, and regions were not pinned here. Distinct from the CodeSandbox SDK record."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -92,6 +92,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Free tier to learn and experiment; paid workspace/VM credit pricing shown on official CodeSandbox pricing page (VM units priced per hour in highlights). (accessed 2026-12-12)."
+  source_url: https://codesandbox.io/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Additional plan, pricing, resource limit, and region details were not pinned here.

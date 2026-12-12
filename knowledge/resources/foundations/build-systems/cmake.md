@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Generates native build files (Make, Ninja, Visual Studio, Xcode) from CMakeLists.txt."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "4.5.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build native C/C++ (or Fortran) projects across OSes and generators and need reproducible configure/build/test/package workflows."
@@ -41,6 +41,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "CMake's source Copyright file states CMake is distributed under the BSD 3-clause license.", "source_url": "https://gitlab.kitware.com/cmake/cmake/-/blob/master/Copyright", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official CMake help describes CMake as a cross-platform build-system generator driven by CMakeLists.txt language files.", "source_url": "https://cmake.org/cmake/help/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.5.1 confirmed via Official CMake download page: 'Latest Release (4.5.1)' with cmake-4.5.1 source/binary files. (accessed 2026-12-12).", "source_url": "https://cmake.org/download/", "source_tier": "tier1_official_primary", "version_scope": "4.5.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable CMake minor release was not recorded; check cmake.org/download before pinning a minimum version."
 spec:

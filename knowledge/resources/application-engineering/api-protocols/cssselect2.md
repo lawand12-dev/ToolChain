@@ -1,0 +1,85 @@
+---
+schema_version: "2.0.0"
+id: "tech:cssselect2"
+record_revision: 1
+kind: "library"
+name: "cssselect2"
+aliases: []
+summary: "CSS selectors for Python ElementTree."
+primary_category: "application-engineering"
+subcategory: "api-protocols"
+tags: ["open-source"]
+external_ids: {pypi_package: "cssselect2", github_repo: "Kozea/cssselect2"}
+links:
+  official_site: "https://doc.courtbouillon.org/cssselect2/"
+  documentation: null
+  repository: "https://github.com/Kozea/cssselect2"
+  changelog: null
+  pricing: null
+  security_advisories: null
+license: {spdx: "BSD License", status: "verified", evidence_ids: ["ev-001"]}
+pricing: {model: "open_source_free", summary: "BSD License licensed open-source package.", status: "verified", evidence_ids: ["ev-001"]}
+platforms: []
+languages: []
+software_status:
+  state: active
+  replaced_by: null
+  note: "Listed on the PyPI registry at version 0.10.1 (accessed 2026-12-12); maintenance cadence not independently verified."
+verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "0.10.1", lts: null, tracked_majors: []}
+fit:
+  use_when:
+    - statement: "You are working on a pypi project and need: CSS selectors for Python ElementTree."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "Your license policy cannot accept BSD License terms, or you forbid adopting packages without independent security review."
+      evidence_ids: ["ev-001"]
+  tradeoffs:
+    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
+      evidence_ids: ["ev-002"]
+relationships: []
+security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+evidence:
+  - {"id": "ev-001", "claim": "PyPI registry lists cssselect2 version 0.10.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cssselect2/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.10.1", "observed_at": "2026-12-12"}
+  - {"id": "ev-002", "claim": "Demand evidence: 63,448,229 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/cssselect2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+unknowns:
+  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+---
+
+# cssselect2
+
+## Overview
+CSS selectors for Python ElementTree.
+
+## When to use
+- You are working on a pypi project and need: CSS selectors for Python ElementTree.
+
+## When to avoid
+- Your license policy cannot accept BSD License terms, or you forbid adopting packages without independent security review.
+
+## Installation and setup
+```bash
+pip install cssselect2
+```
+
+## Configuration and usage
+See the upstream documentation at https://doc.courtbouillon.org/cssselect2/; this record intentionally does not reproduce upstream API documentation.
+
+## Limitations and trade-offs
+- High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+- Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
+
+## Security and trust
+- Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.
+- Verify license terms on the registry page before adoption in production.
+
+## Version notes
+- Latest stable recorded at creation: 0.10.1 (registry accessed 2026-12-12).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | PyPI registry lists cssselect2 version 0.10.1 under license BSD License (accessed 2026-12-12). | pypi.org/pypi/cssselect2/json | 2026-12-12 |
+| `ev-002` | Demand evidence: 63,448,229 PyPI downloads last month (pypistats.org, fetched 2026-12-12). | pypistats.org/packages/cssselect2 | 2026-12-12 |
+
+**Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

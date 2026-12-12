@@ -21,7 +21,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "paid"
   summary: "Proprietary JetBrains product sold by subscription with trial terms; exact current plan pricing was not verified for this record."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -31,7 +31,7 @@ software_status:
   note: "JetBrains database IDE; also integrated into IntelliJ IDEA Ultimate as database tooling."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "JetBrains' official DataGrip pages describe a proprietary subscription database IDE; no single SPDX licence covers the product.", source_url: "https://www.jetbrains.com/datagrip/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official JetBrains DataGrip documentation covers data sources, SQL editing, data editors, and database tools.", source_url: "https://www.jetbrains.com/help/datagrip/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Paid JetBrains subscription billed annually with multi-year options; buy page lists DataGrip Non-Commercial at $10.00/month, per official JetBrains buy page. (accessed 2026-12-12).", "source_url": "https://www.jetbrains.com/datagrip/buy/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check jetbrains.com/datagrip before citing one."
   - "Current subscription pricing and free/trial boundaries were not verified as a pinned record on 2026-12-11."

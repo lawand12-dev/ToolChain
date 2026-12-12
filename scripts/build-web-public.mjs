@@ -113,17 +113,16 @@ if (existsSync("assets/brand")) {
   }
 }
 
+// Big downloadable artifacts (catalog.sqlite, catalog.json copies) are NOT
+// deployed to Vercel: metered egress burned the free bandwidth budget.
+// They ship via the rolling GitHub Release `catalog-latest` instead
+// (scripts/publish-catalog-release.mjs). Only the tiny redirects.json
+// stays here because the web UI fetches it at runtime.
 const downloadsLatest = join(PUBLIC, "downloads/latest");
 rmSync(downloadsLatest, { recursive: true, force: true });
 mkdirSync(downloadsLatest, { recursive: true });
 const copied = [];
-for (const [src, dst] of [
-  ["generated/catalog.json", "catalog.json"],
-  ["generated/catalog.sqlite", "catalog.sqlite"],
-  ["generated/indexes/catalog-index.json", "catalog-index.json"],
-  ["generated/indexes/categories.json", "categories.json"],
-  ["knowledge/redirects.json", "redirects.json"],
-]) {
+for (const [src, dst] of [["knowledge/redirects.json", "redirects.json"]]) {
   if (existsSync(src)) {
     cpSync(src, join(downloadsLatest, dst));
     copied.push(dst);

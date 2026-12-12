@@ -24,7 +24,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Open-source software with mixed component licences; exact terms were not pinned as one SPDX record here."
   status: "unknown"
 platforms: ["linux", "macos", "windows", "ios", "android", "browser"]
@@ -60,6 +60,7 @@ evidence:
   - {id: "ev-001", claim: "Logseq's official site presents Logseq as an open-source, local-first platform for creating and organising knowledge, with mixed component licences upstream.", source_url: "https://logseq.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Logseq documentation documents Logseq's official product/documentation surface.", source_url: "https://docs.logseq.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms logseq/logseq latest stable version 2.0.4 and license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/logseq/logseq/releases/tag/2.0.4","source_tier":"tier2_registry_advisory","version_scope":"2.0.4","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Open-source local-first app under AGPL-3.0 per official repository; paid sync/cloud services are separate from the app itself. (accessed 2026-12-12).", "source_url": "https://github.com/logseq/logseq", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check logseq.com or GitHub releases before citing one."
   - "Licensing is mixed across components (AGPL-3.0 core with other components); no single SPDX identifier is pinned here."

@@ -27,7 +27,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Self-hosted tool; license and any hosted pricing were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
@@ -69,6 +69,7 @@ evidence:
   - {"id": "ev-001", "claim": "The meta-llama/llama-stack repository presents Llama Stack as a framework for building generative AI applications with standardised APIs.", "source_url": "https://github.com/meta-llama/llama-stack", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Llama Stack documentation covers distributions, providers, and APIs for inference, RAG, agents, and safety.", "source_url": "https://llama-stack.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms meta-llama/llama-stack latest stable version 2.0.0 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/meta-llama/llama-stack/releases/tag/v2.0.0","source_tier":"tier2_registry_advisory","version_scope":"2.0.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: MIT-licensed open GenAI stack repository; page notes Llama Stack is now OGX (renamed, model-agnostic), per official repository. (accessed 2026-12-12).", "source_url": "https://github.com/meta-llama/llama-stack", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "License SPDX was not pinned in this record; verify the current LICENSE in meta-llama/llama-stack at adoption before claiming a licence."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

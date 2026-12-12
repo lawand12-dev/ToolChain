@@ -14,6 +14,7 @@ maintainer:
   type: company
   url: "https://www.hangfire.io"
 external_ids:
+  context7_id: "/hangfireio/hangfire"
   github_repo: hangfireio/hangfire
 links:
   official_site: "https://www.hangfire.io/"

@@ -14,6 +14,7 @@ maintainer:
   type: company
   url: "https://wolverinefx.net"
 external_ids:
+  context7_id: "/JasperFx/wolverine"
   github_repo: JasperFx/wolverine
 links:
   official_site: "https://wolverinefx.net/"

@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "12.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Drupal is distributed under the GNU General Public License v2 or later in the drupal/drupal repository on GitHub.", source_url: "https://github.com/drupal/drupal/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Drupal documentation covers installing Drupal, content types, modules, configuration management, and the APIs.", source_url: "https://www.drupal.org/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 12.0.0 confirmed via Official drupal.org Drupal core project page: 'Drupal core 12.0.0 Released Dec 11 2026' (above 11.5.0). (accessed 2026-12-12).", "source_url": "https://www.drupal.org/project/drupal", "source_tier": "tier1_official_primary", "version_scope": "12.0.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Drupal releases."
   - "Contrib module maintenance status per module was not verified in this revision."

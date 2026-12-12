@@ -34,11 +34,11 @@ software_status:
   note: "Mature OSGi-based platform behind Java, C/C++, and modelling toolkits; distributions differ in bundled plug-ins."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026-12"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Eclipse Platform repository publishes Eclipse software under the Eclipse Public License 2.0 terms.", source_url: "https://github.com/eclipse-platform/eclipse.platform", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Eclipse IDE documentation covers the workbench, Java development tooling, debugging, and workspace configuration.", source_url: "https://help.eclipse.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2026-12 confirmed via Official Eclipse downloads page: 'Eclipse IDE 2026-12 R Packages' / 'Try the Eclipse Installer 2026-12 R'. See caveats (release-train naming). (accessed 2026-12-12).", "source_url": "https://www.eclipse.org/downloads/packages/", "source_tier": "tier1_official_primary", "version_scope": "2026-12", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check eclipse.org/ide before citing one."
   - "Individual Eclipse plug-ins may carry licences other than EPL-2.0; check each plug-in before redistributing a custom distribution."
