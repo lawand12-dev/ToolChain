@@ -37,11 +37,14 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:requests", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Urllib3's documentation states it is a dependency of popular Python packages like Requests.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:pip", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Urllib3's documentation states it is a dependency of popular Python packages like Pip.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists urllib3 version 2.8.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/urllib3/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.8.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,599,022,152 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/urllib3", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "works_with tie to tech:requests documented: Urllib3's documentation states it is a dependency of popular Python packages like Requests.", "source_url": "https://urllib3.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

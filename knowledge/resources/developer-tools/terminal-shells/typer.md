@@ -37,12 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:click", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Typer's official documentation states that since version 0.26.0 Typer has vendored Click instead of installing it as a third-party package.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Typer builds great CLIs based on Python type hints.", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists typer version 0.29.3 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/typer/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.29.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 323,268,745 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/typer", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/typer/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "requires tie to tech:click documented: Typer's official documentation states that since version 0.26.0 Typer has vendored Click instead of installing it as a third-party package.", "source_url": "https://typer.tiangolo.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

@@ -7621,8 +7621,33 @@
     "incoming": []
   },
   "tech:acorn": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:espree",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Acorn is a tiny fast JavaScript parser written completely in JavaScript, while espree is an Esprima-compatible JavaScript parser built on Acorn.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:espree",
+        "target_id": "tech:acorn",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Espree's documentation states espree is now built on top of Acorn.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:acorn-walk": {
     "outgoing": [],
@@ -9307,7 +9332,30 @@
     "incoming": []
   },
   "tech:ansi-styles": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ansi-styles provides ANSI escape codes for styling terminal strings in a package whose repository requires Node.js 22.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:picocolors",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ansi-styles provides ANSI escape codes for styling terminal strings, while picocolors formats terminal output with ANSI colors.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:ansible": {
@@ -11401,7 +11449,19 @@
     "incoming": []
   },
   "tech:attrs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Attrs describes itself as a Python-only package hosted on PyPI for classes without boilerplate.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:atuin": {
@@ -12859,7 +12919,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:node-fetch",
+        "target_id": "tech:axios",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Node-fetch brings the Fetch API to Node.js, while Axios is a promise-based HTTP client for browsers and Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:axolotl": {
     "outgoing": [
@@ -15241,7 +15314,30 @@
     "incoming": []
   },
   "tech:body-parser": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Body-parser is Node.js body parsing middleware that parses incoming request bodies before handlers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Body-parser is listed on expressjs.com as Express middleware parsing incoming request bodies in a middleware before handlers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:boltcms": {
@@ -18152,7 +18248,19 @@
     "incoming": []
   },
   "tech:chai": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Chai is a BDD and TDD assertion library for Node and the browser that can be paired with any JavaScript testing framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:chakra-ui": {
@@ -18260,7 +18368,20 @@
   },
   "tech:chalk": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:picocolors",
+        "target_id": "tech:chalk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Picocolors is a tiny fast library for terminal output formatting with ANSI colors, while Chalk is a terminal string styling library widely used for CLI output coloring.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:changesets": {
     "outgoing": [
@@ -19779,7 +19900,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:typer",
+        "target_id": "tech:click",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Typer's official documentation states that since version 0.26.0 Typer has vendored Click instead of installing it as a third-party package.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:click-plugins": {
     "outgoing": [],
@@ -20162,7 +20296,30 @@
     ]
   },
   "tech:cliui": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cliui creates complex multi-column command-line interfaces, with usage shown as node ./bin/foo.js and require('cliui').",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:yargs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cliui is the yargs-org package for creating complex multi-column command-line interfaces, the layout layer used alongside yargs argument parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:clojure": {
@@ -20700,6 +20857,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:tailwind-merge",
+        "target_id": "tech:clsx",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tailwind-merge efficiently merges Tailwind CSS classes without conflicts, while clsx constructs className strings conditionally.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -21853,7 +22022,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:yargs",
+        "target_id": "tech:commander",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yargs helps build interactive command-line tools by parsing arguments, while Commander.js is a complete command-line interface solution for Node.js CLIs with subcommands and option parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:commitizen": {
     "outgoing": [],
@@ -22740,7 +22922,19 @@
     "incoming": []
   },
   "tech:cookie": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cookie provides HTTP server cookie parsing and serialization for Node.js HTTP servers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:cookie-parser": {
@@ -23695,7 +23889,19 @@
     "incoming": []
   },
   "tech:cross-spawn": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cross-spawn is a cross-platform solution to Node's spawn and spawnSync for running commands.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:crossplane": {
@@ -31477,7 +31683,19 @@
     "incoming": []
   },
   "tech:entities": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:htmlparser2",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The entities README states that htmlparser2 uses entities to process HTML entities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:env-paths": {
@@ -31753,7 +31971,30 @@
     "incoming": []
   },
   "tech:es-module-lexer": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Es-module-lexer's default parse also lexes the type-only import and export syntax that Node.js type stripping erases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Es-module-lexer handles JavaScript and TypeScript type-only import and export syntax in a single lexer pass.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:esbuild": {
@@ -31844,11 +32085,35 @@
     ]
   },
   "tech:escape-html": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Escape-html escapes strings for interpolation in HTML content, with its example shown as require('escape-html') in Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:escape-string-regexp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Escape-string-regexp escapes RegExp special characters in a package whose repository requires Node.js 12 and later ESM releases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:escodegen": {
@@ -31913,6 +32178,30 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:espree",
+        "target_id": "tech:eslint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Espree's FAQ explains ESLint relies on Esprima-compatible tokens and comment attachment that espree provides.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:ignore",
+        "target_id": "tech:eslint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The node-ignore README states ignore is used by eslint as the manager and filter for .gitignore rules.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -32059,8 +32348,44 @@
     "incoming": []
   },
   "tech:espree": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:acorn",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Espree's documentation states espree is now built on top of Acorn.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:eslint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Espree's FAQ explains ESLint relies on Esprima-compatible tokens and comment attachment that espree provides.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:acorn",
+        "target_id": "tech:espree",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Acorn is a tiny fast JavaScript parser written completely in JavaScript, while espree is an Esprima-compatible JavaScript parser built on Acorn.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:esprima": {
     "outgoing": [],
@@ -32177,7 +32502,19 @@
     "incoming": []
   },
   "tech:eventemitter3": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "EventEmitter3 is a high-performance EventEmitter available for Node.js and browsers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:evergreen": {
@@ -32565,6 +32902,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:body-parser",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Body-parser is listed on expressjs.com as Express middleware parsing incoming request bodies in a middleware before handlers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:elysia",
         "target_id": "tech:express",
         "relation": "alternative_to",
@@ -32663,6 +33012,18 @@
         ]
       },
       {
+        "source_id": "tech:path-to-regexp",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Path-to-regexp turns Express-style path strings such as /user/:name into regular expressions for Express-style routing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:restify",
         "target_id": "tech:express",
         "relation": "alternative_to",
@@ -32680,6 +33041,18 @@
         "conditions": "Sails.js runs on Express HTTP handling under its framework layer.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:serve-static",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Serve-static is the Express project's middleware that creates a new middleware function to serve files from a root directory.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -33037,7 +33410,19 @@
     "incoming": []
   },
   "tech:fast-deep-equal": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fast-deep-equal states it works in node.js (8+) and browsers for deep equality checks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:fast-glob": {
@@ -33076,6 +33461,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:picomatch",
+        "target_id": "tech:fast-glob",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Picomatch's repository lists fast-glob among projects using it, and fast-glob returns matched file paths as promises or streams.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -33732,7 +34129,30 @@
     "incoming": []
   },
   "tech:fastq": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:p-queue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fastq is a fast in-memory work queue with a promise API, while p-queue is a promise queue with concurrency control.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fastq's usage examples use require('fastq').promise(worker, concurrency) in Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:faust": {
@@ -34547,7 +34967,19 @@
     "incoming": []
   },
   "tech:flatted": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flatted is a fast minimal circular JSON parser whose package.json ships a CommonJS main entry for Node.js alongside browser builds.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:flexsearch": {
@@ -40167,7 +40599,19 @@
     ]
   },
   "tech:graceful-fs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Graceful-fs functions as a drop-in replacement for Node's fs module with incremental backoff on EMFILE errors.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:gradio": {
@@ -41701,7 +42145,19 @@
     "incoming": []
   },
   "tech:h11": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "H11 is a little HTTP/1.1 library written from scratch in pure Python supporting Python 3.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:h2": {
@@ -43928,7 +44384,32 @@
   },
   "tech:htmlparser2": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:entities",
+        "target_id": "tech:htmlparser2",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The entities README states that htmlparser2 uses entities to process HTML entities.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:parse5",
+        "target_id": "tech:htmlparser2",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Parse5 is a spec-compliant HTML parser for Node.js, while htmlparser2 is a fast forgiving HTML and XML parser.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:htop": {
     "outgoing": [
@@ -43953,7 +44434,30 @@
     "incoming": []
   },
   "tech:httpcore": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Httpcore is a minimal low-level HTTP client for Python supporting HTTP/1.1 and HTTP/2.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:httpx",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Encode reports HTTPX integrates against the httpcore package as its low-level HTTP transport.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:httpie": {
@@ -44025,7 +44529,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:httpcore",
+        "target_id": "tech:httpx",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Encode reports HTTPX integrates against the httpcore package as its low-level HTTP transport.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:httpx-sse": {
     "outgoing": [],
@@ -44703,7 +45220,30 @@
     "incoming": []
   },
   "tech:ignore": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:eslint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The node-ignore README states ignore is used by eslint as the manager and filter for .gitignore rules.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:prettier",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The node-ignore README states ignore is the .gitignore rules manager used by prettier among others.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:imagemagick": {
@@ -45004,7 +45544,19 @@
     "incoming": []
   },
   "tech:ini": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ini's usage example imports node:fs/promises to read an INI file and parse it in Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:inngest": {
@@ -46694,7 +47246,30 @@
     ]
   },
   "tech:jose": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jose provides JWA, JWS, JWE, JWT, JWK and JWKS support for Node.js, browsers, Cloudflare Workers, Deno and Bun.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:jsonwebtoken",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jose supports JSON Web Tokens with signing and verification functionality, while jsonwebtoken provides JWT signing and verification for Node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:joserfc": {
@@ -46821,8 +47396,33 @@
     "incoming": []
   },
   "tech:js-yaml": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:yaml",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Js-yaml is a JavaScript YAML parser and dumper, while yaml is a JavaScript parser and stringifier for YAML.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:yaml",
+        "target_id": "tech:js-yaml",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yaml is a JavaScript parser and serialiser for YAML, while js-yaml is a YAML 1.2 parser and serializer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:jsbarcode": {
     "outgoing": [],
@@ -46853,7 +47453,19 @@
     "incoming": []
   },
   "tech:json-schema-traverse": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Json-schema-traverse traverses JSON Schema objects, with usage shown as require('json-schema-traverse') in Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:json-stringify-safe": {
@@ -46959,7 +47571,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:jose",
+        "target_id": "tech:jsonwebtoken",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jose supports JSON Web Tokens with signing and verification functionality, while jsonwebtoken provides JWT signing and verification for Node.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:jspdf": {
     "outgoing": [],
@@ -48257,7 +48882,30 @@
     "incoming": []
   },
   "tech:keyv": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Keyv provides a consistent key-value storage interface and its installation lines include the @keyv/redis adapter.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:memcached",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Keyv lists a memcache backend among its storage adapters for a consistent key-value interface.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:kibana": {
@@ -51962,6 +52610,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:openfeature",
+        "target_id": "tech:launchdarkly",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenFeature provides a vendor-agnostic feature-flag evaluation API so application code can swap providers by configuration, while LaunchDarkly is a hosted feature-management platform with its own SDKs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ]
   },
@@ -54321,7 +54981,19 @@
     ]
   },
   "tech:lru-cache": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lru-cache usage shows require('lru-cache') for Node.js alongside a minified build for web browsers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:ltrace": {
@@ -54848,7 +55520,19 @@
     "incoming": []
   },
   "tech:magic-string": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Magic-string works in both node.js and browser environments, with Node installation via npm.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:magit": {
@@ -56221,6 +56905,18 @@
         ]
       },
       {
+        "source_id": "tech:keyv",
+        "target_id": "tech:memcached",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Keyv lists a memcache backend among its storage adapters for a consistent key-value interface.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:tarantool",
         "target_id": "tech:memcached",
         "relation": "alternative_to",
@@ -56598,8 +57294,44 @@
     "incoming": []
   },
   "tech:micromatch": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:minimatch",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Micromatch describes itself as a faster drop-in replacement to minimatch for wildcard and glob matching.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:webpack",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Micromatch's repository description lists webpack among projects using micromatch for glob matching.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:picomatch",
+        "target_id": "tech:micromatch",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Picomatch is a blazing-fast glob matcher for patterns and strings, while micromatch is a glob-matching library for JavaScript and Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:micronaut": {
     "outgoing": [
@@ -56911,7 +57643,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:micromatch",
+        "target_id": "tech:minimatch",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Micromatch describes itself as a faster drop-in replacement to minimatch for wildcard and glob matching.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:minimax": {
     "outgoing": [
@@ -56931,7 +57676,19 @@
     "incoming": []
   },
   "tech:minimist": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:yargs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Minimist parses argument options in argv objects, while yargs builds interactive command-line tools by parsing arguments and generating a user interface.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:minisearch": {
@@ -59571,7 +60328,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:uuid",
+        "target_id": "tech:nanoid",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "UUID generates RFC-compliant identifiers across RFC9562 versions, while nanoid generates tiny secure URL-friendly unique string identifiers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:nanostores": {
     "outgoing": [
@@ -61876,7 +62646,30 @@
     "incoming": []
   },
   "tech:node-fetch": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Node-fetch is a light-weight module that brings the Fetch API to Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:axios",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Node-fetch brings the Fetch API to Node.js, while Axios is a promise-based HTTP client for browsers and Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:node-forge": {
@@ -62062,6 +62855,18 @@
         ]
       },
       {
+        "source_id": "tech:ansi-styles",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ansi-styles provides ANSI escape codes for styling terminal strings in a package whose repository requires Node.js 22.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:apollo-server",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -62128,6 +62933,18 @@
         ]
       },
       {
+        "source_id": "tech:body-parser",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Body-parser is Node.js body parsing middleware that parses incoming request bodies before handlers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:braintree",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -62150,6 +62967,18 @@
         ]
       },
       {
+        "source_id": "tech:chai",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Chai is a BDD and TDD assertion library for Node and the browser that can be paired with any JavaScript testing framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:class-validator",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -62162,12 +62991,48 @@
         ]
       },
       {
+        "source_id": "tech:cliui",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cliui creates complex multi-column command-line interfaces, with usage shown as node ./bin/foo.js and require('cliui').",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:commander",
         "target_id": "tech:nodejs",
         "relation": "works_with",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Commander.js is presented as node.js command-line interfaces made easy, with subcommands run via node shebangs and options.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:cookie",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cookie provides HTTP server cookie parsing and serialization for Node.js HTTP servers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:cross-spawn",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cross-spawn is a cross-platform solution to Node's spawn and spawnSync for running commands.",
         "status": "verified",
         "evidence_ids": [
           "ev-003"
@@ -62246,6 +63111,18 @@
         ]
       },
       {
+        "source_id": "tech:es-module-lexer",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Es-module-lexer's default parse also lexes the type-only import and export syntax that Node.js type stripping erases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:esbuild",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -62255,6 +63132,42 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:escape-html",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Escape-html escapes strings for interpolation in HTML content, with its example shown as require('escape-html') in Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:escape-string-regexp",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Escape-string-regexp escapes RegExp special characters in a package whose repository requires Node.js 12 and later ESM releases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:eventemitter3",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "EventEmitter3 is a high-performance EventEmitter available for Node.js and browsers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -62280,12 +63193,48 @@
         ]
       },
       {
+        "source_id": "tech:fast-deep-equal",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fast-deep-equal states it works in node.js (8+) and browsers for deep equality checks.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:fastify",
         "target_id": "tech:nodejs",
         "relation": "requires",
         "source_version_range": ">=20",
         "target_version_range": null,
         "conditions": "Fastify runs on Node.js LTS runtimes as an npm library.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:fastq",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fastq's usage examples use require('fastq').promise(worker, concurrency) in Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:flatted",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flatted is a fast minimal circular JSON parser whose package.json ships a CommonJS main entry for Node.js alongside browser builds.",
         "status": "verified",
         "evidence_ids": [
           "ev-003"
@@ -62323,6 +63272,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:graceful-fs",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Graceful-fs functions as a drop-in replacement for Node's fs module with incremental backoff on EMFILE errors.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -62372,6 +63333,18 @@
         ]
       },
       {
+        "source_id": "tech:ini",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ini's usage example imports node:fs/promises to read an INI file and parse it in Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:jest",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -62394,12 +63367,36 @@
         ]
       },
       {
+        "source_id": "tech:jose",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jose provides JWA, JWS, JWE, JWT, JWK and JWKS support for Node.js, browsers, Cloudflare Workers, Deno and Bun.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:jsdom",
         "target_id": "tech:nodejs",
         "relation": "works_with",
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "jsdom is a pure-JavaScript implementation of the WHATWG DOM and HTML standards for use with Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:json-schema-traverse",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Json-schema-traverse traverses JSON Schema objects, with usage shown as require('json-schema-traverse') in Node.js.",
         "status": "verified",
         "evidence_ids": [
           "ev-003"
@@ -62457,6 +63454,30 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:lru-cache",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lru-cache usage shows require('lru-cache') for Node.js alongside a minified build for web browsers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:magic-string",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Magic-string works in both node.js and browser environments, with Node installation via npm.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -62548,6 +63569,18 @@
         ]
       },
       {
+        "source_id": "tech:node-fetch",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Node-fetch is a light-weight module that brings the Fetch API to Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:node-rs-bcrypt",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -62569,6 +63602,30 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:open",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The open package.json declares engines node >=20 for opening URLs, files and executables cross-platform.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:openfeature",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The OpenFeature JS SDK repository describes its server SDK for use in Node.js and similar runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -62621,6 +63678,18 @@
         ]
       },
       {
+        "source_id": "tech:parse5",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Parse5 is an HTML parsing and serialization toolset for Node.js compliant with the WHATWG HTML Living Standard.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:passportjs",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -62650,6 +63719,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:picocolors",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Picocolors formats terminal output with ANSI colors with Node.js v6+ and browser support.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -62684,6 +63765,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:qs",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Qs is a querystring parsing and stringifying library with nesting support beyond Node's flat node:querystring parser.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -62741,6 +63834,18 @@
         ]
       },
       {
+        "source_id": "tech:semver",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes semver as the semver parser for Node (the one npm uses).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:sendgrid",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -62748,6 +63853,18 @@
         "conditions": "SendGrid provides an official Node.js SDK (@sendgrid/mail) for calling the v3 REST API from server applications.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:serve-static",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Serve-static's examples include serving files with a vanilla node.js http server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -62781,6 +63898,30 @@
         ]
       },
       {
+        "source_id": "tech:string-width",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "String-width gets the visual width of a string in a package whose repository requires Node.js 22.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:strip-ansi",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Strip-ansi strips ANSI escape codes from a string in a package whose repository requires Node.js 12 and later ESM releases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:stripe-node",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -62803,6 +63944,54 @@
         ]
       },
       {
+        "source_id": "tech:supports-color",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Supports-color detects whether a terminal supports color in a package whose repository requires Node.js 22.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:tailwind-merge",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The tailwind-merge README states it works in all modern browsers and maintained Node versions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:tough-cookie",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tough-cookie provides RFC6265 cookies and a CookieJar for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:types-node",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/node provides TypeScript definitions for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:undici",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -62810,6 +63999,18 @@
         "conditions": "Undici is written for Node.js and its implementation powers Node's built-in fetch.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:uuid",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The uuid README lists NodeJS support for generating RFC-compliant UUIDs in JavaScript.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -62835,6 +64036,18 @@
         ]
       },
       {
+        "source_id": "tech:which",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Node-which finds the first instance of a specified executable in PATH, with examples resolving 'node' itself.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:winston",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -62845,6 +64058,18 @@
         ]
       },
       {
+        "source_id": "tech:wrap-ansi",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Wrap-ansi wordwraps a string with ANSI escape codes in a package whose repository requires Node.js 22.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:ws",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -62852,6 +64077,30 @@
         "conditions": "ws is a server-oriented Node.js WebSocket library.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:yaml",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yaml's Node.js example imports node:fs to read a YAML file and parse it with the yaml parser.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:yargs",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yargs describes itself as a node.js library for parsing optstrings to build interactive command-line tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -63083,6 +64332,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:semver",
+        "target_id": "tech:npm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes semver as the semver parser for Node (the one npm uses) for package versions and ranges.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ]
@@ -64912,7 +66173,19 @@
     "incoming": []
   },
   "tech:open": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The open package.json declares engines node >=20 for opening URLs, files and executables cross-platform.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:open-instruct": {
@@ -65963,7 +67236,30 @@
     "incoming": []
   },
   "tech:openfeature": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The OpenFeature JS SDK repository describes its server SDK for use in Node.js and similar runtimes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:launchdarkly",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenFeature provides a vendor-agnostic feature-flag evaluation API so application code can swap providers by configuration, while LaunchDarkly is a hosted feature-management platform with its own SDKs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:flagd",
@@ -68197,7 +69493,19 @@
     "incoming": []
   },
   "tech:p-limit": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:p-queue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "P-limit runs multiple promise-returning and async functions with limited concurrency, while p-queue is a promise queue with concurrency control.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:p-map": {
@@ -68206,7 +69514,32 @@
   },
   "tech:p-queue": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:fastq",
+        "target_id": "tech:p-queue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fastq is a fast in-memory work queue with a promise API, while p-queue is a promise queue with concurrency control.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:p-limit",
+        "target_id": "tech:p-queue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "P-limit runs multiple promise-returning and async functions with limited concurrency, while p-queue is a promise queue with concurrency control.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:p-retry": {
     "outgoing": [],
@@ -68286,7 +69619,19 @@
     "incoming": []
   },
   "tech:packaging": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Packaging provides reusable core utilities implementing Python packaging interoperability specifications such as PEP 440.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:pacman": {
@@ -68928,7 +70273,30 @@
     "incoming": []
   },
   "tech:parse5": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Parse5 is an HTML parsing and serialization toolset for Node.js compliant with the WHATWG HTML Living Standard.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:htmlparser2",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Parse5 is a spec-compliant HTML parser for Node.js, while htmlparser2 is a fast forgiving HTML and XML parser.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:parseable": {
@@ -69142,7 +70510,19 @@
     ]
   },
   "tech:path-to-regexp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Path-to-regexp turns Express-style path strings such as /user/:name into regular expressions for Express-style routing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:pathspec": {
@@ -70574,11 +71954,70 @@
     "incoming": []
   },
   "tech:picocolors": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Picocolors formats terminal output with ANSI colors with Node.js v6+ and browser support.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:chalk",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Picocolors is a tiny fast library for terminal output formatting with ANSI colors, while Chalk is a terminal string styling library widely used for CLI output coloring.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:ansi-styles",
+        "target_id": "tech:picocolors",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Ansi-styles provides ANSI escape codes for styling terminal strings, while picocolors formats terminal output with ANSI colors.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:picomatch": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:micromatch",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Picomatch is a blazing-fast glob matcher for patterns and strings, while micromatch is a glob-matching library for JavaScript and Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:fast-glob",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Picomatch's repository lists fast-glob among projects using it, and fast-glob returns matched file paths as promises or streams.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:fast-glob",
@@ -70866,6 +72305,30 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:setuptools",
+        "target_id": "tech:pip",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Setuptools facilitates packaging Python projects that can be installed with pip and uploaded to PyPI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:urllib3",
+        "target_id": "tech:pip",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Urllib3's documentation states it is a dependency of popular Python packages like Pip.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ]
@@ -73910,6 +75373,18 @@
         ]
       },
       {
+        "source_id": "tech:ignore",
+        "target_id": "tech:prettier",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The node-ignore README states ignore is the .gitignore rules manager used by prettier among others.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:markdownlint",
         "target_id": "tech:prettier",
         "relation": "alternative_to",
@@ -76598,6 +78073,18 @@
         ]
       },
       {
+        "source_id": "tech:attrs",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Attrs describes itself as a Python-only package hosted on PyPI for classes without boilerplate.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:authlib",
         "target_id": "tech:python",
         "relation": "requires",
@@ -76873,6 +78360,18 @@
         ]
       },
       {
+        "source_id": "tech:h11",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "H11 is a little HTTP/1.1 library written from scratch in pure Python supporting Python 3.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:haystack",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -76894,6 +78393,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:httpcore",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Httpcore is a minimal low-level HTTP client for Python supporting HTTP/1.1 and HTTP/2.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -77180,6 +78691,18 @@
         ]
       },
       {
+        "source_id": "tech:packaging",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Packaging provides reusable core utilities implementing Python packaging interoperability specifications such as PEP 440.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:panda3d",
         "target_id": "tech:python",
         "relation": "works_with",
@@ -77462,6 +78985,18 @@
         ]
       },
       {
+        "source_id": "tech:setuptools",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Setuptools is designed to facilitate packaging Python projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:singer",
         "target_id": "tech:python",
         "relation": "requires",
@@ -77619,6 +79154,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:typer",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Typer builds great CLIs based on Python type hints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -78597,7 +80144,19 @@
     "incoming": []
   },
   "tech:qs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Qs is a querystring parsing and stringifying library with nesting support beyond Node's flat node:querystring parser.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:qt": {
@@ -81080,6 +82639,30 @@
         ]
       },
       {
+        "source_id": "tech:types-react",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/react provides TypeScript definitions for React.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:types-react-dom",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/react-dom provides TypeScript definitions for the React DOM APIs used with React.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:valtio",
         "target_id": "tech:react",
         "relation": "works_with",
@@ -81962,6 +83545,18 @@
         ]
       },
       {
+        "source_id": "tech:keyv",
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Keyv provides a consistent key-value storage interface and its installation lines include the @keyv/redis adapter.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:laravel",
         "target_id": "tech:redis",
         "relation": "works_with",
@@ -82666,7 +84261,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:urllib3",
+        "target_id": "tech:requests",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Urllib3's documentation states it is a dependency of popular Python packages like Requests.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:requests-aws4auth": {
     "outgoing": [],
@@ -86853,7 +88461,30 @@
     ]
   },
   "tech:semver": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes semver as the semver parser for Node (the one npm uses).",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:npm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The repository describes semver as the semver parser for Node (the one npm uses) for package versions and ranges.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:sendgrid": {
@@ -87159,7 +88790,30 @@
     "incoming": []
   },
   "tech:serve-static": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Serve-static's examples include serving files with a vanilla node.js http server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Serve-static is the Express project's middleware that creates a new middleware function to serve files from a root directory.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:serverless-framework": {
@@ -87194,7 +88848,30 @@
     "incoming": []
   },
   "tech:setuptools": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pip",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Setuptools facilitates packaging Python projects that can be installed with pip and uploaded to PyPI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Setuptools is designed to facilitate packaging Python projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:setuptools-scm": {
@@ -91816,7 +93493,19 @@
     "incoming": []
   },
   "tech:string-width": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "String-width gets the visual width of a string in a package whose repository requires Node.js 22.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:stringify-object": {
@@ -91824,7 +93513,19 @@
     "incoming": []
   },
   "tech:strip-ansi": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Strip-ansi strips ANSI escape codes from a string in a package whose repository requires Node.js 12 and later ESM releases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:stripe-node": {
@@ -92443,7 +94144,19 @@
     "incoming": []
   },
   "tech:supports-color": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Supports-color detects whether a terminal supports color in a package whose repository requires Node.js 22.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:surrealdb": {
@@ -93540,7 +95253,41 @@
     ]
   },
   "tech:tailwind-merge": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:tailwindcss",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tailwind-merge merges Tailwind CSS classes without style conflicts and supports Tailwind v4.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:clsx",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tailwind-merge efficiently merges Tailwind CSS classes without conflicts, while clsx constructs className strings conditionally.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The tailwind-merge README states it works in all modern browsers and maintained Node versions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:class-variance-authority",
@@ -93755,6 +95502,18 @@
         "conditions": "Skeleton styling is based on Tailwind CSS utilities, themes, and preset classes.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tailwind-merge",
+        "target_id": "tech:tailwindcss",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tailwind-merge merges Tailwind CSS classes without style conflicts and supports Tailwind v4.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -96970,7 +98729,19 @@
     "incoming": []
   },
   "tech:tough-cookie": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tough-cookie provides RFC6265 cookies and a CookieJar for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:tox": {
@@ -98401,7 +100172,19 @@
     "incoming": []
   },
   "tech:tslib": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tslib is a runtime library for TypeScript containing all TypeScript helper functions, primarily used through TypeScript's --importHelpers flag.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:tsoa": {
@@ -98864,7 +100647,19 @@
     "incoming": []
   },
   "tech:type-fest": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:typescript",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Type-fest is a collection of essential TypeScript types that requires TypeScript >=6 with ESM and strict mode enabled.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:typedb": {
@@ -98939,7 +100734,30 @@
     "incoming": []
   },
   "tech:typer": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:click",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Typer's official documentation states that since version 0.26.0 Typer has vendored Click instead of installing it as a third-party package.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Typer builds great CLIs based on Python type hints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:click",
@@ -98960,15 +100778,84 @@
     "incoming": []
   },
   "tech:types-node": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/node provides TypeScript definitions for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/node provides TypeScript definitions consumed by TypeScript projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:types-react": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/react provides TypeScript definitions for React.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/react provides TypeScript definitions consumed by TypeScript projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:types-react-dom": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/react-dom provides TypeScript definitions for the React DOM APIs used with React.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/react-dom provides TypeScript definitions consumed by TypeScript projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:typescript": {
@@ -99270,6 +101157,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:es-module-lexer",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Es-module-lexer handles JavaScript and TypeScript type-only import and export syntax in a single lexer pass.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -99760,6 +101659,66 @@
         "conditions": "Ts.ED applications are written in TypeScript with decorator metadata.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tslib",
+        "target_id": "tech:typescript",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Tslib is a runtime library for TypeScript containing all TypeScript helper functions, primarily used through TypeScript's --importHelpers flag.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:type-fest",
+        "target_id": "tech:typescript",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Type-fest is a collection of essential TypeScript types that requires TypeScript >=6 with ESM and strict mode enabled.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:types-node",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/node provides TypeScript definitions consumed by TypeScript projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:types-react",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/react provides TypeScript definitions consumed by TypeScript projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:types-react-dom",
+        "target_id": "tech:typescript",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The DefinitelyTyped directory for @types/react-dom provides TypeScript definitions consumed by TypeScript projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -100740,7 +102699,30 @@
     "incoming": []
   },
   "tech:urllib3": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:requests",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Urllib3's documentation states it is a dependency of popular Python packages like Requests.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:pip",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Urllib3's documentation states it is a dependency of popular Python packages like Pip.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:urql": {
@@ -100814,7 +102796,30 @@
     ]
   },
   "tech:uuid": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nanoid",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "UUID generates RFC-compliant identifiers across RFC9562 versions, while nanoid generates tiny secure URL-friendly unique string identifiers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The uuid README lists NodeJS support for generating RFC-compliant UUIDs in JavaScript.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:nanoid",
@@ -105172,6 +107177,18 @@
         ]
       },
       {
+        "source_id": "tech:micromatch",
+        "target_id": "tech:webpack",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Micromatch's repository description lists webpack among projects using micromatch for glob matching.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:parcel",
         "target_id": "tech:webpack",
         "relation": "alternative_to",
@@ -105483,7 +107500,19 @@
     "incoming": []
   },
   "tech:which": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Node-which finds the first instance of a specified executable in PATH, with examples resolving 'node' itself.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:whisper": {
@@ -106461,7 +108490,19 @@
     "incoming": []
   },
   "tech:wrap-ansi": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Wrap-ansi wordwraps a string with ANSI escape codes in a package whose repository requires Node.js 22.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:write-file-atomic": {
@@ -106900,8 +108941,44 @@
     "incoming": []
   },
   "tech:yaml": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:js-yaml",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yaml is a JavaScript parser and serialiser for YAML, while js-yaml is a YAML 1.2 parser and serializer.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yaml's Node.js example imports node:fs to read a YAML file and parse it with the yaml parser.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:js-yaml",
+        "target_id": "tech:yaml",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Js-yaml is a JavaScript YAML parser and dumper, while yaml is a JavaScript parser and stringifier for YAML.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:yamllint": {
     "outgoing": [
@@ -106920,8 +108997,56 @@
     "incoming": []
   },
   "tech:yargs": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yargs describes itself as a node.js library for parsing optstrings to build interactive command-line tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:commander",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Yargs helps build interactive command-line tools by parsing arguments, while Commander.js is a complete command-line interface solution for Node.js CLIs with subcommands and option parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:cliui",
+        "target_id": "tech:yargs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cliui is the yargs-org package for creating complex multi-column command-line interfaces, the layout layer used alongside yargs argument parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:minimist",
+        "target_id": "tech:yargs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Minimist parses argument options in argv objects, while yargs builds interactive command-line tools by parsing arguments and generating a user interface.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:yarn": {
     "outgoing": [

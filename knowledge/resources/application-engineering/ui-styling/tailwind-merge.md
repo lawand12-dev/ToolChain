@@ -37,12 +37,16 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:tailwindcss", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Tailwind-merge merges Tailwind CSS classes without style conflicts and supports Tailwind v4.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:clsx", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Tailwind-merge efficiently merges Tailwind CSS classes without conflicts, while clsx constructs className strings conditionally.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The tailwind-merge README states it works in all modern browsers and maintained Node versions.", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists tailwind-merge version 3.7.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/tailwind-merge", "source_tier": "tier2_registry_advisory", "version_scope": "3.7.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 124,108,534 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/tailwind-merge", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/tailwind-merge", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "works_with tie to tech:tailwindcss documented: Tailwind-merge merges Tailwind CSS classes without style conflicts and supports Tailwind v4.", "source_url": "https://github.com/dcastil/tailwind-merge", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---
