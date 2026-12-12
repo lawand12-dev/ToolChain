@@ -1,6 +1,6 @@
 import { createHash, createPublicKey, type KeyObject, verify } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 export function sha256OfFile(path: string): string {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
@@ -27,10 +27,51 @@ export type VerifiedFile = {
   ok: boolean;
 };
 
+function isPathInside(root: string, target: string): boolean {
+  const rel = relative(root, target);
+  return rel === "" || (rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel));
+}
+
 export function verifyEntries(dir: string, entries: SumsEntry[]): VerifiedFile[] {
+  const root = resolve(dir);
+  let realRoot: string | null = null;
+  try {
+    realRoot = realpathSync(root);
+  } catch {
+    realRoot = null;
+  }
   return entries.map((entry) => {
-    const target = join(dir, entry.file);
-    const actual = existsSync(target) ? sha256OfFile(target) : null;
+    const rejected: VerifiedFile = {
+      file: entry.file,
+      expected: entry.sha256,
+      actual: null,
+      ok: false,
+    };
+    const target = resolve(root, entry.file);
+    if (!isPathInside(root, target)) return rejected;
+    let stat: ReturnType<typeof statSync>;
+    try {
+      stat = statSync(target);
+    } catch {
+      return rejected;
+    }
+    if (!stat.isFile()) return rejected;
+    let fileToHash = target;
+    if (realRoot !== null) {
+      try {
+        const realTarget = realpathSync(target);
+        if (!isPathInside(realRoot, realTarget)) return rejected;
+        fileToHash = realTarget;
+      } catch {
+        return rejected;
+      }
+    }
+    let actual: string | null;
+    try {
+      actual = sha256OfFile(fileToHash);
+    } catch {
+      actual = null;
+    }
     return { file: entry.file, expected: entry.sha256, actual, ok: actual === entry.sha256 };
   });
 }

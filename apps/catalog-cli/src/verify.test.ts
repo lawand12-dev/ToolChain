@@ -1,5 +1,5 @@
 import { createHash, generateKeyPairSync, sign } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -50,6 +50,63 @@ describe("catalog verify", () => {
     expect(result.source.endsWith("manifest.json")).toBe(true);
     expect(result.files.find((f) => f.file === "gone.json")?.actual).toBeNull();
     expect(allOk(result.files)).toBe(false);
+  });
+
+  it("rejects traversal entries without hashing outside files, normal entries still verify", () => {
+    const outer = mkdtempSync(join(tmpdir(), "toolchain-verify-outer-"));
+    try {
+      const inner = join(outer, "catalog");
+      mkdirSync(inner);
+      writeFileSync(join(outer, "secret.txt"), "secret-bytes");
+      writeFileSync(join(inner, "catalog.sqlite"), "snapshot-bytes");
+      writeFileSync(
+        join(inner, "SHA256SUMS"),
+        `${sha("snapshot-bytes")}  catalog.sqlite\n` +
+          `${sha("secret-bytes")}  ../secret.txt\n` +
+          `${"0".repeat(64)}  ../../dev/zero\n`,
+      );
+      const result = verifyDirectory(inner);
+      const normal = result.files.find((f) => f.file === "catalog.sqlite");
+      expect(normal).toMatchObject({ actual: sha("snapshot-bytes"), ok: true });
+      for (const escaping of ["../secret.txt", "../../dev/zero"]) {
+        const entry = result.files.find((f) => f.file === escaping);
+        expect(entry).toMatchObject({ actual: null, ok: false });
+      }
+      expect(allOk(result.files)).toBe(false);
+    } finally {
+      rmSync(outer, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects directory and symlink-escape entries as failures, not crashes", () => {
+    const outer = mkdtempSync(join(tmpdir(), "toolchain-verify-outer-"));
+    try {
+      const inner = join(outer, "catalog");
+      mkdirSync(inner);
+      mkdirSync(join(inner, "subdir"));
+      writeFileSync(join(outer, "secret.txt"), "secret-bytes");
+      symlinkSync(join(outer, "secret.txt"), join(inner, "link.txt"));
+      writeFileSync(join(inner, "catalog.sqlite"), "snapshot-bytes");
+      writeFileSync(
+        join(inner, "SHA256SUMS"),
+        `${sha("snapshot-bytes")}  catalog.sqlite\n` +
+          `${"0".repeat(64)}  subdir\n` +
+          `${sha("secret-bytes")}  link.txt\n`,
+      );
+      const result = verifyDirectory(inner);
+      expect(result.files.find((f) => f.file === "catalog.sqlite")?.ok).toBe(true);
+      expect(result.files.find((f) => f.file === "subdir")).toMatchObject({
+        actual: null,
+        ok: false,
+      });
+      expect(result.files.find((f) => f.file === "link.txt")).toMatchObject({
+        actual: null,
+        ok: false,
+      });
+      expect(allOk(result.files)).toBe(false);
+    } finally {
+      rmSync(outer, { recursive: true, force: true });
+    }
   });
 
   it("verifies an Ed25519 signature over SHA256SUMS and rejects tampered sums", () => {
