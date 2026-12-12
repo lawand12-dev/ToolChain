@@ -17,3 +17,39 @@ Frozen evaluation harness for comparing agent runs with and without the catalog.
   Fails below `EVAL_MIN_COVERAGE` (default 0.9).
 - `judgments.jsonl` — human relevance and constraint judgments.
 - `runs/` — reproducible output snapshots per run.
+
+## Real-agent benchmark (opt-in)
+
+`scripts/eval-agent-real.ts` runs a real external agent on each task in
+`evals/real-tasks.jsonl` (optional; falls back to two built-in sample tasks)
+under two conditions — without ToolChain, and with ToolChain MCP config
+(`.mcp.json` + an `AGENTS.md` snippet telling the agent to call
+`check_dependencies` and pin the returned version) — then scores the
+resulting `package.json` / `requirements.txt` against the local catalog.
+Each run writes `runs/real-<timestamp>.json` and prints a summary table;
+exit code stays 0 because bad metrics are data, not harness failures.
+
+Dry-run first (no agent needed). This uses a built-in fake agent and is
+labeled "dry-run fake agent, not a real model result" — plumbing check only:
+
+```bash
+npx tsx scripts/eval-agent-real.ts --dry-run
+```
+
+Real run (you must have the agent installed and authenticated; runs cost
+tokens and time). Placeholders `{prompt}`, `{workdir}`, and `{mcp_config}`
+are replaced with shell-escaped paths to temp files, so read prompt/config
+files with `cat`. Generic examples — adjust flags to your installed agent:
+
+```bash
+# Claude Code
+npx tsx scripts/eval-agent-real.ts --agent-command 'claude -p "$(cat {prompt})" --mcp-config {mcp_config}'
+# Codex
+npx tsx scripts/eval-agent-real.ts --agent-command 'codex exec "$(cat {prompt})"'
+# OpenCode
+npx tsx scripts/eval-agent-real.ts --agent-command 'opencode run "$(cat {prompt})"'
+```
+
+Options: `--tasks <path>`, `--timeout <seconds>` (default 120), `--keep`
+(keep temp workdirs). This differs from `scripts/eval-agent-tasks.ts`, which
+is a deterministic proxy eval with no model in the loop.
