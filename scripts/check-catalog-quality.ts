@@ -130,26 +130,64 @@ for (const file of ["evals/queries.jsonl", "evals/tasks.jsonl"]) {
 
 // Docs-count drift guard: shipped counts live in these files, so stale
 // numbers there fail the gate instead of quietly misleading agents.
+// Static patterns catch yesterday's numbers; the dynamic checks compare
+// stated counts against the live catalog/taxonomy so the NEXT growth wave
+// fails here first instead of in a reader's head.
 const docsStalePatterns: (string | RegExp)[] = [
   "288 verified",
+  "2002 verified",
+  "2002 canonical",
   "60-subcategory",
   "60 subcategories",
+  "81-subcategory",
+  "81 subcategories",
   /\b15 tools\b/,
   /\b17 tools\b/,
+  /\b18 (read-only )?tools\b/,
+  /\b5-tool\b/,
 ];
-for (const file of [
+const expectedSubcategories = taxonomy.categories.reduce(
+  (sum, category) => sum + category.subcategories.length,
+  0,
+);
+const guardedFiles = [
+  "README.md",
   "docs/plans/ROADMAP.md",
   "docs/README.md",
+  "docs/getting-started.md",
+  "docs/guides/mcp-and-agent-serving.md",
+  "skills/catalog-research/SKILL.md",
+  "apps/catalog-web/src/pages/DocsPage.tsx",
+  "apps/catalog-web/src/pages/LandingPage.tsx",
+  "apps/catalog-web/src/pages/PreparePage.tsx",
   "apps/mcp-server/src/skill.ts",
   "apps/mcp-server/src/contract.ts",
   "apps/mcp-server/src/register.ts",
-]) {
+  "scripts/prerender-seo.mjs",
+  "scripts/new-entry.js",
+];
+for (const file of guardedFiles) {
   if (!existsSync(file)) continue;
   for (const [index, line] of readFileSync(file, "utf8").split("\n").entries()) {
     if (line.includes("archive/")) continue;
     for (const pattern of docsStalePatterns) {
       const hit = typeof pattern === "string" ? line.includes(pattern) : pattern.test(line);
       if (hit) errors.push(`docs drift ${file}:${index + 1}: stale count "${String(pattern)}"`);
+    }
+    const subHit = /(\d+)[- ]subcategor/.exec(line);
+    if (subHit && Number(subHit[1]) !== expectedSubcategories) {
+      errors.push(
+        `docs drift ${file}:${index + 1}: states ${subHit[1]} subcategories, taxonomy has ${expectedSubcategories}`,
+      );
+    }
+    if (file === "README.md") {
+      const countHit =
+        /\*\*(\d+)\*\* verified Markdown profiles/.exec(line) ?? /all (\d+) records\./.exec(line);
+      if (countHit && Number(countHit[1]) !== records.length) {
+        errors.push(
+          `docs drift ${file}:${index + 1}: states ${countHit[1]} records, catalog has ${records.length}`,
+        );
+      }
     }
   }
 }
