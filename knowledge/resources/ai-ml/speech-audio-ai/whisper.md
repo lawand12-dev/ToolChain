@@ -17,6 +17,7 @@ external_ids:
   github_repo: "openai/whisper"
   pypi_package: "openai-whisper"
   purl: "pkg:pypi/openai-whisper"
+  context7_id: "/openai/whisper"
 links:
   official_site: "https://openai.com/research/whisper"
   documentation: null

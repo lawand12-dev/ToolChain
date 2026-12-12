@@ -98,6 +98,42 @@ export type CycloneDxComponent = {
   licenses?: { license: { id: string } }[];
 };
 
+/** One pin from a StackLock (`toolchain.lock.json`) manifest. */
+export type LockPin = {
+  id: string;
+  name?: string;
+  kind?: string;
+  pinned_version?: string | null;
+  latest_stable?: string | null;
+  license_spdx?: string | null;
+  evidence_ids?: string[];
+};
+
+/**
+ * A dependency checked against StackLock pins. `ParsedDependency` satisfies
+ * this (name matching only); `ResolvedDependencyAudit` also carries
+ * `resource_id`, which pins match by id first.
+ */
+export type LockComparableDependency = {
+  package_name: string;
+  normalized_version?: string | null;
+  resource_id?: string;
+  record_id?: string;
+};
+
+export type LockDriftFinding = {
+  code: "lock-pin-missing" | "lock-version-mismatch" | "lock-unpinned" | "lock-invalid";
+  severity: "error" | "warning";
+  package_name: string;
+  resource_id: string | null;
+  detail: string;
+};
+
+/** Optional audit inputs. `lockJson` is raw StackLock v2 (or v1) JSON text. */
+export type AuditProjectManifestsOptions = {
+  lockJson?: string;
+};
+
 export type ProjectAuditReport = {
   schema_version: "1.0.0";
   audited_at: string;
@@ -107,6 +143,7 @@ export type ProjectAuditReport = {
   unresolved_packages: { package_name: string; spec: string; ecosystem: string }[];
   eol_or_outdated: ResolvedDependencyAudit[];
   license_alerts: LicenseAlert[];
+  lock_findings: LockDriftFinding[];
   stack_conflicts: StackConflict[];
   recommended_playbooks: {
     slug: string;
@@ -130,6 +167,7 @@ export type ProjectAuditReport = {
     license_alert_count: number;
     advisory_count: number;
     playbook_count: number;
+    lock_drift_count: number;
   };
 };
 
@@ -1876,11 +1914,188 @@ function buildPackageLookup(records: CatalogRecord[]): Map<string, CatalogRecord
   return map;
 }
 
+function normalizeLockName(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-");
+}
+
+function lockPinSuffix(id: string): string {
+  const idx = id.indexOf(":");
+  return idx >= 0 ? id.slice(idx + 1) : id;
+}
+
+/** Parse StackLock JSON text into pins; malformed input yields an error string, never a throw. */
+function parseLockPins(lockJsonText: string): { pins: LockPin[] } | { error: string } {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(lockJsonText);
+  } catch {
+    return { error: "lock JSON is not valid JSON" };
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return { error: "lock JSON must be an object with a pins array" };
+  }
+  const rawPins = (parsed as Record<string, unknown>)["pins"];
+  if (!Array.isArray(rawPins)) {
+    return { error: "lock JSON must be an object with a pins array" };
+  }
+  const pins: LockPin[] = [];
+  for (const raw of rawPins) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const entry = raw as Record<string, unknown>;
+    if (typeof entry["id"] !== "string" || !entry["id"].trim()) continue;
+    const str = (key: string): string | undefined =>
+      typeof entry[key] === "string" && (entry[key] as string).trim()
+        ? (entry[key] as string).trim()
+        : undefined;
+    pins.push({
+      id: (entry["id"] as string).trim(),
+      ...(str("name") ? { name: str("name") } : {}),
+      ...(str("kind") ? { kind: str("kind") } : {}),
+      pinned_version: str("pinned_version") ?? null,
+      latest_stable: str("latest_stable") ?? null,
+      license_spdx: str("license_spdx") ?? null,
+      evidence_ids: Array.isArray(entry["evidence_ids"])
+        ? (entry["evidence_ids"] as unknown[]).filter((e): e is string => typeof e === "string")
+        : [],
+    });
+  }
+  return { pins };
+}
+
+/** Strip range operators / leading `v` so `"^19.2.6"` and `"v19.2.6"` compare as `19.2.6`. */
+function normalizeLockVersion(version: string): string {
+  const first = version.trim().split(/\s+/)[0] ?? "";
+  return first.replace(/^[<>=~^!]+/, "").replace(/^v(?=\d)/i, "");
+}
+
+/**
+ * Segment-wise match: every pinned segment must equal the installed one,
+ * stopping successfully at a wildcard (`16.x`) or end of the pin (`19.2`
+ * also covers `19.2.6`). Catalog pins may be ranges like `16.x`.
+ */
+function lockVersionMatches(pinned: string, installed: string): boolean {
+  const pinnedSegs = normalizeLockVersion(pinned).split(".");
+  const installedSegs = normalizeLockVersion(installed).split(".");
+  for (let i = 0; i < pinnedSegs.length; i += 1) {
+    const seg = pinnedSegs[i] ?? "";
+    if (seg === "x" || seg === "X" || seg === "*" || seg === "") return true;
+    if (seg !== installedSegs[i]) return false;
+  }
+  return true;
+}
+
+function findLockPin(dep: LockComparableDependency, pins: LockPin[]): LockPin | undefined {
+  const recordId = dep.resource_id ?? dep.record_id;
+  if (recordId) {
+    const byId = pins.find((p) => p.id === recordId);
+    if (byId) return byId;
+  }
+  const packageLower = dep.package_name.trim().toLowerCase();
+  const aliasId = WELL_KNOWN_PACKAGE_ALIASES[packageLower];
+  if (aliasId) {
+    const byAlias = pins.find((p) => p.id === aliasId);
+    if (byAlias) return byAlias;
+  }
+  const targets = new Set<string>([
+    normalizeLockName(dep.package_name),
+    normalizeLockName(packageLower.split("/").pop() ?? packageLower),
+  ]);
+  return pins.find(
+    (p) =>
+      targets.has(normalizeLockName(p.id)) ||
+      targets.has(normalizeLockName(lockPinSuffix(p.id))) ||
+      (p.name ? targets.has(normalizeLockName(p.name)) : false),
+  );
+}
+
+/**
+ * Check dependencies against StackLock pins (pure; never throws).
+ *
+ * Every supplied dependency must have a pin: matched first by
+ * `resource_id`/`record_id`, then by the well-known package aliases, then
+ * by normalized name against the pin id suffix / full id / pin name.
+ * Pins with no matching dependency are not findings (blueprints also pin
+ * MCP servers and agent skills, which never appear in package manifests).
+ * Malformed lock JSON yields a single `lock-invalid` finding, mirroring
+ * the manifest parsers' never-throw behavior.
+ */
+export function checkLockDrift(
+  deps: readonly LockComparableDependency[],
+  lockJsonText: string,
+): LockDriftFinding[] {
+  const parsed = parseLockPins(lockJsonText);
+  if ("error" in parsed) {
+    return [
+      {
+        code: "lock-invalid",
+        severity: "error",
+        package_name: "",
+        resource_id: null,
+        detail: `Invalid StackLock: ${parsed.error}.`,
+      },
+    ];
+  }
+  const findings: LockDriftFinding[] = [];
+  const seen = new Set<string>();
+  for (const dep of deps) {
+    const dedupeKey = dep.resource_id ?? dep.record_id ?? dep.package_name.trim().toLowerCase();
+    if (seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+    const pin = findLockPin(dep, parsed.pins);
+    const installed = dep.normalized_version?.trim() ? dep.normalized_version.trim() : null;
+    if (!pin) {
+      findings.push({
+        code: "lock-pin-missing",
+        severity: "warning",
+        package_name: dep.package_name,
+        resource_id:
+          dep.resource_id ??
+          dep.record_id ??
+          WELL_KNOWN_PACKAGE_ALIASES[dep.package_name.trim().toLowerCase()] ??
+          null,
+        detail: `${dep.package_name} has no pin in toolchain.lock.json; add a pin or regenerate the lock.`,
+      });
+      continue;
+    }
+    const pinned = pin.pinned_version?.trim() ? pin.pinned_version.trim() : null;
+    if (!pinned) {
+      findings.push({
+        code: "lock-unpinned",
+        severity: "warning",
+        package_name: dep.package_name,
+        resource_id: pin.id,
+        detail: `${pin.id} is locked without a version (pinned_version is null); version drift cannot be verified.`,
+      });
+    } else if (!installed) {
+      findings.push({
+        code: "lock-unpinned",
+        severity: "warning",
+        package_name: dep.package_name,
+        resource_id: pin.id,
+        detail: `${dep.package_name} (${pin.id}) declares no concrete version; cannot verify against pin ${pinned}.`,
+      });
+    } else if (!lockVersionMatches(pinned, installed)) {
+      findings.push({
+        code: "lock-version-mismatch",
+        severity: "error",
+        package_name: dep.package_name,
+        resource_id: pin.id,
+        detail: `${dep.package_name} (${pin.id}) is ${installed} but toolchain.lock.json pins ${pinned}.`,
+      });
+    }
+  }
+  return findings;
+}
+
 /** Audit one or more project manifests against verified ToolChain catalog records and playbooks. */
 export function auditProjectManifests(
   records: CatalogRecord[],
   playbooks: PlaybookRecord[],
   inputs: ManifestInput[],
+  opts: AuditProjectManifestsOptions = {},
 ): ProjectAuditReport {
   const lookup = buildPackageLookup(records);
   const manifestsParsed: { kind: ManifestKind; dependency_count: number }[] = [];
@@ -2048,6 +2263,8 @@ export function auditProjectManifests(
     };
   });
 
+  const lockFindings = opts.lockJson !== undefined ? checkLockDrift(resolved, opts.lockJson) : [];
+
   return {
     schema_version: "1.0.0",
     audited_at: new Date().toISOString().slice(0, 10),
@@ -2057,6 +2274,7 @@ export function auditProjectManifests(
     unresolved_packages: unresolved,
     eol_or_outdated: eolOrOutdated,
     license_alerts: licenseAlerts,
+    lock_findings: lockFindings,
     stack_conflicts: stackConflicts,
     recommended_playbooks: recommendedPlaybooks,
     cyclonedx_bom: {
@@ -2076,6 +2294,7 @@ export function auditProjectManifests(
       license_alert_count: licenseAlerts.length,
       advisory_count: advisoryFindings.length,
       playbook_count: recommendedPlaybooks.length,
+      lock_drift_count: lockFindings.length,
     },
   };
 }
@@ -2130,6 +2349,17 @@ export function formatAuditMarkdown(report: ProjectAuditReport): string {
     lines.push("## License & Copyleft Review", "");
     for (const l of report.license_alerts) {
       lines.push(`- **${l.resource_name}** (\`${l.license_spdx}\`): ${l.detail}`);
+    }
+    lines.push("");
+  }
+
+  if (report.lock_findings.length > 0) {
+    lines.push("## StackLock Drift (toolchain.lock.json)", "");
+    for (const f of report.lock_findings) {
+      const target = f.resource_id ? ` (\`${f.resource_id}\`)` : "";
+      lines.push(
+        `- **[${f.severity.toUpperCase()}] ${f.code}** ${f.package_name}${target}: ${f.detail}`,
+      );
     }
     lines.push("");
   }

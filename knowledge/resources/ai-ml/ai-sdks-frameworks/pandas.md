@@ -17,6 +17,7 @@ external_ids:
   github_repo: "pandas-dev/pandas"
   pypi_package: "pandas"
   purl: "pkg:pypi/pandas"
+  context7_id: "/pandas-dev/pandas"
 links:
   official_site: "https://pandas.pydata.org"
   documentation: "https://pandas.pydata.org/docs/"

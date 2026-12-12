@@ -17,6 +17,7 @@ external_ids:
   github_repo: "pytorch/pytorch"
   pypi_package: "torch"
   purl: "pkg:pypi/torch"
+  context7_id: "/pytorch/pytorch"
 links:
   official_site: "https://pytorch.org"
   documentation: "https://pytorch.org/docs/stable/"

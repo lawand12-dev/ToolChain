@@ -17,6 +17,7 @@ external_ids:
   npm_package: "bootstrap"
   purl: "pkg:npm/bootstrap"
   github_repo: "twbs/bootstrap"
+  context7_id: "/twbs/bootstrap"
 links:
   official_site: "https://getbootstrap.com"
   documentation: "https://getbootstrap.com/docs/5.3/getting-started/introduction/"

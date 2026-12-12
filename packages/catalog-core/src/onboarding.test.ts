@@ -6,6 +6,7 @@ import {
   formatAgentsMd,
   formatMcpJson,
   formatStackAdr,
+  formatToolchainLockJson,
 } from "./onboarding";
 
 describe("onboarding starter kit generator", () => {

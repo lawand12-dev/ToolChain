@@ -17,6 +17,7 @@ external_ids:
   github_repo: "ultralytics/ultralytics"
   pypi_package: "ultralytics"
   purl: "pkg:pypi/ultralytics"
+  context7_id: "/ultralytics/ultralytics"
 links:
   official_site: "https://www.ultralytics.com"
   documentation: "https://docs.ultralytics.com/"

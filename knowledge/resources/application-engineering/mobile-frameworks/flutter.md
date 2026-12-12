@@ -21,6 +21,7 @@ maintainer:
   url: https://flutter.dev
 external_ids:
   github_repo: flutter/flutter
+  context7_id: /flutter/website
 links:
   official_site: https://flutter.dev
   documentation: https://docs.flutter.dev

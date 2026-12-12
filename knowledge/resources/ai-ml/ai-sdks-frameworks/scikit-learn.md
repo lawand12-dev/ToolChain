@@ -17,6 +17,7 @@ external_ids:
   github_repo: "scikit-learn/scikit-learn"
   pypi_package: "scikit-learn"
   purl: "pkg:pypi/scikit-learn"
+  context7_id: "/scikit-learn/scikit-learn"
 links:
   official_site: "https://scikit-learn.org/stable/"
   documentation: "https://scikit-learn.org/stable/modules/index.html"

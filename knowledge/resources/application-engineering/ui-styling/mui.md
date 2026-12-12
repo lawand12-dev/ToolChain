@@ -16,6 +16,7 @@ maintainer:
 external_ids:
   npm_package: "@mui/material"
   github_repo: "mui/material-ui"
+  context7_id: "/mui/material-ui"
 links:
   official_site: "https://mui.com/material-ui/"
   documentation: "https://mui.com/material-ui/getting-started/installation/"

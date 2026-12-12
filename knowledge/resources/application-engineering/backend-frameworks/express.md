@@ -17,6 +17,7 @@ external_ids:
   npm_package: "express"
   purl: "pkg:npm/express"
   github_repo: "expressjs/express"
+  context7_id: "/expressjs/express"
 links:
   official_site: "https://expressjs.com"
   documentation: "https://expressjs.com/en/starter/installing.html"

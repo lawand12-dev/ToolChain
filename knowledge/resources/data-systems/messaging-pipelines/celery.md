@@ -15,6 +15,7 @@ maintainer:
   url: "https://docs.celeryq.dev"
 external_ids:
   github_repo: celery/celery
+  context7_id: /celery/celery
 links:
   official_site: "https://www.celeryq.dev/"
   documentation: "https://docs.celeryq.dev/en/stable/"
