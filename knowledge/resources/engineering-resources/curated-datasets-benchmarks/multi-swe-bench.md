@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public benchmark repository; exact licence expression was not verified for this record."
   status: "unknown"
 platforms: ["linux"]
@@ -61,6 +61,7 @@ evidence:
   - {id: "ev-001", claim: "The official multi-swe-bench/multi-swe-bench repository publishes the multilingual benchmark datasets and evaluation harness.", source_url: "https://github.com/multi-swe-bench/multi-swe-bench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Multi-SWE-bench README documents multilingual issue instances, Docker environments, and running agents against the benchmark.", source_url: "https://github.com/multi-swe-bench/multi-swe-bench/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms multi-swe-bench/multi-swe-bench latest stable version 1.0.0 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/multi-swe-bench/multi-swe-bench/releases/tag/v1.0.0","source_tier":"tier2_registry_advisory","version_scope":"1.0.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Repo states data, code and container images are fully open source and the project is licensed under Apache License 2.0, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/multi-swe-bench/multi-swe-bench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for benchmark code and per-language data was not verified for this record on 2026-12-11; confirm in the repository."
   - "Latest stable release, instance counts per language, and harness command surface were not pinned for this record; cite the version you ran."

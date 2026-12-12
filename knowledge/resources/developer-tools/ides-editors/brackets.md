@@ -34,11 +34,11 @@ software_status:
   note: "Adobe discontinued Brackets in 2021 and archived the original project; a community continuation exists under brackets-dev as a separate effort."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.2.1"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The brackets-dev/brackets repository carries the MIT-licensed Brackets code originally from Adobe, whose project was discontinued in 2021.", source_url: "https://github.com/brackets-dev/brackets", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Brackets' official site presented the editor as a modern open-source code editor for web design and development with live preview.", source_url: "https://brackets.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.2.1 confirmed via Official brackets.io site links the brackets-cont/brackets repository (the catalog's brackets-dev/brackets URL returns 404); its GitHub latest release is v2.2.1. The site steers users to the Phoenix Code successor.…", "source_url": "https://github.com/brackets-cont/brackets/releases/tag/v2.2.1", "source_tier": "tier1_official_primary", "version_scope": "2.2.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact final Adobe release line was not pinned as a current version for this record on 2026-12-11; check GitHub releases."
   - "Adobe archived the original project in 2021; community continuation under brackets-dev is separate and not tracked as this record's state."

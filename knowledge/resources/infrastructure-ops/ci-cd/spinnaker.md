@@ -39,11 +39,11 @@ software_status:
   note: "Recorded as cloud_service per catalog brief; Spinnaker is self-hosted software (Halyard-managed or Operator-managed), not a Spinnaker-party SaaS."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.2.7"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 2026.2.7 confirmed via GitHub releases/latest redirects to tag spinnaker-release-2026.2.7 in official spinnaker/spinnaker repo. (accessed 2026-12-12)."
+    source_url: https://github.com/spinnaker/spinnaker/releases/tag/spinnaker-release-2026.2.7
+    source_tier: tier1_official_primary
+    version_scope: "2026.2.7"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Spinnaker release number is not pinned in this entry; check spinnaker/spinnaker releases and Halyard/Operator compatibility before pinning."
 spec:

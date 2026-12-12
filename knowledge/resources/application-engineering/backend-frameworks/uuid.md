@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 14.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "14.0.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "14.0.3", lts: null, tracked_majors: [{"major": "14", "status": "current", "released_at": "2026-04-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: RFC 4122 / UUID generation utilities for v1, v3, v4, v5 and v6 identifiers."
@@ -37,11 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:nanoid", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "UUID generates RFC-compliant identifiers across RFC9562 versions, while nanoid generates tiny secure URL-friendly unique string identifiers.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The uuid README lists NodeJS support for generating RFC-compliant UUIDs in JavaScript.", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists uuid version 14.0.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/uuid", "source_tier": "tier2_registry_advisory", "version_scope": "14.0.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 403,949,934 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/uuid", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Tracked majors (14) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/uuid", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "alternative_to tie to tech:nanoid documented: UUID generates RFC-compliant identifiers across RFC9562 versions, while nanoid generates tiny secure URL-friendly unique string identifiers.", "source_url": "https://github.com/uuidjs/uuid", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

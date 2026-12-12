@@ -54,11 +54,12 @@ software_status:
   note: "Actively released 2.x line serving both 2026-07-28 and 2025-era stdio clients; requires Node >=24."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "2.4.3"
+  recommended_version: "2.4.3"
   lts: null
   tracked_majors:
     - major: "2"
@@ -144,6 +145,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.4.3"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+    source_url: https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "License transition means some older contributions remain MIT; per-file headers may differ from the Apache-2.0 headline."
 spec:

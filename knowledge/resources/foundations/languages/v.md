@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "V is actively developed with a rapidly evolving standard library and toolchain."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "weekly.2026.50", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You want a simple compiled language with fast builds, immutable-by-default data, and C interop for tools and services."
@@ -46,6 +46,7 @@ evidence:
   - {"id": "ev-001", "claim": "The V website describes V as a compiled programming language for maintaining software with simplicity and safety goals.", "source_url": "https://vlang.io/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The vlang/v repository presents the V compiler, standard library, and VPM package tooling.", "source_url": "https://github.com/vlang/v", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms vlang/v license MIT (accessed 2026-12-12).","source_url":"https://github.com/vlang/v/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version weekly.2026.50 confirmed via Official V GitHub releases: 'weekly.2026.50' marked Latest (not flagged Pre-release), above the numbered monthly releases. (accessed 2026-12-12).", "source_url": "https://github.com/vlang/v/releases", "source_tier": "tier1_official_primary", "version_scope": "weekly.2026.50", "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: the exact licence terms for V were not verified for this record."
   - "The exact latest stable V release was not recorded; check vlang.io before pinning a toolchain."

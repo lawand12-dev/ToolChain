@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: 'Arm moved Mbed OS to maintenance mode: LTS bug-fix releases only, no new features. New designs should prefer Zephyr or vendor SDKs.'
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "6.17.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You maintain existing Cortex-M products already built on Mbed OS and need its LTS bug-fix stream.
@@ -44,6 +44,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: The ArmMbed/mbed-os repository LICENSE states Mbed OS is distributed under the Apache License 2.0., source_url: 'https://github.com/ArmMbed/mbed-os/blob/master/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: Arm's Mbed OS site states Mbed OS is in maintenance mode with long-term-support releases receiving bug fixes but no new feature development., source_url: 'https://os.mbed.com/docs/mbed-os/latest/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id": "ev-003", "claim": "Latest stable version 6.17.0 confirmed via GitHub releases/latest redirects to tag mbed-os-6.17.0 (Latest release in official ArmMbed/mbed-os repo). (accessed 2026-12-12).", "source_url": "https://github.com/ArmMbed/mbed-os/releases/tag/mbed-os-6.17.0", "source_tier": "tier1_official_primary", "version_scope": "6.17.0", "observed_at": "2026-12-12"}
 unknowns:
   - Exact end-of-LTS dates per Mbed OS release were not recorded; check os.mbed.com before committing to a release.
   - The exact latest stable Mbed OS minor was not recorded.

@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "enterprise"
+  summary: "Official site now redirects to The AGI Company platform page (enterprise proofs of value); its pricing URL returns 404 and no public prices were shown in highlights."
+  status: verified
 platforms: [cloud]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted MultiOn Agent API; official docs describe Agent V1 Beta, and exact pricing and limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -92,6 +92,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Official site now redirects to The AGI Company platform page (enterprise proofs of value); its pricing URL returns 404 and no public prices were shown in highlights. (accessed 2026-12-12)."
+  source_url: https://www.multion.ai/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact pricing, plan limits, concurrency, and regions were not pinned here.
 - Agent V1 Beta behaviour, success rates, and session retention were not pinned beyond official documentation references.

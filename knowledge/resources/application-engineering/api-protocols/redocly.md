@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "2.91.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2025-07-24"}]
 fit:
   use_when:
     - {statement: "You want one CLI to lint OpenAPI descriptions, bundle multi-file specs, and drive API documentation builds.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "Redocly CLI is distributed under the MIT License in the redocly/redocly-cli repository on GitHub.", source_url: "https://github.com/redocly/redocly-cli/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Redocly CLI documentation covers linting and bundling OpenAPI descriptions, rulesets in redocly.yaml, and CI usage.", source_url: "https://redocly.com/docs/cli/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @redocly/cli latest stable version 2.91.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@redocly%2fcli","source_tier":"tier2_registry_advisory","version_scope":"2.91.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40redocly%2Fcli", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Redocly releases."
   - "Hosted Redocly platform pricing and feature boundaries were not verified here."

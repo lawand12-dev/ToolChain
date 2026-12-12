@@ -34,11 +34,11 @@ software_status:
   note: "Long-established GUI web debugging proxy for HTTP/HTTPS inspection on desktop operating systems."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.2.3"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Charles Proxy site describes Charles as an HTTP proxy and web debugging tool for inspecting web and mobile traffic.", source_url: "https://www.charlesproxy.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Charles documentation covers SSL proxying, throttling, breakpoints, and request rewriting.", source_url: "https://www.charlesproxy.com/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 5.2.3 confirmed via Official Charles Proxy download page: 'Version 5.2.3 ... The latest version of Charles is 5.2.3'. (accessed 2026-12-12).", "source_url": "https://www.charlesproxy.com/download/", "source_tier": "tier1_official_primary", "version_scope": "5.2.3", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary product; no public repository is linked here."

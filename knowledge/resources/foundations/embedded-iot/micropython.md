@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Ports target specific boards (PyBoard, ESP32/ESP8266, RP2040, STM32); upstream is MIT-licensed."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.29.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You prototype or ship microcontroller firmware where Python ergonomics and a live REPL beat C development speed."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "PyPI", "openssf_sc
 evidence:
   - {"id": "ev-001", "claim": "The micropython/micropython repository LICENSE states MicroPython is distributed under the MIT License.", "source_url": "https://github.com/micropython/micropython/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official MicroPython documentation describes a lean Python 3 implementation for microcontrollers with REPL and hardware modules.", "source_url": "https://docs.micropython.org/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.29.0 confirmed via GitHub releases/latest redirects to tag v1.29.0 in official micropython/micropython repo. (accessed 2026-12-12).", "source_url": "https://github.com/micropython/micropython/releases/tag/v1.29.0", "source_tier": "tier1_official_primary", "version_scope": "1.29.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable MicroPython release per port was not recorded; check micropython.org/download before flashing production boards."
 spec:

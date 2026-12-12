@@ -28,11 +28,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.43.7"
   lts: null
   tracked_majors: []
 fit:
@@ -55,6 +55,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "AWS CLI GitHub repository publishes the universal command-line interface for Amazon Web Services under the Apache License 2.0.", source_url: "https://github.com/aws/aws-cli", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official AWS CLI installation documentation covers installing or updating the AWS CLI on supported platforms.", source_url: "https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.43.7 confirmed via Official aws/aws-cli GitHub tags: highest stable version tag is 2.43.7 (2.43.0-credsd-preview excluded as preview); /releases/latest has no marked-latest release. (accessed 2026-12-12).", "source_url": "https://github.com/aws/aws-cli/tags", "source_tier": "tier1_official_primary", "version_scope": "2.43.7", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable AWS CLI v2 patch version was not pinned in this revision; check official AWS CLI releases before upgrading pinned environments."
   - "Feature parity and command availability vary per AWS service and region."

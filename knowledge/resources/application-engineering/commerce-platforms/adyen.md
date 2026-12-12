@@ -27,7 +27,7 @@ platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "MIT-licensed client library for Adyen's hosted payments platform; processing itself is usage-priced."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "32.3.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "32.3.0", lts: null, tracked_majors: [{"major": "32", "status": "current", "released_at": "2026-07-15"}]}
 fit:
   use_when:
     - {statement: "Global/enterprise checkouts needing Adyen Checkout, stored payment methods, and unified offline+online commerce.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,7 @@ evidence:
   - {id: "ev-001", claim: "The Adyen/adyen-node-api-library repository is the official MIT-licensed Adyen API library for Node.js.", source_url: "https://github.com/Adyen/adyen-node-api-library", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Adyen official library docs describe server-side API libraries, managed package installs, and test payment requests.", source_url: "https://docs.adyen.com/development-resources/libraries/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @adyen/api-library latest stable version 32.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@adyen%2fapi-library","source_tier":"tier2_registry_advisory","version_scope":"32.3.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (32) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40adyen%2Fapi-library", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Current per-transaction, scheme, and platform fees were not pinned; verify on the official pricing page."
   - "Terminal API local-communication requirements vary by device setup and were not pinned in this revision."

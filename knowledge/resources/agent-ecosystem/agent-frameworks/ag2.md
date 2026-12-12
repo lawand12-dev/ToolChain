@@ -46,7 +46,7 @@ versions:
   scheme: semver
   latest_stable: "1.4.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2026-07-27"}]
 fit:
   use_when:
   - statement: You are building a Python multi-agent system where assistant and user-proxy style agents converse, call tools, and execute code.
@@ -93,6 +93,12 @@ evidence:
   source_url: https://pypi.org/pypi/ag2/json
   source_tier: tier2_registry_advisory
   version_scope: "1.4.1"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+  source_url: https://pypi.org/pypi/ag2/json
+  source_tier: tier2_registry_advisory
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.

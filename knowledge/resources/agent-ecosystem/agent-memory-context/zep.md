@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Pricing: start free with 10,000 credits/month; Flex $125/month (50,000 credits) and Flex Plus $375/month (200,000 credits), Enterprise custom, per official pricing page."
+  status: verified
 platforms: [cloud, linux, macos, windows]
 languages: [Python, TypeScript]
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted Zep memory service with SDKs; exact pricing, retention, and self-hosting terms were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -92,6 +92,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Pricing: start free with 10,000 credits/month; Flex $125/month (50,000 credits) and Flex Plus $375/month (200,000 credits), Enterprise custom, per official pricing page. (accessed 2026-12-12)."
+  source_url: https://www.getzep.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Hosted pricing, data retention, and any self-hosting terms were not pinned here.

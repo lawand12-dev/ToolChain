@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public benchmark repository and leaderboard; exact licence expression was not verified for this record."
   status: "unknown"
 platforms: ["linux", "macos"]
@@ -61,6 +61,7 @@ evidence:
   - {id: "ev-001", claim: "The official LiveCodeBench/LiveCodeBench repository publishes the LiveCodeBench dataset, evaluation code, and leaderboard documentation.", source_url: "https://github.com/LiveCodeBench/LiveCodeBench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The LiveCodeBench README documents continuously updated contest problems, scenarios (generation/self-repair/execution), and evaluation slices.", source_url: "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms LiveCodeBench/LiveCodeBench license MIT (accessed 2026-12-12).","source_url":"https://github.com/LiveCodeBench/LiveCodeBench/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the MIT license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/LiveCodeBench/LiveCodeBench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for benchmark code and problem data was not verified for this record on 2026-12-11; confirm in the repository."
   - "Latest stable release and current problem-window dates were not pinned for this record; cite the release/window you evaluated."

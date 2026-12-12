@@ -32,11 +32,11 @@ software_status:
   note: "SolidStart v2 docs are the current getting-started path and state Node.js 24+; verify template choice during the v1-to-v2 transition."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.2.5"
 fit:
   use_when:
     - {statement: "You are building a SolidJS application that needs file-system routing, server functions/actions, SSR or prerendering, and a deploy target.", evidence_ids: ["ev-002"]}
@@ -66,7 +66,13 @@ evidence:
     source_url: "https://v1.solidjs.com/solid-start/v2/getting-started"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest SolidStart v2 stable version was not verified in this revision; the v1-to-v2 transition should be checked in official docs."]
+  - id: ev-003
+    claim: "Latest stable version 2.2.5 confirmed via npm registry dist-tag latest for @solidjs/start = 2.2.5 (GitHub @solidjs/start@2.2.5 agrees). (accessed 2026-12-12)."
+    source_url: https://registry.npmjs.org/%40solidjs%2Fstart/latest
+    source_tier: tier1_official_primary
+    version_scope: "2.2.5"
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   domain: "fullstack_web"
   primary_languages: ["TypeScript", "JavaScript"]

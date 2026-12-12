@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "XBPS is the package system of Void Linux and continues to anchor its binary repositories."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.60.7", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You run Void Linux and install system packages or build Void packages from xbps-src templates."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The void-linux/xbps repository LICENSE states XBPS is distributed under the BSD 2-Clause license.", "source_url": "https://github.com/void-linux/xbps", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Void Linux presents XBPS as its package management system for binary and source packages.", "source_url": "https://voidlinux.org/xbps/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.60.7 confirmed via Official XBPS GitHub releases: '0.60.7' marked Latest. (accessed 2026-12-12).", "source_url": "https://github.com/void-linux/xbps/releases", "source_tier": "tier1_official_primary", "version_scope": "0.60.7", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable XBPS release was not recorded; check voidlinux.org before packaging for Void."
   - "Which Void architecture and libc variant (glibc or musl) your target uses was not recorded."

@@ -28,11 +28,11 @@ software_status:
   note: "Active 1.4.x release line per official news; pin the exact release from official downloads."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: "1.4.85"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official lighttpd site describes lighttpd as a secure, fast, compliant, very flexible web server optimised for high-performance environments, released under the Open Source revised BSD license.", source_url: "https://www.lighttpd.net/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official site lists FastCGI, CGI, Auth, Output-Compression, and URL-Rewriting features and links the project wiki as documentation, issue tracker, and forum.", source_url: "https://www.lighttpd.net/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.4.85 confirmed via Official lighttpd.net news/download: '1.4.85' release (2026-07-08), tarball lighttpd-1.4.85.tar.gz. (accessed 2026-12-12).", "source_url": "https://www.lighttpd.net/", "source_tier": "tier1_official_primary", "version_scope": "1.4.85", "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable lighttpd release is not pinned in this record (versions.latest_stable is null); check official downloads/releases before upgrading."
   - "Which modules (for example TLS, FastCGI, or Lua magnet) are compiled into a given distro package was not verified in this record."

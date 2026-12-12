@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "8.23.2"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "8", "status": "current", "released_at": "2021-07-28"}]
 fit:
   use_when:
     - {statement: "You build Node.js WebSocket servers/clients and want a minimal RFC 6455 implementation.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "ws is distributed under the MIT License in the websockets/ws repository on GitHub.", source_url: "https://github.com/websockets/ws/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official websockets/ws README documents the WebSocketServer and client usage for Node.js.", source_url: "https://github.com/websockets/ws#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms ws latest stable version 8.23.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ws","source_tier":"tier2_registry_advisory","version_scope":"8.23.2","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ws", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official ws releases."
   - "Official site is the GitHub repository itself, so official_site is null to avoid duplicate link labels."

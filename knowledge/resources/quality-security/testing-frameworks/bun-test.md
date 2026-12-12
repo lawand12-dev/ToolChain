@@ -27,11 +27,11 @@ software_status:
   note: "Built into Bun: discovers *.test.* files, Jest-like globals or bun:test imports, mocks/spies, snapshots, coverage options per pinned Bun version."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.4.5"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The Bun repository containing the test runner is distributed under the MIT license; repository link omitted here because tech:bun already uses it.", "source_url": "https://github.com/oven-sh/bun", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Bun documentation describes the built-in test runner command, bun:test APIs, and Jest compatibility.", "source_url": "https://bun.sh/docs/cli/test", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.4.5 confirmed via Official oven-sh/bun GitHub latest release tag bun-v1.4.5. Bun test is Bun's built-in runner and shares the Bun release version (no separate test-runner numbering). (accessed 2026-12-12).", "source_url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5", "source_tier": "tier1_official_primary", "version_scope": "1.4.5", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Bun version was not pinned in this entry; check bun.sh/GitHub releases before pinning."
   - "Jest API compatibility surface varies by Bun release; verify globals/mocks/snapshot behaviour for the pinned version."

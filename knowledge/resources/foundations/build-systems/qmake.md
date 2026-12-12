@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": null, "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model": "freemium", "summary": null, "status": "verified", "evidence_ids": ["ev-002"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["C++", "Qt"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "qmake ships with Qt, whose components are offered under GPL/LGPL/commercial terms depending on module and edition.", "source_url": "https://www.qt.io/licensing", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Qt documentation describes qmake as reading .pro project files and generating makefiles or IDE projects for Qt applications.", "source_url": "https://doc.qt.io/qt-6/qmake-manual.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Qt pricing page sells Qt commercial license subscriptions online (e.g. Qt for Small Business, 12-month term-based subscriptions in FAQ); no qmake-specific amount in highlights. (accessed 2026-12-12).", "source_url": "https://www.qt.io/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Qt/qmake licensing varies by module and edition (GPL/LGPL/commercial); verify terms for your Qt distribution before redistributing."
   - "qmake versions track Qt releases rather than an independent scheme; no separate latest_stable is recorded."

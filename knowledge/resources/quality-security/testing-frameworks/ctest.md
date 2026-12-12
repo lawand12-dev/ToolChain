@@ -37,11 +37,11 @@ software_status:
   note: "Ships with CMake (repository catalogued under tech:cmake); tests registered in CMakeLists run via ctest --test-dir build."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.5.1"
   lts: null
   tracked_majors: []
 fit:
@@ -88,6 +88,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 4.5.1 confirmed via CTest ships as part of CMake and version-matches it; official CMake download page 'Latest Release (4.5.1)' (wave 1 evidence for tech:cmake). (accessed 2026-12-12)."
+    source_url: https://cmake.org/download/
+    source_tier: tier1_official_primary
+    version_scope: "4.5.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable CMake/CTest version was not pinned here (see tech:cmake); pin the CMake version per project."
   - "CTest dashboard/CDash submission endpoints and drop-site terms vary by project; verify before submitting results."

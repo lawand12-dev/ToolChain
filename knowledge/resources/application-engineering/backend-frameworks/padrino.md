@@ -29,11 +29,11 @@ software_status:
   note: "Padrino is built on Sinatra/Rack; a Rack server is configured alongside it for production."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.19.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Padrino is distributed under the MIT License in the padrino/padrino-framework LICENSE file and on the official Padrino site.", source_url: "https://github.com/padrino/padrino-framework/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Padrino site presents Padrino as a Ruby web framework built upon Sinatra, with named routes, filters, helpers, and mailers.", source_url: "https://padrinorb.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.19.0 confirmed via RubyGems API gem record: padrino version 0.19.0. (accessed 2026-12-12).", "source_url": "https://rubygems.org/api/v1/gems/padrino.json", "source_tier": "tier1_official_primary", "version_scope": "0.19.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Padrino version was not verified in this revision; check the official Padrino releases."
   - "Exact recommended Rack server pairing for the adopted Padrino release was not pinned in this revision."

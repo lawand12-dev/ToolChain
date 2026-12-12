@@ -36,11 +36,11 @@ software_status:
   note: "TeamCity spans a self-hosted server and TeamCity Cloud; the two deployment models have different agent, storage, and licensing terms."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "calver"
-  latest_stable: null
+  latest_stable: "2026.3"
   lts: null
   tracked_majors: []
 fit:
@@ -87,6 +87,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 2026.3 confirmed via Official JetBrains TeamCity documentation: \"What's New in TeamCity 2026.3\" / 'TeamCity On-Premises 2026.3 Help' is the current release documentation (download page is JS-driven and curl-invisible). (accessed…"
+    source_url: https://www.jetbrains.com/teamcity/whatsnew/
+    source_tier: tier1_official_primary
+    version_scope: "2026.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current version numbers, agent licensing prices, and Cloud limits change over time; check official JetBrains pages before budgeting."
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Amazon Corretto follows OpenJDK LTS releases with long-term support from Amazon."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "25.0.5.1.2", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You run Java on AWS or elsewhere and want a no-cost, long-term-supported OpenJDK build from Amazon."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Amazon Corretto pages describe Corretto as a no-cost, multi-platform, production-ready OpenJDK distribution.", "source_url": "https://aws.amazon.com/corretto/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The corretto/corretto-21 repository presents Amazon Corretto 21 build sources based on OpenJDK.", "source_url": "https://github.com/corretto/corretto-21", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 25.0.5.1.2 confirmed via Official corretto/corretto-25 GitHub latest release tag 25.0.5.1.2 — the newest JDK major line (the 21 LTS line is at 21.0.13.1.2 in corretto/corretto-21). (accessed 2026-12-12).", "source_url": "https://github.com/corretto/corretto-25/releases/tag/25.0.5.1.2", "source_tier": "tier1_official_primary", "version_scope": "25.0.5.1.2", "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: Corretto mixes OpenJDK GPLv2-with-Classpath-Exception code with its own build licences."
   - "The exact latest Corretto LTS Java version and minor were not recorded; check aws.amazon.com/corretto before pinning."

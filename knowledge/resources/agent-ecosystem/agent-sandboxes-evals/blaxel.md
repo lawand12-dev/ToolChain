@@ -32,9 +32,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "usage_based"
+  summary: "Pay-as-you-go pricing for active compute ($0 on standby); page states up to $200 in free credits and tier minimum top-ups including Tier 1 $20/month and Tier 2 $50/month."
+  status: verified
 platforms:
 - cloud
 languages:
@@ -46,7 +46,7 @@ software_status:
   note: Hosted agent infrastructure with microVM sandboxes; exact pricing tiers and limits were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -102,6 +102,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Pay-as-you-go pricing for active compute ($0 on standby); page states up to $200 in free credits and tier minimum top-ups including Tier 1 $20/month and Tier 2 $50/month. (accessed 2026-12-12)."
+  source_url: https://blaxel.ai/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact pricing, free credits, sandbox quotas, and region list were not pinned here.
 - Corporate changes announced on the Blaxel site and their product impact were not pinned here.

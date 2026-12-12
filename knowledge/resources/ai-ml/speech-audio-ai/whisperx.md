@@ -48,7 +48,7 @@ versions:
   scheme: "semver"
   latest_stable: "3.8.6"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2024-02-06"}]
 fit:
   use_when:
     - {"statement": "You need word-level timestamps and speaker labels for subtitles, meeting notes, or diarised transcripts.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,7 @@ evidence:
   - {"id": "ev-001", "claim": "The m-bain/whisperx repository is MIT licensed and describes WhisperX with word-level timestamps and diarisation.", "source_url": "https://github.com/m-bain/whisperx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The WhisperX README documents load_model/transcribe plus alignment and speaker-assignment workflows.", "source_url": "https://github.com/m-bain/whisperx#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms whisperx latest stable version 3.8.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/whisperx/json","source_tier":"tier2_registry_advisory","version_scope":"3.8.6","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/whisperx/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Alignment languages, diarisation models, and batch-size behaviour vary by release; pin whisperx and the HF diarisation model together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

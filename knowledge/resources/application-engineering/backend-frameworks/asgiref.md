@@ -22,9 +22,9 @@ license:
   status: verified
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "Repo About/Resources states BSD-3-Clause license; no price stated."
+  status: verified
 platforms: []
 languages: []
 software_status:
@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.13.0", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.13.0", lts: null, tracked_majors: [{"major": "3", "status": "current", "released_at": "2019-03-20"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: ASGI specs, helper code, and adapters."
@@ -49,6 +49,8 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists asgiref version 3.13.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/asgiref/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.13.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 161,282,747 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/asgiref", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/django/asgiref/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/asgiref/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Official pricing page states: Repo About/Resources states BSD-3-Clause license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/django/asgiref", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

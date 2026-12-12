@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Eclipse OpenJ9 is an alternative JVM implementation optimised for containerised Java workloads."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.63.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You run Java services in containers and want a JVM tuned for fast startup and small memory footprint."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "OpenJ9 documentation is published by the Eclipse OpenJ9 project under its project licensing terms.", "source_url": "https://openj9.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Eclipse OpenJ9 documentation describes OpenJ9 as a high-performance JVM for cloud and container deployments.", "source_url": "https://eclipse.dev/openj9/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.63.0 confirmed via Official Eclipse OpenJ9 docs release-notes navigation lists 'Version 0.63.0' first (newest), above 0.62.0/0.61.0. (accessed 2026-12-12).", "source_url": "https://eclipse.dev/openj9/docs/", "source_tier": "tier1_official_primary", "version_scope": "0.63.0", "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: the exact dual-licence expression for this OpenJ9 build was not verified here."
   - "The exact latest OpenJ9 release paired with your Java version was not recorded; check eclipse.dev/openj9 before pinning."

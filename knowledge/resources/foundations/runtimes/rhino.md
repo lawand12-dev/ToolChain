@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Mozilla Rhino is in maintenance mode: the engine is kept working for existing Java embeddings rather than actively adding new JavaScript features."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.9.3", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You maintain a Java application that already embeds Rhino scripting and need a pure-Java engine with no native code."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The mozilla/rhino repository LICENSE states Rhino is distributed under the Mozilla Public License 2.0.", "source_url": "https://github.com/mozilla/rhino", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Mozilla presents Rhino as a JavaScript engine written in Java for embedding in Java applications, with development now in maintenance mode.", "source_url": "https://mozilla.github.io/rhino/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.9.3 confirmed via GitHub releases/latest redirects to tag Rhino1_9_3_Release in official mozilla/rhino repo; recorded in dotted form. (accessed 2026-12-12).", "source_url": "https://github.com/mozilla/rhino/releases/tag/Rhino1_9_3_Release", "source_tier": "tier1_official_primary", "version_scope": "1.9.3", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Rhino release minor was not recorded; check mozilla.github.io/rhino before pinning."
   - "Which modern ECMAScript features your legacy Rhino scripts rely on was not recorded."

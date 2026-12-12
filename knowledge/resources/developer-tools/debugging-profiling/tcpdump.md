@@ -34,11 +34,11 @@ software_status:
   note: "The classic libpcap-based capture tool; the command-line counterpart to Wireshark's GUI analysis."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.99.7"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official the-tcpdump-group/tcpdump repository publishes tcpdump under BSD-style licence terms in its LICENSE file.", source_url: "https://github.com/the-tcpdump-group/tcpdump", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official tcpdump website describes tcpdump and libpcap for capturing and analysing network traffic.", source_url: "https://www.tcpdump.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.99.7 confirmed via Official tcpdump.org homepage, Latest Releases: 'stable: tcpdump 4.99.7 (2026-09-21)'. (accessed 2026-12-12).", "source_url": "https://www.tcpdump.org/", "source_tier": "tier1_official_primary", "version_scope": "4.99.7", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages move independently."
 spec:

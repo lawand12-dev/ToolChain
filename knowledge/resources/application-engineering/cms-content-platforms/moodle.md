@@ -29,11 +29,11 @@ software_status:
   note: "Moodle plugin and theme compatibility varies by Moodle major; pin PHP and database versions to the release you run."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.3.2"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Moodle is distributed under GPL-3.0-or-later terms as an open-source learning platform.", source_url: "https://moodle.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Moodle documentation covers installing Moodle, building courses, activities, and administering the platform.", source_url: "https://docs.moodle.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 5.3.2 confirmed via Highest stable vX.Y.Z tag (v5.3.2) in official moodle/moodle repo; v5.3.0-beta/rc tags excluded. moodle.org/downloads is bot-challenged for curl. (accessed 2026-12-12).", "source_url": "https://github.com/moodle/moodle/tree/v5.3.2", "source_tier": "tier1_official_primary", "version_scope": "5.3.2", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Moodle version was not pinned in this revision; check moodle.org downloads."
   - "Exact PHP and database requirements per Moodle major were not pinned in this revision."

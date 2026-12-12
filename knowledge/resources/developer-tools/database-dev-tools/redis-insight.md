@@ -24,7 +24,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Free GUI and CLI tool from Redis; exact licence terms were not pinned as one SPDX record here."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -60,6 +60,7 @@ evidence:
   - {id: "ev-001", claim: "Redis's official Insight page presents RedisInsight as a free GUI and CLI tool to debug and visualise Redis across setups.", source_url: "https://redis.io/insight/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Redis documentation for RedisInsight covers connecting to Redis deployments, browsing data, and using the workbench and slow log.", source_url: "https://redis.io/docs/latest/insight/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms redis/RedisInsight latest stable version 3.10.2 (accessed 2026-12-12).","source_url":"https://github.com/redis/RedisInsight/releases/tag/3.10.2","source_tier":"tier2_registry_advisory","version_scope":"3.10.2","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official page says Redis Insight is '100% free' and 'Try it for free–forever'; no license name in highlights. (accessed 2026-12-12).", "source_url": "https://redis.io/insight/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check redis.io/insight before citing one."
   - "No single SPDX identifier is recorded here; RedisInsight licence terms are set by Redis and should be checked before redistribution."

@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "2.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2021-03-01"}]
 fit:
   use_when:
     - {statement: "You build a Python WSGI service and want small composable components wired explicitly in config.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "The Pylons/pyramid repository distributes Pyramid under BSD-3-Clause terms.", source_url: "https://github.com/Pylons/pyramid", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Pyramid documentation presents Pyramid as a small, surveyable Python web framework built from composable components.", source_url: "https://docs.pylonsproject.org/projects/pyramid/en/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms pyramid latest stable version 2.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyramid/json","source_tier":"tier2_registry_advisory","version_scope":"2.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/pyramid/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable pyramid version was not pinned in this revision; check official Pyramid releases."
   - "Exact supported Python range per Pyramid release was not pinned in this revision."

@@ -29,11 +29,11 @@ software_status:
   note: "Struts is in maintenance mode; new Java web work generally favours Spring Boot, Jakarta EE, or Quarkus, and Struts apps should plan security updates carefully."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.5.1"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Apache Struts is distributed under the Apache-2.0 License in the apache/struts repository on GitHub.", source_url: "https://github.com/apache/struts", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache Struts documentation covers actions, interceptors, results, OGNL, configuration, and migration/security guidance.", source_url: "https://struts.apache.org/core-developers/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 7.5.1 confirmed via Official Apache Struts download page top Full Release: 'Struts 7.5.1 ... best available version' (GitHub STRUTS_7_5_1 agrees). (accessed 2026-12-12).", "source_url": "https://struts.apache.org/download.cgi", "source_tier": "tier1_official_primary", "version_scope": "7.5.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Struts 2 patch version was not verified in this revision; check the official Apache Struts releases and advisories."
   - "Exact support horizon for the Struts 2 line was not pinned in this revision beyond its maintenance-mode status."

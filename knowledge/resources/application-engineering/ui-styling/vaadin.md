@@ -13,11 +13,11 @@ maintainer: {name: "Vaadin", type: "company", url: "https://vaadin.com"}
 external_ids: {github_repo: "vaadin/web-components"}
 links: {official_site: "https://vaadin.com", documentation: "https://vaadin.com/docs/latest/components", repository: "https://github.com/vaadin/web-components", changelog: null, pricing: "https://vaadin.com/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Vaadin combines freely available core components with commercial Pro components and platform subscriptions; per-component terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -58,6 +58,8 @@ evidence:
   - {id: "ev-001", claim: "Vaadin publishes web-component source in the vaadin/web-components repository, but Vaadin licensing is split between open-core and commercial components/terms, so no single SPDX identifier is claimed.", source_url: "https://github.com/vaadin/web-components", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vaadin documentation covers Flow views, components, theming, data binding, and using web components from client-side frameworks.", source_url: "https://vaadin.com/docs/latest/components", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms vaadin/web-components latest stable version 25.3.9 (accessed 2026-12-12).","source_url":"https://github.com/vaadin/web-components/releases/tag/v25.3.9","source_tier":"tier2_registry_advisory","version_scope":"25.3.9","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Pricing page: Free forever $0 per developer/month, open source (Apache 2.0) free for commercial use; Pro plan shown with 30-day trial and no Pro amount in highlights. (accessed 2026-12-12).", "source_url": "https://vaadin.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Registry metadata (npm) lists Apache-2.0 for this package (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@vaadin%2Freact-components", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Vaadin releases."
   - "Per-component licence boundaries between core and commercial Vaadin components were not verified in this revision."

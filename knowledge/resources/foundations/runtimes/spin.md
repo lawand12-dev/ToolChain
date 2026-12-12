@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Built on Wasmtime; SDKs for Rust, Go, JavaScript/TypeScript, Python, and managed Fermyon Cloud hosting."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "4.3.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build small HTTP/event-driven microservices as WebAssembly components and want instant scaling, strong isolation, and local `spin up` parity with cloud."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The fermyon/spin repository LICENSE states Spin is distributed under the Apache License 2.0.", "source_url": "https://github.com/fermyon/spin/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Spin documentation describes Spin as a framework for developing and running serverless applications with WebAssembly.", "source_url": "https://developer.fermyon.com/spin/v3/documentation", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.3.1 confirmed via GitHub releases/latest redirects to tag v4.3.1 (official repo renamed fermyon/spin -> spinframework/spin). (accessed 2026-12-12).", "source_url": "https://github.com/spinframework/spin/releases/tag/v4.3.1", "source_tier": "tier1_official_primary", "version_scope": "4.3.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Spin release minor was not recorded; check spin.fermyon.com/releases before pinning an SDK or runtime version."
 spec:

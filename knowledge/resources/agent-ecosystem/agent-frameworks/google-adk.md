@@ -60,7 +60,7 @@ versions:
   scheme: semver
   latest_stable: "2.16.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-05-19"}]
 fit:
   use_when:
   - statement: You are building Python agents and want Google's ADK structure for agents, sessions, tools, evaluation, and deployment.
@@ -121,6 +121,12 @@ evidence:
   source_url: https://pypi.org/pypi/google-adk/json
   source_tier: tier2_registry_advisory
   version_scope: "2.16.1"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+  source_url: https://pypi.org/pypi/google-adk/json
+  source_tier: tier2_registry_advisory
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable google-adk version was not pinned during this verification; check PyPI or GitHub releases before pinning.

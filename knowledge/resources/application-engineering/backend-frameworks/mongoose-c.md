@@ -17,7 +17,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Dual-licensed: GPLv2 for evaluation, prototypes, and open-source products; commercial license for closed-source firmware. SPDX left null because a single identifier does not cover both tiers."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-002", claim: "Official site describes Mongoose as a full-stack embedded networking library for C and C++ in mongoose.c and mongoose.h, with TCP/IP stack, TLS 1.3, embedded HTTP/WebSocket server, MQTT, and OTA updates.", source_url: "https://mongoose.ws/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms cesanta/mongoose latest stable version 7.24 (accessed 2026-12-12).","source_url":"https://github.com/cesanta/mongoose/releases/tag/7.24","source_tier":"tier2_registry_advisory","version_scope":"7.24","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies GPL-2.0-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/cesanta/mongoose/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Official pricing page states: Repo Licensing section: Mongoose is dual-licensed — GPLv2 free for open source projects, or Commercial for closed-source products; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://github.com/cesanta/mongoose", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "SPDX is null: Mongoose is dual-licensed GPLv2/commercial per ev-001, so no single SPDX identifier is claimed; confirm the tier for your use."
   - "Name collision: this C library is not the JavaScript Mongoose MongoDB ODM, and no record for that ODM is linked here."

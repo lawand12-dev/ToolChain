@@ -34,7 +34,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "27.5.0"
   tracked_majors: []
 fit:
   use_when:
@@ -56,6 +56,7 @@ evidence:
   - {id: "ev-001", claim: "TablePlus' official site distributes the client under a proprietary per-user licence; no single SPDX licence covers the product.", source_url: "https://tableplus.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official TablePlus documentation covers connections, data editing, SQL editor, and supported databases.", source_url: "https://docs.tableplus.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: One-time purchase with no auto-renewal: $99/license for 1 seat, and perpetual team pricing from $79/seat starting with 3 seats, per official TablePlus pricing page. (accessed 2026-12-12).", "source_url": "https://tableplus.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 27.5.0 confirmed via Official TablePlus changelog (linked as Release Notes from tableplus.com/download): 'Version 27.5.0 (862) - PostgreSQL Types and MotherDuck', Release date: 11 December 2026, newest entry above 27.4.0. (accessed…", "source_url": "https://tableplus.com/blog/2017/02/changelogs.html", "source_tier": "tier1_official_primary", "version_scope": "27.5.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check tableplus.com before citing one."
   - "Current licence pricing and free-mode limits were not verified as a pinned record on 2026-12-11."

@@ -55,11 +55,12 @@ software_status:
   note: "Local repo is no longer actively maintained per its README; Notion directs users to the hosted Remote Notion MCP."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "2.6.2"
+  recommended_version: "2.6.2"
   lts: null
   tracked_majors:
     - major: "2"
@@ -145,6 +146,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+    source_url: https://www.npmjs.com/package/@notionhq/notion-mcp-server
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Local repository may be sunset by Notion; pin 2.6.2 if you depend on self-hosted stdio mode."
 spec:

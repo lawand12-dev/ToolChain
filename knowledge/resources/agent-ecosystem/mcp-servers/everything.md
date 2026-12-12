@@ -52,11 +52,12 @@ software_status:
   note: Demo/reference server in modelcontextprotocol/servers serving both protocol eras.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
-  latest_stable: null
+  latest_stable: "2.4.1"
+  recommended_version: "2.4.1"
   lts: null
   tracked_majors: []
 fit:
@@ -107,6 +108,12 @@ evidence:
   source_tier: tier2_registry_advisory
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://www.npmjs.com/package/@modelcontextprotocol/server-everything
+  source_tier: tier1_official_primary
+  version_scope: "2.4.1"
+  observed_at: '2026-12-12'
 unknowns:
 - Monorepo license transition means older contributions may remain MIT; per-file headers can differ.
 spec:

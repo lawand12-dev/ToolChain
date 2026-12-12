@@ -40,11 +40,11 @@ software_status:
   note: "Rust-native engine (name is historical; it serves many model families, not only Mistral models)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.8.1"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "mistral.rs repository is MIT-licensed and describes a Rust LLM inference engine with server and library usage.", "source_url": "https://github.com/exo-ml/mistral.rs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "mistral.rs releases page lists versioned Rust server releases for local and server deployment.", "source_url": "https://github.com/exo-ml/mistral.rs/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.8.1 confirmed via crates.io API: mistralrs crate max_stable_version = 0.8.1. (accessed 2026-12-12).", "source_url": "https://crates.io/api/v1/crates/mistralrs", "source_tier": "tier1_official_primary", "version_scope": "0.8.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Supported architectures, quantisation formats, and GPU backends change per release and were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -39,7 +39,7 @@ software_status:
   note: "OpenFeature is multi-language; this entry pins the JavaScript/TypeScript SDK as the representative package. Provider implementations are separate repositories."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,7 +56,9 @@ fit:
   tradeoffs:
     - statement: "Provider portability and a shared ecosystem of providers/hooks, traded against one more API layer between app code and flag service."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The OpenFeature JS SDK repository describes its server SDK for use in Node.js and similar runtimes.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:launchdarkly", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "OpenFeature provides a vendor-agnostic feature-flag evaluation API so application code can swap providers by configuration, while LaunchDarkly is a hosted feature-management platform with its own SDKs.", "status": "verified", "evidence_ids": ["ev-003"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -76,6 +78,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "works_with tie to tech:nodejs documented: The OpenFeature JS SDK repository describes its server SDK for use in Node.js and similar runtimes."
+    source_url: https://github.com/open-feature/js-sdk
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable @openfeature/js-sdk release number is not pinned in this entry; check open-feature/js-sdk releases before pinning."
 spec:

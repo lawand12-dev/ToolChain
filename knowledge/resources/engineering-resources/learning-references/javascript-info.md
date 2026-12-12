@@ -24,7 +24,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Free online textbook published in a public repository; exact licence expression was not pinned for this record."
   status: "unknown"
 platforms: ["browser", "cross-platform"]
@@ -34,7 +34,7 @@ software_status:
   note: "Long-running community textbook (formerly learn.javascript.ru lineage) covering modern JS with tasks and solutions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official javascript-tutorial/en.javascript.info repository publishes the JavaScript.info textbook source.", source_url: "https://github.com/javascript-tutorial/en.javascript.info", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The JavaScript.info site presents a modern JavaScript tutorial covering the language, browser APIs, and advanced topics with tasks.", source_url: "https://javascript.info/", source_tier: "tier1_official_primary", version_scope: "current site", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: LICENSE.md states the tutorial is licensed to almost everyone for free; short license includes Attribution and NonCommercial elements, per official repo. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/javascript-tutorial/en.javascript.info/master/LICENSE.md", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for textbook text and code examples was not pinned for this record on 2026-12-11; confirm in the repository before redistributing excerpts."
   - "Topic coverage changes over time and was not pinned section-by-section for this record; check the site table of contents."

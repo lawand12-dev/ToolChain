@@ -29,11 +29,11 @@ software_status:
   note: "TYPO3 follows an LTS-oriented maintenance cadence; confirm the current supported LTS line before committing to a project."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "14.3.13"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "TYPO3 CMS is distributed under the GNU General Public License v2.0 or later in the TYPO3/typo3 repository on GitHub.", source_url: "https://github.com/TYPO3/typo3/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official TYPO3 documentation covers Composer installation, backend editing, Fluid templates, extensions, and site management.", source_url: "https://docs.typo3.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 14.3.13 confirmed via Official TYPO3 GitHub tags page: newest tag is v14.3.13, above v13.4.41 (the parallel 13.4 LTS maintenance branch) and v14.3.12. (accessed 2026-12-12).", "source_url": "https://github.com/TYPO3/typo3/tags", "source_tier": "tier1_official_primary", "version_scope": "14.3.13", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version and current LTS line were not verified in this revision; check official TYPO3 releases."
   - "TYPO3 extension ecosystem maintenance per extension was not pinned here."

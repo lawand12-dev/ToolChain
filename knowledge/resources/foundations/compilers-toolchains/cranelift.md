@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Lives in the bytecodealliance/wasmtime repository shared with Wasmtime; repository link omitted here to keep catalog repository URLs unique."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.138.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You embed a JIT or AOT compiler backend in Rust and want fast machine-code emission without LLVM's build weight."
@@ -46,6 +46,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "opens
 evidence:
   - {"id": "ev-001", "claim": "The bytecodealliance/wasmtime repository LICENSE states the project including Cranelift is distributed under the Apache License 2.0.", "source_url": "https://github.com/bytecodealliance/wasmtime/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cranelift documentation describes cranelift-codegen as the core code generator crate translating Cranelift IR into executable machine code.", "source_url": "https://github.com/bytecodealliance/wasmtime/blob/main/cranelift/docs/index.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.138.1 confirmed via crates.io cranelift-codegen crate (the record's crates_crate external_id): max_stable_version 0.138.1; 0.139.0-rc.1 is the max (unstable) version and was excluded. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/cranelift-codegen", "source_tier": "tier1_official_primary", "version_scope": "0.138.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable cranelift-codegen minor was not recorded; pin cranelift crates together with the host runtime version."
   - "Cranelift shares the bytecodealliance/wasmtime repository with Wasmtime; repository link is null here to keep catalog repository URLs unique."

@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "WebKit files carry per-file licences (LGPL/BSD mixtures); no single SPDX identifier is recorded for JavaScriptCore.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model": "open_source_free", "summary": "WebKit files carry per-file licences (LGPL/BSD mixtures); no single SPDX identifier is recorded for JavaScriptCore.", "status": "verified", "evidence_ids": ["ev-001"]}
 platforms: [linux, macos, windows, ios, cross-platform]
 languages: ["JavaScript"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "WebKit documentation states JavaScriptCore source resides in the WebKit source tree under Source/JavaScriptCore, and WebKit files carry differing per-file licences.", "source_url": "https://docs.webkit.org/Deep%20Dive/JSC/JavaScriptCore.html", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "WebKit documentation describes JavaScriptCore as WebKit built-in ECMAScript engine composed of LLInt interpreter, baseline JIT, DFG, and FTL optimizing JIT.", "source_url": "https://docs.webkit.org/Deep%20Dive/JSC/JavaScriptCore.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: WebKit licensing page states WebKit is open source software with portions licensed under the LGPL and BSD licenses (JavaScriptCore ships as part of WebKit), per official WebKit page. (accessed 2026-12-12).", "source_url": "https://webkit.org/licensing/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: JavaScriptCore inherits per-file WebKit licences (LGPL/BSD mixtures)."
   - "The repository field is null because JavaScriptCore lives in the shared WebKit tree, not a standalone repo."

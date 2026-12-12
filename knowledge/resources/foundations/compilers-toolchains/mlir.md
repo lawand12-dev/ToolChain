@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Shares the llvm/llvm-project repository with LLVM and Clang; repository link omitted here to keep catalog repository URLs unique."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "23.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build a domain-specific compiler or accelerator backend in C++ and want reusable IR dialects with progressive lowering to LLVM IR."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The llvm/llvm-project LICENSE.TXT covering MLIR states distribution under Apache-2.0 with the LLVM exception.", "source_url": "https://github.com/llvm/llvm-project/blob/main/LICENSE.TXT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official MLIR documentation describes MLIR as a reusable infrastructure for building domain-specific compilers with dialects that progressively lower to LLVM IR.", "source_url": "https://mlir.llvm.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 23.1 confirmed via Official LLVM Project release 'Release LLVM 23.1.7' (releases/latest redirect target). (accessed 2026-12-12).", "source_url": "https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.7", "source_tier": "tier1_official_primary", "version_scope": "23.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable MLIR/LLVM major.minor was not recorded; check llvm.org releases before pinning a toolchain version. MLIR shares the llvm/llvm-project repository with LLVM and Clang."
 spec:

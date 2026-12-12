@@ -22,9 +22,9 @@ license:
   status: verified
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "Linked rdkit-pypi repo (RDKit Python wheels) is listed under the MIT license, per official repo page."
+  status: verified
 platforms: []
 languages: []
 software_status:
@@ -49,6 +49,7 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists rdkit version 2026.9.3 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/rdkit/json", "source_tier": "tier2_registry_advisory", "version_scope": "2026.9.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 6,899,720 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/rdkit", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/kuelumbus/rdkit-pypi/HEAD/LICENSE.md", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Linked rdkit-pypi repo (RDKit Python wheels) is listed under the MIT license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/kuelumbus/rdkit-pypi", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

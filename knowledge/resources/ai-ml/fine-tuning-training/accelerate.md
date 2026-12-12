@@ -48,7 +48,7 @@ versions:
   scheme: "semver"
   latest_stable: "1.16.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2024-10-07"}]
 fit:
   use_when:
     - {"statement": "You want HF/PyTorch training code to run on one GPU, many GPUs, or TPUs with a few lines changed via the Accelerator API.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +70,7 @@ evidence:
   - {"id": "ev-001", "claim": "Accelerate is Apache-2.0 licensed on GitHub (huggingface/accelerate) as a simple way to launch PyTorch models on almost any device/distributed configuration.", "source_url": "https://github.com/huggingface/accelerate/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Accelerate documentation covers the Accelerator API, mixed precision, distributed training, and checkpointing.", "source_url": "https://huggingface.co/docs/accelerate/index", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms accelerate latest stable version 1.16.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/accelerate/json","source_tier":"tier2_registry_advisory","version_scope":"1.16.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/accelerate/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; pin accelerate/PyTorch versions together in lockfiles.", "FSDP/DeepSpeed feature parity depends on the backend config you supply; defaults may not fit every model."]
 spec:
   package_ecosystem: "PyPI"

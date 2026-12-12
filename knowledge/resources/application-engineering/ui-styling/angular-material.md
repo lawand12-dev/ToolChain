@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "22.3.3"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "21", "status": "maintenance", "released_at": "2025-11-19"}, {"major": "22", "status": "current", "released_at": "2026-06-03"}]
 fit:
   use_when:
     - {statement: "You are building an Angular app and want Google's Material Design components built on the Angular CDK.", evidence_ids: ["ev-002"]}
@@ -57,6 +57,7 @@ evidence:
   - {id: "ev-001", claim: "Angular Material is distributed under the MIT License in the angular/components repository on GitHub.", source_url: "https://github.com/angular/components/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Angular Material getting-started guide covers installing @angular/material and @angular/cdk, theming, and component use.", source_url: "https://material.angular.io/guide/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @angular/material latest stable version 22.3.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@angular%2fmaterial","source_tier":"tier2_registry_advisory","version_scope":"22.3.3","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (21, 22) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://angular.dev/reference/releases", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Angular releases."
 spec:

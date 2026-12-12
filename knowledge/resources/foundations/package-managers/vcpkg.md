@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Manifest mode (`vcpkg.json`) is the recommended modern workflow.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: date_based, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: date_based, latest_stable: "2026.10.16", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You build CMake C++ projects and want curated ports built from source with one manifest file.
@@ -44,6 +44,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: The microsoft/vcpkg repository LICENSE.txt states vcpkg is distributed under the MIT License., source_url: 'https://github.com/microsoft/vcpkg/blob/master/LICENSE.txt', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: Microsoft's vcpkg documentation describes vcpkg as a C/C++ package manager with manifest mode and CMake/MSBuild integration., source_url: 'https://learn.microsoft.com/en-us/vcpkg/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id": "ev-003", "claim": "Latest stable version 2026.10.16 confirmed via GitHub releases/latest redirects to tag 2026.10.16 in official microsoft/vcpkg repo. (accessed 2026-12-12).", "source_url": "https://github.com/microsoft/vcpkg/releases/tag/2026.10.16", "source_tier": "tier1_official_primary", "version_scope": "2026.10.16", "observed_at": "2026-12-12"}
 unknowns:
   - vcpkg versions are monthly date-stamped baselines; no latest_stable is recorded.
 spec:

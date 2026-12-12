@@ -38,11 +38,11 @@ software_status:
   note: "Config via `.markdownlint-cli2.jsonc`/YAML or `.markdownlint.jsonc`; globs control which files are linted."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.24.2"
   lts: null
   tracked_majors: []
 fit:
@@ -82,6 +82,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 0.24.2 confirmed via npm registry markdownlint-cli2 latest = 0.24.2 (DavidAnson/markdownlint-cli2 packaging channel). (accessed 2026-12-12)."
+    source_url: https://www.npmjs.com/package/markdownlint-cli2
+    source_tier: tier1_official_primary
+    version_scope: "0.24.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable markdownlint-cli2 version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Exact rule defaults change between markdownlint releases; pin the tool and review new-rule failures on upgrade."

@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.1.1"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,8 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Paimon GitHub repository publishes Paimon under the Apache License 2.0.", source_url: https://github.com/apache/paimon, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Paimon documentation describes primary-key tables, append tables, changelog production, and compaction.", source_url: https://paimon.apache.org/docs/master/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.1.1 confirmed via GitHub releases/latest redirects to tag release-2.1.1 in official apache/paimon repo. (accessed 2026-12-12).", "source_url": "https://github.com/apache/paimon/releases/tag/release-2.1.1", "source_tier": "tier1_official_primary", "version_scope": "2.1.1", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 2.1.1 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12).", "source_url": "https://github.com/apache/paimon/releases/tag/release-2.1.1", "source_tier": "tier1_official_primary", "version_scope": "2.1.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Classification note: Paimon is an Apache project and table format, recorded here as an engineering_resource with subtype open_standard."
@@ -118,7 +120,7 @@ CREATE TABLE orders (
 - Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
 
 ## Version notes
-- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+- Exact latest stable version is not verified in this record (`versions.latest_stable: "2.1.1"`); pin versions from official release notes.
 - Classification is recorded in unknowns: a project plus table format classified here as open_standard.
 
 ## Sources and unknowns

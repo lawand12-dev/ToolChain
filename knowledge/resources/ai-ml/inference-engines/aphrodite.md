@@ -47,7 +47,7 @@ versions:
   scheme: "semver"
   latest_stable: "0.25.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-09-28"}]
 fit:
   use_when:
     - {"statement": "You want a vLLM-like OpenAI-compatible serving engine from the Aphrodite codebase for supported models.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -70,6 +70,7 @@ evidence:
   - {"id": "ev-001", "claim": "Aphrodite Engine repository is Apache-2.0 licensed and describes a vLLM-derived serving engine for LLMs.", "source_url": "https://github.com/Predibase/Aphrodite-Engine", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Aphrodite releases page lists versioned engine releases derived from the vLLM serving lineage.", "source_url": "https://github.com/Predibase/Aphrodite-Engine/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms aphrodite-engine latest stable version 0.25.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/aphrodite-engine/json","source_tier":"tier2_registry_advisory","version_scope":"0.25.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aphrodite-engine/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Current maintenance activity and feature parity with upstream vLLM were not asserted; check the releases page before new adoption."
   - "Supported models and the exact CLI flags vary by engine version and were not pinned here."

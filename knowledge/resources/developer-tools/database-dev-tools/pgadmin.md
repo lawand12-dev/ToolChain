@@ -31,11 +31,11 @@ software_status:
   note: "The standard PostgreSQL GUI admin tool; runs as a desktop app or a web server for teams."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.20"
   tracked_majors: []
 fit:
   use_when:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official pgAdmin site presents pgAdmin as a free open-source PostgreSQL administration platform under the PostgreSQL License.", source_url: "https://www.pgadmin.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official pgAdmin documentation covers server management, query tool, object browser, backup, and monitoring features.", source_url: "https://www.pgadmin.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 9.20 confirmed via Official pgAdmin FTP listing: newest version directory v9.20 (10-Dec-2026) above v9.19 (29-Oct-2026) in the parent pgadmin4 listing; docs nav also tops at Version 9.20. (accessed 2026-12-12).", "source_url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/", "source_tier": "tier1_official_primary", "version_scope": "9.20", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check pgadmin.org downloads before citing one."
   - "Team server deployments add hosting/auth configuration choices that are site-specific and were not pinned here."

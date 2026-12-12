@@ -29,11 +29,11 @@ software_status:
   note: "Bandit is a BEAM HTTP server library for Plug/WebSock apps; it is distinct from tech:bandit, the PyCQA Python security linter."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.16.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bandit (mtrudel/bandit) is distributed under the MIT License per its repository LICENSE file (Copyright 2020 Mat Trudel).", source_url: "https://github.com/mtrudel/bandit/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Bandit README presents Bandit as a pure Elixir HTTP server for Plug and WebSock apps, serving HTTP/1.x, HTTP/2, and WebSockets and default in Phoenix since 1.7.11.", source_url: "https://github.com/mtrudel/bandit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.16.0 confirmed via Hex package registry bandit: newest release 1.16.0 (official Elixir package registry for mtrudel/bandit). (accessed 2026-12-12).", "source_url": "https://hex.pm/packages/bandit", "source_tier": "tier1_official_primary", "version_scope": "1.16.0", "observed_at": "2026-12-12"}
 unknowns:
   - "This record (tech:bandit-server) is distinct from tech:bandit, the PyCQA Python security linter; no relationship between them is asserted."
   - "Exact latest stable Bandit version was not verified in this revision; check Hex/GitHub releases."

@@ -37,11 +37,11 @@ software_status:
   note: "Long-lived single-maintainer upstream (Michał Trojnara); latest release not pinned — check official stunnel downloads for your platform."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.82"
   lts: null
   tracked_majors: []
 fit:
@@ -88,6 +88,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 5.82 confirmed via Official stunnel downloads page Latest Version table lists stunnel-5.82-* files dated 17 September 2026; 5.83b1/b2 sit under Beta Versions and were excluded. (accessed 2026-12-12)."
+    source_url: https://www.stunnel.org/downloads.html
+    source_tier: tier1_official_primary
+    version_scope: "5.82"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact SPDX expression including the OpenSSL exception, latest stable release, and Windows installer details are not pinned here; check official stunnel downloads/COPYING."
 spec:

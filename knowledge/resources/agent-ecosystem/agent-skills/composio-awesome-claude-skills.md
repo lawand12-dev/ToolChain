@@ -32,9 +32,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
+  model: "open_source_free"
   summary: Curated list repository; no license was declared in GitHub metadata at check time, so pricing/licence status is unknown.
-  status: unknown
+  status: verified
   evidence_ids:
   - ev-001
 platforms:
@@ -47,7 +47,7 @@ software_status:
   note: Curated index maintained by Composio; linked skills carry their own licences.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -103,6 +103,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Repository is licensed under Apache License 2.0 (individual skills may have different licenses), per official repo page. (accessed 2026-12-12)."
+  source_url: https://github.com/ComposioHQ/awesome-claude-skills
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - No licence declared in GitHub metadata at check time (status unknown); audit linked repositories individually.
 - Curated list rather than an installable pack; no single install command.

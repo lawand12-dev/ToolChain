@@ -45,7 +45,7 @@ versions:
   scheme: semver
   latest_stable: "0.20.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2024-10-28"}]
 fit:
   use_when:
   - statement: Your Python automation must drive a real Chromium browser over CDP with no WebDriver or Selenium layer.
@@ -92,6 +92,12 @@ evidence:
   source_url: https://pypi.org/pypi/zendriver/json
   source_tier: tier2_registry_advisory
   version_scope: "0.20.1"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+  source_url: https://pypi.org/pypi/zendriver/json
+  source_tier: tier2_registry_advisory
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Served-page behaviour against specific bot-detection systems was not pinned here.

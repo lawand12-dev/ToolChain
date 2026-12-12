@@ -27,11 +27,11 @@ software_status:
   note: "Ships with LLVM/Clang; repository link omitted here because clang-tidy shares the llvm/llvm-project repository already used by LLVM and Clang."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "23.1.7"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The llvm/llvm-project LICENSE.TXT covering clang-tidy states distribution under Apache-2.0 with the LLVM exception.", "source_url": "https://github.com/llvm/llvm-project/blob/main/LICENSE.TXT", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official clang-tidy documentation lists checks, .clang-tidy configuration, fix-its, and compilation-database usage.", "source_url": "https://clang.llvm.org/extra/clang-tidy/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 23.1.7 confirmed via clang-tidy shares LLVM Project release versioning with no separate numbering; official LLVM releases page shows 'LLVM 23.1.7 Latest' (clang+llvm-23.1.7 artifacts), the same evidence recorded for tech:clang in wave…", "source_url": "https://github.com/llvm/llvm-project/releases", "source_tier": "tier1_official_primary", "version_scope": "23.1.7", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable clang-tidy (LLVM) version was not pinned in this entry; check LLVM/Clang releases before pinning."
   - "Check lists and header-filter defaults evolve per LLVM release; pin version and .clang-tidy config together."

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Fork of MicroPython with Adafruit-Blinka-compatible libraries, USB mass-storage code deployment, and bundle ecosystem."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "11.0.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You teach embedded Python or ship maker/education devices where drag-and-drop deployment and friendly libraries matter."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "PyPI", "openssf_sc
 evidence:
   - {"id": "ev-001", "claim": "The adafruit/circuitpython repository LICENSE states CircuitPython is distributed under the MIT License.", "source_url": "https://github.com/adafruit/circuitpython/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official CircuitPython documentation describes CircuitPython as MicroPython-based Python for education with Adafruit libraries and workflows.", "source_url": "https://docs.circuitpython.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 11.0.0 confirmed via Official adafruit/circuitpython GitHub latest release tag 11.0.0. (accessed 2026-12-12).", "source_url": "https://github.com/adafruit/circuitpython/releases/tag/11.0.0", "source_tier": "tier1_official_primary", "version_scope": "11.0.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable CircuitPython release per board was not recorded; check circuitpython.org/downloads before flashing fleets."
 spec:

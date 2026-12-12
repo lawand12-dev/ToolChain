@@ -17,7 +17,7 @@ license:
   status: "verified"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Core Swagger open-source tools are free under Apache-2.0; hosted SwaggerHub plans are commercial and were not verified here."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "Swagger UI, the flagship Swagger tooling repository swagger-api/swagger-ui, is distributed under the Apache License 2.0 on GitHub.", source_url: "https://github.com/swagger-api/swagger-ui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Swagger documentation describes Swagger UI, Swagger Editor, and related tools for OpenAPI design, documentation, and interactive API exploration.", source_url: "https://swagger.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms swagger-api/swagger-ui latest stable version 5.36.0 (accessed 2026-12-12).","source_url":"https://github.com/swagger-api/swagger-ui/releases/tag/v5.36.0","source_tier":"tier2_registry_advisory","version_scope":"5.36.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Swagger UI repo states SwaggerUI is licensed under the Apache 2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/swagger-api/swagger-ui", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable versions per Swagger tool were not verified in this revision; each tool releases independently."
   - "SwaggerHub hosted plan pricing and feature boundaries were not verified in this revision."

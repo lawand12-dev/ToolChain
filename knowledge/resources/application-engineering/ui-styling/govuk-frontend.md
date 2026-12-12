@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "6.6.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "6", "status": "current", "released_at": "2026-02-09"}]
 fit:
   use_when:
     - {statement: "You are building a UK public-sector service that must follow the GOV.UK Design System styles and components.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "GOV.UK Frontend codebase is released under the MIT License in the alphagov/govuk-frontend repository on GitHub.", source_url: "https://github.com/alphagov/govuk-frontend", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GOV.UK Frontend documentation covers installing the package, Nunjucks macros, components, Sass, and the JavaScript API.", source_url: "https://frontend.design-system.service.gov.uk", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms govuk-frontend latest stable version 6.6.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/govuk-frontend","source_tier":"tier2_registry_advisory","version_scope":"6.6.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/govuk-frontend", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official GOV.UK Frontend releases."
   - "GOV.UK Frontend major-version upgrade specifics were not pinned in this revision."

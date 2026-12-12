@@ -34,11 +34,11 @@ software_status:
   note: "Free Apache-2.0 IDE with no proprietary edition split; output of the Apache NetBeans project."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "32"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official apache/netbeans repository publishes Apache NetBeans under the Apache License 2.0 terms.", source_url: "https://github.com/apache/netbeans", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache NetBeans documentation covers getting started, projects, debugging, and IDE configuration.", source_url: "https://netbeans.apache.org/front/main/help/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 32 confirmed via Official Apache NetBeans downloads page: 'Latest release Apache NetBeans 32 ... released on November 16, 2026'. (accessed 2026-12-12).", "source_url": "https://netbeans.apache.org/download/index.html", "source_tier": "tier1_official_primary", "version_scope": "32", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check netbeans.apache.org downloads before citing one."
   - "Bundled third-party components keep their own licences; confirm component terms before redistributing a custom bundle."

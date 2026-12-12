@@ -29,11 +29,11 @@ software_status:
   note: "Stride is the maintained successor line to Xenko; pin editor and runtime versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.4.3"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The Stride3D/Stride repository distributes Stride under the MIT License.", source_url: "https://github.com/Stride3D/Stride", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Stride documentation covers the editor, scenes, C# scripting, and deployment targets.", source_url: "https://doc.stride3d.net/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.4.3 confirmed via GitHub releases/latest redirects to tag releases/4.4.3 in official Stride3D/Stride repo. (accessed 2026-12-12).", "source_url": "https://github.com/Stride3D/Stride/releases/tag/releases/4.4.3", "source_tier": "tier1_official_primary", "version_scope": "4.4.3", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Stride version was not verified in this revision; check official Stride releases."
   - "Exact latest stable Stride version was not verified in this revision; check the Stride releases."

@@ -40,11 +40,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.4.2"
   lts: null
   tracked_majors: []
 fit:
@@ -71,6 +71,7 @@ lock_in:
 evidence:
   - {id: "ev-001", claim: "The serilog/serilog repository publishes Serilog under the Apache License 2.0.", source_url: "https://github.com/serilog/serilog", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Serilog site and repository describe structured logging, enrichment, and sink packages via NuGet.", source_url: "https://serilog.net/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.4.2 confirmed via NuGet Serilog package versions: highest stable (non-prerelease) version is 4.4.2; the only later entries are 4.4.3-dev-* prerelease builds (flat-container index). (accessed 2026-12-12).", "source_url": "https://www.nuget.org/packages/Serilog", "source_tier": "tier1_official_primary", "version_scope": "4.4.2", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Serilog version was not verified in this revision; versions.latest_stable is intentionally null."
   - "Individual sink package maintenance and versions were not verified in this record; vet each sink before production use."

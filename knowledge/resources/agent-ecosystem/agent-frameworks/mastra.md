@@ -60,7 +60,7 @@ versions:
   scheme: semver
   latest_stable: "1.43.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2026-01-20"}]
 fit:
   use_when:
   - statement: You are building TypeScript AI agents or applications and want agents, workflows, tools, memory, and retrieval in one framework.
@@ -121,6 +121,12 @@ evidence:
   source_url: https://registry.npmjs.org/mastra
   source_tier: tier2_registry_advisory
   version_scope: "1.43.0"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+  source_url: https://registry.npmjs.org/mastra
+  source_tier: tier2_registry_advisory
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable Mastra version was not pinned during this verification; check npm or GitHub releases before budgeting an upgrade.

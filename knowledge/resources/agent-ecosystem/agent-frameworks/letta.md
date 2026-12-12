@@ -58,7 +58,7 @@ versions:
   scheme: semver
   latest_stable: "1.12.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2025-11-19"}]
 fit:
   use_when:
   - statement: You need agents with long-running persistent memory that survives across sessions, not just in-context history.
@@ -121,6 +121,12 @@ evidence:
   source_url: https://pypi.org/pypi/letta-client/json
   source_tier: tier2_registry_advisory
   version_scope: "1.12.1"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+  source_url: https://pypi.org/pypi/letta-client/json
+  source_tier: tier2_registry_advisory
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Hosted Letta Cloud pricing/plan limits were not pinned here.

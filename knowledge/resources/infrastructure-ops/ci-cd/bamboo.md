@@ -36,11 +36,11 @@ software_status:
   note: "Bamboo is a self-hosted Server/Data Center product (no SaaS equivalent); check Atlassian lifecycle/EOL notices before new deployments."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: "13.0"
   lts: null
   tracked_majors: []
 fit:
@@ -87,6 +87,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 13.0 confirmed via Official Atlassian Bamboo release notes page is headed 'Bamboo Data Center 13.0' and lists 13.0 ahead of 12.1/12.0/11.0 as the newest release line (no higher line listed). (accessed 2026-12-12)."
+    source_url: https://confluence.atlassian.com/bamboo/bamboo-release-notes-289276813.html
+    source_tier: tier1_official_primary
+    version_scope: "13.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Current Bamboo release numbers, Server versus Data Center lifecycle dates, and licence prices are not pinned here; check Atlassian lifecycle pages."
 spec:

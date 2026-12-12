@@ -39,7 +39,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2020-12"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "The official json-schema-org/json-schema-spec repository publishes the JSON Schema specification documents.", source_url: "https://github.com/json-schema-org/json-schema-spec", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official JSON Schema specification page describes JSON Schema as a vocabulary for validating JSON document structure.", source_url: "https://json-schema.org/specification", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/json-schema-org/json-schema-spec/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 2020-12 confirmed via Official JSON Schema specification page: 'The current version is 2020-12' (previous version 2019-09). (accessed 2026-12-12).", "source_url": "https://json-schema.org/specification", "source_tier": "tier1_official_primary", "version_scope": "2020-12", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression of the specification repository was not verified for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable spec version/draft number was not pinned for this record; declare the $schema draft your validators implement."

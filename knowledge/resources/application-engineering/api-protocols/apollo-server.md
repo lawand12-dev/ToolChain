@@ -38,6 +38,7 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "6.0.0"
+  tracked_majors: [{"major": "4", "status": "eol", "released_at": "2022-10-10"}, {"major": "6", "status": "current", "released_at": "2026-12-10"}]
 fit:
   use_when:
     - {statement: "You are implementing a GraphQL API in Node.js/TypeScript and want a maintained server with resolvers, context, plugins, and an explorer.", evidence_ids: ["ev-002"]}
@@ -72,6 +73,12 @@ evidence:
     source_url: https://registry.npmjs.org/@apollo%2fserver
     source_tier: tier2_registry_advisory
     version_scope: "6.0.0"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Tracked majors (4, 6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://www.apollographql.com/docs/apollo-server/previous-versions
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns: ["Exact latest @apollo/server major/patch was not verified in this revision; check npm/releases for the current major."]
 spec:

@@ -48,7 +48,7 @@ versions:
   scheme: "semver"
   latest_stable: "3.4.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2025-03-15"}]
 fit:
   use_when:
     - {"statement": "You need strong tabular classification/regression with fast histogram training on CPU or GPU.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,7 @@ evidence:
   - {"id": "ev-001", "claim": "The dmlc/xgboost repository is Apache-2.0 licensed and presents XGBoost gradient boosting.", "source_url": "https://github.com/dmlc/xgboost", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "XGBoost documentation covers training, prediction, and the scikit-learn API.", "source_url": "https://xgboost.readthedocs.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms xgboost latest stable version 3.4.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/xgboost/json","source_tier":"tier2_registry_advisory","version_scope":"3.4.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/xgboost/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "GPU histogram/device support and optional interfaces vary by build; pin wheel, CUDA build, and driver together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

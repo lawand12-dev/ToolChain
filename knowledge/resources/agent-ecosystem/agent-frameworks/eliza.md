@@ -45,7 +45,7 @@ versions:
   scheme: semver
   latest_stable: "2.0.5"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-11-11"}]
 fit:
   use_when:
   - statement: You are building a long-running autonomous TypeScript agent defined by a character/persona with memory and plugins.
@@ -92,6 +92,12 @@ evidence:
   source_url: https://registry.npmjs.org/@elizaos%2fcore
   source_tier: tier2_registry_advisory
   version_scope: "2.0.5"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+  source_url: https://registry.npmjs.org/%40elizaos%2Fcore
+  source_tier: tier2_registry_advisory
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.

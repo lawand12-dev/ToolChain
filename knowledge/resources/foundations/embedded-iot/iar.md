@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "Proprietary IAR licence sold by architecture/edition under IAR terms; exact pricing was not recorded.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {model: "paid", summary: "Proprietary IAR licence sold by architecture/edition under IAR terms; exact pricing was not recorded.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["windows"]
 languages: ["C", "C++"]
 software_status:
@@ -44,6 +44,7 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "IAR's documentation portal publishes user documentation for IAR releases under proprietary product terms rather than an SPDX licence.", source_url: "https://docs.iar.com/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "IAR documentation covers Embedded Workbench releases and tools including the compiler, debugger, and build utilities for embedded targets.", source_url: "https://docs.iar.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official IAR site pitches its embedded platform with flexible licensing and cost-effective deployment; no public price amount was shown in highlights (commercial tool, quote/trial-led). (accessed 2026-12-12).", "source_url": "https://www.iar.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: IAR Embedded Workbench is proprietary commercial software sold under IAR licence terms."
   - "The exact latest EWARM/EWxx major you licence and the architectures covered were not recorded; check iar.com before pinning."

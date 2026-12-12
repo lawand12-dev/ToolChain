@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Browserify is a mature, widely cached tool; development is slow as webpack/esbuild dominate new builds."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "17.0.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You maintain a legacy browser bundle built on Browserify transforms and the CommonJS require graph."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The browserify/browserify repository LICENSE states Browserify is distributed under the MIT license.", "source_url": "https://github.com/browserify/browserify", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Browserify presents itself as letting you require modules in the browser by bundling Node-style packages for browser use.", "source_url": "https://browserify.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 17.0.1 confirmed via Official browserify/browserify GitHub latest release tag v17.0.1; npm browserify latest 17.0.1 agrees. (accessed 2026-12-12).", "source_url": "https://github.com/browserify/browserify/releases/tag/v17.0.1", "source_tier": "tier1_official_primary", "version_scope": "17.0.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Browserify release was not recorded; check browserify.org before pinning transforms."
   - "Which Browserify transforms your legacy bundle depends on was not recorded."

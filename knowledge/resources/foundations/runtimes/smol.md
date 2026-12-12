@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Minimal building-block runtime from the smol-rs collective; complement to async-io and async-executor crates."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.0.2", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You want a small Rust async runtime assembled from composable blocks, or only an executor wrapper around async-io."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "opens
 evidence:
   - {"id": "ev-001", "claim": "The smol-rs/smol repository distributes smol under the MIT License or Apache License 2.0 as shown in its LICENSE-MIT and LICENSE-APACHE files.", "source_url": "https://github.com/smol-rs/smol/blob/master/LICENSE-MIT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official smol documentation describes smol as a small fast async runtime composed of smaller async-io, async-task, and async-executor crates.", "source_url": "https://docs.rs/smol/latest/smol/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.0.2 confirmed via GitHub releases/latest redirects to tag v2.0.2 in official smol-rs/smol repo (crates.io max_stable_version agrees). (accessed 2026-12-12).", "source_url": "https://github.com/smol-rs/smol/releases/tag/v2.0.2", "source_tier": "tier1_official_primary", "version_scope": "2.0.2", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable smol minor was not recorded; pin smol together with async-io and async-executor versions in Cargo.lock."
 spec:

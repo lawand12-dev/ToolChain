@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public research code/data release; exact dataset access and licence terms were not pinned for this record."
   status: "unknown"
 platforms: ["cross-platform"]
@@ -61,6 +61,7 @@ evidence:
   - {id: "ev-001", claim: "The official SWE-Gym/SWE-Gym repository publishes code for the paper Training Software Engineering Agents and Verifiers with SWE-Gym.", source_url: "https://github.com/SWE-Gym/SWE-Gym", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The SWE-Gym paper describes 2,438 real-world Python task instances, each with a codebase, executable runtime, unit tests, and a natural-language task.", source_url: "https://arxiv.org/abs/2412.21139", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms SWE-Gym/SWE-Gym license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/SWE-Gym/SWE-Gym/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the Apache-2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/SWE-Gym/SWE-Gym", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact dataset access terms and licence expression were not pinned for this record on 2026-12-11; confirm in the repository before redistributing tasks."
   - "Latest stable dataset revision/split names were not pinned for this record; cite the SWE-Gym split and commit you trained or evaluated on."

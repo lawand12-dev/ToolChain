@@ -33,11 +33,11 @@ software_status:
   note: "Long-lived curses Git browser by Jonas Fonseca; mature and stable, with a slower release cadence than Rust TUIs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.6.1"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official jonas/tig repository publishes tig under the GNU General Public License version 2 terms.", source_url: "https://github.com/jonas/tig", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The tig project site presents tig as a text-mode interface for browsing Git repositories, with history, blame, and stash views.", source_url: "https://jonas.github.io/tig/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.6.1 confirmed via Official tig GitHub releases: 'tig-2.6.1' marked Latest (tag tig-2.6.1). (accessed 2026-12-12).", "source_url": "https://github.com/jonas/tig/releases", "source_tier": "tier1_official_primary", "version_scope": "2.6.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "tig's man page is the canonical keybinding reference; bindings differ from lazygit/gitui, so do not muscle-memory across tools."

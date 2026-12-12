@@ -29,11 +29,11 @@ software_status:
   note: "LSP server for Rust: goto-definition, diagnostics from rustc/clippy integrations, assists/refactorings, and inlay hints configured in editor settings."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026-12-07"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "rust-analyzer is dual-licensed under MIT and Apache-2.0 (LICENSE-MIT and LICENSE-APACHE in the official repository).", source_url: "https://github.com/rust-lang/rust-analyzer", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official rust-analyzer documentation (The Book) describes its LSP features, installation, and editor configuration.", source_url: "https://rust-analyzer.github.io/book/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2026-12-07 confirmed via GitHub releases/latest redirects to tag 2026-12-07 in official rust-lang/rust-analyzer repo. (accessed 2026-12-12).", "source_url": "https://github.com/rust-lang/rust-analyzer/releases/tag/2026-12-07", "source_tier": "tier1_official_primary", "version_scope": "2026-12-07", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable rust-analyzer version was not pinned in this entry; check releases matching the pinned Rust toolchain."
   - "Feature/assist availability varies by release and by cargo workspace shape; verify diagnostics behaviour for the pinned pair."

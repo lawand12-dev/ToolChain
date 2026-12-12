@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "SDCC is actively maintained as the principal open-source C compiler for small microcontroller families."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "4.6.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You write firmware in C for 8051, Z80-class, STM8, or similar small microcontrollers and need an open cross-compiler."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The SDCC project site presents SDCC as free software distributed under the GNU General Public License for small-device development.", "source_url": "https://sdcc.sourceforge.io/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The SDCC project site describes SDCC as a C compiler for 8051, Z80, STM8, and other small-device targets generating assembly code.", "source_url": "https://sdcc.sourceforge.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.6.0 confirmed via Official SDCC homepage news: '2026-06-22: SDCC 4.6.0 released' (4.6.0 RC2 on 2026-06-14 is earlier). (accessed 2026-12-12).", "source_url": "https://sdcc.sourceforge.io/", "source_tier": "tier1_official_primary", "version_scope": "4.6.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable SDCC release minor was not recorded; check sdcc.sourceforge.io before pinning a toolchain version."
   - "Which SDCC port (mcs51, z80, stm8, pic14/pic16) and device support your firmware needs was not recorded."

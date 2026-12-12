@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "LGPL-3.0-only"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -94,6 +94,12 @@ evidence:
     source_url: https://github.com/cyberark/conjur/releases/tag/v1.27.0
     source_tier: tier2_registry_advisory
     version_scope: "1.27.0"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "LICENSE file text in the project repository identifies LGPL-3.0-only terms (accessed 2026-12-12)."
+    source_url: https://raw.githubusercontent.com/cyberark/conjur/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns:
   - "Exact SPDX licence expressions per component, latest stable Conjur release, and OSS-vs-enterprise feature boundaries are not pinned here; check official CyberArk Conjur docs/repo before standardising."

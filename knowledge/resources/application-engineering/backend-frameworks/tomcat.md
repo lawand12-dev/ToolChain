@@ -29,11 +29,11 @@ software_status:
   note: "Tomcat releases follow numbered major lines tied to Jakarta EE/JDK baselines; exact latest stable is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "11.0.30"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The apache/tomcat repository LICENSE begins with the Apache License, Version 2.0 text; bundled subcomponents carry separate notices.", source_url: "https://github.com/apache/tomcat/blob/main/LICENSE", source_tier: tier1_official_primary, version_scope: "main", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache Tomcat documentation covers the servlet container, connectors, JSP, deployment, configuration, and security for the adopted version line.", source_url: "https://tomcat.apache.org/tomcat-10.1-doc/", source_tier: tier1_official_primary, version_scope: "10.1-doc", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 11.0.30 confirmed via Official Apache Tomcat homepage news: 'Tomcat 11.0.30 Released' (2026-12-08), the highest version series among the parallel stable branches announced the same week (10.1.63 on 2026-12-09 and 9.0.125 on…", "source_url": "https://tomcat.apache.org/", "source_tier": "tier1_official_primary", "version_scope": "11.0.30", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Tomcat release and its Jakarta EE/JDK baseline are not pinned here; check the adopted version line's official documentation."
   - "Whether a given deployment keeps the default connectors, session persistence, and clustering settings of a distribution was not verified."

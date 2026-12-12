@@ -30,9 +30,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "enterprise"
+  summary: "Official pricing URL redirects to Ona's contact-sales page; no public plan prices were shown in the scraped highlights."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -42,7 +42,7 @@ software_status:
   note: Hosted cloud development environment service; exact pricing, quotas, and any self-hosted variants were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -99,6 +99,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Official pricing URL redirects to Ona's contact-sales page; no public plan prices were shown in the scraped highlights. (accessed 2026-12-12)."
+  source_url: https://www.gitpod.io/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact pricing, workspace quotas, and plan limits were not pinned during this verification.
 - Self-hosted or bring-your-own-cloud variants and their terms were not pinned here.

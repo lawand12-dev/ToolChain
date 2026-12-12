@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Gentoo source-based distribution package manager; binary packages are increasingly supported alongside ebuilds."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: major_minor, latest_stable: "3.0.84", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You run Gentoo and want per-host compiled packages tuned with USE flags, or maintain ebuilds for local packages."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The Gentoo Portage repository COPYING states Portage is distributed under the GNU General Public License version 2.", "source_url": "https://gitweb.gentoo.org/proj/portage.git", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Gentoo wiki describes Portage as the package management system for Gentoo that installs and manages software from ebuilds.", "source_url": "https://wiki.gentoo.org/wiki/Portage", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.0.84 confirmed via Official Gentoo package page for sys-apps/portage lists 3.0.84 as the newest version (corroborated by official repo tag portage-3.0.84; gitweb tag URL returned 502 during checks). (accessed 2026-12-12).", "source_url": "https://packages.gentoo.org/packages/sys-apps/portage", "source_tier": "tier1_official_primary", "version_scope": "3.0.84", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Portage minor was not recorded; check gentoo.org before scripting output."
   - "Default binary-package behaviour for your Gentoo profile was not recorded."

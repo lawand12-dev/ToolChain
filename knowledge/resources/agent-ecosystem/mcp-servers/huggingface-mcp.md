@@ -50,11 +50,12 @@ software_status:
   note: Hosted remote server at huggingface.co/mcp plus open server code; anonymous callers get read-only discovery.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
-  latest_stable: null
+  latest_stable: "0.5.7"
+  recommended_version: "0.5.7"
   lts: null
   tracked_majors: []
 fit:
@@ -100,6 +101,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://github.com/huggingface/hf-mcp-server/releases/tag/v0.5.7
+  source_tier: tier1_official_primary
+  version_scope: "0.5.7"
+  observed_at: '2026-12-12'
 unknowns:
 - Local self-hosting details beyond the hosted endpoint and Claude connector flows were not recorded.
 spec:

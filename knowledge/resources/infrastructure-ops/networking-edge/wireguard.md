@@ -37,11 +37,11 @@ software_status:
   note: "WireGuard is in the Linux kernel mainline; wireguard-go and platform apps are the userspace implementations. Recorded as developer_tool per catalog brief."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "rolling"
-  latest_stable: null
+  latest_stable: "1.0.20260223"
   lts: null
   tracked_majors: []
 fit:
@@ -81,6 +81,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 1.0.20260223 confirmed via Newest tag (v1.0.20260223) in the official wireguard-tools repo on git.zx2c4.com (author's site); the kernel component has been in-tree upstream since 5.6 with no unified newer release. (accessed 2026-12-12)."
+    source_url: https://git.zx2c4.com/wireguard-tools/tag/?h=v1.0.20260223
+    source_tier: tier1_official_primary
+    version_scope: "1.0.20260223"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest WireGuard kernel/tools release numbers are not pinned in this partially verified entry; check wireguard.com and your distro packages."
 spec:

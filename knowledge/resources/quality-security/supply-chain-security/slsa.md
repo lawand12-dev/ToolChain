@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Open specification; costs depend on the tooling/vendors used to generate and verify provenance."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
@@ -37,7 +37,7 @@ software_status:
   note: "Defines tracks (notably the Build track, levels 0-3) and provenance requirements rather than an installable binary."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -81,6 +81,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Official pricing page states: Official site describes SLSA as a security framework/checklist of standards and controls, part of the Open Source Security Foundation, with public documentation; no price stated. (accessed 2026-12-12)."
+    source_url: https://slsa.dev/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact normative SLSA specification version adopted by your tooling was not pinned in this entry; pin the spec version in provenance expectations."
   - "License terms for SLSA specification text/repositories were not pinned in this entry; verify before redistributing spec content."

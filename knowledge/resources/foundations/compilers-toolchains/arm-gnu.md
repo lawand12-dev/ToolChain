@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Arm GNU Toolchain is Arm's validated, twice-yearly packaged release of GCC, Binutils, GDB, glibc/Newlib for Arm architectures."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "major_minor", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "major_minor", latest_stable: "16.2.rel1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You cross-compile bare-metal or Linux C/C++ for Cortex-A/R/M and Neoverse targets and want a validated free Arm-supplied toolchain."
@@ -44,6 +44,7 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "Arm's GNU Toolchain page states the toolchain is free to download and use, integrating GCC, Binutils, glibc, Newlib, and GDB under their component licences.", source_url: "https://developer.arm.com/dev2/Tools%20and%20Software/GNU%20Toolchain", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Arm's GNU Toolchain overview lists support for C/C++ on Arm A, R, and M profile CPUs (Cortex-A/R/M and Neoverse) with bare-metal and Linux variants.", source_url: "https://developer.arm.com/dev2/Tools%20and%20Software/GNU%20Toolchain", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 16.2.rel1 confirmed via Arm GitLab gnu-toolchains-for-arm generic package 'gnu-toolchain' version 16.2.rel1 created 2026-12-09 is the newest package (next: 15.3.rel2, 2026-10-12); developer.arm.com states new releases from 15.3.Rel1…", "source_url": "https://gitlab.arm.com/tooling/gnu-toolchains-for-arm/-/packages/5371", "source_tier": "tier1_official_primary", "version_scope": "16.2.rel1", "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: Arm GNU Toolchain bundles GCC/Binutils/GDB (GPL) and glibc/Newlib (LGPL/BSD-style) components under separate terms."
   - "The exact latest Arm GNU Toolchain release for your host/target variant was not recorded; check Arm developer downloads before pinning."

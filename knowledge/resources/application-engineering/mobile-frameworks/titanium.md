@@ -29,11 +29,11 @@ software_status:
   note: "This record covers the original Appcelerator Titanium line, now archived; any community continuation is a separate stewardship."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "14.0.1.GA"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The appcelerator/titanium_mobile repository is the historical source for Appcelerator Titanium under Apache-2.0 terms.", source_url: "https://github.com/appcelerator/titanium_mobile", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Appcelerator Titanium documentation historically presented JavaScript apps compiled against native iOS and Android platform APIs.", source_url: "https://www.appcelerator.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 14.0.1.GA confirmed via Official Titanium GitHub releases: '14.0.1.GA' marked Latest (record repo URL redirects to tidev/titanium-sdk; tag 14_0_1_GA). (accessed 2026-12-12).", "source_url": "https://github.com/appcelerator/titanium_mobile/releases", "source_tier": "tier1_official_primary", "version_scope": "14.0.1.GA", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact final Appcelerator Titanium SDK version was not pinned in this revision; check the historical repository."
   - "Current community Titanium continuation terms were not pinned; this record covers the archived Appcelerator line."

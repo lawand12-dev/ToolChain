@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Public course site/repository; exact licence and video access terms were not pinned for this record."
   status: "unknown"
 platforms: ["browser", "cross-platform"]
@@ -35,7 +35,7 @@ software_status:
   note: "Wes Bos project-based challenge course: 30 vanilla-JS projects built over 30 days, with starter and finished code in the repository."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official wesbos/JavaScript30 repository publishes the 30 Day Vanilla JS Challenge starter and finished code.", source_url: "https://github.com/wesbos/JavaScript30", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official JavaScript30 site presents a 30-day vanilla JavaScript challenge course built around daily projects.", source_url: "https://javascript30.com/", source_tier: "tier1_official_primary", version_scope: "current course", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official course page labels JavaScript30 FREE and states the videos are free as a thank-you to supporters of premium courses, per official site. (accessed 2026-12-12).", "source_url": "https://javascript30.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence and video access terms for course videos and code were not pinned for this record on 2026-12-11; confirm on the course site/repository before redistributing code."
   - "Exact current project list/order was not pinned day-by-day for this record; check the course site and repository folders."

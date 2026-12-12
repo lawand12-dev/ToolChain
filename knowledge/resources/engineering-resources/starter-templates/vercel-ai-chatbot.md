@@ -35,11 +35,11 @@ software_status:
   note: "Full-featured Next.js AI chatbot template with the AI SDK, maintained by Vercel as vercel/chatbot."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.1.0"
   tracked_majors: []
 fit:
   use_when:
@@ -61,6 +61,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official vercel/chatbot repository is a free, open-source Next.js AI chatbot template built with the AI SDK.", source_url: "https://github.com/vercel/chatbot", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Vercel's template page describes Chatbot (formerly AI Chatbot) as a free, open-source template built with Next.js and the AI SDK.", source_url: "https://vercel.com/templates/next.js/chatbot", source_tier: "tier1_official_primary", version_scope: "current template page", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.1.0 confirmed via Official vercel/chatbot GitHub tags: highest version tag is v3.1.0 (followed by v3.0.23, v3.0.22...); no release is marked Latest on /releases/latest. (accessed 2026-12-12).", "source_url": "https://github.com/vercel/chatbot/tags", "source_tier": "tier1_official_primary", "version_scope": "3.1.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable release number and pinned dependency set were not pinned for this record on 2026-12-11; check the repository README and lockfile."
 spec:

@@ -52,11 +52,12 @@ software_status:
   note: Reference server in modelcontextprotocol/servers; thought history lasts for the client connection.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
-  latest_stable: null
+  latest_stable: "2.2.1"
+  recommended_version: "2.2.1"
   lts: null
   tracked_majors: []
 fit:
@@ -106,6 +107,12 @@ evidence:
   source_tier: tier2_registry_advisory
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://www.npmjs.com/package/@modelcontextprotocol/server-sequential-thinking
+  source_tier: tier1_official_primary
+  version_scope: "2.2.1"
+  observed_at: '2026-12-12'
 unknowns:
 - Monorepo license transition means older contributions may remain MIT; per-file headers can differ.
 spec:

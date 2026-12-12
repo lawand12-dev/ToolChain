@@ -33,11 +33,11 @@ software_status:
   note: "Actively maintained Windows SFTP/SCP/FTP client. Official downloads page lists a current 6.7-series release line at observation time; the exact pin is intentionally not recorded here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.7.2"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "Official WinSCP site presents WinSCP as a free SFTP and FTP client for Windows with a graphical interface, integrated text editor, common file operations, and scripting and task automation.", source_url: "https://winscp.net/eng/index.php", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WinSCP licence page states WinSCP is free software under GPL version 3 or any later version, while the WinSCP .NET assembly uses the MPL separately.", source_url: "https://winscp.net/eng/docs/license", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-003", claim: "Official WinSCP download and install pages describe the installer download, a Microsoft Store listing, and cooperation with PuTTY, PuTTYgen, and Pageant.", source_url: "https://winscp.net/eng/download.php", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-004", "claim": "Latest stable version 6.7.2 confirmed via Official WinSCP download page: 'WinSCP 6.7 Download' with 'Download WinSCP 6.7.2' as the current download. (accessed 2026-12-12).", "source_url": "https://winscp.net/eng/download.php", "source_tier": "tier1_official_primary", "version_scope": "6.7.2", "observed_at": "2026-12-12"}
 unknowns:
   - "Latest-stable pin intentionally left null in this record; re-check winscp.net downloads for the current release before citing a version."
   - "No canonical repository URL is claimed here (repository null); use the official winscp.net site as the distribution source."

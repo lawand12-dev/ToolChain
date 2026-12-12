@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Canonical source is Alpine GitLab (alpine/apk-tools); repository link omitted in favour of the project site to keep a single canonical URL."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "3.0.12", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build Alpine container images or embedded systems and need signed packages with minimal disk/memory footprint."
@@ -43,6 +43,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The Alpine apk-tools COPYING file states apk-tools is distributed under the GNU General Public License version 2.", "source_url": "https://gitlab.alpinelinux.org/alpine/apk-tools/-/blob/master/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Alpine documentation describes apk as the package manager for installing, upgrading, and removing APK packages on Alpine Linux.", "source_url": "https://wiki.alpinelinux.org/wiki/APKBUILD_Reference", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.0.12 confirmed via Official Alpine apk-tools GitLab tags: v3.0.12 (2026-12-10) is the newest v3-line tag; the v2.14 maintenance line is at v2.14.14 (2026-12-11). Recorded value is the highest version series. (accessed 2026-12-12).", "source_url": "https://gitlab.alpinelinux.org/alpine/apk-tools/-/tags", "source_tier": "tier1_official_primary", "version_scope": "3.0.12", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable apk-tools minor was not recorded; check Alpine GitLab releases before scripting apk output."
 spec:

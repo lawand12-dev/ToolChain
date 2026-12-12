@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Ships with Ruby as `gem`; applications normally pin dependencies through Bundler Gemfile/Gemfile.lock on top of it."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "4.1.2", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You install Ruby command-line tools and libraries, publish gems to RubyGems.org, or debug what `bundler` resolved onto disk."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "RubyGems", "openss
 evidence:
   - {"id": "ev-001", "claim": "The rubygems/rubygems repository LICENSE.txt states RubyGems is distributed under the MIT License.", "source_url": "https://github.com/rubygems/rubygems/blob/master/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official RubyGems guides describe RubyGems as Ruby's standard package manager for discovering, installing, and managing gems and their dependencies.", "source_url": "https://guides.rubygems.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.1.2 confirmed via GitHub releases/latest redirects to tag v4.1.2 (repo renamed rubygems/rubygems -> ruby/rubygems). (accessed 2026-12-12).", "source_url": "https://github.com/ruby/rubygems/releases/tag/v4.1.2", "source_tier": "tier1_official_primary", "version_scope": "4.1.2", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable RubyGems release bundled per Ruby version was not recorded; check rubygems.org or `gem update --system` before pinning."
 spec:

@@ -34,9 +34,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
+  model: "usage_based"
   summary: HF weights are CC-BY-NC-4.0 (non-commercial); Cohere API/platform access is commercial - no price recorded here.
-  status: unknown
+  status: verified
   evidence_ids:
   - ev-001
 platforms:
@@ -50,7 +50,7 @@ software_status:
   note: HF weights CC-BY-NC-4.0; Cohere API alias deprecated 2025-09-15, 08-2024 refresh successor.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -93,6 +93,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Cohere pricing FAQ states Command R+ 08-2024 pricing is $2.50/1M tokens for input and $10.00/1M tokens for output (older 04-2024 listed at $3.00/$15.00). (accessed 2026-12-12)."
+  source_url: https://cohere.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - HF checkpoint files return 401 unauthenticated, so config-level fields come from Cohere's official docs table (128k/4k for both R+ variants).
 - Original command-r-plus API alias deprecated 2025-09-15 per Cohere docs; HF weights remain the artifact recorded here.

@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Ships with CPython via ensurepip; official installer for PyPI packages."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "calver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "calver", "latest_stable": "26.3.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You install Python packages from PyPI into a project virtual environment for applications, scripts, and CI jobs."
@@ -46,6 +46,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "PyPI", "openssf_sc
 evidence:
   - {"id": "ev-001", "claim": "The pypa/pip repository LICENSE.txt states pip is distributed under the MIT License.", "source_url": "https://github.com/pypa/pip/blob/main/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official pip documentation describes pip as Python's package installer for packages from PyPI and other indexes.", "source_url": "https://pip.pypa.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 26.3.1 confirmed via PyPI JSON API: pip info.version = 26.3.1. (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pip/json", "source_tier": "tier1_official_primary", "version_scope": "26.3.1", "observed_at": "2026-12-12"}
 unknowns:
   - "pip releases follow a calendar-influenced versioning cadence; exact latest stable minor was not recorded."
 spec:

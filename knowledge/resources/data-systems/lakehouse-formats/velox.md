@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2026.12.04.00"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Velox GitHub repository publishes Velox under the Apache License 2.0.", source_url: "https://github.com/facebookincubator/velox", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Velox documentation covers the execution engine, operators, memory pools, and type system.", source_url: "https://velox.io/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2026.12.04.00 confirmed via Official Velox GitHub tags page: newest tag is v2026.12.04.00, above v2026.10.23.00 and earlier weekly tags. (accessed 2026-12-12).", "source_url": "https://github.com/facebookincubator/velox/tags", "source_tier": "tier1_official_primary", "version_scope": "2026.12.04.00", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Velox connector and function coverage per embedding engine was not verified in this record."

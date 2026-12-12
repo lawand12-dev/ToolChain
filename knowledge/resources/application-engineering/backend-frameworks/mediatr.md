@@ -28,7 +28,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Version-dependent: MediatR 13.0.0+ uses a dual RPL-1.5/commercial licence model per the official site; earlier versions remain under their original MIT/Apache terms. Confirm entitlement before upgrading."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -73,6 +73,7 @@ evidence:
   - {id: "ev-001", claim: "Official MediatR site states MediatR 13.0.0 and later use a dual RPL-1.5/commercial model, while earlier versions remain under their original MIT/Apache terms.", source_url: "https://mediatr.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official MediatR documentation covers installing MediatR via NuGet, registering handlers, and dispatching requests, commands, queries, and notifications.", source_url: "https://docs.mediatr.io/en/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms LuckyPennySoftware/MediatR latest stable version 15.0.0 (accessed 2026-12-12).","source_url":"https://github.com/LuckyPennySoftware/MediatR/releases/tag/v15.0.0","source_tier":"tier2_registry_advisory","version_scope":"15.0.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official site lists paid tier headings (Standard/Professional/Enterprise) with amounts such as $799/year, $1,499/year and $6,399/year, alongside an eligibility-based Community License described in the FAQ; no amount mapping…", "source_url": "https://mediatr.io/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable MediatR version was not verified in this revision; versions.latest_stable is intentionally null."
   - "Current licence entitlement and pricing for a given MediatR version/client were not verified in this record; confirm on mediatr.io before upgrading past 12.x."

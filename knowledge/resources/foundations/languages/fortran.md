@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: ISO-standardised; modern Fortran (2003+) adds OOP, coarrays, and C interoperability.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: date_based, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: date_based, latest_stable: "2023", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You run numerical kernels, weather/climate or engineering codes, and legacy HPC workloads needing fast loops.
@@ -44,6 +44,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: 'The gfortran manual describes GNU Fortran as a compiler implementing standard Fortran, distributed under GCC licence terms including the runtime library exception.', source_url: 'https://gcc.gnu.org/onlinedocs/gfortran/', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Fortran-lang documentation describes Fortran as a compiled, array-oriented language standardised by ISO for scientific and numerical computing.', source_url: 'https://fortran-lang.org/documentation/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id": "ev-003", "claim": "Latest stable version 2023 confirmed via Official fortran-lang.org homepage: 'The latest revision of the language is Fortran 2023' (confirmed via Context scrape highlights). (accessed 2026-12-12).", "source_url": "https://fortran-lang.org/", "source_tier": "tier1_official_primary", "version_scope": "2023", "observed_at": "2026-12-12"}
 unknowns:
   - 'No single SPDX identifier was recorded: gfortran is GPLv3-or-later with the GCC Runtime Library Exception, while other Fortran compilers are commercial.'
   - Adoption of the newest Fortran standard revision across vendor compilers was not recorded.

@@ -48,7 +48,7 @@ versions:
   scheme: "semver"
   latest_stable: "4.1.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": "2026-07-14"}]
 fit:
   use_when:
     - {statement: "You are building a Vue 3 application needing shared state with first-class TypeScript and DevTools integration.", evidence_ids: ["ev-002"]}
@@ -71,6 +71,7 @@ evidence:
   - {id: "ev-001", claim: "Pinia is distributed under the MIT License in the vuejs/pinia repository on GitHub.", source_url: "https://github.com/vuejs/pinia/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Pinia describes its purpose, installation, and core APIs at the official site.", source_url: "https://pinia.vuejs.org/introduction.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms pinia latest stable version 4.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pinia","source_tier":"tier2_registry_advisory","version_scope":"4.1.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/pinia", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

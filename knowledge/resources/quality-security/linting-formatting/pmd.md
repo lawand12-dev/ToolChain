@@ -39,11 +39,11 @@ software_status:
   note: "Rulesets (rulesets/java/quickstart.xml etc.) select rule categories; custom XPath rules and designer tooling extend built-in rules."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.30.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 7.30.0 confirmed via GitHub releases/latest redirects to tag pmd_releases/7.30.0 in official pmd/pmd repo. (accessed 2026-12-12)."
+    source_url: https://github.com/pmd/pmd/releases/tag/pmd_releases/7.30.0
+    source_tier: tier1_official_primary
+    version_scope: "7.30.0"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Latest stable version 7.30.0 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12)."
+    source_url: https://github.com/pmd/pmd/releases/tag/pmd_releases/7.30.0
+    source_tier: tier1_official_primary
+    version_scope: "7.30.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable PMD version was not pinned in this entry; check GitHub releases before pinning."
   - "Ruleset contents change between majors; diff quickstart rulesets before upgrading gates."
@@ -147,7 +159,7 @@ Run in CI with a failure threshold on priority/violations; suppress single findi
 
 ## Version notes
 - PMD majors rename/retire rules and change defaults; re-diff ruleset findings on upgrade.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+- Latest stable version is not pinned in this entry (`latest_stable: "7.30.0"`); verify the current release on the official releases/documentation page before pinning in CI.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

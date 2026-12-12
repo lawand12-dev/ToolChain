@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "3.5.3"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2013-10-25"}]
 fit:
   use_when:
     - {statement: "You maintain a legacy browser app built on Knockout observables and declarative bindings and need to keep it working.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "Knockout.js is distributed under the MIT License in the knockout/knockout repository on GitHub.", source_url: "https://github.com/knockout/knockout", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Knockout documentation introduces observables, computed observables, declarative bindings, and applyBindings setup.", source_url: "https://knockoutjs.com/documentation/introduction.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms knockout latest stable version 3.5.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/knockout","source_tier":"tier2_registry_advisory","version_scope":"3.5.3","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/knockout", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Knockout version and release cadence were not pinned in this revision; check the official Knockout releases."
   - "TypeScript type-package maintenance status was not verified in this revision."

@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public benchmark dataset and harness; a licence expression specific to the Verified subset was not pinned for this record."
   status: "unknown"
 platforms: ["linux", "cloud"]
@@ -36,7 +36,7 @@ software_status:
   note: "Curated, human-validated split of SWE-bench maintained alongside the main SWE-bench project and leaderboard."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -64,6 +64,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official SWE-bench site presents SWE-bench Verified as the human-validated subset evaluated through the determinate Docker test harness.", source_url: "https://www.swebench.com", source_tier: "tier1_official_primary", version_scope: "Verified", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The SWE-bench Verified dataset is published by the official SWE-bench organisation on Hugging Face as a distinct dataset.", source_url: "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified", source_tier: "tier1_official_primary", version_scope: "Verified", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: SWE-bench repo is MIT licensed and its Downloads table lists SWE-bench Verified, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/princeton-nlp/SWE-bench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "A licence expression specific to the Verified dataset files was not pinned in this record; confirm terms before redistributing data."
   - "Repository link is intentionally null here: the shared SWE-bench repository is already claimed by resource:swe-bench, so this record avoids a duplicate repository claim."

@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Free open-source curriculum website/repository; exact licence expression was not pinned for this record."
   status: "unknown"
 platforms: ["browser", "cross-platform"]
@@ -61,6 +61,7 @@ evidence:
   - {id: "ev-001", claim: "The official TheOdinProject/theodinproject repository publishes The Odin Project website code.", source_url: "https://github.com/TheOdinProject/theodinproject", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Odin Project paths page lists its learning paths (Foundations, JavaScript, Ruby) for full-stack web development.", source_url: "https://www.theodinproject.com/paths", source_tier: "tier1_official_primary", version_scope: "current curriculum", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms TheOdinProject/theodinproject license MIT (accessed 2026-12-12).","source_url":"https://github.com/TheOdinProject/theodinproject/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Repo is MIT licensed and describes an open-source curriculum provided to learn web development for free, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/TheOdinProject/theodinproject", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for site/curriculum content was not pinned for this record on 2026-12-11; confirm in the repository before redistributing lessons."
   - "Exact current path/lesson catalogue changes over time and was not pinned for this record; check the paths page for current tracks."

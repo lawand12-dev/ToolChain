@@ -27,8 +27,8 @@ license:
   status: "unknown"
   evidence_ids: []
 pricing:
-  model: "unknown"
-  summary: null
+  model: "open_source_free"
+  summary: "Repo About/Resources states Apache-2.0 license; no price stated."
   status: "unknown"
   evidence_ids: []
 platforms: ["linux", "macos", "windows", "cross-platform"]
@@ -87,6 +87,12 @@ evidence:
     claim: "GitHub latest release confirms dvyukov/go-fuzz license Apache-2.0 (accessed 2026-12-12)."
     source_url: https://github.com/dvyukov/go-fuzz/releases/latest
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Official pricing page states: Repo About/Resources states Apache-2.0 license; no price stated. (accessed 2026-12-12)."
+    source_url: https://github.com/dvyukov/go-fuzz
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
 unknowns:

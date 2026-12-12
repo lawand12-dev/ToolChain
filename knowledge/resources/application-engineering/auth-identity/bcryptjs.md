@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.0.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "3.0.3", lts: null, tracked_majors: [{"major": "3", "status": "current", "released_at": "2025-02-13"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Pure-JavaScript bcrypt password hashing implementation for Node and browsers."
@@ -44,6 +44,7 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists bcryptjs version 3.0.3 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/bcryptjs", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.3", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 21,138,798 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/bcryptjs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: bcrypt.js is a pure-JavaScript bcrypt implementation whose documented compatibility notes cover the C++ binding on Node.js.", "source_url": "https://github.com/dcodeIO/bcrypt.js", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/bcryptjs", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

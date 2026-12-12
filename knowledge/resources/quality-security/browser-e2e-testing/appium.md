@@ -44,7 +44,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.1.0"
   lts: null
   tracked_majors: []
 fit:
@@ -91,6 +91,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 4.1.0 confirmed via npm registry 'appium' package latest dist-tag: 4.1.0 (the appium/appium GitHub monorepo latest release tag is a subpackage, @appium/base-driver@11.0.3, so the npm appium package is the product version). (accessed…"
+    source_url: https://www.npmjs.com/package/appium
+    source_tier: tier1_official_primary
+    version_scope: "4.1.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Appium version was not pinned in this entry; check GitHub releases before pinning."
   - "Driver versions (UiAutomator2/XCUITest) and device OS versions constrain compatibility; verify per project."

@@ -39,11 +39,11 @@ software_status:
   note: "CLI creates/destroys experiments (resource, network, disk, process, script faults) with host agents or Kubernetes operator/YAML support."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.8.2"
   lts: null
   tracked_majors: []
 fit:
@@ -97,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 1.8.2 confirmed via Official chaosblade-io/chaosblade GitHub tags: highest mainline version tag is v1.8.2 (v1.8.1, v1.8.0...). The GitHub 'latest' release shown by /releases/latest is the separate blade-ai subproject tag…"
+    source_url: https://github.com/chaosblade-io/chaosblade/releases/tag/v1.8.2
+    source_tier: tier1_official_primary
+    version_scope: "1.8.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable ChaosBlade version was not pinned in this entry; check GitHub releases before pinning."
   - "Supported Kubernetes versions and fault/operator capabilities vary by release; verify for the pinned version."

@@ -48,7 +48,7 @@ versions:
   scheme: "semver"
   latest_stable: "3.8.21"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2021-02-01"}]
 fit:
   use_when:
     - {"statement": "You need fast rule/statistical NLP pipelines: tokenization, POS, parsing, NER in Python.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,7 @@ evidence:
   - {"id": "ev-001", "claim": "The explosion/spaCy repository is MIT licensed and presents spaCy for industrial NLP pipelines.", "source_url": "https://github.com/explosion/spaCy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "spaCy usage documentation covers loading pipelines and running linguistic annotation.", "source_url": "https://spacy.io/usage", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms spacy latest stable version 3.8.21 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/spacy/json","source_tier":"tier2_registry_advisory","version_scope":"3.8.21","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/spacy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Pretrained language-model package names, sizes, and licences are separate from the MIT library; pin each model package."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

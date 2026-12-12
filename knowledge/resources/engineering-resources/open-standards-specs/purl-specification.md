@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/package-url/purl-spec"
   changelog: "https://github.com/package-url/purl-spec/releases"
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "The official package-url/purl-spec repository publishes the Package URL specification, types, and test cases.", source_url: "https://github.com/package-url/purl-spec", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The purl specification document in the official repository defines the purl scheme, components, normalisation, and examples.", source_url: "https://github.com/package-url/purl-spec/blob/main/PURL-SPECIFICATION.rst", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms package-url/purl-spec latest stable version 1.1.1 (accessed 2026-12-12).","source_url":"https://github.com/package-url/purl-spec/releases/tag/v1.1.1","source_tier":"tier2_registry_advisory","version_scope":"1.1.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/package-url/purl-spec/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression of the specification repository was not verified for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable spec version number was not pinned for this record; cite the repository commit or release you implemented against."

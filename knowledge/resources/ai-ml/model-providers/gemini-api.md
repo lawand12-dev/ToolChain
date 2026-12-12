@@ -72,13 +72,13 @@ software_status:
   note: Unified google-genai SDK replaces legacy google-generativeai packages and targets both Gemini Developer API and Vertex AI.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 3.6.1
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-11-06"}]
 fit:
   use_when:
     - statement: You need native multimodal understanding across long videos, audio files, PDFs, and 1M+ token codebases in a single prompt.
@@ -162,6 +162,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/google-genai/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact free-tier RPM/RPD quotas and paid per-token prices vary by Gemini Flash/Pro model version.
 spec:

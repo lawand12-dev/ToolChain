@@ -24,7 +24,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Public arena/leaderboard service; exact code and conversation-dataset licence terms were not pinned for this record."
   status: "unknown"
 platforms: ["browser"]
@@ -33,7 +33,7 @@ software_status:
   note: "LMSYS-origin Chatbot Arena platform now presented as Arena at lmarena.ai."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Arena site at lmarena.ai presents the AI ranking/leaderboard and chat arena, and warns conversations may be disclosed to providers and publicly.", source_url: "https://lmarena.ai/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Chatbot Arena paper describes an open platform evaluating LLMs by human preference using crowdsourced pairwise comparisons and statistical ranking methods.", source_url: "https://arxiv.org/abs/2403.04132", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official site (redirecting to arena.ai) shows 'Sign up for free', per official page highlights. (accessed 2026-12-12).", "source_url": "https://lmarena.ai/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence/access terms for arena code and conversation/vote datasets were not pinned for this record on 2026-12-11; a canonical public repository was not confirmed, so repository is null."
   - "Leaderboard methodology details (sampling, rating model version, vote windows) change over time; cite the leaderboard snapshot/date you quote."

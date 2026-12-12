@@ -34,11 +34,11 @@ software_status:
   note: "Modern commercial binary-analysis platform known for its API-first design, scripting, and multi-architecture decompiler."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.0"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Binary Ninja site describes Vector35's binary analysis platform with disassembly, decompilation, and debugging tooling.", source_url: "https://binary.ninja/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Binary Ninja documentation covers its analysis APIs, scripting, and headless usage.", source_url: "https://docs.binary.ninja/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 6.0 confirmed via Official Binary Ninja homepage banner announces 'Binary Ninja 6.0!' as the current release; no patch number is published on the homepage/download entry points. (accessed 2026-12-12).", "source_url": "https://binary.ninja/", "source_tier": "tier1_official_primary", "version_scope": "6.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary product; no public repository is linked here."

@@ -24,7 +24,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public study-guide repository; a single licence expression was not verified for this record."
   status: "unknown"
 platforms: ["cross-platform"]
@@ -34,7 +34,7 @@ software_status:
   note: "Community study guide (not a vendor standard) widely used for system-design interview preparation and team learning."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official donnemartin/system-design-primer repository contains the System Design Primer study guide and exercises.", source_url: "https://github.com/donnemartin/system-design-primer", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The primer README covers scalability topics including load balancing, DNS, caching, databases, indexing, and queues with diagrams.", source_url: "https://github.com/donnemartin/system-design-primer/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Repo License section provides code/resources under Creative Commons Attribution 4.0 International (CC BY 4.0), per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/donnemartin/system-design-primer", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "A single licence expression for the guide text and code was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing material."
   - "The guide reflects classic interview-oriented patterns; newer managed and serverless building blocks need supplementary reading."

@@ -29,11 +29,11 @@ software_status:
   note: "Blender add-ons and exported assets carry their own licences; GPL applies to Blender itself."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.3.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Blender is distributed under GPL-3.0-only terms by the Blender Foundation.", source_url: "https://www.blender.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Blender manual covers modelling, animation, rendering, and scripting workflows in Blender.", source_url: "https://docs.blender.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 5.3.1 confirmed via Official Blender download CDN index for the newest series directory Blender5.3/ lists blender-5.3.1 artifacts (2026-12-08) as the newest patch in the highest series. (accessed 2026-12-12).", "source_url": "https://download.blender.org/release/Blender5.3/", "source_tier": "tier1_official_primary", "version_scope": "5.3.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Blender version was not pinned in this revision; check blender.org releases."
   - "Exact add-on licences for pipeline tools were not pinned; check each add-on."

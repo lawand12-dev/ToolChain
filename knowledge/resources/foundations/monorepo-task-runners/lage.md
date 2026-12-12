@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Originated in Microsoft's Office monorepo tooling; config targets pipeline tasks over existing package scripts (v2 JSON config)."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.17.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "Your JS monorepo runs ordered build/test pipelines across workspaces and benefits from affected-only caching runs."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "npm", "openssf_sco
 evidence:
   - {"id": "ev-001", "claim": "The microsoft/lage repository LICENSE states Lage is distributed under the MIT License.", "source_url": "https://github.com/microsoft/lage/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Lage README describes running task pipelines across npm/pnpm workspaces with caching and affected-only execution.", "source_url": "https://github.com/microsoft/lage#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.17.1 confirmed via npm registry lage latest = 2.17.1 (microsoft/lage packaging channel). (accessed 2026-12-12).", "source_url": "https://www.npmjs.com/package/lage", "source_tier": "tier1_official_primary", "version_scope": "2.17.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Lage minor was not recorded; check microsoft/lage releases before pinning the devDependency."
 spec:

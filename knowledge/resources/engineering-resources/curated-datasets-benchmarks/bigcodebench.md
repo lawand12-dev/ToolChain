@@ -27,7 +27,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public benchmark repository; a single licence expression covering code, tasks, and tests was not pinned for this record."
   status: "unknown"
 platforms: ["cross-platform"]
@@ -64,6 +64,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official bigcode-project/bigcodebench repository defines BigCodeBench as function-level tasks with complex instructions and diverse function calls, with remote evaluation.", source_url: "https://github.com/bigcode-project/bigcodebench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-002","claim":"GitHub latest release confirms bigcode-project/bigcodebench license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/bigcode-project/bigcodebench/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official repository is listed under the Apache-2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/bigcode-project/bigcodebench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "A licence expression covering benchmark code, task data, and tests was not pinned in this record; confirm terms in the repository before redistributing data."
   - "The official repository was archived (read-only) in 2026; confirm which dataset mirror and evaluator endpoint remain authoritative for your run."

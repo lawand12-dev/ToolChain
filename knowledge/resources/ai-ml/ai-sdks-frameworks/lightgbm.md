@@ -48,7 +48,7 @@ versions:
   scheme: "semver"
   latest_stable: "4.7.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": "2023-07-13"}]
 fit:
   use_when:
     - {"statement": "You need fast tabular boosting with native categorical support and leaf-wise trees on large data.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,7 @@ evidence:
   - {"id": "ev-001", "claim": "The microsoft/LightGBM repository is MIT licensed and presents the LightGBM boosting framework.", "source_url": "https://github.com/microsoft/LightGBM", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LightGBM documentation covers training parameters, categorical features, and validation.", "source_url": "https://lightgbm.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms lightgbm latest stable version 4.7.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lightgbm/json","source_tier":"tier2_registry_advisory","version_scope":"4.7.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/lightgbm/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "GPU/device builds and distributed training modes vary by wheel; pin lightgbm, driver, and data-loading settings together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

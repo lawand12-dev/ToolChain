@@ -28,11 +28,11 @@ software_status:
   note: "Adobe Commerce is the paid enterprise edition; the separately licensed Magento Open Source codebase is a different product record scope."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.4.9"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Adobe presents Adobe Commerce on business.adobe.com as its enterprise commerce product evolved from Magento, sold under commercial licence terms.", source_url: "https://business.adobe.com/products/commerce/adobe-commerce.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Adobe Commerce documentation covers installation, architecture, themes, modules, REST and GraphQL APIs, B2B features, and cloud deployment options.", source_url: "https://experienceleague.adobe.com/docs/commerce.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.4.9 confirmed via Official Adobe Commerce 'Released versions' page: 2.4.9 released May 12, 2026 is the newest stable line; the only 2.4.10 entry is 2.4.10-alpha1 (Oct 13, 2026) and is excluded as alpha. (accessed 2026-12-12).", "source_url": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/versions", "source_tier": "tier1_official_primary", "version_scope": "2.4.9", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest Adobe Commerce patch version was not verified in this revision; check Adobe Commerce release notes."
   - "Exact licence pricing, edition boundaries, and Adobe-managed cloud terms were not verified in this revision."

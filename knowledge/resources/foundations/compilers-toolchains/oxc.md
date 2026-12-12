@@ -62,13 +62,13 @@ software_status:
   note: Powers Rolldown inside Vite and ships standalone oxlint and Rust parser crates.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 1.96.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2025-06-10"}]
 fit:
   use_when:
     - statement: You want an ultra-fast ESLint-compatible linter (`oxlint`) or Rust JS/TS parser/transformer for large monorepos.
@@ -142,6 +142,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 1.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/oxlint
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Full formatter stabilization timelines across CSS and Markdown are still evolving upstream.
 spec:

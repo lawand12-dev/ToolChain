@@ -23,7 +23,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Public guide website; licence/access terms for each linked book or video series vary by resource and were not pinned for this record."
   status: "unknown"
 platforms: ["browser", "cross-platform"]
@@ -32,7 +32,7 @@ software_status:
   note: "Guide extensively updated in May 2020 per the site; recommends books and video lectures across nine core CS subjects."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -56,6 +56,7 @@ security:
   trust_notes: "Reference guide only; follow linked third-party books/videos critically, check current editions/pricing, and never enter production secrets into linked tools."
 evidence:
   - {id: "ev-001", claim: "The Teach Yourself Computer Science site presents nine core CS subjects, each with why-to-study rationale and recommended book/video lecture series.", source_url: "https://teachyourselfcs.com/", source_tier: "tier1_official_primary", version_scope: "current guide", observed_at: "2026-12-11"}
+  - {"id": "ev-002", "claim": "Official pricing page states: Site is a free guide list stating many suggested textbooks are freely available online (others suggested buying used), per official site page. (accessed 2026-12-12).", "source_url": "https://teachyourselfcs.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Licence/access terms vary for each linked book and video resource and were not pinned for this record on 2026-12-11; confirm per resource before redistributing materials."
   - "Recommended editions and links change over time and were not pinned resource-by-resource for this record; check the guide for your subject list."

@@ -23,7 +23,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public scaffolding command from the Astro project; exact licence expression was not pinned for this record."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -33,7 +33,7 @@ software_status:
   note: "Official project-creation path described in current Astro installation documentation."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Astro installation documentation describes creating a project with npm create astro@latest and choosing a starter.", source_url: "https://docs.astro.build/en/installation/", source_tier: "tier1_official_primary", version_scope: "current docs", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Astro website presents Astro and its project creation/getting-started path.", source_url: "https://astro.build/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Astro site states 'Astro is free, open-source software made possible by sponsors', per official Astro page. (accessed 2026-12-12).", "source_url": "https://astro.build/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for the scaffolding package and generated templates was not pinned for this record on 2026-12-11; confirm in package/repository notices."
   - "Latest stable release number was not pinned for this record; pin the create-astro version used to scaffold each project."

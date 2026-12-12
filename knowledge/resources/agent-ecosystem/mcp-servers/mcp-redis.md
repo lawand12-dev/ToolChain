@@ -51,11 +51,12 @@ software_status:
   note: Official Redis server; supports stdio and HTTP-style transports per README, with a read-only mode.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
-  latest_stable: null
+  latest_stable: "0.5.1"
+  recommended_version: "0.5.1"
   lts: null
   tracked_majors: []
 fit:
@@ -109,6 +110,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://pypi.org/project/redis-mcp-server/
+  source_tier: tier1_official_primary
+  version_scope: "0.5.1"
+  observed_at: '2026-12-12'
 unknowns:
 - Exact read-only flag spelling across transports was not recorded; see the README configuration section.
 spec:

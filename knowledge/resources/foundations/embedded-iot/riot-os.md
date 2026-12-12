@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Module-based OS (no kernel config like Zephyr Kconfig); builds with Make-based RIOT build system."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2026.10", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build IoT/MCU firmware needing low-power tickless operation, IPv6 (GNRC), and broad board support with C modules."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The RIOT-OS/RIOT repository LICENSE states RIOT is distributed under the LGPLv2.1 license.", "source_url": "https://github.com/RIOT-OS/RIOT/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official RIOT documentation describes RIOT as an open-source microcontroller OS for IoT with modules, GNRC networking, and many boards.", "source_url": "https://doc.riot-os.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2026.10 confirmed via GitHub releases/latest redirects to tag 2026.10 in official RIOT-OS/RIOT repo. (accessed 2026-12-12).", "source_url": "https://github.com/RIOT-OS/RIOT/releases/tag/2026.10", "source_tier": "tier1_official_primary", "version_scope": "2026.10", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable RIOT release minor was not recorded; check doc.riot-os.org/releases before pinning an LTS-style branch."
 spec:

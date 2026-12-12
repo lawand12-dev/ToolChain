@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "enterprise"
+  summary: "Official pricing page lists an Enterprise plan (unlimited agents & tools, unlimited users & projects, SSO/RBAC) and FAQ directs visitors to talk to sales; no amounts in highlights."
+  status: verified
 platforms: [cloud]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted Relevance AI agent platform; exact pricing, limits, and regions were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -92,6 +92,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Official pricing page lists an Enterprise plan (unlimited agents & tools, unlimited users & projects, SSO/RBAC) and FAQ directs visitors to talk to sales; no amounts in highlights. (accessed 2026-12-12)."
+  source_url: https://relevanceai.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact pricing, plan limits, regions, and API auth methods were not pinned here.
 - Exact latest stable version was not pinned during this verification; the hosted platform is unversioned in the checked docs.

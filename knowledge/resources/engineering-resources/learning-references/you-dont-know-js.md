@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Book series published in a public repository and in print/ebook editions; exact licence/access terms per edition were not pinned for this record."
   status: "unknown"
 platforms: ["browser", "cross-platform"]
@@ -35,7 +35,7 @@ software_status:
   note: "Book series on the JavaScript language (2 published editions per the repository description), published openly in Markdown."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -58,6 +58,7 @@ security:
   trust_notes: "Book code examples are teaching material; test snippets in a sandbox and review any pattern touching prototypes, evaluation, or DOM before production use."
 evidence:
   - {id: "ev-001", claim: "The official getify/You-Dont-Know-JS repository publishes Kyle Simpson's book series (2 published editions) on the JavaScript language.", source_url: "https://github.com/getify/You-Dont-Know-JS", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-002", "claim": "Official pricing page states: Repo states the books can be read online entirely for free and are licensed CC BY-NC-ND 4.0, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/getify/You-Dont-Know-JS", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence/access terms vary by edition and format and were not pinned for this record on 2026-12-11; confirm in the repository before redistributing book text."
   - "Which edition's book titles/order to follow was not pinned for this record; check the repository contents for the edition you read."

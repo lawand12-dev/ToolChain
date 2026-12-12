@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Recipe-driven (Python package.py) builds for HPC; environments (spack.yaml) capture whole stacks reproducibly."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.2.2", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build HPC/scientific stacks needing many compiler/MPI/variant combinations of the same libraries on clusters."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The spack/spack repository LICENSE states Spack is distributed under the Apache License 2.0 (notices also cover MIT-licensed parts).", "source_url": "https://github.com/spack/spack/blob/develop/LICENSE-APACHE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Spack documentation describes Spack as a package manager for supercomputers building multiple configurations of libraries and tools.", "source_url": "https://spack.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.2.2 confirmed via GitHub releases/latest redirects to tag v1.2.2 in official spack/spack repo. (accessed 2026-12-12).", "source_url": "https://github.com/spack/spack/releases/tag/v1.2.2", "source_tier": "tier1_official_primary", "version_scope": "1.2.2", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Spack minor was not recorded; check spack.readthedocs.io release notes before pinning environments."
 spec:

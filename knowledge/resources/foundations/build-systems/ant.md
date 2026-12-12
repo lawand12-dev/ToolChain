@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Predecessor of Maven/Gradle for Java builds; still maintained for legacy and custom build pipelines."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "1.10.18", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You maintain legacy Java builds or need fine-grained XML task scripting for packaging/deploy steps around javac."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_s
 evidence:
   - {"id": "ev-001", "claim": "The apache/ant repository LICENSE states Apache Ant is distributed under the Apache License 2.0.", "source_url": "https://github.com/apache/ant/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Apache Ant manual describes Ant as a Java-based build tool driven by XML build files (build.xml) with tasks and targets.", "source_url": "https://ant.apache.org/manual/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.10.18 confirmed via Official Apache Ant binary download page: all distribution links are apache-ant-1.10.18; Maven Central org.apache.ant:ant release 1.10.18 agrees. (accessed 2026-12-12).", "source_url": "https://ant.apache.org/bindownload.cgi", "source_tier": "tier1_official_primary", "version_scope": "1.10.18", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Apache Ant minor (1.10.x) was not recorded; check ant.apache.org/bindownload.cgi before pinning."
 spec:

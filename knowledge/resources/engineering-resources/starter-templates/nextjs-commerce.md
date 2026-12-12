@@ -37,11 +37,11 @@ software_status:
   note: "Repository archived and template deprecated per README; development moved to vercel/shop — prefer the successor for new storefronts."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1"
   tracked_majors: []
 fit:
   use_when:
@@ -62,6 +62,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official vercel/commerce repository states it is archived and the template deprecated, with development moved to vercel/shop; the repository is MIT-licensed.", source_url: "https://github.com/vercel/commerce", source_tier: "tier1_official_primary", version_scope: "archived", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Next.js Commerce README describes a template using React Server Components, Server Actions, Suspense, and useOptimistic, run locally after linking Vercel and pulling environment variables.", source_url: "https://github.com/vercel/commerce/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "archived", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1 confirmed via Official vercel/commerce GitHub releases: /releases/latest redirects to the sole release tag 'v1' (archived template; ls-remote shows v1 is the only tag). (accessed 2026-12-12).", "source_url": "https://github.com/vercel/commerce/releases/tag/v1", "source_tier": "tier1_official_primary", "version_scope": "1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact dependency and environment-variable set must be taken from the archived commit you fork; upstream no longer updates the template."
   - "Migration path to the successor vercel/shop template was not pinned for this record; follow the archived README pointer for new storefronts."

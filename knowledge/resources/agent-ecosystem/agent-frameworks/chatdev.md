@@ -49,11 +49,11 @@ software_status:
   note: Python multi-agent research framework; exact latest version and supported model matrix were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -105,8 +105,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Latest stable version 2.2.0 confirmed via Official ChatDev GitHub repository is now OpenBMB/ChatDev (the catalog's FoundationAgents/ChatDev URL returns 404); its latest release is v2.2.0 ('v2.2.0:Latest' on the repo page). (accessed 2026-12-12)."
+  source_url: https://github.com/OpenBMB/ChatDev/releases/tag/v2.2.0
+  source_tier: tier1_official_primary
+  version_scope: "2.2.0"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Supported models, runtime environment setup, and phase configuration details were not pinned here.
 spec:
   domain: multi_agent_framework

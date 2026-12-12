@@ -36,11 +36,11 @@ software_status:
   note: "Development proceeds at maintenance pace; verify roadmap and connector support before adopting for new systems."
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.8.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Samza GitHub repository publishes Samza under the Apache License 2.0.", source_url: "https://github.com/apache/samza", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Samza documentation covers stream tasks, state stores, deployment on YARN or standalone, and Samza SQL.", source_url: "https://samza.apache.org/learn/documentation/latest/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.8.0 confirmed via Apache CDN samza listing: newest distribution directory is 1.8.0 (above 1.7.0/1.6.0). (accessed 2026-12-12).", "source_url": "https://dlcdn.apache.org/samza/1.8.0/", "source_tier": "tier1_official_primary", "version_scope": "1.8.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Samza maintenance cadence, release plans, and managed offerings were not verified in this record."

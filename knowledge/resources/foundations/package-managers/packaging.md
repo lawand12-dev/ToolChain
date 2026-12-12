@@ -37,11 +37,13 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Packaging provides reusable core utilities implementing Python packaging interoperability specifications such as PEP 440.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists packaging version 26.4 under license Apache-2.0 OR BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/packaging/json", "source_tier": "tier2_registry_advisory", "version_scope": "26.4", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,116,655,977 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/packaging", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "works_with tie to tech:python documented: Packaging provides reusable core utilities implementing Python packaging interoperability specifications such as PEP 440.", "source_url": "https://packaging.pypa.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

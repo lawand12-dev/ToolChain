@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Public JSON downloads from the official explorer/repository; a single SPDX licence expression covering passages, questions, and code was not verified."
   status: "unknown"
 platforms: ["cross-platform"]
@@ -35,7 +35,7 @@ software_status:
   note: "Canonical extractive-QA benchmark (Rajpurkar et al. 2016); v2.0 additionally tests abstention on unanswerable questions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official SQuAD repository/explorer provides train and dev JSON for v1.1 (answerable) and v2.0 (adds unanswerable questions) over Wikipedia passages.", source_url: "https://github.com/rajpurkar/SQuAD", source_tier: "tier1_official_primary", version_scope: "v1.1 / v2.0 datasets", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Rajpurkar et al. (arXiv:1606.05250) introduced SQuAD as 100,000+ crowd-sourced questions on Wikipedia articles with span answers.", source_url: "https://arxiv.org/abs/1606.05250", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official SQuAD site offers dataset downloads distributed under CC BY-SA 4.0 (Training Set v2.0 40 MB, Dev Set v2.0 4 MB), per official site page. (accessed 2026-12-12).", "source_url": "https://rajpurkar.github.io/SQuAD-explorer/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "A single licence expression covering Wikipedia passages, questions, answers, and repository code was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing data."
   - "Cite v1.1 vs v2.0 explicitly; v2.0 includes unanswerable questions scored differently (HasAns/NoAns), so numbers are not interchangeable."

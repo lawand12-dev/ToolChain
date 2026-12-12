@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.4.4"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Warp is distributed under MIT OR Apache-2.0 terms in the hyperium/warp repository on GitHub.", source_url: "https://github.com/hyperium/warp/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Warp documentation describes composable filters, routing, extraction, replies, websockets, and serving over Hyper.", source_url: "https://docs.rs/warp/latest/warp/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.4.4 confirmed via crates.io warp crate: max_stable_version / default_version 0.4.4 (crates.io API for crates/warp). (accessed 2026-12-12).", "source_url": "https://crates.io/crates/warp", "source_tier": "tier1_official_primary", "version_scope": "0.4.4", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Warp releases."
   - "Current Warp release cadence was not pinned in this revision."

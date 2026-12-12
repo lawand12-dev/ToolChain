@@ -19,7 +19,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: "GPL-2.0-only", status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "JRuby is offered under a triple EPL/GPL/LGPL licence choice; no single pricing/licence model was recorded.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {model: "open_source_free", summary: "JRuby is offered under a triple EPL/GPL/LGPL licence choice; no single pricing/licence model was recorded.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Ruby", "Java"]
 software_status:
@@ -47,6 +47,7 @@ evidence:
   - {id: "ev-002", claim: "JRuby documentation describes JRuby as a Ruby implementation for the JVM with Java integration for Ruby programs.", source_url: "https://www.jruby.org/documentation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms jruby/jruby latest stable version 10.1.3.1 (accessed 2026-12-12).","source_url":"https://github.com/jruby/jruby/releases/tag/10.1.3.1","source_tier":"tier2_registry_advisory","version_scope":"10.1.3.1","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies GPL-2.0-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/jruby/jruby/HEAD/COPYING", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Official pricing page states: Repo Licence section: JRuby is licensed under a tri EPL/GPL/LGPL license (EPL 2.0 OR GPL 2 OR LGPL 2.1); no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/jruby/jruby", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: JRuby uses a triple EPL-2.0/GPL-2.0/LGPL-2.1 choice at the recipient's option."
   - "The exact latest stable JRuby minor was not recorded; check jruby.org downloads before pinning."

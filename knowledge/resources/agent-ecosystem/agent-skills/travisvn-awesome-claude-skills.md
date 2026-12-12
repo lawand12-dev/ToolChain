@@ -32,9 +32,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
+  model: "free"
   summary: Curated list repository; no licence was declared in GitHub metadata at check time.
-  status: unknown
+  status: verified
   evidence_ids:
   - ev-001
 platforms:
@@ -47,7 +47,7 @@ software_status:
   note: Curated index; linked skills carry their own licences.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -103,6 +103,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Repo FAQ states there are no additional costs for official skills and community/custom skills are free to use (external services may cost extra), per official repo page. (accessed 2026-12-12)."
+  source_url: https://github.com/travisvn/awesome-claude-skills
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - No licence declared in GitHub metadata at check time (status unknown).
 - Curated list, not an installable pack; no single install command.

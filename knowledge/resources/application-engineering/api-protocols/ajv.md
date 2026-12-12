@@ -35,7 +35,7 @@ versions:
   scheme: "semver"
   latest_stable: "8.20.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "8", "status": "current", "released_at": "2021-03-27"}]
 fit:
   use_when:
     - {statement: "Your contract is a JSON Schema document (for example generated from OpenAPI) that must be validated identically across services and languages.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "Ajv is distributed under the MIT License in the ajv-validator/ajv repository LICENSE file on GitHub.", source_url: "https://github.com/ajv-validator/ajv/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ajv site describes compiling JSON Schemas into validation functions and documents supported JSON Schema drafts and options.", source_url: "https://ajv.js.org/json-schema.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms ajv latest stable version 8.20.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ajv","source_tier":"tier2_registry_advisory","version_scope":"8.20.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ajv", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Ajv releases."
   - "The adopted JSON Schema draft (6, 7, 2019-09, or 2020-12) and its entry point (ajv, ajv/dist/2019, ajv/dist/2020) must be pinned per project."

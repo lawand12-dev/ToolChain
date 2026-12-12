@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Single-author project by Fabrice Bellard; releases are date-stamped snapshots.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: date_based, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: date_based, latest_stable: "2026-06-04", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You embed JavaScript/Wasm in a C application and want a tiny, dependency-free engine (qjs/quickjs-libc).
@@ -45,6 +45,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: The bellard/quickjs repository LICENSE states QuickJS is distributed under the MIT License., source_url: 'https://github.com/bellard/quickjs/blob/master/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'bellard.org documents QuickJS as a small, embeddable ECMAScript engine implementing ES2020+ with optional WebAssembly support.', source_url: 'https://bellard.org/quickjs/quickjs.html', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id": "ev-003", "claim": "Latest stable version 2026-06-04 confirmed via Official QuickJS manual first line: 'QuickJS (version 2026-06-04) is a small and embeddable Javascript engine'. (accessed 2026-12-12).", "source_url": "https://bellard.org/quickjs/quickjs.html", "source_tier": "tier1_official_primary", "version_scope": "2026-06-04", "observed_at": "2026-12-12"}
 unknowns:
   - QuickJS versions are date-stamped snapshots; no latest_stable is recorded.
 spec:

@@ -39,11 +39,11 @@ software_status:
   note: "Ships by default on Linux/macOS; the portable tree is the basis for nearly all non-OpenBSD builds."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: "10.6p2"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Portable OpenSSH LICENCE file lists multiple BSD-style and ISC-style component licences rather than one SPDX licence.", source_url: "https://github.com/openssh/openssh-portable/blob/master/LICENCE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official OpenSSH manuals document ssh/scp/sftp clients, key types, config files, and the sshd server.", source_url: "https://www.openssh.com/manual.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 10.6p2 confirmed via Official OpenSSH release notes top entry: 'OpenSSH 10.6p2 (2026-11-05)' / 'Portable OpenSSH 10.6p2 was released on 2026-11-05'. (accessed 2026-12-12).", "source_url": "https://www.openssh.com/releasenotes.html", "source_tier": "tier1_official_primary", "version_scope": "10.6p2", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable OpenSSH release was not pinned for this record on 2026-12-11; check openssh.com releases before citing one."
   - "No single SPDX identifier is claimed: components carry BSD-style and ISC-style licences per the portable LICENCE file."

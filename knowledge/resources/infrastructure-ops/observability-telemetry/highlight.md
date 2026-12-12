@@ -23,7 +23,7 @@ links:
   pricing: "https://highlight.io/pricing"
   security_advisories: "https://github.com/highlight/highlight/security/advisories"
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,7 +38,7 @@ software_status:
   note: "Hosted service rolls continuously. The GitHub repo splits licensing by directory (enterprise/ separate), so no single SPDX is claimed here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -89,6 +89,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12)."
+    source_url: https://raw.githubusercontent.com/highlight/highlight/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact hosted plan limits/prices and per-directory repo licence boundaries change over time; check official Highlight pricing/docs and repo LICENSE files."
 spec:

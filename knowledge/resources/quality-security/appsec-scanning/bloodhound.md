@@ -20,7 +20,7 @@ links:
   pricing: null
   security_advisories: "https://github.com/SpecterOps/BloodHound/security/advisories"
 license: {spdx: "Apache-2.0", status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "Community Edition is available alongside commercial Enterprise licensing from SpecterOps; exact terms are SpecterOps' and not pinned here.", status: "unknown", evidence_ids: ["ev-001", "ev-002"]}
+pricing: {model: "open_source_free", summary: "Community Edition is available alongside commercial Enterprise licensing from SpecterOps; exact terms are SpecterOps' and not pinned here.", status: "unknown", evidence_ids: ["ev-001", "ev-002"]}
 platforms: ["linux", "macos", "windows"]
 languages: ["Python"]
 software_status:
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "BloodHound is distributed by SpecterOps as a community edition and a commercial Enterprise edition, so no single SPDX licence is pinned here.", source_url: "https://bloodhound.specterops.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official BloodHound documentation describes ingesting collected Active Directory and Entra ID data and querying attack paths in the BloodHound interface.", source_url: "https://bloodhound.specterops.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms SpecterOps/BloodHound latest stable version 9.11.0 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/SpecterOps/BloodHound/releases/tag/v9.11.0","source_tier":"tier2_registry_advisory","version_scope":"9.11.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Repo Licensing section: files released under Apache-2.0 unless otherwise annotated; no price stated in repo highlights. (accessed 2026-12-12).", "source_url": "https://github.com/SpecterOps/BloodHound", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable BloodHound version was not pinned in this entry; check official releases before pinning."
   - "Community versus Enterprise edition features and licensing differ and were not pinned here; confirm which edition you are deploying."

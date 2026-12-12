@@ -23,7 +23,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public scaffolding command from the Vite project; exact licence expression was not pinned for this record."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -33,7 +33,7 @@ software_status:
   note: "Official Vite project-creation path described in current Vite documentation; distinct starter record from the Vite tool record."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Vite documentation describes scaffolding a project with npm create vite@latest and choosing a framework/template.", source_url: "https://vite.dev/guide/", source_tier: "tier1_official_primary", version_scope: "current docs", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Vite website presents Vite and its project creation/getting-started path.", source_url: "https://vite.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Vite site states Vite is MIT Licensed and will always be free and open source, per official Vite page. (accessed 2026-12-12).", "source_url": "https://vite.dev/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for the scaffolding package and generated templates was not pinned for this record on 2026-12-11; confirm in package/repository notices."
   - "Latest stable release number was not pinned for this record; pin the create-vite version used to scaffold each project."

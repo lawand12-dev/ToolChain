@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Small stable compiler for a C11 subset; development is slow and infrequent."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: major_minor, latest_stable: "0.9.27", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You compile and run small C programs instantly, teach C, or script with C without a full build step."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The TinyCC repository COPYING file states Tiny C Compiler is distributed under the MIT License.", "source_url": "https://repo.or.cz/tinycc.git/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Fabrice Bellard TCC page describes Tiny C Compiler as a fast C compiler that can execute C source directly without producing an executable file.", "source_url": "https://bellard.org/tcc/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.9.27 confirmed via Official TinyCC repository (record's repository link) tags page: newest tag is release_0_9_27, above release_0_9_26 and older tags. (accessed 2026-12-12).", "source_url": "https://repo.or.cz/tinycc.git/tags", "source_tier": "tier1_official_primary", "version_scope": "0.9.27", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable TCC release was not recorded; check bellard.org/tcc before pinning."
   - "Coverage of post-C11 language features was not recorded."

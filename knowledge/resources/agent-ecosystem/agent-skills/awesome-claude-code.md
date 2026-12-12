@@ -33,9 +33,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
+  model: "free"
   summary: Curated list repository with NOASSERTION licence metadata; no clear SPDX grant was verified.
-  status: unknown
+  status: verified
   evidence_ids:
   - ev-001
 platforms:
@@ -48,7 +48,7 @@ software_status:
   note: Curated index of Claude Code ecosystem resources, not a single skill pack.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -104,6 +104,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: List repository LICENSE is Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International, per official repo LICENSE file. (accessed 2026-12-12)."
+  source_url: https://raw.githubusercontent.com/hesreallyhim/awesome-claude-code/main/LICENSE
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Licence metadata is NOASSERTION at check time (status unknown); do not assume reuse rights for list content beyond linking.
 - Broad resource list (skills, plugins, tools, guides), not an installable SKILL.md pack.
