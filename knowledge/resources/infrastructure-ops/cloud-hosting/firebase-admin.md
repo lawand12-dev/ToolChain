@@ -1,0 +1,85 @@
+---
+schema_version: "2.0.0"
+id: "tech:firebase-admin"
+record_revision: 1
+kind: "library"
+name: "Firebase Admin SDK"
+aliases: []
+summary: "Firebase admin SDK for Node.js."
+primary_category: "infrastructure-ops"
+subcategory: "cloud-hosting"
+tags: ["open-source"]
+external_ids: {npm_package: "firebase-admin", github_repo: "firebase/firebase-admin-node"}
+links:
+  official_site: "https://firebase.google.com/"
+  documentation: null
+  repository: "https://github.com/firebase/firebase-admin-node"
+  changelog: null
+  pricing: null
+  security_advisories: null
+license: {spdx: "Apache-2.0", status: "verified", evidence_ids: ["ev-001"]}
+pricing: {model: "open_source_free", summary: "Apache-2.0 licensed open-source package.", status: "verified", evidence_ids: ["ev-001"]}
+platforms: []
+languages: []
+software_status:
+  state: active
+  replaced_by: null
+  note: "Listed on the npm registry at version 14.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
+verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "14.6.0", lts: null, tracked_majors: []}
+fit:
+  use_when:
+    - statement: "You are working on a npm project and need: Firebase admin SDK for Node.js."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "Your license policy cannot accept Apache-2.0 terms, or you forbid adopting packages without independent security review."
+      evidence_ids: ["ev-001"]
+  tradeoffs:
+    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
+      evidence_ids: ["ev-002"]
+relationships: []
+security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+evidence:
+  - {"id": "ev-001", "claim": "npm registry lists firebase-admin version 14.6.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/firebase-admin", "source_tier": "tier2_registry_advisory", "version_scope": "14.6.0", "observed_at": "2026-12-12"}
+  - {"id": "ev-002", "claim": "Demand evidence: 16,397,974 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/firebase-admin", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+unknowns:
+  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+---
+
+# Firebase Admin SDK
+
+## Overview
+Firebase admin SDK for Node.js.
+
+## When to use
+- You are working on a npm project and need: Firebase admin SDK for Node.js.
+
+## When to avoid
+- Your license policy cannot accept Apache-2.0 terms, or you forbid adopting packages without independent security review.
+
+## Installation and setup
+```bash
+npm install firebase-admin
+```
+
+## Configuration and usage
+See the upstream documentation at https://firebase.google.com/; this record intentionally does not reproduce upstream API documentation.
+
+## Limitations and trade-offs
+- High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+- Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
+
+## Security and trust
+- Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.
+- Verify license terms on the registry page before adoption in production.
+
+## Version notes
+- Latest stable recorded at creation: 14.6.0 (registry accessed 2026-12-12).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | npm registry lists firebase-admin version 14.6.0 under license Apache-2.0 (accessed 2026-12-12). | registry.npmjs.org/firebase-admin | 2026-12-12 |
+| `ev-002` | Demand evidence: 16,397,974 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org). | api.npmjs.org/downloads/point/last-week/firebase-admin | 2026-12-12 |
+
+**Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

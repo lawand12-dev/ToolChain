@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T13:31:05.000Z",
+  "generated_at": "2026-12-12T13:34:02.000Z",
   "schema_version": "2.0.0",
-  "total_resources": 2888,
+  "total_resources": 3094,
   "items": [
     {
       "id": "mcp:airtable-mcp",
@@ -4137,6 +4137,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:11ty-eleventy",
+      "name": "Eleventy",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "docs-authoring",
+      "path": "knowledge/resources/developer-tools/docs-authoring/11ty-eleventy.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A simpler static site generator.",
+      "latest_stable": "3.1.8",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:1password",
       "name": "1Password (Secrets Automation)",
       "kind": "cloud_service",
@@ -4387,6 +4404,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:adonisjs-auth",
+      "name": "@adonisjs/auth",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/adonisjs-auth.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Official authentication provider for Adonis framework.",
+      "latest_stable": "10.1.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:adonisjs-lucid",
+      "name": "@adonisjs/lucid",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "orms-query-builders",
+      "path": "knowledge/resources/data-systems/orms-query-builders/adonisjs-lucid.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "SQL ORM built on top of Active Record pattern.",
+      "latest_stable": "22.5.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:adyen",
       "name": "Adyen",
       "kind": "library",
@@ -4550,6 +4601,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:agenda",
+      "name": "agenda",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "messaging-pipelines",
+      "path": "knowledge/resources/data-systems/messaging-pipelines/agenda.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Light weight job scheduler for Node.js.",
+      "latest_stable": "6.2.9",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:agentops",
@@ -5035,6 +5103,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:algoliasearch",
+      "name": "Algolia JS Client",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "search-engines",
+      "path": "knowledge/resources/data-systems/search-engines/algoliasearch.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A fully-featured and blazing-fast JavaScript API client to interact with Algolia API.",
+      "latest_stable": "5.67.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:alibaba",
       "name": "Alibaba Cloud",
       "kind": "cloud_service",
@@ -5269,6 +5354,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:amqp-connection-manager",
+      "name": "amqp-connection-manager",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "messaging-pipelines",
+      "path": "knowledge/resources/data-systems/messaging-pipelines/amqp-connection-manager.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Auto-reconnect and round robin support for amqplib.",
+      "latest_stable": "5.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:amqplib",
       "name": "Amqplib",
       "kind": "library",
@@ -5367,6 +5469,23 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:angular-cli",
+      "name": "Angular CLI",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/angular-cli.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "CLI tool for Angular.",
+      "latest_stable": "22.3.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:angular-material",
@@ -6484,6 +6603,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:artillery",
+      "name": "artillery",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/artillery.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Cloud-scale load testing.",
+      "latest_stable": "2.0.34",
+      "license_spdx": "MPL-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:asciidoctor",
       "name": "Asciidoctor",
       "kind": "developer_tool",
@@ -6961,6 +7097,40 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:auth0-auth0-react",
+      "name": "Auth0 React SDK",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/auth0-auth0-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Auth0 SDK for React Single Page Applications (SPA).",
+      "latest_stable": "2.31.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:auth0-nextjs-auth0",
+      "name": "@auth0/nextjs-auth0",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/auth0-nextjs-auth0.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Auth0 Next.js SDK (@auth0/nextjs-auth0 package).",
+      "latest_stable": "4.34.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:authelia",
@@ -7674,6 +7844,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:azure-functions",
+      "name": "@azure/functions",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/azure-functions.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Microsoft Azure Functions NodeJS Framework.",
+      "latest_stable": "4.17.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:azure-identity",
+      "name": "Azure Identity",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/azure-identity.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Provides credential implementations for Azure SDK libraries that can authenticate with Microsoft Entra ID.",
+      "latest_stable": "4.14.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:azure-keyvault",
       "name": "Azure Key Vault",
       "kind": "cloud_service",
@@ -7693,6 +7897,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:azure-keyvault-secrets",
+      "name": "@azure/keyvault-secrets",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/azure-keyvault-secrets.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Azure Key Vault Secrets.",
+      "latest_stable": "4.12.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:azure-openai",
@@ -7715,6 +7936,40 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:azure-service-bus",
+      "name": "@azure/service-bus",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/azure-service-bus.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Azure Service Bus SDK for JavaScript.",
+      "latest_stable": "7.10.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:azure-storage-blob",
+      "name": "Azure Blob Storage",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/azure-storage-blob.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Microsoft Azure Storage SDK for JavaScript - Blob.",
+      "latest_stable": "12.34.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:babel",
@@ -9465,6 +9720,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:bufbuild-protobuf",
+      "name": "@bufbuild/protobuf",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/bufbuild-protobuf.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Protocol Buffers for ECMAScript. Fully compliant with the Protobuf conformance tests.",
+      "latest_stable": "2.17.0",
+      "license_spdx": "(Apache-2.0 AND BSD-3-Clause)",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:bufbuild-protoc-gen-es",
+      "name": "@bufbuild/protoc-gen-es",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/bufbuild-protoc-gen-es.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Protocol Buffers code generator for ECMAScript.",
+      "latest_stable": "2.17.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:build",
       "name": "build",
       "kind": "developer_tool",
@@ -9718,6 +10007,23 @@
       ],
       "summary": "Get bundle name from a bundle identifier (macOS): com.apple.Safari → Safari.",
       "latest_stable": "4.1.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:bunyan",
+      "name": "bunyan",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/bunyan.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "a JSON logging library for node.js services.",
+      "latest_stable": "1.8.15",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -10286,6 +10592,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:cassandra-driver",
+      "name": "Cassandra Driver (Node)",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "nosql-databases",
+      "path": "knowledge/resources/data-systems/nosql-databases/cassandra-driver.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Apache Cassandra Node.js Driver.",
+      "latest_stable": "4.10.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:catboost",
       "name": "CatBoost",
       "kind": "library",
@@ -10496,6 +10819,23 @@
       "summary": "Anatomical segmentation algorithm.",
       "latest_stable": "4.2.1.1",
       "license_spdx": "BSD License",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:centrifuge",
+      "name": "Centrifuge JS Client",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "realtime-communication",
+      "path": "knowledge/resources/application-engineering/realtime-communication/centrifuge.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "JavaScript client SDK for bidirectional communication with Centrifugo and Centrifuge-based server from browser, NodeJS and React Native.",
+      "latest_stable": "5.8.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -11004,6 +11344,23 @@
       "summary": "Chroma.js color manipulation and analysis library.",
       "latest_stable": "3.3.0",
       "license_spdx": "(BSD-3-Clause AND Apache-2.0)",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:chromatic",
+      "name": "chromatic",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/chromatic.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Automate visual testing across browsers. Gather UI feedback. Versioned documentation.",
+      "latest_stable": "18.19.1",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -11763,6 +12120,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:cloudflare-workers-types",
+      "name": "Cloudflare Workers Types",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/cloudflare-workers-types.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TypeScript typings for Cloudflare Workers.",
+      "latest_stable": "5.20261210.1",
+      "license_spdx": "MIT OR Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:cloudflared",
       "name": "Cloudflare Tunnel (cloudflared)",
       "kind": "developer_tool",
@@ -12322,6 +12696,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:cohere-ai",
+      "name": "Cohere TS SDK",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/cohere-ai.md",
+      "tags": [
+        "javascript"
+      ],
+      "summary": "Cohere TypeScript SDK for the Cohere API.",
+      "latest_stable": "8.3.1",
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:cohere-api",
       "name": "Cohere API",
       "kind": "cloud_service",
@@ -12509,6 +12900,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:commitizen",
+      "name": "commitizen",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/commitizen.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Git commit, but play nice with conventions.",
+      "latest_stable": "6.1.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:commitlint",
       "name": "commitlint",
       "kind": "library",
@@ -12531,6 +12939,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:commitlint-cli",
+      "name": "commitlint CLI",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/commitlint-cli.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Lint your commit messages.",
+      "latest_stable": "21.3.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:commix",
@@ -12866,6 +13291,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:confluentinc-kafka-javascript",
+      "name": "@confluentinc/kafka-javascript",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "messaging-pipelines",
+      "path": "knowledge/resources/data-systems/messaging-pipelines/confluentinc-kafka-javascript.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Node.js bindings for librdkafka.",
+      "latest_stable": "1.11.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:conjur",
       "name": "CyberArk Conjur",
       "kind": "developer_tool",
@@ -12909,6 +13351,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:connectrpc-connect",
+      "name": "ConnectRPC (Connect)",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/connectrpc-connect.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Type-safe APIs with Protobuf and TypeScript.",
+      "latest_stable": "2.4.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:connectrpc-connect-node",
+      "name": "@connectrpc/connect-node",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/connectrpc-connect-node.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Connect is a family of libraries for building and consuming APIs on different languages and platforms, and @connectrpc/connect brings type-safe APIs with Protobuf to TypeScript.",
+      "latest_stable": "2.4.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:consola",
       "name": "consola",
       "kind": "library",
@@ -12945,6 +13421,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:constructs",
+      "name": "constructs",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "iac-provisioning",
+      "path": "knowledge/resources/infrastructure-ops/iac-provisioning/constructs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A programming model for software-defined state.",
+      "latest_stable": "10.8.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:consul",
@@ -13145,6 +13638,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:cookie-parser",
+      "name": "cookie-parser",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/cookie-parser.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Parse HTTP request cookies.",
+      "latest_stable": "1.4.7",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:coolify",
       "name": "Coolify",
       "kind": "developer_tool",
@@ -13163,6 +13673,23 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:copy-webpack-plugin",
+      "name": "copy-webpack-plugin",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/copy-webpack-plugin.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Copy files && directories with webpack.",
+      "latest_stable": "14.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -13821,6 +14348,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:cspell",
+      "name": "cspell",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/cspell.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A Spelling Checker for Code!.",
+      "latest_stable": "10.7.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:css-loader",
       "name": "css-loader",
       "kind": "developer_tool",
@@ -13832,6 +14376,23 @@
       ],
       "summary": "css loader module for webpack.",
       "latest_stable": "7.1.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:cssnano",
+      "name": "cssnano",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/cssnano.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A modular CSS minifier, built on top of the PostCSS ecosystem.",
+      "latest_stable": "10.1.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -15058,6 +15619,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:deepgram-sdk",
+      "name": "Deepgram SDK",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/deepgram-sdk.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Deepgram TypeScript SDK for speech-to-text APIs.",
+      "latest_stable": "5.23.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:deepinfra",
       "name": "DeepInfra",
       "kind": "cloud_service",
@@ -15259,6 +15837,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:degit",
+      "name": "degit",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/degit.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Straightforward project scaffolding.",
+      "latest_stable": "3.10.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:delta",
       "name": "git-delta",
       "kind": "developer_tool",
@@ -15401,6 +15996,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:deno-shim-deno",
+      "name": "@deno/shim-deno",
+      "kind": "library",
+      "primary_category": "foundations",
+      "subcategory": "runtimes",
+      "path": "knowledge/resources/foundations/runtimes/deno-shim-deno.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Deno namespace shim for Node.js.",
+      "latest_stable": "0.19.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:deno-test",
       "name": "Deno test runner",
       "kind": "library",
@@ -15448,6 +16060,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:depcheck",
+      "name": "depcheck",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "static-analysis-typing",
+      "path": "knowledge/resources/quality-security/static-analysis-typing/depcheck.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Check dependencies in your node module.",
+      "latest_stable": "1.4.7",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:dependabot",
       "name": "Dependabot",
       "kind": "cloud_service",
@@ -15468,6 +16097,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:dependency-cruiser",
+      "name": "dependency-cruiser",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "static-analysis-typing",
+      "path": "knowledge/resources/quality-security/static-analysis-typing/dependency-cruiser.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Validate and visualize dependencies. With your rules. JavaScript, TypeScript, CoffeeScript. ES6, CommonJS, AMD.",
+      "latest_stable": "18.9.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:depot",
@@ -16145,6 +16791,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:dockerode",
+      "name": "dockerode",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "containers-orchestration",
+      "path": "knowledge/resources/infrastructure-ops/containers-orchestration/dockerode.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Docker Remote API module.",
+      "latest_stable": "5.0.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:docling",
       "name": "Docling",
       "kind": "library",
@@ -16239,6 +16902,23 @@
       ],
       "summary": "doctest is a lightweight single-header C++ test framework inspired by Catch2, offering TEST_CASE/SUBCASE tests, assertions, and test runners with minimal compile overhead.",
       "latest_stable": "2.5.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:doctoc",
+      "name": "doctoc",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "docs-authoring",
+      "path": "knowledge/resources/developer-tools/docs-authoring/doctoc.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Generates TOC for markdown files of local git repo.",
+      "latest_stable": "2.5.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -16597,6 +17277,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:dprint",
+      "name": "dprint",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/dprint.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Pluggable and configurable code formatting platform written in Rust.",
+      "latest_stable": "0.66.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:draco3d",
       "name": "Draco3d",
       "kind": "library",
@@ -16867,6 +17564,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:duckdb-node-api",
+      "name": "@duckdb/node-api",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "relational-databases",
+      "path": "knowledge/resources/data-systems/relational-databases/duckdb-node-api.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "An API for using DuckDB in Node.",
+      "latest_stable": "2.0.1-r.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:ducklake",
       "name": "DuckLake",
       "kind": "engineering_resource",
@@ -17028,6 +17742,23 @@
       "license_spdx": "MPL-2.0",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:eas-cli",
+      "name": "EAS CLI",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/eas-cli.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "EAS command line tool.",
+      "latest_stable": "28.3.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -17297,6 +18028,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:elastic-elasticsearch",
+      "name": "Elasticsearch JS Client",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "search-engines",
+      "path": "knowledge/resources/data-systems/search-engines/elastic-elasticsearch.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The official Elasticsearch client for Node.js.",
+      "latest_stable": "9.6.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:elasticsearch",
       "name": "Elasticsearch",
       "kind": "database_engine",
@@ -17397,6 +18145,23 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:electron-builder",
+      "name": "electron-builder",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/electron-builder.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A complete solution to package and build a ready for distribution Electron app for MacOS, Windows and Linux with “auto update” support out of the box.",
+      "latest_stable": "26.18.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:element-plus",
@@ -18016,6 +18781,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:eslint-config-airbnb",
+      "name": "eslint-config-airbnb",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/eslint-config-airbnb.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Airbnb's ESLint config, following our styleguide.",
+      "latest_stable": "19.0.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:eslint-config-prettier",
       "name": "eslint-config-prettier",
       "kind": "developer_tool",
@@ -18050,6 +18832,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:eslint-plugin-n",
+      "name": "eslint-plugin-n",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/eslint-plugin-n.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Additional ESLint's rules for Node.js.",
+      "latest_stable": "18.6.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:eslint-plugin-promise",
+      "name": "eslint-plugin-promise",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/eslint-plugin-promise.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Enforce best practices for JavaScript promises.",
+      "latest_stable": "7.3.0",
+      "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:eslint-plugin-react",
       "name": "eslint-plugin-react",
       "kind": "developer_tool",
@@ -18061,6 +18877,108 @@
       ],
       "summary": "React specific linting rules for ESLint.",
       "latest_stable": "7.37.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:eslint-plugin-security",
+      "name": "eslint-plugin-security",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/eslint-plugin-security.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Security rules for eslint.",
+      "latest_stable": "4.2.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:eslint-plugin-sonarjs",
+      "name": "eslint-plugin-sonarjs",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/eslint-plugin-sonarjs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "SonarJS rules for ESLint.",
+      "latest_stable": "4.2.3",
+      "license_spdx": "LGPL-3.0-only",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:eslint-plugin-svelte",
+      "name": "eslint-plugin-svelte",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/eslint-plugin-svelte.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "ESLint plugin for Svelte using AST.",
+      "latest_stable": "3.24.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:eslint-plugin-tailwindcss",
+      "name": "eslint-plugin-tailwindcss",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/eslint-plugin-tailwindcss.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Rules enforcing best practices while using Tailwind CSS.",
+      "latest_stable": "4.4.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:eslint-plugin-unicorn",
+      "name": "eslint-plugin-unicorn",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/eslint-plugin-unicorn.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "More than 300 powerful ESLint rules.",
+      "latest_stable": "80.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:eslint-plugin-vue",
+      "name": "eslint-plugin-vue",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/eslint-plugin-vue.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Official ESLint plugin for Vue.js.",
+      "latest_stable": "10.13.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -18529,6 +19447,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:express-session",
+      "name": "express-session",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/express-session.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Simple session middleware for Express.",
+      "latest_stable": "1.19.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:express-validator",
       "name": "Express Validator",
       "kind": "library",
@@ -18974,6 +19909,91 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:fastify-cors",
+      "name": "@fastify/cors",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/fastify-cors.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Fastify CORS (@fastify/cors package).",
+      "latest_stable": "11.4.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:fastify-multipart",
+      "name": "@fastify/multipart",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/fastify-multipart.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Multipart plugin for Fastify.",
+      "latest_stable": "10.1.10",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:fastify-rate-limit",
+      "name": "@fastify/rate-limit",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/fastify-rate-limit.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A low overhead rate limiter for your routes.",
+      "latest_stable": "11.3.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:fastify-static",
+      "name": "@fastify/static",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/fastify-static.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Plugin for serving static files as fast as possible.",
+      "latest_stable": "11.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:fastify-swagger",
+      "name": "@fastify/swagger",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/fastify-swagger.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Serve Swagger/OpenAPI documentation for Fastify, supporting dynamic generation.",
+      "latest_stable": "9.10.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:fastjsonschema",
       "name": "fastjsonschema",
       "kind": "library",
@@ -19293,6 +20313,40 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:firebase-admin",
+      "name": "Firebase Admin SDK",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/firebase-admin.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Firebase admin SDK for Node.js.",
+      "latest_stable": "14.6.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:firebase-tools",
+      "name": "Firebase Tools",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/firebase-tools.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Command-Line Interface for Firebase.",
+      "latest_stable": "15.39.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:firebird",
@@ -20975,6 +22029,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:gh-pages",
+      "name": "gh-pages",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/gh-pages.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Publish to a gh-pages branch on GitHub (or any other branch on any other remote).",
+      "latest_stable": "6.3.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:ghc",
       "name": "GHC",
       "kind": "runtime_toolchain",
@@ -21900,6 +22971,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:google-cloud-vertexai",
+      "name": "@google-cloud/vertexai",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "model-providers",
+      "path": "knowledge/resources/ai-ml/model-providers/google-cloud-vertexai.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Vertex Generative AI client for Node.js.",
+      "latest_stable": "1.12.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:google-genai",
       "name": "@google/genai",
       "kind": "library",
@@ -21911,6 +22999,23 @@
       ],
       "summary": "[![NPM Downloads](https://img.shields.io/npm/dw/%40google%2Fgenai)](https://www.npmjs.com/package/@google/genai) [![Node.",
       "latest_stable": "3.9.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:googleapis",
+      "name": "Google APIs Node.js Client",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/googleapis.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Google APIs Client Library for Node.js.",
+      "latest_stable": "191.0.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -22331,6 +23436,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:graphql-http",
+      "name": "graphql-http",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/graphql-http.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Simple, pluggable, zero-dependency, GraphQL over HTTP spec compliant server, client and audit suite.",
+      "latest_stable": "1.23.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:graphql-tag",
       "name": "GraphQL Tag",
       "kind": "library",
@@ -22534,6 +23656,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:groq-sdk",
+      "name": "Groq SDK",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/groq-sdk.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The official TypeScript library for the Groq API.",
+      "latest_stable": "1.6.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:grounding-dino",
@@ -23854,6 +24993,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:hey-api-openapi-ts",
+      "name": "@hey-api/openapi-ts",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/hey-api-openapi-ts.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "🌀 OpenAPI to TypeScript code generator. Production-grade SDKs, Zod schemas, TanStack Query hooks, and 20+ plugins. Used by Vercel, OpenCode, and PayPal.",
+      "latest_stable": "0.99.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:heygen",
       "name": "HeyGen",
       "kind": "cloud_service",
@@ -24055,6 +25211,40 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:hono-node-server",
+      "name": "Hono Node Server",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/hono-node-server.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Node.js Adapter for Hono.",
+      "latest_stable": "2.1.11",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:hono-zod-validator",
+      "name": "@hono/zod-validator",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/hono-zod-validator.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Validator middleware using Zod.",
+      "latest_stable": "0.9.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:hoppscotch",
       "name": "Hoppscotch",
       "kind": "developer_tool",
@@ -24094,6 +25284,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:hot-shots",
+      "name": "hot-shots",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/hot-shots.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Node.js client for StatsD, DogStatsD, and Telegraf.",
+      "latest_stable": "18.0.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:howler",
       "name": "Howler.js",
       "kind": "library",
@@ -24128,6 +25335,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:html-webpack-plugin",
+      "name": "html-webpack-plugin",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/html-webpack-plugin.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Simplifies creation of HTML files to serve your webpack bundles.",
+      "latest_stable": "5.6.8",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:html2canvas",
       "name": "Html2canvas",
       "kind": "library",
@@ -24139,6 +25363,23 @@
       ],
       "summary": "Converts HTML elements to canvas renderings in the browser.",
       "latest_stable": "1.4.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:htmlhint",
+      "name": "htmlhint",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/htmlhint.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The Static Code Analysis Tool for your HTML.",
+      "latest_stable": "1.9.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -24425,6 +25666,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:huggingface-transformers",
+      "name": "@huggingface/transformers",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/huggingface-transformers.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "State-of-the-art Machine Learning for the web. Run 🤗 Transformers directly in your browser, with no need for a server!.",
+      "latest_stable": "4.3.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:hugo",
       "name": "Hugo",
       "kind": "developer_tool",
@@ -24560,6 +25818,23 @@
       ],
       "summary": "Shopify React framework for building headless storefronts with server components, Hydrogen APIs, Oxygen deployment, and Storefront API integration.",
       "latest_stable": "2026.10.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:hygen",
+      "name": "hygen",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/hygen.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The scalable code generator that saves you time.",
+      "latest_stable": "6.2.11",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -25188,6 +26463,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:inngest",
+      "name": "Inngest TS SDK",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "messaging-pipelines",
+      "path": "knowledge/resources/data-systems/messaging-pipelines/inngest.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Official SDK for Inngest.com. Inngest is the reliability layer for modern applications. Inngest combines durable execution, events, and queues into a zero-infra platform with built-in observability.",
+      "latest_stable": "4.27.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:inquirer",
       "name": "inquirer",
       "kind": "library",
@@ -25519,6 +26811,23 @@
       "summary": "An ISO 8601 date/time/duration parser and formatter.",
       "latest_stable": "0.7.2",
       "license_spdx": "BSD License",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:isomorphic-git",
+      "name": "isomorphic-git",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/isomorphic-git.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A pure JavaScript reimplementation of git for node and browsers.",
+      "latest_stable": "1.45.8",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -25951,6 +27260,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:jest-extended",
+      "name": "jest-extended",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/jest-extended.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Additional Jest matchers.",
+      "latest_stable": "7.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:jetpack-compose",
       "name": "Jetpack Compose",
       "kind": "framework",
@@ -26303,6 +27629,23 @@
       ],
       "summary": "Pure-JavaScript implementation of DOM and HTML standards for testing and scraping in Node.",
       "latest_stable": "31.2.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:jshint",
+      "name": "jshint",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/jshint.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Static analysis tool for JavaScript.",
+      "latest_stable": "2.13.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -26930,6 +28273,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:karma",
+      "name": "karma",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/karma.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Spectacular Test Runner for JavaScript.",
+      "latest_stable": "6.4.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:kate",
       "name": "Kate",
       "kind": "developer_tool",
@@ -27164,6 +28524,23 @@
       "summary": "Elastic's browser-based data-visualisation and management interface for Elasticsearch data: Discover search, dashboards, canvas/maps, observability/security UIs, and stack administration against Elasticsearch clusters.",
       "latest_stable": "9.6.0",
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:kill-port",
+      "name": "kill-port",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/kill-port.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Kill process running on given port.",
+      "latest_stable": "2.0.1",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -27773,6 +29150,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:kubernetes-client-node",
+      "name": "Kubernetes Client (Node)",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "containers-orchestration",
+      "path": "knowledge/resources/infrastructure-ops/containers-orchestration/kubernetes-client-node.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "NodeJS client for kubernetes.",
+      "latest_stable": "2.0.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:kubevirt",
       "name": "KubeVirt",
       "kind": "developer_tool",
@@ -27938,6 +29332,57 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:langchain-core",
+      "name": "LangChain Core (JS)",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/langchain-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Core LangChain.js abstractions and schemas.",
+      "latest_stable": "1.5.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:langchain-langgraph",
+      "name": "@langchain/langgraph",
+      "kind": "framework",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/langchain-langgraph.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Low-level orchestration framework from LangChain for long-running, stateful agents.",
+      "latest_stable": "1.8.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:langchain-openai",
+      "name": "@langchain/openai",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/langchain-openai.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "OpenAI integrations for LangChain.js.",
+      "latest_stable": "1.8.8",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:langchain4j",
@@ -28353,6 +29798,40 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:less",
+      "name": "less",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/less.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Leaner CSS (less package).",
+      "latest_stable": "4.9.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:less-loader",
+      "name": "less-loader",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/less-loader.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A Less loader for webpack. Compiles Less to CSS.",
+      "latest_stable": "13.1.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:letta",
       "name": "Letta",
       "kind": "framework",
@@ -28510,6 +29989,23 @@
       "summary": "Libsodium wrappers for modern cryptography in JavaScript.",
       "latest_stable": "0.8.4",
       "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:libsql-client",
+      "name": "@libsql/client",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "relational-databases",
+      "path": "knowledge/resources/data-systems/relational-databases/libsql-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "libSQL driver for TypeScript and JavaScript.",
+      "latest_stable": "0.18.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -29358,6 +30854,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:log4js",
+      "name": "log4js",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/log4js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Port of Log4js to work with node.",
+      "latest_stable": "6.9.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:logrus",
       "name": "Logrus",
       "kind": "library",
@@ -29900,6 +31413,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:madge",
+      "name": "madge",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "static-analysis-typing",
+      "path": "knowledge/resources/quality-security/static-analysis-typing/madge.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Create graphs from module dependencies.",
+      "latest_stable": "8.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:maestro",
       "name": "Maestro",
       "kind": "developer_tool",
@@ -30140,6 +31670,23 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:manypkg-cli",
+      "name": "@manypkg/cli",
+      "kind": "developer_tool",
+      "primary_category": "foundations",
+      "subcategory": "monorepo-task-runners",
+      "path": "knowledge/resources/foundations/monorepo-task-runners/manypkg-cli.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Manypkg is a linter for `package.json` files in Yarn, npm, Lerna, pnpm, Bun or Rush monorepos.",
+      "latest_stable": "0.25.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:mapbox",
@@ -30673,6 +32220,40 @@
       "summary": "Python framework for building MCP-powered agents by composing servers, tools, and LLM workflows over the Model Context Protocol.",
       "latest_stable": "0.2.6",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:mcp-proxy",
+      "name": "mcp-proxy",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/mcp-proxy.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A TypeScript SSE proxy for MCP servers that use stdio transport.",
+      "latest_stable": "6.11.8",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:mcp-remote",
+      "name": "mcp-remote",
+      "kind": "developer_tool",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/mcp-remote.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Remote proxy for Model Context Protocol, allowing local-only clients to connect to remote servers using oAuth.",
+      "latest_stable": "0.18.3",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -31437,6 +33018,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:mini-css-extract-plugin",
+      "name": "mini-css-extract-plugin",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/mini-css-extract-plugin.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "extracts CSS into separate files.",
+      "latest_stable": "2.10.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:minicpm",
       "name": "MiniCPM",
       "kind": "ai_model",
@@ -31645,6 +33243,23 @@
       "summary": "Python Client SDK for the Mistral AI API.",
       "latest_stable": "3.11.0",
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:mistralai-mistralai",
+      "name": "Mistral AI SDK",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/mistralai-mistralai.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TypeScript client library for the Mistral AI API.",
+      "latest_stable": "4.1.0",
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -32073,6 +33688,57 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:modelcontextprotocol-client",
+      "name": "MCP TypeScript Client SDK (v2)",
+      "kind": "library",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/modelcontextprotocol-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Model Context Protocol implementation for TypeScript - Client package.",
+      "latest_stable": "2.5.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:modelcontextprotocol-sdk",
+      "name": "MCP TypeScript SDK (v1)",
+      "kind": "library",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/modelcontextprotocol-sdk.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Model Context Protocol implementation for TypeScript.",
+      "latest_stable": "1.32.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:modelcontextprotocol-server",
+      "name": "MCP TypeScript Server SDK (v2)",
+      "kind": "library",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "mcp-servers",
+      "path": "knowledge/resources/agent-ecosystem/mcp-servers/modelcontextprotocol-server.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Model Context Protocol implementation for TypeScript - Server package.",
+      "latest_stable": "2.5.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:moderngl",
       "name": "moderngl",
       "kind": "library",
@@ -32205,6 +33871,23 @@
       "summary": "Free GUI tool from MongoDB for exploring document collections, running mongosh queries, visualising data schemas, and managing indexes on MongoDB deployments.",
       "latest_stable": "1.53.4",
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:mongodb-memory-server",
+      "name": "mongodb-memory-server",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/mongodb-memory-server.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "MongoDB Server for testing (auto-download latest version). The server will allow you to connect your favourite ODM or client library to the MongoDB Server and run parallel integration tests isolated from each other.",
+      "latest_stable": "12.0.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -32381,6 +34064,23 @@
       ],
       "summary": "More routines for operating on iterables, beyond itertools.",
       "latest_stable": "11.2.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:morgan",
+      "name": "morgan",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/morgan.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "HTTP request logger middleware for node.js.",
+      "latest_stable": "1.12.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -33253,6 +34953,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:neo4j-driver",
+      "name": "Neo4j Node Driver",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "graph-databases",
+      "path": "knowledge/resources/data-systems/graph-databases/neo4j-driver.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The official Neo4j driver for Javascript.",
+      "latest_stable": "6.3.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:neon",
       "name": "Neon",
       "kind": "database_engine",
@@ -33269,6 +34986,23 @@
       "summary": "Serverless hosted PostgreSQL platform separating storage and compute, with autoscaling, database branching, and instant restore for modern applications.",
       "latest_stable": null,
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:neondatabase-serverless",
+      "name": "@neondatabase/serverless",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "relational-databases",
+      "path": "knowledge/resources/data-systems/relational-databases/neondatabase-serverless.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "node-postgres for serverless environments from neon.com.",
+      "latest_stable": "1.2.2",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -33391,6 +35125,40 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:nestjs-cli",
+      "name": "NestJS CLI",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/nestjs-cli.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The Nest CLI: create NestJS applications, generate modules, controllers and CRUD resources, and build, run and watch projects and monorepos.",
+      "latest_stable": "12.0.15",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:nestjs-swagger",
+      "name": "@nestjs/swagger",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/nestjs-swagger.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "OpenAPI for NestJS: generate the API document from controllers and decorators, serve Swagger UI, and derive request types with mapped types.",
+      "latest_stable": "12.1.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:netbeans",
       "name": "Apache NetBeans",
       "kind": "developer_tool",
@@ -33448,6 +35216,40 @@
       ],
       "summary": "Managed hosting platform for static sites, Jamstack backends, edge and serverless functions, and Git-connected preview deployments with a CLI.",
       "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:netlify-blobs",
+      "name": "@netlify/blobs",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/netlify-blobs.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TypeScript client for Netlify Blobs.",
+      "latest_stable": "11.1.13",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:netlify-functions",
+      "name": "@netlify/functions",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "cloud-hosting",
+      "path": "knowledge/resources/infrastructure-ops/cloud-hosting/netlify-functions.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TypeScript utilities for interacting with Netlify Functions.",
+      "latest_stable": "7.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -33609,6 +35411,23 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:nextra",
+      "name": "nextra",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "docs-authoring",
+      "path": "knowledge/resources/developer-tools/docs-authoring/nextra.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Next.js and MDX based site generator.",
+      "latest_stable": "4.6.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:nginx",
@@ -33780,6 +35599,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:nitropack",
+      "name": "nitro (nitropack)",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/nitropack.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Build and Deploy Universal JavaScript Servers.",
+      "latest_stable": "2.14.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:nivo-bar",
       "name": "Nivo Bar",
       "kind": "library",
@@ -33892,6 +35728,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:nock",
+      "name": "nock",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/nock.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "HTTP server mocking and expectations library for Node.js.",
+      "latest_stable": "15.0.7",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:node-cache",
       "name": "Node Cache",
       "kind": "library",
@@ -33955,6 +35808,23 @@
       "summary": "JavaScript implementations of network transports, cryptography, ciphers, PKI, message digests, and various utilities.",
       "latest_stable": "1.4.4",
       "license_spdx": "(BSD-3-Clause OR GPL-2.0)",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:node-rs-bcrypt",
+      "name": "@node-rs/bcrypt",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/node-rs-bcrypt.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Rust bcrypt binding.",
+      "latest_stable": "2.0.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -34201,6 +36071,23 @@
       "summary": "Parse the things that can be arguments to npm install.",
       "latest_stable": "14.0.0",
       "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:npm-run-all",
+      "name": "npm-run-all",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/npm-run-all.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A CLI tool to run multiple npm-scripts in parallel or sequential.",
+      "latest_stable": "4.1.5",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -34487,6 +36374,23 @@
       ],
       "summary": "Reverse proxy that secures web applications with OAuth 2.0 and OpenID Connect authentication, handling login flows, sessions, and identity headers for upstream apps.",
       "latest_stable": "7.15.6",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:oauth4webapi",
+      "name": "oauth4webapi",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/oauth4webapi.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Low-Level OAuth 2 / OpenID Connect Client API for JavaScript Runtimes.",
+      "latest_stable": "3.8.9",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -34861,6 +36765,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:okta-okta-auth-js",
+      "name": "Okta Auth JS",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/okta-okta-auth-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The Okta Auth SDK (Okta Auth JS package).",
+      "latest_stable": "8.0.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:okteto",
       "name": "Okteto",
       "kind": "developer_tool",
@@ -35146,6 +37067,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:openai-agents",
+      "name": "OpenAI Agents SDK (TS)",
+      "kind": "framework",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-frameworks",
+      "path": "knowledge/resources/agent-ecosystem/agent-frameworks/openai-agents.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The OpenAI Agents SDK is a lightweight yet powerful framework for building multi-agent workflows.",
+      "latest_stable": "0.23.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:openai-agents-sdk",
       "name": "OpenAI Agents SDK",
       "kind": "framework",
@@ -35209,6 +37147,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:openapi-fetch",
+      "name": "openapi-fetch",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/openapi-fetch.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Fast, type-safe fetch client for your OpenAPI schema. Only 6 kb (min). Works with React, Vue, Svelte, or vanilla JS.",
+      "latest_stable": "0.17.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:openapi-generator",
       "name": "OpenAPI Generator",
       "kind": "developer_tool",
@@ -35241,6 +37196,23 @@
       ],
       "summary": "Modern, type-safe OpenAPI schemas in Python using Pydantic 1.8+ and 2.x.",
       "latest_stable": "0.6.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:openapi-typescript",
+      "name": "openapi-typescript",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/openapi-typescript.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Convert OpenAPI 3.0 & 3.1 schemas to TypeScript.",
+      "latest_stable": "7.13.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -35659,6 +37631,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:opensearch-project-opensearch",
+      "name": "OpenSearch JS Client",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "search-engines",
+      "path": "knowledge/resources/data-systems/search-engines/opensearch-project-opensearch.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The official OpenSearch client for Node.js.",
+      "latest_stable": "3.10.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:openshift",
       "name": "Red Hat OpenShift",
       "kind": "cloud_service",
@@ -35786,6 +37775,74 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:opentelemetry-api",
+      "name": "OpenTelemetry API",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/opentelemetry-api.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Public API for OpenTelemetry.",
+      "latest_stable": "1.10.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:opentelemetry-auto-instrumentations-node",
+      "name": "@opentelemetry/auto-instrumentations-node",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/opentelemetry-auto-instrumentations-node.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Metapackage which bundles opentelemetry node core and contrib instrumentations.",
+      "latest_stable": "0.84.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:opentelemetry-instrumentation-express",
+      "name": "@opentelemetry/instrumentation-express",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/opentelemetry-instrumentation-express.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "OpenTelemetry instrumentation for `express` http web application framework.",
+      "latest_stable": "0.74.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:opentelemetry-instrumentation-http",
+      "name": "@opentelemetry/instrumentation-http",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/opentelemetry-instrumentation-http.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "OpenTelemetry instrumentation for `node:http` and `node:https` http client and server modules.",
+      "latest_stable": "0.302.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:opentofu",
@@ -36123,6 +38180,23 @@
       "summary": "Fast, correct Python msgpack library supporting dataclasses, datetimes, and numpy.",
       "latest_stable": "1.13.1",
       "license_spdx": "Apache-2.0 OR MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:orval",
+      "name": "Orval",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/orval.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A swagger client generator for typescript.",
+      "latest_stable": "8.53.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -36607,6 +38681,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:paddle-paddle-js",
+      "name": "@paddle/paddle-js",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/paddle-paddle-js.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Wrapper to load Paddle.js as a module and use TypeScript definitions when working with methods.",
+      "latest_stable": "1.6.6",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:paddle-paddle-node-sdk",
+      "name": "@paddle/paddle-node-sdk",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/paddle-paddle-node-sdk.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A Node.js SDK that you can use to integrate Paddle Billing with applications written in server-side JavaScript.",
+      "latest_stable": "3.13.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:paddlepaddle",
       "name": "PaddlePaddle",
       "kind": "library",
@@ -37059,6 +39167,91 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:passport-facebook",
+      "name": "passport-facebook",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/passport-facebook.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Facebook authentication strategy for Passport.",
+      "latest_stable": "3.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:passport-github",
+      "name": "passport-github",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/passport-github.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "GitHub authentication strategy for Passport.",
+      "latest_stable": "1.1.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:passport-google-oauth20",
+      "name": "passport-google-oauth20",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/passport-google-oauth20.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Google (OAuth 2.0) authentication strategy for Passport.",
+      "latest_stable": "2.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:passport-jwt",
+      "name": "passport-jwt",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/passport-jwt.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Passport authentication strategy using JSON Web Tokens.",
+      "latest_stable": "4.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:passport-local",
+      "name": "passport-local",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/passport-local.md",
+      "tags": [
+        "javascript"
+      ],
+      "summary": "Local username and password authentication strategy for Passport.",
+      "latest_stable": "1.0.0",
+      "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:passportjs",
       "name": "Passport.js",
       "kind": "library",
@@ -37175,6 +39368,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:paypal-paypal-server-sdk",
+      "name": "@paypal/paypal-server-sdk",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/paypal-paypal-server-sdk.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "PayPal's SDK for interacting with the REST APIs.",
+      "latest_stable": "2.5.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:paypal-react-paypal-js",
@@ -37497,6 +39707,40 @@
       "summary": "Pexpect allows easy control of interactive console applications.",
       "latest_stable": "4.9.0",
       "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:pg-mem",
+      "name": "pg-mem",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/pg-mem.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A memory version of postgres.",
+      "latest_stable": "3.0.14",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:pg-promise",
+      "name": "pg-promise",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "relational-databases",
+      "path": "knowledge/resources/data-systems/relational-databases/pg-promise.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "PostgreSQL interface for Node.js.",
+      "latest_stable": "12.9.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -37944,6 +40188,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:pinecone-database-pinecone",
+      "name": "@pinecone-database/pinecone",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "vector-databases",
+      "path": "knowledge/resources/data-systems/vector-databases/pinecone-database-pinecone.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The official Pinecone TypeScript SDK for building full-text and vector search applications.",
+      "latest_stable": "10.0.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:pinia",
       "name": "Pinia",
       "kind": "library",
@@ -38144,6 +40405,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:pkgroll",
+      "name": "pkgroll",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/pkgroll.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Zero-config rollup bundler.",
+      "latest_stable": "2.29.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:planetscale",
       "name": "PlanetScale",
       "kind": "cloud_service",
@@ -38163,6 +40441,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:planetscale-database",
+      "name": "@planetscale/database",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "relational-databases",
+      "path": "knowledge/resources/data-systems/relational-databases/planetscale-database.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A Fetch API-compatible PlanetScale database driver.",
+      "latest_stable": "2.0.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:platformdirs",
@@ -38324,6 +40619,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:plop",
+      "name": "plop",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/plop.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Micro-generator framework that makes it easy for an entire team to create files with a level of uniformity.",
+      "latest_stable": "4.0.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:plotly",
@@ -38586,6 +40898,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:polka",
+      "name": "Polka",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/polka.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A micro web server so fast, it'll make you dance! :dancers:.",
+      "latest_stable": "0.5.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:polly",
       "name": "Polly",
       "kind": "library",
@@ -38665,6 +40994,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:portkey-ai",
+      "name": "portkey-ai",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/portkey-ai.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Node client library for the Portkey API.",
+      "latest_stable": "3.1.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:postcss",
       "name": "PostCSS",
       "kind": "developer_tool",
@@ -38710,6 +41056,23 @@
       ],
       "summary": "Autoload Config for PostCSS.",
       "latest_stable": "6.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:postcss-loader",
+      "name": "postcss-loader",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/postcss-loader.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "PostCSS loader for webpack.",
+      "latest_stable": "8.2.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -39868,6 +42231,74 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:pulumi-aws",
+      "name": "@pulumi/aws",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "iac-provisioning",
+      "path": "knowledge/resources/infrastructure-ops/iac-provisioning/pulumi-aws.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A Pulumi package for creating and managing Amazon Web Services (AWS) cloud resources.",
+      "latest_stable": "7.56.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:pulumi-docker",
+      "name": "@pulumi/docker",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "iac-provisioning",
+      "path": "knowledge/resources/infrastructure-ops/iac-provisioning/pulumi-docker.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A Pulumi package for interacting with Docker in Pulumi programs.",
+      "latest_stable": "5.3.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:pulumi-gcp",
+      "name": "@pulumi/gcp",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "iac-provisioning",
+      "path": "knowledge/resources/infrastructure-ops/iac-provisioning/pulumi-gcp.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A Pulumi package for creating and managing Google Cloud Platform resources.",
+      "latest_stable": "10.6.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:pulumi-kubernetes",
+      "name": "@pulumi/kubernetes",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "iac-provisioning",
+      "path": "knowledge/resources/infrastructure-ops/iac-provisioning/pulumi-kubernetes.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Pulumi provider for deploying Kubernetes resources.",
+      "latest_stable": "4.35.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:puppeteer",
@@ -41184,6 +43615,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:qdrant-js-client-rest",
+      "name": "Qdrant JS Client",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "vector-databases",
+      "path": "knowledge/resources/data-systems/vector-databases/qdrant-js-client-rest.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Qdrant JavaScript client (REST) for connecting to the Qdrant vector database from Node.js and browsers.",
+      "latest_stable": "1.20.0",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:qmake",
       "name": "qmake",
       "kind": "runtime_toolchain",
@@ -41718,6 +44166,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:rainbow-me-rainbowkit",
+      "name": "@rainbow-me/rainbowkit",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/rainbow-me-rainbowkit.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The best way to connect a wallet.",
+      "latest_stable": "2.2.11",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:raku",
       "name": "Raku",
       "kind": "language",
@@ -41906,6 +44371,23 @@
       "summary": "Apache-2.0 distributed-computing framework for scaling Python workloads and ML training/inference across clusters with actors, tasks, and Train/Serve.",
       "latest_stable": "2.61.0",
       "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:razorpay",
+      "name": "Razorpay Node SDK",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "commerce-platforms",
+      "path": "knowledge/resources/application-engineering/commerce-platforms/razorpay.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Official Node SDK for Razorpay API.",
+      "latest_stable": "2.9.8",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -42288,6 +44770,23 @@
       ],
       "summary": "Calendar components for React Native including agendas and expandable dates.",
       "latest_stable": "1.1314.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:react-native-community-cli",
+      "name": "@react-native-community/cli",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/react-native-community-cli.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "React Native CLI (@react-native-community/cli package).",
+      "latest_stable": "21.1.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -43246,6 +45745,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:release-it",
+      "name": "release-it",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/release-it.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Generic CLI tool to automate versioning and package publishing-related tasks.",
+      "latest_stable": "21.2.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:relevance-ai",
       "name": "Relevance AI",
       "kind": "cloud_service",
@@ -44114,6 +46630,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:rollup-plugin-dts",
+      "name": "rollup-plugin-dts",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/rollup-plugin-dts.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A rollup plugin that will bundle up your .d.ts definition files.",
+      "latest_stable": "6.5.1",
+      "license_spdx": "LGPL-3.0-only",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:rollup-plugin-visualizer",
+      "name": "rollup-plugin-visualizer",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/rollup-plugin-visualizer.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Visualize and analyze bundle sizes and module dependencies in Rollup, Rolldown, and Vite.",
+      "latest_stable": "7.3.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:rollup-pluginutils",
       "name": "@rollup/pluginutils",
       "kind": "library",
@@ -44966,6 +47516,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:sass-loader",
+      "name": "sass-loader",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/sass-loader.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Sass loader for webpack.",
+      "latest_stable": "17.1.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:sax",
       "name": "sax",
       "kind": "library",
@@ -45021,6 +47588,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:scalar-api-reference",
+      "name": "Scalar API Reference",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/scalar-api-reference.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Generate beautiful API references from OpenAPI documents.",
+      "latest_stable": "1.88.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:scaleway",
@@ -45735,6 +48319,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:sentry-browser",
+      "name": "Sentry Browser SDK",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/sentry-browser.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Official Sentry SDK for browsers.",
+      "latest_stable": "11.27.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:sentry-nextjs",
       "name": "Nextjs",
       "kind": "library",
@@ -45745,6 +48346,23 @@
         "open-source"
       ],
       "summary": "Sentry Next.js SDK for full-stack monitoring.",
+      "latest_stable": "11.27.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:sentry-react",
+      "name": "Sentry React SDK",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/sentry-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Official Sentry SDK for React.js.",
       "latest_stable": "11.27.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -45810,6 +48428,23 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:sequelize-cli",
+      "name": "Sequelize CLI",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "database-dev-tools",
+      "path": "knowledge/resources/developer-tools/database-dev-tools/sequelize-cli.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The Sequelize CLI (Sequelize CLI package).",
+      "latest_stable": "6.6.5",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -46442,6 +49077,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:simple-git",
+      "name": "simple-git",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/simple-git.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Simple GIT interface for node.js.",
+      "latest_stable": "4.3.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:simplewebauthn-browser",
       "name": "Browser",
       "kind": "library",
@@ -46514,6 +49166,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:sinclair-typebox",
+      "name": "@sinclair/typebox",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/sinclair-typebox.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Json Schema Type Builder with Static Type Resolution for TypeScript.",
+      "latest_stable": "0.34.52",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:singer",
@@ -48525,6 +51194,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:standard-version",
+      "name": "standard-version",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/standard-version.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "replacement for `npm version` with automatic CHANGELOG generation.",
+      "latest_stable": "9.5.0",
+      "license_spdx": "ISC",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:starcoder-2",
       "name": "StarCoder2",
       "kind": "ai_model",
@@ -48668,6 +51354,23 @@
       "summary": "staticcheck is a suite of Go static analyzers (bugs, simplification, performance, style) that reports diagnostics with suggested fixes and integrates with editors, CI, and golangci-lint.",
       "latest_stable": "2026.2.2",
       "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:statsig-js-client",
+      "name": "@statsig/js-client",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/statsig-js-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Statsig helps you move faster with feature gates (feature flags), and/or dynamic configs.",
+      "latest_stable": "3.33.9",
+      "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -49152,6 +51855,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:stryker-mutator-core",
+      "name": "@stryker-mutator/core",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/stryker-mutator-core.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The extendable JavaScript mutation testing framework.",
+      "latest_stable": "10.1.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:stunnel",
       "name": "stunnel",
       "kind": "developer_tool",
@@ -49172,6 +51892,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:style-loader",
+      "name": "style-loader",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/style-loader.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "style loader module for webpack.",
+      "latest_stable": "4.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:styled-components",
@@ -49212,6 +51949,40 @@
       ],
       "summary": "CSS linter that enforces stylistic conventions and catches likely errors in stylesheets, with pluggable rules for modern CSS, SCSS, Less, and CSS-in-JS processors.",
       "latest_stable": "18.2.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:stylelint-config-standard",
+      "name": "stylelint-config-standard",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/stylelint-config-standard.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Standard shareable config for Stylelint.",
+      "latest_stable": "41.1.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:stylus",
+      "name": "stylus",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/stylus.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Robust, expressive, and feature-rich CSS superset.",
+      "latest_stable": "0.64.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -49318,6 +52089,23 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:supabase-ssr",
+      "name": "@supabase/ssr",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "auth-identity",
+      "path": "knowledge/resources/application-engineering/auth-identity/supabase-ssr.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Use the Supabase JavaScript library in popular server-side rendering (SSR) frameworks.",
+      "latest_stable": "0.12.7",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:superagent",
@@ -49558,6 +52346,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:swagger-ui-express",
+      "name": "swagger-ui-express",
+      "kind": "library",
+      "primary_category": "application-engineering",
+      "subcategory": "api-protocols",
+      "path": "knowledge/resources/application-engineering/api-protocols/swagger-ui-express.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Swagger UI Express (swagger-ui-express package).",
+      "latest_stable": "5.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:swc",
       "name": "SWC",
       "kind": "runtime_toolchain",
@@ -49578,6 +52383,40 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:swc-cli",
+      "name": "@swc/cli",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/swc-cli.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "CLI for the swc project.",
+      "latest_stable": "0.8.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:swc-jest",
+      "name": "@swc/jest",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/swc-jest.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "swc integration for jest.",
+      "latest_stable": "0.2.39",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:swe-agent",
@@ -49798,6 +52637,23 @@
       "summary": "Computer algebra system (CAS) in Python.",
       "latest_stable": "1.14.0",
       "license_spdx": "BSD License",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:syncpack",
+      "name": "syncpack",
+      "kind": "developer_tool",
+      "primary_category": "foundations",
+      "subcategory": "monorepo-task-runners",
+      "path": "knowledge/resources/foundations/monorepo-task-runners/syncpack.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Consistent dependency versions in large JavaScript Monorepos.",
+      "latest_stable": "15.5.0",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -50470,6 +53326,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:tedious",
+      "name": "Tedious (SQL Server)",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "relational-databases",
+      "path": "knowledge/resources/data-systems/relational-databases/tedious.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A TDS driver, for connecting to MS SQLServer databases.",
+      "latest_stable": "20.4.4",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:tekton",
       "name": "Tekton",
       "kind": "developer_tool",
@@ -50546,6 +53419,40 @@
       ],
       "summary": "Temporal.io Python SDK.",
       "latest_stable": "1.38.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:temporalio-client",
+      "name": "Temporal TypeScript Client",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "messaging-pipelines",
+      "path": "knowledge/resources/data-systems/messaging-pipelines/temporalio-client.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Temporal.io SDK Client sub-package.",
+      "latest_stable": "1.28.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:temporalio-worker",
+      "name": "@temporalio/worker",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "messaging-pipelines",
+      "path": "knowledge/resources/data-systems/messaging-pipelines/temporalio-worker.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Temporal.io SDK Worker sub-package.",
+      "latest_stable": "1.28.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -50865,6 +53772,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:terser-webpack-plugin",
+      "name": "terser-webpack-plugin",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/terser-webpack-plugin.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Minimizer plugin for webpack.",
+      "latest_stable": "5.6.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:testcafe",
       "name": "TestCafe",
       "kind": "library",
@@ -50888,6 +53812,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:testcontainers",
+      "name": "Testcontainers (Node)",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/testcontainers.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Testcontainers is a NodeJS library that supports tests, providing lightweight, throwaway instances of common databases, Selenium web browsers, or anything else that can run in a Docker container.",
+      "latest_stable": "12.2.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:testcontainers-postgresql",
+      "name": "@testcontainers/postgresql",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/testcontainers-postgresql.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "PostgreSQL module for Testcontainers.",
+      "latest_stable": "12.2.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:testify",
       "name": "testify (Go)",
       "kind": "library",
@@ -50903,6 +53861,23 @@
       ],
       "summary": "testify is a Go testing toolkit that adds readable assertions, requirements, mocking, and suites on top of the standard library testing package.",
       "latest_stable": "1.12.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:testing-library-angular",
+      "name": "@testing-library/angular",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/testing-library-angular.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Test your Angular components with the dom-testing-library.",
+      "latest_stable": "19.7.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -50943,6 +53918,40 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:testing-library-react",
+      "name": "Testing Library React",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/testing-library-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Simple and complete React DOM testing utilities that encourage good testing practices.",
+      "latest_stable": "16.3.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:testing-library-svelte",
+      "name": "@testing-library/svelte",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/testing-library-svelte.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Simple and complete Svelte testing utilities that encourage good testing practices.",
+      "latest_stable": "5.4.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:testing-library-user-event",
       "name": "@testing-library/user-event",
       "kind": "library",
@@ -50954,6 +53963,23 @@
       ],
       "summary": "Fire events the same way the user does.",
       "latest_stable": "14.6.15",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:testing-library-vue",
+      "name": "@testing-library/vue",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "testing-frameworks",
+      "path": "knowledge/resources/quality-security/testing-frameworks/testing-library-vue.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Simple and complete Vue DOM testing utilities that encourage good testing practices.",
+      "latest_stable": "8.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -51033,6 +54059,23 @@
       "summary": "The most basic Text::Unidecode port.",
       "latest_stable": "1.3",
       "license_spdx": "Artistic License",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:textlint",
+      "name": "textlint",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "linting-formatting",
+      "path": "knowledge/resources/quality-security/linting-formatting/textlint.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The pluggable linting tool for natural language.",
+      "latest_stable": "16.1.4",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -51491,6 +54534,23 @@
       "summary": "A tiny CSS parser package.",
       "latest_stable": "1.5.1",
       "license_spdx": "BSD License",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:tinyhttp-app",
+      "name": "Tinyhttp",
+      "kind": "framework",
+      "primary_category": "application-engineering",
+      "subcategory": "backend-frameworks",
+      "path": "knowledge/resources/application-engineering/backend-frameworks/tinyhttp-app.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "0-legacy, tiny & fast web framework as a replacement of Express.",
+      "latest_stable": "3.0.20",
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -52097,6 +55157,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:trigger-dev-sdk",
+      "name": "@trigger.dev/sdk",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "messaging-pipelines",
+      "path": "knowledge/resources/data-systems/messaging-pipelines/trigger-dev-sdk.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "trigger.dev Node.JS SDK.",
+      "latest_stable": "4.9.7",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:trilium",
       "name": "Trilium Notes",
       "kind": "developer_tool",
@@ -52298,6 +55375,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:ts-loader",
+      "name": "ts-loader",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/ts-loader.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TypeScript loader for webpack.",
+      "latest_stable": "9.6.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:ts-node",
       "name": "ts-node",
       "kind": "developer_tool",
@@ -52309,6 +55403,23 @@
       ],
       "summary": "TypeScript execution environment and REPL for node.js, with source map support.",
       "latest_stable": "10.9.2",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:ts-prune",
+      "name": "ts-prune",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "static-analysis-typing",
+      "path": "knowledge/resources/quality-security/static-analysis-typing/ts-prune.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Find and remove unused exports in TypeScript projects.",
+      "latest_stable": "0.10.3",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -52372,6 +55483,23 @@
       ],
       "summary": "TypeScript/Node.js library generating OpenAPI specifications and validated Express routes from decorated controllers and models.",
       "latest_stable": "7.0.0-rc.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:tsup",
+      "name": "tsup",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/tsup.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Bundle your TypeScript library with no config, powered by esbuild.",
+      "latest_stable": "9.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -52727,6 +55855,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:typegoose-typegoose",
+      "name": "@typegoose/typegoose",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "orms-query-builders",
+      "path": "knowledge/resources/data-systems/orms-query-builders/typegoose-typegoose.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Define Mongoose models using TypeScript classes.",
+      "latest_stable": "13.6.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:typeguard",
       "name": "typeguard",
       "kind": "library",
@@ -52777,6 +55922,74 @@
       ],
       "summary": "Build great CLIs from Python type hints, using Click under the hood.",
       "latest_stable": "0.29.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:types-express",
+      "name": "@types/express",
+      "kind": "library",
+      "primary_category": "quality-security",
+      "subcategory": "static-analysis-typing",
+      "path": "knowledge/resources/quality-security/static-analysis-typing/types-express.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TypeScript definitions for express.",
+      "latest_stable": "5.0.6",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:types-node",
+      "name": "Node.js types",
+      "kind": "library",
+      "primary_category": "quality-security",
+      "subcategory": "static-analysis-typing",
+      "path": "knowledge/resources/quality-security/static-analysis-typing/types-node.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TypeScript definitions for node.",
+      "latest_stable": "26.6.12",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:types-react",
+      "name": "React types",
+      "kind": "library",
+      "primary_category": "quality-security",
+      "subcategory": "static-analysis-typing",
+      "path": "knowledge/resources/quality-security/static-analysis-typing/types-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TypeScript definitions for react.",
+      "latest_stable": "19.3.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:types-react-dom",
+      "name": "@types/react-dom",
+      "kind": "library",
+      "primary_category": "quality-security",
+      "subcategory": "static-analysis-typing",
+      "path": "knowledge/resources/quality-security/static-analysis-typing/types-react-dom.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "TypeScript definitions for react-dom.",
+      "latest_stable": "19.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -53078,6 +56291,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:unbuild",
+      "name": "unbuild",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/unbuild.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "A unified JavaScript build system.",
+      "latest_stable": "3.6.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:uncalled-for",
       "name": "uncalled-for",
       "kind": "library",
@@ -53245,6 +56475,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:unplugin",
+      "name": "unplugin",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/unplugin.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Unified plugin system for build tools.",
+      "latest_stable": "3.7.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:unreal",
       "name": "Unreal Engine",
       "kind": "developer_tool",
@@ -53361,6 +56608,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:upstash-redis",
+      "name": "Upstash Redis",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "caching-kv",
+      "path": "knowledge/resources/data-systems/caching-kv/upstash-redis.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "An HTTP/REST based Redis client built on top of Upstash REST API.",
+      "latest_stable": "1.41.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:uptrace",
@@ -54028,6 +57292,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:vercel-analytics",
+      "name": "@vercel/analytics",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/vercel-analytics.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Gain real-time traffic insights with Vercel Web Analytics.",
+      "latest_stable": "2.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:vercel-sandbox",
       "name": "Vercel Sandbox",
       "kind": "cloud_service",
@@ -54049,6 +57330,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:vercel-speed-insights",
+      "name": "@vercel/speed-insights",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/vercel-speed-insights.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Speed Insights is a tool for measuring web performance and providing suggestions for improvement.",
+      "latest_stable": "2.1.1",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:verilator",
@@ -54469,6 +57767,57 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:vite-plugin-pwa",
+      "name": "vite-plugin-pwa",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/vite-plugin-pwa.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Zero-config PWA for Vite.",
+      "latest_stable": "2.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:vitejs-plugin-react",
+      "name": "Vite React Plugin",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/vitejs-plugin-react.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The default Vite plugin for React projects.",
+      "latest_stable": "6.3.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:vitejs-plugin-vue",
+      "name": "Vite Vue Plugin",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/vitejs-plugin-vue.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "The official plugin for Vue SFC support in Vite.",
+      "latest_stable": "6.1.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:vitepress",
       "name": "VitePress",
       "kind": "framework",
@@ -54619,6 +57968,23 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:vscode-vsce",
+      "name": "vsce",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "ides-editors",
+      "path": "knowledge/resources/developer-tools/ides-editors/vscode-vsce.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "VS Code Extensions Manager.",
+      "latest_stable": "4.1.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:vue",
@@ -54835,6 +58201,23 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:wait-on",
+      "name": "wait-on",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/wait-on.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "wait-on is a cross platform command line utility and Node.js API which will wait for files, ports, sockets, and http(s) resources to become available.",
+      "latest_stable": "9.5.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:waitress",
@@ -55244,6 +58627,23 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:web-vitals",
+      "name": "web-vitals",
+      "kind": "library",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/web-vitals.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Easily measure performance metrics in JavaScript.",
+      "latest_stable": "6.2.3",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:web2py",
       "name": "web2py",
       "kind": "framework",
@@ -55349,6 +58749,57 @@
       "software_status": "active",
       "verification_status": "verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:webpack-cli",
+      "name": "webpack-cli",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/webpack-cli.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "CLI for webpack & friends.",
+      "latest_stable": "7.3.3",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:webpack-dev-server",
+      "name": "webpack-dev-server",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/webpack-dev-server.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Serves a webpack app. Updates the browser on changes.",
+      "latest_stable": "6.2.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:webpack-merge",
+      "name": "webpack-merge",
+      "kind": "runtime_toolchain",
+      "primary_category": "foundations",
+      "subcategory": "build-systems",
+      "path": "knowledge/resources/foundations/build-systems/webpack-merge.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Variant of merge that's useful for webpack configuration.",
+      "latest_stable": "6.0.1",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:webrtc",
@@ -56224,6 +59675,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:xenova-transformers",
+      "name": "Transformers.js (Xenova)",
+      "kind": "library",
+      "primary_category": "ai-ml",
+      "subcategory": "ai-sdks-frameworks",
+      "path": "knowledge/resources/ai-ml/ai-sdks-frameworks/xenova-transformers.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "State-of-the-art Machine Learning for the web. Run 🤗 Transformers directly in your browser, with no need for a server!.",
+      "latest_stable": "2.17.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:xgboost",
       "name": "XGBoost",
       "kind": "library",
@@ -56666,6 +60134,23 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:yo",
+      "name": "yo",
+      "kind": "developer_tool",
+      "primary_category": "developer-tools",
+      "subcategory": "terminal-shells",
+      "path": "knowledge/resources/developer-tools/terminal-shells/yo.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "CLI tool for running Yeoman generators.",
+      "latest_stable": "8.1.0",
+      "license_spdx": "BSD-2-Clause",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:yocto",
       "name": "Yocto Project",
       "kind": "developer_tool",
@@ -56985,6 +60470,23 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:zilliz-milvus2-sdk-node",
+      "name": "@zilliz/milvus2-sdk-node",
+      "kind": "library",
+      "primary_category": "data-systems",
+      "subcategory": "vector-databases",
+      "path": "knowledge/resources/data-systems/vector-databases/zilliz-milvus2-sdk-node.md",
+      "tags": [
+        "open-source"
+      ],
+      "summary": "Official Node.js SDK for Milvus vector database. Provides gRPC and HTTP clients for vector similarity search, metadata filtering, and full collection/index/user management.",
+      "latest_stable": "3.0.11",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:zipkin",

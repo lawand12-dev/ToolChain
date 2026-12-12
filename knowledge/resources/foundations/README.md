@@ -85,6 +85,7 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [.NET Runtime](./runtimes/dotnet-runtime.md) | `tech:dotnet-runtime` | `runtime_toolchain` | `10.0.16` | `MIT` | active (verified) | Cross-platform open-source runtime (CoreCLR) executing C#/F#/VB applications on Linux, macOS, and Windows with the .NET base class libraries. |
+| [@deno/shim-deno](./runtimes/deno-shim-deno.md) | `tech:deno-shim-deno` | `library` | `0.19.2` | `MIT` | active (partially_verified) | Deno namespace shim for Node.js. |
 | [Amazon Corretto](./runtimes/corretto.md) | `tech:corretto` | `runtime_toolchain` | `unknown` | `unknown` | active (partially_verified) | No-cost, multi-platform, production-ready distribution of OpenJDK maintained by Amazon for long-term Java deployments. |
 | [Artichoke Ruby](./runtimes/artichoke.md) | `tech:artichoke` | `runtime_toolchain` | `unknown` | `MIT` | maintenance (partially_verified) | Experimental Ruby implementation written in Rust that embeds MRI-compatible Ruby for WebAssembly and embedded deployments. |
 | [async-std](./runtimes/async-std.md) | `tech:async-std` | `runtime_toolchain` | `unknown` | `MIT OR Apache-2.0` | maintenance (partially_verified) | Std-mirroring Rust async runtime and networking library providing async filesystem, networking, and task APIs closely matching the standard library. |
@@ -208,6 +209,7 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [@swc/cli](./build-systems/swc-cli.md) | `tech:swc-cli` | `runtime_toolchain` | `0.8.2` | `MIT` | active (partially_verified) | CLI for the swc project. |
 | [Apache Ant](./build-systems/ant.md) | `tech:ant` | `runtime_toolchain` | `unknown` | `Apache-2.0` | active (partially_verified) | Java-based build tool driving compilation, packaging, and deployment through XML build files with a large library of built-in and contributed tasks. |
 | [autoprefixer](./build-systems/autoprefixer.md) | `tech:autoprefixer` | `developer_tool` | `10.7.1` | `MIT` | active (partially_verified) | Parse CSS and add vendor prefixes to CSS rules using values from the Can I Use website. |
 | [babel-loader](./build-systems/babel-loader.md) | `tech:babel-loader` | `developer_tool` | `10.1.1` | `MIT` | active (partially_verified) | babel module loader for webpack. |
@@ -221,9 +223,11 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 | [CMake](./build-systems/cmake.md) | `tech:cmake` | `runtime_toolchain` | `4.5.1` | `BSD-3-Clause` | active (partially_verified) | Cross-platform build-system generator describing native builds in a declarative language, emitting Makefiles, Ninja files, or IDE projects. |
 | [concurrently](./build-systems/concurrently.md) | `tech:concurrently` | `developer_tool` | `10.1.0` | `MIT` | active (partially_verified) | Run commands concurrently. |
 | [conf](./build-systems/conf.md) | `tech:conf` | `library` | `16.0.0` | `MIT` | active (partially_verified) | Simple config handling for your app or module. |
+| [copy-webpack-plugin](./build-systems/copy-webpack-plugin.md) | `tech:copy-webpack-plugin` | `runtime_toolchain` | `14.0.0` | `MIT` | active (partially_verified) | Copy files && directories with webpack. |
 | [cosmiconfig](./build-systems/cosmiconfig.md) | `tech:cosmiconfig` | `library` | `10.0.1` | `MIT` | active (partially_verified) | Find and load configuration from a package.json property, rc file, TypeScript module, and more! |
 | [cross-env](./build-systems/cross-env.md) | `tech:cross-env` | `developer_tool` | `10.1.0` | `MIT` | active (partially_verified) | Run scripts that set and use environment variables across platforms. |
 | [css-loader](./build-systems/css-loader.md) | `tech:css-loader` | `developer_tool` | `7.1.5` | `MIT` | active (partially_verified) | css loader module for webpack. |
+| [cssnano](./build-systems/cssnano.md) | `tech:cssnano` | `runtime_toolchain` | `10.1.1` | `MIT` | active (partially_verified) | A modular CSS minifier, built on top of the PostCSS ecosystem. |
 | [default-browser](./build-systems/default-browser.md) | `tech:default-browser` | `library` | `5.5.1` | `MIT` | active (partially_verified) | Get the default browser. |
 | [doit](./build-systems/doit.md) | `tech:doit` | `runtime_toolchain` | `unknown` | `MIT` | active (partially_verified) | Python task automation tool defining build and workflow tasks in Python files with dependency tracking and shell execution. |
 | [dot-prop](./build-systems/dot-prop.md) | `tech:dot-prop` | `library` | `10.2.0` | `MIT` | active (partially_verified) | Get, set, or delete a property from a nested object using a dot path. |
@@ -240,10 +244,14 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 | [Grunt](./build-systems/grunt.md) | `tech:grunt` | `runtime_toolchain` | `1.6.1` | `MIT` | maintenance (partially_verified) | Configuration-based JavaScript task runner executing plugin tasks such as minification, linting, and copying from a Gruntfile. |
 | [Gulp.js](./build-systems/gulp.md) | `tech:gulp` | `runtime_toolchain` | `5.0.1` | `MIT` | maintenance (partially_verified) | Node.js streaming task runner composing file pipelines for CSS, assets, and build steps through vinyl file streams. |
 | [hatchling](./build-systems/hatchling.md) | `tech:hatchling` | `developer_tool` | `1.33.0` | `MIT` | active (partially_verified) | Modern, extensible Python build backend. |
+| [html-webpack-plugin](./build-systems/html-webpack-plugin.md) | `tech:html-webpack-plugin` | `runtime_toolchain` | `5.6.8` | `MIT` | active (partially_verified) | Simplifies creation of HTML files to serve your webpack bundles. |
 | [is-installed-globally](./build-systems/is-installed-globally.md) | `tech:is-installed-globally` | `library` | `1.0.1` | `MIT` | active (partially_verified) | Check if your package was installed globally. |
+| [less](./build-systems/less.md) | `tech:less` | `runtime_toolchain` | `4.9.1` | `Apache-2.0` | active (partially_verified) | Leaner CSS (less package). |
+| [less-loader](./build-systems/less-loader.md) | `tech:less-loader` | `runtime_toolchain` | `13.1.2` | `MIT` | active (partially_verified) | A Less loader for webpack. Compiles Less to CSS. |
 | [lilconfig](./build-systems/lilconfig.md) | `tech:lilconfig` | `library` | `3.1.5` | `MIT` | active (partially_verified) | A zero-dependency alternative to cosmiconfig. |
 | [make-dir](./build-systems/make-dir.md) | `tech:make-dir` | `library` | `5.1.0` | `MIT` | active (partially_verified) | Make a directory and its parents if needed - Think mkdir -p. |
 | [Meson](./build-systems/meson.md) | `tech:meson` | `runtime_toolchain` | `1.12.1` | `Apache-2.0` | active (partially_verified) | Build system describing native projects in Python-like meson.build files and generating fast Ninja or Visual Studio builds across platforms. |
+| [mini-css-extract-plugin](./build-systems/mini-css-extract-plugin.md) | `tech:mini-css-extract-plugin` | `runtime_toolchain` | `2.10.2` | `MIT` | active (partially_verified) | extracts CSS into separate files. |
 | [minimatch](./build-systems/minimatch.md) | `tech:minimatch` | `library` | `11.0.12` | `BlueOak-1.0.0` | active (partially_verified) | Glob-style pattern matching for strings against minimatch expressions. |
 | [mkdirp](./build-systems/mkdirp.md) | `tech:mkdirp` | `library` | `3.0.1` | `MIT` | active (partially_verified) | Recursively mkdir, like mkdir -p. |
 | [Ninja](./build-systems/ninja.md) | `tech:ninja` | `runtime_toolchain` | `unknown` | `Apache-2.0` | active (partially_verified) | Small fast build engine executing build graphs from generated build.ninja files with minimal startup overhead and incremental rebuilds. |
@@ -251,30 +259,48 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 | [Pants](./build-systems/pants.md) | `tech:pants` | `runtime_toolchain` | `unknown` | `Apache-2.0` | active (partially_verified) | Scalable build system for Python monorepos providing hermetic, cached, tailored builds, tests, linting, and packaging across many packages. |
 | [Parcel](./build-systems/parcel.md) | `tech:parcel` | `runtime_toolchain` | `1.12.5` | `MIT` | active (partially_verified) | Zero-configuration web application bundler transforming HTML, JavaScript, CSS, and assets with automatic code splitting. |
 | [picomatch](./build-systems/picomatch.md) | `tech:picomatch` | `library` | `4.0.7` | `MIT` | active (partially_verified) | Fast glob matching library for checking paths and strings against glob patterns. |
+| [pkgroll](./build-systems/pkgroll.md) | `tech:pkgroll` | `runtime_toolchain` | `2.29.1` | `MIT` | active (partially_verified) | Zero-config rollup bundler. |
 | [Please](./build-systems/please.md) | `tech:please` | `runtime_toolchain` | `unknown` | `Apache-2.0` | active (partially_verified) | High-performance build system defining targets in readable build files with cross-language rules, incremental builds, and remote caching support. |
 | [poetry-core](./build-systems/poetry-core.md) | `tech:poetry-core` | `library` | `2.5.0` | `MIT` | active (partially_verified) | Poetry PEP 517 Build Backend. |
+| [postcss-loader](./build-systems/postcss-loader.md) | `tech:postcss-loader` | `runtime_toolchain` | `8.2.2` | `MIT` | active (partially_verified) | PostCSS loader for webpack. |
 | [Premake](./build-systems/premake.md) | `tech:premake` | `runtime_toolchain` | `unknown` | `BSD-3-Clause` | active (partially_verified) | Lua-based build configuration generator producing Visual Studio, Xcode, GNU Make, and gmake project files from a single premake5.lua script. |
 | [qmake](./build-systems/qmake.md) | `tech:qmake` | `runtime_toolchain` | `unknown` | `unknown` | active (partially_verified) | Qt project-file build tool reading .pro/.pri files to generate Makefiles and IDE projects for Qt C++ applications across platforms. |
 | [read-pkg](./build-systems/read-pkg.md) | `tech:read-pkg` | `library` | `10.1.0` | `MIT` | active (partially_verified) | Read a package.json file. |
 | [rimraf](./build-systems/rimraf.md) | `tech:rimraf` | `developer_tool` | `6.1.4` | `BlueOak-1.0.0` | active (partially_verified) | Cross-platform rm -rf replacement for recursively deleting files and directories. |
 | [Rolldown](./build-systems/rolldown.md) | `tech:rolldown` | `runtime_toolchain` | `unknown` | `MIT` | active (partially_verified) | Rust-based JavaScript bundler with a Rollup-compatible API, designed as Vite's underlying bundler and usable standalone. |
 | [Rollup](./build-systems/rollup.md) | `tech:rollup` | `runtime_toolchain` | `4.70.2` | `MIT` | active (verified) | MIT-licensed JavaScript module bundler that compiles ES modules into a single output with tree-shaking, powering libraries and Vite's production builds. |
+| [rollup-plugin-dts](./build-systems/rollup-plugin-dts.md) | `tech:rollup-plugin-dts` | `runtime_toolchain` | `6.5.1` | `LGPL-3.0-only` | active (partially_verified) | A rollup plugin that will bundle up your .d.ts definition files. |
+| [rollup-plugin-visualizer](./build-systems/rollup-plugin-visualizer.md) | `tech:rollup-plugin-visualizer` | `runtime_toolchain` | `7.3.0` | `MIT` | active (partially_verified) | Visualize and analyze bundle sizes and module dependencies in Rollup, Rolldown, and Vite. |
 | [Rspack](./build-systems/rspack.md) | `tech:rspack` | `runtime_toolchain` | `unknown` | `MIT` | active (partially_verified) | High-performance Rust bundler for the web offering strong compatibility with the webpack ecosystem and a modernized webpack API. |
 | [run-applescript](./build-systems/run-applescript.md) | `tech:run-applescript` | `library` | `7.1.0` | `MIT` | active (partially_verified) | Run AppleScript and get the result. |
+| [sass-loader](./build-systems/sass-loader.md) | `tech:sass-loader` | `runtime_toolchain` | `17.1.1` | `MIT` | active (partially_verified) | Sass loader for webpack. |
 | [schema-utils](./build-systems/schema-utils.md) | `tech:schema-utils` | `developer_tool` | `4.8.7` | `MIT` | active (partially_verified) | webpack Validation Utils. |
 | [SCons](./build-systems/scons.md) | `tech:scons` | `runtime_toolchain` | `4.11.1` | `MIT` | active (partially_verified) | Python-based build tool constructing software from declarative SConstruct scripts with automatic dependency discovery. |
 | [setuptools](./build-systems/setuptools.md) | `tech:setuptools` | `library` | `84.2.1` | `MIT` | active (partially_verified) | Most extensible Python build backend with support for C/C++ extension modules. |
 | [setuptools-scm](./build-systems/setuptools-scm.md) | `tech:setuptools-scm` | `developer_tool` | `10.3.4` | `unknown` | active (partially_verified) | the blessed package to manage your versions by scm tags. |
 | [Shake](./build-systems/shake.md) | `tech:shake` | `runtime_toolchain` | `0.19.9` | `BSD-3-Clause` | active (partially_verified) | Haskell build library defining complex build rules with file dependencies, parallelism, and incremental rebuilds written in Haskell. |
 | [Stack (Haskell)](./build-systems/stack.md) | `tech:stack` | `runtime_toolchain` | `3.11.1` | `BSD-3-Clause` | active (partially_verified) | Haskell build tool managing GHC selection, dependencies, and reproducible snapshots via stack.yaml for building and running Haskell projects. |
+| [style-loader](./build-systems/style-loader.md) | `tech:style-loader` | `runtime_toolchain` | `4.0.0` | `MIT` | active (partially_verified) | style loader module for webpack. |
+| [stylus](./build-systems/stylus.md) | `tech:stylus` | `runtime_toolchain` | `0.64.0` | `MIT` | active (partially_verified) | Robust, expressive, and feature-rich CSS superset. |
 | [tapable](./build-systems/tapable.md) | `tech:tapable` | `developer_tool` | `2.3.6` | `MIT` | active (partially_verified) | Just a little module for plugins. |
 | [terser](./build-systems/terser.md) | `tech:terser` | `developer_tool` | `5.51.4` | `BSD-2-Clause` | active (partially_verified) | JavaScript parser, mangler/compressor and beautifier toolkit for ES6+. |
+| [terser-webpack-plugin](./build-systems/terser-webpack-plugin.md) | `tech:terser-webpack-plugin` | `runtime_toolchain` | `5.6.1` | `MIT` | active (partially_verified) | Minimizer plugin for webpack. |
 | [tree-kill](./build-systems/tree-kill.md) | `tech:tree-kill` | `library` | `1.2.2` | `MIT` | active (partially_verified) | kill trees of processes. |
+| [ts-loader](./build-systems/ts-loader.md) | `tech:ts-loader` | `runtime_toolchain` | `9.6.2` | `MIT` | active (partially_verified) | TypeScript loader for webpack. |
+| [tsup](./build-systems/tsup.md) | `tech:tsup` | `runtime_toolchain` | `9.0.0` | `MIT` | active (partially_verified) | Bundle your TypeScript library with no config, powered by esbuild. |
 | [Turbopack](./build-systems/turbopack.md) | `tech:turbopack` | `runtime_toolchain` | `unknown` | `MIT` | active (partially_verified) | Rust-based incremental bundler integrated with Next.js, optimised for development-server compile speed in large applications. |
+| [unbuild](./build-systems/unbuild.md) | `tech:unbuild` | `runtime_toolchain` | `3.6.1` | `MIT` | active (partially_verified) | A unified JavaScript build system. |
+| [unplugin](./build-systems/unplugin.md) | `tech:unplugin` | `runtime_toolchain` | `3.7.0` | `MIT` | active (partially_verified) | Unified plugin system for build tools. |
 | [Vite](./build-systems/vite.md) | `tech:vite` | `runtime_toolchain` | `8.4.0` | `MIT` | active (verified) | Frontend build tool and dev server offering instant native ESM Hot Module Replacement and optimized production bundling. |
+| [Vite React Plugin](./build-systems/vitejs-plugin-react.md) | `tech:vitejs-plugin-react` | `runtime_toolchain` | `6.3.1` | `MIT` | active (partially_verified) | The default Vite plugin for React projects. |
+| [Vite Vue Plugin](./build-systems/vitejs-plugin-vue.md) | `tech:vitejs-plugin-vue` | `runtime_toolchain` | `6.1.1` | `MIT` | active (partially_verified) | The official plugin for Vue SFC support in Vite. |
 | [vite-node](./build-systems/vite-node.md) | `tech:vite-node` | `developer_tool` | `6.0.0` | `MIT` | active (partially_verified) | Vite as Node.js runtime. |
+| [vite-plugin-pwa](./build-systems/vite-plugin-pwa.md) | `tech:vite-plugin-pwa` | `runtime_toolchain` | `2.0.0` | `MIT` | active (partially_verified) | Zero-config PWA for Vite. |
 | [watchpack](./build-systems/watchpack.md) | `tech:watchpack` | `developer_tool` | `2.6.4` | `MIT` | active (partially_verified) | Wrapper library for directory and file watching. |
 | [webpack](./build-systems/webpack.md) | `tech:webpack` | `runtime_toolchain` | `5.113.0` | `MIT` | active (verified) | Static module bundler for JavaScript applications that composes entry graphs through loaders and plugins into optimized output bundles. |
+| [webpack-cli](./build-systems/webpack-cli.md) | `tech:webpack-cli` | `runtime_toolchain` | `7.3.3` | `MIT` | active (partially_verified) | CLI for webpack & friends. |
+| [webpack-dev-server](./build-systems/webpack-dev-server.md) | `tech:webpack-dev-server` | `runtime_toolchain` | `6.2.1` | `MIT` | active (partially_verified) | Serves a webpack app. Updates the browser on changes. |
+| [webpack-merge](./build-systems/webpack-merge.md) | `tech:webpack-merge` | `runtime_toolchain` | `6.0.1` | `MIT` | active (partially_verified) | Variant of merge that's useful for webpack configuration. |
 | [wheel](./build-systems/wheel.md) | `tech:wheel` | `developer_tool` | `0.48.0` | `MIT` | active (partially_verified) | Command line tool for manipulating wheel files. |
 | [write-file-atomic](./build-systems/write-file-atomic.md) | `tech:write-file-atomic` | `library` | `8.0.0` | `ISC` | active (partially_verified) | Write files in an atomic fashion w/configurable ownership. |
 
@@ -282,12 +308,14 @@ Programming languages, execution runtimes, compilers, package managers, build sy
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [@manypkg/cli](./monorepo-task-runners/manypkg-cli.md) | `tech:manypkg-cli` | `developer_tool` | `0.25.1` | `MIT` | active (partially_verified) | Manypkg is a linter for `package.json` files in Yarn, npm, Lerna, pnpm, Bun or Rush monorepos. |
 | [just](./monorepo-task-runners/just.md) | `tech:just` | `runtime_toolchain` | `1.59.0` | `CC0-1.0` | active (partially_verified) | Command runner defining project recipes in a justfile with a make-like syntax, dependencies, and parameterized tasks for local development workflows. |
 | [Lage](./monorepo-task-runners/lage.md) | `tech:lage` | `runtime_toolchain` | `unknown` | `MIT` | active (partially_verified) | Microsoft's monorepo task runner running npm/pnpm workspace scripts in dependency order with local caching and affected-package filtering. |
 | [Lerna](./monorepo-task-runners/lerna.md) | `tech:lerna` | `runtime_toolchain` | `10.1.3` | `MIT` | active (verified) | Monorepo tool for versioning and publishing independent/versioned packages, running scripts across package graphs, and automating changelogs and releases. |
 | [Moon](./monorepo-task-runners/moon.md) | `tech:moon` | `runtime_toolchain` | `2.6.9` | `MIT` | active (verified) | Rust-based polyglot monorepo task runner and build orchestrator by moonrepo with project graph inference, caching, and deterministic toolchain management for web ecosystems. |
 | [Nx](./monorepo-task-runners/nx.md) | `tech:nx` | `runtime_toolchain` | `24.1.0` | `MIT` | active (verified) | Extensible monorepo build system and task orchestrator with affected-graph analysis, content-hashed caching, code generators, and polyglot plugin support. |
 | [Rush](./monorepo-task-runners/rush.md) | `tech:rush` | `runtime_toolchain` | `unknown` | `MIT` | active (partially_verified) | Scalable monorepo manager for JavaScript and TypeScript building, versioning, and publishing many packages with Rush commands and change files. |
+| [syncpack](./monorepo-task-runners/syncpack.md) | `tech:syncpack` | `developer_tool` | `15.5.0` | `MIT` | active (partially_verified) | Consistent dependency versions in large JavaScript Monorepos. |
 | [Turborepo](./monorepo-task-runners/turborepo.md) | `tech:turborepo` | `runtime_toolchain` | `2.11.9` | `MIT` | active (verified) | High-performance Rust build system and task orchestrator for JavaScript and TypeScript monorepos with content-hashed local and remote caching. |
 | [Wireit](./monorepo-task-runners/wireit.md) | `tech:wireit` | `runtime_toolchain` | `unknown` | `Apache-2.0` | active (partially_verified) | Google's task runner for npm scripts adding dependency graphs and incremental caching on top of package.json scripts in JavaScript monorepos. |
 
