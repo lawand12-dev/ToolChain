@@ -4,7 +4,7 @@
  * Kept free of `node:sqlite` and store imports so the Vercel HTTP bundle can
  * reuse them without pulling the SQLite driver into the serverless function.
  */
-import type { CatalogSearchResult, ScoredRecord } from "@toolchain/catalog-core";
+import type { CatalogSearchResult, ScoredRecord, SearchResultItem } from "@toolchain/catalog-core";
 import { encodeCursorV2 } from "./payload";
 
 export type DiscoveryCardDetail = "card" | "full";
@@ -15,6 +15,7 @@ export type DiscoveryCardDetail = "card" | "full";
  * render cards for humans.
  */
 export function toDiscoveryCard(s: ScoredRecord, detail: DiscoveryCardDetail = "card") {
+  const match = (s as SearchResultItem).match;
   if (detail === "card") {
     // Undefined fields serialize away, keeping the slim wire shape.
     return {
@@ -27,6 +28,7 @@ export function toDiscoveryCard(s: ScoredRecord, detail: DiscoveryCardDetail = "
       license_spdx: s.record.license?.spdx ?? undefined,
       pricing_model: s.record.pricing?.model ?? "unknown",
       lifecycle_status: s.record.lifecycle.status,
+      match,
       match_reasons: s.fit.matched,
       evidence_count: (s.record.evidence ?? []).length,
     };
@@ -40,6 +42,7 @@ export function toDiscoveryCard(s: ScoredRecord, detail: DiscoveryCardDetail = "
     subcategory: s.record.subcategory ?? null,
     categories: s.record.categories,
     latest_stable: s.record.versions?.latest_stable ?? null,
+    match: match ?? null,
     match_reasons: s.fit.matched,
     matched_fields: s.fit.matchedFields,
     license_spdx: s.record.license?.spdx ?? null,
@@ -92,6 +95,9 @@ export function buildSearchPayload(result: CatalogSearchResult, page: SearchPage
           : Buffer.from(String(nextOffset), "utf8").toString("base64url")
         : null,
       query: result.query,
+      ...(result.query
+        ? { match_summary: result.match_summary, weak_only: result.weak_only }
+        : {}),
       ...(result.total === 0
         ? {
             hint: "No records matched. Try broader terms or call list_taxonomy first.",
