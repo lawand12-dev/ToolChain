@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:waitress"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "waitress"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists waitress version 3.0.2 under license Zope Public License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/waitress/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 8,139,170 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/waitress", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms waitress module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/waitress/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "waitress"
+  install_command: "pip install waitress"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # waitress

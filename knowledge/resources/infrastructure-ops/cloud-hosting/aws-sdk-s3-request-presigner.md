@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aws-sdk-s3-request-presigner"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@aws-sdk/s3-request-presigner"
 aliases: []

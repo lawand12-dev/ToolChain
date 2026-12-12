@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:supports-color"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "supports-color"
 aliases: []
@@ -44,8 +44,14 @@ evidence:
   - {"id": "ev-001", "claim": "npm registry lists supports-color version 11.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/supports-color", "source_tier": "tier2_registry_advisory", "version_scope": "11.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 708,185,717 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/supports-color", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Supports-color detects whether a terminal supports color in a package whose repository requires Node.js 22.", "source_url": "https://github.com/chalk/supports-color", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"npm registry confirms supports-color module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/supports-color","source_tier":"tier2_registry_advisory","version_scope":"11.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "supports-color"
+  install_command: "npm install supports-color"
+  module_formats: ["esm"]
 ---
 
 # supports-color

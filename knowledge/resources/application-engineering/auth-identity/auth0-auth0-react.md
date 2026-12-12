@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:auth0-auth0-react"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Auth0 React SDK"
 aliases: []

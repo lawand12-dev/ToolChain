@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-data-grid"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "React Data Grid"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists react-data-grid version 7.0.0-beta.64 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-data-grid", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.0-beta.64", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 822,953 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-data-grid", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms react-data-grid module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-data-grid","source_tier":"tier2_registry_advisory","version_scope":"7.0.0-beta.64","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "react-data-grid"
+  install_command: "npm install react-data-grid"
+  module_formats: ["esm"]
 ---
 
 # React Data Grid

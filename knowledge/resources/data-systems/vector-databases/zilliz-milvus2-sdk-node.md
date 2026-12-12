@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zilliz-milvus2-sdk-node"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@zilliz/milvus2-sdk-node"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @zilliz/milvus2-sdk-node version 3.0.11 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@zilliz%2fmilvus2-sdk-node", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.11", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 334,178 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@zilliz%2Fmilvus2-sdk-node", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms @zilliz/milvus2-sdk-node module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40zilliz%2Fmilvus2-sdk-node","source_tier":"tier2_registry_advisory","version_scope":"3.0.11","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@zilliz/milvus2-sdk-node"
+  install_command: "npm install @zilliz/milvus2-sdk-node"
+  module_formats: ["cjs"]
 ---
 
 # @zilliz/milvus2-sdk-node

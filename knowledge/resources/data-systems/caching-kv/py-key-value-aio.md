@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:py-key-value-aio"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "py-key-value-aio"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists py-key-value-aio version 0.5.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/py-key-value-aio/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.5.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 119,734,235 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/py-key-value-aio", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms py-key-value-aio module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/py-key-value-aio/json","source_tier":"tier2_registry_advisory","version_scope":"0.5.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "py-key-value-aio"
+  install_command: "pip install py-key-value-aio"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # py-key-value-aio

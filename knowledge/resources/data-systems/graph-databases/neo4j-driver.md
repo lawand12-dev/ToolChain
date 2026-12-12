@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:neo4j-driver"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Neo4j Node Driver"
 aliases: []

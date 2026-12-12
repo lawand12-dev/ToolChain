@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:clickhouse-connect"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "clickhouse-connect"
 aliases: []

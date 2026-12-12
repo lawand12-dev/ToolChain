@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:elastic-elasticsearch"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Elasticsearch JS Client"
 aliases: []

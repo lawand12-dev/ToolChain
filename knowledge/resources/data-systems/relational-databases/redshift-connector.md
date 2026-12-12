@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:redshift-connector"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "redshift-connector"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists redshift-connector version 2.2.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/redshift-connector/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 60,449,284 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/redshift-connector", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms redshift-connector module formats wheel (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/redshift-connector/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "redshift-connector"
+  install_command: "pip install redshift-connector"
+  module_formats: ["wheel"]
 ---
 
 # redshift-connector

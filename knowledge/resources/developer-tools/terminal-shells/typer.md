@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:typer"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Typer"
 aliases: []
@@ -46,8 +46,14 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 323,268,745 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/typer", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/typer/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "requires tie to tech:click documented: Typer's official documentation states that since version 0.26.0 Typer has vendored Click instead of installing it as a third-party package.", "source_url": "https://typer.tiangolo.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-005","claim":"PyPI registry confirms typer module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/typer/json","source_tier":"tier2_registry_advisory","version_scope":"0.29.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "typer"
+  install_command: "pip install typer"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # Typer

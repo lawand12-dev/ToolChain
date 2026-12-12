@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:trigger-dev-sdk"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@trigger.dev/sdk"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @trigger.dev/sdk version 4.9.7 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@trigger.dev%2fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "4.9.7", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 1,742,552 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@trigger.dev%2Fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms @trigger.dev/sdk module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40trigger.dev%2Fsdk","source_tier":"tier2_registry_advisory","version_scope":"4.9.7","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@trigger.dev/sdk"
+  install_command: "npm install @trigger.dev/sdk"
+  module_formats: ["esm"]
 ---
 
 # @trigger.dev/sdk

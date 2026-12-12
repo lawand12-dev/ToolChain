@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:solana-web3-js"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Solana Web3.js"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @solana/web3.js version 3.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@solana%2fweb3.js", "source_tier": "tier2_registry_advisory", "version_scope": "3.2.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 3,766,951 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@solana/web3.js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"npm registry confirms @solana/web3.js module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40solana%2Fweb3.js","source_tier":"tier2_registry_advisory","version_scope":"3.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "npm"
+  package_name: "@solana/web3.js"
+  install_command: "npm install @solana/web3.js"
+  module_formats: ["esm", "cjs"]
 ---
 
 # Solana Web3.js

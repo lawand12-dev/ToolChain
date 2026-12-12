@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:await-to-js"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "await-to-js"
 aliases: []

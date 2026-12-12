@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:antlr4-python3-runtime"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "antlr4-python3-runtime"
 aliases: []

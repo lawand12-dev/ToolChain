@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hast-util-to-html"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "hast-util-to-html"
 aliases: []

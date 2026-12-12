@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apidevtools-json-schema-ref-parser"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@apidevtools/json-schema-ref-parser"
 aliases: []

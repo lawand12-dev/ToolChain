@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rich"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Rich"
 aliases: []
@@ -42,8 +42,14 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists rich version 15.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/rich/json", "source_tier": "tier2_registry_advisory", "version_scope": "15.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: ~588M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"PyPI registry confirms rich module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rich/json","source_tier":"tier2_registry_advisory","version_scope":"15.0.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  package_ecosystem: "PyPI"
+  package_name: "rich"
+  install_command: "pip install rich"
+  module_formats: ["wheel", "sdist"]
 ---
 
 # Rich
