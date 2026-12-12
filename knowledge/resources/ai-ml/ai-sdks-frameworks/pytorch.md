@@ -49,7 +49,6 @@ versions:
   latest_stable: "2.15.0"
   tracked_majors: [{"major": "2", "status": "current", "released_at": "2023-03-15"}]
   lts: null
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2023-03-15"}]
 fit:
   use_when:
     - {"statement": "You are training or fine-tuning neural networks in Python and want autograd, GPU kernels, and the ecosystem most ML libraries build on.", "evidence_ids": ["ev-001", "ev-002"]}

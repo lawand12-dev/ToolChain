@@ -36,7 +36,6 @@ versions:
   latest_stable: "22.0.1"
   tracked_majors: [{"major": "22", "status": "current", "released_at": "2026-08-24"}]
   lts: null
-  tracked_majors: [{"major": "22", "status": "current", "released_at": "2026-08-24"}]
 fit:
   use_when:
     - {statement: "You are building a complex Angular app and want RxJS-based stores, effects, and selectors with Redux-style predictability.", evidence_ids: ["ev-002"]}

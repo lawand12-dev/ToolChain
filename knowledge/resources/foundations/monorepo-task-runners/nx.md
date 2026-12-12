@@ -72,7 +72,6 @@ versions:
   latest_stable: 24.1.0
   tracked_majors: [{"major": "24", "status": "current", "released_at": "2026-10-21"}]
   lts: null
-  tracked_majors: [{"major": "24", "status": "current", "released_at": "2026-10-21"}]
 fit:
   use_when:
     - statement: Your organization runs a large TypeScript or polyglot monorepo needing affected-only CI runs, workspace boundary lint rules, and structured code generators.

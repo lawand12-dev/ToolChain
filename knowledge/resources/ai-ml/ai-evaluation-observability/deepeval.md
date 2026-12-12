@@ -49,7 +49,6 @@ versions:
   latest_stable: "4.3.7"
   tracked_majors: [{"major": "4", "status": "current", "released_at": "2026-05-08"}]
   lts: null
-  tracked_majors: [{"major": "4", "status": "current", "released_at": "2026-05-08"}]
 fit:
   use_when:
     - {"statement": "You want LLM app quality checks as pytest-style tests in CI (faithfulness, relevancy, hallucination metrics).", "evidence_ids": ["ev-001", "ev-002"]}

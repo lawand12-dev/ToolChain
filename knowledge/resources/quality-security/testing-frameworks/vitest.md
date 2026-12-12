@@ -65,7 +65,6 @@ versions:
   latest_stable: 5.1.2
   tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-09-03"}]
   lts: null
-  tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-09-03"}]
 fit:
   use_when:
     - statement: Your project uses TypeScript, ESM, or Vite and wants fast watch-mode execution without separate Babel/ts-jest transforms.

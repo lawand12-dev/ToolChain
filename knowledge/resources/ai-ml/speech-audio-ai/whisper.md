@@ -49,7 +49,6 @@ versions:
   latest_stable: "20250625"
   tracked_majors: [{"major": "20250625", "status": "current", "released_at": "2025-06-26"}]
   lts: null
-  tracked_majors: [{"major": "20250625", "status": "current", "released_at": "2025-06-26"}]
 fit:
   use_when:
     - {"statement": "You need local multilingual speech-to-text/translation with OpenAI's reference Whisper models.", "evidence_ids": ["ev-001", "ev-002"]}

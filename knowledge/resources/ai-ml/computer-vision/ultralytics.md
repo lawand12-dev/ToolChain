@@ -49,7 +49,6 @@ versions:
   latest_stable: "8.4.235"
   tracked_majors: [{"major": "8", "status": "current", "released_at": "2023-01-10"}]
   lts: null
-  tracked_majors: [{"major": "8", "status": "current", "released_at": "2023-01-10"}]
 fit:
   use_when:
     - {"statement": "You need pretrained YOLO detection/segmentation/pose models with minimal glue code in Python.", "evidence_ids": ["ev-001", "ev-002"]}

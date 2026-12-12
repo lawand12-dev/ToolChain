@@ -36,7 +36,6 @@ versions:
   latest_stable: "2.2.10"
   tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-05-06"}]
   lts: null
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-05-06"}]
 fit:
   use_when:
     - {statement: "You need accessible dialogs, menus, listboxes, or tabs in React or Vue and will supply all styling yourself.", evidence_ids: ["ev-002"]}

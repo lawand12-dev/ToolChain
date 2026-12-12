@@ -36,7 +36,6 @@ versions:
   latest_stable: "9.39.0"
   tracked_majors: [{"major": "9", "status": "current", "released_at": "2026-03-26"}]
   lts: null
-  tracked_majors: [{"major": "9", "status": "current", "released_at": "2026-03-26"}]
 fit:
   use_when:
     - {statement: "You build 3D browser games or viewers and want an engine-style scene, camera, physics, and Inspector tooling.", evidence_ids: ["ev-002"]}

@@ -65,7 +65,6 @@ versions:
   latest_stable: "2.11.9"
   tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-06-04"}]
   lts: null
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-06-04"}]
 fit:
   use_when:
     - statement: "You operate a JavaScript/TypeScript monorepo with shared internal libraries and want topological task scheduling plus content-hashed build and test caching."

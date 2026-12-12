@@ -44,7 +44,6 @@ versions:
   latest_stable: "3.3.0"
   tracked_majors: [{"major": "3", "status": "current", "released_at": "2023-10-06"}]
   lts: null
-  tracked_majors: [{"major": "3", "status": "current", "released_at": "2023-10-06"}]
 fit:
   use_when:
     - {statement: "You want a dialect-portable SQL builder without full ORM entity mapping.", evidence_ids: ["ev-002"]}

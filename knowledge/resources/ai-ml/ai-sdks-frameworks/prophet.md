@@ -49,7 +49,6 @@ versions:
   latest_stable: "1.6.0"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2021-03-26"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2021-03-26"}]
 fit:
   use_when:
     - {"statement": "You need a business time-series forecast with trend, weekly/yearly seasonality, holidays, and uncertainty bands from a simple ds/y frame.", "evidence_ids": ["ev-001", "ev-002"]}

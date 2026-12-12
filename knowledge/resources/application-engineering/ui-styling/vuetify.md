@@ -36,7 +36,6 @@ versions:
   latest_stable: "4.4.0"
   tracked_majors: [{"major": "4", "status": "current", "released_at": "2026-02-23"}]
   lts: null
-  tracked_majors: [{"major": "4", "status": "current", "released_at": "2026-02-23"}]
 fit:
   use_when:
     - {statement: "Your Vue 3 app wants a broad Material Design component set with theming, layouts, and form controls out of the box.", evidence_ids: ["ev-002"]}

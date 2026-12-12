@@ -49,7 +49,6 @@ versions:
   latest_stable: "6.33.0"
   tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-11-21"}]
   lts: null
-  tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-11-21"}]
 fit:
   use_when:
     - {"statement": "You need an interactive demo UI for a model or function in a few lines of Python.", "evidence_ids": ["ev-001", "ev-002"]}

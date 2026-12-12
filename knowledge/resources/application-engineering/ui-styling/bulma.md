@@ -36,7 +36,6 @@ versions:
   latest_stable: "1.0.4"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2024-03-21"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2024-03-21"}]
 fit:
   use_when:
     - {statement: "You build responsive server-rendered or framework pages and want a clean CSS component set with no JS included.", evidence_ids: ["ev-002"]}

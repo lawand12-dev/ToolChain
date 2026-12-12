@@ -49,7 +49,6 @@ versions:
   latest_stable: "0.7.23"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2022-11-22"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2022-11-22"}]
 fit:
   use_when:
     - {"statement": "You need drift/data-quality/model-performance reports comparing reference vs current production data.", "evidence_ids": ["ev-001", "ev-002"]}

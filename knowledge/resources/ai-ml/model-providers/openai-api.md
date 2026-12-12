@@ -70,7 +70,6 @@ versions:
   latest_stable: 3.61.0
   tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-08-12"}]
   lts: null
-  tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-08-12"}]
 fit:
   use_when:
     - statement: You need hosted multimodal reasoning, JSON Schema-constrained Structured Outputs, tool calling, and embeddings behind one unified API.

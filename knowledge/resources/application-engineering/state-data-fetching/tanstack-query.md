@@ -63,7 +63,6 @@ versions:
   latest_stable: "5.62.2"
   tracked_majors: [{"major": "5", "status": "current", "released_at": "2023-10-17"}]
   lts: null
-  tracked_majors: [{"major": "5", "status": "current", "released_at": "2023-10-17"}]
 fit:
   use_when:
     - statement: "Your frontend application fetches, caches, polls, paginates, or mutates remote REST/RPC/GraphQL data and needs automatic background refetching and deduplication."

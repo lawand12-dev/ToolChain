@@ -36,7 +36,6 @@ versions:
   latest_stable: "6.17.1"
   tracked_majors: [{"major": "6", "status": "current", "released_at": "2021-08-19"}]
   lts: null
-  tracked_majors: [{"major": "6", "status": "current", "released_at": "2021-08-19"}]
 fit:
   use_when:
     - {statement: "You maintain OpenAPI or AsyncAPI documents and want lint rules enforced locally and in CI with Spectral rulesets.", evidence_ids: ["ev-002"]}

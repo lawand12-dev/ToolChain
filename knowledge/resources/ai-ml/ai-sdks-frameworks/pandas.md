@@ -49,7 +49,6 @@ versions:
   latest_stable: "3.1.2"
   tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-01-21"}]
   lts: null
-  tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-01-21"}]
 fit:
   use_when:
     - {"statement": "You need to clean, join, reshape, window, and aggregate tabular data before modelling or reporting.", "evidence_ids": ["ev-001", "ev-002"]}

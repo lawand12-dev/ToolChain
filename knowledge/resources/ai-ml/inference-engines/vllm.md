@@ -64,7 +64,6 @@ versions:
   latest_stable: "0.33.0"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-06-19"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-06-19"}]
 fit:
   use_when:
     - statement: "You serve open-weight LLMs or embedding models in production on Linux NVIDIA CUDA or AMD ROCm GPUs under high concurrent request load."

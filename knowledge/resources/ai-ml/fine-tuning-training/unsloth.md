@@ -61,7 +61,6 @@ versions:
   latest_stable: 2026.11.13
   tracked_majors: [{"major": "2026", "status": "current", "released_at": "2026-01-04"}]
   lts: null
-  tracked_majors: [{"major": "2026", "status": "current", "released_at": "2026-01-04"}]
 fit:
   use_when:
     - statement: You want to fine-tune open-weight LLMs (Qwen3, Llama, DeepSeek distilled) on a single consumer or cloud GPU with significantly lower VRAM usage.

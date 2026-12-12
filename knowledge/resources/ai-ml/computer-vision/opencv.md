@@ -49,7 +49,6 @@ versions:
   latest_stable: "5.1.0.95"
   tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-07-02"}]
   lts: null
-  tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-07-02"}]
 fit:
   use_when:
     - {"statement": "You need image/video IO, resizing, colour conversion, filtering, or feature detection in production code.", "evidence_ids": ["ev-001", "ev-002"]}

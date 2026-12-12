@@ -84,7 +84,6 @@ versions:
   latest_stable: v1 API / v2 SDKs
   tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-09-22"}]
   lts: null
-  tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-09-22"}]
 fit:
   use_when:
     - statement: AI agents need live web scraping, crawling, search, and brand intelligence through one hosted API without operating browsers or proxies.

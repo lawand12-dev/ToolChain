@@ -63,7 +63,6 @@ versions:
   latest_stable: "0.117.0"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2018-12-08"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2018-12-08"}]
 fit:
   use_when:
     - statement: "You are building typed JSON REST APIs, ML model serving gateways, or async Python microservices that benefit from automatic Pydantic validation and OpenAPI docs."

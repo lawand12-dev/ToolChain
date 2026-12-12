@@ -36,7 +36,6 @@ versions:
   latest_stable: "1.6.1"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2013-03-20"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2013-03-20"}]
 fit:
   use_when:
     - {statement: "You are building a classic single-page application around REST-backed Models, Collections, Views, and a client Router.", evidence_ids: ["ev-002"]}

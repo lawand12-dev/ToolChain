@@ -87,7 +87,6 @@ versions:
   latest_stable: 2.x
   tracked_majors: [{"major": "2", "status": "current", "released_at": "2022-10-11"}]
   lts: null
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2022-10-11"}]
 fit:
   use_when:
     - statement: You want an integrated PostgreSQL database, OAuth/JWT auth, file storage, and realtime subscriptions without assembling separate services.

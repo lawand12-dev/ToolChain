@@ -70,7 +70,6 @@ versions:
   latest_stable: 2.16.0
   tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-10-21"}]
   lts: null
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-10-21"}]
 fit:
   use_when:
     - statement: You are building coding agents, complex multi-step tool-use pipelines, or long-document analysis that benefits from prompt caching and extended thinking.

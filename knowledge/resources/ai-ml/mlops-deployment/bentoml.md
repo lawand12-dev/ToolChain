@@ -49,7 +49,6 @@ versions:
   latest_stable: "1.4.40"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-07-13"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-07-13"}]
 fit:
   use_when:
     - {"statement": "You want to ship a Python model as a versioned API/container without hand-writing serving infrastructure.", "evidence_ids": ["ev-001", "ev-002"]}

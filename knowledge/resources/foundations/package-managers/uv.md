@@ -63,7 +63,6 @@ versions:
   latest_stable: "0.13.6"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2024-02-15"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2024-02-15"}]
 fit:
   use_when:
     - statement: "You want one fast, deterministic CLI to install Python versions, resolve dependencies, maintain cross-platform uv.lock files, and run isolated project environments."

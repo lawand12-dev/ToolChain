@@ -68,7 +68,6 @@ versions:
   latest_stable: "7.4.13"
   tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-06-22"}]
   lts: null
-  tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-06-22"}]
 fit:
   use_when:
     - statement: "You are building content-heavy websites, marketing sites, blogs, catalogs, or documentation portals where fast HTML delivery and minimal client JS drive Core Web Vitals."

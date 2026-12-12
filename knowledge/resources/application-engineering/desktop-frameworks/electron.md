@@ -62,7 +62,6 @@ versions:
   latest_stable: 45.5.0
   tracked_majors: [{"major": "43", "status": "supported", "released_at": "2026-06-30"}, {"major": "44", "status": "supported", "released_at": "2026-08-25"}, {"major": "45", "status": "current", "released_at": "2026-10-21"}]
   lts: null
-  tracked_majors: [{"major": "43", "status": "supported", "released_at": "2026-06-30"}, {"major": "44", "status": "supported", "released_at": "2026-08-25"}, {"major": "45", "status": "current", "released_at": "2026-10-21"}]
 fit:
   use_when:
     - statement: You need guaranteed identical Chromium rendering, full Node.js native module access, and mature enterprise desktop packaging.

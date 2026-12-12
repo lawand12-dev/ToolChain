@@ -65,7 +65,6 @@ versions:
   latest_stable: 0.45.4
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2021-09-09"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2021-09-09"}]
 fit:
   use_when:
     - statement: You want type-safe TypeScript SQL queries with minimal bundle size and edge/serverless runtime support.

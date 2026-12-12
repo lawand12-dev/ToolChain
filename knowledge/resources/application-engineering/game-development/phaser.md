@@ -36,7 +36,6 @@ versions:
   latest_stable: "4.3.0"
   tracked_majors: [{"major": "4", "status": "current", "released_at": "2026-04-10"}]
   lts: null
-  tracked_majors: [{"major": "4", "status": "current", "released_at": "2026-04-10"}]
 fit:
   use_when:
     - {statement: "You build a 2D browser game and want scenes, sprite handling, physics, and input in one framework.", evidence_ids: ["ev-002"]}

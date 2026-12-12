@@ -36,7 +36,6 @@ versions:
   latest_stable: "0.187.0"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2013-01-15"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2013-01-15"}]
 fit:
   use_when:
     - {statement: "You build 3D browser experiences, product viewers, data visualizations, or WebGL games.", evidence_ids: ["ev-002"]}

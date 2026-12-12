@@ -63,7 +63,6 @@ versions:
   latest_stable: Verified
   tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-08-17"}]
   lts: null
-  tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-08-17"}]
 fit:
   use_when:
     - statement: You are evaluating or comparing coding agents, prompt scaffolds, or open-weight coding models on reproducible real-world bug-fix tasks.

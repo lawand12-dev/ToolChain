@@ -49,7 +49,6 @@ versions:
   latest_stable: "5.3.9"
   tracked_majors: [{"major": "5", "status": "current", "released_at": "2021-05-05"}]
   lts: null
-  tracked_majors: [{"major": "5", "status": "current", "released_at": "2021-05-05"}]
 fit:
   use_when:
     - {statement: "You need a reliable responsive grid and common components fast in server-rendered or multi-framework pages.", evidence_ids: ["ev-002"]}

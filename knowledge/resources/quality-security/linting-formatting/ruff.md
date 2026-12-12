@@ -49,7 +49,6 @@ versions:
   latest_stable: "0.17.3"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2022-08-27"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2022-08-27"}]
 fit:
   use_when:
     - statement: "You want sub-second Python linting, import sorting, and Black-compatible formatting in local editors, pre-commit hooks, and CI from one pyproject.toml section."

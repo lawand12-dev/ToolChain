@@ -49,7 +49,6 @@ versions:
   latest_stable: "1.18.1"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2017-10-25"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2017-10-25"}]
 fit:
   use_when:
     - {"statement": "You need scipy.stats, optimisation, interpolation, sparse solvers, or signal processing on NumPy arrays.", "evidence_ids": ["ev-001", "ev-002"]}

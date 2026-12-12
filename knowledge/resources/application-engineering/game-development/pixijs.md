@@ -36,7 +36,6 @@ versions:
   latest_stable: "8.23.0"
   tracked_majors: [{"major": "8", "status": "current", "released_at": "2024-03-05"}]
   lts: null
-  tracked_majors: [{"major": "8", "status": "current", "released_at": "2024-03-05"}]
 fit:
   use_when:
     - {statement: "You need a fast 2D WebGL/WebGPU renderer for sprites, particles, and graphics inside a browser app or game.", evidence_ids: ["ev-002"]}

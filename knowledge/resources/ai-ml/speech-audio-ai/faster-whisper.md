@@ -49,7 +49,6 @@ versions:
   latest_stable: "1.2.1"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2024-02-22"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2024-02-22"}]
 fit:
   use_when:
     - {"statement": "You need fast offline/local speech-to-text in Python without a cloud STT bill per minute.", "evidence_ids": ["ev-001", "ev-002"]}

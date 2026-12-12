@@ -85,7 +85,6 @@ versions:
   latest_stable: v1/v2 API
   tracked_majors: [{"major": "4", "status": "current", "released_at": "2025-08-29"}]
   lts: null
-  tracked_majors: [{"major": "4", "status": "current", "released_at": "2025-08-29"}]
 fit:
   use_when:
     - statement: You need LLM-ready Markdown and structured extraction from JavaScript-rendered websites for RAG pipelines.

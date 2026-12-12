@@ -64,7 +64,6 @@ versions:
   latest_stable: 7.40.0
   tracked_majors: [{"major": "7", "status": "current", "released_at": "2023-01-02"}]
   lts: null
-  tracked_majors: [{"major": "7", "status": "current", "released_at": "2023-01-02"}]
 fit:
   use_when:
     - statement: You want a clean, modular Next.js + TypeScript starter with pre-wired tRPC, Drizzle or Prisma, Tailwind CSS, and validated environment variables.

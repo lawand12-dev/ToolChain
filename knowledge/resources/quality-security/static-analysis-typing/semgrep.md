@@ -80,7 +80,6 @@ versions:
   latest_stable: 1.187.0
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-12-01"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-12-01"}]
 fit:
   use_when:
     - statement: You want fast CI security and architecture guardrails (banning raw SQL interpolation, unsafe HTML sinks, or deprecated internal APIs) written in readable YAML.

@@ -48,7 +48,6 @@ versions:
   latest_stable: "0.0.86"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2025-03-21"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2025-03-21"}]
 fit:
   use_when:
     - statement: "A coding agent needs deterministic browser interaction, accessibility-tree snapshots, form verification, and screenshot capture."

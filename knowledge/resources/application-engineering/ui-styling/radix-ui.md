@@ -48,7 +48,6 @@ versions:
   latest_stable: "1.3.4"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-07-20"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-07-20"}]
 fit:
   use_when:
     - statement: "You need accessible behaviour-complete primitives (dialogs, menus, selects, tooltips) and will supply your own styling."

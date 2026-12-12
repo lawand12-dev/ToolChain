@@ -49,7 +49,6 @@ versions:
   latest_stable: "2.5.5"
   tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-06-16"}]
   lts: null
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-06-16"}]
 fit:
   use_when:
     - {"statement": "You need fast N-dimensional arrays, broadcasting, linear algebra, and numeric kernels in Python.", "evidence_ids": ["ev-001", "ev-002"]}

@@ -49,7 +49,6 @@ versions:
   latest_stable: "1.10.0"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2021-09-24"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2021-09-24"}]
 fit:
   use_when:
     - {"statement": "You need classification, regression, clustering, dimensionality reduction, or pipelines on tabular/numeric data in Python.", "evidence_ids": ["ev-001", "ev-002"]}

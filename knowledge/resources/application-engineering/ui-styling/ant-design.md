@@ -49,7 +49,6 @@ versions:
   latest_stable: "6.7.3"
   tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-11-21"}]
   lts: null
-  tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-11-21"}]
 fit:
   use_when:
     - {statement: "You are building enterprise back-office React apps needing tables, forms, trees, and complex data entry components.", evidence_ids: ["ev-002"]}

@@ -56,7 +56,6 @@ versions:
   latest_stable: "rolling"
   tracked_majors: [{"major": "4", "status": "current", "released_at": "2025-03-13"}]
   lts: null
-  tracked_majors: [{"major": "4", "status": "current", "released_at": "2025-03-13"}]
 fit:
   use_when:
     - statement: "You need sub-10ms cold starts and global low-latency HTTP APIs, webhooks, edge middleware, or WebAssembly workloads without managing containers."

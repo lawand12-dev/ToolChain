@@ -36,7 +36,6 @@ versions:
   latest_stable: "2.6.1"
   tracked_majors: [{"major": "2", "status": "current", "released_at": "2020-10-28"}]
   lts: null
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2020-10-28"}]
 fit:
   use_when:
     - {statement: "You are writing a 2D desktop game or multimedia prototype in Python with sprites, sound, and input handling.", evidence_ids: ["ev-002"]}

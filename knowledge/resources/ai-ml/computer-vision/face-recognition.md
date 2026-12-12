@@ -49,7 +49,6 @@ versions:
   latest_stable: "1.3.0"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2017-08-29"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2017-08-29"}]
 fit:
   use_when:
     - {"statement": "You need simple local face detection/encodings/comparison in Python for images, not a training framework.", "evidence_ids": ["ev-001", "ev-002"]}

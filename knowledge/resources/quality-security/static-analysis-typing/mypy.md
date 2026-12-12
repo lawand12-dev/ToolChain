@@ -62,7 +62,6 @@ versions:
   latest_stable: 2.4.1
   tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-05-06"}]
   lts: null
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-05-06"}]
 fit:
   use_when:
     - statement: A Python codebase needs CI-enforced static type safety across FastAPI, Pydantic, SQLAlchemy, or Django with official type-checker plugins.

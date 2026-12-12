@@ -83,7 +83,6 @@ versions:
   latest_stable: 6.41.0
   tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-08-07"}]
   lts: null
-  tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-08-07"}]
 fit:
   use_when:
     - statement: A TypeScript or Next.js product needs fast transactional email delivery (auth codes, receipts, invites) paired with React Email templates.

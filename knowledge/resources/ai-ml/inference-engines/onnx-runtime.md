@@ -49,7 +49,6 @@ versions:
   latest_stable: "1.32.0"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2019-10-29"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2019-10-29"}]
 fit:
   use_when:
     - {"statement": "You need to deploy a trained model as a portable ONNX graph across CPU/GPU/edge targets without framework lock-in.", "evidence_ids": ["ev-001", "ev-002"]}

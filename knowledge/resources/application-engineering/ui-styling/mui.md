@@ -48,7 +48,6 @@ versions:
   latest_stable: "9.6.0"
   tracked_majors: [{"major": "9", "status": "current", "released_at": "2026-04-07"}]
   lts: null
-  tracked_majors: [{"major": "9", "status": "current", "released_at": "2026-04-07"}]
 fit:
   use_when:
     - {statement: "You are building a React product that wants a complete Material Design component set with theming out of the box.", evidence_ids: ["ev-002"]}

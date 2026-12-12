@@ -48,7 +48,6 @@ versions:
   latest_stable: "1.9.1"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2023-07-27"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2023-07-27"}]
 fit:
   use_when:
     - {"statement": "You need private, offline text-to-speech on CPU-only or embedded hardware with no per-character cloud bill.", "evidence_ids": ["ev-001", "ev-002"]}

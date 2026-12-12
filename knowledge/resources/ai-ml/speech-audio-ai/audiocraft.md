@@ -49,7 +49,6 @@ versions:
   latest_stable: "1.3.0"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2023-09-07"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2023-09-07"}]
 fit:
   use_when:
     - {"statement": "You need text-to-music or text-to-audio generation running locally with Meta's reference models.", "evidence_ids": ["ev-001", "ev-002"]}

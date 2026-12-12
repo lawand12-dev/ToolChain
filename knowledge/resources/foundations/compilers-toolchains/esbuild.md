@@ -68,7 +68,6 @@ versions:
   latest_stable: 0.28.2
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2017-11-26"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2017-11-26"}]
 fit:
   use_when:
     - statement: You need sub-second bundling for Node.js CLIs, MCP servers, serverless handlers, or npm library builds.

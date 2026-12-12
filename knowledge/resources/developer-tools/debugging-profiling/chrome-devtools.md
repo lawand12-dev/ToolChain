@@ -65,7 +65,6 @@ versions:
   latest_stable: evergreen
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2016-02-04"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2016-02-04"}]
 fit:
   use_when:
     - statement: You need to diagnose frontend LCP/INP/CLS bottlenecks, JavaScript heap memory leaks, CSP header blocks, or network payload waterfalls.

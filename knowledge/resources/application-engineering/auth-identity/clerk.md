@@ -79,7 +79,6 @@ versions:
   latest_stable: 7.10.11
   tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-03-03"}]
   lts: null
-  tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-03-03"}]
 fit:
   use_when:
     - statement: You want pre-built sign-in, MFA, passkeys, and B2B organization switcher UI running in minutes without managing auth infrastructure.

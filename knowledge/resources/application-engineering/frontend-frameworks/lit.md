@@ -49,7 +49,6 @@ versions:
   latest_stable: "3.3.3"
   tracked_majors: [{"major": "3", "status": "current", "released_at": "2023-10-10"}]
   lts: null
-  tracked_majors: [{"major": "3", "status": "current", "released_at": "2023-10-10"}]
 fit:
   use_when:
     - {statement: "You are building reusable, framework-agnostic custom elements that must work across frameworks or plain HTML pages.", evidence_ids: ["ev-002"]}

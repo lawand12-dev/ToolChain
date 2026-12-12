@@ -49,7 +49,6 @@ versions:
   latest_stable: "7.8.2"
   tracked_majors: [{"major": "7", "status": "current", "released_at": "2021-04-29"}]
   lts: null
-  tracked_majors: [{"major": "7", "status": "current", "released_at": "2021-04-29"}]
 fit:
   use_when:
     - {statement: "Your application streams events or async data through pipelines of map, filter, switch, and debounce operators.", evidence_ids: ["ev-002"]}

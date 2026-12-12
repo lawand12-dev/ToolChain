@@ -86,7 +86,6 @@ versions:
   latest_stable: 26.11.0
   tracked_majors: [{"major": "11", "status": "current", "released_at": "2026-09-23"}]
   lts: null
-  tracked_majors: [{"major": "11", "status": "current", "released_at": "2026-09-23"}]
 fit:
   use_when:
     - statement: You want actionable stack traces with source-map resolution, issue grouping, release regression alerts, and session replay across frontend, mobile, and backend.

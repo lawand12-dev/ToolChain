@@ -48,7 +48,6 @@ versions:
   latest_stable: "0.43.2"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-05-08"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2023-05-08"}]
 fit:
   use_when:
     - statement: "You are publishing large Markdown/MDX engineering documentation or knowledge catalogs needing fast HTML delivery and offline Pagefind search without Algolia."

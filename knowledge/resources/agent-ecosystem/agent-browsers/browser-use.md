@@ -58,7 +58,6 @@ versions:
   latest_stable: "1.0.12"
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2026-11-10"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2026-11-10"}]
 fit:
   use_when:
   - statement: Your Python agent must complete website tasks from a natural-language goal with browsing, clicking, and form filling.

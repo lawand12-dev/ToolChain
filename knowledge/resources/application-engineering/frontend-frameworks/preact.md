@@ -49,7 +49,6 @@ versions:
   latest_stable: "11.3.0"
   tracked_majors: [{"major": "11", "status": "current", "released_at": "2026-09-30"}]
   lts: null
-  tracked_majors: [{"major": "11", "status": "current", "released_at": "2026-09-30"}]
 fit:
   use_when:
     - {statement: "You need React-like components and hooks in a size-sensitive widget or embedded app where a smaller runtime matters.", evidence_ids: ["ev-002"]}

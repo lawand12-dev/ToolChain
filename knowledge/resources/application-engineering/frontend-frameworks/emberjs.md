@@ -49,7 +49,6 @@ versions:
   latest_stable: "7.5.0"
   tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-05-12"}]
   lts: null
-  tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-05-12"}]
 fit:
   use_when:
     - {statement: "You maintain a long-lived, large single-page application that benefits from Ember's LTS release train and conventions.", evidence_ids: ["ev-002"]}

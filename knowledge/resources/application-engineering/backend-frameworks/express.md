@@ -49,7 +49,6 @@ versions:
   latest_stable: "5.3.0"
   tracked_majors: [{"major": "5", "status": "current", "released_at": "2024-09-10"}]
   lts: null
-  tracked_majors: [{"major": "5", "status": "current", "released_at": "2024-09-10"}]
 fit:
   use_when:
     - {statement: "You need a proven Node.js HTTP server or API with middleware you assemble yourself.", evidence_ids: ["ev-002"]}

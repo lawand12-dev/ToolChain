@@ -63,7 +63,6 @@ versions:
   latest_stable: "12.23.0"
   tracked_majors: [{"major": "12", "status": "current", "released_at": "2026-08-26"}]
   lts: null
-  tracked_majors: [{"major": "12", "status": "current", "released_at": "2026-08-26"}]
 fit:
   use_when:
     - statement: "You maintain multi-package JavaScript/TypeScript monorepos or many local projects and want fast installs, shared disk storage, and strict dependency boundaries."

@@ -49,7 +49,6 @@ versions:
   latest_stable: "0.20.3"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2020-11-12"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2020-11-12"}]
 fit:
   use_when:
     - {"statement": "You are training/fine-tuning large models multi-GPU and need ZeRO-class memory scaling inside a PyTorch/HF stack.", "evidence_ids": ["ev-001", "ev-002"]}

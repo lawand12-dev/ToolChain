@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.0.3", lts: null, tracked_majors: [{"major": "15", "status": "current", "released_at": "2026-11-30"}], tracked_majors: [{"major": "15", "status": "current", "released_at": "2026-11-30"}]}
+versions: {scheme: "semver", latest_stable: "15.0.3", lts: null, tracked_majors: [{"major": "15", "status": "current", "released_at": "2026-11-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: File-system globbing matching files against pattern sets, with caching and absolute-path options."

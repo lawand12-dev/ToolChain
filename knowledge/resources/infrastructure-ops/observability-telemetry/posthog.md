@@ -82,7 +82,6 @@ versions:
   latest_stable: 1.456.4
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2020-02-20"}]
   lts: null
-  tracked_majors: [{"major": "1", "status": "current", "released_at": "2020-02-20"}]
 fit:
   use_when:
     - statement: A product engineering team wants event funnels, retention cohorts, feature flags, A/B tests, and session replays inside one integrated tool with EU/US hosting.

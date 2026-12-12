@@ -62,7 +62,6 @@ versions:
   latest_stable: 0.21.1
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2024-11-08"}]
   lts: null
-  tracked_majors: [{"major": "0", "status": "current", "released_at": "2024-11-08"}]
 fit:
   use_when:
     - statement: You want reproducible, Git-versioned YAML training configs supporting multi-GPU FSDP, DeepSpeed ZeRO, sequence packing, and FlashAttention.

@@ -49,7 +49,6 @@ versions:
   latest_stable: "2.22.0"
   tracked_majors: [{"major": "2", "status": "current", "released_at": "2019-09-30"}]
   lts: null
-  tracked_majors: [{"major": "2", "status": "current", "released_at": "2019-09-30"}]
 fit:
   use_when:
     - {"statement": "You maintain existing TF/Keras models or need TensorFlow Serving/SavedModel deployment inside a Google-oriented stack.", "evidence_ids": ["ev-001", "ev-002"]}

@@ -83,7 +83,6 @@ versions:
   latest_stable: 58.1.0
   tracked_majors: [{"major": "58", "status": "current", "released_at": "2026-09-29"}]
   lts: null
-  tracked_majors: [{"major": "58", "status": "current", "released_at": "2026-09-29"}]
 fit:
   use_when:
     - statement: A React and TypeScript team wants to ship native iOS, Android, and web apps from one codebase with file-based routing.
