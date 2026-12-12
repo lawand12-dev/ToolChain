@@ -49,11 +49,12 @@ software_status:
   note: Official MongoDB server under mongodb-js (candidate repo mongodb/mongodb-mcp-server does not exist; 404).
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
-  latest_stable: null
+  latest_stable: "3.5.0"
+  recommended_version: "3.5.0"
   lts: null
   tracked_majors: []
 fit:
@@ -107,6 +108,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://github.com/mongodb-js/mongodb-mcp-server/releases/tag/v3.5.0
+  source_tier: tier1_official_primary
+  version_scope: "3.5.0"
+  observed_at: '2026-12-12'
 unknowns:
 - Candidate repo mongodb/mongodb-mcp-server returned 404; the verified official repo is mongodb-js/mongodb-mcp-server.
 - Exact environment variable names for each auth mode were not recorded; use the README setup flow.

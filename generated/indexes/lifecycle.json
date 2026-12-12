@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:56:07.000Z",
+  "generated_at": "2026-12-12T14:24:53.000Z",
   "recently_verified": [
     {
       "id": "mcp:airtable-mcp",
@@ -22,7 +22,19 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "mcp:brave-search",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "mcp:canva-mcp",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:chrome-devtools-mcp",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:clickhouse-mcp",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -34,11 +46,31 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "mcp:everything",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:fetch",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "mcp:figma-mcp",
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "mcp:filesystem",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:firecrawl-mcp-server",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "mcp:gcp-mcp",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:git",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -50,11 +82,31 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "mcp:huggingface-mcp",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "mcp:intercom-mcp",
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "mcp:kubernetes-mcp-server",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "mcp:linear-mcp",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:mcp-grafana",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:mcp-redis",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:memory",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -66,7 +118,19 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "mcp:mongodb-mcp-server",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:notion",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "mcp:oracle-mcp",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:oraios-serena",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -74,7 +138,19 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "mcp:postgres-mcp",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "mcp:salesforce-mcp",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:sentry-mcp",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:sequential-thinking",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -91,6 +167,10 @@
     },
     {
       "id": "mcp:stripe",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "mcp:time",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8390,43 +8470,11 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "mcp:brave-search",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:chrome-devtools-mcp",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:clickhouse-mcp",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "mcp:cloudflare",
       "last_verified_at": "2026-12-11"
     },
     {
       "id": "mcp:docker-gateway",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:everything",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:fetch",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:filesystem",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:firecrawl-mcp-server",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:git",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -8438,51 +8486,7 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "mcp:huggingface-mcp",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:kubernetes-mcp-server",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:mcp-grafana",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:mcp-redis",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:memory",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:mongodb-mcp-server",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:notion",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:oraios-serena",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:postgres-mcp",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "mcp:puppeteer",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:sentry-mcp",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:sequential-thinking",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -8495,10 +8499,6 @@
     },
     {
       "id": "mcp:supabase-mcp",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "mcp:time",
       "last_verified_at": "2026-12-11"
     },
     {

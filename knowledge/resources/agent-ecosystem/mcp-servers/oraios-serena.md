@@ -40,11 +40,12 @@ software_status:
   note: "Actively maintained LSP-backed coding agent toolkit; v2.1.0 adds broader language server integration and mode controls."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "2.1.0"
+  recommended_version: "2.1.0"
   lts: null
   tracked_majors:
     - major: "2"
@@ -121,6 +122,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+    source_url: https://pypi.org/project/serena-agent/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact LSP feature parity varies by language server backend (for example Pyright vs rust-analyzer vs gopls) and should be tested per repository."
 spec:

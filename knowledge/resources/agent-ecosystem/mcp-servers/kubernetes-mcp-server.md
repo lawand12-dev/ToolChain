@@ -50,11 +50,12 @@ software_status:
   note: Actively developed community server (containers org); talks to the Kubernetes API directly, not via kubectl.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
-  latest_stable: null
+  latest_stable: "0.2.0"
+  recommended_version: "0.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -114,6 +115,12 @@ evidence:
   source_tier: tier2_registry_advisory
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://www.npmjs.com/package/kubernetes-mcp-server
+  source_tier: tier1_official_primary
+  version_scope: "0.2.0"
+  observed_at: '2026-12-12'
 unknowns:
 - Transport variants beyond stdio and exact disable-write flags were not recorded; see README configuration.
 spec:

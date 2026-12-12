@@ -54,11 +54,12 @@ software_status:
   note: Official Chrome DevTools team server; local stdio transport driving Chrome via Puppeteer.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 1.16.0
+  recommended_version: "1.16.0"
   lts: null
   tracked_majors:
   - major: '1'
@@ -153,6 +154,12 @@ evidence:
   source_tier: tier2_registry_advisory
   version_scope: 1.16.0
   observed_at: '2026-12-11'
+- id: ev-005
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://www.npmjs.com/package/chrome-devtools-mcp
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Other Chromium browsers may work but only Chrome and Chrome for Testing are officially supported.
 spec:

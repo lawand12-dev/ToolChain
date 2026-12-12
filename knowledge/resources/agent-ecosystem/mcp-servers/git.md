@@ -51,11 +51,12 @@ software_status:
   note: Reference server in modelcontextprotocol/servers; runs git inside a trusted repository.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
-  latest_stable: null
+  latest_stable: "2026.12.11"
+  recommended_version: "2026.12.11"
   lts: null
   tracked_majors: []
 fit:
@@ -100,6 +101,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://pypi.org/project/mcp-server-git/
+  source_tier: tier1_official_primary
+  version_scope: "2026.12.11"
+  observed_at: '2026-12-12'
 unknowns:
 - Monorepo license transition means older contributions may remain MIT; per-file headers can differ.
 spec:

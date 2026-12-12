@@ -54,6 +54,7 @@ verification:
 versions:
   scheme: semver
   latest_stable: "1.19.7"
+  recommended_version: "1.19.7"
   lts: null
   tracked_majors: [{"major": "1", "status": "current", "released_at": "2025-03-20"}]
 fit:
@@ -121,6 +122,12 @@ evidence:
   claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
   source_url: https://registry.npmjs.org/%40shopify%2Fdev-mcp
   source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-006
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://shopify.dev/docs/apps/build/devmcp
+  source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
 unknowns:

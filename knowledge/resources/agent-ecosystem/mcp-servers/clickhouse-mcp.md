@@ -51,11 +51,12 @@ software_status:
   note: Official ClickHouse server; queries are read-only unless CLICKHOUSE_ALLOW_WRITE_ACCESS=true.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
-  latest_stable: null
+  latest_stable: "0.10.0"
+  recommended_version: "0.10.0"
   lts: null
   tracked_majors: []
 fit:
@@ -109,6 +110,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://pypi.org/project/mcp-clickhouse/
+  source_tier: tier1_official_primary
+  version_scope: "0.10.0"
+  observed_at: '2026-12-12'
 unknowns:
 - Exact host/credential environment variable names beyond CLICKHOUSE_ALLOW_WRITE_ACCESS were not recorded; see the README configuration section.
 spec:

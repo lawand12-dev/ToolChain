@@ -70,11 +70,12 @@ software_status:
   note: 'Official Sentry server: hosted remote at mcp.sentry.dev/mcp (OAuth) plus stdio mode via the Sentry CLI for self-hosted Sentry.'
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 4.8.0
+  recommended_version: "4.8.0"
   lts: null
   tracked_majors:
   - major: '4'
@@ -168,6 +169,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-006
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://www.npmjs.com/package/@sentry/mcp-server
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - The monorepo version streams (cli@, wizard@, spotlight@) advance independently; the hosted remote version is not separately published.
 spec:

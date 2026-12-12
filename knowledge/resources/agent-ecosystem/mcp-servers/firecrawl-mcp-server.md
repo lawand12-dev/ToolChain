@@ -75,11 +75,12 @@ software_status:
   note: Official Firecrawl MCP server; local stdio/Streamable HTTP plus hosted remote at mcp.firecrawl.dev.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 3.43.1
+  recommended_version: "3.43.1"
   lts: null
   tracked_majors:
   - major: '3'
@@ -181,6 +182,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-006
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://www.npmjs.com/package/firecrawl-mcp
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - GitHub release tags lag npm publishes (v3.36.1 on GitHub vs 3.43.1 on npm), so pin the npm version used.
 spec:

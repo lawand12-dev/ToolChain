@@ -52,11 +52,11 @@ software_status:
   note: 'Archived: moved to modelcontextprotocol/servers-archived (reference servers no longer maintained); prefer a maintained PostgreSQL MCP server for new production use.'
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
-  latest_stable: null
+  latest_stable: "0.6.2"
   lts: null
   tracked_majors: []
 fit:
@@ -100,6 +100,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
+  source_url: https://www.npmjs.com/package/@modelcontextprotocol/server-postgres
+  source_tier: tier1_official_primary
+  version_scope: "0.6.2"
+  observed_at: '2026-12-12'
 unknowns:
 - 'Archived/unmaintained: treat as reference code. Exact published npm/Docker package freshness was not pinned during verification.'
 spec:
