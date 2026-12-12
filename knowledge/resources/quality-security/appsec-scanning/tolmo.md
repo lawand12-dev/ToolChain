@@ -1,0 +1,150 @@
+---
+schema_version: "2.0.0"
+id: "tech:tolmo"
+record_revision: 1
+kind: "cloud_service"
+name: "Tolmo"
+aliases: ["Tolmo security agents"]
+summary: "Continuous pentesting platform whose agents test authorized production domains after each change, prove only exploitable findings, and retest shipped fixes."
+primary_category: "quality-security"
+subcategory: "appsec-scanning"
+tags: ["managed-saas", "security", "vulnerability-scanning", "api-first", "y-combinator"]
+maintainer:
+  name: "Tolmo"
+  type: "company"
+  url: "https://tolmo.com"
+links:
+  official_site: "https://tolmo.com"
+  documentation: "https://docs.tolmo.com"
+  repository: "https://github.com/tolmohq/tolmo"
+  changelog: "https://docs.tolmo.com/changelog"
+  pricing: null
+  security_advisories: null
+license:
+  spdx: null
+  status: "unknown"
+  evidence_ids: ["ev-001"]
+pricing:
+  model: "unknown"
+  summary: "No public pricing was found on the checked site/docs; Tolmo is invite-only and onboarding is via access requests/demos."
+  status: "unknown"
+  evidence_ids: ["ev-001", "ev-002"]
+platforms: ["cloud", "linux", "macos"]
+languages: ["TypeScript", "Python"]
+software_status:
+  state: "active"
+  replaced_by: null
+  note: "Hosted multi-agent security platform (pentesting, internal discovery, remediation) over a live production knowledge graph; CLI is open on GitHub without a licence file seen."
+verification:
+  status: "partially_verified"
+  last_verified_at: "2026-12-12"
+  review_interval_days: 180
+versions:
+  scheme: "unversioned"
+  latest_stable: null
+  lts: null
+  tracked_majors: []
+fit:
+  use_when:
+    - statement: "You want continuous adversarial testing of production after each change, with findings proven exploitable rather than theoretical."
+      evidence_ids: ["ev-001", "ev-002"]
+    - statement: "You want internal discovery across cloud, code, CI, identity, and data stores plus graph-grounded remediation at the pull request."
+      evidence_ids: ["ev-001"]
+  avoid_when:
+    - statement: "You cannot authorize agents to test production domains or connect read-only cloud/repo integrations."
+      evidence_ids: ["ev-002"]
+    - statement: "You need a published price and immediate self-service signup; Tolmo is invite-only."
+      evidence_ids: ["ev-002"]
+  tradeoffs:
+    - statement: "Proven findings and automatic retests, traded against production access for agents and a vendor-run graph of your stack."
+      evidence_ids: ["ev-002"]
+relationships: []
+security:
+  execution_model: "remote_api"
+  osv_ecosystem: null
+  openssf_scorecard: null
+  permissions_required: ["authorized_domains", "read_only_cloud_and_repo_roles", "api_token"]
+  trust_notes: "Agents test only domains you authorize and findings include the exploiting request: scope authorized domains tightly, use read-only roles, and review safety/data-modification rules in docs."
+evidence:
+  - id: "ev-001"
+    claim: "Official Tolmo site describes pentesting, internal discovery, and remediation agents working from a live production knowledge graph, connected with read-only roles."
+    source_url: "https://tolmo.com"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
+  - id: "ev-002"
+    claim: "Official docs describe continuous pentesting of authorized production domains after changes, proven findings with exploiting requests, retests of fixes, CLI, and REST API."
+    source_url: "https://docs.tolmo.com"
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-12"
+  - id: "ev-003"
+    claim: "YC directory lists Tolmo (tolmo.com) as a Spring 2026 company."
+    source_url: "https://www.ycombinator.com/companies/tolmo"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
+unknowns:
+  - "Public pricing and invite criteria were not pinned here; the GitHub CLI repo (tolmohq/tolmo) showed no licence file when checked."
+spec:
+  service_model: "saas_api"
+  self_hostable: false
+  api_styles: ["REST API", "CLI", "hosted platform"]
+  auth_methods: ["api_key", "oauth2"]
+  regions_summary: null
+  compliance_certifications: []
+  sla_uptime: null
+  free_tier_limits: null
+  data_portability: "Findings and the production graph are vendor-hosted; export via API/CLI before leaving."
+---
+
+# Tolmo
+
+## Overview
+Tolmo is a continuous pentesting platform: specialized Red, Blue, and Green agents work from a live knowledge graph of your production environment (code, cloud, CI, identity, data stores, and security vendors). After each change the pentesting agent tests only domains you authorize, reports only issues it can exploit — each finding includes the request that exploited it — ships a fix path via the remediation agent, and retests once you ship.
+
+## When to use
+- A yearly pentest goes stale within days and you want production tested on schedule, on demand, and after changes.
+- You want third-party scanner findings validated by exploitation, not queued as theoretical alerts.
+
+## When to avoid
+- You cannot authorize production testing or grant the read-only integrations Tolmo builds its graph from.
+- You need self-hosted agents on your own network only, or published pricing.
+
+## Installation and setup
+Request access, connect your stack with read-only roles, and authorize test domains; no agents to deploy and no code changes are required per the official site:
+
+```bash
+# Request access at tolmo.com, authorize domains, connect integrations.
+# CLI (macOS/Linux): curl -fsSL https://tolmo.com/install.sh | sh
+tolmo auth login
+tolmo auth status
+```
+
+## Configuration and usage
+Triage findings and start runs from the CLI or REST API with an API token; findings are retested automatically after fixes ship:
+
+```bash
+tolmo auth login
+# See https://docs.tolmo.com/cli/installation.md for commands (findings, code, sql, cypher).
+```
+
+## Limitations and trade-offs
+- Agents modify-test real production within your authorized scope; safety rules bound what data they can touch.
+- Invite-only access and unpublished pricing make budgeting a sales conversation.
+
+## Security and trust
+- Grant read-only roles only, keep the authorized-domain list minimal, and review Tolmo's safety/authorization docs.
+- The CLI stores OAuth profiles under `~/.tolmo/`; in CI use `TOLMO_API_TOKEN` plus `TOLMO_ORG_SLUG` from secret storage.
+
+## Version notes
+- Recorded as `unversioned` with `latest_stable: null`: the hosted platform rolls continuously.
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | Pentesting/discovery/remediation agents over a production graph, read-only roles | tolmo.com | 2026-12-12 |
+| `ev-002` | Continuous authorized pentesting, proven findings, retests, CLI/API | docs.tolmo.com | 2026-12-12 |
+| `ev-003` | YC Spring 2026 company page | ycombinator.com/companies/tolmo | 2026-12-12 |
+
+**Unknowns:** Pricing and invite criteria were not pinned here; the CLI repo showed no licence file when checked.
