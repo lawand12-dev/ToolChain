@@ -39,11 +39,11 @@ software_status:
   note: "tap v16+ is ESM-first with built-in coverage via c8-style instrumentation, tcompare matchers, and fixture/snapshot helpers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "21.8.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 21.8.0 confirmed via Official node-tap GitHub releases: 'tap@21.8.0' marked Latest (record repo URL redirects to tapjs/tapjs). (accessed 2026-12-12)."
+    source_url: https://github.com/tapjs/node-tap/releases
+    source_tier: tier1_official_primary
+    version_scope: "21.8.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable tap version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Coverage provider details (v8 vs babel/istanbul hooks) vary by major; verify the pinned major's docs."

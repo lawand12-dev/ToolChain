@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.2.1514"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ evidence:
   - {id: "ev-001", claim: "The official vim/vim repository publishes Vim under the Vim licence terms, a GPL-compatible licence specific to the project.", source_url: "https://github.com/vim/vim", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Vim site documents downloads, documentation, and the current Vim 9 development line for all major platforms.", source_url: "https://www.vim.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms vim/vim license Vim (accessed 2026-12-12).","source_url":"https://github.com/vim/vim/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 9.2.1514 confirmed via Official Vim GitHub tags page: newest tag is v9.2.1514, above v9.2.1513 and the preceding sequential patch tags (the repo publishes tags, no GitHub Release objects). (accessed 2026-12-12).", "source_url": "https://github.com/vim/vim/tags", "source_tier": "tier1_official_primary", "version_scope": "9.2.1514", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check vim.org before citing one."
   - "No single SPDX identifier is recorded here for the Vim licence; check vim.org licence terms before redistributing modified Vim."

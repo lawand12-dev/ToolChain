@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "SwiftPM ships with the Swift toolchain and is the standard Swift package and build tool."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "6.4.3", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You develop Swift libraries or applications and declare dependencies and targets in a Package.swift manifest."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The swiftlang/swift-package-manager repository LICENSE states SwiftPM is distributed under the Apache License 2.0.", "source_url": "https://github.com/swiftlang/swift-package-manager/blob/main/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "swift.org describes Swift Package Manager as the tool integrated with Swift for managing packages and builds.", "source_url": "https://www.swift.org/package-manager/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 6.4.3 confirmed via Official Swift Package Manager GitHub releases: 'Swift 6.4.3 Release' marked Latest (tag swift-6.4.3-RELEASE). (accessed 2026-12-12).", "source_url": "https://github.com/swiftlang/swift-package-manager/releases", "source_tier": "tier1_official_primary", "version_scope": "6.4.3", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact SwiftPM version shipped with your Swift toolchain was not recorded; check swift.org for your Swift release."
   - "Which external Swift package dependencies your project requires was not recorded."

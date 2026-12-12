@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Eclipse Temurin is the Adoptium-supported OpenJDK distribution tracked by Java LTS releases."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "25.0.5.1+2", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You deploy Java applications and need a free, certified OpenJDK build from a vendor-neutral foundation."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Adoptium FAQ states Eclipse Temurin binaries are provided at no cost under GPLv2 with Classpath Exception with mixed component licences.", "source_url": "https://adoptium.net/docs/faq/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Adoptium supported-platforms documentation lists Temurin JDK builds across operating systems and architectures.", "source_url": "https://adoptium.net/supported-platforms/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 25.0.5.1+2 confirmed via Official Eclipse Temurin 25 binaries GitHub release jdk-25.0.5.1+2 (release_type ga, 2026-11-18), the newest GA asset for the JDK 25 LTS line per the Adoptium API (most_recent_lts 25; adoptium.net homepage…", "source_url": "https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2", "source_tier": "tier1_official_primary", "version_scope": "25.0.5.1+2", "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: Temurin mixes OpenJDK GPLv2-with-Classpath-Exception code with Apache-2.0 build infrastructure."
   - "The exact latest Temurin LTS Java version and minor were not recorded; check adoptium.net before pinning."

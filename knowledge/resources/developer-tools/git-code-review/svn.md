@@ -32,11 +32,11 @@ software_status:
   note: "Mature centralised VCS; new projects default to Git, but SVN remains common in legacy and some enterprise/game/binary repos."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.15.0"
   tracked_majors: []
 fit:
   use_when:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The Apache Subversion project site presents Subversion as Apache-2.0 licensed open-source software from the Apache Software Foundation.", source_url: "https://subversion.apache.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official SVN Book documentation covers branching, sparse checkouts, repository administration, and migration workflows.", source_url: "https://svnbook.red-bean.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.15.0 confirmed via Official Apache Subversion download page: 'The latest and recommended release of Apache Subversion is: 1.15.0' (Recommended Release Apache Subversion 1.15.0). (accessed 2026-12-12).", "source_url": "https://subversion.apache.org/download.cgi", "source_tier": "tier1_official_primary", "version_scope": "1.15.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages move independently."
   - "Hosting and enterprise SVN server terms vary by vendor and were not verified for this record."

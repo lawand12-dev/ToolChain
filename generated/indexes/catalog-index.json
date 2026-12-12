@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:24:53.000Z",
+  "generated_at": "2026-12-12T14:26:09.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3094,
   "items": [
@@ -52319,11 +52319,11 @@
         "extensible"
       ],
       "summary": "Centralised version control system from the Apache Software Foundation with a single-server repository model, directory versioning, and mature tooling for legacy repositories.",
-      "latest_stable": null,
+      "latest_stable": "1.15.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:swagger",
@@ -52516,7 +52516,7 @@
         "cross-platform"
       ],
       "summary": "Build system and package manager integrated with the Swift toolchain for declaring dependencies, building targets, and distributing Swift libraries.",
-      "latest_stable": null,
+      "latest_stable": "6.4.3",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -52712,7 +52712,7 @@
         "typed"
       ],
       "summary": "C++ class library and simulation framework from Accellera for system-level electronic design modelling at transaction and cycle accuracy.",
-      "latest_stable": null,
+      "latest_stable": "3.0.3",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -52788,7 +52788,7 @@
         "cross-platform"
       ],
       "summary": "Native, fast database GUI for relational databases with a clean schema browser, inline data editing, and SQL editor, sold as a proprietary per-user licence.",
-      "latest_stable": null,
+      "latest_stable": "27.5.0",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -53137,11 +53137,11 @@
         "extensible"
       ],
       "summary": "node-tap (tap) is a Node.js test runner and assertion library built around the TAP format, with parallel execution, coverage, fixtures, snapshots, and mocking.",
-      "latest_stable": null,
+      "latest_stable": "21.8.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tapable",
@@ -53258,7 +53258,7 @@
         "cli-first"
       ],
       "summary": "Tiny fast C compiler that compiles and executes C code almost instantly, used for scripting, teaching, and quick builds.",
-      "latest_stable": null,
+      "latest_stable": "0.9.27",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
@@ -53299,11 +53299,11 @@
         "systems-programming"
       ],
       "summary": "Command-line packet capture and analysis tool that sniffs traffic on an interface, filters it with BPF expressions, and dumps packets for inspection.",
-      "latest_stable": null,
+      "latest_stable": "4.99.7",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:teamcity",
@@ -53472,7 +53472,7 @@
         "cross-platform"
       ],
       "summary": "Open JDK distribution from Eclipse Adoptium providing free Java runtimes and JDKs for cloud and enterprise deployment.",
-      "latest_stable": null,
+      "latest_stable": "25.0.5.1+2",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -53669,7 +53669,7 @@
         "cross-platform"
       ],
       "summary": "Low-level systems language extending Lua with metaprogramming that compiles to efficient machine code via LLVM for high-performance applications.",
-      "latest_stable": null,
+      "latest_stable": "1.2.2",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
@@ -54312,11 +54312,11 @@
         "graphql"
       ],
       "summary": "Lightweight REST and GraphQL API client delivered as a Visual Studio Code extension, with collections, environments, and tests inside the editor.",
-      "latest_stable": null,
+      "latest_stable": "3.2.7",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tidb",
@@ -54399,11 +54399,11 @@
         "code-review"
       ],
       "summary": "Text-mode interface for Git that browses history, blame, refs, and diffs in a curses TUI, used for quick repository inspection from the command line.",
-      "latest_stable": null,
+      "latest_stable": "2.6.1",
       "license_spdx": "GPL-2.0-only",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tigergraph",
@@ -54419,11 +54419,11 @@
         "self-hosted"
       ],
       "summary": "Distributed property-graph database and analytics platform for deep-link queries, fraud detection, and graph analytics workloads.",
-      "latest_stable": null,
+      "latest_stable": "4.2.7",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tiktoken",
@@ -54608,11 +54608,11 @@
         "open-source"
       ],
       "summary": "Cross-platform mobile framework that compiles JavaScript and TypeScript applications against native iOS and Android APIs instead of a WebView.",
-      "latest_stable": null,
+      "latest_stable": "14.0.1.GA",
       "license_spdx": "Apache-2.0",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tlaplus",
@@ -54627,7 +54627,7 @@
         "cross-platform"
       ],
       "summary": "Formal specification language for concurrent and distributed systems, checked with the TLC model checker and documented reasoning about safety and liveness.",
-      "latest_stable": null,
+      "latest_stable": "1.7.4",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
@@ -54748,11 +54748,11 @@
         "runtime"
       ],
       "summary": "Apache-2.0 Jakarta servlet container and web server daemon that runs WAR-deployed Java web applications, JSP, and WebSocket endpoints on the JVM.",
-      "latest_stable": null,
+      "latest_stable": "11.0.30",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:toml",
@@ -55036,7 +55036,7 @@
         "performance"
       ],
       "summary": "Rust framework for instrumenting programs to collect structured, event-based diagnostic information through spans and events, without requiring the Tokio runtime.",
-      "latest_stable": null,
+      "latest_stable": "0.1.44",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -55334,7 +55334,7 @@
         "compiler"
       ],
       "summary": "High-performance Ruby implementation on the GraalVM Truffle framework that compiles Ruby to native code for fast server-side execution.",
-      "latest_stable": null,
+      "latest_stable": "40.1.1",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -55638,11 +55638,11 @@
         "acid"
       ],
       "summary": "SQLite-compatible database built on libSQL, usable embedded locally or as a replicated distributed database with HTTP access.",
-      "latest_stable": null,
+      "latest_stable": "0.24.32",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tus-js-client",
@@ -56150,11 +56150,11 @@
         "extensible"
       ],
       "summary": "Enterprise PHP content management system framework providing structured content, backend editing, extensions, and multi-site publishing for large websites.",
-      "latest_stable": null,
+      "latest_stable": "14.3.13",
       "license_spdx": "GPL-2.0-or-later",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:tzlocal",
@@ -56284,7 +56284,7 @@
         "components"
       ],
       "summary": ".NET content management system providing a backoffice, content types, media management, member handling, and Razor-templated websites plus delivery APIs.",
-      "latest_stable": null,
+      "latest_stable": "19.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -56830,7 +56830,7 @@
         "cross-platform"
       ],
       "summary": "Compiled, statically typed programming language emphasising simplicity, safety, and fast compilation for general application development.",
-      "latest_stable": null,
+      "latest_stable": "weekly.2026.50",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -57223,11 +57223,11 @@
         "self-hosted"
       ],
       "summary": "C++ vectorized execution engine for analytical workloads providing reusable query operators, memory management, and expression evaluation.",
-      "latest_stable": null,
+      "latest_stable": "2026.12.04.00",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:veo",
@@ -57362,7 +57362,7 @@
         "performance"
       ],
       "summary": "Fast Verilog and SystemVerilog simulator compiling designs into optimised C++ models for cycle-based hardware verification and software co-simulation.",
-      "latest_stable": null,
+      "latest_stable": "5.054",
       "license_spdx": "LGPL-3.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -57560,7 +57560,7 @@
         "cross-platform"
       ],
       "summary": "Modal terminal text editor descended from Vi, with a mature Vimscript and plugin ecosystem, available on virtually every Unix-like system and Windows.",
-      "latest_stable": null,
+      "latest_stable": "9.2.1514",
       "license_spdx": "Vim",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -57670,11 +57670,11 @@
         "ci-cd"
       ],
       "summary": "Microsoft integrated development environment for Windows with code editing, debugging, profiling, testing, and Azure tooling for .NET and C++ development.",
-      "latest_stable": null,
+      "latest_stable": "18.13.0",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:visx-responsive",
@@ -58319,11 +58319,11 @@
         "performance"
       ],
       "summary": "Composable Rust HTTP framework built on Hyper and Tokio filters for routing, extracting, replying, and combining web-service concerns with type-level composition.",
-      "latest_stable": null,
+      "latest_stable": "0.4.4",
       "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:wasm-bindgen",
@@ -58362,7 +58362,7 @@
         "cross-platform"
       ],
       "summary": "Lightweight WebAssembly runtime for cloud and edge workloads, executing Wasm modules with WASI support and fast startup in containers and isolates.",
-      "latest_stable": null,
+      "latest_stable": "0.18.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -58384,7 +58384,7 @@
         "edge-compatible"
       ],
       "summary": "Universal WebAssembly runtime executing Wasm modules across cloud, edge, and embedded targets with WASI support and multiple compilation engines.",
-      "latest_stable": null,
+      "latest_stable": "7.6.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -58867,11 +58867,11 @@
         "components"
       ],
       "summary": "Microsoft Edge WebView2 control for embedding HTML, CSS, and JavaScript in native Windows applications using the Chromium-based Edge runtime.",
-      "latest_stable": null,
+      "latest_stable": "158.0.4370.33",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:weights-and-biases",
@@ -58948,11 +58948,11 @@
         "gpl"
       ],
       "summary": "GNU Wget non-interactive network retriever for downloading web content, mirroring sites, and resuming interrupted transfers with recursive retrieval support.",
-      "latest_stable": null,
+      "latest_stable": "1.25.0",
       "license_spdx": "GPL-3.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:whatweb",
@@ -59225,11 +59225,11 @@
         "local-first"
       ],
       "summary": "Free SFTP, SCP, and FTP client for Windows with a graphical file-manager interface, integrated text editor, directory synchronization, and scripting and task automation for secure file transfers.",
-      "latest_stable": null,
+      "latest_stable": "6.7.2",
       "license_spdx": "GPL-3.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:winston",
@@ -59288,7 +59288,7 @@
         "javascript"
       ],
       "summary": "Google's task runner for npm scripts adding dependency graphs and incremental caching on top of package.json scripts in JavaScript monorepos.",
-      "latest_stable": null,
+      "latest_stable": "0.15.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -59649,7 +59649,7 @@
         "systems-programming"
       ],
       "summary": "Package management system for Void Linux handling binary and source packages built from xbps-src templates.",
-      "latest_stable": null,
+      "latest_stable": "0.60.7",
       "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -60053,11 +60053,11 @@
         "api-first"
       ],
       "summary": "Type-safe Haskell web framework for RESTful applications with compile-time routing, Shakespeare templates, persistence integration, and built-in security defaults.",
-      "latest_stable": null,
+      "latest_stable": "1.6.2.3",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:yfinance",
@@ -60704,7 +60704,7 @@
         "gpl"
       ],
       "summary": "RPM package manager for openSUSE and SUSE Linux resolving dependencies across repositories, patterns, and products.",
-      "latest_stable": null,
+      "latest_stable": "1.14.103",
       "license_spdx": "GPL-2.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",

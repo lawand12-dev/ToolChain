@@ -62,7 +62,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | [Tedious (SQL Server)](./relational-databases/tedious.md) | `tech:tedious` | `library` | `20.4.4` | `MIT` | active (partially_verified) | A TDS driver, for connecting to MS SQLServer databases. |
 | [Teradata](./relational-databases/teradata.md) | `tech:teradata` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Teradata enterprise analytical database providing massively parallel SQL, columnar storage, and ACID transactions for warehouse workloads. |
 | [TiDB](./relational-databases/tidb.md) | `tech:tidb` | `database_engine` | `8.5.8` | `Apache-2.0` | active (verified) | PingCAP's distributed MySQL-compatible SQL database with TiKV transactional storage, PD scheduling, horizontal scaling, and optional TiFlash HTAP. |
-| [Turso (libSQL)](./relational-databases/turso.md) | `tech:turso` | `database_engine` | `unknown` | `MIT` | active (verified) | SQLite-compatible database built on libSQL, usable embedded locally or as a replicated distributed database with HTTP access. |
+| [Turso (libSQL)](./relational-databases/turso.md) | `tech:turso` | `database_engine` | `0.24.32` | `MIT` | active (verified) | SQLite-compatible database built on libSQL, usable embedded locally or as a replicated distributed database with HTTP access. |
 | [Vitess](./relational-databases/vitess.md) | `tech:vitess` | `database_engine` | `24.0.6` | `Apache-2.0` | active (partially_verified) | Horizontal sharding middleware for MySQL that transparently partitions relational data across shards while preserving SQL access at scale. |
 | [YugabyteDB](./relational-databases/yugabytedb.md) | `tech:yugabytedb` | `database_engine` | `2026.1.3.2` | `Apache-2.0` | active (verified) | Distributed SQL database with PostgreSQL-compatible YSQL and strongly consistent transactions, designed to scale elastically across zones and regions. |
 
@@ -131,7 +131,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | [Stardog](./graph-databases/stardog.md) | `tech:stardog` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Enterprise knowledge graph platform storing RDF data with SPARQL querying, virtual graphs over relational sources, and governed access. |
 | [SurrealDB](./graph-databases/surrealdb.md) | `tech:surrealdb` | `database_engine` | `4.0.2` | `Apache-2.0` | active (partially_verified) | Multi-model database combining documents, graph relations, and real-time queries in one engine queryable with SurrealQL. |
 | [TerminusDB](./graph-databases/terminusdb.md) | `tech:terminusdb` | `database_engine` | `12.0.9` | `Apache-2.0` | active (partially_verified) | Versioned document-graph database storing RDF-backed data with Git-like branching, schema constraints, and GraphQL and WOQL querying. |
-| [TigerGraph](./graph-databases/tigergraph.md) | `tech:tigergraph` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Distributed property-graph database and analytics platform for deep-link queries, fraud detection, and graph analytics workloads. |
+| [TigerGraph](./graph-databases/tigergraph.md) | `tech:tigergraph` | `database_engine` | `4.2.7` | `unknown` | active (partially_verified) | Distributed property-graph database and analytics platform for deep-link queries, fraud detection, and graph analytics workloads. |
 | [TypeDB](./graph-databases/typedb.md) | `tech:typedb` | `database_engine` | `3.16.0-rc1` | `Apache-2.0` | active (partially_verified) | Typed knowledge-graph database storing entities, relations, and hyperrelations defined in TypeQL schemas with logical inference and ACID transactions. |
 
 ## Vector Databases (`vector-databases/`)
@@ -358,7 +358,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | [smol-toml](./lakehouse-formats/smol-toml.md) | `tech:smol-toml` | `library` | `1.9.1` | `BSD-3-Clause` | active (partially_verified) | A small, fast, and correct TOML parser/serializer. |
 | [tables](./lakehouse-formats/tables.md) | `tech:tables` | `library` | `3.11.1` | `BSD License` | active (partially_verified) | Hierarchical datasets for Python. |
 | [Trino](./lakehouse-formats/trino.md) | `tech:trino` | `database_engine` | `484` | `Apache-2.0` | active (partially_verified) | Distributed federated SQL query engine querying data across heterogeneous sources and lakehouse tables without moving data into the engine. |
-| [Velox](./lakehouse-formats/velox.md) | `tech:velox` | `library` | `unknown` | `Apache-2.0` | active (partially_verified) | C++ vectorized execution engine for analytical workloads providing reusable query operators, memory management, and expression evaluation. |
+| [Velox](./lakehouse-formats/velox.md) | `tech:velox` | `library` | `2026.12.04.00` | `Apache-2.0` | active (partially_verified) | C++ vectorized execution engine for analytical workloads providing reusable query operators, memory management, and expression evaluation. |
 | [yaml](./lakehouse-formats/yaml.md) | `tech:yaml` | `library` | `2.9.1` | `ISC` | active (partially_verified) | JavaScript parser and stringifier for YAML. |
 | [zarr](./lakehouse-formats/zarr.md) | `tech:zarr` | `library` | `3.4.2` | `MIT` | active (partially_verified) | An implementation of chunked, compressed, N-dimensional arrays for Python. |
 

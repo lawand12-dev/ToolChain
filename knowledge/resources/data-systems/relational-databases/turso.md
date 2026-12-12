@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.24.32"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "libSQL LICENSE.md on GitHub contains the short permissive MIT license text for the libSQL codebase.", source_url: "https://github.com/tursodatabase/libsql/blob/main/LICENSE.md", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Turso documentation describes libSQL embedded databases, replication, and Turso Cloud features.", source_url: "https://docs.turso.tech", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.24.32 confirmed via Official libSQL GitHub releases: 'libsql-server-v0.24.32' marked Latest, the newest entry in the repo's release train. (accessed 2026-12-12).", "source_url": "https://github.com/tursodatabase/libsql/releases", "source_tier": "tier1_official_primary", "version_scope": "0.24.32", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Turso Cloud pricing and replication guarantees were not verified in this record."

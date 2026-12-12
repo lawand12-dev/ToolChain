@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "19.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "Umbraco CMS source is published in the umbraco/Umbraco-CMS repository; no SPDX licence is claimed in this record because licence terms were not verified here.", source_url: "https://github.com/umbraco/Umbraco-CMS", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Umbraco documentation covers the backoffice, content types and templates, media, members, routing, and the Delivery API on .NET.", source_url: "https://docs.umbraco.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms umbraco/Umbraco-CMS license MIT (accessed 2026-12-12).","source_url":"https://github.com/umbraco/Umbraco-CMS/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 19.0.0 confirmed via Official Umbraco CMS GitHub releases: '19.0.0' marked Latest (tag release-19.0.0; 19.0.0-rc* entries below it are release candidates). (accessed 2026-12-12).", "source_url": "https://github.com/umbraco/Umbraco-CMS/releases", "source_tier": "tier1_official_primary", "version_scope": "19.0.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Umbraco releases."
   - "Current Umbraco licence and cloud plan terms were not verified in this revision."

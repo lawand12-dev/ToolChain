@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Configures via package.json `wireit` keys wrapping existing npm scripts; no lockfile replacement."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.15.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "Your npm-workspace monorepo needs incremental caching and parallel task graphs without leaving package.json."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "npm", "openssf_sco
 evidence:
   - {"id": "ev-001", "claim": "The google/wireit repository LICENSE states Wireit is distributed under the Apache License 2.0.", "source_url": "https://github.com/google/wireit/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Wireit README describes upgrading npm scripts with dependency graphs, parallelism, and incremental fingerprint-based caching.", "source_url": "https://github.com/google/wireit#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.15.0 confirmed via Official Wireit GitHub tags page: newest product tag is v0.15.0, above v0.14.13 (the repo publishes tags, no GitHub Release objects). (accessed 2026-12-12).", "source_url": "https://github.com/google/wireit/tags", "source_tier": "tier1_official_primary", "version_scope": "0.15.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Wireit minor was not recorded; check google/wireit releases before pinning the devDependency."
 spec:

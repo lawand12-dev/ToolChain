@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Provides wasmedge CLI and embeddable VM; supports WASI and common extensions for serverless/edge use."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.18.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You run Wasm modules/components at the edge, in containers, or as serverless functions needing WASI and fast cold starts."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The WasmEdge/WasmEdge repository LICENSE states WasmEdge is distributed under the Apache License 2.0.", "source_url": "https://github.com/WasmEdge/WasmEdge/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official WasmEdge documentation describes WasmEdge as a lightweight, fast WebAssembly runtime for cloud/edge with WASI support.", "source_url": "https://wasmedge.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.18.1 confirmed via Official WasmEdge GitHub releases: 'WasmEdge 0.18.1' marked Latest. Newer entries above it (0.18.2-rc.2, 0.18.2-rc.1, 0.19.0-alpha.1) are prereleases. (accessed 2026-12-12).", "source_url": "https://github.com/WasmEdge/WasmEdge/releases", "source_tier": "tier1_official_primary", "version_scope": "0.18.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable WasmEdge minor release was not recorded; check wasmedge.org/docs or GitHub releases before pinning."
 spec:

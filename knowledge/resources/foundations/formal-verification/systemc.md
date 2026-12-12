@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "SystemC is maintained by Accellera as an open standard library for ESL design and verification."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "3.0.3", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You model electronic systems in C++ at transaction level and need a standard simulation kernel before RTL exists."
@@ -46,6 +46,7 @@ evidence:
   - {"id": "ev-001", "claim": "The accellera-official/systemc repository is the home of the SystemC library maintained under the Accellera open standard.", "source_url": "https://github.com/accellera-official/systemc", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Accellera presents SystemC as the standard system-level modelling language and library for electronic design.", "source_url": "https://www.accellera.org/downloads/standards/systemc", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "GitHub repository license metadata lists Apache-2.0 for this project (accessed 2026-12-12).", "source_url": "https://github.com/accellera-official/systemc", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 3.0.3 confirmed via Official Accellera SystemC downloads page, Current Releases: 'SystemC 3.0.3 (Includes TLM)' dated 2026-11-17, above Previous Releases 3.0.2/3.0.1/3.0.0. (accessed 2026-12-12).", "source_url": "https://www.accellera.org/downloads/standards/systemc", "source_tier": "tier1_official_primary", "version_scope": "3.0.3", "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned SystemC release in the repository."
   - "The exact latest stable SystemC release and your platform build recipe were not recorded."

@@ -33,11 +33,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "4.2.7"
   lts: null
   tracked_majors: []
 fit:
@@ -63,6 +63,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "TigerGraph describes its platform as a scalable graph database and analytics platform for connected data.", source_url: "https://www.tigergraph.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official TigerGraph documentation covers GSQL, graph schema, Cypher queries, and distributed deployment.", source_url: "https://docs.tigergraph.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 4.2.7 confirmed via Official TigerGraph DB 4.2 release notes: newest release section is for 4.2.7 ('Fixed and Improved in 4.2.7'); the 4.3 release-notes page lists only 4.3.0-rc1/rc2 Preview releases, so 4.2.7 is the latest stable.…", "source_url": "https://www.tigergraph.com/docs/tigergraph-server/4.2/release-notes/", "source_tier": "tier1_official_primary", "version_scope": "4.2.7", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TigerGraph subscription pricing and feature tiers were not verified in this record."

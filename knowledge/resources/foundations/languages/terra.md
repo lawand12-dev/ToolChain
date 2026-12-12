@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Terra is maintained as a research-oriented language whose releases follow upstream development pace."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.2.2", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build performance-critical libraries or DSLs inside embedded Lua and need C-like control with metaprogramming."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The terra-language/terra repository LICENSE states Terra is distributed under the MIT license.", "source_url": "https://github.com/terra-language/terra/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Terra documentation describes Terra as a low-level systems language extending Lua with metaprogramming and LLVM compilation.", "source_url": "https://terra-language.github.io/terra/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.2.2 confirmed via Official Terra GitHub releases: 'Release 1.2.2' marked Latest (tag release-1.2.2), above 1.2.1/1.2.0. (accessed 2026-12-12).", "source_url": "https://github.com/terralang/terra/releases", "source_tier": "tier1_official_primary", "version_scope": "1.2.2", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Terra release minor was not recorded; check the Terra repository before pinning a release."
   - "Whether your workload needs production support beyond the community-maintained implementation was not recorded."

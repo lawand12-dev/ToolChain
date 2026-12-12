@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "TruffleRuby is an actively developed Ruby implementation produced by the GraalVM project at Oracle."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "40.1.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You run long-lived Ruby server workloads where GraalVM ahead-of-time compilation and fast peak performance outweigh startup cost."
@@ -46,6 +46,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The oracle/truffleruby repository is the home of the TruffleRuby project, a high-performance implementation of Ruby at the GraalVM project.", "source_url": "https://github.com/oracle/truffleruby", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "GraalVM language documentation presents Ruby support via TruffleRuby for running and compiling Ruby applications on GraalVM.", "source_url": "https://www.graalvm.org/languages/ruby/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 40.1.1 confirmed via Official TruffleRuby GitHub releases: 'TruffleRuby 40.1.1' marked Latest (tag graal-40.1.1). (accessed 2026-12-12).", "source_url": "https://github.com/oracle/truffleruby/releases", "source_tier": "tier1_official_primary", "version_scope": "40.1.1", "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned TruffleRuby release in the repository."
   - "Which C extensions and gems your application needs were not recorded; verify compatibility against the pinned release."

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Offers Cranelift/JIT, LLVM, and singlepass engines plus Wasmer Edge/serverless hosting."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "7.6.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You embed or run WebAssembly workloads at the edge or in plugins and want multiple engines, WASI, and a batteries-included CLI/server."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The wasmerio/wasmer repository LICENSE states Wasmer is distributed under the MIT License.", "source_url": "https://github.com/wasmerio/wasmer/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Wasmer documentation describes Wasmer as a universal WebAssembly runtime for cloud, edge, and embedded execution with WASI support.", "source_url": "https://docs.wasmer.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 7.6.0 confirmed via Official Wasmer GitHub releases: 'Release v7.6.0' marked Latest (tag v7.6.0). (accessed 2026-12-12).", "source_url": "https://github.com/wasmerio/wasmer/releases", "source_tier": "tier1_official_primary", "version_scope": "7.6.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Wasmer release minor was not recorded; check wasmer.io/docs or GitHub releases before pinning a runtime version."
 spec:

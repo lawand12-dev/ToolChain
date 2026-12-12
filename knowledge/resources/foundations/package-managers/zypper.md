@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Default package manager on openSUSE and SUSE Linux Enterprise, backed by libzypp."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: major_minor, latest_stable: "1.14.103", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You provision openSUSE/SLE hosts and images, installing RPMs, patterns, and products from signed repositories."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The openSUSE/zypper repository states Zypper is distributed under the GNU General Public License version 2.", "source_url": "https://github.com/openSUSE/zypper", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The openSUSE wiki Zypper portal describes Zypper as the openSUSE command-line package manager backed by libzypp.", "source_url": "https://en.opensuse.org/Portal:Zypper", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.14.103 confirmed via Official Zypper GitHub tags page: newest tag is 1.14.103, above 1.14.102 and earlier tags; also the highest tag by version sort in the repository. (accessed 2026-12-12).", "source_url": "https://github.com/openSUSE/zypper/tags", "source_tier": "tier1_official_primary", "version_scope": "1.14.103", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Zypper minor was not recorded; check the openSUSE/zypper releases before scripting output."
   - "Repository signing policy for your SUSE deployment was not recorded."

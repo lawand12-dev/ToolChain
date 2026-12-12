@@ -37,11 +37,11 @@ software_status:
   note: "Classic GNU Wget 1.x retriever; the separate Wget2 rewrite is tracked in unknowns, not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: "1.25.0"
   lts: null
   tracked_majors: []
 fit:
@@ -63,6 +63,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "GNU Wget is free software published by the GNU Project under GPL-3.0-or-later terms.", source_url: "https://www.gnu.org/software/wget/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GNU Wget manual documents non-interactive retrieval, resuming, recursive download, and mirroring options.", source_url: "https://www.gnu.org/software/wget/manual/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.25.0 confirmed via Official GNU FTP directory for classic Wget: newest wget- tarball is wget-1.25.0.tar.gz (2024-11-10), matching wget-latest.tar.gz; the next wget- version below it is 1.24.5. (accessed 2026-12-12).", "source_url": "https://ftp.gnu.org/gnu/wget/", "source_tier": "tier1_official_primary", "version_scope": "1.25.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Wget release was not pinned for this record on 2026-12-11; check gnu.org/software/wget before citing one."
   - "Whether to adopt the Wget2 rewrite, and distro packaging of wget2 versus classic wget, was not pinned for this record."

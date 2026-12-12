@@ -29,11 +29,11 @@ software_status:
   note: "Yesod is a mature Haskell framework; the official book covers the Yesod 1.6 line. Check current releases before starting new work."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.6.2.3"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Yesod is the Haskell web framework in yesodweb/yesod, distributed under BSD-3-Clause terms for its Hackage packages.", source_url: "https://github.com/yesodweb/yesod", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Yesod site presents Yesod as a type-safe, RESTful, high-performance Haskell web framework.", source_url: "https://www.yesodweb.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.6.2.3 confirmed via Official Hackage page for the yesod umbrella package: 'Downloads yesod-1.6.2.3.tar.gz' and 1.6.2.3 is the last entry in its Versions list. (accessed 2026-12-12).", "source_url": "https://hackage.haskell.org/package/yesod", "source_tier": "tier1_official_primary", "version_scope": "1.6.2.3", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Yesod patch version was not verified in this revision; check official Yesod and Hackage releases."
   - "Exact scaffold template names in current Stack templates were not pinned; follow the current Yesod quickstart template names."
