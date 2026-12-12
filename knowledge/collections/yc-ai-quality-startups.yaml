@@ -4,7 +4,7 @@ title: "YC AI Quality & Document Startups"
 collection_type: "use_case"
 summary: "YC graduates for agent evaluation, AI observability, QA automation, and document intelligence APIs, verified on the official YC directory."
 problem_statement: "Shipping reliable agents needs evals and document pipelines; this collection groups YC-built quality tooling against incumbent platforms."
-architecture_notes: "Evals and observability members sit with ai-ml/ai-evaluation-observability; document APIs with rag-retrieval. Tag y-combinator retrieves the full YC cohort across collections."
+architecture_notes: "Evals and observability members sit with ai-ml/ai-evaluation-observability; document APIs with rag-retrieval. Tag y-combinator retrieves the full YC cohort."
 setup_order:
   - "Filter the catalog by tag y-combinator, then narrow by subcategory for the job."
   - "Compare candidates side by side; check pricing model and license status before adopting."
