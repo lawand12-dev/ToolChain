@@ -16,6 +16,15 @@ tags:
   - slug: free-tier
     group: distribution
     description: Hosted product includes a documented non-paid usage tier.
+  - slug: y-combinator
+    group: distribution
+    description: Company is a Y Combinator graduate (verified on the official YC directory page).
+  - slug: incident-management
+    group: capability
+    description: Incident coordination, on-call scheduling, status pages, or uptime monitoring.
+  - slug: business-intelligence
+    group: capability
+    description: BI dashboards, governed metrics, or semantic-layer analytics over warehouse data.
 
   # Ecosystems & languages
   - slug: typescript

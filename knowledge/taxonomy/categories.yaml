@@ -1,5 +1,5 @@
 schema_version: "1.0.0"
-taxonomy_version: "2.3.0"
+taxonomy_version: "2.4.0"
 categories:
   - slug: foundations
     label: Foundations
@@ -149,6 +149,10 @@ categories:
         label: Data Integration & ELT
         description: Connector platforms and ELT tooling moving data between sources and warehouses.
         examples: [airbyte, meltano, fivetran, singer]
+      - slug: business-intelligence
+        label: Business Intelligence & Semantic Layer
+        description: Dashboards, governed metrics, semantic layers, and embedded analytics over warehouse data.
+        examples: [metabase, lightdash, apache-superset, cube]
 
   - slug: ai-ml
     label: AI & Machine Learning
@@ -271,13 +275,21 @@ categories:
         description: Reverse proxies, API gateways, service meshes, and overlay networks.
         examples: [nginx, caddy, envoy, tailscale]
       - slug: secrets-config
-        label: Secrets & Feature Flags
-        description: Secret vaults, environment managers, and runtime feature flag engines.
-        examples: [vault, infisical, openfeature]
+        label: Secrets & Configuration
+        description: Secret vaults, environment managers, and runtime configuration stores.
+        examples: [vault, infisical, sops]
+      - slug: feature-flags
+        label: Feature Flags & Remote Config
+        description: Feature flag platforms, gradual rollouts, remote configuration, and experimentation engines, including their client SDKs.
+        examples: [launchdarkly, flagsmith, flipt, openfeature]
       - slug: bare-metal-provisioning
         label: Bare-Metal Provisioning
         description: PXE/IPXE boot, bare-metal lifecycle, and machine provisioning systems.
         examples: [maas, foreman, ipxe, openbmc]
+      - slug: incident-management
+        label: Incident Management & Uptime
+        description: Incident response coordination, on-call scheduling, status pages, and uptime/synthetic monitoring.
+        examples: [pagerduty, incident-io, uptimerobot, statuspage]
 
   - slug: quality-security
     label: Quality & Security
@@ -336,6 +348,10 @@ categories:
         label: IDEs & Code Editors
         description: Code editors, IDEs, and editor platforms.
         examples: [vscode, neovim, zed, cursor]
+      - slug: ai-coding-agents
+        label: AI Coding Agents
+        description: Autonomous and assistive AI agents that read, edit, test, and ship code in a repository, including agentic IDEs and cloud coding agents.
+        examples: [claude-code, codex, devin, jules, aider]
       - slug: terminal-shells
         label: Terminals & CLI Utilities
         description: Terminal emulators, multiplexers, shells, and search utilities.
