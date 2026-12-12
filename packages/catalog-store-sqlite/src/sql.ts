@@ -115,11 +115,15 @@ CREATE TABLE IF NOT EXISTS brand_assets (
 );
 
 CREATE INDEX IF NOT EXISTS idx_categories ON categories(category);
+CREATE INDEX IF NOT EXISTS idx_categories_resource_category ON categories(resource_id, category);
+CREATE INDEX IF NOT EXISTS idx_sections_resource_name ON sections(resource_id, name);
 CREATE INDEX IF NOT EXISTS idx_evidence_resource ON evidence(resource_id);
 CREATE INDEX IF NOT EXISTS idx_compat_target ON compatibility(target_id);
 CREATE INDEX IF NOT EXISTS idx_compat_source ON compatibility(resource_id);
 CREATE INDEX IF NOT EXISTS idx_compat_relation ON compatibility(relation);
 CREATE INDEX IF NOT EXISTS idx_redirects_from_id ON redirects(from_id);
+CREATE INDEX IF NOT EXISTS idx_redirects_from_path ON redirects(from_path);
+CREATE INDEX IF NOT EXISTS idx_playbooks_domain ON playbooks(domain);
 
 CREATE VIRTUAL TABLE IF NOT EXISTS resources_fts USING fts5(name, summary, body, categories);
 `.trim();
