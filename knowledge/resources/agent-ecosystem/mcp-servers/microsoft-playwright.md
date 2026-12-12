@@ -41,13 +41,13 @@ software_status:
   note: "Requires Node.js 20+ as of v0.0.86; supports Linux ARM64 Chrome installer."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "semver"
   latest_stable: "0.0.86"
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2025-03-21"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: "A coding agent needs deterministic browser interaction, accessibility-tree snapshots, form verification, and screenshot capture."
@@ -113,6 +113,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.0.x"
     observed_at: "2026-12-11"
+  - id: ev-005
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40playwright%2Fmcp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40playwright%2Fmcp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Pre-1.0 CLI flags and extension capabilities may change between 0.0.x releases."
 spec:

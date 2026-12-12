@@ -38,6 +38,7 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "4.8.4"
+  tracked_majors: [{"major": "4", "status": "current", "released_at": "2021-03-10"}]
 fit:
   use_when:
     - {statement: "You need realtime bidirectional events in the browser (chat, live updates, collaboration) from a Node.js server.", evidence_ids: ["ev-002"]}
@@ -72,6 +73,12 @@ evidence:
     source_url: https://registry.npmjs.org/socket.io
     source_tier: tier2_registry_advisory
     version_scope: "4.8.4"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/socket.io
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns: ["Exact latest Socket.IO patch was not verified in this revision; check the official Socket.IO releases."]
 spec:

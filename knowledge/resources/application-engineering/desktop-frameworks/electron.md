@@ -55,13 +55,13 @@ software_status:
   note: Ships rapid Chromium-aligned major releases every 8 weeks with 3 active supported branches.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 45.5.0
+  tracked_majors: [{"major": "43", "status": "supported", "released_at": "2026-06-30"}, {"major": "44", "status": "supported", "released_at": "2026-08-25"}, {"major": "45", "status": "current", "released_at": "2026-10-21"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: You need guaranteed identical Chromium rendering, full Node.js native module access, and mature enterprise desktop packaging.
@@ -137,6 +137,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 45.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Tracked majors (43, 44, 45) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://www.electronjs.org/docs/latest/tutorial/electron-timelines
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (43, 44, 45) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://www.electronjs.org/docs/latest/tutorial/electron-timelines
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Code-signing and notarization costs depend on Apple Developer and Windows EV certificate providers.
 spec:

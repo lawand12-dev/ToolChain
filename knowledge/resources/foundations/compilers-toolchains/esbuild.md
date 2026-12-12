@@ -61,13 +61,13 @@ software_status:
   note: Pre-1.0 semver series with stable production CLI and JS/Go APIs.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 0.28.2
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2017-11-26"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: You need sub-second bundling for Node.js CLIs, MCP servers, serverless handlers, or npm library builds.
@@ -145,6 +145,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.28.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/esbuild
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/esbuild
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Long-term 1.0 stabilization timeline is not announced by the maintainer.
 spec:

@@ -47,8 +47,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.20.3"
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2020-11-12"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {"statement": "You are training/fine-tuning large models multi-GPU and need ZeRO-class memory scaling inside a PyTorch/HF stack.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +68,8 @@ evidence:
   - {"id": "ev-001", "claim": "DeepSpeed is Microsoft's MIT-licensed deep-learning optimisation library for distributed training and inference.", "source_url": "https://github.com/deepspeedai/DeepSpeed/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official DeepSpeed documentation covers ZeRO, pipeline parallelism, and installation for distributed training.", "source_url": "https://www.deepspeed.ai/getting-started/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms deepspeed latest stable version 0.20.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deepspeed/json","source_tier":"tier2_registry_advisory","version_scope":"0.20.3","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/deepspeed/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/deepspeed/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; pin the DeepSpeed build matched to your PyTorch/CUDA versions.", "Optimal ZeRO stage and offload settings are workload/hardware specific and must be benchmarked."]
 spec:
   package_ecosystem: "PyPI"

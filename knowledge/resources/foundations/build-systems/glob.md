@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.0.3", lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "15.0.3", lts: null, tracked_majors: [{"major": "15", "status": "current", "released_at": "2026-11-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: File-system globbing matching files against pattern sets, with caching and absolute-path options."
@@ -46,6 +46,8 @@ evidence:
   - {"id": "ev-002", "claim": "Demand evidence: 580,095,450 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/glob", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:fast-glob documented: fast-glob documents compatibility with node-glob option-by-option, positioning it as an alternative file-system globbing library for Node.js.", "source_url": "https://github.com/mrmlnc/fast-glob", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:nodejs documented: The node-glob repository describes glob as glob functionality for node.js.", "source_url": "https://github.com/isaacs/node-glob", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (15) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/glob", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-006", "claim": "Tracked majors (15) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/glob", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

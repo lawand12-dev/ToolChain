@@ -55,13 +55,13 @@ software_status:
   note: Reference Python static type checker with v2.x releases and wide plugin ecosystem.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 120
 versions:
   scheme: semver
   latest_stable: 2.4.1
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-05-06"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: A Python codebase needs CI-enforced static type safety across FastAPI, Pydantic, SQLAlchemy, or Django with official type-checker plugins.
@@ -136,6 +136,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/mypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/mypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Long-term adoption balance between mypy, Pyright, and newer Rust-based Python type checkers (ty, Pyrefly) continues to evolve.
 spec:

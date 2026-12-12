@@ -80,13 +80,13 @@ software_status:
   note: Both managed cloud and Docker self-hosted stack supported.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 2.x
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2022-10-11"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: You want an integrated PostgreSQL database, OAuth/JWT auth, file storage, and realtime subscriptions without assembling separate services.
@@ -168,6 +168,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-11'
+  - id: ev-006
+    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40supabase%2Fsupabase-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40supabase%2Fsupabase-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact current compute add-on pricing tiers should be re-checked directly on supabase.com/pricing before budgeting.
 spec:

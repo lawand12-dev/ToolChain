@@ -47,8 +47,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.7.23"
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2022-11-22"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {"statement": "You need drift/data-quality/model-performance reports comparing reference vs current production data.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,8 @@ evidence:
   - {"id": "ev-001", "claim": "The evidentlyai/evidently repository is MIT licensed and presents Evidently for ML evaluation and monitoring.", "source_url": "https://github.com/evidentlyai/evidently", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Evidently documentation covers building reports and test suites for model/data quality and drift.", "source_url": "https://docs.evidentlyai.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms evidently latest stable version 0.7.23 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/evidently/json","source_tier":"tier2_registry_advisory","version_scope":"0.7.23","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/evidently/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/evidently/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Report/test APIs evolve across majors; pin evidently and snapshot expected report structures in tests."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

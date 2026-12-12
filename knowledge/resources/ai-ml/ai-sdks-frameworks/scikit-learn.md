@@ -47,8 +47,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.10.0"
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2021-09-24"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {"statement": "You need classification, regression, clustering, dimensionality reduction, or pipelines on tabular/numeric data in Python.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +68,8 @@ evidence:
   - {"id": "ev-001", "claim": "scikit-learn is distributed under the 3-Clause BSD licence per its GitHub repository and COPYING file.", "source_url": "https://github.com/scikit-learn/scikit-learn/blob/main/COPYING", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official scikit-learn documentation covers supervised/unsupervised learning, pipelines, and model selection utilities.", "source_url": "https://scikit-learn.org/stable/modules/index.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms scikit-learn latest stable version 1.10.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/scikit-learn/json","source_tier":"tier2_registry_advisory","version_scope":"1.10.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scikit-learn/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scikit-learn/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns: ["No exact latest-stable version is asserted here; pin the scikit-learn wheel matched to your NumPy/SciPy/Python versions.", "Serialized pipelines are pickle-based; cross-version loading is not guaranteed — retrain or version artifacts explicitly."]
 spec:
   package_ecosystem: "PyPI"

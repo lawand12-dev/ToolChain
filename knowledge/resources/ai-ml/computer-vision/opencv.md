@@ -47,8 +47,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "5.1.0.95"
+  tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-07-02"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {"statement": "You need image/video IO, resizing, colour conversion, filtering, or feature detection in production code.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +72,8 @@ evidence:
   - {"id": "ev-001", "claim": "The opencv/opencv repository is Apache-2.0 licensed and describes OpenCV as a real-time computer vision library.", "source_url": "https://github.com/opencv/opencv", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "OpenCV documentation covers imgproc, video IO, features2d, calib3d, and DNN module APIs.", "source_url": "https://docs.opencv.org/4.x/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms opencv-python latest stable version 5.1.0.95 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/opencv-python/json","source_tier":"tier2_registry_advisory","version_scope":"5.1.0.95","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/opencv-python/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/opencv-python/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Contrib modules (opencv-contrib-python) and headless wheels differ from the main wheel; pin the exact wheel variant."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

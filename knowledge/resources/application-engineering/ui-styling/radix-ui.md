@@ -46,8 +46,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.3.4"
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2022-07-20"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: "You need accessible behaviour-complete primitives (dialogs, menus, selects, tooltips) and will supply your own styling."
@@ -120,6 +120,18 @@ evidence:
     source_url: https://registry.npmjs.org/@radix-ui%2freact-dialog
     source_tier: tier2_registry_advisory
     version_scope: "1.3.4"
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40radix-ui%2Freact-dialog
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40radix-ui%2Freact-dialog
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns:
   - "There is no single Radix release version; always record the exact @radix-ui/react-* package versions your lockfile resolved."

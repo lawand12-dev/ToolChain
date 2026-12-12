@@ -47,8 +47,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "5.3.0"
+  tracked_majors: [{"major": "5", "status": "current", "released_at": "2024-09-10"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {statement: "You need a proven Node.js HTTP server or API with middleware you assemble yourself.", evidence_ids: ["ev-002"]}
@@ -71,6 +71,8 @@ evidence:
   - {id: "ev-001", claim: "Express is distributed under the MIT License in the expressjs/express repository on GitHub.", source_url: "https://github.com/expressjs/express/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Express describes its purpose, installation, and core APIs at the official site.", source_url: "https://expressjs.com/en/starter/installing.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms express latest stable version 5.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/express","source_tier":"tier2_registry_advisory","version_scope":"5.3.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/express", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/express", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

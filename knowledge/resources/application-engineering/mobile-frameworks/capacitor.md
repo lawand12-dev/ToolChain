@@ -38,6 +38,7 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "9.2.0"
+  tracked_majors: [{"major": "9", "status": "current", "released_at": "2026-11-30"}]
 fit:
   use_when:
     - {statement: "You already have a web app (React, Vue, Angular, or plain TypeScript) and need to package it for iOS and Android with native plugins.", evidence_ids: ["ev-002"]}
@@ -73,6 +74,12 @@ evidence:
     source_url: https://registry.npmjs.org/@capacitor%2fcore
     source_tier: tier2_registry_advisory
     version_scope: "9.2.0"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Tracked majors (9) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/%40capacitor%2Fcore
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns: ["Exact latest Capacitor major/patch was not verified in this revision; check official Capacitor releases."]
 spec:

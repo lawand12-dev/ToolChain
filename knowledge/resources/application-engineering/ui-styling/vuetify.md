@@ -34,8 +34,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "4.4.0"
+  tracked_majors: [{"major": "4", "status": "current", "released_at": "2026-02-23"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {statement: "Your Vue 3 app wants a broad Material Design component set with theming, layouts, and form controls out of the box.", evidence_ids: ["ev-002"]}
@@ -57,6 +57,8 @@ evidence:
   - {id: "ev-001", claim: "Vuetify is distributed under the MIT License in the vuetifyjs/vuetify repository on GitHub.", source_url: "https://github.com/vuetifyjs/vuetify", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vuetify documentation covers installation, the createVuetify plugin, components, theming, and Vue 3 integration.", source_url: "https://vuetifyjs.com/en/getting-started/installation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms vuetify latest stable version 4.4.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/vuetify","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/vuetify", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/vuetify", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Vuetify major and patch were not verified in this revision; check the official Vuetify releases."
   - "SSR and Nuxt integration specifics per release were not pinned in this revision."

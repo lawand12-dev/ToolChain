@@ -38,6 +38,7 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "6.1.4"
+  tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-12-03"}]
 fit:
   use_when:
     - {statement: "You are building a server-rendered web application or admin-backed product that benefits from Django ORM, migrations, authentication, and forms included together.", evidence_ids: ["ev-002"]}
@@ -73,6 +74,12 @@ evidence:
     source_url: https://pypi.org/pypi/Django/json
     source_tier: tier2_registry_advisory
     version_scope: "6.1.4"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/Django/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns: ["Exact latest stable patch version was not verified in this revision; check the official Django download page."]
 spec:

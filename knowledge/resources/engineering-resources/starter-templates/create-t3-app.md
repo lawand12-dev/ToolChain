@@ -57,13 +57,13 @@ software_status:
   note: Reference modular TypeScript full-stack starter template (v7.40.0) advocating strict type safety and opt-in pieces.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 120
 versions:
   scheme: semver
   latest_stable: 7.40.0
+  tracked_majors: [{"major": "7", "status": "current", "released_at": "2023-01-02"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: You want a clean, modular Next.js + TypeScript starter with pre-wired tRPC, Drizzle or Prisma, Tailwind CSS, and validated environment variables.
@@ -137,6 +137,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 7.x
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/create-t3-app
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/create-t3-app
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact default auth provider and Next.js minor version pinned in generated templates update incrementally with each 7.x release.
 spec:

@@ -47,8 +47,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "20250625"
+  tracked_majors: [{"major": "20250625", "status": "current", "released_at": "2025-06-26"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {"statement": "You need local multilingual speech-to-text/translation with OpenAI's reference Whisper models.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,8 @@ evidence:
   - {"id": "ev-001", "claim": "The openai/whisper repository is MIT licensed and presents Whisper for robust speech recognition.", "source_url": "https://github.com/openai/whisper", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Whisper README documents loading models and transcribing audio with translation options.", "source_url": "https://github.com/openai/whisper#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 20250625 confirmed via PyPI openai-whisper release history: latest release 20250625 (Jun 25, 2025). See caveats (date version, not semver). (accessed 2026-12-12).", "source_url": "https://pypi.org/project/openai-whisper/", "source_tier": "tier1_official_primary", "version_scope": "20250625", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (20250625) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/openai-whisper/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (20250625) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/openai-whisper/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Checkpoint quality/speed tradeoffs (tiny-base-small-medium-large) and language coverage vary by size; benchmark the pinned size on your audio."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -47,8 +47,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.18.1"
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2017-10-25"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {"statement": "You need scipy.stats, optimisation, interpolation, sparse solvers, or signal processing on NumPy arrays.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +72,8 @@ evidence:
   - {"id": "ev-001", "claim": "The scipy/scipy repository is BSD-3-Clause licensed and describes SciPy as fundamental algorithms for scientific computing in Python.", "source_url": "https://github.com/scipy/scipy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "SciPy documentation covers stats, optimize, signal, sparse, interpolate, and integrate submodules.", "source_url": "https://docs.scipy.org/doc/scipy/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms scipy latest stable version 1.18.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/scipy/json","source_tier":"tier2_registry_advisory","version_scope":"1.18.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scipy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scipy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Submodule APIs and solver defaults shift between majors; pin SciPy with NumPy and your Python version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

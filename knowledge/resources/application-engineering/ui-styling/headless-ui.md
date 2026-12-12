@@ -34,8 +34,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "2.2.10"
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2024-05-06"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {statement: "You need accessible dialogs, menus, listboxes, or tabs in React or Vue and will supply all styling yourself.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,8 @@ evidence:
   - {id: "ev-001", claim: "The tailwindlabs/headlessui repository distributes Headless UI under the MIT License.", source_url: "https://github.com/tailwindlabs/headlessui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Headless UI site documents unstyled accessible components for React and Vue, including dialogs and menus.", source_url: "https://headlessui.com/react/dialog", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms @headlessui/react latest stable version 2.2.10 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@headlessui%2freact","source_tier":"tier2_registry_advisory","version_scope":"2.2.10","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40headlessui%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40headlessui%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable @headlessui/react and @headlessui/vue versions were not pinned in this revision; check official releases."
   - "Exact behaviour parity between the React and Vue packages per release was not verified in this revision."

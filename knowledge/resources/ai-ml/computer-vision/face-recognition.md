@@ -47,8 +47,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.3.0"
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2017-08-29"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {"statement": "You need simple local face detection/encodings/comparison in Python for images, not a training framework.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,8 @@ evidence:
   - {"id": "ev-001", "claim": "The ageitgey/face_recognition repository is MIT licensed and presents a Python face-recognition library.", "source_url": "https://github.com/ageitgey/face_recognition", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The repository README documents detection, landmarks, encodings, and face comparison APIs.", "source_url": "https://github.com/ageitgey/face_recognition#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms face-recognition latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/face-recognition/json","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/face-recognition/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/face-recognition/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "dlib wheel availability, CMake/compiler needs, and model files vary by platform/Python; verify install before committing."
   - "Latest stable version is not asserted here; pin the version from the official releases page at adoption time."

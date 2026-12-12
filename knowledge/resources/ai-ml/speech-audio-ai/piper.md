@@ -46,8 +46,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.9.1"
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2023-07-27"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {"statement": "You need private, offline text-to-speech on CPU-only or embedded hardware with no per-character cloud bill.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -69,6 +69,8 @@ evidence:
   - {"id": "ev-001", "claim": "The rhasspy/piper repository distributes Piper offline neural TTS under the GPL-3.0 licence with downloadable voices.", "source_url": "https://github.com/rhasspy/piper", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Piper release assets provide standalone builds and voice models for local CPU synthesis.", "source_url": "https://github.com/rhasspy/piper/releases", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms piper-tts latest stable version 1.9.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/piper-tts/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/piper-tts/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/piper-tts/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Maintained lineage (original piper vs piper1-gpl) and voice licensing vary; confirm the exact build and voice you pin."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

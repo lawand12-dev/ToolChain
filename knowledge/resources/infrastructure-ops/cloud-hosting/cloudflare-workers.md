@@ -49,13 +49,13 @@ software_status:
   note: "Rolling edge platform backed by open-source workerd runtime and Wrangler CLI; compatibility dates pin runtime behavior."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: "rolling"
   latest_stable: "rolling"
+  tracked_majors: [{"major": "4", "status": "current", "released_at": "2025-03-13"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: "You need sub-10ms cold starts and global low-latency HTTP APIs, webhooks, edge middleware, or WebAssembly workloads without managing containers."
@@ -137,6 +137,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-006
+    claim: "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/wrangler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/wrangler
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact per-million request and CPU-ms overage prices or Enterprise SLA terms should be re-checked on the live pricing page before budgeting."
 spec:

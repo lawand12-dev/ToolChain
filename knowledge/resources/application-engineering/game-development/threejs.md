@@ -34,8 +34,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "0.187.0"
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2013-01-15"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {statement: "You build 3D browser experiences, product viewers, data visualizations, or WebGL games.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,8 @@ evidence:
   - {id: "ev-001", claim: "Three.js is distributed under the MIT License in the mrdoob/three repository on GitHub.", source_url: "https://github.com/mrdoob/three/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Three.js documentation and manual cover scenes, cameras, lights, geometry, materials, loaders, and the WebGL renderer.", source_url: "https://threejs.org/manual/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms three latest stable version 0.187.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/three","source_tier":"tier2_registry_advisory","version_scope":"0.187.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/three", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/three", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Three.js releases."
   - "WebGPU renderer maturity per release was not pinned in this revision."

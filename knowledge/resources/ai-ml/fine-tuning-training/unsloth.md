@@ -54,13 +54,13 @@ software_status:
   note: Widely used for fast single-GPU LoRA/QLoRA SFT and RL fine-tuning with direct GGUF and vLLM export.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: calver
   latest_stable: 2026.11.13
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": "2026-01-04"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: You want to fine-tune open-weight LLMs (Qwen3, Llama, DeepSeek distilled) on a single consumer or cloud GPU with significantly lower VRAM usage.
@@ -138,6 +138,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2026.11.13
     observed_at: 2026-12-11
+  - id: ev-005
+    claim: "Tracked majors (2026) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (2026) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://pypi.org/pypi/unsloth/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact speedup and VRAM savings depend on model architecture, sequence length, and CUDA/PyTorch driver pairings.
 spec:

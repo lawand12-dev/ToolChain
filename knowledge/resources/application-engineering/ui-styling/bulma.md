@@ -34,8 +34,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "1.0.4"
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2024-03-21"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {statement: "You build responsive server-rendered or framework pages and want a clean CSS component set with no JS included.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,8 @@ evidence:
   - {id: "ev-001", claim: "Bulma is distributed under the MIT License in the jgthms/bulma repository on GitHub.", source_url: "https://github.com/jgthms/bulma/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Bulma documentation covers installation, CSS variables and themes, layout, elements, components, and utilities.", source_url: "https://bulma.io/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms bulma latest stable version 1.0.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/bulma","source_tier":"tier2_registry_advisory","version_scope":"1.0.4","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/bulma", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/bulma", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Bulma releases."
   - "Bulma 1.x variable and theme migration specifics were not pinned in this revision."

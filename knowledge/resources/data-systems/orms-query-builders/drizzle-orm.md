@@ -58,13 +58,13 @@ software_status:
   note: Pre-1.0 SemVer (0.x) with frequent releases; verify minor release notes before upgrading.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 0.45.4
+  tracked_majors: [{"major": "0", "status": "current", "released_at": "2021-09-09"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: You want type-safe TypeScript SQL queries with minimal bundle size and edge/serverless runtime support.
@@ -141,6 +141,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.x
     observed_at: '2026-12-11'
+  - id: ev-005
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/drizzle-orm
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-006
+    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/drizzle-orm
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact stable 1.0.0 GA release date is unverified in this revision.
 spec:

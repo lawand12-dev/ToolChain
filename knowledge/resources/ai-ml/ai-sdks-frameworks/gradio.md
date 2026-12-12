@@ -47,8 +47,8 @@ verification:
 versions:
   scheme: "semver"
   latest_stable: "6.33.0"
+  tracked_majors: [{"major": "6", "status": "current", "released_at": "2025-11-21"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - {"statement": "You need an interactive demo UI for a model or function in a few lines of Python.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -71,6 +71,8 @@ evidence:
   - {"id": "ev-001", "claim": "The gradio-app/gradio repository is Apache-2.0 licensed and presents Gradio for building ML web UIs.", "source_url": "https://github.com/gradio-app/gradio", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Gradio documentation covers building Interfaces with inputs, outputs, and launch options.", "source_url": "https://www.gradio.app/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms gradio latest stable version 6.33.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gradio/json","source_tier":"tier2_registry_advisory","version_scope":"6.33.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/gradio/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/gradio/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Component APIs (Interface vs Blocks) evolve across majors; pin gradio and rebuild demos against the pinned docs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

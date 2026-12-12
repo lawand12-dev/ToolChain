@@ -65,13 +65,13 @@ software_status:
   note: Actively maintained with Rust-accelerated project graph computation and polyglot plugins.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 120
 versions:
   scheme: semver
   latest_stable: 24.1.0
+  tracked_majors: [{"major": "24", "status": "current", "released_at": "2026-10-21"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: Your organization runs a large TypeScript or polyglot monorepo needing affected-only CI runs, workspace boundary lint rules, and structured code generators.
@@ -149,6 +149,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-11'
+  - id: ev-006
+    claim: "Tracked majors (24) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (24) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/nx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact self-hosted Nx Cloud enterprise licensing terms vary by contract and must be verified with the vendor.
 spec:

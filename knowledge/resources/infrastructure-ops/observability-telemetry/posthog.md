@@ -75,13 +75,13 @@ software_status:
   note: Unified product engineering platform consolidating analytics, feature flags, experiments, surveys, and session replay.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-12'
   review_interval_days: 120
 versions:
   scheme: semver
   latest_stable: 1.456.4
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2020-02-20"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
     - statement: A product engineering team wants event funnels, retention cohorts, feature flags, A/B tests, and session replays inside one integrated tool with EU/US hosting.
@@ -164,6 +164,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: ev-006
+    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/posthog-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-007
+    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+    source_url: https://registry.npmjs.org/posthog-js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - Exact free monthly event/replay quotas and add-on module prices are subject to pricing updates.
 spec:

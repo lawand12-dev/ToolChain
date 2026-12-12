@@ -56,8 +56,8 @@ verification:
 versions:
   scheme: semver
   latest_stable: "1.0.12"
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2026-11-10"}]
   lts: null
-  tracked_majors: []
 fit:
   use_when:
   - statement: Your Python agent must complete website tasks from a natural-language goal with browsing, clicking, and form filling.
@@ -113,6 +113,18 @@ evidence:
   source_url: https://pypi.org/pypi/browser-use/json
   source_tier: tier2_registry_advisory
   version_scope: "1.0.12"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+  source_url: https://pypi.org/pypi/browser-use/json
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-005
+  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
+  source_url: https://pypi.org/pypi/browser-use/json
+  source_tier: tier2_registry_advisory
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Hosted Browser Use cloud pricing and browser limits were not pinned here.
