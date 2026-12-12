@@ -23,5 +23,14 @@
     "sourceMap": true,
     "jsx": "react-jsx"
   },
-  "exclude": ["node_modules", "dist", "build", "out", "generated", "site-data", ".serena"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    "out",
+    "generated",
+    "site-data",
+    ".serena",
+    "local-evidence"
+  ]
 }
