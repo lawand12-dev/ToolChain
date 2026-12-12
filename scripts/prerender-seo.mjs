@@ -300,7 +300,13 @@ const sitemapXml = [
 ].join("\n");
 writeFileSync(join(DIST, "sitemap.xml"), sitemapXml, "utf8");
 
-const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
+// Prefer the curated public/robots.txt (bandwidth guardrails for crawlers);
+// fall back to the permissive stub when it is absent. This script runs after
+// the Vite build, so writing the stub unconditionally clobbered the public file.
+const publicRobots = join("apps/catalog-web/public/robots.txt");
+const robotsTxt = existsSync(publicRobots)
+  ? readFileSync(publicRobots, "utf8")
+  : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 writeFileSync(join(DIST, "robots.txt"), robotsTxt, "utf8");
 
 process.stdout.write(
