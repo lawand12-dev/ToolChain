@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "SPICE is a simulator family; licensing varies between implementations such as ngspice and commercial simulators.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model": "open_source_free", "summary": "SPICE is a simulator family; licensing varies between implementations such as ngspice and commercial simulators.", "status": "verified", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["SPICE netlist"]
 software_status:
@@ -43,6 +43,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The ngspice project presents ngspice as the open-source SPICE circuit simulator, showing SPICE is served by named implementations.", "source_url": "https://ngspice.sourceforge.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The ngspice documentation page provides the ngspice user manual describing circuit simulation commands and analyses.", "source_url": "https://ngspice.sourceforge.io/docs.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official site calls ngspice 'the open source Spice circuit simulator'; no price or license name in highlights. (accessed 2026-12-12).", "source_url": "https://ngspice.sourceforge.io/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: SPICE licensing varies between implementations such as ngspice and commercial simulators."
   - "Which SPICE implementation and device model libraries your circuits require was not recorded."

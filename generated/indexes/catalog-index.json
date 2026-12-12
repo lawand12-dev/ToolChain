@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:32:30.000Z",
+  "generated_at": "2026-12-12T14:32:57.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3094,
   "items": [
@@ -8959,7 +8959,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:bleach",
@@ -12880,7 +12880,7 @@
       "license_spdx": "CC-BY-NC-4.0",
       "software_status": "maintenance",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:commander",
@@ -39630,7 +39630,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:perl",
@@ -46839,7 +46839,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:rsync",
@@ -49917,7 +49917,7 @@
       "license_spdx": "CC-BY-NC-4.0",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:solar2d",

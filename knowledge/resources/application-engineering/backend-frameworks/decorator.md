@@ -22,9 +22,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "README says released under a two-clauses BSD license; repo states BSD-2-Clause; no price stated."
+  status: verified
 platforms: []
 languages: []
 software_status:
@@ -48,6 +48,7 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists decorator version 5.3.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/decorator/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.3.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 157,206,777 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/decorator", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Official pricing page states: README says released under a two-clauses BSD license; repo states BSD-2-Clause; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/micheles/decorator", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

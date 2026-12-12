@@ -24,7 +24,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Commercial product with free downloads and paid editions; exact licence and tier terms were not pinned as one SPDX record here."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "The official SmartBear/soapui repository distributes the SoapUI core project structure and build modules under SmartBear terms.", source_url: "https://github.com/SmartBear/soapui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official SoapUI site documents SOAP, REST, and GraphQL testing, mocking, assertions, and automation features.", source_url: "https://www.soapui.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms SmartBear/soapui latest stable version 5.10.1 (accessed 2026-12-12).","source_url":"https://github.com/SmartBear/soapui/releases/tag/v5.10.1","source_tier":"tier2_registry_advisory","version_scope":"5.10.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official site presents 'SoapUI Open Source' alongside a full platform trial (14-day trial, no credit card required); no amount in highlights. (accessed 2026-12-12).", "source_url": "https://www.soapui.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check soapui.org before citing one."
   - "No single SPDX identifier is recorded here; check current SoapUI edition and licence terms before redistributing or standardising."

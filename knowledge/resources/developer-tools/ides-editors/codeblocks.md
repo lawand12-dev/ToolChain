@@ -22,7 +22,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Free open-source software; exact licence terms were not pinned as one SPDX record here."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "The official Code::Blocks site presents Code::Blocks as a free C++ IDE built around a plugin framework with compiler and debugger integration.", source_url: "https://sourceforge.net/projects/codeblocks/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Code::Blocks documentation documents Code::Blocks's official product/documentation surface.", source_url: "https://www.codeblocks.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 25.03 confirmed via Official Code::Blocks binary releases page: 'We have a Changelog for 25.03' and all setup downloads are codeblocks-25.03-* files. (accessed 2026-12-12).", "source_url": "https://www.codeblocks.org/downloads/binaries/", "source_tier": "tier1_official_primary", "version_scope": "25.03", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official site calls Code::Blocks 'The free C/C++ and Fortran IDE'; no license name or price in highlights. (accessed 2026-12-12).", "source_url": "https://www.codeblocks.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check codeblocks.org before citing one."
   - "No single SPDX identifier is recorded here; check the Code::Blocks licence terms before redistributing modified builds."

@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "Proprietary compiler distributed with Visual Studio editions under Microsoft terms; edition terms vary.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {model: "freemium", summary: "Proprietary compiler distributed with Visual Studio editions under Microsoft terms; edition terms vary.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["windows"]
 languages: ["C", "C++"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Microsoft C++ documentation is published under Microsoft proprietary product terms rather than an SPDX licence.", "source_url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiler-options", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Microsoft documentation describes MSVC compiler options for building C and C++ programs with Visual Studio.", "source_url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiler-options", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Visual Studio page offers 'Get free downloads' and lists Community, Professional and Enterprise editions to download; no edition prices in highlights. (accessed 2026-12-12).", "source_url": "https://visualstudio.microsoft.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: MSVC is proprietary Microsoft software distributed with Visual Studio editions."
   - "The exact latest MSVC toolset minor was not recorded; check Visual Studio release notes before pinning."

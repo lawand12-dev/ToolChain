@@ -22,7 +22,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Proprietary freemium extension with free and paid tiers; exact current plan boundaries were not pinned here."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "Thunder Client's official site presents Thunder Client as a lightweight API client for VS Code under proprietary freemium terms.", source_url: "https://www.thunderclient.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Visual Studio Marketplace listing documents Thunder Client's REST and GraphQL client features inside VS Code.", source_url: "https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 3.2.7 confirmed via Official VS Code Marketplace listing for Thunder Client (publisher distribution channel): Versions list top entry version 3.2.7, lastUpdated Mon, 23 Nov 2026, above 3.2.6/3.2.5. (accessed 2026-12-12).", "source_url": "https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client", "source_tier": "tier1_official_primary", "version_scope": "3.2.7", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Pricing page: Free $0/user/month, Starter $3/user/month, Business $7/user/month, Enterprise $16/user/month. (accessed 2026-12-12).", "source_url": "https://www.thunderclient.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check thunderclient.com before citing one."
   - "No public source repository or single SPDX identifier is recorded here; plan boundaries were not pinned for this record."

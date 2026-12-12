@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "Licensing terms were not recorded for this record; eCos uses GPL terms with a hardware linking exception.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {model: "open_source_free", summary: "Licensing terms were not recorded for this record; eCos uses GPL terms with a hardware linking exception.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["linux", "cross-platform"]
 languages: ["C", "C++"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The eCos project site on Sourceware presents eCos as an open-source RTOS for embedded systems.", "source_url": "https://ecos.sourceware.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "eCos documentation describes the eCos kernel, packages, and configuration system for embedded targets.", "source_url": "https://ecos.sourceware.org/docs-latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official site: eCos license version 2.0 approved/listed by the Open Source Initiative and conforms to the Open Source Definition; no price stated. (accessed 2026-12-12).", "source_url": "https://ecos.sourceware.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: eCos licensing uses GPL terms with a linking exception that varies by component."
   - "The exact latest eCos release and the target board support you need were not recorded."

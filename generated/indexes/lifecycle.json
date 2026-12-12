@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:32:30.000Z",
+  "generated_at": "2026-12-12T14:32:57.000Z",
   "recently_verified": [
     {
       "id": "mcp:airtable-mcp",
@@ -1062,6 +1062,10 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:blaxel",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:bleach",
       "last_verified_at": "2026-12-12"
     },
@@ -1623,6 +1627,10 @@
     },
     {
       "id": "tech:colorlog",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:command-r-plus",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -5498,6 +5506,10 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:perforce",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:petals",
       "last_verified_at": "2026-12-12"
     },
@@ -6650,6 +6662,10 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:rstudio",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:rsync",
       "last_verified_at": "2026-12-12"
     },
@@ -7079,6 +7095,10 @@
     },
     {
       "id": "tech:solana-web3-js",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:solar-10-7b",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9398,10 +9418,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:blaxel",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:bleve",
       "last_verified_at": "2026-12-11"
     },
@@ -9619,10 +9635,6 @@
     },
     {
       "id": "tech:comet",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:command-r-plus",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11218,10 +11230,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:perforce",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:perl",
       "last_verified_at": "2026-12-11"
     },
@@ -11578,10 +11586,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:rstudio",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:rt-thread",
       "last_verified_at": "2026-12-11"
     },
@@ -11775,10 +11779,6 @@
     },
     {
       "id": "tech:socat",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:solar-10-7b",
       "last_verified_at": "2026-12-11"
     },
     {

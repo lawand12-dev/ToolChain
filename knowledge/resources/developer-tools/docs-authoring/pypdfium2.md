@@ -22,9 +22,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "Licensing section: pypdfium2 itself is available under Apache-2.0 / BSD-3-Clause (documentation/examples CC-BY-4.0); no price stated."
+  status: verified
 platforms: []
 languages: []
 software_status:
@@ -48,6 +48,7 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pypdfium2 version 5.15.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pypdfium2/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.15.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 149,250,022 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pypdfium2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Licensing section: pypdfium2 itself is available under Apache-2.0 / BSD-3-Clause (documentation/examples CC-BY-4.0); no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/pypdfium2-team/pypdfium2", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

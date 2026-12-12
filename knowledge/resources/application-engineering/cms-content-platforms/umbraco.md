@@ -17,7 +17,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Umbraco offers commercial cloud and support plans alongside the open CMS; exact current terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-002", claim: "Official Umbraco documentation covers the backoffice, content types and templates, media, members, routing, and the Delivery API on .NET.", source_url: "https://docs.umbraco.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms umbraco/Umbraco-CMS license MIT (accessed 2026-12-12).","source_url":"https://github.com/umbraco/Umbraco-CMS/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 19.0.0 confirmed via Official Umbraco CMS GitHub releases: '19.0.0' marked Latest (tag release-19.0.0; 19.0.0-rc* entries below it are release candidates). (accessed 2026-12-12).", "source_url": "https://github.com/umbraco/Umbraco-CMS/releases", "source_tier": "tier1_official_primary", "version_scope": "19.0.0", "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Official pricing page states: Official site titles Umbraco CMS 'the flexible open-source .NET CMS'; no license name or price in highlights. (accessed 2026-12-12).", "source_url": "https://umbraco.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Umbraco releases."
   - "Current Umbraco licence and cloud plan terms were not verified in this revision."

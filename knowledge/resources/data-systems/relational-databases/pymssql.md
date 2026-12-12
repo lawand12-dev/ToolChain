@@ -22,9 +22,9 @@ license:
   status: verified
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "Repo About/Resources states LGPL-2.1 license; no price stated."
+  status: verified
 platforms: []
 languages: []
 software_status:
@@ -49,6 +49,7 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pymssql version 2.4.7 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pymssql/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.7", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 37,385,603 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/pymssql", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies LGPL-2.1-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/pymssql/pymssql/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states LGPL-2.1 license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/pymssql/pymssql", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

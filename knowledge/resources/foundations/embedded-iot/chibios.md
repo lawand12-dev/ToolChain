@@ -19,7 +19,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: "GPL-3.0", status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "Licence terms were not recorded for this record; ChibiOS components carry GPL terms with exceptions that vary.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {model: "open_source_free", summary: "Licence terms were not recorded for this record; ChibiOS components carry GPL terms with exceptions that vary.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["C"]
 software_status:
@@ -47,6 +47,7 @@ evidence:
   - {"id": "ev-002", "claim": "ChibiOS documentation describes the ChibiOS/RT kernel, HAL, and low-level drivers for supported boards.", "source_url": "https://www.chibios.org/dokuwiki/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms ChibiOS/ChibiOS license GPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/ChibiOS/ChibiOS/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 21.11.5 confirmed via ChibiOS SourceForge files page (official download host linked from chibios.org): 'Download Latest Version ChibiOS_21.11.5.7z' (2026-04-04), newest file in the Branch 21.11.x folder; GitHub ChibiOS/ChibiOS has no…", "source_url": "https://sourceforge.net/projects/chibios/files/", "source_tier": "tier1_official_primary", "version_scope": "21.11.5", "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Official pricing page states: Repo About/Resources states GPL-3.0 license; no price stated in highlights. (accessed 2026-12-12).", "source_url": "https://github.com/ChibiOS/ChibiOS", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: licensing varies between ChibiOS/RT, HAL, and contributed components."
   - "The exact latest stable ChibiOS release for your board was not recorded; check chibios.org before pinning."

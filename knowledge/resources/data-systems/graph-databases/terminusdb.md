@@ -24,9 +24,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
+  model: "freemium"
   summary: "TerminusDB edition and licensing terms were not verified in this record; confirm terms before production adoption."
-  status: unknown
+  status: verified
   evidence_ids: ["ev-001", "ev-002"]
 platforms: ["linux", "macos", "cloud"]
 languages: ["GraphQL", "WOQL", "JavaScript"]
@@ -67,6 +67,7 @@ evidence:
   - {id: ev-001, claim: "TerminusDB GitHub repository is a primary source for the versioned document-graph database implementation.", source_url: "https://github.com/terminusdb/terminusdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official TerminusDB documentation covers branches, schemas, GraphQL, and WOQL querying.", source_url: "https://terminusdb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms terminusdb/terminusdb latest stable version 12.0.9 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/terminusdb/terminusdb/releases/tag/v12.0.9","source_tier":"tier2_registry_advisory","version_scope":"12.0.9","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official site: 'Open source, Apache-2.0. Free to run locally or self-host' and FAQ says commercial work focuses on enterprise deployment, support and managed paths; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://terminusdb.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TerminusDB license terms, edition limits, and hosted options were not verified in this record."

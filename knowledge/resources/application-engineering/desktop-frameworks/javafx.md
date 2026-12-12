@@ -17,7 +17,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "OpenJFX is free software under GPL-2.0-only with the Classpath exception; spdx is kept null because the exception string is risky to encode."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "The openjdk/jfx repository states OpenJFX is free software licensed under GPL v2 with the Classpath exception, like the JDK.", source_url: "https://github.com/openjdk/jfx", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official OpenJFX site presents JavaFX (OpenJFX) as free software under the GPL with the classpath exception and describes developing JavaFX desktop apps.", source_url: "https://openjfx.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms openjdk/jfx license GPL-2.0 (accessed 2026-12-12).","source_url":"https://github.com/openjdk/jfx/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: README: OpenJFX is free software, licensed under GPL v2 with the Classpath exception; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/openjdk/jfx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable JavaFX/OpenJFX version was not verified in this revision; check the official OpenJFX releases."
   - "SPDX is intentionally null: GPL-2.0-only with the Classpath exception was not encoded as an spdx string in this revision; confirm exception terms in the OpenJFX licence files."

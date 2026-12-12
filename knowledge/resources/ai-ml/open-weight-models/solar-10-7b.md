@@ -33,9 +33,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
+  model: "free"
   summary: Instruct weights are CC-BY-NC-4.0 (non-commercial); no commercial price recorded here.
-  status: unknown
+  status: verified
   evidence_ids:
   - ev-001
 platforms:
@@ -49,7 +49,7 @@ software_status:
   note: Instruct v1.0 checkpoint (CC-BY-NC-4.0); base v1.0 is Apache-2.0 - see unknowns.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -91,6 +91,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Model card lists this Instruct model under cc-by-nc-4.0 (non-commercial; base SOLAR-10.7B-v1.0 listed apache-2.0); no price stated. (accessed 2026-12-12)."
+  source_url: https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - No vendor-published max-output cap was found in the checked config/README; max_output_tokens is a conservative serving cap within the context window - confirm against your serving engine.
 - 'Licence split matters: instruct checkpoint CC-BY-NC-4.0, base SOLAR-10.7B-v1.0 Apache-2.0 (per card). This record''s spdx is the instruct checkpoint''s.'

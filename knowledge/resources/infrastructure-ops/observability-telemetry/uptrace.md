@@ -27,7 +27,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Self-hosted open-core backend plus commercial cloud/enterprise tiers; exact license boundary and current prices are not pinned here — check official Uptrace docs/pricing."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
@@ -95,6 +95,12 @@ evidence:
     source_url: https://github.com/uptrace/uptrace/releases/tag/v2.2.0
     source_tier: tier2_registry_advisory
     version_scope: "2.2.0"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Official pricing page states: Pricing highlights: Uptrace Cloud free up to 50 GB/month then from $0.075/GB (slider text; another section states rates start at $0.10/GB), and FAQ says self-host Community Edition free forever; amounts are as shown on the…"
+    source_url: https://uptrace.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns:
   - "Exact SPDX licensing for every Uptrace component/tier and current cloud pricing are not pinned here; verify on the official repository LICENSE and pricing pages before redistribution or budgeting."

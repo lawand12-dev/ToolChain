@@ -22,9 +22,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "License page: library provided under the Expat license terms (permission granted free of charge); no price stated."
+  status: verified
 platforms: []
 languages: []
 software_status:
@@ -48,6 +48,7 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pycodestyle version 2.15.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pycodestyle/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.15.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 58,452,125 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pycodestyle", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Official pricing page states: License page: library provided under the Expat license terms (permission granted free of charge); no price stated. (accessed 2026-12-12).", "source_url": "https://pycodestyle.pycqa.org/en/latest/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

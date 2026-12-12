@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "SBCL is largely public-domain based with mixed component terms; no single licence/pricing model was recorded.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {model: "open_source_free", summary: "SBCL is largely public-domain based with mixed component terms; no single licence/pricing model was recorded.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Common Lisp"]
 software_status:
@@ -44,6 +44,7 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "The SBCL project site presents SBCL as a high-performance ANSI Common Lisp compiler largely in the public domain with mixed component terms.", source_url: "https://www.sbcl.org/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The SBCL manual documents SBCL as a Common Lisp implementation compiling programs to native code with declarations controlling optimisation.", source_url: "https://sbcl.sourceforge.io/manual/index.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official site: SBCL is open source / free software, with a permissive license; no price stated. (accessed 2026-12-12).", "source_url": "https://www.sbcl.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: SBCL is public-domain based with additional component licences, so no single SPDX covers the whole system."
   - "Repository link omitted: github.com/sbcl/sbcl is already used by the Common Lisp record, so it is set to null here per the unique-repository rule."

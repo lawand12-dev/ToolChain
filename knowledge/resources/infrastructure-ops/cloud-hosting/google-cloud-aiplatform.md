@@ -22,9 +22,9 @@ license:
   status: verified
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "python-aiplatform SDK repo states Apache-2.0 license; no price stated for the SDK."
+  status: verified
 platforms: []
 languages: []
 software_status:
@@ -49,6 +49,7 @@ evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists google-cloud-aiplatform version 2.12.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/google-cloud-aiplatform/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.12.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 90,076,625 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/google-cloud-aiplatform", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/googleapis/python-aiplatform/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: python-aiplatform SDK repo states Apache-2.0 license; no price stated for the SDK. (accessed 2026-12-12).", "source_url": "https://github.com/googleapis/python-aiplatform", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

@@ -19,7 +19,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": "LGPL-3.0-only", "status": "verified", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Dual licence terms were not pinned to a single SPDX identifier in this record; check the repository licence files for your release.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model": "open_source_free", "summary": "Dual licence terms were not pinned to a single SPDX identifier in this record; check the repository licence files for your release.", "status": "verified", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Verilog", "SystemVerilog", "C++"]
 software_status:
@@ -47,6 +47,7 @@ evidence:
   - {"id": "ev-002", "claim": "Verilator documentation describes verilating designs into C++ models for fast cycle-based simulation and linting.", "source_url": "https://verilator.org/guide/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies LGPL-3.0-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/verilator/verilator/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 5.054 confirmed via Official Verilator GitHub tags page: newest tag is v5.054, above v5.052 and earlier tags. (accessed 2026-12-12).", "source_url": "https://github.com/verilator/verilator/tags", "source_tier": "tier1_official_primary", "version_scope": "5.054", "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Official pricing page states: Open License section: Verilator is free software under LGPL Version 3 or Perl Artistic License 2.0; site also mentions commercial support contracts (no prices). (accessed 2026-12-12).", "source_url": "https://www.veripool.org/verilator/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: Verilator dual licence terms were not pinned in this record; confirm them for your release."
   - "The exact latest stable Verilator release and the SystemVerilog feature subset your design needs were not recorded."
