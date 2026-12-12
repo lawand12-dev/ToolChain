@@ -21,6 +21,12 @@ export type DependencyProposal = {
   install_scripts?: boolean;
   /** Package age in days at publish time, when known. */
   age_days?: number;
+  /**
+   * ISO 8601 publish date/time from the registry, when known (for example
+   * `"2026-12-01"` or `"2026-12-01T09:30:00Z"`). Only the date part is used.
+   * Missing or invalid data is unknown, never proof of safety.
+   */
+  published_at?: string | null;
 };
 
 export type EvaluateDependencyProposalsOptions = {
@@ -28,6 +34,11 @@ export type EvaluateDependencyProposalsOptions = {
   maxCvssBlock?: number;
   /** Repo policy pack; explicit licensePolicy/maxCvssBlock override it. */
   policy?: RepoPolicy;
+  /**
+   * Clock used to compute release-cooldown age; defaults to the current time.
+   * An invalid value falls back to the current time, never throws.
+   */
+  now?: string | Date;
 };
 
 export type FirewallVerdict = "pass" | "block" | "unknown";
@@ -101,8 +112,31 @@ function parseTime(value: string | Date | null | undefined): number | null {
     const time = value.getTime();
     return Number.isNaN(time) ? null : time;
   }
+  if (typeof value !== "string") return null;
   const time = Date.parse(`${value.slice(0, 10)}T00:00:00Z`);
   return Number.isNaN(time) ? null : time;
+}
+
+/**
+ * Parse a registry publish date (ISO 8601 date or date-time) to UTC midnight.
+ * Returns null for missing, non-string, malformed, or impossible dates
+ * (for example `2026-02-31`); never throws.
+ */
+function publishedAtTime(value: string | null | undefined): number | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (trimmed.length < 10) return null;
+  const datePart = trimmed.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(datePart)) return null;
+  const time = Date.parse(`${datePart}T00:00:00Z`);
+  if (Number.isNaN(time)) return null;
+  return new Date(time).toISOString().slice(0, 10) === datePart ? time : null;
+}
+
+/** Actionable detail for a fresh-release policy block. */
+function freshReleaseDetail(proposal: DependencyProposal, policy?: RepoPolicy): string {
+  const cooldown = policy?.release_cooldown_days ?? 0;
+  return `release published ${proposal.published_at} is younger than the ${cooldown}-day release cooldown; wait for the cooldown or verify the release before installing`;
 }
 
 function deprecatedStatusLabel(record: CatalogRecord): string | null {
@@ -273,7 +307,8 @@ export function buildVetting(record: CatalogRecord): Record<string, unknown> | n
  */
 function proposalPolicyCodes(
   proposal: DependencyProposal,
-  policy?: RepoPolicy,
+  policy: RepoPolicy | undefined,
+  nowTime: number,
 ): { blockCodes: string[]; unknownCodes: string[] } {
   const blockCodes: string[] = [];
   const unknownCodes: string[] = [];
@@ -305,16 +340,31 @@ function proposalPolicyCodes(
     unknownCodes.push("policy-package-age");
   }
 
+  const cooldown = policy.release_cooldown_days ?? 0;
+  if (Number.isFinite(cooldown) && cooldown > 0) {
+    const publishedTime = publishedAtTime(proposal.published_at);
+    if (publishedTime === null) {
+      // Missing or invalid publish date is unknown, not safe.
+      unknownCodes.push("fresh-release-unknown");
+    } else if ((nowTime - publishedTime) / DAY_MS < cooldown) {
+      blockCodes.push("fresh-release");
+    }
+  }
+
   return { blockCodes, unknownCodes };
 }
 
 function unresolvedCheck(
   proposal: DependencyProposal,
   reason: "not-in-catalog" | "ambiguous-name",
-  policy?: RepoPolicy,
+  policy: RepoPolicy | undefined,
+  nowTime: number,
 ): DependencyCheck {
-  const { blockCodes, unknownCodes } = proposalPolicyCodes(proposal, policy);
+  const { blockCodes, unknownCodes } = proposalPolicyCodes(proposal, policy, nowTime);
   if (blockCodes.length > 0) {
+    const freshDetail = blockCodes.includes("fresh-release")
+      ? ` ${freshReleaseDetail(proposal, policy)}.`
+      : "";
     return {
       input: proposal,
       verdict: "block",
@@ -329,13 +379,16 @@ function unresolvedCheck(
       lifecycle_status: null,
       maintenance_risk: "unknown",
       vetting: null,
-      note: `${proposal.name} blocked by repo policy (${blockCodes.join(", ")}).`,
+      note: `${proposal.name} blocked by repo policy (${blockCodes.join(", ")}).${freshDetail}`,
     };
   }
   const note =
     reason === "ambiguous-name"
       ? `${proposal.name} matches multiple catalog records; specify an exact id to resolve.`
       : `${proposal.name} is not in catalog; unknown does not mean safe.`;
+  const freshGap = unknownCodes.includes("fresh-release-unknown")
+    ? " Release date is missing or invalid; the release cooldown cannot be verified (unknown is not proof of safety)."
+    : "";
   return {
     input: proposal,
     verdict: "unknown",
@@ -350,7 +403,7 @@ function unresolvedCheck(
     lifecycle_status: null,
     maintenance_risk: "unknown",
     vetting: null,
-    note,
+    note: `${note}${freshGap}`,
   };
 }
 
@@ -359,7 +412,8 @@ function checkResolved(
   proposal: DependencyProposal,
   licensePolicy: LicensePolicy,
   maxCvssBlock: number,
-  policy?: RepoPolicy,
+  policy: RepoPolicy | undefined,
+  nowTime: number,
 ): DependencyCheck {
   const versionRaw = proposal.version?.trim() ? proposal.version.trim() : null;
   const versionMajor = versionRaw ? firstIntGroup(versionRaw) : null;
@@ -367,7 +421,7 @@ function checkResolved(
   const eolMajors = tracked.filter((m) => m.status === "eol").map((m) => m.major);
   const { advisories, max_cvss: maxCvss } = summarizeAdvisories(record);
   const spdxRaw = record.license?.spdx ?? null;
-  const spdx = spdxRaw && spdxRaw.trim() ? spdxRaw.trim() : null;
+  const spdx = spdxRaw?.trim() ? spdxRaw.trim() : null;
   const deprecatedLabel = deprecatedStatusLabel(record);
 
   const blockCodes: string[] = [];
@@ -401,7 +455,7 @@ function checkResolved(
       blockCodes.push("policy-category");
     }
   }
-  const proposalCodes = proposalPolicyCodes(proposal, policy);
+  const proposalCodes = proposalPolicyCodes(proposal, policy, nowTime);
   blockCodes.push(...proposalCodes.blockCodes);
 
   const unknownCodes: string[] = [...proposalCodes.unknownCodes];
@@ -456,6 +510,8 @@ function checkResolved(
       detail = `registry ${proposal.registry} is not allowed by repo policy`;
     } else if (top === "policy-install-scripts") {
       detail = "package has install scripts, blocked by repo policy";
+    } else if (top === "fresh-release") {
+      detail = freshReleaseDetail(proposal, policy);
     } else {
       detail = `license ${spdx} violates ${licensePolicy} policy`;
     }
@@ -477,6 +533,8 @@ function checkResolved(
         "package has install scripts; repo policy warns on install scripts, review before installing";
     } else if (top === "policy-package-age") {
       detail = `package age ${proposal.age_days} days is below repo policy minimum ${policy?.min_package_age_days} days`;
+    } else if (top === "fresh-release-unknown") {
+      detail = `release date is missing or invalid; cannot verify the ${policy?.release_cooldown_days ?? 0}-day release cooldown; unknown is not proof of safety`;
     } else {
       detail = `proposed kind ${proposalKind} differs from catalog kind ${record.kind}`;
     }
@@ -515,13 +573,21 @@ export function evaluateDependencyProposals(
   const licensePolicy: LicensePolicy =
     opts?.licensePolicy ?? opts?.policy?.license_policy ?? "no-copyleft";
   const maxCvssBlock = opts?.maxCvssBlock ?? opts?.policy?.max_cvss_block ?? 9.0;
+  const nowTime = parseTime(opts?.now) ?? Date.now();
   return proposals.map((proposal) => {
     const resolution = resolveProposal(records, proposal);
     if (resolution.kind === "not-found")
-      return unresolvedCheck(proposal, "not-in-catalog", opts?.policy);
+      return unresolvedCheck(proposal, "not-in-catalog", opts?.policy, nowTime);
     if (resolution.kind === "ambiguous")
-      return unresolvedCheck(proposal, "ambiguous-name", opts?.policy);
-    return checkResolved(resolution.record, proposal, licensePolicy, maxCvssBlock, opts?.policy);
+      return unresolvedCheck(proposal, "ambiguous-name", opts?.policy, nowTime);
+    return checkResolved(
+      resolution.record,
+      proposal,
+      licensePolicy,
+      maxCvssBlock,
+      opts?.policy,
+      nowTime,
+    );
   });
 }
 

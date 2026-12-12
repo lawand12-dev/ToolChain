@@ -11,6 +11,7 @@ describe("parseRepoPolicy", () => {
         forbidden_categories: ["crypto"],
         install_scripts: "block",
         min_package_age_days: 30,
+        release_cooldown_days: 7,
       }),
     );
     expect(errors).toEqual([]);
@@ -21,7 +22,16 @@ describe("parseRepoPolicy", () => {
       forbidden_categories: ["crypto"],
       install_scripts: "block",
       min_package_age_days: 30,
+      release_cooldown_days: 7,
     });
+  });
+
+  it("leaves release_cooldown_days absent by default (0 = off at evaluation)", () => {
+    const { policy, errors } = parseRepoPolicy("{}");
+    expect(errors).toEqual([]);
+    expect(policy).toEqual({});
+    expect(policy.release_cooldown_days).toBeUndefined();
+    expect(validatePolicy({})).toEqual([]);
   });
 
   it("never throws on invalid JSON and returns an empty policy with errors", () => {
@@ -68,11 +78,17 @@ describe("parseRepoPolicy", () => {
 
   it("rejects out-of-range numbers per field", () => {
     const { policy, errors } = parseRepoPolicy(
-      JSON.stringify({ max_cvss_block: 11, min_package_age_days: -1, license_policy: "any" }),
+      JSON.stringify({
+        max_cvss_block: 11,
+        min_package_age_days: -1,
+        release_cooldown_days: -0.5,
+        license_policy: "any",
+      }),
     );
     expect(policy).toEqual({ license_policy: "any" });
     expect(errors).toContain("max_cvss_block: must be a number between 0 and 10");
     expect(errors).toContain("min_package_age_days: must be a non-negative number");
+    expect(errors).toContain("release_cooldown_days: must be a non-negative number");
   });
 
   it("rejects non-string-array registry/category fields and trims valid entries", () => {
@@ -111,6 +127,7 @@ describe("validatePolicy", () => {
         forbidden_categories: ["crypto"],
         install_scripts: "warn",
         min_package_age_days: 7,
+        release_cooldown_days: 7,
       }),
     ).toEqual([]);
   });
@@ -136,6 +153,16 @@ describe("validatePolicy", () => {
     expect(errors).toContain("min_package_age_days: must be a non-negative number");
     expect(errors).toContain("license_policy: must be one of permissive-only | no-copyleft | any");
     expect(errors).toContain("install_scripts: must be one of block | warn | allow");
+  });
+
+  it("flags negative or non-finite release_cooldown_days", () => {
+    expect(validatePolicy({ release_cooldown_days: -1 })).toEqual([
+      "release_cooldown_days: must be a non-negative number",
+    ]);
+    expect(validatePolicy({ release_cooldown_days: Number.NaN })).toEqual([
+      "release_cooldown_days: must be a non-negative number",
+    ]);
+    expect(validatePolicy({ release_cooldown_days: 0 })).toEqual([]);
   });
 
   it("flags malformed string arrays", () => {

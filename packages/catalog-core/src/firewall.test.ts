@@ -500,6 +500,142 @@ describe("evaluateDependencyProposals with repo policy", () => {
   });
 });
 
+describe("release cooldown policy", () => {
+  const now = "2026-12-12";
+
+  it("blocks a release younger than release_cooldown_days with actionable detail", () => {
+    const [check] = evaluateDependencyProposals(
+      [cleanRecord()],
+      [{ name: "Clean Tool", version: "2.1.0", published_at: "2026-12-10" }],
+      { policy: { license_policy: "any", release_cooldown_days: 7 }, now },
+    );
+    expect(check?.verdict).toBe("block");
+    expect(check?.reason_codes).toContain("fresh-release");
+    expect(check?.note).toContain("7-day release cooldown");
+    expect(check?.note).toContain("wait for the cooldown");
+    expect(check?.note).toContain("verify the release");
+  });
+
+  it("passes a release at or older than the cooldown boundary", () => {
+    const [atBoundary] = evaluateDependencyProposals(
+      [cleanRecord()],
+      [{ name: "Clean Tool", published_at: "2026-12-05" }],
+      { policy: { license_policy: "any", release_cooldown_days: 7 }, now },
+    );
+    expect(atBoundary?.verdict).toBe("pass");
+    expect(atBoundary?.reason_codes).toEqual([]);
+
+    const [older] = evaluateDependencyProposals(
+      [cleanRecord()],
+      [{ name: "Clean Tool", published_at: "2026-11-01" }],
+      { policy: { license_policy: "any", release_cooldown_days: 7 }, now },
+    );
+    expect(older?.verdict).toBe("pass");
+  });
+
+  it("blocks a future publish date as fresh", () => {
+    const [check] = evaluateDependencyProposals(
+      [cleanRecord()],
+      [{ name: "Clean Tool", published_at: "2027-01-01" }],
+      { policy: { license_policy: "any", release_cooldown_days: 7 }, now },
+    );
+    expect(check?.verdict).toBe("block");
+    expect(check?.reason_codes).toContain("fresh-release");
+  });
+
+  it("warns fresh-release-unknown when published_at is missing", () => {
+    const [resolved] = evaluateDependencyProposals([cleanRecord()], [{ name: "Clean Tool" }], {
+      policy: { license_policy: "any", release_cooldown_days: 7 },
+      now,
+    });
+    expect(resolved?.verdict).toBe("unknown");
+    expect(resolved?.reason_codes).toContain("fresh-release-unknown");
+    expect(resolved?.note).toContain("cannot verify the 7-day release cooldown");
+    expect(resolved?.note).toContain("unknown is not proof of safety");
+
+    const [unresolved] = evaluateDependencyProposals(
+      [cleanRecord()],
+      [{ name: "nonexistent-xyz" }],
+      { policy: { release_cooldown_days: 7 }, now },
+    );
+    expect(unresolved?.verdict).toBe("unknown");
+    expect(unresolved?.reason_codes).toEqual(["not-in-catalog", "fresh-release-unknown"]);
+    expect(unresolved?.note).toContain("not in catalog");
+    expect(unresolved?.note).toContain("cooldown cannot be verified");
+  });
+
+  it("treats invalid or non-string publish dates as unknown, never throws", () => {
+    for (const publishedAt of [
+      "not-a-date",
+      "2026-02-31",
+      "2026-13-01",
+      "",
+      null,
+      12345 as never,
+    ]) {
+      const run = () =>
+        evaluateDependencyProposals(
+          [cleanRecord()],
+          [{ name: "Clean Tool", published_at: publishedAt }],
+          { policy: { license_policy: "any", release_cooldown_days: 7 }, now },
+        );
+      expect(run).not.toThrow();
+      const [check] = run();
+      expect(check?.verdict).toBe("unknown");
+      expect(check?.reason_codes).toContain("fresh-release-unknown");
+    }
+  });
+
+  it("stays off when release_cooldown_days is absent, zero, or invalid", () => {
+    for (const policy of [
+      { license_policy: "any" as const },
+      { license_policy: "any" as const, release_cooldown_days: 0 },
+      { license_policy: "any" as const, release_cooldown_days: -1 },
+    ]) {
+      const [check] = evaluateDependencyProposals(
+        [cleanRecord()],
+        [{ name: "Clean Tool", published_at: "2026-12-11" }],
+        { policy, now },
+      );
+      expect(check?.verdict).toBe("pass");
+      expect(check?.reason_codes).toEqual([]);
+    }
+  });
+
+  it("leaves min_package_age_days behavior unchanged", () => {
+    // Young by age_days still warns under min_package_age_days, even with an
+    // old publish date; publish data alone never computes age.
+    const [young] = evaluateDependencyProposals(
+      [cleanRecord()],
+      [{ name: "Clean Tool", age_days: 5, published_at: "2020-01-01" }],
+      { policy: { license_policy: "any", min_package_age_days: 30 } },
+    );
+    expect(young?.verdict).toBe("unknown");
+    expect(young?.reason_codes).toContain("policy-package-age");
+
+    // No age_days and a fresh release date: min age stays silent (unchanged)
+    // and no cooldown is configured.
+    const [noAge] = evaluateDependencyProposals(
+      [cleanRecord()],
+      [{ name: "Clean Tool", published_at: "2026-12-11" }],
+      { policy: { license_policy: "any", min_package_age_days: 30 }, now },
+    );
+    expect(noAge?.verdict).toBe("pass");
+  });
+
+  it("counts a fresh release as blocking in the preflight receipt", () => {
+    const checks = evaluateDependencyProposals(
+      [cleanRecord()],
+      [{ name: "Clean Tool", published_at: "2026-12-11" }, { name: "nonexistent-xyz" }],
+      { policy: { license_policy: "any", release_cooldown_days: 7 }, now },
+    );
+    const receipt = buildPreflightReceipt(checks, { generatedAt: now });
+    expect(receipt.ok).toBe(false);
+    expect(receipt.blocking[0]?.reason_codes).toContain("fresh-release");
+    expect(receipt.warnings[0]?.reason_codes).toEqual(["not-in-catalog", "fresh-release-unknown"]);
+  });
+});
+
 describe("maintenanceRiskFor", () => {
   it("returns medium for stale verification", () => {
     const record = cleanRecord({

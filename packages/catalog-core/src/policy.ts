@@ -18,6 +18,11 @@ export type RepoPolicy = {
   forbidden_categories?: string[];
   install_scripts?: "block" | "warn" | "allow";
   min_package_age_days?: number;
+  /**
+   * Release cooldown in days: block proposals whose `published_at` is younger
+   * than this many days. Default 0 disables the check.
+   */
+  release_cooldown_days?: number;
 };
 
 export type RepoPolicyParseResult = {
@@ -35,6 +40,7 @@ const KNOWN_KEYS = new Set([
   "forbidden_categories",
   "install_scripts",
   "min_package_age_days",
+  "release_cooldown_days",
 ]);
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -91,6 +97,12 @@ export function validatePolicy(policy: RepoPolicy): string[] {
     (!isFiniteNumber(policy.min_package_age_days) || policy.min_package_age_days < 0)
   ) {
     errors.push("min_package_age_days: must be a non-negative number");
+  }
+  if (
+    policy.release_cooldown_days !== undefined &&
+    (!isFiniteNumber(policy.release_cooldown_days) || policy.release_cooldown_days < 0)
+  ) {
+    errors.push("release_cooldown_days: must be a non-negative number");
   }
   for (const key of ["allowed_registries", "forbidden_categories"] as const) {
     const value = policy[key];
@@ -168,6 +180,15 @@ export function parseRepoPolicy(text: string): RepoPolicyParseResult {
       policy.min_package_age_days = value;
     } else {
       errors.push("min_package_age_days: must be a non-negative number");
+    }
+  }
+
+  if (raw["release_cooldown_days"] !== undefined) {
+    const value = raw["release_cooldown_days"];
+    if (isFiniteNumber(value) && value >= 0) {
+      policy.release_cooldown_days = value;
+    } else {
+      errors.push("release_cooldown_days: must be a non-negative number");
     }
   }
 
