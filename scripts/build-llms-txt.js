@@ -38,7 +38,7 @@ const lines = [
   "- Curated collections index: https://toolchain.run/indexes/collections.json",
   "- Engineering problem playbooks index: https://toolchain.run/indexes/playbooks.json",
   "- Compatibility graph index: https://toolchain.run/indexes/relationships.json",
-  "- Offline SQLite + FTS5 snapshot: https://toolchain.run/downloads/latest/catalog.sqlite",
+  "- Offline SQLite + FTS5 snapshot: https://github.com/lawand12-dev/ToolChain/releases/download/catalog-latest/catalog.sqlite",
   "- JSON Schema v2.0.0 base contract: https://toolchain.run/schemas/v2.0.0/resource.base.schema.json",
   "",
   "## Local & repository surfaces",

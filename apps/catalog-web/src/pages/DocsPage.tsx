@@ -93,7 +93,7 @@ const STATIC_EXPORTS = [
   { path: "/indexes/playbooks.json", desc: "Canonical engineering problem playbooks index" },
   { path: "/indexes/relationships.json", desc: "Outgoing and incoming compatibility edge graph" },
   {
-    path: "/downloads/latest/catalog.sqlite",
+    path: "https://github.com/lawand12-dev/ToolChain/releases/download/catalog-latest/catalog.sqlite",
     desc: "Offline SQLite + FTS5 catalog database snapshot",
   },
   {

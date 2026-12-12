@@ -135,8 +135,8 @@ describe("route lists", () => {
     expect(STATIC_ROUTES).toContain("/.well-known/mcp/server-card.json");
   });
 
-  it("BINARY_ROUTES contains the sqlite download", () => {
-    expect(BINARY_ROUTES).toEqual(["/downloads/latest/catalog.sqlite"]);
+  it("BINARY_ROUTES is empty: downloads moved to GitHub Releases", () => {
+    expect(BINARY_ROUTES).toEqual([]);
   });
 
   it("API_ROUTES contains only /api/mcp", () => {
@@ -159,13 +159,9 @@ describe("buildRouteChecks", () => {
     }
   });
 
-  it("checks the sqlite download with HEAD", () => {
+  it("does not route-check the sqlite download (served from GitHub Releases)", () => {
     const checks = buildRouteChecks({ skipApi: false });
-    expect(checks).toContainEqual({
-      path: "/downloads/latest/catalog.sqlite",
-      method: "HEAD",
-      expect: undefined,
-    });
+    expect(checks.some((c) => c.path.includes("catalog.sqlite"))).toBe(false);
   });
 
   it("excludes /api/mcp: POST tools/list is verified separately in main", () => {
@@ -182,10 +178,6 @@ describe("buildRouteChecks", () => {
     const checks = buildRouteChecks({ skipApi: true });
     expect(checks.filter((check) => check.path.startsWith("/api/"))).toEqual([]);
     expect(checks).toHaveLength(HTML_ROUTES.length + STATIC_ROUTES.length + BINARY_ROUTES.length);
-    expect(checks).toContainEqual({
-      path: "/downloads/latest/catalog.sqlite",
-      method: "HEAD",
-      expect: undefined,
-    });
+    expect(checks.some((c) => c.path.includes("catalog.sqlite"))).toBe(false);
   });
 });

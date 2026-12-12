@@ -39,7 +39,9 @@ export const STATIC_ROUTES = [
   "/badges/tech--react.svg",
 ];
 
-export const BINARY_ROUTES = ["/downloads/latest/catalog.sqlite"];
+// Big downloads moved off Vercel to GitHub Releases (catalog-latest);
+// nothing binary is served from the deployment anymore.
+export const BINARY_ROUTES = [];
 
 export const API_ROUTES = ["/api/mcp"];
 

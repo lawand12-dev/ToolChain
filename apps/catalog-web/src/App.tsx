@@ -400,7 +400,7 @@ export function App() {
               /llms.txt
             </a>
             <a
-              href="/downloads/latest/catalog.sqlite"
+              href="https://github.com/lawand12-dev/ToolChain/releases/download/catalog-latest/catalog.sqlite"
               className="text-[var(--color-text)] hover:underline"
             >
               catalog.sqlite
