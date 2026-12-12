@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Runs on JVM (also .NET via ClojureCLR and JS via ClojureScript); deps.edn/tools.deps manage dependencies."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.12.8", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build data-oriented JVM services where immutable persistent collections, REPL-driven development, and Java interop help."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_s
 evidence:
   - {"id": "ev-001", "claim": "The clojure/clojure repository LICENSE states Clojure is distributed under the Eclipse Public License 1.0.", "source_url": "https://github.com/clojure/clojure/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Clojure guides describe Clojure as a dynamic, functional Lisp dialect running on the JVM focused on immutable data and concurrency.", "source_url": "https://clojure.org/guides/getting_started", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.12.8 confirmed via Official Clojure downloads page: 'Stable Release: 1.12.8 (Dec 2, 2026)'; 1.13.0-alpha12 is Development Release. (accessed 2026-12-12).", "source_url": "https://clojure.org/releases/downloads", "source_tier": "tier1_official_primary", "version_scope": "1.12.8", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Clojure minor release was not recorded; check clojure.org/releases before pinning a runtime."
 spec:

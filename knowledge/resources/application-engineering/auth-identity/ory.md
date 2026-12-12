@@ -17,7 +17,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "ORY combines open-source components with paid enterprise/cloud offerings; confirm current ORY stack pricing and component licensing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "Ory Hydra is Apache-2.0 in ory/hydra, but the ORY Stack spans multiple components with differing terms, so no single SPDX identifier is claimed for the stack here.", source_url: "https://github.com/ory/hydra/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ORY Hydra repository and ORY documentation describe Hydra as an OpenID Certified OAuth2/OIDC server within the ORY identity stack.", source_url: "https://www.ory.sh/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms ory/hydra latest stable version 26.2.0 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/ory/hydra/releases/tag/v26.2.0","source_tier":"tier2_registry_advisory","version_scope":"26.2.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Spectrum from free OSS self-hosted Ory, to Ory Enterprise License for self-hosted production and Ory Network managed SaaS (a SaaS plan shown at $770/year), per official Ory pricing page. (accessed 2026-12-12).", "source_url": "https://www.ory.sh/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable versions per ORY component (Hydra/Kratos/Keto/Oathkeeper) were not verified in this revision."
   - "Stack-wide licensing per component and ORY Enterprise/Cloud pricing were not pinned in this revision; only Hydra Apache-2.0 is evidenced (ev-001)."

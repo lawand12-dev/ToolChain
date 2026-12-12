@@ -33,9 +33,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "usage_based"
+  summary: "Build for free, pay as you scale: compute from $0.0504/vCPU/h and memory $0.0162/GiB/h on official pricing page, with first 5 GiB storage free per page note."
+  status: verified
 platforms:
 - cloud
 languages:
@@ -47,7 +47,7 @@ software_status:
   note: Managed cloud sandbox platform; the older daytonaio/daytona open-source dev-environment repository is archived and is not this cloud service.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -95,6 +95,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Build for free, pay as you scale: compute from $0.0504/vCPU/h and memory $0.0162/GiB/h on official pricing page, with first 5 GiB storage free per page note. (accessed 2026-12-12)."
+  source_url: https://www.daytona.io/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact Daytona pricing, sandbox limits, regions, and self-hosting terms for the current cloud service were not pinned here.
 - License for the hosted sandbox service/SDKs was not verified from a LICENSE file; recorded as Proprietary/unknown.

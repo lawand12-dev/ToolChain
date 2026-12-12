@@ -37,11 +37,11 @@ software_status:
   note: "Intercepting proxy + Burp Scanner (Professional); extensions via BApp Store; DAST in CI via Burp Scanner/Enterprise where licensed."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.12.2"
   lts: null
   tracked_majors: []
 fit:
@@ -88,6 +88,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 2026.12.2 confirmed via Official PortSwigger Burp Suite releases page: 2026.12.2 fixes a bug in 2026.12.1, listed after it as newest. (accessed 2026-12-12)."
+    source_url: https://portswigger.net/burp/releases
+    source_tier: tier1_official_primary
+    version_scope: "2026.12.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current Burp Suite edition pricing/licence terms were not pinned here; confirm with PortSwigger before procurement."
   - "Burp/proxy CA handling and extension trust must be reviewed per engagement."

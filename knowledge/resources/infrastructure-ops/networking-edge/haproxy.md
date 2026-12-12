@@ -39,11 +39,11 @@ software_status:
   note: "The free Community Edition (GPL-2.0) is recorded here; HAProxy Technologies' Enterprise distribution is a separate commercial product."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.5.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 3.5.0 confirmed via Official HAProxy homepage Latest versions table: newest stable branch 3.5, latest version 3.5.0 (3.6-dev0 is dev). (accessed 2026-12-12)."
+    source_url: https://www.haproxy.org/
+    source_tier: tier1_official_primary
+    version_scope: "3.5.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable HAProxy release (and which branch is LTS) is not pinned in this entry; check haproxy.org/GitHub releases before pinning."
 spec:

@@ -32,9 +32,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "paid"
+  summary: "Hosted MCP requires a Salesforce org; most Salesforce subscriptions are paid annually in advance, Starter may be monthly or annual after a free trial, per official pricing page."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -44,7 +44,7 @@ software_status:
   note: Official Salesforce Hosted MCP Servers are disabled by default and must be activated by an org administrator.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -100,6 +100,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Hosted MCP requires a Salesforce org; most Salesforce subscriptions are paid annually in advance, Starter may be monthly or annual after a free trial, per official pricing page. (accessed 2026-12-12)."
+  source_url: https://www.salesforce.com/pricing/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact endpoint URLs, transport details, and per-org server catalogue were not pinned here.
 - Edition or license entitlements required for each standard server were not pinned here.

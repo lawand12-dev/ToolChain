@@ -35,11 +35,11 @@ software_status:
   note: "Reference network dissector; browser traffic is usually better inspected with Chrome DevTools complements."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.0.0"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official wireshark/wireshark repository publishes Wireshark under GPL-2.0-or-later terms.", source_url: "https://github.com/wireshark/wireshark", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wireshark documentation covers capture setup, display filters, dissectors, and tshark usage.", source_url: "https://www.wireshark.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 5.0.0 confirmed via Official Wireshark news page: 'Wireshark 5.0.0 Released' (after 5.0.0rc releases; 4.6.x is maintenance line). (accessed 2026-12-12).", "source_url": "https://www.wireshark.org/news/", "source_tier": "tier1_official_primary", "version_scope": "5.0.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check wireshark.org/download for the current release."
   - "Capture permissions differ per OS (dumpcap capabilities and groups); no single setup covers all platforms."

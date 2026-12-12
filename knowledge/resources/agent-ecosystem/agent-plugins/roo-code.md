@@ -27,9 +27,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "Apache-2.0 licensed and self-hostable on your own infrastructure; official page states you can read, self-host, modify and redistribute it (page now presents Roomote)."
+  status: verified
 platforms: [linux, macos, windows]
 languages: ["TypeScript"]
 software_status:
@@ -98,6 +98,12 @@ evidence:
   source_url: https://github.com/RooCodeInc/Roo-Code/releases/tag/v3.54.0
   source_tier: tier2_registry_advisory
   version_scope: "3.54.0"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official pricing page states: Apache-2.0 licensed and self-hostable on your own infrastructure; official page states you can read, self-host, modify and redistribute it (page now presents Roomote). (accessed 2026-12-12)."
+  source_url: https://roocode.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - License SPDX identifier was not pinned here, so license.spdx is null rather than guessed.

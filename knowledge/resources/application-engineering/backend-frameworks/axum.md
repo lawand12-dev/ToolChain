@@ -42,11 +42,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.8.9"
   lts: null
   tracked_majors: []
 fit:
@@ -59,7 +59,8 @@ fit:
   tradeoffs:
     - {statement: "Axum's extractor and Tower-service composition is powerful Rust, with a correspondingly steep framework learning curve.", evidence_ids: ["ev-002"]}
     - {statement: "The framework stays transport-focused, leaving persistence, auth, and jobs to crates you integrate.", evidence_ids: ["ev-002"]}
-relationships: []
+relationships:
+  - {"target_id": "tech:tokio", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Axum is designed to work with Tokio and its required-dependencies example installs tokio with full features alongside axum and tower.", "status": "verified", "evidence_ids": ["ev-004"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "crates"
@@ -69,6 +70,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "Axum is distributed under the MIT License in the tokio-rs/axum repository on GitHub.", source_url: "https://github.com/tokio-rs/axum/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Axum describes its purpose, installation, and core APIs at the official site.", source_url: "https://docs.rs/axum/latest/axum/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.8.9 confirmed via crates.io axum crate page: 'pkg:cargo/axum@0.8.9', docs.rs/axum/0.8.9. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/axum", "source_tier": "tier1_official_primary", "version_scope": "0.8.9", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "requires tie to tech:tokio documented: Axum is designed to work with Tokio and its required-dependencies example installs tokio with full features alongside axum and tower.", "source_url": "https://docs.rs/axum/latest/axum/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable axum crate version at review time."
 spec:

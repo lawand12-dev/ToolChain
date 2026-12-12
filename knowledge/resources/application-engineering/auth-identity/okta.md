@@ -16,7 +16,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "paid"
   summary: "Hosted identity pricing is plan- and usage-based; confirm current Okta pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -27,7 +27,7 @@ software_status:
   note: "Okta is a continuously updated managed identity SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -54,6 +54,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Okta presents Okta Identity Cloud on okta.com as its enterprise identity and access-management platform.", source_url: "https://www.okta.com/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Okta developer documentation covers OAuth 2.0/OIDC flows, tokens, users, groups, and application integration.", source_url: "https://developer.okta.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Starter $6/user/month, Core Essentials $14/user/month and Essentials $17/user/month; Professional/Enterprise inquire for pricing, per official Okta pricing page. (accessed 2026-12-12).", "source_url": "https://www.okta.com/pricing/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Okta pricing, MAU/action limits, and plan-gated features were not verified in this revision; check okta.com/pricing."

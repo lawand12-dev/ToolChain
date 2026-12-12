@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Dominant Rust async runtime; most async Rust networking crates target Tokio first."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.54.2", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build async Rust network services, clients, or servers and want the ecosystem-default runtime with scheduler, IO driver, and timers."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "opens
 evidence:
   - {"id": "ev-001", "claim": "The tokio-rs/tokio repository LICENSE states Tokio is distributed under the MIT License.", "source_url": "https://github.com/tokio-rs/tokio/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Tokio documentation describes Tokio as an async runtime with a multi-threaded scheduler, asynchronous IO, timers, and synchronisation primitives.", "source_url": "https://tokio.rs/tokio/tutorial", "source_tier": "tier1_official_primary", "version_scope": "1.x", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.54.2 confirmed via crates.io tokio crate page: Install section tokio = \"1.54.2\"; supported-Rust table lists 1.54 to now. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/tokio", "source_tier": "tier1_official_primary", "version_scope": "1.54.2", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Tokio 1.x minor was not recorded; pin the tokio crate version and features in Cargo.lock before production."
 spec:

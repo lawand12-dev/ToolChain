@@ -37,11 +37,13 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:redux-toolkit", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Redux Toolkit's createReducer automatically uses the immer library to let reducers write simpler immutable updates with mutative code.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists immer version 11.2.14 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/immer", "source_tier": "tier2_registry_advisory", "version_scope": "11.2.14", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 101,134,457 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/immer", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "works_with tie to tech:redux-toolkit documented: Redux Toolkit's createReducer automatically uses the immer library to let reducers write simpler immutable updates with mutative code.", "source_url": "https://redux.js.org/toolkit/introduction/getting-started", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

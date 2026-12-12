@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Free, Pro, Max, Teams and Enterprise plans available; Teams is flat $80/month for up to 100 members and Max is $200/month in comparison table, per official Devin pricing page."
+  status: verified
 platforms: [cloud]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted Devin service from Cognition; exact pricing, session limits, and plan terms were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -92,6 +92,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Free, Pro, Max, Teams and Enterprise plans available; Teams is flat $80/month for up to 100 members and Max is $200/month in comparison table, per official Devin pricing page. (accessed 2026-12-12)."
+  source_url: https://devin.ai/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Additional plan, pricing, session limit, and data-retention details were not pinned here.

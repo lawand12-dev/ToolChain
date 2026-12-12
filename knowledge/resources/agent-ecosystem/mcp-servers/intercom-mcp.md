@@ -31,9 +31,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "paid"
+  summary: "Remote MCP requires an Intercom account; paid seat plans are Essential $29/seat/mo ($19 promo shown), Advanced $85/seat/mo and Expert $132/seat/mo, plus usage charges, per official pricing page."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -43,7 +43,7 @@ software_status:
   note: Official Intercom-hosted remote MCP server for US and EU hosted workspaces; AU hosted workspaces are not yet supported per Intercom docs.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -99,6 +99,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Remote MCP requires an Intercom account; paid seat plans are Essential $29/seat/mo ($19 promo shown), Advanced $85/seat/mo and Expert $132/seat/mo, plus usage charges, per official pricing page. (accessed 2026-12-12)."
+  source_url: https://www.intercom.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact per-workspace tool list and plan-gated capabilities were not pinned during this verification.
 - Any Operator-credit implications for tools used through MCP were not pinned here.

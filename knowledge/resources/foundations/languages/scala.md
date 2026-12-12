@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Scala 3 is the current major line; targets include JVM, Scala.js, and Scala Native."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "3.10.1", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You run JVM backend or Spark data pipelines and want static typing with functional abstractions over the Java ecosystem."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The scala/scala repository LICENSE states Scala is distributed under the Apache License 2.0.", "source_url": "https://github.com/scala/scala/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Scala documentation describes Scala as a statically typed language combining object-oriented and functional programming on the JVM.", "source_url": "https://docs.scala-lang.org", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.10.1 confirmed via Official Scala download page: Scala Next currently 3.10.1, default for most users; Current 3.10.x release 3.10.1 (2026-11-11). LTS lines noted there are 3.9.0/3.3.9. (accessed 2026-12-12).", "source_url": "https://www.scala-lang.org/download/", "source_tier": "tier1_official_primary", "version_scope": "3.10.1", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Scala 3 minor release was not recorded; check scala-lang.org download page before pinning."
 spec:

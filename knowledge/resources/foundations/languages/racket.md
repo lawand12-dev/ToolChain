@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "DrRacket IDE and raco/package manager included; Typed Racket adds optional static types."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "9.3", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build DSLs, teaching tools, compilers, or macro-heavy abstractions where homoiconicity and hygienic macros pay off."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The racket/racket repository LICENSE states Racket is distributed under the MIT License.", "source_url": "https://github.com/racket/racket/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Racket documentation describes Racket as a language-oriented programming platform based on Lisp/Scheme with macro systems.", "source_url": "https://docs.racket-lang.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 9.3 confirmed via Official Racket download page: 'Version 9.3 (August 2026)' with racket-9.3 installers. (accessed 2026-12-12).", "source_url": "https://download.racket-lang.org/", "source_tier": "tier1_official_primary", "version_scope": "9.3", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Racket minor release was not recorded; check download.racket-lang.org before pinning a toolchain."
 spec:

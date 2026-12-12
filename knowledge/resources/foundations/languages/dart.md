@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Compiles ahead-of-time to native code and to JavaScript/WebAssembly for the web."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "3.14.3", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build Flutter mobile/desktop apps or compile-to-web apps and want one statically typed language across targets."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The dart-lang/sdk repository LICENSE states Dart is distributed under the BSD 3-clause license.", "source_url": "https://github.com/dart-lang/sdk/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Dart docs describe Dart as a statically typed language with sound null safety, isolates for concurrency, and multiple compile targets.", "source_url": "https://dart.dev/language", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.14.3 confirmed via Official Dart SDK archive VERSION file for stable channel (URL scheme documented on dart.dev/tools/sdk/archive): version 3.14.3, date 2026-12-08. (accessed 2026-12-12).", "source_url": "https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION", "source_tier": "tier1_official_primary", "version_scope": "3.14.3", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Dart release minor version was not recorded; check dart.dev/tools/sdk/releases before pinning."
 spec:

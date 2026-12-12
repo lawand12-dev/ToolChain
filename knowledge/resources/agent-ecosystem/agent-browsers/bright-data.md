@@ -31,9 +31,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "usage_based"
+  summary: "Per-product usage/subscription pricing; Scraper Studio is pay-for-successful-requests with free tier available, per official pricing page (no single tier price in highlights)."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -43,7 +43,7 @@ software_status:
   note: Hosted Browser API service from Bright Data; exact plans, pricing, and endpoint shapes were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -99,6 +99,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Per-product usage/subscription pricing; Scraper Studio is pay-for-successful-requests with free tier available, per official pricing page (no single tier price in highlights). (accessed 2026-12-12)."
+  source_url: https://brightdata.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact Browser API endpoint shapes, pricing, and plan limits were not pinned during this verification.
 - Compliance certifications and data-retention terms were not pinned here.

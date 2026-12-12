@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Provides LLVM IR, optimizer passes, and backends (x86, AArch64, WebAssembly, others)."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "23.1.7", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build a language toolchain, JIT, or compiler backend and need proven optimization passes and multi-target machine-code generation."
@@ -46,6 +46,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The llvm/llvm-project LICENSE.TXT states LLVM is distributed under Apache-2.0 with the LLVM exception.", "source_url": "https://github.com/llvm/llvm-project/blob/main/LICENSE.TXT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official LLVM docs describe LLVM as a collection of modular, reusable compiler and toolchain technologies.", "source_url": "https://llvm.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 23.1.7 confirmed via Official LLVM Project GitHub releases: 'LLVM 23.1.7 Latest' (llvmorg-23.1.7). (accessed 2026-12-12).", "source_url": "https://github.com/llvm/llvm-project/releases", "source_tier": "tier1_official_primary", "version_scope": "23.1.7", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable LLVM major/minor release was not recorded; check llvm.org releases before pinning a toolchain version."
 spec:

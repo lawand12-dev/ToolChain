@@ -32,7 +32,30 @@
     "incoming": []
   },
   "mcp:atlassian-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:confluence",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Atlassian MCP tools read, write, and search Confluence pages under the signed-in user's permissions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The official README describes connecting the Atlassian MCP server to Claude, ChatGPT, Cursor, VS Code, and other AI tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:aws-mcp": {
@@ -63,8 +86,55 @@
     "incoming": []
   },
   "mcp:azure-mcp": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:azure",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Azure MCP Server lets MCP-compatible clients manage Azure resources through natural-language commands using the signed-in Azure identity.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:github-copilot",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Microsoft Learn documents connecting GitHub Copilot and other MCP-compatible clients to the Azure MCP Server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "mcp:gcp-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official cloud-provider MCP servers for managing cloud resources through an MCP client, Azure MCP for Microsoft Azure and GCP MCP for Google Cloud.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "mcp:gcp-mcp",
+        "target_id": "mcp:azure-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official cloud-provider MCP servers for managing cloud resources through an MCP client, GCP MCP for Google Cloud and Azure MCP for Microsoft Azure.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "mcp:brave-search": {
     "outgoing": [
@@ -83,7 +153,19 @@
     "incoming": []
   },
   "mcp:canva-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "mcp:figma-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official MCP servers that give AI assistants access to a design tool, Canva MCP for searching and editing Canva designs and Figma MCP for design-file context and canvas tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:chrome-devtools-mcp": {
@@ -201,7 +283,19 @@
     "incoming": []
   },
   "mcp:databricks-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:databricks",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Databricks-provided MCPs in the system.ai schema are Unity Catalog securables invoked through Unity Gateway in a Databricks workspace.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:datadog-mcp": {
@@ -304,7 +398,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "mcp:canva-mcp",
+        "target_id": "mcp:figma-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official MCP servers that give AI assistants access to a design tool, Canva MCP for searching and editing Canva designs and Figma MCP for design-file context and canvas tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "mcp:filesystem": {
     "outgoing": [
@@ -394,8 +501,55 @@
     "incoming": []
   },
   "mcp:gcp-mcp": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:gcp",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The gcloud MCP server enables AI assistants to interact with the Google Cloud environment using the gcloud CLI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:gcloud",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server interacts with Google Cloud via the gcloud CLI using natural-language prompts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "mcp:azure-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official cloud-provider MCP servers for managing cloud resources through an MCP client, GCP MCP for Google Cloud and Azure MCP for Microsoft Azure.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "mcp:azure-mcp",
+        "target_id": "mcp:gcp-mcp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official cloud-provider MCP servers for managing cloud resources through an MCP client, Azure MCP for Microsoft Azure and GCP MCP for Google Cloud.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "mcp:git": {
     "outgoing": [
@@ -553,7 +707,19 @@
     "incoming": []
   },
   "mcp:google-workspace-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "mcp:notion",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official hosted MCP servers for workspace knowledge, Google Workspace MCP for Gmail, Drive, Docs and Calendar and Notion MCP for pages and databases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:hubspot-mcp": {
@@ -868,7 +1034,30 @@
     ]
   },
   "mcp:miro-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Miro's MCP documentation says the server bridges AI agents including Cursor directly with Miro boards.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Miro's MCP documentation lists Claude Code among the AI agents bridged directly with Miro boards.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:mongodb-mcp-server": {
@@ -958,6 +1147,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "mcp:google-workspace-mcp",
+        "target_id": "mcp:notion",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official hosted MCP servers for workspace knowledge, Google Workspace MCP for Gmail, Drive, Docs and Calendar and Notion MCP for pages and databases.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -1208,7 +1409,19 @@
     "incoming": []
   },
   "mcp:slack-mcp": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Slack MCP authentication relies on OAuth 2.0 Authorization Server Metadata discovery per the MCP spec for MCP clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "mcp:snowflake-mcp": {
@@ -4281,6 +4494,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "mcp:slack-mcp",
+        "target_id": "resource:mcp-specification",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Slack MCP authentication relies on OAuth 2.0 Authorization Server Metadata discovery per the MCP spec for MCP clients.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -8431,7 +8656,19 @@
     ]
   },
   "tech:alpinejs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:vue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alpine.js adds declarative reactive behaviour directly in server-rendered markup as a lightweight alternative to a full component framework such as Vue for small interactive enhancements.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:amazon-bedrock": {
@@ -10189,6 +10426,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:datasets",
+        "target_id": "tech:arrow",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hugging Face datasets documents processing datasets backed by the Apache Arrow format with zero-copy reads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:parquet",
         "target_id": "tech:arrow",
         "relation": "works_with",
@@ -11608,6 +11857,18 @@
         ]
       },
       {
+        "source_id": "tech:boto3",
+        "target_id": "tech:aws",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Boto3 requires AWS account authentication credentials via IAM or the AWS CLI before making calls to AWS services.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:chalice",
         "target_id": "tech:aws",
         "relation": "works_with",
@@ -12195,7 +12456,19 @@
     ]
   },
   "tech:axum": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:tokio",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Axum is designed to work with Tokio and its required-dependencies example installs tokio with full features alongside axum and tower.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:actix-web",
@@ -12296,6 +12569,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:azure-mcp",
+        "target_id": "tech:azure",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Azure MCP Server lets MCP-compatible clients manage Azure resources through natural-language commands using the signed-in Azure identity.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
       {
         "source_id": "tech:azure-cli",
         "target_id": "tech:azure",
@@ -13153,7 +13438,19 @@
     ]
   },
   "tech:bcryptjs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "bcrypt.js is a pure-JavaScript bcrypt implementation whose documented compatibility notes cover the C++ binding on Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:beam": {
@@ -13226,8 +13523,33 @@
     "incoming": []
   },
   "tech:beautifulsoup4": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:lxml",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Beautiful Soup documentation lists the lxml parser among its supported third-party parsers and documents installing lxml for XML parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:lxml",
+        "target_id": "tech:beautifulsoup4",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "lxml documentation includes a BeautifulSoup parser section integrating lxml with Beautiful Soup parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:beego": {
     "outgoing": [
@@ -13563,7 +13885,30 @@
     ]
   },
   "tech:better-sqlite3": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "better-sqlite3 installation requires a currently supported Node.js version.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:sqlite",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "better-sqlite3 is a synchronous SQLite3 library for Node.js with transaction support and a simple API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:bevy": {
@@ -14193,7 +14538,19 @@
     ]
   },
   "tech:bootstrap": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:tailwindcss",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bootstrap provides a responsive grid and prebuilt components as a component toolkit, whereas Tailwind CSS is the utility-first alternative for building custom layouts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:bulma",
@@ -14318,7 +14675,19 @@
     ]
   },
   "tech:boto3": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:aws",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Boto3 requires AWS account authentication credentials via IAM or the AWS CLI before making calls to AWS services.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:bottle": {
@@ -17834,16 +18203,76 @@
     "incoming": []
   },
   "tech:class-validator": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "class-validator states it works on both browser and node.js platforms for decorator-based validation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:class-variance-authority": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:tailwindcss",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The CVA installation guide includes a Tailwind CSS section for configuring Tailwind IntelliSense and handling style conflicts with variant classes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:tailwind-merge",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The CVA guide shows resolving style conflicts by wrapping cva variants output with tailwind-merge's twMerge.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:classnames": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:clsx",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The clsx README describes clsx as a faster and smaller drop-in replacement for the classnames module for conditional className construction.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:clsx",
+        "target_id": "tech:classnames",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The clsx README states clsx also serves as a faster and smaller drop-in replacement for the classnames module.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:claude-code": {
     "outgoing": [
@@ -17883,6 +18312,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:miro-mcp",
+        "target_id": "tech:claude-code",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Miro's MCP documentation lists Claude Code among the AI agents bridged directly with Miro boards.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
       {
         "source_id": "mcp:storytold-craft-anything",
         "target_id": "tech:claude-code",
@@ -18249,7 +18690,19 @@
     ]
   },
   "tech:click": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:typer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Click is a composable Python CLI creation kit, and Typer is the alternative Python CLI builder that reuses Click under the hood.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:clickhouse": {
@@ -19119,8 +19572,33 @@
     "incoming": []
   },
   "tech:clsx": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:classnames",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The clsx README states clsx also serves as a faster and smaller drop-in replacement for the classnames module.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:classnames",
+        "target_id": "tech:clsx",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The clsx README describes clsx as a faster and smaller drop-in replacement for the classnames module for conditional className construction.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:cmake": {
     "outgoing": [],
@@ -20230,7 +20708,19 @@
     "incoming": []
   },
   "tech:commander": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Commander.js is presented as node.js command-line interfaces made easy, with subcommands run via node shebangs and options.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:commitlint": {
@@ -20527,6 +21017,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:atlassian-mcp",
+        "target_id": "tech:confluence",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Atlassian MCP tools read, write, and search Confluence pages under the signed-in user's permissions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:notion",
         "target_id": "tech:confluence",
         "relation": "alternative_to",
@@ -20592,7 +21094,19 @@
     ]
   },
   "tech:confluent-kafka": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:kafka",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "confluent-kafka-python provides Producer, Consumer, and AdminClient compatible with all Apache Kafka brokers >= 0.8.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:conjur": {
@@ -21909,7 +22423,19 @@
     "incoming": []
   },
   "tech:cryptography": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:openssl",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Building cryptography from source on Linux or macOS requires OpenSSL headers or the openssl@3 package alongside a C and Rust compiler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:crystal": {
@@ -22155,6 +22681,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:atlassian-mcp",
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The official README describes connecting the Atlassian MCP server to Claude, ChatGPT, Cursor, VS Code, and other AI tools.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "mcp:figma-mcp",
         "target_id": "tech:cursor",
         "relation": "works_with",
@@ -22188,6 +22726,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "mcp:miro-mcp",
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Miro's MCP documentation says the server bridges AI agents including Cursor directly with Miro boards.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -22666,7 +23216,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "mcp:databricks-mcp",
+        "target_id": "tech:databricks",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Databricks-provided MCPs in the system.ai schema are Unity Catalog securables invoked through Unity Gateway in a Databricks workspace.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:datadog": {
     "outgoing": [
@@ -22768,7 +23331,19 @@
     "incoming": []
   },
   "tech:datasets": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:arrow",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hugging Face datasets documents processing datasets backed by the Apache Arrow format with zero-copy reads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:date-fns": {
@@ -23165,7 +23740,19 @@
     "incoming": []
   },
   "tech:debug": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The debug package is a JavaScript debugging utility modelled after Node.js core debugging that works in Node.js and web browsers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:deepeval": {
@@ -24597,6 +25184,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:djangorestframework",
+        "target_id": "tech:django",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Django REST Framework requirements list Django (5.2, 6.0, 6.1) as required, with matching Python versions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:pyramid",
         "target_id": "tech:django",
         "relation": "alternative_to",
@@ -24629,7 +25228,19 @@
     ]
   },
   "tech:djangorestframework": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:django",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Django REST Framework requirements list Django (5.2, 6.0, 6.1) as required, with matching Python versions.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:dnf": {
@@ -26449,8 +27060,33 @@
     "incoming": []
   },
   "tech:dompurify": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:marked",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marked's documentation warns its output HTML is not sanitized and recommends filtering options including DOMPurify for processing potentially unsafe strings.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:marked",
+        "target_id": "tech:dompurify",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marked documentation recommends DOMPurify among filtering options to sanitize marked output HTML against XSS when processing unsafe strings.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:doppler": {
     "outgoing": [
@@ -26527,7 +27163,19 @@
     ]
   },
   "tech:dotenv": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "dotenv loads environment variables from .env files into process.env for nodejs projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:dotnet-maui": {
@@ -29855,7 +30503,19 @@
     "incoming": []
   },
   "tech:execa": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Execa executes shell and external commands from Node, built on top of the child_process core module.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:exllamav2": {
@@ -30043,6 +30703,18 @@
         ]
       },
       {
+        "source_id": "tech:express-rate-limit",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "express-rate-limit is basic rate-limiting middleware for Express APIs to limit repeated requests to public endpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:feathers",
         "target_id": "tech:express",
         "relation": "works_with",
@@ -30073,6 +30745,18 @@
         ]
       },
       {
+        "source_id": "tech:helmet",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Helmet helps secure Node/Express apps by setting HTTP response headers such as Content-Security-Policy and Strict-Transport-Security as Express middleware.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:loopback",
         "target_id": "tech:express",
         "relation": "works_with",
@@ -30080,6 +30764,18 @@
         "conditions": "LoopBack 4 can serve HTTP through Express under its server component.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:multer",
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Multer's README usage example mounts multer upload middleware on an Express app for multipart/form-data file uploads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -30125,7 +30821,19 @@
     ]
   },
   "tech:express-rate-limit": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "express-rate-limit is basic rate-limiting middleware for Express APIs to limit repeated requests to public endpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:extjs": {
@@ -30421,8 +31129,44 @@
     "incoming": []
   },
   "tech:fast-glob": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob's README includes a node-glob compatibility table mapping node-glob options to fast-glob options for the same glob-matching task.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:picomatch",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob states it uses picomatch for pattern matching and braces for brace expansion.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:glob",
+        "target_id": "tech:fast-glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob documents compatibility with node-glob option-by-option, positioning it as an alternative file-system globbing library for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:fastapi": {
     "outgoing": [
@@ -31609,6 +32353,18 @@
         "conditions": "Flask is a general-purpose Python WSGI microframework; Falcon targets high-performance HTTP APIs with ASGI support and minimal dependencies.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:jinja2",
+        "target_id": "tech:flask",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flask documentation states Flask leverages Jinja as its template engine and that Jinja must be installed to run Flask itself.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -32852,7 +33608,19 @@
     "incoming": []
   },
   "tech:fs-extra": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fs-extra adds file system methods missing from the native Node.js fs module, uses graceful-fs, and is a drop-in replacement for fs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:fsharp": {
@@ -32908,7 +33676,19 @@
     ]
   },
   "tech:fsspec": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:gcs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fsspec documents accessing GCS through its ecosystem of filesystem implementations such as gcsfs installed as an optional dependency.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:fusionauth": {
@@ -33307,7 +34087,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "mcp:gcp-mcp",
+        "target_id": "tech:gcloud",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The server interacts with Google Cloud via the gcloud CLI using natural-language prompts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:gcp": {
     "outgoing": [
@@ -33324,6 +34117,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "mcp:gcp-mcp",
+        "target_id": "tech:gcp",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The gcloud MCP server enables AI assistants to interact with the Google Cloud environment using the gcloud CLI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
       {
         "source_id": "tech:gcloud",
         "target_id": "tech:gcp",
@@ -33366,6 +34171,18 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:google-auth",
+        "target_id": "tech:gcp",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "google-auth is the Google authentication library for Python providing Application Default Credentials and Google Compute Engine credentials to authenticate to Google APIs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ]
@@ -33418,7 +34235,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:fsspec",
+        "target_id": "tech:gcs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fsspec documents accessing GCS through its ecosystem of filesystem implementations such as gcsfs installed as an optional dependency.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:gdb": {
     "outgoing": [
@@ -35198,6 +36028,18 @@
     ],
     "incoming": [
       {
+        "source_id": "mcp:azure-mcp",
+        "target_id": "tech:github-copilot",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Microsoft Learn documents connecting GitHub Copilot and other MCP-compatible clients to the Azure MCP Server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "resource:copilot-instructions",
         "target_id": "tech:github-copilot",
         "relation": "works_with",
@@ -35469,8 +36311,56 @@
     "incoming": []
   },
   "tech:glob": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:fast-glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob documents compatibility with node-glob option-by-option, positioning it as an alternative file-system globbing library for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The node-glob repository describes glob as glob functionality for node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:fast-glob",
+        "target_id": "tech:glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob's README includes a node-glob compatibility table mapping node-glob options to fast-glob options for the same glob-matching task.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:minimatch",
+        "target_id": "tech:glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "minimatch is a JavaScript glob-pattern matcher for brace expansion and globstar matching without file-system traversal, unlike the glob library which matches files.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:glommio": {
     "outgoing": [
@@ -36514,7 +37404,19 @@
     ]
   },
   "tech:google-auth": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:gcp",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "google-auth is the Google authentication library for Python providing Application Default Credentials and Google Compute Engine credentials to authenticate to Google APIs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:googletest": {
@@ -37966,7 +38868,19 @@
     ]
   },
   "tech:gsap": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GSAP's React guide provides the useGSAP hook from @gsap/react for cleanup of GSAP animations in React components.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:gtk": {
@@ -39528,7 +40442,19 @@
     ]
   },
   "tech:helmet": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Helmet helps secure Node/Express apps by setting HTTP response headers such as Content-Security-Policy and Strict-Transport-Security as Express middleware.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:helmfile": {
@@ -41037,7 +41963,19 @@
     ]
   },
   "tech:immer": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:redux-toolkit",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Redux Toolkit's createReducer automatically uses the immer library to let reducers write simpler immutable updates with mutative code.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:immich": {
@@ -41523,7 +42461,19 @@
     ]
   },
   "tech:ioredis": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ioredis supports Redis >= 2.6.12 and is completely compatible with Redis 7.x as a Redis client for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:ipxe": {
@@ -42729,7 +43679,19 @@
     "incoming": []
   },
   "tech:jinja2": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:flask",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flask documentation states Flask leverages Jinja as its template engine and that Jinja must be installed to run Flask itself.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:joi": {
@@ -42978,7 +43940,19 @@
     ]
   },
   "tech:jsdom": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "jsdom is a pure-JavaScript implementation of the WHATWG DOM and HTML standards for use with Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:jsonnet": {
@@ -43043,7 +44017,19 @@
     ]
   },
   "tech:jsonwebtoken": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "node-jsonwebtoken is a JsonWebToken implementation for node.js for signing and verifying JWTs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:jsx-a11y": {
@@ -43637,6 +44623,18 @@
         "conditions": "Confluent Platform is built around Apache Kafka clusters and adds Connect, Schema Registry, and ksqlDB around them.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:confluent-kafka",
+        "target_id": "tech:kafka",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "confluent-kafka-python provides Producer, Consumer, and AdminClient compatible with all Apache Kafka brokers >= 0.8.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -48630,7 +49628,30 @@
     ]
   },
   "tech:lit": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lit documentation says Lit components are standard web components comparable to building apps with a framework like React, while embracing the browser native component model.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lit documentation compares building highly interactive apps with Lit components to doing so with a framework like Vue, while minimizing lock-in to a framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:omi",
@@ -50323,7 +51344,19 @@
     "incoming": []
   },
   "tech:lucide-react": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lucide provides a React component library where each icon is a standalone React component rendering an inline SVG.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:luma": {
@@ -50400,7 +51433,19 @@
     ]
   },
   "tech:luxon": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:moment",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Luxon is the immutable, Intl-based date-time library for JavaScript from the moment organisation, positioned as the modern alternative to the mutable Moment.js API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:lvgl": {
@@ -50418,8 +51463,33 @@
     "incoming": []
   },
   "tech:lxml": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:beautifulsoup4",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "lxml documentation includes a BeautifulSoup parser section integrating lxml with Beautiful Soup parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:beautifulsoup4",
+        "target_id": "tech:lxml",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Beautiful Soup documentation lists the lxml parser among its supported third-party parsers and documents installing lxml for XML parsing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:maas": {
     "outgoing": [
@@ -50945,8 +52015,33 @@
     "incoming": []
   },
   "tech:marked": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:dompurify",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marked documentation recommends DOMPurify among filtering options to sanitize marked output HTML against XSS when processing unsafe strings.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:dompurify",
+        "target_id": "tech:marked",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marked's documentation warns its output HTML is not sanitized and recommends filtering options including DOMPurify for processing potentially unsafe strings.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:marker": {
     "outgoing": [
@@ -51015,7 +52110,19 @@
     "incoming": []
   },
   "tech:marshmallow": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pydantic",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marshmallow validates, deserializes, and serializes Python objects to primitives for formats such as JSON, overlapping Pydantic's data-validation role with schema classes instead of typed models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:martini": {
@@ -51196,7 +52303,19 @@
     "incoming": []
   },
   "tech:matplotlib": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:numpy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Matplotlib's pyplot tutorial states that generally you will use numpy arrays and all sequences are converted to numpy arrays internally.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:maven": {
@@ -52427,7 +53546,19 @@
     "incoming": []
   },
   "tech:minimatch": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:glob",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "minimatch is a JavaScript glob-pattern matcher for brace expansion and globstar matching without file-system traversal, unlike the glob library which matches files.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:minimax": {
@@ -53423,7 +54554,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:luxon",
+        "target_id": "tech:moment",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Luxon is the immutable, Intl-based date-time library for JavaScript from the moment organisation, positioned as the modern alternative to the mutable Moment.js API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:mongodb": {
     "outgoing": [
@@ -53567,6 +54711,18 @@
         ]
       },
       {
+        "source_id": "tech:mongoose",
+        "target_id": "tech:mongodb",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose getting-started states to have MongoDB and Node.js installed before connecting Mongoose to a MongoDB database.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:orientdb",
         "target_id": "tech:mongodb",
         "relation": "alternative_to",
@@ -53644,7 +54800,30 @@
     "incoming": []
   },
   "tech:mongoose": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:mongodb",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose getting-started states to have MongoDB and Node.js installed before connecting Mongoose to a MongoDB database.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose is documented as elegant MongoDB object modeling for Node.js with schema-based modeling, casting, and validation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:mongoose-c": {
@@ -53872,7 +55051,19 @@
     "incoming": []
   },
   "tech:motion": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Motion for React, previously Framer Motion, is a React animation library whose motion components extend React's event system.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:mpt": {
@@ -54214,7 +55405,19 @@
     ]
   },
   "tech:multer": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:express",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Multer's README usage example mounts multer upload middleware on an Express app for multipart/form-data file uploads.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:multion": {
@@ -54571,6 +55774,18 @@
         ]
       },
       {
+        "source_id": "tech:mysql2",
+        "target_id": "tech:mysql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "mysql2 is a MySQL client for Node.js that is mostly API-compatible with Node MySQL and supports MySQL server features such as prepared statements.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:oceanbase",
         "target_id": "tech:mysql",
         "relation": "alternative_to",
@@ -54735,7 +55950,19 @@
     ]
   },
   "tech:mysql2": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:mysql",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "mysql2 is a MySQL client for Node.js that is mostly API-compatible with Node MySQL and supports MySQL server features such as prepared statements.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:naive-ui": {
@@ -54847,7 +56074,19 @@
     ]
   },
   "tech:nanoid": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:uuid",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nano ID's README highlights short IDs using a larger alphabet than UUID, reducing ID size from 36 to 21 symbols, as an alternative unique-ID generator.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:nanostores": {
@@ -57127,6 +58366,30 @@
         ]
       },
       {
+        "source_id": "tech:bcryptjs",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "bcrypt.js is a pure-JavaScript bcrypt implementation whose documented compatibility notes cover the C++ binding on Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:better-sqlite3",
+        "target_id": "tech:nodejs",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "better-sqlite3 installation requires a currently supported Node.js version.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:braintree",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -57149,6 +58412,30 @@
         ]
       },
       {
+        "source_id": "tech:class-validator",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "class-validator states it works on both browser and node.js platforms for decorator-based validation.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:commander",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Commander.js is presented as node.js command-line interfaces made easy, with subcommands run via node shebangs and options.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:cypress",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -57161,6 +58448,18 @@
         ]
       },
       {
+        "source_id": "tech:debug",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The debug package is a JavaScript debugging utility modelled after Node.js core debugging that works in Node.js and web browsers.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:deno",
         "target_id": "tech:nodejs",
         "relation": "alternative_to",
@@ -57170,6 +58469,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:dotenv",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "dotenv loads environment variables from .env files into process.env for nodejs projects.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -57197,6 +58508,18 @@
         ]
       },
       {
+        "source_id": "tech:execa",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Execa executes shell and external commands from Node, built on top of the child_process core module.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:express",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -57219,6 +58542,18 @@
         ]
       },
       {
+        "source_id": "tech:fs-extra",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fs-extra adds file system methods missing from the native Node.js fs module, uses graceful-fs, and is a drop-in replacement for fs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:ghost",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -57226,6 +58561,18 @@
         "conditions": "Ghost runs on Node.js and is installed and updated with the Ghost-CLI npm tooling or in containers.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:glob",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The node-glob repository describes glob as glob functionality for node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -57294,6 +58641,30 @@
         "conditions": "Joi is an npm validation library used in Node.js services and browsers; server code validates payloads before handling.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:jsdom",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "jsdom is a pure-JavaScript implementation of the WHATWG DOM and HTML standards for use with Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:jsonwebtoken",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "node-jsonwebtoken is a JsonWebToken implementation for node.js for signing and verifying JWTs.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -57386,6 +58757,18 @@
         "relation": "works_with",
         "status": "verified",
         "conditions": "Moleculer services run as Node.js processes coordinated through a Moleculer broker.",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mongoose",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Mongoose is documented as elegant MongoDB object modeling for Node.js with schema-based modeling, casting, and validation.",
+        "status": "verified",
         "evidence_ids": [
           "ev-002"
         ]
@@ -58163,6 +59546,18 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:matplotlib",
+        "target_id": "tech:numpy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Matplotlib's pyplot tutorial states that generally you will use numpy arrays and all sequences are converted to numpy arrays internally.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -61110,7 +62505,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:cryptography",
+        "target_id": "tech:openssl",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Building cryptography from source on Linux or macOS requires OpenSSL headers or the openssl@3 package alongside a C and Rust compiler.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:openstack": {
     "outgoing": [
@@ -64764,7 +66172,20 @@
   },
   "tech:picomatch": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:fast-glob",
+        "target_id": "tech:picomatch",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "fast-glob states it uses picomatch for pattern matching and braces for brace expansion.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:picovoice": {
     "outgoing": [
@@ -69327,7 +70748,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:marshmallow",
+        "target_id": "tech:pydantic",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Marshmallow validates, deserializes, and serializes Python objects to primitives for formats such as JSON, overlapping Pydantic's data-validation role with schema classes instead of typed models.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:pydantic-ai": {
     "outgoing": [
@@ -73998,6 +75432,18 @@
         ]
       },
       {
+        "source_id": "tech:gsap",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GSAP's React guide provides the useGSAP hook from @gsap/react for cleanup of GSAP animations in React components.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:headless-ui",
         "target_id": "tech:react",
         "relation": "requires",
@@ -74154,6 +75600,18 @@
         ]
       },
       {
+        "source_id": "tech:lit",
+        "target_id": "tech:react",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lit documentation says Lit components are standard web components comparable to building apps with a framework like React, while embracing the browser native component model.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:livewire",
         "target_id": "tech:react",
         "relation": "alternative_to",
@@ -74161,6 +75619,18 @@
         "conditions": "React builds client-side component UIs in JavaScript; Livewire drives reactive UIs from server-side PHP components.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:lucide-react",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lucide provides a React component library where each icon is a standalone React component rendering an inline SVG.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -74213,6 +75683,18 @@
         "conditions": "MobX integrates with React via mobx-react-lite observer components.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:motion",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Motion for React, previously Framer Motion, is a React animation library whose motion components extend React's event system.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -75202,6 +76684,18 @@
         ]
       },
       {
+        "source_id": "tech:ioredis",
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ioredis supports Redis >= 2.6.12 and is completely compatible with Redis 7.x as a Redis client for Node.js.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:keydb",
         "target_id": "tech:redis",
         "relation": "alternative_to",
@@ -75551,6 +77045,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:immer",
+        "target_id": "tech:redux-toolkit",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Redux Toolkit's createReducer automatically uses the immer library to let reducers write simpler immutable updates with mutative code.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
       {
         "source_id": "tech:redux",
         "target_id": "tech:redux-toolkit",
@@ -83200,6 +84706,18 @@
         ]
       },
       {
+        "source_id": "tech:better-sqlite3",
+        "target_id": "tech:sqlite",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "better-sqlite3 is a synchronous SQLite3 library for Node.js with transaction support and a simple API.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:dbeaver",
         "target_id": "tech:sqlite",
         "relation": "works_with",
@@ -86214,7 +87732,20 @@
   },
   "tech:tailwind-merge": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:class-variance-authority",
+        "target_id": "tech:tailwind-merge",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The CVA guide shows resolving style conflicts by wrapping cva variants output with tailwind-merge's twMerge.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:tailwindcss": {
     "outgoing": [
@@ -86278,6 +87809,18 @@
         ]
       },
       {
+        "source_id": "tech:bootstrap",
+        "target_id": "tech:tailwindcss",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Bootstrap provides a responsive grid and prebuilt components as a component toolkit, whereas Tailwind CSS is the utility-first alternative for building custom layouts.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:bulma",
         "target_id": "tech:tailwindcss",
         "relation": "alternative_to",
@@ -86285,6 +87828,18 @@
         "conditions": "Tailwind composes utilities in markup; Bulma provides semantic component classes out of the box.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:class-variance-authority",
+        "target_id": "tech:tailwindcss",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The CVA installation guide includes a Tailwind CSS section for configuring Tailwind IntelliSense and handling style conflicts with variant classes.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -89236,6 +90791,18 @@
         ]
       },
       {
+        "source_id": "tech:axum",
+        "target_id": "tech:tokio",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Axum is designed to work with Tokio and its required-dependencies example installs tokio with full features alongside axum and tower.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:tracing",
         "target_id": "tech:tokio",
         "relation": "works_with",
@@ -91279,7 +92846,20 @@
   },
   "tech:typer": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:click",
+        "target_id": "tech:typer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Click is a composable Python CLI creation kit, and Typer is the alternative Python CLI builder that reuses Click under the hood.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:typescript": {
     "outgoing": [
@@ -93057,7 +94637,20 @@
   },
   "tech:uuid": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:nanoid",
+        "target_id": "tech:uuid",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nano ID's README highlights short IDs using a larger alphabet than UUID, reducing ID size from 36 to 21 symbols, as an alternative unique-ID generator.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:uv": {
     "outgoing": [
@@ -96142,6 +97735,18 @@
         ]
       },
       {
+        "source_id": "tech:alpinejs",
+        "target_id": "tech:vue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Alpine.js adds declarative reactive behaviour directly in server-rendered markup as a lightweight alternative to a full component framework such as Vue for small interactive enhancements.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:angular",
         "target_id": "tech:vue",
         "relation": "alternative_to",
@@ -96201,6 +97806,18 @@
         "conditions": "Vue provides actively maintained reactivity and components; Knockout is the legacy observables-and-bindings approach.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:lit",
+        "target_id": "tech:vue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Lit documentation compares building highly interactive apps with Lit components to doing so with a framework like Vue, while minimizing lock-in to a framework.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {

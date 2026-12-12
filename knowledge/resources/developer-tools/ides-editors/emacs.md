@@ -33,11 +33,11 @@ software_status:
   note: "GNU Emacs is actively maintained by the GNU Project; packages and major modes extend it far beyond plain text editing."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "31.1"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "GNU Emacs is free software distributed under GPLv3 terms by the GNU Project from its official Savannah repository.", source_url: "https://git.savannah.gnu.org/cgit/emacs.git", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GNU Emacs manuals cover editing, packages, modes, and customisation in the Emacs environment.", source_url: "https://www.gnu.org/software/emacs/manual/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 31.1 confirmed via Official GNU Emacs page news: 'Emacs 31.1 > Released Aug 24, 2026' as newest announcement (30.2 is the 30.x maintenance line). (accessed 2026-12-12).", "source_url": "https://www.gnu.org/software/emacs/", "source_tier": "tier1_official_primary", "version_scope": "31.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check gnu.org/software/emacs before citing one."
 spec:

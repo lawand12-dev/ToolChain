@@ -35,9 +35,9 @@ license:
   status: verified
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "Apache-2.0 licensed official remote MCP server repository; connects to Atlassian products with OAuth 2.1 or API tokens, per official repository."
+  status: verified
 platforms:
 - cloud
 languages:
@@ -48,7 +48,7 @@ software_status:
   note: Official remote MCP server (Rovo MCP); README recommends the v2 endpoint https://mcp.atlassian.com/v2/mcp for new setups.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -69,7 +69,9 @@ fit:
   tradeoffs:
   - statement: 'Remote mutating server: read_only is false and external_mutations is true, bounded by the authenticated user''s Atlassian permissions.'
     evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:confluence", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "Atlassian MCP tools read, write, and search Confluence pages under the signed-in user's permissions.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:cursor", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The official README describes connecting the Atlassian MCP server to Claude, ChatGPT, Cursor, VS Code, and other AI tools.", "status": "verified", "evidence_ids": ["ev-004"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -89,6 +91,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Apache-2.0 licensed official remote MCP server repository; connects to Atlassian products with OAuth 2.1 or API tokens, per official repository. (accessed 2026-12-12)."
+  source_url: https://github.com/atlassian/atlassian-mcp-server
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "integrates_with tie to tech:confluence documented: Atlassian MCP tools read, write, and search Confluence pages under the signed-in user's permissions."
+  source_url: https://github.com/atlassian/atlassian-mcp-server/blob/main/README.md
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - The GitHub repository is Apache-2.0, but the hosted remote service itself is governed by Atlassian Cloud terms; exact service pricing was not pinned here.
 - Exact latest v2 tool inventory changes over time; re-check the official docs when clients cache tool lists.

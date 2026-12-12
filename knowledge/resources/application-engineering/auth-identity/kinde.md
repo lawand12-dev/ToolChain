@@ -16,7 +16,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Hosted identity pricing is plan- and usage-based; confirm current Kinde pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -27,7 +27,7 @@ software_status:
   note: "Kinde is a continuously updated managed identity SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -55,6 +55,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Kinde presents Kinde on kinde.com as its managed customer identity platform for applications.", source_url: "https://kinde.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kinde documentation covers authentication, organizations, roles and permissions, users, sessions, and SDK integration.", source_url: "https://kinde.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Free base plan includes 10,500 monthly active users free with no credit card; next tier base price $25 with $0.0175 per extra MAU, per official Kinde pricing page. (accessed 2026-12-12).", "source_url": "https://kinde.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Kinde pricing, MAU limits, and plan-gated features were not verified in this revision; check kinde.com/pricing."

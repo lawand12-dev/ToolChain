@@ -32,11 +32,11 @@ software_status:
   note: "Sourceware-hosted framework; Memcheck is the flagship tool, with Cachegrind/Callgrind/Helgrind alongside."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: "3.28.1"
   tracked_majors: []
 fit:
   use_when:
@@ -55,6 +55,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official valgrind.org site describes Valgrind's tools; the framework is distributed under GPLv2 terms (GPL-2.0-only for the core).", source_url: "https://valgrind.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Valgrind manual documents Memcheck, Cachegrind, Callgrind, Helgrind, and suppression files.", source_url: "https://valgrind.org/docs/manual/manual.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.28.1 confirmed via Official Valgrind current releases page: 'Valgrind 3.28.1 ... 12 Dec 2026'. (accessed 2026-12-12).", "source_url": "https://valgrind.org/downloads/current.html", "source_tier": "tier1_official_primary", "version_scope": "3.28.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check valgrind.org/downloads before citing one."
   - "macOS support varies by OS/architecture version; verify on the target machine before standardising."

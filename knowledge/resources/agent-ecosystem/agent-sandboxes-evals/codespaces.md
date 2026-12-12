@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Free for individual use up to 60 hours/month (120 core hours on 2-core, 15 GB storage in free plan); pay-as-you-go after that, per official GitHub Codespaces page."
+  status: verified
 platforms: [cloud]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted GitHub Codespaces service; exact pricing, included hours/storage, and machine limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -85,6 +85,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Free for individual use up to 60 hours/month (120 core hours on 2-core, 15 GB storage in free plan); pay-as-you-go after that, per official GitHub Codespaces page. (accessed 2026-12-12)."
+  source_url: https://github.com/features/codespaces
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Additional plan, pricing, and limit details were not pinned here.

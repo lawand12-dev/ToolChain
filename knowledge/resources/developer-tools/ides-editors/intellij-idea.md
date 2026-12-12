@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Proprietary JetBrains product with free and paid editions; exact current tier terms were not verified for this record."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -35,11 +35,11 @@ software_status:
   note: "Proprietary JetBrains IDE; Community and Ultimate editions differ in framework support, so check edition terms before standardising."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.3.1"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,8 @@ evidence:
   - {id: "ev-001", claim: "JetBrains' official IntelliJ IDEA pages describe the IDE and its Community and Ultimate editions under JetBrains proprietary terms; no single SPDX licence covers the product.", source_url: "https://www.jetbrains.com/idea/", source_tier: "tier1_official_primary", version_scope: "current editions", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official JetBrains documentation covers editing, refactoring, debugging, build tools, and IDE settings for IntelliJ IDEA.", source_url: "https://www.jetbrains.com/help/idea/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-003", claim: "Official JetBrains page listing IntelliJ IDEA release changes and new-version highlights.", source_url: "https://www.jetbrains.com/idea/whatsnew/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-004", "claim": "Latest stable version 2026.3.1 confirmed via Official JetBrains IntelliJ IDEA download page: 'Version: 2026.3.1, Build: 263.8311.190'. (accessed 2026-12-12).", "source_url": "https://www.jetbrains.com/idea/download/", "source_tier": "tier1_official_primary", "version_scope": "2026.3.1", "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Official pricing page states: Free unified download includes former Community Edition functionality plus 30-day Ultimate trial; Ultimate is a paid subscription per JetBrains pages. (accessed 2026-12-12).", "source_url": "https://www.jetbrains.com/idea/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version number and Community versus Ultimate feature boundaries were not verified as a pinned release on 2026-12-11."
   - "Openssf score and advisory posture were not verified for this record."

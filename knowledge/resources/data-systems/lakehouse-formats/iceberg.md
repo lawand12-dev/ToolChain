@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.12.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Iceberg GitHub repository publishes the table format implementation under the Apache License 2.0.", source_url: "https://github.com/apache/iceberg", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Iceberg documentation describes tables, partitioning, schema evolution, and catalogs.", source_url: "https://iceberg.apache.org/docs/latest/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.12.0 confirmed via Official Apache Iceberg releases page: 'The latest version of Iceberg is 1.12.0'. (accessed 2026-12-12).", "source_url": "https://iceberg.apache.org/releases/", "source_tier": "tier1_official_primary", "version_scope": "1.12.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Engine feature support for Iceberg views, deletion vectors, and catalog types varies and was not verified in this record."

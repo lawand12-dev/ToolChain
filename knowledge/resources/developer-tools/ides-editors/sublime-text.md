@@ -21,7 +21,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "paid"
   summary: "Proprietary editor sold under a personal licence with an indefinite free evaluation; exact current terms were not verified for this record."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -31,11 +31,11 @@ software_status:
   note: "Long-established fast editor; language features such as LSP arrive through packages rather than built in."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "Build 4215"
   tracked_majors: []
 fit:
   use_when:
@@ -56,6 +56,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sublime HQ's official pages describe Sublime Text as a paid proprietary editor licensed per user; no single SPDX licence covers the product.", source_url: "https://www.sublimetext.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sublime Text documentation covers settings, key bindings, packages, and the Python API for editor customisation.", source_url: "https://www.sublimetext.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version Build 4215 confirmed via Official Sublime Text download page: 'Sublime Text 4 is the current version... Version: Build 4215'. See caveats. (accessed 2026-12-12).", "source_url": "https://www.sublimetext.com/download", "source_tier": "tier1_official_primary", "version_scope": "Build 4215", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: May be downloaded and evaluated for free, but a licence must be purchased for continued use; personal licences are a one-off purchase with 3 years of updates, per official buy page. (accessed 2026-12-12).", "source_url": "https://www.sublimetext.com/buy", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11."
   - "Current personal-licence price and tier terms were not verified as a pinned record on 2026-12-11; check sublimetext.com before purchasing."

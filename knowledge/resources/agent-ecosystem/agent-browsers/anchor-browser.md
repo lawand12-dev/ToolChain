@@ -30,9 +30,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Free plan includes 5 credits/month; $2,000/mo tier includes 2,000 credits/month and up to 200 concurrent browsers, per official pricing page."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -42,7 +42,7 @@ software_status:
   note: Hosted cloud browser service for agent automation; exact limits and pricing tiers were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -98,6 +98,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Free plan includes 5 credits/month; $2,000/mo tier includes 2,000 credits/month and up to 200 concurrent browsers, per official pricing page. (accessed 2026-12-12)."
+  source_url: https://www.anchorbrowser.io/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact pricing, session limits, and supported regions were not pinned during this verification.
 - SDK languages and package names were not pinned here.

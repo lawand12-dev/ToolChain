@@ -28,9 +28,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "Apache-2.0 licensed gcloud MCP server repository (preview; repo notes it is not an officially supported Google product), per official repository."
+  status: verified
 platforms: [linux, macos, windows, cloud]
 languages: []
 software_status:
@@ -60,7 +60,10 @@ fit:
   tradeoffs:
   - statement: Official Google Cloud tooling for agents in one place, at the cost of granting the local server your Google Cloud credentials and a broad command surface.
     evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:gcp", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The gcloud MCP server enables AI assistants to interact with the Google Cloud environment using the gcloud CLI.", "status": "verified", "evidence_ids": ["ev-005"]}
+  - {"target_id": "tech:gcloud", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The server interacts with Google Cloud via the gcloud CLI using natural-language prompts.", "status": "verified", "evidence_ids": ["ev-005"]}
+  - {"target_id": "mcp:azure-mcp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are official cloud-provider MCP servers for managing cloud resources through an MCP client, GCP MCP for Google Cloud and Azure MCP for Microsoft Azure.", "status": "verified", "evidence_ids": ["ev-005"]}
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -85,6 +88,18 @@ evidence:
   source_url: https://registry.npmjs.org/@google-cloud%2fgcloud-mcp
   source_tier: tier2_registry_advisory
   version_scope: "0.5.3"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official pricing page states: Apache-2.0 licensed gcloud MCP server repository (preview; repo notes it is not an officially supported Google product), per official repository. (accessed 2026-12-12)."
+  source_url: https://github.com/googleapis/gcloud-mcp
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-005
+  claim: "integrates_with tie to tech:gcp documented: The gcloud MCP server enables AI assistants to interact with the Google Cloud environment using the gcloud CLI."
+  source_url: https://github.com/googleapis/gcloud-mcp
+  source_tier: tier1_official_primary
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - The full tool list, denied-command list, and per-tool mutation behaviour were not pinned beyond official documentation references.

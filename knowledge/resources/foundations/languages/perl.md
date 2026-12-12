@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Ships with most Unix systems; CPAN is its long-running module ecosystem."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "5.44.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You glue systems together with text transformation, log parsing, regex-heavy ETL, or sysadmin automation and want unmatched built-in pattern matching."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The Perl/perl5 repository Copying file states Perl is dual-licensed under the Artistic License 1.0 and GPL v1-or-later.", "source_url": "https://github.com/Perl/perl5/blob/master/Copying", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official perldoc describes Perl as a highly capable, feature-rich programming language with powerful text-processing and regular-expression features.", "source_url": "https://perldoc.perl.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 5.44.0 confirmed via Official perl.org get page: 'latest stable version, currently 5.44.0'; Download Latest Stable Source (5.44.0). (accessed 2026-12-12).", "source_url": "https://www.perl.org/get.html", "source_tier": "tier1_official_primary", "version_scope": "5.44.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Perl minor release was not recorded; check perl.org/get.html before pinning a release series."
 spec:

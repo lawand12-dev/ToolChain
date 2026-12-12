@@ -36,11 +36,11 @@ software_status:
   note: "Proxmox VE is self-hosted software recorded as developer_tool per catalog brief; enterprise subscription status is separate from the open-source licence."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.3"
   lts: null
   tracked_majors: []
 fit:
@@ -87,6 +87,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 9.3 confirmed via Official Proxmox downloads page, Latest Releases: 'Proxmox VE 9.3 ISO Installer'. (accessed 2026-12-12)."
+    source_url: https://www.proxmox.com/en/downloads
+    source_tier: tier1_official_primary
+    version_scope: "9.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Proxmox VE release number and subscription prices are not pinned here; check proxmox.com before pinning."
 spec:

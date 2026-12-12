@@ -27,9 +27,9 @@ license:
   status: verified
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Free $0 plan with 2,000 tool calls/month; Team is $25/month platform fee plus $0.01 per tool call, Enterprise uses annual bundles, per official Arcade pricing page."
+  status: verified
 platforms: [cloud]
 languages: ["Python", "TypeScript"]
 software_status:
@@ -38,7 +38,7 @@ software_status:
   note: "Hosted agent tool platform with open-source SDKs; exact hosted pricing and tool catalogue limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -86,6 +86,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Free $0 plan with 2,000 tool calls/month; Team is $25/month platform fee plus $0.01 per tool call, Enterprise uses annual bundles, per official Arcade pricing page. (accessed 2026-12-12)."
+  source_url: https://www.arcade.dev/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact hosted pricing, plan limits, and the current tool catalogue were not pinned during this verification.
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.

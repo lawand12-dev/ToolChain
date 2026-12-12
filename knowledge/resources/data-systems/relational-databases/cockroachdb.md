@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "26.4.2"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "CockroachDB GitHub repository is the primary source for the distributed SQL database under source-available licensing.", source_url: "https://github.com/cockroachdb/cockroach", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official CockroachDB documentation describes distributed SQL, serializable transactions, and multi-region deployment.", source_url: "https://www.cockroachlabs.com/docs/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 26.4.2 confirmed via Official CockroachDB v26.4 release page: 'The latest release of CockroachDB v26.4 is v26.4.2, released December 3, 2026'; releases overview calls v26.4 the latest regular GA. (accessed 2026-12-12).", "source_url": "https://docs.cockroachlabs.com/docs/releases/v26.4", "source_tier": "tier1_official_primary", "version_scope": "26.4.2", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact licensing terms for community versus enterprise features were not verified in this record."

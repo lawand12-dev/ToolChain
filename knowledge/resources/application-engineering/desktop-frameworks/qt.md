@@ -21,7 +21,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Qt offers open-source (GPL/LGPL) licensing for modules under those terms and separate commercial licensing; terms vary by module and use."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -32,11 +32,11 @@ software_status:
   note: "Qt 6 is the current major line; licensing terms differ between open-source modules and commercial offerings."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.12.1"
 fit:
   use_when:
     - {statement: "You are building a high-performance C++ desktop/embedded application that needs native widgets or QML, networking, and multithreading in one framework.", evidence_ids: ["ev-002"]}
@@ -66,7 +66,19 @@ evidence:
     source_url: "https://doc.qt.io/qt-6/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest Qt 6 patch was not verified in this revision; per-module licensing must be checked in Qt documentation and licence files."]
+  - id: ev-003
+    claim: "Latest stable version 6.12.1 confirmed via Official Qt download archive: highest series directory 6.12/, newest patch directory 6.12.1/ (23-Nov-2026). (accessed 2026-12-12)."
+    source_url: https://download.qt.io/archive/qt/6.12/
+    source_tier: tier1_official_primary
+    version_scope: "6.12.1"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Official pricing page states: Open-source GPL/LGPL modules are separate from paid commercial licence subscriptions sold via Qt pricing page; terms vary by module and use, so a single model is partial. (accessed 2026-12-12)."
+    source_url: https://www.qt.io/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   domain: "cross_platform_desktop_and_embedded"
   primary_languages: ["C++", "QML"]

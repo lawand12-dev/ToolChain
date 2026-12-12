@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Runs on the Erlang BEAM VM; Phoenix is its main web framework."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.20.5", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You need soft-real-time, fault-tolerant distributed services: chat, presence, IoT ingestion, or telecom-grade availability with supervision trees."
@@ -43,6 +43,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The elixir-lang/elixir repository LICENSE states Elixir is distributed under the Apache License 2.0.", "source_url": "https://github.com/elixir-lang/elixir/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Elixir getting-started docs describe Elixir as a dynamic functional language built on the Erlang VM for scalable, fault-tolerant applications.", "source_url": "https://elixir-lang.org/getting-started/introduction.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.20.5 confirmed via Official Elixir install page lists current installers 'Elixir 1.20.5 on Erlang 29/28/27'. (accessed 2026-12-12).", "source_url": "https://elixir-lang.org/install/", "source_tier": "tier1_official_primary", "version_scope": "1.20.5", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Elixir minor release was not recorded; check elixir-lang.org changelog before pinning a version."
 spec:

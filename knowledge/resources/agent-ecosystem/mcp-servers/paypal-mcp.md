@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "usage_based"
+  summary: "Remote MCP follows PayPal account; standard domestic commercial transactions are 3.49% + fixed fee for PayPal Checkout per official PayPal fees page."
+  status: verified
 platforms: [cloud]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Official PayPal-hosted remote MCP server at mcp.paypal.com; this record pins the hosted server, not the separate local agent toolkit."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -91,6 +91,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: "Official pricing page states: Remote MCP follows PayPal account; standard domestic commercial transactions are 3.49% + fixed fee for PayPal Checkout per official PayPal fees page. (accessed 2026-12-12)."
+  source_url: https://www.paypal.com/us/business/paypal-business-fees
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; the hosted server is unversioned in the checked docs.
 - The full current tool list and per-tool mutation behaviour were not pinned beyond official documentation references.

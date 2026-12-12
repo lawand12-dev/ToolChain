@@ -37,11 +37,13 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:lxml", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Beautiful Soup documentation lists the lxml parser among its supported third-party parsers and documents installing lxml for XML parsing.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists beautifulsoup4 version 4.15.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/beautifulsoup4/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.15.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 338,833,890 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/beautifulsoup4", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "works_with tie to tech:lxml documented: Beautiful Soup documentation lists the lxml parser among its supported third-party parsers and documents installing lxml for XML parsing.", "source_url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

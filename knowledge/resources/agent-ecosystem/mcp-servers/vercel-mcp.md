@@ -32,9 +32,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Hosted MCP connects to Vercel projects; Hobby plan is free, Pro is paid with pay-as-you-go usage on top of included credit, Enterprise contact sales, per official Vercel pricing page."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -44,7 +44,7 @@ software_status:
   note: Official hosted Vercel MCP server documented under Vercel Agent Resources; `vercel mcp` CLI helps set up MCP clients.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -100,6 +100,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Hosted MCP connects to Vercel projects; Hobby plan is free, Pro is paid with pay-as-you-go usage on top of included credit, Enterprise contact sales, per official Vercel pricing page. (accessed 2026-12-12)."
+  source_url: https://vercel.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact current remote MCP endpoint URL and per-tool scopes were not pinned beyond official Vercel docs at verification time; recheck vercel.com/docs/agent-resources/vercel-mcp.
 - Exact auth flow variant (OAuth vs token) per client was not pinned here.

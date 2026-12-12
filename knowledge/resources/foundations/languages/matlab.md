@@ -18,7 +18,7 @@ links:
   pricing: "https://www.mathworks.com/pricing-licensing.html"
   security_advisories: null
 license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "Proprietary MathWorks licence; seat and term pricing varies by use and was not recorded beyond the official pricing page.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {model: "paid", summary: "Proprietary MathWorks licence; seat and term pricing varies by use and was not recorded beyond the official pricing page.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["MATLAB"]
 software_status:
@@ -44,6 +44,7 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "MathWorks pricing and licensing pages describe MATLAB under commercial licence options (for example 12-month term licences) rather than an SPDX licence.", source_url: "https://www.mathworks.com/pricing-licensing.html", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "MathWorks documentation describes MATLAB as a technical computing language for numerical modelling, simulation, and visualization.", source_url: "https://www.mathworks.com/help/matlab/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: MATLAB is not free; personal, commercial and academic licences are sold via MathWorks pricing/quote process, per official MATLAB FAQ. (accessed 2026-12-12).", "source_url": "https://www.mathworks.com/products/matlab.html", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: MATLAB is proprietary MathWorks software, and exact licence terms/prices by seat type were not recorded."
   - "The exact latest MATLAB release (R20xx) and toolbox set you need were not recorded; check MathWorks before pinning."

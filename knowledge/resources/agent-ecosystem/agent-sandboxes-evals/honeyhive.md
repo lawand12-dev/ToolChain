@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "Free for individual developers with no credit card (10,000 events/month, up to 5 users); scaling/enterprise tiers include custom pricing, per official HoneyHive pricing page."
+  status: verified
 platforms: [linux, macos, windows, cloud]
 languages: [Python, TypeScript]
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Hosted Honeyhive evaluation and observability platform with SDK instrumentation; exact pricing, retention, and self-hosting terms were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -85,6 +85,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Free for individual developers with no credit card (10,000 events/month, up to 5 users); scaling/enterprise tiers include custom pricing, per official HoneyHive pricing page. (accessed 2026-12-12)."
+  source_url: https://www.honeyhive.ai/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Hosted pricing, trace and dataset retention periods, and any self-hosting terms were not pinned here.

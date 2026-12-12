@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "Proprietary Keil editions (Community free for non-commercial use; Essential/Professional paid for commercial use) under Arm licence terms.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {model: "freemium", summary: "Proprietary Keil editions (Community free for non-commercial use; Essential/Professional paid for commercial use) under Arm licence terms.", status: "unknown", evidence_ids: ["ev-001"]}
 platforms: ["windows"]
 languages: ["C", "C++"]
 software_status:
@@ -44,6 +44,7 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "Arm Keil states MDK tools are free for non-commercial projects under the Community Edition licence, while commercial use needs an Essential or Professional licence.", source_url: "https://www.keil.arm.com/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Keil describes MDK as a complete development environment for Arm Cortex-M microcontrollers including uVision IDE, Arm C/C++ compiler, and debugger support.", source_url: "https://www.keil.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Keil MDK tools are free for non-commercial projects under Community Edition license; commercial use requires Essential or Professional Edition license, per official Arm Keil page. (accessed 2026-12-12).", "source_url": "https://www.keil.arm.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: Keil MDK is proprietary Arm software distributed under Community/Essential/Professional edition licences."
   - "The exact latest MDK major/minor you licence was not recorded; check keil.arm.com before pinning a release."

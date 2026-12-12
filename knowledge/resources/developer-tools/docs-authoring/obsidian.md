@@ -32,11 +32,11 @@ software_status:
   note: "Widely adopted proprietary local-first note app; vaults are plain Markdown files, with plugins and Sync/Publish as paid extras."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.15.1"
   tracked_majors: []
 fit:
   use_when:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Obsidian's official site presents Obsidian as a private, local-first Markdown knowledge base app available on desktop and mobile.", source_url: "https://obsidian.md/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Obsidian help documentation documents Obsidian's official product/documentation surface.", source_url: "https://help.obsidian.md/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.15.1 confirmed via Official Obsidian releases GitHub repo: '1.15.1 Latest' with Obsidian-1.15.1 installers. (accessed 2026-12-12).", "source_url": "https://github.com/obsidianmd/obsidian-releases/releases", "source_tier": "tier1_official_primary", "version_scope": "1.15.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check obsidian.md before citing one."
   - "The app is proprietary with free personal use and paid commercial/Sync/Publish terms; no single SPDX identifier is recorded here."

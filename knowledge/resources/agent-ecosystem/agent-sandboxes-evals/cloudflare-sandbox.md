@@ -28,7 +28,7 @@ license:
   status: verified
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
+  model: "open_source_free"
   summary: "Apache-2.0 SDK code; the Cloudflare services it runs on follow your Cloudflare plan and usage pricing."
   status: verified
 platforms: [cloud, edge]
@@ -99,6 +99,12 @@ evidence:
   source_url: https://registry.npmjs.org/@cloudflare%2fsandbox
   source_tier: tier2_registry_advisory
   version_scope: "1.0.3"
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "Official pricing page states: Cloudflare Sandbox SDK is Apache License 2.0 per official repository; running sandboxes on Cloudflare Workers/edge is billed Cloudflare usage separately. (accessed 2026-12-12)."
+  source_url: https://github.com/cloudflare/sandbox-sdk
+  source_tier: tier1_official_primary
+  version_scope: null
   observed_at: '2026-12-12'
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.

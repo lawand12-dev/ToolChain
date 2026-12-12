@@ -32,9 +32,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "freemium"
+  summary: "MCP follows Figma account/seat plan; Starter gives free limited access and Professional/Organization/Enterprise are paid seat plans, per official Figma pricing page."
+  status: verified
 platforms:
 - cloud
 - macos
@@ -46,7 +46,7 @@ software_status:
   note: 'Official Figma MCP: remote hosted server at https://mcp.figma.com/mcp plus a desktop-app variant with plan/seat requirements.'
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -102,6 +102,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: MCP follows Figma account/seat plan; Starter gives free limited access and Professional/Organization/Enterprise are paid seat plans, per official Figma pricing page. (accessed 2026-12-12)."
+  source_url: https://www.figma.com/pricing/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Desktop MCP transport details and exact per-plan rate limits/tool scopes were not pinned here; check current Figma developer docs.
 - Figma MCP pricing is tied to Figma plans/seats and was not pinned here.

@@ -27,7 +27,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Exact licence and pricing terms are not pinned in this record; check official Foreman documentation before standardising on it."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -94,6 +94,12 @@ evidence:
     claim: "GitHub latest release confirms theforeman/foreman license GPL-3.0 (accessed 2026-12-12)."
     source_url: https://github.com/theforeman/foreman/releases/latest
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Official pricing page states: Foreman repository/package is licensed under GNU GPL v3 or newer (with some exceptions) and described as free software per official repository licensing notes. (accessed 2026-12-12)."
+    source_url: https://github.com/theforeman/foreman
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
 unknowns:

@@ -32,9 +32,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "paid"
+  summary: "Hosted Workspace MCP requires a paid Google Workspace plan; Starter/Standard/Plus/Enterprise are billed monthly in USD with a 14-day trial, per official pricing page."
+  status: verified
 platforms:
 - cloud
 languages: []
@@ -44,7 +44,7 @@ software_status:
   note: 'Official Google Workspace MCP servers: per-service hosted remote endpoints listed in Google''s Workspace MCP configuration guide.'
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -70,7 +70,8 @@ fit:
   - statement: Per-service endpoints and OAuth scopes multiply authorization surface; write tools make this mutating (read_only false overall).
     evidence_ids:
     - ev-002
-relationships: []
+relationships:
+  - {"target_id": "mcp:notion", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are official hosted MCP servers for workspace knowledge, Google Workspace MCP for Gmail, Drive, Docs and Calendar and Notion MCP for pages and databases.", "status": "verified", "evidence_ids": ["ev-004"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -93,6 +94,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Hosted Workspace MCP requires a paid Google Workspace plan; Starter/Standard/Plus/Enterprise are billed monthly in USD with a 14-day trial, per official pricing page. (accessed 2026-12-12)."
+  source_url: https://workspace.google.com/pricing/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-004
+  claim: "alternative_to tie to mcp:notion documented: Both are official hosted MCP servers for workspace knowledge, Google Workspace MCP for Gmail, Drive, Docs and Calendar and Notion MCP for pages and databases."
+  source_url: https://developers.google.com/workspace/guides/configure-mcp-servers
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact per-service endpoint URLs, tool lists, and required OAuth scopes change per service; use Google's current configure/tool-reference guides.
 - google/mcp GitHub repository lists official Google MCP servers but is not itself the hosted Workspace endpoint; repository link recorded as null for this hosted record.

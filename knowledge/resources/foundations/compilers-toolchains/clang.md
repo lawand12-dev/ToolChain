@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Shares the llvm/llvm-project repository with LLVM; repository link omitted here to keep catalog repository URLs unique."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "23.1.7", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You compile C/C++/Objective-C with a fast compiler, superior diagnostics, and LLVM backends, especially on macOS or cross-platform C++ teams."
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The llvm/llvm-project LICENSE.TXT covering Clang states distribution under Apache-2.0 with the LLVM exception.", "source_url": "https://github.com/llvm/llvm-project/blob/main/LICENSE.TXT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Clang documentation describes Clang as a C language family front end built on the LLVM compiler infrastructure.", "source_url": "https://clang.llvm.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 23.1.7 confirmed via Official LLVM Project GitHub releases: 'LLVM 23.1.7 Latest' (clang+llvm-23.1.7 artifacts); Clang shares LLVM release versioning. (accessed 2026-12-12).", "source_url": "https://github.com/llvm/llvm-project/releases", "source_tier": "tier1_official_primary", "version_scope": "23.1.7", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Clang major/minor release was not recorded; check llvm.org releases before pinning a toolchain version. Clang shares the llvm/llvm-project repository with LLVM."
 spec:

@@ -37,11 +37,13 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - {"target_id": "tech:kafka", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "confluent-kafka-python provides Producer, Consumer, and AdminClient compatible with all Apache Kafka brokers >= 0.8.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists confluent-kafka version 2.16.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/confluent-kafka/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.16.2", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 47,738,432 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/confluent-kafka", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "integrates_with tie to tech:kafka documented: confluent-kafka-python provides Producer, Consumer, and AdminClient compatible with all Apache Kafka brokers >= 0.8.", "source_url": "https://github.com/confluentinc/confluent-kafka-python", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

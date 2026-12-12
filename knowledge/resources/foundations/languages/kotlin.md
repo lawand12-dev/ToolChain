@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Runs on the JVM, compiles natively, and targets JavaScript/WebAssembly via multiplatform tooling."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.5.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build Android apps or JVM backend services and want concise, null-safe code with full Java library interoperability."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The JetBrains/kotlin repository is licensed under the Apache License 2.0.", "source_url": "https://github.com/JetBrains/kotlin/blob/master/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Kotlin docs describe Kotlin for JVM, Android, multiplatform, and native targets with Java interoperability.", "source_url": "https://kotlinlang.org/docs/home.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.5.0 confirmed via Official JetBrains Kotlin GitHub releases: 'Kotlin 2.5.0 Latest' (v2.5.0). (accessed 2026-12-12).", "source_url": "https://github.com/JetBrains/kotlin/releases", "source_tier": "tier1_official_primary", "version_scope": "2.5.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Kotlin release minor version was not recorded; check kotlinlang.org/releases before pinning."
 spec:

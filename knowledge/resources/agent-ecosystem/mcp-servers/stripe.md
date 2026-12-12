@@ -32,9 +32,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
+  model: "usage_based"
   summary: Hosted Stripe-operated server; access follows your Stripe account and its permissions, with no separate MCP price published in the checked docs.
-  status: unknown
+  status: verified
   evidence_ids:
   - ev-001
 platforms:
@@ -46,7 +46,7 @@ software_status:
   note: Hosted remote-only service at mcp.stripe.com; no public server repository was found (candidate stripe/mcp returned 404).
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -96,6 +96,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Hosted Stripe MCP has no separate MCP price in official MCP docs; underlying Stripe payments are 2.9% + $0.30 per successful transaction for domestic cards per Stripe pricing page. (accessed 2026-12-12)."
+  source_url: https://stripe.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - No public source repository or server license was verified (stripe/mcp is not a public repo); the service is hosted and closed.
 - No separate MCP pricing was published in the checked Stripe docs; do not assume a price.

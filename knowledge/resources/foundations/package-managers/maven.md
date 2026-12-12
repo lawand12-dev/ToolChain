@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Builds are declared in pom.xml; artifacts resolve from Maven Central by default."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "3.10.3", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You maintain JVM projects (especially legacy/enterprise) declared in pom.xml and need Maven Central resolution plus the standard lifecycle."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_s
 evidence:
   - {"id": "ev-001", "claim": "The apache/maven repository LICENSE states Apache Maven is distributed under the Apache License 2.0.", "source_url": "https://github.com/apache/maven/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Maven guides describe the POM project model, dependency management, and the standard build lifecycle.", "source_url": "https://maven.apache.org/guides/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.10.3 confirmed via Official Apache Maven download page: 'Apache Maven 3.10.3 is the latest release. It is the recommended version'; Maven 4.0.0-rc-7 shown as Preview. (accessed 2026-12-12).", "source_url": "https://maven.apache.org/download.cgi", "source_tier": "tier1_official_primary", "version_scope": "3.10.3", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Maven minor release (3.x vs 4.x line) was not recorded; check maven.apache.org/download before pinning."
 spec:

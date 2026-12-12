@@ -37,10 +37,12 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-001"]
-relationships: []
+relationships:
+  - {"target_id": "tech:dompurify", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Marked documentation recommends DOMPurify among filtering options to sanitize marked output HTML against XSS when processing unsafe strings.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists marked version 18.4.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/marked", "source_tier": "tier2_registry_advisory", "version_scope": "18.4.1", "observed_at": "2026-12-12"}
+  - {"id": "ev-002", "claim": "works_with tie to tech:dompurify documented: Marked documentation recommends DOMPurify among filtering options to sanitize marked output HTML against XSS when processing unsafe strings.", "source_url": "https://marked.js.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "usage_based"
+  summary: "Remote MCP accesses Datadog products priced per host/user and usage; APM standalone is $36/host/month billed annually and extra containers are $0.002/container/hour, per official pricing page."
+  status: verified
 platforms: [cloud]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Official Datadog-hosted remote MCP server, generally available; it forwards the signed-in user's or a service account's own Datadog permissions."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -92,6 +92,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Remote MCP accesses Datadog products priced per host/user and usage; APM standalone is $36/host/month billed annually and extra containers are $0.002/container/hour, per official pricing page. (accessed 2026-12-12)."
+  source_url: https://www.datadoghq.com/pricing/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact per-site remote endpoint URLs and per-client setup steps were not pinned here; follow the official setup page for your Datadog site.
 - The full toolset list and which tools mutate state were not pinned beyond official docs references.

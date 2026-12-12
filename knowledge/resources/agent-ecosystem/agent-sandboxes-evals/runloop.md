@@ -32,9 +32,9 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "usage_based"
+  summary: "Pay only for what you use with usage-based compute billing on all plans; rates shown include $0.108/CPU-hr and $0.0252/GB-hr, per official Runloop pricing page."
+  status: verified
 platforms:
 - cloud
 languages:
@@ -46,7 +46,7 @@ software_status:
   note: Managed cloud sandbox platform for agents; exact pricing/limits not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -110,6 +110,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Pay only for what you use with usage-based compute billing on all plans; rates shown include $0.108/CPU-hr and $0.0252/GB-hr, per official Runloop pricing page. (accessed 2026-12-12)."
+  source_url: https://runloop.ai/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact Runloop pricing, sandbox limits, regions, and retention terms were not pinned here.
 - Exact SDK package names/versions were not pinned beyond official docs at verification time.

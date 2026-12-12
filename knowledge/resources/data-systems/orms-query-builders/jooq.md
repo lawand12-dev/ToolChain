@@ -41,7 +41,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.21.10"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "jOOQ GitHub repository publishes the jOOQ open-source edition under the Apache License 2.0.", source_url: "https://github.com/jOOQ/jOOQ", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official jOOQ documentation covers code generation, the DSL, dialects, and plain SQL interoperability.", source_url: "https://www.jooq.org/doc/latest/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.21.10 confirmed via Maven Central org.jooq:jooq page: artifact version 3.21.10 (pkg:maven/org.jooq/jooq@3.21.10). (accessed 2026-12-12).", "source_url": "https://central.sonatype.com/artifact/org.jooq/jooq", "source_tier": "tier1_official_primary", "version_scope": "3.21.10", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "jOOQ edition feature boundaries across dialects and code-generation options were not verified in this record."

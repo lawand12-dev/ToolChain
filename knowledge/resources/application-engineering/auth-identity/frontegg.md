@@ -16,7 +16,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "usage_based"
   summary: "Hosted identity pricing is plan- and usage-based; confirm current Frontegg pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -27,7 +27,7 @@ software_status:
   note: "Frontegg is a continuously updated managed identity SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -55,6 +55,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Frontegg presents Frontegg on frontegg.com as its managed customer-identity and user-management platform.", source_url: "https://frontegg.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Frontegg documentation covers authentication, users and tenants, roles, hosted admin components, and SDK integration.", source_url: "https://frontegg.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Pay-as-you-go starts at $0/month for up to 7,500 monthly active users and 5 enterprise SSO/SCIM connections with no credit card; you are billed for users who log in, per official Frontegg pricing page. (accessed 2026-12-12).", "source_url": "https://frontegg.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Frontegg pricing, MAU limits, and plan-gated features were not verified in this revision; check frontegg.com/pricing."

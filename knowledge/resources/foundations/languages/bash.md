@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: Default shell on most Linux distributions; also available in POSIX mode.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: major_minor, latest_stable: "5.3", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You glue Unix command-line tools together in scripts and CI steps, especially on Linux fleets and containers.
@@ -44,6 +44,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: 'GNU Bash is distributed under the GNU General Public License version 3 or later, as stated in the Bash manual''s copying notice.', source_url: 'https://www.gnu.org/software/bash/manual/html_node/Copying.html', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'The GNU Bash manual documents Bash as a Unix shell and command language, backward compatible with sh and with job control and programming constructs.', source_url: 'https://www.gnu.org/software/bash/manual/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id": "ev-003", "claim": "Latest stable version 5.3 confirmed via GNU FTP bash directory: newest stable tarball bash-5.3.tar.gz (2025-07-30); later entries are pre-releases of 5.3 only. (accessed 2026-12-12).", "source_url": "https://ftp.gnu.org/gnu/bash/", "source_tier": "tier1_official_primary", "version_scope": "5.3", "observed_at": "2026-12-12"}
 unknowns:
   - The exact latest stable Bash 5.x minor was not recorded; check gnu.org/software/bash before pinning.
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: Ubiquitous on Unix; Windows users typically rely on bundled or MSYS2 builds.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: major_minor, latest_stable: "4.4.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You build incrementally from Makefiles, wrap compiler invocations, or need a universally installed build driver.
@@ -44,6 +44,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: 'GNU Make is distributed under the GNU General Public License version 3 or later, per the GNU Make manual''s licence notices.', source_url: 'https://www.gnu.org/software/make/manual/html_node/index.html', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: The GNU Make manual describes make as a tool determining which pieces of a program need rebuilding from file timestamps and rules., source_url: 'https://www.gnu.org/software/make/manual/html_node/index.html', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id": "ev-003", "claim": "Latest stable version 4.4.1 confirmed via GNU FTP directory for GNU Make: newest release tarball listed is make-4.4.1.tar.gz. (accessed 2026-12-12).", "source_url": "https://ftp.gnu.org/gnu/make/", "source_tier": "tier1_official_primary", "version_scope": "4.4.1", "observed_at": "2026-12-12"}
 unknowns:
   - The exact latest stable GNU Make 4.x minor was not recorded; check gnu.org/software/make before pinning.
 spec:

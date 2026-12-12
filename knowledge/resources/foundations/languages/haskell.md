@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "GHC is the reference compiler; GHCi provides an interactive interpreter."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "9.14.2", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You model domain logic, parsers, compilers, or concurrent systems where purity, typeclasses, and compile-time correctness reduce whole classes of bugs."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "Hackage", "openssf
 evidence:
   - {"id": "ev-001", "claim": "The GHC repository LICENSE states GHC is distributed under the BSD 3-clause license.", "source_url": "https://github.com/haskell/ghc/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Haskell documentation describes Haskell as a purely functional language with lazy evaluation and the GHC compiler/GHCi interpreter.", "source_url": "https://www.haskell.org/documentation/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 9.14.2 confirmed via Official GHC page (haskell.org/ghc) Latest News: 'GHC 9.14.2 Released!'. Version is the GHC compiler release. (accessed 2026-12-12).", "source_url": "https://www.haskell.org/ghc/", "source_tier": "tier1_official_primary", "version_scope": "9.14.2", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable GHC minor release was not recorded; check haskell.org/downloads before pinning a compiler version."
 spec:

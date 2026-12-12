@@ -28,9 +28,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "open_source_free"
+  summary: "Apache-2.0 licensed open-source coding agent repository per official GitHub repository (now openinterpreter/openinterpreter)."
+  status: verified
 platforms: [linux, macos, windows]
 languages: ["Python"]
 software_status:
@@ -97,6 +97,12 @@ evidence:
   claim: "GitHub latest release confirms openinterpreter/open-interpreter license Apache-2.0 (accessed 2026-12-12)."
   source_url: https://github.com/openinterpreter/open-interpreter/releases/latest
   source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-12'
+- id: ev-005
+  claim: "Official pricing page states: Apache-2.0 licensed open-source coding agent repository per official GitHub repository (now openinterpreter/openinterpreter). (accessed 2026-12-12)."
+  source_url: https://github.com/openinterpreter/open-interpreter
+  source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
 unknowns:

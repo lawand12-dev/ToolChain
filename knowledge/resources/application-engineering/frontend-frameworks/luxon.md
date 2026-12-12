@@ -37,10 +37,12 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-001"]
-relationships: []
+relationships:
+  - {"target_id": "tech:moment", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Luxon is the immutable, Intl-based date-time library for JavaScript from the moment organisation, positioned as the modern alternative to the mutable Moment.js API.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists luxon version 3.7.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/luxon", "source_tier": "tier2_registry_advisory", "version_scope": "3.7.2", "observed_at": "2026-12-12"}
+  - {"id": "ev-002", "claim": "alternative_to tie to tech:moment documented: Luxon is the immutable, Intl-based date-time library for JavaScript from the moment organisation, positioned as the modern alternative to the mutable Moment.js API.", "source_url": "https://github.com/moment/luxon", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 ---

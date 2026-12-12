@@ -20,7 +20,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": "GPL-2.0-only", "status": "verified", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": null, "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model": "open_source_free", "summary": null, "status": "verified", "evidence_ids": ["ev-002"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Java", "JavaScript"]
 software_status:
@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Community builds are GPLv2-with-classpath-exception; Oracle builds are commercially licensed."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "25.6", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You deploy JVM services needing fast startup and small native binaries (serverless, CLI tools) via Native Image, or polyglot Graal languages."
@@ -45,6 +45,8 @@ security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_s
 evidence:
   - {"id": "ev-001", "claim": "The oracle/graal repository distributes GraalVM community components under GPLv2 with the Classpath exception.", "source_url": "https://github.com/oracle/graal/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The GraalVM site describes GraalVM as a JDK with Native Image ahead-of-time compilation and polyglot language support.", "source_url": "https://www.graalvm.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 25.6 confirmed via Official GraalVM homepage banner: 'GraalVM 25.6 is here! Explore the latest GraalVM feature release.' Downloads page lists 25.6 (Innovation) above 25.0 (LTS). See caveats. (accessed 2026-12-12).", "source_url": "https://www.graalvm.org/", "source_tier": "tier1_official_primary", "version_scope": "25.6", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Community GraalVM is GPL-2.0-only per record licence; Oracle GraalVM page states free to use in production under GraalVM Free Terms, with some JDK 17 CPU releases under OTN licence (distribution-specific ambiguity). (accessed…", "source_url": "https://www.graalvm.org/downloads/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Edition licensing (Community GPLv2+CE vs Oracle commercial terms) must be checked per deployment; pricing is left unknown here."
   - "The exact latest stable GraalVM release was not recorded; check graalvm.org/downloads before pinning a JDK."

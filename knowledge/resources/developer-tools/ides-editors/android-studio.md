@@ -21,7 +21,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Free download under Google's Android Studio terms; exact current distribution terms were not verified as an SPDX licence."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -31,7 +31,7 @@ software_status:
   note: "Official Android IDE from Google; ships with Android SDK tools and emulator support."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,7 @@ evidence:
   - {id: "ev-001", claim: "Google's official Android Studio pages describe the IDE, its bundled Android SDK tooling, emulator, and supported platforms under Google's terms rather than a single SPDX licence for the product.", source_url: "https://developer.android.com/studio", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Android developer documentation introduces Android Studio setup, the SDK Manager, emulator, and Gradle-based projects.", source_url: "https://developer.android.com/studio/intro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-003", claim: "Official Android developer page for downloading Android Studio builds for supported desktop platforms.", source_url: "https://developer.android.com/studio#downloads", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Free to download from official Android Developers download page (Windows, Mac and Linux packages listed) under Google SDK licence terms. (accessed 2026-12-12).", "source_url": "https://developer.android.com/studio", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version number was not pinned for this record on 2026-12-11; check the official release notes before citing one."
   - "Component licences inside the bundled SDK vary by component and were not collapsed into one SPDX identifier."

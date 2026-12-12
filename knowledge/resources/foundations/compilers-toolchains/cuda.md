@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Proprietary NVIDIA toolkit distributed under NVIDIA licence terms; no SPDX identifier applies.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model": "free", "summary": "Proprietary NVIDIA toolkit distributed under NVIDIA licence terms; no SPDX identifier applies.", "status": "verified", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "windows"]
 languages: ["C", "C++"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The CUDA Toolkit documentation hub is published by NVIDIA under its proprietary toolkit terms rather than an SPDX licence.", "source_url": "https://docs.nvidia.com/cuda/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "CUDA documentation describes the toolkit as a comprehensive development environment for GPU-accelerated C and C++ applications, including a compiler and runtime library.", "source_url": "https://docs.nvidia.com/cuda/index.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: NVIDIA CUDA Toolkit is offered as a free download/toolkit (official page titled Free Tools and Training, with Download Now), under NVIDIA licence terms. (accessed 2026-12-12).", "source_url": "https://developer.nvidia.com/cuda-toolkit", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No SPDX identifier was recorded: CUDA is proprietary NVIDIA software under toolkit licence terms."
   - "The exact latest stable CUDA Toolkit release and the driver version it requires were not recorded."

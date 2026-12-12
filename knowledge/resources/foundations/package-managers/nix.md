@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Also the engine behind NixOS and flakes-based development shells."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "2.36.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You need reproducible, atomic, multi-version software environments: dev shells, CI hermeticity, or declarative system configuration."
@@ -43,6 +43,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The NixOS/nix repository LICENSE states Nix is distributed under the GNU LGPLv2.1 license.", "source_url": "https://github.com/NixOS/nix/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Nix manual describes Nix as a purely functional package manager emphasizing declarative builds and reproducibility.", "source_url": "https://nixos.org/manual/nix/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.36.0 confirmed via Official NixOS download page, Nix section: 'Current version 2.36.0' (separate from NixOS 26.11 shown below). (accessed 2026-12-12).", "source_url": "https://nixos.org/download/", "source_tier": "tier1_official_primary", "version_scope": "2.36.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Nix minor release was not recorded; check nixos.org/manual release notes before pinning a channel."
 spec:

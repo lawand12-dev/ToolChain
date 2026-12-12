@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "OTP provides the BEAM runtime, supervision trees, and distribution middleware."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "29.2", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build soft-real-time distributed systems needing supervision, hot code upgrade, and fault isolation across many cheap nodes, such as chat, presence, and telecom."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The erlang/otp repository LICENSE.txt states OTP is distributed under the Apache License 2.0.", "source_url": "https://github.com/erlang/otp/blob/master/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Erlang documentation describes Erlang as a functional programming language and runtime for building concurrent, fault-tolerant distributed systems.", "source_url": "https://www.erlang.org/doc/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 29.2 confirmed via Official Erlang/OTP GitHub releases: 'OTP 29.2 Latest'. (accessed 2026-12-12).", "source_url": "https://github.com/erlang/otp/releases", "source_tier": "tier1_official_primary", "version_scope": "29.2", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable OTP release number was not recorded; check erlang.org downloads before pinning an OTP version."
 spec:
