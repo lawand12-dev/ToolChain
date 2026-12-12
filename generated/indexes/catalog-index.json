@@ -32123,7 +32123,7 @@
       ],
       "summary": "Comprehensive 2D plotting library and foundational Python visualization toolkit.",
       "latest_stable": "3.11.2",
-      "license_spdx": null,
+      "license_spdx": "PSF-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -42829,7 +42829,7 @@
       ],
       "summary": "A high performance Python library for data extraction, analysis, conversion & manipulation of PDF (and other) documents.",
       "latest_stable": "2.2",
-      "license_spdx": null,
+      "license_spdx": "AGPL-3.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
