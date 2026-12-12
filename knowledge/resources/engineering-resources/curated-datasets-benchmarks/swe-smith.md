@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public research dataset and code repository; exact licence expression was not verified for this record."
   status: "unknown"
 platforms: ["linux", "macos"]
@@ -35,7 +35,7 @@ software_status:
   note: "Synthetic SWE-bench-style instance generation by injecting bugs into Python codebases, used for agent training data."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official SWE-smith/SWE-smith repository publishes the SWE-smith dataset generation code and documentation.", source_url: "https://github.com/SWE-smith/SWE-smith", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The SWE-smith README documents generating synthetic SWE-bench-style instances by synthesizing bugs in Python repositories.", source_url: "https://github.com/SWE-smith/SWE-smith/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official SWE-bench/SWE-smith repo is MIT licensed ('MIT. Check LICENSE'), per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/SWE-bench/SWE-smith", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for code and generated dataset was not verified for this record on 2026-12-11; confirm in the repository before redistributing data."
   - "Latest stable release and dataset version were not pinned for this record; cite the dataset revision you trained on."

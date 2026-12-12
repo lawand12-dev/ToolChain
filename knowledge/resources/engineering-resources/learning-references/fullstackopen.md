@@ -23,7 +23,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Public university open course website; exact licence expression for course materials was not pinned for this record."
   status: "unknown"
 platforms: ["browser", "cross-platform"]
@@ -33,7 +33,7 @@ software_status:
   note: "University of Helsinki deep-web-development course covering React, state/effect patterns, Node/Express, GraphQL, SQL/NoSQL, and deployment topics."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Full Stack Open site presents the University of Helsinki course on modern web development with React and JavaScript exercises.", source_url: "https://fullstackopen.com/en/", source_tier: "tier1_official_primary", version_scope: "current course", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Full Stack Open part 0 introduces the course structure and working through parts including backend and GraphQL topics.", source_url: "https://fullstackopen.com/en/part0", source_tier: "tier1_official_primary", version_scope: "current course", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Course material is licensed under Creative Commons BY-NC-SA 3.0; free to use/distribute with attribution, commercial use forbidden without permission, per official site. (accessed 2026-12-12).", "source_url": "https://fullstackopen.com/en/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for course text/exercises was not pinned for this record on 2026-12-11; confirm on the course site before redistributing materials."
   - "Exact current part catalogue and prerequisites change over time and were not pinned for this record; check the course front page."

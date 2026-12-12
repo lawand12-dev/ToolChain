@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public collaborative benchmark repository; per-task licence terms vary and were not pinned for this record."
   status: "unknown"
 platforms: ["cross-platform"]
@@ -60,6 +60,7 @@ evidence:
   - {id: "ev-001", claim: "The official google/BIG-bench repository publishes the Beyond the Imitation Game collaborative benchmark for measuring language-model capabilities.", source_url: "https://github.com/google/BIG-bench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The BIG-bench paper describes 204 tasks across linguistics, math, reasoning, biology, physics, software development, and more, with human-rater baselines.", source_url: "https://arxiv.org/abs/2206.04615", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms google/BIG-bench license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/google/BIG-bench/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the Apache-2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/google/BIG-bench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Licence terms vary per contributed task and were not pinned for this record on 2026-12-11; confirm per task before redistributing items."
   - "Latest stable task subset/commit was not pinned for this record; cite the exact BIG-bench tasks and commit you scored."

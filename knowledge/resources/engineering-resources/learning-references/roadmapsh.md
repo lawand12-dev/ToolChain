@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Public community roadmaps website/repository; exact licence expression was not pinned for this record."
   status: "unknown"
 platforms: ["browser", "cross-platform"]
@@ -34,7 +34,7 @@ software_status:
   note: "Open-source roadmap website with interactive developer learning-path charts (frontend, backend, full-stack, AI, and more)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official kamranahmedse/roadmap.sh repository publishes the roadmap.sh website and roadmap content.", source_url: "https://github.com/kamranahmedse/roadmap.sh", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official roadmap.sh roadmaps page lists developer learning-path roadmaps across tracks.", source_url: "https://roadmap.sh/roadmaps", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official premium page states the free plan gives one-time allowances (20 AI chats, 2 AI courses with 5 lessons, 2 guides, 2 roadmaps, 2 quizzes) and Pro removes those limits. (accessed 2026-12-12).", "source_url": "https://roadmap.sh/premium", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for site code/content was not pinned for this record on 2026-12-11; confirm in the repository before redistributing roadmap content."
   - "Exact current roadmap catalogue (tracks/topics) changes over time and was not pinned for this record; check the roadmaps page."

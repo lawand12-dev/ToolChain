@@ -24,7 +24,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Publicly downloadable dataset files from the official page; a single SPDX licence expression covering the images and labels was not verified."
   status: "unknown"
 platforms: ["cross-platform"]
@@ -34,7 +34,7 @@ software_status:
   note: "Classic 1998 handwritten-digit benchmark; saturated as a capability signal but still used as a smoke-test and teaching dataset."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -58,6 +58,7 @@ security:
   trust_notes: "Download only the IDX/gzip files from the official page; treat any third-party loader scripts as untrusted code and review them before running."
 evidence:
   - {id: "ev-001", claim: "The official MNIST page by Yann LeCun presents the handwritten-digit dataset with 60,000 training and 10,000 test examples of 28x28 grayscale images.", source_url: "https://yann.lecun.com/exdb/mnist/", source_tier: "tier1_official_primary", version_scope: "current dataset page", observed_at: "2026-12-11"}
+  - {"id": "ev-002", "claim": "Official pricing page states: Authorized CVDF mirror page states Prof. Yann LeCun allowed CVDF to host a copy of MNIST (60k train/10k test) and links the original yann.lecun.com site, per mirror repo page. (accessed 2026-12-12).", "source_url": "https://github.com/cvdfoundation/mnist", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "A single licence expression covering the images, labels, and page files was not verified for this record on 2026-12-11; confirm terms on the official page before redistributing a derived copy."
   - "Variants such as EMNIST, Fashion-MNIST, and KMNIST are different datasets; cite MNIST specifically and do not mix its splits with variant splits."

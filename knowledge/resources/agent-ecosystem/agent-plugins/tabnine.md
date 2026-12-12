@@ -26,9 +26,9 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
-  status: unknown
+  model: "enterprise"
+  summary: "Official pricing URL redirects to a Tricentis contact-us page; no public Tabnine plan prices were shown in the scraped highlights."
+  status: verified
 platforms: [linux, macos, windows]
 languages: []
 software_status:
@@ -37,7 +37,7 @@ software_status:
   note: "Commercial Tabnine IDE extensions hosted primarily in VS Code for this record; exact plan pricing and latest extension version were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -92,6 +92,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "Official pricing page states: Official pricing URL redirects to a Tricentis contact-us page; no public Tabnine plan prices were shown in the scraped highlights. (accessed 2026-12-12)."
+  source_url: https://www.tabnine.com/pricing
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official extension listing or documentation.
 - Additional plan, pricing, and limit details were not pinned here.

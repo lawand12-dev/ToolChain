@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:38:21.000Z",
+  "generated_at": "2026-12-12T14:43:16.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3094,
   "items": [
@@ -1262,7 +1262,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "plugin:wshobson-agents",
@@ -1509,7 +1509,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:cifar-10",
@@ -1529,7 +1529,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:claude-md",
@@ -1569,7 +1569,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:coco",
@@ -1607,7 +1607,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:commit0",
@@ -1713,7 +1713,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:create-expo-app",
@@ -1780,7 +1780,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:create-react-app",
@@ -1916,7 +1916,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:cs50",
@@ -1935,7 +1935,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:cursor-rules",
@@ -2185,7 +2185,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:gemini-md",
@@ -2228,7 +2228,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:gpqa",
@@ -2308,7 +2308,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:in-toto",
@@ -2348,7 +2348,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:javascript30",
@@ -2367,7 +2367,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:json-schema-specification",
@@ -2589,7 +2589,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:mmlu",
@@ -2648,7 +2648,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:multi-swe-bench",
@@ -2939,7 +2939,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:paperbench",
@@ -3021,7 +3021,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:roo-rules",
@@ -3146,7 +3146,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:sv-create",
@@ -3233,7 +3233,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:swe-gym",
@@ -3276,7 +3276,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:system-design-primer",
@@ -3295,7 +3295,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:tau-bench",
@@ -3332,7 +3332,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:techempower-benchmarks",
@@ -3434,7 +3434,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:trae-rules",
@@ -3699,7 +3699,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "skill:addyosmani-agent-skills",
@@ -3824,7 +3824,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "skill:claude-code-templates",
@@ -3886,7 +3886,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "skill:everything-claude-code",
@@ -4074,7 +4074,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "skill:vercel-agent-skills",
@@ -17536,7 +17536,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:duckdb",
@@ -17597,7 +17597,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:duktape",
@@ -22439,7 +22439,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:gitpython",
@@ -22667,7 +22667,7 @@
       "license_spdx": null,
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:gluonts",
@@ -34496,7 +34496,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:multiprocess",
@@ -44238,7 +44238,7 @@
       "license_spdx": null,
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:rancher",
@@ -45780,7 +45780,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:remark-gfm",
@@ -49512,7 +49512,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:slugify",
@@ -59482,7 +59482,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:wrap-ansi",
@@ -60407,7 +60407,7 @@
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:zephyr",

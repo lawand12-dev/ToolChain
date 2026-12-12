@@ -22,7 +22,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Open-source software; exact licence terms were not pinned as one SPDX record here."
   status: "unknown"
 platforms: ["linux"]
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "The official suckless st site presents st as a simple Virtual Terminal emulator for X with compile-time configuration and a patch-based feature model.", source_url: "https://st.suckless.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Suckless project site documents st (suckless terminal)'s official product/documentation surface.", source_url: "https://suckless.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.9.3 confirmed via Official suckless download listing for st: newest tarball st-0.9.3.tar.gz (matches highest suckless git tag 0.9.3). (accessed 2026-12-12).", "source_url": "https://dl.suckless.org/st/", "source_tier": "tier1_official_primary", "version_scope": "0.9.3", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official suckless git LICENSE for st is the MIT/X Consortium License, per official st repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://git.suckless.org/st/plain/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check st.suckless.org before citing one."
   - "No single SPDX identifier is recorded here; check the st source licence file before redistributing patched builds."

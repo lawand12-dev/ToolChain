@@ -23,7 +23,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public benchmark repository; a single licence expression covering questions, answers, and code was not verified for this record."
   status: "unknown"
 platforms: ["cross-platform"]
@@ -57,6 +57,7 @@ evidence:
   - {id: "ev-001", claim: "The official hendrycks/test repository contains the MMLU dataset (57 tasks) and supporting evaluation materials.", source_url: "https://github.com/hendrycks/test", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The MMLU paper and project materials describe the 57-task multiple-choice benchmark across STEM, humanities, and social sciences.", source_url: "https://people.eecs.berkeley.edu/~hendrycks/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms hendrycks/test license MIT (accessed 2026-12-12).","source_url":"https://github.com/hendrycks/test/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the MIT license and states the test is available for download there, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/hendrycks/test", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "A single licence expression covering questions, answer keys, and code was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing data."
   - "The repository hosts several benchmarks besides MMLU; pin the exact dataset revision your scores cite."

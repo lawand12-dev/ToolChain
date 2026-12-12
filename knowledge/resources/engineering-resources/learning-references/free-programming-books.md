@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Public index; each linked book/course carries its own licence and access terms, not pinned here as one expression."
   status: "unknown"
 platforms: ["browser", "cross-platform"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "The official EbookFoundation/free-programming-books repository publishes community lists of free programming books and courses by language and topic.", source_url: "https://github.com/EbookFoundation/free-programming-books", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Ebook Foundation project site presents the free programming books index for browsing by language/topic.", source_url: "https://ebookfoundation.github.io/free-programming-books/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms EbookFoundation/free-programming-books license CC-BY-4.0 (accessed 2026-12-12).","source_url":"https://github.com/EbookFoundation/free-programming-books/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Each file in the repository is licensed under CC BY 4.0 and the list is of freely available programming books, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/EbookFoundation/free-programming-books", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Per-resource licence, quality, and availability vary and were not pinned resource-by-resource for this record on 2026-12-11; confirm at each linked source."
   - "List organization and entries change continuously; cite the date/commit consulted if you rely on a specific listing."

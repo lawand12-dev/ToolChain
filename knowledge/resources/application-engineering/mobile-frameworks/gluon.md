@@ -17,7 +17,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Gluon mixes open-source JavaFX components with commercial Gluon offerings; verify current licensing and pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -29,7 +29,7 @@ software_status:
   note: "Gluon Mobile is maintained on a slower cadence; check current GluonFX and JavaFX requirements before starting new work."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Gluon's official site presents Gluon Mobile for building native iOS and Android apps with Java and JavaFX.", source_url: "https://gluonhq.com/products/mobile/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Gluon documentation covers the GluonFX Maven plugin and JavaFX mobile deployment targets.", source_url: "https://docs.gluonhq.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Gluon Mobile repo (gluonhq/mobile) is listed under the GPL-2.0 license, per official repo page; product page states no price. (accessed 2026-12-12).", "source_url": "https://github.com/gluonhq/mobile", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Gluon Mobile version was not verified in this revision; check official Gluon Mobile releases."
   - "Exact Gluon Mobile licence terms per component and commercial pricing were not verified in this revision."

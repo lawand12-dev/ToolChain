@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Self-hosted commercial product; exact pricing/free-tier limits are not pinned here — check official Datalust pricing and licence agreement."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -92,6 +92,12 @@ evidence:
     source_url: https://datalust.com/download
     source_tier: tier1_official_primary
     version_scope: "2026.2"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "Official pricing page states: Seq pricing: free Individual license permits one person (multi-user use requires a subscription); Seq is only available by subscription, Datacenter $10,990/year, per official pricing page. (accessed 2026-12-12)."
+    source_url: https://datalust.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns:
   - "Exact licence/SPDX, pricing/free-tier limits, latest stable release, and metastore/storage requirements per version are not pinned here; check official Datalust docs/pricing."

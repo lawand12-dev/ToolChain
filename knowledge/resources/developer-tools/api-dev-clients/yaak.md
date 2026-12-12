@@ -23,7 +23,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Desktop client with free and paid tiers under Yaak's licence terms; exact current plan boundaries were not verified for this record."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "Yaak's official site distributes the client under Yaak licence terms from Mountain Loop; no single SPDX licence covers the product.", source_url: "https://yaak.app/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Yaak site describes the desktop API client, supported protocols, workspaces, and local-first workflow.", source_url: "https://github.com/mountain-loop/yaak", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms mountain-loop/yaak latest stable version 2026.9.1 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/mountain-loop/yaak/releases/tag/v2026.9.1","source_tier":"tier2_registry_advisory","version_scope":"2026.9.1","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Source is MIT licensed and can be built/run free for personal and commercial use; prebuilt binaries are free for personal use, license required for commercial use, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/mountain-loop/yaak", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check yaak.app downloads before citing one."
   - "Current free versus paid plan boundaries and licence terms were not verified as a pinned record on 2026-12-11."

@@ -17,7 +17,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Xamarin was a commercial Microsoft platform; current licensing and support terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-002", claim: "Microsoft .NET MAUI documentation presents .NET MAUI as the successor path for Xamarin.Forms applications, including migration guidance.", source_url: "https://learn.microsoft.com/dotnet/maui/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/xamarin/Xamarin.Forms/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 5.0.0-sr17 confirmed via Official GitHub xamarin/Xamarin.Forms latest release release-5.0.0-sr17, first on the releases page (final Xamarin.Forms service release; product superseded by .NET MAUI). (accessed 2026-12-12).", "source_url": "https://github.com/xamarin/Xamarin.Forms/releases/tag/release-5.0.0-sr17", "source_tier": "tier1_official_primary", "version_scope": "5.0.0-sr17", "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Official pricing page states: Repo LICENSE is The MIT License (copyright .NET Foundation Contributors), per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/xamarin/Xamarin.Forms/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact final Xamarin release versions per platform were not verified in this record."
   - "Historical Xamarin commercial licence terms were not verified in this record."

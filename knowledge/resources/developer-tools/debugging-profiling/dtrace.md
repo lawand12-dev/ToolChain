@@ -21,7 +21,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "DTrace ships with supported operating systems; exact licence terms differ by OS distribution and were not pinned as one SPDX record here."
   status: "unknown"
 platforms: ["linux", "macos"]
@@ -31,7 +31,7 @@ software_status:
   note: "Production dynamic tracing on Solaris, macOS, and BSDs; Linux tracing usually uses bpftrace/perf equivalents instead."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "DTrace.org presents DTrace as a dynamic tracing technology originating on Solaris and available across several operating systems.", source_url: "https://dtrace.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Oracle's DTrace guide documents providers, probes, the D scripting language, and production tracing workflows.", source_url: "https://docs.oracle.com/cd/E23823_01/html/819-5480/index.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: dtrace.org states DTrace is included by default with various operating systems including Solaris, Mac OS X and FreeBSD (no standalone price stated). (accessed 2026-12-12).", "source_url": "https://dtrace.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; DTrace versions with each operating system."
   - "Licence terms differ by operating-system distribution (historically CDDL on Solaris); no single SPDX identifier is recorded here."

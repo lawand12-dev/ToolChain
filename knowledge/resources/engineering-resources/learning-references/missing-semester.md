@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Public MIT course site and materials repository; exact licence/access terms were not pinned for this record."
   status: "unknown"
 platforms: ["linux", "macos", "windows", "browser"]
@@ -34,7 +34,7 @@ software_status:
   note: "MIT course on essential developer tooling missing from standard computer-science curricula, with lectures and exercises."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official MIT Missing Semester site presents a course on practical tools and workflows missing from standard CS education, with lectures and exercises.", source_url: "https://missing.csail.mit.edu/", source_tier: "tier1_official_primary", version_scope: "current course", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official missing-semester/missing-semester repository publishes the Missing Semester course website/materials source.", source_url: "https://github.com/missing-semester/missing-semester", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official MIT Missing Semester site states source code/material is licensed under CC BY-NC-SA, per official site page. (accessed 2026-12-12).", "source_url": "https://missing.csail.mit.edu/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence/access terms for lectures, slides, and exercises were not pinned for this record on 2026-12-11; confirm on the course site before redistributing materials."
   - "Exact current lecture and exercise list changes over time and was not pinned for this record; check the course site syllabus."

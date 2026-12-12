@@ -23,7 +23,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public scaffolding command from the Nuxt project; exact licence expression was not pinned for this record."
   status: "unknown"
 platforms: ["linux", "macos", "windows"]
@@ -33,7 +33,7 @@ software_status:
   note: "Current documented project-creation path in Nuxt installation documentation."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Nuxt installation documentation describes starting a project with npm create nuxt@latest.", source_url: "https://nuxt.com/docs/getting-started/installation", source_tier: "tier1_official_primary", version_scope: "current docs", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Nuxt website presents Nuxt as the Vue framework for full-stack applications.", source_url: "https://nuxt.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Nuxt site states Nuxt is and will always remain free and open source under the MIT License, per official Nuxt page. (accessed 2026-12-12).", "source_url": "https://nuxt.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for the scaffolding package and generated templates was not pinned for this record on 2026-12-11; confirm in Nuxt package notices."
   - "Latest stable release number was not pinned for this record; pin the create-nuxt/Nuxt versions used to scaffold each project."

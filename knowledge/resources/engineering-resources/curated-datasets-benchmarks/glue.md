@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Public task downloads from the official site/repository; component tasks carry differing terms, so no single SPDX licence expression was pinned."
   status: "unknown"
 platforms: ["cross-platform"]
@@ -35,7 +35,7 @@ software_status:
   note: "Standard multi-task NLU aggregate (Wang et al. 2018) across nine tasks plus a diagnostic set; test labels are server-scored."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official GLUE tasks page lists the nine tasks (CoLA, SST-2, MRPC, STS-B, QQP, MNLI, QNLI, RTE, WNLI) with per-task metrics and download links.", source_url: "https://gluebenchmark.com/tasks/", source_tier: "tier1_official_primary", version_scope: "current task list", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Wang et al. (arXiv:1810.03830) define GLUE as a multi-task benchmark for general language understanding with a diagnostic evaluation set.", source_url: "https://arxiv.org/abs/1810.03830", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official GLUE site offers a public leaderboard, paper and starter code with no price stated, per official site page. (accessed 2026-12-12).", "source_url": "https://gluebenchmark.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Component tasks originate from separate corpora with differing licence terms; no single SPDX expression covering all nine tasks and the baseline code was pinned for this record."
   - "Always name the tasks, metrics, and dev-vs-test split behind any GLUE aggregate; WNLI has only 634 train examples and unstable dev behaviour."

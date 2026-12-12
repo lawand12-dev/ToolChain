@@ -24,7 +24,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Public benchmark repository and datasets; exact licence expression for data and code was not verified for this record."
   status: "unknown"
 platforms: ["linux", "macos"]
@@ -34,7 +34,7 @@ software_status:
   note: "OLAP-focused benchmark (43+ queries in recent descriptions) measuring cold/hot query runtimes across analytical databases."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official ClickHouse/ClickBench repository contains ClickBench queries, per-system configurations, and run scripts for analytical benchmarks.", source_url: "https://github.com/ClickHouse/ClickBench", source_tier: "tier1_official_primary", version_scope: "main", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official ClickBench site publishes benchmark results and methodology for analytical database systems.", source_url: "https://clickbench.clickhouse.com", source_tier: "tier1_official_primary", version_scope: "current results", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Repository LICENSE is Creative Commons Attribution-NonCommercial-ShareAlike 4.0, per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/ClickHouse/ClickBench/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for benchmark code and generated data was not verified for this record on 2026-12-11; confirm in the repository before redistributing data."
   - "Latest stable query-set version was not pinned to a numbered release for this record; results pages are the living reference."

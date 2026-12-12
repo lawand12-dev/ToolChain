@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Public community curriculum repository; linked third-party courses have their own costs/terms per course and were not pinned as one expression."
   status: "unknown"
 platforms: ["browser", "cross-platform"]
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official ossu/computer-science repository publishes the OSSU Computer Science community curriculum sequencing free courses and texts by topic.", source_url: "https://github.com/ossu/computer-science", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-002","claim":"GitHub latest release confirms ossu/computer-science license MIT (accessed 2026-12-12).","source_url":"https://github.com/ossu/computer-science/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Repository is MIT licensed and states all or nearly all course material is available for free (some graded courses may charge), per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/ossu/computer-science", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact course sequence, links, and availability change over time and were not pinned for this record on 2026-12-11; cite the repository commit/date you followed."
   - "Licence/cost terms are per linked third-party course and were not pinned as a single expression for this record."

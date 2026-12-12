@@ -24,7 +24,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Download requires registering on image-net.org and agreeing to the dataset terms; no single SPDX licence expression was pinned for this record."
   status: "unknown"
 platforms: ["cross-platform"]
@@ -34,7 +34,7 @@ software_status:
   note: "ILSVRC 1000-class subset remains the standard large-scale image classification benchmark; access is gated by registration and terms agreement."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official ImageNet download page states this dataset spans 1000 object classes and contains 1,281,167 training, 50,000 validation, and 100,000 test images.", source_url: "https://www.image-net.org/download.php", source_tier: "tier1_official_primary", version_scope: "ILSVRC subset", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Russakovsky et al. (arXiv:1409.0575) describe the ImageNet Large Scale Visual Recognition Challenge benchmark and its classification task.", source_url: "https://arxiv.org/abs/1409.0575", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official download page requires login/requesting access and agreeing to terms of access; official-domain description frames use as non-commercial research/education (no price stated). (accessed 2026-12-12).", "source_url": "https://www.image-net.org/download", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence and permitted uses are governed by the gated ImageNet terms; no SPDX expression was pinned for this record. Confirm terms before redistributing or commercial use."
   - "Which ImageNet subset/year and archive revision was used must be cited with any score; this record pins the ILSVRC 1000-class counts only."

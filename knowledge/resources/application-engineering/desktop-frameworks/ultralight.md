@@ -17,7 +17,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "freemium"
   summary: "Commercial SDK licensing applies; confirm current Ultralight pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -58,6 +58,7 @@ evidence:
   - {id: "ev-001", claim: "Ultralight is offered as a commercial SDK on ultralightjs.com, so no single SPDX identifier is claimed in this record.", source_url: "https://ultralightjs.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ultralight site presents Ultralight as a lightweight, high-performance HTML renderer built for game and app developers.", source_url: "https://ultralightjs.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.3.0 confirmed via Official GitHub ultralight-ux/Ultralight tags: highest release tag v1.3.0 (no GitHub Releases published; ultralightjs.com exposes no version string to curl). (accessed 2026-12-12).", "source_url": "https://github.com/ultralight-ux/Ultralight/tags", "source_tier": "tier1_official_primary", "version_scope": "1.3.0", "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Licensing table: Free License for non-commercial use and commercial use by indie companies (<$100K annual revenue); paid Commercial License and Enterprise custom contracts available, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/ultralight-ux/Ultralight", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable SDK version was not verified in this revision; check the official Ultralight downloads."
   - "Current commercial pricing and license tiers were not verified in this revision."

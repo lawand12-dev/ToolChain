@@ -23,7 +23,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Open-source software; exact pricing terms were not pinned as one SPDX record here."
   status: "unknown"
 platforms: ["linux"]
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "rr-project.org presents rr as a lightweight recording and deterministic debugging tool for Linux that enhances GDB with replay.", source_url: "https://rr-project.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official rr-debugger/rr repository publishes rr's source, build instructions, and supported-platform requirements for Linux.", source_url: "https://github.com/rr-debugger/rr", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms rr-debugger/rr latest stable version 5.10.0 (accessed 2026-12-12).","source_url":"https://github.com/rr-debugger/rr/releases/tag/5.10.0","source_tier":"tier2_registry_advisory","version_scope":"5.10.0","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Repo LICENSE file grants permission free of charge to deal in the Software without restriction (MIT-style grant; file also contains GPLv2-or-later appendix text), per official LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/rr-debugger/rr/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check rr-project.org before citing one."
   - "No single SPDX identifier is recorded here; check the rr repository licence file before redistributing rr."

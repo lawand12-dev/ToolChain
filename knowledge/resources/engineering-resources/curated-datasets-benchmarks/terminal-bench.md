@@ -25,7 +25,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "open_source_free"
   summary: "Open benchmark repository; exact licence expression was not verified for this record."
   status: "unknown"
 platforms: ["linux"]
@@ -60,6 +60,7 @@ evidence:
   - {id: "ev-001", claim: "The official laude-institute/terminal-bench repository publishes Terminal-Bench tasks, the harness, and evaluation documentation.", source_url: "https://github.com/laude-institute/terminal-bench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Terminal-Bench README documents installation, running agents against tasks, and contributing new tasks.", source_url: "https://github.com/laude-institute/terminal-bench/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms laude-institute/terminal-bench license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/laude-institute/terminal-bench/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the Apache-2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/laude-institute/terminal-bench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number and CLI command surface were not pinned for this record on 2026-12-11; confirm against the repository README before scripting."
   - "Licence expression was not verified for this record; confirm in the repository LICENSE before redistributing tasks or results."

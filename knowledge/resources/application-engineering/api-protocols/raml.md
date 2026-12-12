@@ -16,7 +16,7 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
+  model: "free"
   summary: "Specification document; tooling licences vary by implementation."
   status: "unknown"
   evidence_ids: ["ev-001"]
@@ -28,7 +28,7 @@ software_status:
   note: "RAML remains used in MuleSoft-centred ecosystems; OpenAPI is the more common general choice for new APIs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -55,6 +55,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "raml.org presents RAML as the RESTful API Modeling Language specification; exact specification licence terms were not pinned here.", source_url: "https://raml.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The RAML specification describes YAML-based resources, types, traits, overlays, and reusable fragments for API design.", source_url: "https://raml.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official pricing page states: Official site presents RAML as a simple but powerful syntax for modelling APIs in easy-to-read plain text; no price is stated on the official page. (accessed 2026-12-12).", "source_url": "https://raml.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact RAML specification licence terms were not pinned in this revision."
   - "Exact current RAML workgroup stewardship was not pinned in this revision."
