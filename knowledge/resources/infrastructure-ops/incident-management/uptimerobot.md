@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:uptimerobot"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "UptimeRobot"
 aliases: []
@@ -57,7 +57,14 @@ fit:
   tradeoffs:
     - statement: "Simple external checks with a generous free plan, traded against EUR-denominated paid tiers and no incident-management workflow depth."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:better-stack"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: Both monitor uptime and alert on downtime; UptimeRobot focuses on uptime checks, Better Stack bundles logs and error tracking.
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

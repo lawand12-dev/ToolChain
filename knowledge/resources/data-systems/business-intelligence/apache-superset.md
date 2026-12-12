@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apache-superset"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Apache Superset"
 aliases: ["superset"]
@@ -57,7 +57,14 @@ fit:
   tradeoffs:
     - statement: "Full open-source BI control, traded against operating the app, metadata database, cache, and upgrades yourself."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:metabase"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: Both are open-source BI dashboards over SQL warehouses; Superset is Apache-governed with a deeper charting surface, Metabase targets simpler self-serve analytics.
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"

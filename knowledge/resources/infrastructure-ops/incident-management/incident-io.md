@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:incident-io"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "incident.io"
 aliases: []
@@ -63,7 +63,14 @@ fit:
   tradeoffs:
     - statement: "Chat-native incident flow and simpler per-user pricing, traded against a proprietary SaaS workflow model."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: "tech:pagerduty"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: Both coordinate incident response and on-call; incident.io is Slack-native, PagerDuty is the broad incumbent platform.
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

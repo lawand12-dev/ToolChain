@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cube"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Cube"
 aliases: ["cube-js", "Cube Core"]
@@ -59,7 +59,14 @@ fit:
   tradeoffs:
     - statement: "Governed metrics portable between open-source Cube Core and Cube Cloud, traded against modelling/ops work and hourly cloud infrastructure pricing."
       evidence_ids: ["ev-001", "ev-002", "ev-003"]
-relationships: []
+relationships:
+  - target_id: "tech:lightdash"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: Cube semantic models can feed Lightdash dashboards; Cube governs metrics, Lightdash renders dbt-based analytics.
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
