@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:amplitude"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Amplitude"
 aliases: []
@@ -26,9 +26,22 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "freemium"
-  summary: "Proprietary SaaS by plan and tracked/user-event volume; current prices belong on official Amplitude pricing docs and are not pinned here."
-  status: "unknown"
+  summary: "Freemium analytics priced by plan and event volume; Free/Plus/Growth/Enterprise plan pricing verified on the official pricing page."
+  status: "verified"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0; 2M events/month, no credit card required."
+    - name: "Plus"
+      price_usd_month: null
+      summary: "Starts at $0 for the first 2M events/month; volume-priced beyond (e.g. $94/month estimated at 3M events/month on monthly payment)."
+    - name: "Growth"
+      price_usd_month: null
+      summary: "Custom event-based pricing; contact sales."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom event-based pricing; contact sales."
 platforms: ["browser", "ios", "android", "cloud", "linux", "macos"]
 software_status:
   state: "active"

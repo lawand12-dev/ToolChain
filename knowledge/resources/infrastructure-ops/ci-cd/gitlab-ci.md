@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gitlab-ci"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "GitLab CI/CD"
 aliases: []
@@ -26,9 +26,19 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "freemium"
-  summary: "GitLab offers free and paid SaaS/self-managed tiers for CI minutes and features; current prices belong on official GitLab pricing docs and are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Freemium DevSecOps SaaS; Free/Premium/Ultimate per-user prices verified on the official GitLab pricing page (CI/CD minutes included by plan)."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-003"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0 per user per month; 400 compute minutes per top-level group per month on GitLab.com."
+    - name: "Premium"
+      price_usd_month: 29
+      summary: "$29 per user per month billed annually."
+    - name: "Ultimate"
+      price_usd_month: null
+      summary: "Custom pricing; contact sales."
 platforms: ["linux", "cloud"]
 languages: ["YAML"]
 software_status:
@@ -81,6 +91,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official GitLab pricing page lists Free, Premium and Ultimate plans priced per user per month, with CI/CD compute minutes by plan (accessed 2026-12-12)."
+    source_url: "https://about.gitlab.com/pricing/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
 unknowns:
   - "Exact current SaaS minute allowances and tier prices change over time; check official GitLab pricing docs before budgeting."
 spec:

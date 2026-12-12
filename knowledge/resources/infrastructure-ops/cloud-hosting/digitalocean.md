@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:digitalocean"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "DigitalOcean"
 aliases: []
@@ -26,9 +26,25 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "usage_based"
-  summary: "Proprietary cloud billed hourly/monthly by Droplet plan, managed service, and usage; current prices belong on official DigitalOcean pricing docs and are not pinned here."
-  status: "unknown"
+  summary: "Usage-based cloud pricing by product; starting monthly prices for Droplets, Spaces, Volumes, Kubernetes and Managed Databases verified on the official pricing page."
+  status: "verified"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: "Droplets"
+      price_usd_month: 4
+      summary: "Starting at $4/month per Droplet."
+    - name: "Spaces"
+      price_usd_month: 5
+      summary: "Starting at $5/month for object storage."
+    - name: "Volumes"
+      price_usd_month: 10
+      summary: "Starting at $10/month for block storage."
+    - name: "Kubernetes"
+      price_usd_month: 12
+      summary: "Starting at $12/month; free control plane."
+    - name: "Managed Databases"
+      price_usd_month: 15
+      summary: "Starting at $15/month per managed database."
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:render"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Render"
 aliases: []
@@ -26,9 +26,22 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "usage_based"
-  summary: "Proprietary hosted platform billed by instance type and usage; current prices belong on official pricing docs and are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "PaaS with workspace plans plus metered compute; Hobby/Pro/Scale/Enterprise monthly workspace fees verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-003"]
+  tiers:
+    - name: "Hobby"
+      price_usd_month: 0
+      summary: "$0/month plus compute; up to 25 services."
+    - name: "Pro"
+      price_usd_month: 25
+      summary: "$25/month plus compute."
+    - name: "Scale"
+      price_usd_month: 499
+      summary: "$499/month plus compute."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom pricing; contact sales."
 platforms: ["browser", "cloud"]
 software_status:
   state: "active"
@@ -80,6 +93,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official Render pricing page lists Hobby, Pro, Scale and Enterprise workspace plans priced per month plus compute (accessed 2026-12-12)."
+    source_url: "https://render.com/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
 unknowns:
   - "Exact current instance pricing, free-tier limits, and region availability change over time; check official Render pricing docs before budgeting."
 spec:

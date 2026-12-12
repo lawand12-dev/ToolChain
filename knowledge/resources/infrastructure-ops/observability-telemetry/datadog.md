@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:datadog"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Datadog"
 aliases: []
@@ -26,9 +26,19 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "usage_based"
-  summary: "Proprietary SaaS billed per host, ingestion volume, and product module; current prices belong on official Datadog pricing docs and are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Usage-based pricing by product module, hosts and ingestion; Infrastructure Monitoring Basic/Pro/Enterprise per-host prices verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-003"]
+  tiers:
+    - name: "Basic"
+      price_usd_month: null
+      summary: "Priced per host per month; contact sales (no dollar amount shown for Basic on the pricing page)."
+    - name: "Pro"
+      price_usd_month: 15
+      summary: "$15 per host per month billed annually ($18 on-demand)."
+    - name: "Enterprise"
+      price_usd_month: 23
+      summary: "$23 per host per month billed annually ($27 on-demand)."
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 languages: ["Python", "Go"]
 software_status:
@@ -88,6 +98,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official Datadog pricing page lists Infrastructure Monitoring Basic, Pro and Enterprise host plans priced per host per month, plus per-product module pricing (accessed 2026-12-12)."
+    source_url: "https://www.datadoghq.com/pricing/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
 unknowns:
   - "Exact current prices per host/ingested GB and module differ by contract; check official Datadog pricing before budgeting."
 spec:

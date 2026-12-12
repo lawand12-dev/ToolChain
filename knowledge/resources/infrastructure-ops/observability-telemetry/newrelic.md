@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:newrelic"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "New Relic"
 aliases: []
@@ -26,9 +26,22 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "usage_based"
-  summary: "Proprietary SaaS billed by data ingestion and full/platform users; current prices belong on official New Relic pricing docs and are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Usage-based observability by data ingest and users; Free/Standard/Pro/Enterprise edition terms verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-003"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0; 100 GB/month data ingest included, unlimited basic users, one free full platform user."
+    - name: "Standard"
+      price_usd_month: null
+      summary: "Full platform users $10 for the first user and $99 per additional user per month (max 5); core users $49/user/month; ingest $0.40/GB beyond the free 100 GB."
+    - name: "Pro"
+      price_usd_month: null
+      summary: "Full platform users $349/user/month on annual commitment ($418.80 month-to-month); core users $49/user/month; ingest $0.40/GB beyond the free 100 GB."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Contact sales for custom pricing; core users listed at $49/user/month, full platform users custom."
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 languages: ["Java", "Python", "Node.js"]
 software_status:
@@ -88,6 +101,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official New Relic pricing page lists Free, Standard, Pro and Enterprise editions with usage-based data ingest and per-user prices (accessed 2026-12-12)."
+    source_url: "https://newrelic.com/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
 unknowns:
   - "Exact current ingestion allowances and per-user prices change over time; check official New Relic pricing before budgeting."
 spec:

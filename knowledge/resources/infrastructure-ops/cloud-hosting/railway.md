@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:railway"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Railway"
 aliases: []
@@ -26,9 +26,25 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "usage_based"
-  summary: "Proprietary hosted platform billed by resource usage; current prices belong on official pricing docs and are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Usage-based PaaS billed per second plus plan fees; Free Trial/Free/Hobby/Pro/Enterprise monthly fees verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-003"]
+  tiers:
+    - name: "Free Trial"
+      price_usd_month: 0
+      summary: "$0/month fee with a $5 one-time credit for 30 days."
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0/month with $5/month of included usage credits."
+    - name: "Hobby"
+      price_usd_month: 5
+      summary: "$5/month including $5/month of usage credits."
+    - name: "Pro"
+      price_usd_month: 20
+      summary: "$20/month per workspace including $20/month of usage credits."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom pricing; contact sales."
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -87,6 +103,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official Railway pricing page lists Free Trial, Free, Hobby, Pro and Enterprise plans with monthly plan fees and per-second usage rates (accessed 2026-12-12)."
+    source_url: "https://railway.com/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
 unknowns:
   - "Exact current pricing, usage allowances, and available regions change over time; check official Railway pricing docs before budgeting."
   - "Latest Railway CLI release number is not pinned in this partially verified entry."

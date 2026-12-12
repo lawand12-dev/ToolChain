@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:auth0"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Auth0"
 aliases: ["Auth0 by Okta"]
@@ -20,9 +20,22 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "freemium"
-  summary: "Hosted SaaS with free and paid usage-based plans; confirm current Auth0 pricing before budgeting."
-  status: "unknown"
-  evidence_ids: ["ev-001"]
+  summary: "Freemium identity SaaS priced by monthly active users; Free/Essentials/Professional starting prices verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-003"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0/month; up to 25,000 monthly active users."
+    - name: "Essentials"
+      price_usd_month: 35
+      summary: "B2C from $35/month at 500 MAUs (B2B starting price $150/month); scales by MAU tier."
+    - name: "Professional"
+      price_usd_month: 240
+      summary: "B2C from $240/month at 500 MAUs (B2B starting price $800/month)."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Contact us; custom pricing."
 platforms: ["cloud", "browser"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -65,6 +78,12 @@ evidence:
     source_url: "https://auth0.com/docs"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official Auth0 pricing page lists Free, Essentials, Professional and Enterprise plans priced by monthly active users for B2C and B2B use cases (accessed 2026-12-12)."
+    source_url: "https://auth0.com/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
 unknowns: ["Exact latest stable version was not verified in this revision; check official releases.", "Auth0 pricing, MAU limits, and plan-gated features were not verified in this revision; check the official Auth0 pricing page."]
 spec:
   service_model: "saas_api"

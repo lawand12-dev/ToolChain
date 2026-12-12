@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bitwarden"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Bitwarden"
 aliases: []
@@ -28,9 +28,25 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "freemium"
-  summary: "Open-source server/clients free to self-host with free individual cloud tier; team/enterprise and Secrets Manager pricing are subscription-based and not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Freemium password manager with free self-hosting; cloud plan prices verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-004"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0; basic password management, always free."
+    - name: "Premium"
+      price_usd_month: 1.65
+      summary: "$1.65/month billed annually at $19.80 per individual account."
+    - name: "Families"
+      price_usd_month: 3.99
+      summary: "$3.99/month billed annually at $47.88; up to 6 users."
+    - name: "Teams"
+      price_usd_month: 4
+      summary: "$4/month per user billed annually."
+    - name: "Enterprise"
+      price_usd_month: 6
+      summary: "$6/month per user billed annually."
 platforms: ["linux", "macos", "windows", "browser", "ios", "android", "cloud"]
 languages: ["C#"]
 software_status:
@@ -95,6 +111,12 @@ evidence:
     source_url: https://github.com/bitwarden/server/releases/tag/v2026.11.3
     source_tier: tier2_registry_advisory
     version_scope: "2026.11.3"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official Bitwarden pricing page lists Free, Premium, Families, Teams and Enterprise plans with monthly prices billed annually (accessed 2026-12-12).
+    source_url: https://bitwarden.com/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns:
   - "Exact current plan pricing/limits per product (Passwords, Secrets Manager, enterprise) and latest server release are not pinned here; check official Bitwarden pricing/help and bitwarden/server releases."

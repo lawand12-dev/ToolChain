@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deno-deploy"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Deno Deploy"
 aliases: ["Deno Deploy Classic"]
@@ -26,9 +26,22 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "freemium"
-  summary: "Proprietary hosted platform with free and paid usage tiers; current limits and prices belong on official Deno Deploy pricing docs and are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Freemium edge hosting with usage-based overages; Free/Pro/Builder/Enterprise monthly prices verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-003"]
+  tiers:
+    - name: "Free"
+      price_usd_month: 0
+      summary: "$0/month; 1M requests/month included."
+    - name: "Pro"
+      price_usd_month: 20
+      summary: "$20/month; 5M requests/month included, then $2/M."
+    - name: "Builder"
+      price_usd_month: 200
+      summary: "$200/month; 25M requests/month included, then $2/M."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom pricing; contact us."
 platforms: ["browser", "cloud", "edge"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -88,6 +101,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official Deno Deploy pricing page lists Free, Pro, Builder and Enterprise plans with monthly prices and included requests (accessed 2026-12-12)."
+    source_url: "https://deno.com/deploy/pricing"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-12"
 unknowns:
   - "Exact current tier limits, prices, regions (deploy architecture generations), and runtime constraints change; check official Deno Deploy docs before budgeting."
 spec:

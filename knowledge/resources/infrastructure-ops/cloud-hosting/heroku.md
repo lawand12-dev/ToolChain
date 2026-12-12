@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:heroku"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Heroku"
 aliases: []
@@ -28,9 +28,28 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "usage_based"
-  summary: "Proprietary PaaS billed per dyno/web process and add-on tiers; the heroku CLI client is open source but current platform prices are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "PaaS billed per dyno and managed data service; Cedar dyno types and monthly prices verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-004"]
+  tiers:
+    - name: "Eco"
+      price_usd_month: 5
+      summary: "$5/month per dyno; 0.5 GB RAM, sleeps after 30 minutes of inactivity."
+    - name: "Basic"
+      price_usd_month: 7
+      summary: "$7/month per dyno; 0.5 GB RAM, always on."
+    - name: "Standard-1X"
+      price_usd_month: 25
+      summary: "$25/month per dyno; 0.5 GB RAM."
+    - name: "Standard-2X"
+      price_usd_month: 50
+      summary: "$50/month per dyno; 1 GB RAM."
+    - name: "Performance-M"
+      price_usd_month: 250
+      summary: "$250/month per dyno; 2.5 GB RAM, dedicated compute."
+    - name: "Performance-L"
+      price_usd_month: 500
+      summary: "$500/month per dyno; 14 GB RAM, dedicated compute."
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -93,6 +112,12 @@ evidence:
     claim: "GitHub latest release confirms heroku/cli license ISC (accessed 2026-12-12)."
     source_url: https://github.com/heroku/cli/releases/latest
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official Heroku pricing page lists Eco, Basic, Standard and Performance dyno types priced per month (accessed 2026-12-12).
+    source_url: https://www.heroku.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
 unknowns:

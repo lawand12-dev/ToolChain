@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tailscale"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Tailscale"
 aliases: []
@@ -28,9 +28,22 @@ license:
   evidence_ids: ["ev-001"]
 pricing:
   model: "freemium"
-  summary: "Proprietary hosted coordination service with free and paid plans by users/devices/features; current prices belong on official Tailscale pricing docs and are not pinned here."
-  status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  summary: "Freemium coordination service; Personal/Standard/Premium/Enterprise per-user prices verified on the official pricing page."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-002", "ev-004"]
+  tiers:
+    - name: "Personal"
+      price_usd_month: 0
+      summary: "$0 free forever; up to 6 users."
+    - name: "Standard"
+      price_usd_month: 8
+      summary: "$8 per user per month."
+    - name: "Premium"
+      price_usd_month: 18
+      summary: "$18 per user per month."
+    - name: "Enterprise"
+      price_usd_month: null
+      summary: "Custom pricing; contact sales."
 platforms: ["linux", "macos", "windows", "ios", "android", "cloud"]
 languages: ["Go"]
 software_status:
@@ -79,6 +92,12 @@ evidence:
     claim: "GitHub latest release confirms tailscale/tailscale license BSD-3-Clause (accessed 2026-12-12)."
     source_url: https://github.com/tailscale/tailscale/releases/latest
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: Official Tailscale pricing page lists Personal, Standard, Premium and Enterprise plans priced per user per month (accessed 2026-12-12).
+    source_url: https://tailscale.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
 unknowns:
