@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Miniconda/Miniforge installers; environment.yml captures channels and dependencies incl. compiled libraries."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "26.11.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You need reproducible scientific/Python environments with compiled binary dependencies (BLAS, GDAL, CUDA-adjacent libs) across OSes."
@@ -46,6 +46,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The conda/conda repository LICENSE.txt states Conda is distributed under the BSD 3-clause license.", "source_url": "https://github.com/conda/conda/blob/main/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Conda documentation describes Conda as an open-source package and environment manager for any language, especially Python scientific stacks.", "source_url": "https://docs.conda.io/projects/conda/en/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 26.11.0 confirmed via Official conda/conda GitHub latest release tag 26.11.0. (accessed 2026-12-12).", "source_url": "https://github.com/conda/conda/releases/tag/26.11.0", "source_tier": "tier1_official_primary", "version_scope": "26.11.0", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Conda release minor was not recorded; check docs.conda.io releases before pinning a conda version."
 spec:

@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.24.0"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ evidence:
   - {id: "ev-001", claim: "curl is licensed under its own licence text inspired by MIT/X but not identical to MIT, per the curl copyright page.", source_url: "https://curl.se/docs/copyright.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official curl manual documents transfer options, HTTP behaviour, protocols, authentication, and TLS-related flags.", source_url: "https://curl.se/docs/manpage.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies ISC terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/curl/curl/HEAD/COPYING", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-004", "claim": "Latest stable version 8.24.0 confirmed via Official curl download page: 'Version: curl 8.24.0, Release date: 2026-12-09'; GitHub latest release tag curl-8_24_0 agrees. (accessed 2026-12-12).", "source_url": "https://curl.se/download.html", "source_tier": "tier1_official_primary", "version_scope": "8.24.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable curl release was not pinned for this record on 2026-12-11; check curl.se/changes.html before citing one."
   - "No single SPDX identifier is claimed: the curl licence is MIT/X-inspired but not identical to MIT; see curl.se/docs/copyright.html."

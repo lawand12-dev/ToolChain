@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Accumulo GitHub repository publishes Accumulo under the Apache License 2.0.", source_url: https://github.com/apache/accumulo, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Apache Accumulo documentation covers installation, security labels, iterators, and administration.", source_url: https://accumulo.apache.org/docs/current/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.0.0 confirmed via Official Apache Accumulo downloads page: 'Accumulo 3.0.0 (Latest non-LTM)'; 4.0.0-alpha-1 is listed as Alpha and excluded. The 2.1.6 line is labelled 'Latest LTM'. (accessed 2026-12-12).", "source_url": "https://accumulo.apache.org/downloads/", "source_tier": "tier1_official_primary", "version_scope": "3.0.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Accumulo release support windows and Hadoop and ZooKeeper version compatibility were not verified in this record."

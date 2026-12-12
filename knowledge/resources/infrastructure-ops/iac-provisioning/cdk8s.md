@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream from the CDK8s/AWS team; CDK8s releases track Kubernetes API versions independently of cluster releases."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.70.131"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 2.70.131 confirmed via npm registry 'cdk8s' package latest dist-tag: 2.70.131 (the cdk8s-team/cdk8s GitHub latest release is a 'redirect' placeholder tag, so npm is the version channel). (accessed 2026-12-12)."
+    source_url: https://www.npmjs.com/package/cdk8s
+    source_tier: tier1_official_primary
+    version_scope: "2.70.131"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable CDK8s release and supported Kubernetes API versions are not pinned here; check cdk8s-team/cdk8s releases and pin construct/library versions per repo."
 spec:

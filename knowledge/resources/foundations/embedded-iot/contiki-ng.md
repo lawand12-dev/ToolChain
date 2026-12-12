@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Research-born IoT OS with Cooja network simulator and extensive wireless examples."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "5.2", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build low-power IPv6 sensor/mesh firmware for constrained radios and want simulation before hardware."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The contiki-ng/contiki-ng repository LICENSE states Contiki-NG is distributed under the BSD 3-clause license.", "source_url": "https://github.com/contiki-ng/contiki-ng/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Contiki-NG documentation describes Contiki-NG as an open-source operating system for the Internet of Things with IPv6 networking support.", "source_url": "https://docs.contiki-ng.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 5.2 confirmed via Official contiki-ng/contiki-ng GitHub latest release tag release/v5.2. (accessed 2026-12-12).", "source_url": "https://github.com/contiki-ng/contiki-ng/releases/tag/release/v5.2", "source_tier": "tier1_official_primary", "version_scope": "5.2", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Contiki-NG release was not recorded; check docs.contiki-ng.org before pinning."
   - "Per-board radio driver maturity for your target hardware was not recorded."

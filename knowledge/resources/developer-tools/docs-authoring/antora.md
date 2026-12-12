@@ -32,11 +32,11 @@ software_status:
   note: "Built by the Asciidoctor lead maintainers for versioned multi-repo doc sets; content stays in Git repositories."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.2.3"
   tracked_majors: []
 fit:
   use_when:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Antora GitLab repository publishes Antora under the Mozilla Public License 2.0 terms.", source_url: "https://gitlab.com/antora/antora", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Antora documentation covers playbooks, components, versions, content repositories, and UI bundles.", source_url: "https://docs.antora.org/antora/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.2.3 confirmed via Official Antora GitLab repository tags: latest tag v3.2.3 'release 3.2.3' (2026-11-15); npm @antora/cli latest 3.2.3 agrees. (accessed 2026-12-12).", "source_url": "https://gitlab.com/antora/antora/-/tags", "source_tier": "tier1_official_primary", "version_scope": "3.2.3", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the Antora project releases before citing one."
   - "UI bundle templates carry their own licensing; confirm terms for any custom bundle you ship."

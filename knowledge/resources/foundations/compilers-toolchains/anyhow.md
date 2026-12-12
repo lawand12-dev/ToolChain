@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Application-level error handling crate; libraries that expose their own error types typically use a derive-based crate instead."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.0.105", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You write a Rust application or binary and want any fallible call to propagate with ? into one Result type, attaching context as errors bubble up."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "opens
 evidence:
   - {"id": "ev-001", "claim": "The dtolnay/anyhow repository contains LICENSE-MIT and LICENSE-APACHE files and states anyhow is licensed under either the Apache License 2.0 or the MIT license at your option.", "source_url": "https://github.com/dtolnay/anyhow/blob/master/LICENSE-MIT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The dtolnay/anyhow README describes anyhow::Error as a trait-object error type for Rust applications, using anyhow::Result with ? propagation, Context for attaching context, and anyhow!/bail! macros for one-off errors.", "source_url": "https://github.com/dtolnay/anyhow", "source_tier": "tier1_official_primary", "version_scope": "1.x", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.0.105 confirmed via crates.io anyhow crate: max_stable_version 1.0.105; GitHub latest release tag 1.0.105 agrees. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/anyhow", "source_tier": "tier1_official_primary", "version_scope": "1.0.105", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable anyhow 1.x minor was not recorded; pin the anyhow crate version in Cargo.lock before production."
   - "Whether a given codebase should expose typed library errors instead of anyhow types was not recorded; that choice depends on the crate boundary."

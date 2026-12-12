@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.13"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Beanstalkd GitHub repository publishes Beanstalkd under the MIT License.", source_url: https://github.com/beanstalkd/beanstalkd, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Beanstalkd protocol documentation covers tubes, connections, job states, priorities, and delays.", source_url: https://github.com/beanstalkd/beanstalkd/blob/master/doc/protocol.md, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.13 confirmed via Official beanstalkd/beanstalkd GitHub tags: highest version tag is v1.13 (followed by v1.12, v1.11...); no release is marked Latest. (accessed 2026-12-12).", "source_url": "https://github.com/beanstalkd/beanstalkd/tags", "source_tier": "tier1_official_primary", "version_scope": "1.13", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Beanstalkd release cadence and packaging support per platform were not verified in this record."

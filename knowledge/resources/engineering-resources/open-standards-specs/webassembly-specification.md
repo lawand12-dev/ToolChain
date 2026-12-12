@@ -34,11 +34,11 @@ software_status:
   note: "Core WebAssembly specification with reference interpreter and official test suite, published in formatted form online."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.0"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official WebAssembly/spec repository holds sources for the WebAssembly specification, a reference interpreter, and the official test suite.", source_url: "https://github.com/WebAssembly/spec", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The formatted core specification defines structure, types, instructions, validation, execution, and binary/text formats for WebAssembly.", source_url: "https://webassembly.github.io/spec/core/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 3.0 confirmed via Official WebAssembly core specification page header: 'WebAssembly 3.0 (2026-12-11)' / 'Release 3.0'; repo tag wg-3.0. (accessed 2026-12-12).", "source_url": "https://webassembly.github.io/spec/core/", "source_tier": "tier1_official_primary", "version_scope": "3.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for specification text, reference interpreter, and tests was not pinned for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable specification version was not pinned for this record; declare the WebAssembly version your producers and runtimes target."

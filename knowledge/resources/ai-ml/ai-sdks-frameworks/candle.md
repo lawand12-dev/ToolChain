@@ -40,11 +40,11 @@ software_status:
   note: "Example-driven Rust framework (candle-core plus candle-transformers/nn) emphasising minimal, hackable implementations."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.11.1"
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Candle repository (huggingface/candle) is MIT-licensed and presents a minimal Rust ML framework for transformers.", "source_url": "https://github.com/huggingface/candle", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Hugging Face Candle documentation describes candle-core tensors, devices, and model examples.", "source_url": "https://huggingface.co/docs/candle/index", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 0.11.1 confirmed via crates.io candle-core crate (the record's crates_crate external_id): max_stable_version 0.11.1. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/candle-core", "source_tier": "tier1_official_primary", "version_scope": "0.11.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact crate versions for candle-core/candle-transformers and backend feature flags change per release and were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

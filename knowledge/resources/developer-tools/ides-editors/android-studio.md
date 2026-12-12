@@ -35,7 +35,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.2.3"
   tracked_majors: []
 fit:
   use_when:
@@ -57,8 +57,8 @@ evidence:
   - {id: "ev-002", claim: "Official Android developer documentation introduces Android Studio setup, the SDK Manager, emulator, and Gradle-based projects.", source_url: "https://developer.android.com/studio/intro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-003", claim: "Official Android developer page for downloading Android Studio builds for supported desktop platforms.", source_url: "https://developer.android.com/studio#downloads", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-004", "claim": "Official pricing page states: Free to download from official Android Developers download page (Windows, Mac and Linux packages listed) under Google SDK licence terms. (accessed 2026-12-12).", "source_url": "https://developer.android.com/studio", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Latest stable version 2026.2.3 confirmed via Official Android Studio releases page download offer heading: 'Download Android Studio Rabbit 3 | 2026.2.3' (latest stable channel download on the page). (accessed 2026-12-12).", "source_url": "https://developer.android.com/studio/releases", "source_tier": "tier1_official_primary", "version_scope": "2026.2.3", "observed_at": "2026-12-12"}
 unknowns:
-  - "Exact latest stable version number was not pinned for this record on 2026-12-11; check the official release notes before citing one."
   - "Component licences inside the bundled SDK vary by component and were not collapsed into one SPDX identifier."
 spec:
   interface: "gui"

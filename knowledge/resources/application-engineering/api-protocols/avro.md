@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.12.2"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Apache Avro is distributed under the Apache License 2.0 in the apache/avro repository on GitHub.", source_url: "https://github.com/apache/avro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache Avro documentation covers JSON schemas, binary and JSON encodings, code generation, and schema resolution rules.", source_url: "https://avro.apache.org/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.12.2 confirmed via Official apache/avro GitHub latest release tag release-1.12.2; Maven Central org.apache.avro:avro release 1.12.2 and dlcdn.apache.org/avro/avro-1.12.2/ agree. (accessed 2026-12-12).", "source_url": "https://github.com/apache/avro/releases/tag/release-1.12.2", "source_tier": "tier1_official_primary", "version_scope": "1.12.2", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Avro version per language implementation was not verified in this revision; check the official Avro releases."
   - "Schema-registry product features are separate from core Avro and were not pinned in this revision."

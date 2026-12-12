@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream from AWS; Chalice releases track Python/AWS runtime support independently of deployed Lambda runtimes."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.34.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 1.34.0 confirmed via PyPI chalice package latest release 1.34.0 (aws/chalice). (accessed 2026-12-12)."
+    source_url: https://pypi.org/project/chalice/
+    source_tier: tier1_official_primary
+    version_scope: "1.34.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Chalice release and supported Python/Lambda runtime matrix are not pinned here; check aws/chalice releases/docs and pin runtime versions per app."
 spec:

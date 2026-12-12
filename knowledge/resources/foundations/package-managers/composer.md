@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Resolves from Packagist by default; installs into vendor/ with PSR-4 autoloading."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.11.4", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build PHP applications or libraries and need Packagist dependency resolution, autoloading, and a committed composer.lock."
@@ -43,6 +43,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "Packagist", "opens
 evidence:
   - {"id": "ev-001", "claim": "The composer/composer repository LICENSE states Composer is distributed under the MIT License.", "source_url": "https://github.com/composer/composer/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Composer documentation describes Composer as a dependency manager for PHP that pulls libraries from Packagist.", "source_url": "https://getcomposer.org/doc/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.11.4 confirmed via Official composer/composer GitHub latest release tag 2.11.4; Packagist composer/composer newest version 2.11.4 agrees. (accessed 2026-12-12).", "source_url": "https://github.com/composer/composer/releases/tag/2.11.4", "source_tier": "tier1_official_primary", "version_scope": "2.11.4", "observed_at": "2026-12-12"}
 unknowns:
   - "The exact latest stable Composer minor release was not recorded; check getcomposer.org/download before pinning."
 spec:

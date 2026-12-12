@@ -28,11 +28,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.94.1"
   lts: null
   tracked_majors: []
 fit:
@@ -55,6 +55,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Azure CLI GitHub repository publishes the Azure CLI under the MIT License.", source_url: "https://github.com/Azure/azure-cli", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Microsoft Learn Azure CLI documentation covers installing the Azure CLI and managing Azure resources from the terminal.", source_url: "https://learn.microsoft.com/en-us/cli/azure/install-azure-cli", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.94.1 confirmed via Official Azure/azure-cli GitHub latest release tag azure-cli-2.94.1; PyPI azure-cli latest 2.94.1 agrees. (accessed 2026-12-12).", "source_url": "https://github.com/Azure/azure-cli/releases/tag/azure-cli-2.94.1", "source_tier": "tier1_official_primary", "version_scope": "2.94.1", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable Azure CLI patch version was not pinned in this revision; check official Azure CLI releases before upgrading pinned environments."
   - "GitHub repository link is intentionally null here because tech:azure already claims the Azure/azure-cli repository; this record cites Microsoft Learn documentation instead."

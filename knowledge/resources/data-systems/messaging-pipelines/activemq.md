@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "6.4.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache ActiveMQ GitHub repository publishes ActiveMQ under the Apache License 2.0.", source_url: "https://github.com/apache/activemq", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official ActiveMQ Classic documentation covers brokers, queues, topics, persistence, and clustering.", source_url: "https://activemq.apache.org/components/classic/documentation", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 6.4.0 confirmed via Official ActiveMQ homepage news: 'ActiveMQ 6.4.0 Release ... starting the 6.4.x series' (Oct 27 2026); GitHub latest release tag activemq-6.4.0 and Maven Central activemq-broker release 6.4.0 agree. Classic 5.19.x…", "source_url": "https://activemq.apache.org/", "source_tier": "tier1_official_primary", "version_scope": "6.4.0", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "ActiveMQ Classic migration guidance toward Artemis and managed offerings were not verified in this record."

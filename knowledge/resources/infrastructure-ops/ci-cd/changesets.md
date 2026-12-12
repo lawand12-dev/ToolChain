@@ -39,11 +39,11 @@ software_status:
   note: "Changesets targets npm workspaces (and compatible JS monorepos); versioning logic is driven by committed .changeset/*.md files."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 3.2.0 confirmed via npm @changesets/cli latest dist-tag 3.2.0; changesets/changesets GitHub latest release tag @changesets/cli@3.2.0 agrees. (accessed 2026-12-12)."
+    source_url: https://www.npmjs.com/package/@changesets/cli
+    source_tier: tier1_official_primary
+    version_scope: "3.2.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable @changesets/cli release number is not pinned in this entry; check the npm registry or GitHub releases before pinning."
 spec:

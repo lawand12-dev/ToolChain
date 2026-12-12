@@ -29,11 +29,11 @@ software_status:
   note: "CEF release branches track Chromium versions; keeping CEF current is part of your security update duty."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "158.0.7+g8900448+chromium-158.0.8127.108"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The chromiumembedded/cef repository distributes CEF under BSD-3-Clause terms.", source_url: "https://github.com/chromiumembedded/cef", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CEF documentation describes CEF as a framework for embedding Chromium-based browsers in other applications.", source_url: "https://chromiumembedded.github.io/cef/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 158.0.7+g8900448+chromium-158.0.8127.108 confirmed via Official CEF Automated Builds index (index.json data): highest channel='stable' cef_version is 158.0.7+g8900448+chromium-158.0.8127.108 (2026-12-03 files). The…", "source_url": "https://cef-builds.spotifycdn.com/index.html", "source_tier": "tier1_official_primary", "version_scope": "158.0.7+g8900448+chromium-158.0.8127.108", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest CEF release branch and Chromium version were not pinned here; check official CEF releases."
   - "Exact binary distribution terms per branch were not pinned in this revision."

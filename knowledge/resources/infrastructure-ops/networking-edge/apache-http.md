@@ -29,11 +29,11 @@ software_status:
   note: "Apache HTTP Server 2.4 line remains the reference here; exact latest stable patch release is not pinned."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.4.72"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The apache/httpd repository LICENSE is the Apache License, Version 2.0 text.", source_url: "https://github.com/apache/httpd/blob/trunk/LICENSE", source_tier: tier1_official_primary, version_scope: "trunk", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache HTTP Server documentation covers configuration, virtual hosts, modules, proxying, security, and platform handling for the server.", source_url: "https://httpd.apache.org/docs/current/", source_tier: tier1_official_primary, version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2.4.72 confirmed via Official Apache HTTP Server download page: 'Stable Release - Latest Version: 2.4.72 (released 2026-12-09)'. (accessed 2026-12-12).", "source_url": "https://httpd.apache.org/download.cgi", "source_tier": "tier1_official_primary", "version_scope": "2.4.72", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable httpd patch release is not pinned here; check official downloads and distribution packages before upgrading."
   - "Distribution-specific module packaging and defaults vary by OS; verify the adopted package's module set in its own documentation."

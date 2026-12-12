@@ -39,11 +39,11 @@ software_status:
   note: "@commitlint/cli lints messages (stdin/edit file/--from..--to ranges); @commitlint/config-conventional supplies the standard Conventional Commits ruleset."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "21.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "Latest stable version 21.3.0 confirmed via npm @commitlint/cli latest dist-tag 21.3.0 (commitlintjs/commitlint publishes packages via npm; the GitHub repo has no releases). (accessed 2026-12-12)."
+    source_url: https://www.npmjs.com/package/@commitlint/cli
+    source_tier: tier1_official_primary
+    version_scope: "21.3.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable commitlint version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Hook runners (husky, lefthook, simple-git-hooks) are separate tools; verify the pinned integration per repo."

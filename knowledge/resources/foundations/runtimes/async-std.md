@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Maintenance mode: upstream discontinuation was reported in 2025; prefer smol or Tokio for new projects."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.13.2", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You maintain existing async-std services and want std-like async filesystem, networking, and task APIs with minimal code churn."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "opens
 evidence:
   - {"id": "ev-001", "claim": "The async-std/async-std repository distributes async-std under the MIT License or Apache License 2.0 as shown in its LICENSE-MIT file.", "source_url": "https://github.com/async-std/async-std/blob/main/LICENSE-MIT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official async-std documentation describes async-std as an asynchronous version of the Rust standard library with async networking, filesystem, and task APIs.", "source_url": "https://docs.rs/async-std/latest/async_std/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 1.13.2 confirmed via crates.io async-std crate: max_stable_version 1.13.2 (GitHub releases top out at v1.13.1, so crates.io is the newest published stable). (accessed 2026-12-12).", "source_url": "https://crates.io/crates/async-std", "source_tier": "tier1_official_primary", "version_scope": "1.13.2", "observed_at": "2026-12-12"}
 unknowns:
   - "Upstream maintenance state beyond reported 2025 discontinuation was not verified against the GitHub archive flag; this record uses maintenance state."
   - "The exact latest stable async-std minor was not recorded; existing deployments should pin the current crate versions and plan migration."
