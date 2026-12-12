@@ -429,7 +429,8 @@ program
   )
   .argument("[target]", "Directory or manifest file to audit", ".")
   .option("--format <fmt>", "Output format: md | json | cyclonedx", "md")
-  .action((target: string, opts: { format: string }) => {
+  .option("--lock <path>", "Path to toolchain.lock.json; report StackLock drift findings")
+  .action((target: string, opts: { format: string; lock?: string }) => {
     if (!existsSync(target)) {
       process.stderr.write(`Target not found: ${target}\n`);
       process.exitCode = 1;
@@ -454,8 +455,22 @@ program
       process.exitCode = 1;
       return;
     }
+    let lockJson: string | undefined;
+    if (opts.lock) {
+      if (!existsSync(opts.lock)) {
+        process.stderr.write(`Lock file not found: ${opts.lock}\n`);
+        process.exitCode = 1;
+        return;
+      }
+      lockJson = readFileSync(opts.lock, "utf8");
+    }
     const c = db();
-    const report = auditProjectManifests(allRecords(c), storeListPlaybooks(c), inputs);
+    const report = auditProjectManifests(
+      allRecords(c),
+      storeListPlaybooks(c),
+      inputs,
+      lockJson !== undefined ? { lockJson } : {},
+    );
     c.db.close();
     if (opts.format === "cyclonedx") {
       out(json(report.cyclonedx_bom));

@@ -2,6 +2,7 @@ import type { PlaybookRecord } from "@toolchain/catalog-schema/types";
 import { describe, expect, it } from "vitest";
 import {
   auditProjectManifests,
+  checkLockDrift,
   detectManifestKind,
   extractVersionFromSpec,
   formatAuditMarkdown,
@@ -950,5 +951,112 @@ describe("manifest repo auditing", () => {
     const fooDeps = report.resolved_dependencies.filter((d) => d.package_name === "foo");
     expect(fooDeps.length).toBeGreaterThan(0);
     expect(fooDeps.every((d) => d.resource_id === "lib:foo")).toBe(true);
+  });
+});
+
+describe("StackLock drift (checkLockDrift)", () => {
+  const lockText = (pins: unknown[]) =>
+    JSON.stringify({ schema_version: "2.0.0", generated_at: "2026-12-12T00:00:00.000Z", pins });
+  const depsOf = (dependencies: Record<string, string>) =>
+    parsePackageJsonManifest(JSON.stringify({ dependencies }));
+
+  it("reports no finding when the installed version matches the pin", () => {
+    const findings = checkLockDrift(
+      depsOf({ react: "^19.2.6" }),
+      lockText([
+        { id: "tech:react", name: "React", pinned_version: "19.2.6", latest_stable: "19.2.6" },
+      ]),
+    );
+    expect(findings).toEqual([]);
+  });
+
+  it("flags a version mismatch against the pin (matched by id suffix)", () => {
+    const findings = checkLockDrift(
+      depsOf({ react: "^18.2.0" }),
+      lockText([{ id: "tech:react", name: "React", pinned_version: "19.2.6" }]),
+    );
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.code).toBe("lock-version-mismatch");
+    expect(findings[0]?.severity).toBe("error");
+    expect(findings[0]?.package_name).toBe("react");
+    expect(findings[0]?.resource_id).toBe("tech:react");
+    expect(findings[0]?.detail).toContain("18.2.0");
+    expect(findings[0]?.detail).toContain("19.2.6");
+  });
+
+  it("flags a dependency with no pin", () => {
+    const findings = checkLockDrift(
+      depsOf({ react: "19.2.6", "react-router": "6.28.0" }),
+      lockText([{ id: "tech:react", pinned_version: "19.2.6" }]),
+    );
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.code).toBe("lock-pin-missing");
+    expect(findings[0]?.package_name).toBe("react-router");
+  });
+
+  it("flags a pin with a null version as unpinned instead of inventing a version", () => {
+    const findings = checkLockDrift(
+      depsOf({ react: "19.2.6" }),
+      lockText([{ id: "tech:react", pinned_version: null, latest_stable: null }]),
+    );
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.code).toBe("lock-unpinned");
+    expect(findings[0]?.resource_id).toBe("tech:react");
+  });
+
+  it("matches resolved dependencies by record id and range pins like 16.x by prefix", () => {
+    const byRecordId = checkLockDrift(
+      [{ package_name: "ioredis", normalized_version: "5.4.0", resource_id: "tech:redis" }],
+      lockText([{ id: "tech:redis", pinned_version: "8.8.1" }]),
+    );
+    expect(byRecordId).toHaveLength(1);
+    expect(byRecordId[0]?.code).toBe("lock-version-mismatch");
+    expect(byRecordId[0]?.resource_id).toBe("tech:redis");
+
+    const rangePin = lockText([{ id: "tech:nextjs", pinned_version: "16.x" }]);
+    expect(checkLockDrift(depsOf({ next: "16.4.6" }), rangePin)).toEqual([]);
+    const belowRange = checkLockDrift(depsOf({ next: "15.1.0" }), rangePin);
+    expect(belowRange[0]?.code).toBe("lock-version-mismatch");
+  });
+
+  it("returns a lock-invalid finding for malformed lock JSON instead of throwing", () => {
+    const findings = checkLockDrift(depsOf({ react: "19.2.6" }), "{ not json");
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.code).toBe("lock-invalid");
+    expect(findings[0]?.severity).toBe("error");
+
+    const noPins = checkLockDrift(depsOf({ react: "19.2.6" }), JSON.stringify({}));
+    expect(noPins[0]?.code).toBe("lock-invalid");
+  });
+
+  it("wires lock drift into auditProjectManifests via the lockJson option", () => {
+    const inputs = [
+      {
+        filename: "package.json",
+        content: JSON.stringify({
+          dependencies: { react: "^19.2.6", ioredis: "^5.4.0" },
+        }),
+      },
+    ];
+    const lockJson = lockText([
+      { id: "tech:react", pinned_version: "19.2.6" },
+      { id: "tech:redis", pinned_version: "8.8.1" },
+    ]);
+
+    const report = auditProjectManifests(RECORDS, PLAYBOOKS, inputs, { lockJson });
+    expect(report.summary.lock_drift_count).toBe(1);
+    expect(report.lock_findings).toHaveLength(1);
+    expect(report.lock_findings[0]?.code).toBe("lock-version-mismatch");
+    expect(report.lock_findings[0]?.resource_id).toBe("tech:redis");
+    expect(formatAuditMarkdown(report)).toContain("StackLock Drift");
+
+    const unlocked = auditProjectManifests(RECORDS, PLAYBOOKS, inputs);
+    expect(unlocked.lock_findings).toEqual([]);
+    expect(unlocked.summary.lock_drift_count).toBe(0);
+    expect(formatAuditMarkdown(unlocked)).not.toContain("StackLock Drift");
+
+    const invalid = auditProjectManifests(RECORDS, PLAYBOOKS, inputs, { lockJson: "{nope" });
+    expect(invalid.lock_findings[0]?.code).toBe("lock-invalid");
+    expect(invalid.summary.lock_drift_count).toBe(1);
   });
 });

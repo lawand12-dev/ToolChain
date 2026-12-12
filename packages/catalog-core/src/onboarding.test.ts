@@ -101,4 +101,70 @@ describe("onboarding starter kit generator", () => {
     expect(formatStackAdr(bp)).toContain("# ADR-001:");
     expect(formatStackAdr(bp)).toContain("Primary-Source Evidence");
   });
+
+  it("emits StackLock v2 with catalog/policy metadata, deduped pins, and evidence ids", () => {
+    const bp = prepareProjectBlueprint(records, [], {
+      description: "TypeScript SaaS web app with PostgreSQL database",
+      languages: ["TypeScript"],
+      constraints: ["open-source-only"],
+      include_mcp: true,
+    });
+    // Force a duplicate primary (same id as a layer candidate) to prove dedupe.
+    const primary = bp.layers[0]?.candidates[0];
+    expect(primary).toBeDefined();
+    if (primary) bp.mcp_servers.push(primary);
+
+    type LockV2 = {
+      schema_version: string;
+      generated_at: string;
+      catalog: { generated_at: string; fingerprint: string | null };
+      policy: { license_policy: string };
+      pins: {
+        id: string;
+        name: string;
+        kind: string;
+        pinned_version: string | null;
+        latest_stable: string | null;
+        license_spdx: string | null;
+        evidence_ids: string[];
+      }[];
+    };
+    const lock = JSON.parse(formatToolchainLockJson(bp)) as LockV2;
+    expect(lock.schema_version).toBe("2.0.0");
+    expect(lock.generated_at).toBe(bp.generated_at);
+    expect(lock.catalog).toEqual({ generated_at: bp.generated_at, fingerprint: null });
+    expect(lock.policy).toEqual({ license_policy: "no-copyleft" });
+
+    const ids = lock.pins.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toContain("tech:nextjs");
+
+    const nextPin = lock.pins.find((p) => p.id === "tech:nextjs");
+    expect(nextPin).toBeDefined();
+    expect(nextPin?.name).toBe("Next.js");
+    expect(nextPin?.kind).toBe("framework");
+    expect(nextPin?.pinned_version).toBe("16.x");
+    expect(nextPin?.latest_stable).toBe("16.4.6");
+    expect(nextPin?.license_spdx).toBe("MIT");
+    expect(nextPin?.evidence_ids).toEqual(["ev-example-001"]);
+  });
+
+  it("keeps unknown versions as null in StackLock pins (honest unknown)", () => {
+    const bp = prepareProjectBlueprint(records, [], {
+      description: "TypeScript SaaS web app with PostgreSQL database",
+      languages: ["TypeScript"],
+    });
+    const primary = bp.layers[0]?.candidates[0];
+    expect(primary).toBeDefined();
+    if (!primary) return;
+    primary.recommended_version = null;
+    primary.latest_stable = null;
+    primary.evidence_ids = [];
+    const lock = JSON.parse(formatToolchainLockJson(bp)) as {
+      pins: { id: string; pinned_version: string | null; latest_stable: string | null }[];
+    };
+    const pin = lock.pins.find((p) => p.id === primary.id);
+    expect(pin?.pinned_version).toBeNull();
+    expect(pin?.latest_stable).toBeNull();
+  });
 });

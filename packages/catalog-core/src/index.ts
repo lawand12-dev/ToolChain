@@ -1,7 +1,11 @@
 export type {
   AdvisoryFinding,
+  AuditProjectManifestsOptions,
   CycloneDxComponent,
   LicenseAlert,
+  LockComparableDependency,
+  LockDriftFinding,
+  LockPin,
   ManifestInput,
   ManifestKind,
   ParsedDependency,
@@ -10,6 +14,7 @@ export type {
 } from "./audit.js";
 export {
   auditProjectManifests,
+  checkLockDrift,
   detectManifestKind,
   extractVersionFromSpec,
   formatAuditMarkdown,

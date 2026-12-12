@@ -14,9 +14,11 @@ export type OnboardingStarterKit = {
 };
 
 /**
- * Deterministic pin manifest for the selected stack (B10). Versions come
- * only from verified record facts; drift is checked by comparing an
- * installed manifest against these pins with `check_dependencies`.
+ * Deterministic StackLock v2 pin manifest for the selected stack (B10).
+ * Versions come only from verified record facts; an unknown version stays
+ * `null` (honest unknown, never invented). Drift is checked by
+ * `checkLockDrift` in audit.ts. ProjectBlueprint carries no catalog
+ * fingerprint, so `catalog.fingerprint` is emitted as `null`.
  */
 export function formatToolchainLockJson(bp: ProjectBlueprint): string {
   const primaries = [
@@ -26,7 +28,11 @@ export function formatToolchainLockJson(bp: ProjectBlueprint): string {
   ];
   const seen = new Set<string>();
   const pins = primaries
-    .filter((c) => (seen.has(c.id) ? false : (seen.add(c.id), true)))
+    .filter((c) => {
+      if (seen.has(c.id)) return false;
+      seen.add(c.id);
+      return true;
+    })
     .map((c) => ({
       id: c.id,
       name: c.name,
@@ -34,8 +40,19 @@ export function formatToolchainLockJson(bp: ProjectBlueprint): string {
       pinned_version: c.recommended_version ?? c.latest_stable,
       latest_stable: c.latest_stable,
       license_spdx: c.license_spdx,
+      evidence_ids: c.evidence_ids ?? [],
     }));
-  return JSON.stringify({ schema_version: "1.0.0", generated_at: bp.generated_at, pins }, null, 2);
+  return JSON.stringify(
+    {
+      schema_version: "2.0.0",
+      generated_at: bp.generated_at,
+      catalog: { generated_at: bp.generated_at, fingerprint: null },
+      policy: { license_policy: "no-copyleft" },
+      pins,
+    },
+    null,
+    2,
+  );
 }
 
 /** Generate a cross-agent AGENTS.md specification grounded in verified catalog versions. */
