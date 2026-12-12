@@ -105,7 +105,7 @@ describe("tool profile registration", () => {
     expect(() => inputSchema?.["ecosystem"]?.parse("gradle")).toThrow();
   });
 
-  it("registers only the 5 core tools under TOOLCHAIN_PROFILE=core, resources/prompts untouched", () => {
+  it("registers only the 7 core tools under TOOLCHAIN_PROFILE=core, resources/prompts untouched", () => {
     const { server, tools, resources, prompts } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "core" } });
     expect(tools).toEqual([
@@ -113,11 +113,11 @@ describe("tool profile registration", () => {
       "get_resource",
       "compare_resources",
       "select_stack",
+      "pin_for",
+      "never_use_for",
       "audit_project_manifest",
     ]);
     expect(tools).not.toContain("check_compatibility");
-    expect(tools).not.toContain("pin_for");
-    expect(tools).not.toContain("never_use_for");
     expect(tools).not.toContain("context_pack");
     expect(resources).toHaveLength(7);
     expect(prompts).toHaveLength(3);

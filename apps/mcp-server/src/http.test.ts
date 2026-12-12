@@ -70,14 +70,14 @@ describe.skipIf(!hasCatalog)("HTTP MCP transport", () => {
     expect(Number.isNaN(Date.parse(body.generated_at))).toBe(false);
   });
 
-  it("STATUS defaults to the 5-tool core profile on remote HTTP without env opt-in", async () => {
+  it("STATUS defaults to the 7-tool core profile on remote HTTP without env opt-in", async () => {
     const previous = process.env["TOOLCHAIN_PROFILE"];
     delete process.env["TOOLCHAIN_PROFILE"];
     try {
       const res = await STATUS();
       expect(res.status).toBe(200);
       const body = (await res.json()) as { tools: number };
-      expect(body.tools).toBe(5);
+      expect(body.tools).toBe(7);
     } finally {
       if (previous === undefined) delete process.env["TOOLCHAIN_PROFILE"];
       else process.env["TOOLCHAIN_PROFILE"] = previous;

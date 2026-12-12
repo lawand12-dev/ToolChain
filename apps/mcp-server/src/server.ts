@@ -1,4 +1,4 @@
-/** MCP server construction (official @modelcontextprotocol/sdk, 24 read-only tools in the full profile, 5 in the default core profile (both transports unless TOOLCHAIN_PROFILE=full), + 7 URI resources + 3 prompts). */
+/** MCP server construction (official @modelcontextprotocol/sdk, 24 read-only tools in the full profile, 7 in the default core profile (both transports unless TOOLCHAIN_PROFILE=full), + 7 URI resources + 3 prompts). */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
 import { openCatalog } from "@toolchain/catalog-store-sqlite";

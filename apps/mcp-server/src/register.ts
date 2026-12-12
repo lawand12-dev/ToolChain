@@ -75,6 +75,8 @@ export const CORE_TOOL_NAMES = [
   "compare_resources",
   "audit_project_manifest",
   "select_stack",
+  "pin_for",
+  "never_use_for",
 ] as const;
 
 /**

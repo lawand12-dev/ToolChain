@@ -11,7 +11,7 @@ Deterministic, read-only engineering catalog. No LLM in the query path.
 Answer from payloads only. Never invent versions, licenses, or prices.
 Cite links and keep \`unknowns\` visible.
 
-Profiles: both transports default to the 5-tool core profile (search/get/compare/select/audit);
+Profiles: both transports default to the 7-tool core profile (search/get/compare/select/audit/pin/never-use);
 set TOOLCHAIN_PROFILE=full for all 24 tools.
 
 ## Route first
