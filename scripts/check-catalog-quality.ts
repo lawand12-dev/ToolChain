@@ -92,6 +92,13 @@ for (const record of records) {
     }
   }
   if ((record.relationships ?? []).length === 0) warnings.push(`${record.id}: no relationships`);
+  // subcategoryCount is a running tally inside this loop, so the sole-record
+  // check must run after the loop against final counts (see below).
+}
+
+// Final-count sole-record pass: a subcategory with exactly one record overall
+// is a real thin spot; the first record seen in a healthy subcategory is not.
+for (const record of records) {
   if (record.subcategory && subcategoryCount.get(record.subcategory) === 1) {
     warnings.push(`${record.id}: sole record in "${record.subcategory}"`);
   }
