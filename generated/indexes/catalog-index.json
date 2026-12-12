@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T18:39:08.000Z",
+  "generated_at": "2026-12-12T18:43:00.000Z",
   "schema_version": "2.0.0",
-  "total_resources": 3171,
+  "total_resources": 3180,
   "items": [
     {
       "id": "mcp:airtable-mcp",
@@ -10789,6 +10789,28 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:cargo-fuzz",
+      "name": "cargo-fuzz",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "fuzzing",
+      "path": "knowledge/resources/quality-security/fuzzing/cargo-fuzz.md",
+      "tags": [
+        "open-source",
+        "rust",
+        "security",
+        "testing",
+        "cli-first",
+        "ci-cd"
+      ],
+      "summary": "Cargo subcommand that scaffolds, runs, and minimises libFuzzer-based fuzz targets for Rust crates on Unix-like x86-64 and Aarch64 targets.",
+      "latest_stable": "0.13.2",
+      "license_spdx": "MIT OR Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:cargo-test",
@@ -23136,6 +23158,29 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:glitchtip",
+      "name": "GlitchTip",
+      "kind": "cloud_service",
+      "primary_category": "infrastructure-ops",
+      "subcategory": "observability-telemetry",
+      "path": "knowledge/resources/infrastructure-ops/observability-telemetry/glitchtip.md",
+      "tags": [
+        "open-source",
+        "self-hosted",
+        "managed-saas",
+        "error-tracking",
+        "observability",
+        "api-first",
+        "free-tier"
+      ],
+      "summary": "Open-source error tracking compatible with Sentry client SDKs, offered hosted or self-hosted, collecting exceptions, performance transactions, logs, and uptime events.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:glm",
       "name": "GLM (GLM-4.5 & GLM-4.6 Open-Weight Family)",
       "kind": "ai_model",
@@ -24011,6 +24056,27 @@
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
+    },
+    {
+      "id": "tech:graphiti",
+      "name": "Graphiti",
+      "kind": "library",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-memory-context",
+      "path": "knowledge/resources/agent-ecosystem/agent-memory-context/graphiti.md",
+      "tags": [
+        "open-source",
+        "python",
+        "graph-database",
+        "memory",
+        "rag"
+      ],
+      "summary": "Open-source Python framework for building temporal knowledge graphs for AI agents, tracking facts with validity windows and provenance over ingested episodes.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:graphql",
@@ -25808,6 +25874,29 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:honcho",
+      "name": "Honcho",
+      "kind": "cloud_service",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-memory-context",
+      "path": "knowledge/resources/agent-ecosystem/agent-memory-context/honcho.md",
+      "tags": [
+        "open-source",
+        "managed-saas",
+        "self-hosted",
+        "memory",
+        "api-first",
+        "python",
+        "typescript"
+      ],
+      "summary": "Memory infrastructure for stateful agents that stores messages and events, reasons in the background, and serves peer representations and session context over time.",
+      "latest_stable": null,
+      "license_spdx": "AGPL-3.0-only",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:honeycomb",
       "name": "Honeycomb",
       "kind": "cloud_service",
@@ -25844,6 +25933,27 @@
       "summary": "Evaluation and observability platform for LLM and agent applications that traces runs and evaluates quality so agent behaviour can be measured and debugged.",
       "latest_stable": null,
       "license_spdx": null,
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:honggfuzz",
+      "name": "Honggfuzz",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "fuzzing",
+      "path": "knowledge/resources/quality-security/fuzzing/honggfuzz.md",
+      "tags": [
+        "open-source",
+        "security",
+        "testing",
+        "cli-first",
+        "systems-programming"
+      ],
+      "summary": "Security-oriented feedback-driven fuzzer that mutates targets using software and hardware coverage feedback across Linux, macOS, Android, and BSD systems.",
+      "latest_stable": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -27939,6 +28049,28 @@
       "last_verified_at": "2026-12-11"
     },
     {
+      "id": "tech:jest-axe",
+      "name": "jest-axe",
+      "kind": "library",
+      "primary_category": "quality-security",
+      "subcategory": "accessibility-testing",
+      "path": "knowledge/resources/quality-security/accessibility-testing/jest-axe.md",
+      "tags": [
+        "open-source",
+        "accessibility",
+        "testing",
+        "javascript",
+        "frontend",
+        "unit-testing"
+      ],
+      "summary": "Jest matcher that runs axe-core accessibility checks on rendered HTML or components in jsdom tests and fails tests on reported violations.",
+      "latest_stable": "11.0.0",
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:jest-extended",
       "name": "jest-extended",
       "kind": "developer_tool",
@@ -29881,6 +30013,29 @@
       ],
       "summary": "NodeJS client for kubernetes.",
       "latest_stable": "2.0.2",
+      "license_spdx": "Apache-2.0",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:kubescape",
+      "name": "Kubescape",
+      "kind": "developer_tool",
+      "primary_category": "quality-security",
+      "subcategory": "cloud-security-platforms",
+      "path": "knowledge/resources/quality-security/cloud-security-platforms/kubescape.md",
+      "tags": [
+        "open-source",
+        "security",
+        "kubernetes",
+        "cli-first",
+        "vulnerability-scanning",
+        "containers",
+        "ci-cd"
+      ],
+      "summary": "Open-source Kubernetes security platform CLI that scans clusters, manifests, and Helm charts for misconfigurations and vulnerable container images.",
+      "latest_stable": "4.0.21",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -53614,6 +53769,28 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:supermemory",
+      "name": "Supermemory",
+      "kind": "cloud_service",
+      "primary_category": "agent-ecosystem",
+      "subcategory": "agent-memory-context",
+      "path": "knowledge/resources/agent-ecosystem/agent-memory-context/supermemory.md",
+      "tags": [
+        "managed-saas",
+        "memory",
+        "rag",
+        "api-first",
+        "llm-sdk",
+        "free-tier"
+      ],
+      "summary": "Managed memory and context layer for AI agents that learns from conversations, extracts facts, builds user profiles, and retrieves context on demand.",
+      "latest_stable": null,
+      "license_spdx": "MIT",
+      "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:superstruct",
       "name": "Superstruct",
       "kind": "library",
@@ -56427,6 +56604,27 @@
       "latest_stable": "1.1.9",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
+      "verification_status": "partially_verified",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:tota11y",
+      "name": "tota11y",
+      "kind": "library",
+      "primary_category": "quality-security",
+      "subcategory": "accessibility-testing",
+      "path": "knowledge/resources/quality-security/accessibility-testing/tota11y.md",
+      "tags": [
+        "open-source",
+        "accessibility",
+        "javascript",
+        "frontend",
+        "testing"
+      ],
+      "summary": "Khan Academy accessibility visualization toolkit that overlays annotated accessibility checks on a page in the browser so developers can spot barriers visually.",
+      "latest_stable": "0.2.0",
+      "license_spdx": "MIT",
+      "software_status": "archived",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
     },

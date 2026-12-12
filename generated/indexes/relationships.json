@@ -352,6 +352,23 @@
     ],
     "incoming": []
   },
+  "mcp:docs7": {
+    "outgoing": [
+      {
+        "target_id": "mcp:upstash-context7",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both serve version-aware library docs to coding agents over MCP; Context7 MCP is generally available from Upstash, Docs7 MCP is presented as coming soon.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "mcp:everything": {
     "outgoing": [
       {
@@ -1634,6 +1651,19 @@
         "conditions": "Cloudflare docs MCP retrieves Cloudflare reference info; Context7 retrieves versioned library docs generally.",
         "status": "verified",
         "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "mcp:docs7",
+        "target_id": "mcp:upstash-context7",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both serve version-aware library docs to coding agents over MCP; Context7 MCP is generally available from Upstash, Docs7 MCP is presented as coming soon.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
           "ev-002"
         ]
       },
@@ -4639,6 +4669,19 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:augment-code",
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Augment pricing/docs state MCP and native tools support across its plans and CLI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-003"
         ]
       },
       {
@@ -7979,9 +8022,56 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:libfuzzer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are coverage-guided fuzzing engines; AFL++ forks AFL with additional instrumentation and mutations while libFuzzer links an in-process fuzz target.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:oss-fuzz",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OSS-Fuzz continuous fuzzing supports AFL-family coverage-guided engines such as AFL++ for open-source projects.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:honggfuzz",
+        "target_id": "tech:aflplusplus",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are coverage-guided fuzzers for native targets; Honggfuzz emphasises multi-process feedback with hardware coverage and persistent mode.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:oss-fuzz",
+        "target_id": "tech:aflplusplus",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OSS-Fuzz continuous fuzzing supports AFL-family coverage-guided engines such as AFL++ alongside in-process targets.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:aframe": {
     "outgoing": [
@@ -8098,6 +8188,10 @@
     ]
   },
   "tech:agenda": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:agentmail": {
     "outgoing": [],
     "incoming": []
   },
@@ -9031,6 +9125,22 @@
       }
     ]
   },
+  "tech:amp": {
+    "outgoing": [
+      {
+        "target_id": "tech:devin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run hosted/cloud coding agents; Amp emphasises multi-model routing, Orbs, and BYOK across CLI/apps, Devin emphasises delegated autonomous cloud sessions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:amplitude": {
     "outgoing": [
       {
@@ -9650,6 +9760,10 @@
       }
     ]
   },
+  "tech:antinuous": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:antlr4-python3-runtime": {
     "outgoing": [],
     "incoming": []
@@ -9836,6 +9950,22 @@
         ]
       }
     ]
+  },
+  "tech:apache-superset": {
+    "outgoing": [
+      {
+        "target_id": "tech:metabase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source BI dashboards over SQL warehouses; Superset is Apache-governed with a deeper charting surface, Metabase targets simpler self-serve analytics.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:aphrodite": {
     "outgoing": [
@@ -10280,6 +10410,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:wiz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Aqua Security's container/Kubernetes/cloud CNAPP coverage with Wiz's agentless multi-cloud CNAPP scanning.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -10344,6 +10485,10 @@
     ],
     "incoming": []
   },
+  "tech:archil": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:arco": {
     "outgoing": [
       {
@@ -10365,6 +10510,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ardent": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:arduino": {
@@ -11039,6 +11188,10 @@
     ],
     "incoming": []
   },
+  "tech:assistant-ui": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:asterisk": {
     "outgoing": [
       {
@@ -11542,6 +11695,34 @@
         ]
       }
     ]
+  },
+  "tech:augment-code": {
+    "outgoing": [
+      {
+        "target_id": "tech:cursor",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both bring coding agents into IDEs; Augment Code is an agent/context platform with CLI and cloud automations, Cursor is a full proprietary IDE.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "resource:mcp-specification",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Augment pricing/docs state MCP and native tools support across its plans and CLI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:aurora": {
     "outgoing": [
@@ -12082,7 +12263,27 @@
     ],
     "incoming": []
   },
+  "tech:autogpt": {
+    "outgoing": [
+      {
+        "target_id": "tech:babyagi",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are early autonomous-agent projects; AutoGPT now also ships a hosted Experts/platform product, BabyAGI is a minimal task-list agent.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:autoprefixer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:autosana": {
     "outgoing": [],
     "incoming": []
   },
@@ -12834,6 +13035,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:jest-axe",
+        "target_id": "tech:axe-core",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "jest-axe wraps axe-core checks behind Jest matchers such as toHaveNoViolations for use in unit tests.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:jsx-a11y",
         "target_id": "tech:axe-core",
         "relation": "alternative_to",
@@ -12852,6 +13065,18 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Compare Pa11y CLI auditing with axe-core rules embedded in test suites.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tota11y",
+        "target_id": "tech:axe-core",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare tota11y's visual browser overlay with axe-core's programmatic rules engine embedded in tests and browsers.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -13586,7 +13811,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:autogpt",
+        "target_id": "tech:babyagi",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are early autonomous-agent projects; AutoGPT now also ships a hosted Experts/platform product, BabyAGI is a minimal task-list agent.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:babylonjs": {
     "outgoing": [
@@ -14751,6 +14989,23 @@
       }
     ]
   },
+  "tech:better-stack": {
+    "outgoing": [],
+    "incoming": [
+      {
+        "source_id": "tech:uptimerobot",
+        "target_id": "tech:better-stack",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both monitor uptime and alert on downtime; UptimeRobot focuses on uptime checks, Better Stack bundles logs and error tracking.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:bevy": {
     "outgoing": [
       {
@@ -15073,6 +15328,19 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:blacksmith": {
+    "outgoing": [
+      {
+        "target_id": "tech:github-actions",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -15942,6 +16210,18 @@
         ]
       },
       {
+        "source_id": "tech:kernel",
+        "target_id": "tech:browserbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both offer cloud browser sessions for agents; KERNEL publishes its own throughput and cold-start comparisons against Browserbase.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:multion",
         "target_id": "tech:browserbase",
         "relation": "alternative_to",
@@ -15951,6 +16231,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:notte",
+        "target_id": "tech:browserbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide cloud browsers; Notte adds AI agents/functions, persona identities, secret vaults, and the Anything API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -17198,6 +17490,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:cactus-compute": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:caddy": {
     "outgoing": [
       {
@@ -17712,6 +18008,35 @@
       }
     ]
   },
+  "tech:cargo-fuzz": {
+    "outgoing": [
+      {
+        "target_id": "tech:libfuzzer",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "cargo-fuzz builds and runs fuzz targets with libFuzzer as the coverage-guided in-process engine.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:honggfuzz",
+        "target_id": "tech:cargo-fuzz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Honggfuzz's standalone source-built fuzzer for C/C++ and binaries with cargo-fuzz's Cargo/libFuzzer workflow for Rust crates.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:cargo-test": {
     "outgoing": [
       {
@@ -18091,6 +18416,19 @@
         "conditions": "Electron bundles Chromium with Node.js desktop APIs; CEF embeds Chromium in native applications directly.",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:cekura": {
+    "outgoing": [
+      {
+        "target_id": "tech:langsmith",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -18545,6 +18883,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:simian-army",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Chaos Monkey is the instance-termination member of the Simian Army suite, whose other monkeys add latency and conformity checks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -18640,6 +18989,10 @@
     "incoming": []
   },
   "tech:chardet": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:chargebee": {
     "outgoing": [],
     "incoming": []
   },
@@ -21832,6 +22185,22 @@
       }
     ]
   },
+  "tech:cody": {
+    "outgoing": [
+      {
+        "target_id": "tech:cursor",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both put AI assistance in editors; Cody is an extension/clients layer on a Sourcegraph Enterprise instance, Cursor is a standalone proprietary IDE.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:cognee": {
     "outgoing": [
       {
@@ -23377,6 +23746,19 @@
       }
     ]
   },
+  "tech:coval": {
+    "outgoing": [
+      {
+        "target_id": "tech:langsmith",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:coverage": {
     "outgoing": [],
     "incoming": []
@@ -24081,6 +24463,35 @@
     ],
     "incoming": []
   },
+  "tech:cube": {
+    "outgoing": [
+      {
+        "target_id": "tech:lightdash",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cube semantic models can feed Lightdash dashboards; Cube governs metrics, Lightdash renders dbt-based analytics.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:cubic": {
+    "outgoing": [
+      {
+        "target_id": "tech:pr-agent",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:cucumber": {
     "outgoing": [
       {
@@ -24346,6 +24757,54 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:augment-code",
+        "target_id": "tech:cursor",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both bring coding agents into IDEs; Augment Code is an agent/context platform with CLI and cloud automations, Cursor is a full proprietary IDE.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:cody",
+        "target_id": "tech:cursor",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both put AI assistance in editors; Cody is an extension/clients layer on a Sourcegraph Enterprise instance, Cursor is a standalone proprietary IDE.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:trae",
+        "target_id": "tech:cursor",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are proprietary AI-first GUI IDEs with agent and autocomplete features; Trae adds usage-based cloud-task tiers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:windsurf",
+        "target_id": "tech:cursor",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are proprietary AI-first GUI IDEs; Windsurf/Devin Desktop centres multi-agent session management, Cursor centres its own agent/tab UX.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
         ]
       }
     ]
@@ -25401,6 +25860,22 @@
   },
   "tech:decorator": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:dedalus-labs": {
+    "outgoing": [
+      {
+        "target_id": "tech:e2b",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give agents isolated execution; Dedalus emphasizes persistent computers with retained state, E2B emphasizes ephemeral code-interpreter sandboxes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:dedent": {
@@ -26616,7 +27091,32 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:amp",
+        "target_id": "tech:devin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run hosted/cloud coding agents; Amp emphasises multi-model routing, Orbs, and BYOK across CLI/apps, Devin emphasises delegated autonomous cloud sessions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:jules",
+        "target_id": "tech:devin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are hosted autonomous coding agents opening PRs; Jules is Google's (winding down Dec 2026), Devin is Cognition's ongoing service.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:devise": {
     "outgoing": [
@@ -26802,6 +27302,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:dify": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:digitalocean": {
@@ -30241,6 +30745,10 @@
       }
     ]
   },
+  "tech:dynatrace": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:e2b": {
     "outgoing": [
       {
@@ -30326,6 +30834,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:dedalus-labs",
+        "target_id": "tech:e2b",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give agents isolated execution; Dedalus emphasizes persistent computers with retained state, E2B emphasizes ephemeral code-interpreter sandboxes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -30881,6 +31401,19 @@
         ]
       },
       {
+        "source_id": "tech:paradedb",
+        "target_id": "tech:elasticsearch",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both serve full-text search; ParadeDB keeps search in Postgres with SQL/joins instead of a separate search cluster.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:tantivy",
         "target_id": "tech:elasticsearch",
         "relation": "alternative_to",
@@ -31431,6 +31964,19 @@
         ]
       }
     ]
+  },
+  "tech:ellipsis": {
+    "outgoing": [
+      {
+        "target_id": "tech:pr-agent",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:elm": {
     "outgoing": [
@@ -33101,6 +33647,19 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:extend": {
+    "outgoing": [
+      {
+        "target_id": "tech:unstructured",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:extjs": {
     "outgoing": [
       {
@@ -34732,6 +35291,22 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:flagsmith": {
+    "outgoing": [
+      {
+        "target_id": "tech:launchdarkly",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Open-source/self-hostable feature-flag and remote-config alternative to LaunchDarkly SaaS.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:flake8": {
     "outgoing": [
       {
@@ -35098,6 +35673,23 @@
         ]
       }
     ]
+  },
+  "tech:flipt": {
+    "outgoing": [
+      {
+        "target_id": "tech:launchdarkly",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Git-native open-source flag service alternative to LaunchDarkly SaaS, with flat-price hosted Pro.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:flow": {
     "outgoing": [
@@ -35721,9 +36313,57 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:maas",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provision bare-metal servers at scale; Foreman covers lifecycle across bare metal and clouds, while MAAS focuses on data-center bare-metal commissioning and deployment.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:ipxe",
+        "target_id": "tech:foreman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "iPXE network boot firmware chainloads installers during PXE-based bare-metal provisioning workflows such as Foreman's.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:maas",
+        "target_id": "tech:foreman",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provision bare metal at data-center scale; MAAS combines commissioning and deployment with networking/storage, while Foreman adds host configuration management.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:openbmc",
+        "target_id": "tech:foreman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Foreman-driven bare-metal provisioning power-cycles and reimages hosts via their BMC; OpenBMC is that BMC firmware layer.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:forgit": {
     "outgoing": [
@@ -36525,6 +37165,23 @@
         ]
       }
     ]
+  },
+  "tech:gbrain": {
+    "outgoing": [
+      {
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give agents persistent memory across tools; GBrain is a hosted team workspace with plain-file memory, connector custody, and scheduled skills, while Mem0 is an embeddable open-source memory library you operate providers for.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:gbstudio": {
     "outgoing": [
@@ -38283,6 +38940,15 @@
         ]
       },
       {
+        "source_id": "tech:blacksmith",
+        "target_id": "tech:github-actions",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:bruno",
         "target_id": "tech:github-actions",
         "relation": "integrates_with",
@@ -38913,6 +39579,39 @@
         "relation": "alternative_to",
         "conditions": "glab is the GitLab counterpart of the GitHub CLI: same forge-CLI workflow shape, different host.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:glean": {
+    "outgoing": [
+      {
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both ground LLM apps in retrieved context; Glean is a hosted enterprise knowledge platform, Mem0 is an embeddable memory library you operate providers for.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:glitchtip": {
+    "outgoing": [
+      {
+        "target_id": "tech:sentry",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both collect application errors from client SDKs; GlitchTip accepts Sentry SDKs with simpler hosted per-event pricing or MIT self-hosting, Sentry is the full platform.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -39642,6 +40341,17 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:libfuzzer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are coverage-guided fuzzing engines; go-fuzz mutates inputs against Go packages while libFuzzer links in-process targets in native code.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ],
@@ -40920,6 +41630,33 @@
     ],
     "incoming": []
   },
+  "tech:graphiti": {
+    "outgoing": [
+      {
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both add persistent memory to LLM applications; Graphiti builds temporal knowledge graphs you operate, Mem0 is an embeddable extracted-memory library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:zep",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Graphiti is the self-hosted graph construction framework inside Zep; Zep is the managed context layer serving graphs in production.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:graphql": {
     "outgoing": [
       {
@@ -41193,9 +41930,32 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:steadybit",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Gremlin's managed chaos platform with Steadybit's agent-based SaaS experiments and scoring.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:simian-army",
+        "target_id": "tech:gremlin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare the Simian Army AWS resilience-tool suite with Gremlin's managed multi-environment chaos platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:steadybit",
         "target_id": "tech:gremlin",
@@ -41207,8 +41967,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:toxiproxy",
+        "target_id": "tech:gremlin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Toxiproxy's local proxy latency/jitter/timeout toxins with Gremlin's managed multi-environment fault injection.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ]
+  },
+  "tech:greptile": {
+    "outgoing": [
+      {
+        "target_id": "tech:pr-agent",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:griffelib": {
     "outgoing": [],
@@ -42792,6 +43577,22 @@
     ],
     "incoming": []
   },
+  "tech:hatchet": {
+    "outgoing": [
+      {
+        "target_id": "tech:temporal",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both orchestrate durable long-running work; Hatchet uses SDK task functions/DAGs with a Postgres-backed engine, Temporal uses deterministic workflow replay.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:hatchling": {
     "outgoing": [],
     "incoming": []
@@ -44086,6 +44887,46 @@
       }
     ]
   },
+  "tech:honcho": {
+    "outgoing": [
+      {
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give agents persistent memory; Honcho is a reasoned peer-representation service (managed or self-hosted), Mem0 is an embeddable extraction library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:supermemory",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide managed agent memory with user profiles; Honcho models peers with background reasoning and AGPL self-hosting, Supermemory meters closed-engine credits.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:supermemory",
+        "target_id": "tech:honcho",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide managed agent memory with profiles; Supermemory meters ingestion/search credits, Honcho reasons over peer representations and is AGPL self-hostable.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:honeycomb": {
     "outgoing": [
       {
@@ -44121,6 +44962,33 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Both provide hosted observability and evaluation for agents; Honeyhive centres LLM application evaluation, AgentOps centres agent run monitoring.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:honggfuzz": {
+    "outgoing": [
+      {
+        "target_id": "tech:cargo-fuzz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Honggfuzz's standalone source-built fuzzer for C/C++ and binaries with cargo-fuzz's Cargo/libFuzzer workflow for Rust crates.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:aflplusplus",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are coverage-guided fuzzers for native targets; Honggfuzz emphasises multi-process feedback with hardware coverage and persistent mode.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -45344,6 +46212,35 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:incident-io": {
+    "outgoing": [
+      {
+        "target_id": "tech:pagerduty",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both coordinate incident response and on-call; incident.io is Slack-native, PagerDuty is the broad incumbent platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:pagerduty",
+        "target_id": "tech:incident-io",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both coordinate incident response and on-call; PagerDuty is the broad incumbent platform, incident.io is Slack-native incident management.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
+  },
   "tech:inertia": {
     "outgoing": [
       {
@@ -45873,6 +46770,17 @@
         "target_version_range": null,
         "conditions": "Bare-metal Kubernetes nodes are frequently first booted/provisioned via iPXE scripts before their node OS and kubelet are installed.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:foreman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "iPXE network boot firmware chainloads installers during PXE-based bare-metal provisioning workflows such as Foreman's.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -46817,9 +47725,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:libfuzzer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jazzer is a JVM coverage-guided fuzzer based on libFuzzer's in-process design, so libFuzzer is its native-code analogue.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:libfuzzer",
+        "target_id": "tech:jazzer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "libFuzzer is the native in-process coverage-guided engine that Jazzer adapts for the JVM, covering different target languages.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:jdbi": {
     "outgoing": [
@@ -47027,6 +47959,33 @@
         ]
       }
     ]
+  },
+  "tech:jest-axe": {
+    "outgoing": [
+      {
+        "target_id": "tech:axe-core",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "jest-axe wraps axe-core checks behind Jest matchers such as toHaveNoViolations for use in unit tests.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:pa11y",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare jest-axe in-test Jest matchers with Pa11y CLI auditing of served pages for overlapping automated accessibility checks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:jest-extended": {
     "outgoing": [],
@@ -47688,6 +48647,22 @@
         ]
       }
     ]
+  },
+  "tech:jules": {
+    "outgoing": [
+      {
+        "target_id": "tech:devin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are hosted autonomous coding agents opening PRs; Jules is Google's (winding down Dec 2026), Devin is Cognition's ongoing service.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:julia": {
     "outgoing": [
@@ -48685,6 +49660,22 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Keras offers a higher-level multi-backend API; PyTorch offers lower-level eager control and ecosystem depth.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:kernel": {
+    "outgoing": [
+      {
+        "target_id": "tech:browserbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both offer cloud browser sessions for agents; KERNEL publishes its own throughput and cold-start comparisons against Browserbase.",
         "status": "conditional",
         "evidence_ids": [
           "ev-001"
@@ -49712,7 +50703,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:litmuschaos",
+        "target_id": "tech:krkn",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare LitmusChaos probe-verified ChaosEngine experiments with Krkn's Kubernetes/OpenShift chaos scenarios.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:kserve": {
     "outgoing": [
@@ -51270,6 +52274,22 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:kubescape": {
+    "outgoing": [
+      {
+        "target_id": "tech:prowler",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Kubescape's Kubernetes-focused open-source scanning with Prowler's multi-cloud security posture checks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:kubevirt": {
     "outgoing": [
       {
@@ -51738,6 +52758,10 @@
     ],
     "incoming": []
   },
+  "tech:langflow": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:langfuse": {
     "outgoing": [
       {
@@ -51954,6 +52978,15 @@
         "target_version_range": null,
         "conditions": "Langfuse is a hosted/self-hosted tracing+evals platform alternative to a metric library.",
         "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:respan",
+        "target_id": "tech:langfuse",
+        "relation": "alternative_to",
+        "status": "verified",
         "evidence_ids": [
           "ev-001"
         ]
@@ -52317,6 +53350,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:cekura",
+        "target_id": "tech:langsmith",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:confident-ai",
         "target_id": "tech:langsmith",
         "relation": "alternative_to",
@@ -52327,6 +53369,15 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:coval",
+        "target_id": "tech:langsmith",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -52600,6 +53651,31 @@
         ]
       },
       {
+        "source_id": "tech:flagsmith",
+        "target_id": "tech:launchdarkly",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Open-source/self-hostable feature-flag and remote-config alternative to LaunchDarkly SaaS.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:flipt",
+        "target_id": "tech:launchdarkly",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Git-native open-source flag service alternative to LaunchDarkly SaaS, with flat-price hosted Pro.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:growthbook",
         "target_id": "tech:launchdarkly",
         "relation": "alternative_to",
@@ -52620,6 +53696,32 @@
         "conditions": "OpenFeature provides a vendor-agnostic feature-flag evaluation API so application code can swap providers by configuration, while LaunchDarkly is a hosted feature-management platform with its own SDKs.",
         "status": "verified",
         "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:statsig",
+        "target_id": "tech:launchdarkly",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted flags-plus-experimentation alternative to LaunchDarkly, centred on metered events rather than contexts/seats.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:unleash",
+        "target_id": "tech:launchdarkly",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Open-source/self-hostable feature-flag alternative to LaunchDarkly SaaS, with Enterprise cloud as the hosted option.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
           "ev-003"
         ]
       }
@@ -53052,9 +54154,92 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:oss-fuzz",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OSS-Fuzz builds and continuously runs libFuzzer-style in-process fuzz targets for open-source projects.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:jazzer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "libFuzzer is the native in-process coverage-guided engine that Jazzer adapts for the JVM, covering different target languages.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:aflplusplus",
+        "target_id": "tech:libfuzzer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are coverage-guided fuzzing engines; AFL++ forks AFL with additional instrumentation and mutations while libFuzzer links an in-process fuzz target.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:cargo-fuzz",
+        "target_id": "tech:libfuzzer",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "cargo-fuzz builds and runs fuzz targets with libFuzzer as the coverage-guided in-process engine.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:go-fuzz",
+        "target_id": "tech:libfuzzer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are coverage-guided fuzzing engines; go-fuzz mutates inputs against Go packages while libFuzzer links in-process targets in native code.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:jazzer",
+        "target_id": "tech:libfuzzer",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jazzer is a JVM coverage-guided fuzzer based on libFuzzer's in-process design, so libFuzzer is its native-code analogue.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:oss-fuzz",
+        "target_id": "tech:libfuzzer",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OSS-Fuzz runs guided in-process fuzz targets built around engines such as libFuzzer for continuous open-source fuzzing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:libgdx": {
     "outgoing": [
@@ -53080,6 +54265,10 @@
     "incoming": []
   },
   "tech:libphonenumber-js": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:librechat": {
     "outgoing": [],
     "incoming": []
   },
@@ -53152,6 +54341,49 @@
       }
     ],
     "incoming": []
+  },
+  "tech:lightdash": {
+    "outgoing": [
+      {
+        "target_id": "tech:metabase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "dbt-native governed-metrics BI (Lightdash) versus GUI-question BI (Metabase) for warehouse analytics.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:cube",
+        "target_id": "tech:lightdash",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cube semantic models can feed Lightdash dashboards; Cube governs metrics, Lightdash renders dbt-based analytics.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:metabase",
+        "target_id": "tech:lightdash",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GUI-question BI (Metabase) versus dbt-native governed-metrics BI (Lightdash) for warehouse analytics.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:lightgbm": {
     "outgoing": [
@@ -53264,6 +54496,10 @@
     ],
     "incoming": []
   },
+  "tech:lightsprint": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:lighttpd": {
     "outgoing": [
       {
@@ -53322,6 +54558,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:limrun": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:lingo-dev": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:lingui-core": {
@@ -53613,6 +54857,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:krkn",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare LitmusChaos probe-verified ChaosEngine experiments with Krkn's Kubernetes/OpenShift chaos scenarios.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -53674,6 +54929,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:steadybit",
+        "target_id": "tech:litmuschaos",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Steadybit's hosted agent-based experiments with self-hosted LitmusChaos ChaosEngine experiments on Kubernetes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -54946,6 +56213,35 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:lovable": {
+    "outgoing": [
+      {
+        "target_id": "tech:v0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both generate apps from prompts in the browser; Lovable includes its own Cloud backend/hosting credits, v0 deploys to Vercel with per-user credit packs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:v0",
+        "target_id": "tech:lovable",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both generate apps from prompts in the browser; v0 is Vercel's builder deploying to Vercel, Lovable bundles its own Cloud backend/hosting credits.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
+  },
   "tech:love2d": {
     "outgoing": [
       {
@@ -55288,6 +56584,10 @@
     ],
     "incoming": []
   },
+  "tech:luminal": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:lunr": {
     "outgoing": [
       {
@@ -55418,9 +56718,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:foreman",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provision bare metal at data-center scale; MAAS combines commissioning and deployment with networking/storage, while Foreman adds host configuration management.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:foreman",
+        "target_id": "tech:maas",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provision bare-metal servers at scale; Foreman covers lifecycle across bare metal and clouds, while MAAS focuses on data-center bare-metal commissioning and deployment.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:maath": {
     "outgoing": [],
@@ -55813,6 +57137,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:manufact": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:manypkg-cli": {
@@ -56833,9 +58161,95 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:zep",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both add a memory layer to LLM applications across sessions; Mem0 is an embeddable library while Zep is a hosted memory-graph service.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:gbrain",
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give agents persistent memory across tools; GBrain is a hosted team workspace with plain-file memory, connector custody, and scheduled skills, while Mem0 is an embeddable open-source memory library you operate providers for.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:glean",
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both ground LLM apps in retrieved context; Glean is a hosted enterprise knowledge platform, Mem0 is an embeddable memory library you operate providers for.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:graphiti",
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both add persistent memory to LLM applications; Graphiti builds temporal knowledge graphs you operate, Mem0 is an embeddable extracted-memory library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:honcho",
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give agents persistent memory; Honcho is a reasoned peer-representation service (managed or self-hosted), Mem0 is an embeddable extraction library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:supermemory",
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give agents persistent memory from conversations; Supermemory is a hosted memory engine, Mem0 is an embeddable library you operate providers for.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:zep",
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide a memory layer for AI agents built from conversations; Zep is a hosted memory-graph service while Mem0 is an embeddable library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:memcached": {
     "outgoing": [
@@ -57173,6 +58587,49 @@
       }
     ],
     "incoming": []
+  },
+  "tech:metabase": {
+    "outgoing": [
+      {
+        "target_id": "tech:lightdash",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GUI-question BI (Metabase) versus dbt-native governed-metrics BI (Lightdash) for warehouse analytics.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:apache-superset",
+        "target_id": "tech:metabase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source BI dashboards over SQL warehouses; Superset is Apache-governed with a deeper charting surface, Metabase targets simpler self-serve analytics.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:lightdash",
+        "target_id": "tech:metabase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "dbt-native governed-metrics BI (Lightdash) versus GUI-question BI (Metabase) for warehouse analytics.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:metasploit": {
     "outgoing": [
@@ -57720,6 +59177,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:mintlify": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mistral": {
@@ -58737,6 +60198,19 @@
         ]
       }
     ]
+  },
+  "tech:momentic": {
+    "outgoing": [
+      {
+        "target_id": "tech:playwright",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
   },
   "tech:mongodb": {
     "outgoing": [
@@ -64218,6 +65692,22 @@
     ],
     "incoming": []
   },
+  "tech:notte": {
+    "outgoing": [
+      {
+        "target_id": "tech:browserbase",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide cloud browsers; Notte adds AI agents/functions, persona identities, secret vaults, and the Anything API.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:novita": {
     "outgoing": [
       {
@@ -65987,6 +67477,10 @@
     ],
     "incoming": []
   },
+  "tech:onlook": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:onnx": {
     "outgoing": [
       {
@@ -66231,6 +67725,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:open-webui": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:openai-agents": {
@@ -66921,6 +68419,17 @@
         "target_version_range": null,
         "conditions": "Proxmox hosts on physical servers rely on BMC firmware (OpenBMC-class) for out-of-band power, console, and media operations below the hypervisor.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:foreman",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Foreman-driven bare-metal provisioning power-cycles and reimages hosts via their BMC; OpenBMC is that BMC firmware layer.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-001"
         ]
@@ -68650,6 +70159,10 @@
       }
     ]
   },
+  "tech:openwork": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:openwrt": {
     "outgoing": [
       {
@@ -68813,9 +70326,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:wiz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Orca Security's agentless multi-cloud CNAPP with Wiz's agentless CNAPP risk-graph scanning.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:wiz",
+        "target_id": "tech:orca-security",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Wiz's agentless multi-cloud CNAPP with Orca Security's agentless multi-cloud CNAPP scanning.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:orchardcore": {
     "outgoing": [
@@ -68974,9 +70511,56 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:libfuzzer",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OSS-Fuzz runs guided in-process fuzz targets built around engines such as libFuzzer for continuous open-source fuzzing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:aflplusplus",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OSS-Fuzz continuous fuzzing supports AFL-family coverage-guided engines such as AFL++ alongside in-process targets.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:aflplusplus",
+        "target_id": "tech:oss-fuzz",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OSS-Fuzz continuous fuzzing supports AFL-family coverage-guided engines such as AFL++ for open-source projects.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:libfuzzer",
+        "target_id": "tech:oss-fuzz",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OSS-Fuzz builds and continuously runs libFuzzer-style in-process fuzz targets for open-source projects.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:oss-review-toolkit": {
     "outgoing": [
@@ -69572,6 +71156,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:wave",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Pa11y CLI/CI WCAG audits with WAVE's visual page-overlay evaluation for overlapping automated accessibility checks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -69582,6 +71177,30 @@
         "source_version_range": null,
         "target_version_range": null,
         "conditions": "Compare axe-core library checks embedded in tests with Pa11y CLI auditing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:jest-axe",
+        "target_id": "tech:pa11y",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare jest-axe in-test Jest matchers with Pa11y CLI auditing of served pages for overlapping automated accessibility checks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:wave",
+        "target_id": "tech:pa11y",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare WAVE's visual hosted evaluation with Pa11y CLI/CI WCAG auditing for overlapping automated accessibility checks.",
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
@@ -69662,6 +71281,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:paddle": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:paddle-paddle-js": {
@@ -69810,6 +71433,35 @@
         "conditions": "Both provide static-site search; Lunr builds an in-memory JS index at runtime while Pagefind prerenders indexes.",
         "evidence_ids": [
           "ev-002"
+        ]
+      }
+    ]
+  },
+  "tech:pagerduty": {
+    "outgoing": [
+      {
+        "target_id": "tech:incident-io",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both coordinate incident response and on-call; PagerDuty is the broad incumbent platform, incident.io is Slack-native incident management.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:incident-io",
+        "target_id": "tech:pagerduty",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both coordinate incident response and on-call; incident.io is Slack-native, PagerDuty is the broad incumbent platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -70118,6 +71770,38 @@
     "incoming": []
   },
   "tech:papaparse": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:paradedb": {
+    "outgoing": [
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ParadeDB runs inside Postgres as the pg_search extension and is used through normal Postgres clients and SQL.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "target_id": "tech:elasticsearch",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both serve full-text search; ParadeDB keeps search in Postgres with SQL/joins instead of a separate search cluster.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:paradev": {
     "outgoing": [],
     "incoming": []
   },
@@ -72912,6 +74596,15 @@
         ]
       },
       {
+        "source_id": "tech:momentic",
+        "target_id": "tech:playwright",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:puppeteer",
         "target_id": "tech:playwright",
         "relation": "alternative_to",
@@ -73495,6 +75188,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:polar": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:polardb": {
     "outgoing": [
       {
@@ -73625,6 +75322,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:poolside": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:portage": {
@@ -74421,6 +76122,18 @@
         ]
       },
       {
+        "source_id": "tech:paradedb",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ParadeDB runs inside Postgres as the pg_search extension and is used through normal Postgres clients and SQL.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:payload",
         "target_id": "tech:postgresql",
         "relation": "works_with",
@@ -75080,6 +76793,24 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:cubic",
+        "target_id": "tech:pr-agent",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:ellipsis",
+        "target_id": "tech:pr-agent",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:git",
         "target_id": "tech:pr-agent",
         "relation": "works_with",
@@ -75089,6 +76820,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:greptile",
+        "target_id": "tech:pr-agent",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -75709,6 +77449,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:wiz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Prisma Cloud's CNAPP posture/workload/code coverage with Wiz's agentless multi-cloud CNAPP scanning.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
@@ -75750,6 +77501,10 @@
         ]
       }
     ]
+  },
+  "tech:probe": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:processing": {
     "outgoing": [
@@ -76127,6 +77882,10 @@
       }
     ]
   },
+  "tech:promptless": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:prompts": {
     "outgoing": [],
     "incoming": []
@@ -76281,6 +78040,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:kubescape",
+        "target_id": "tech:prowler",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Kubescape's Kubernetes-focused open-source scanning with Prowler's multi-cloud security posture checks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
       {
         "source_id": "tech:orca-security",
         "target_id": "tech:prowler",
@@ -83843,6 +85614,19 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:reducto": {
+    "outgoing": [
+      {
+        "target_id": "tech:unstructured",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:redux": {
     "outgoing": [
       {
@@ -84005,6 +85789,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:relvy": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:remark-gfm": {
@@ -84388,6 +86176,19 @@
       }
     ]
   },
+  "tech:respan": {
+    "outgoing": [
+      {
+        "target_id": "tech:langfuse",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:responses": {
     "outgoing": [],
     "incoming": []
@@ -84545,6 +86346,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:revyl": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:rexx": {
@@ -86758,6 +88563,10 @@
       }
     ]
   },
+  "tech:ryvn": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:s3-vectors": {
     "outgoing": [
       {
@@ -87170,6 +88979,10 @@
     ]
   },
   "tech:scalar-api-reference": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:scale-ai": {
     "outgoing": [],
     "incoming": []
   },
@@ -88564,6 +90377,18 @@
         ]
       },
       {
+        "source_id": "tech:glitchtip",
+        "target_id": "tech:sentry",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both collect application errors from client SDKs; GlitchTip accepts Sentry SDKs with simpler hosted per-event pricing or MIT self-hosting, Sentry is the full platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:highlight",
         "target_id": "tech:sentry",
         "relation": "alternative_to",
@@ -89488,9 +91313,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:gremlin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare the Simian Army AWS resilience-tool suite with Gremlin's managed multi-environment chaos platform.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:chaos-monkey",
+        "target_id": "tech:simian-army",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Chaos Monkey is the instance-termination member of the Simian Army suite, whose other monkeys add latency and conformity checks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:simple-git": {
     "outgoing": [],
@@ -91401,6 +93250,10 @@
     ],
     "incoming": []
   },
+  "tech:splunk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:spock": {
     "outgoing": [
       {
@@ -91666,6 +93519,10 @@
         ]
       }
     ]
+  },
+  "tech:spur": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:sql": {
     "outgoing": [
@@ -93057,6 +94914,23 @@
     ],
     "incoming": []
   },
+  "tech:statsig": {
+    "outgoing": [
+      {
+        "target_id": "tech:launchdarkly",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hosted flags-plus-experimentation alternative to LaunchDarkly, centred on metered events rather than contexts/seats.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:statsig-js-client": {
     "outgoing": [],
     "incoming": []
@@ -93123,9 +94997,33 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:litmuschaos",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Steadybit's hosted agent-based experiments with self-hosted LitmusChaos ChaosEngine experiments on Kubernetes.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:gremlin",
+        "target_id": "tech:steadybit",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Gremlin's managed chaos platform with Steadybit's agent-based SaaS experiments and scoring.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:steel-browser": {
     "outgoing": [
@@ -94064,6 +95962,54 @@
       }
     ],
     "incoming": []
+  },
+  "tech:superglue": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:superlog": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:supermemory": {
+    "outgoing": [
+      {
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both give agents persistent memory from conversations; Supermemory is a hosted memory engine, Mem0 is an embeddable library you operate providers for.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:honcho",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide managed agent memory with profiles; Supermemory meters ingestion/search credits, Honcho reasons over peer representations and is AGPL self-hostable.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:honcho",
+        "target_id": "tech:supermemory",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide managed agent memory with user profiles; Honcho models peers with background reasoning and AGPL self-hosting, Supermemory meters closed-engine credits.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:superstruct": {
     "outgoing": [],
@@ -96386,6 +98332,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:hatchet",
+        "target_id": "tech:temporal",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both orchestrate durable long-running work; Hatchet uses SDK task functions/DAGs with a Postgres-backed engine, Temporal uses deterministic workflow replay.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:kafka",
         "target_id": "tech:temporal",
         "relation": "works_with",
@@ -97817,6 +99775,10 @@
     ],
     "incoming": []
   },
+  "tech:thunder-compute": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tidb": {
     "outgoing": [
       {
@@ -98728,6 +100690,33 @@
     ],
     "incoming": []
   },
+  "tech:tota11y": {
+    "outgoing": [
+      {
+        "target_id": "tech:axe-core",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare tota11y's visual browser overlay with axe-core's programmatic rules engine embedded in tests and browsers.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:wave",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare tota11y's self-loaded page overlay with WAVE's hosted/extension visual page evaluation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:tough-cookie": {
     "outgoing": [
       {
@@ -98794,11 +100783,26 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:gremlin",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Toxiproxy's local proxy latency/jitter/timeout toxins with Gremlin's managed multi-environment fault injection.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": []
   },
   "tech:tqdm": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:traceroot": {
     "outgoing": [],
     "incoming": []
   },
@@ -98822,6 +100826,22 @@
         "target_version_range": null,
         "conditions": "tracing is maintained by the Tokio project but does not require the Tokio runtime; async functions are instrumented with #[instrument] or Future::instrument.",
         "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": []
+  },
+  "tech:trae": {
+    "outgoing": [
+      {
+        "target_id": "tech:cursor",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are proprietary AI-first GUI IDEs with agent and autocomplete features; Trae adds usage-based cloud-task tiers.",
+        "status": "conditional",
         "evidence_ids": [
           "ev-002"
         ]
@@ -102451,9 +104471,50 @@
       }
     ]
   },
+  "tech:unleash": {
+    "outgoing": [
+      {
+        "target_id": "tech:launchdarkly",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Open-source/self-hostable feature-flag alternative to LaunchDarkly SaaS, with Enterprise cloud as the hosted option.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:unleash-client",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Unleash server syncs flag state to SDK clients such as the Node unleash-client record.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:unleash-client": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:unleash",
+        "target_id": "tech:unleash-client",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The Unleash server syncs flag state to SDK clients such as the Node unleash-client record.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:unplugin": {
     "outgoing": [],
@@ -102595,6 +104656,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:extend",
+        "target_id": "tech:unstructured",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:marker",
         "target_id": "tech:unstructured",
         "relation": "alternative_to",
@@ -102605,6 +104675,15 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:reducto",
+        "target_id": "tech:unstructured",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -102665,6 +104744,22 @@
   },
   "tech:upstash-redis": {
     "outgoing": [],
+    "incoming": []
+  },
+  "tech:uptimerobot": {
+    "outgoing": [
+      {
+        "target_id": "tech:better-stack",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both monitor uptime and alert on downtime; UptimeRobot focuses on uptime checks, Better Stack bundles logs and error tracking.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:uptrace": {
@@ -103016,6 +105111,35 @@
       }
     ],
     "incoming": []
+  },
+  "tech:v0": {
+    "outgoing": [
+      {
+        "target_id": "tech:lovable",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both generate apps from prompts in the browser; v0 is Vercel's builder deploying to Vercel, Lovable bundles its own Cloud backend/hosting credits.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:lovable",
+        "target_id": "tech:v0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both generate apps from prompts in the browser; Lovable includes its own Cloud backend/hosting credits, v0 deploys to Vercel with per-user credit packs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:v8": {
     "outgoing": [
@@ -106534,6 +108658,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:wakeshift": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:waku": {
     "outgoing": [
       {
@@ -106929,9 +109057,45 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:pa11y",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare WAVE's visual hosted evaluation with Pa11y CLI/CI WCAG auditing for overlapping automated accessibility checks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:pa11y",
+        "target_id": "tech:wave",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Pa11y CLI/CI WCAG audits with WAVE's visual page-overlay evaluation for overlapping automated accessibility checks.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:tota11y",
+        "target_id": "tech:wave",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare tota11y's self-loaded page overlay with WAVE's hosted/extension visual page evaluation.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:waveterm": {
     "outgoing": [
@@ -107880,6 +110044,22 @@
     ],
     "incoming": []
   },
+  "tech:windsurf": {
+    "outgoing": [
+      {
+        "target_id": "tech:cursor",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are proprietary AI-first GUI IDEs; Windsurf/Devin Desktop centres multi-agent session management, Cursor centres its own agent/tab UX.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
+    "incoming": []
+  },
   "tech:winget": {
     "outgoing": [
       {
@@ -108111,9 +110291,57 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:orca-security",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Wiz's agentless multi-cloud CNAPP with Orca Security's agentless multi-cloud CNAPP scanning.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:aqua-security",
+        "target_id": "tech:wiz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Aqua Security's container/Kubernetes/cloud CNAPP coverage with Wiz's agentless multi-cloud CNAPP scanning.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:orca-security",
+        "target_id": "tech:wiz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Orca Security's agentless multi-cloud CNAPP with Wiz's agentless CNAPP risk-graph scanning.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:prisma-cloud",
+        "target_id": "tech:wiz",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Compare Prisma Cloud's CNAPP posture/workload/code coverage with Wiz's agentless multi-cloud CNAPP scanning.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:wolverine": {
     "outgoing": [
@@ -109590,9 +111818,45 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:mem0",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide a memory layer for AI agents built from conversations; Zep is a hosted memory-graph service while Mem0 is an embeddable library.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:graphiti",
+        "target_id": "tech:zep",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Graphiti is the self-hosted graph construction framework inside Zep; Zep is the managed context layer serving graphs in production.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:mem0",
+        "target_id": "tech:zep",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both add a memory layer to LLM applications across sessions; Mem0 is an embeddable library while Zep is a hosted memory-graph service.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      }
+    ]
   },
   "tech:zephyr": {
     "outgoing": [

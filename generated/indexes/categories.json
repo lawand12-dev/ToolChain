@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T18:39:08.000Z",
+  "generated_at": "2026-12-12T18:43:00.000Z",
   "taxonomy_version": "2.4.0",
-  "total_verified_edges": 4439,
+  "total_verified_edges": 4459,
   "categories": [
     {
       "slug": "foundations",
@@ -2325,7 +2325,7 @@
       "slug": "agent-ecosystem",
       "label": "AI Agent Ecosystem",
       "description": "MCP servers, Agent Skills, agent plugins, agent frameworks, rule standards, and execution sandboxes.",
-      "count": 210,
+      "count": 213,
       "subcategories": [
         {
           "slug": "mcp-servers",
@@ -2584,12 +2584,15 @@
         {
           "slug": "agent-memory-context",
           "label": "Agent Memory & Context",
-          "count": 5,
+          "count": 8,
           "resource_ids": [
             "tech:cognee",
             "tech:gbrain",
             "tech:glean",
+            "tech:graphiti",
+            "tech:honcho",
             "tech:mem0",
+            "tech:supermemory",
             "tech:zep"
           ]
         }
@@ -2599,7 +2602,7 @@
       "slug": "infrastructure-ops",
       "label": "Infrastructure & Operations",
       "description": "Cloud/BaaS hosting, containers, IaC, CI/CD, observability, networking, and secret management.",
-      "count": 312,
+      "count": 313,
       "subcategories": [
         {
           "slug": "cloud-hosting",
@@ -2802,7 +2805,7 @@
         {
           "slug": "observability-telemetry",
           "label": "Observability & Telemetry",
-          "count": 72,
+          "count": 73,
           "resource_ids": [
             "tech:alertmanager",
             "tech:amplitude",
@@ -2821,6 +2824,7 @@
             "tech:dynatrace",
             "tech:flags",
             "tech:fluentd",
+            "tech:glitchtip",
             "tech:grafana",
             "tech:graylog",
             "tech:heap",
@@ -2989,7 +2993,7 @@
       "slug": "quality-security",
       "label": "Quality & Security",
       "description": "Testing frameworks, E2E browser testing, linters, static analysis, AppSec, and supply-chain security.",
-      "count": 257,
+      "count": 262,
       "subcategories": [
         {
           "slug": "testing-frameworks",
@@ -3271,11 +3275,13 @@
         {
           "slug": "accessibility-testing",
           "label": "Accessibility Testing",
-          "count": 4,
+          "count": 6,
           "resource_ids": [
             "tech:axe-core",
+            "tech:jest-axe",
             "tech:jsx-a11y",
             "tech:pa11y",
+            "tech:tota11y",
             "tech:wave"
           ]
         },
@@ -3298,9 +3304,10 @@
         {
           "slug": "cloud-security-platforms",
           "label": "Cloud Security Platforms",
-          "count": 4,
+          "count": 5,
           "resource_ids": [
             "tech:aqua-security",
+            "tech:kubescape",
             "tech:orca-security",
             "tech:prisma-cloud",
             "tech:wiz"
@@ -3309,10 +3316,12 @@
         {
           "slug": "fuzzing",
           "label": "Fuzzing",
-          "count": 5,
+          "count": 7,
           "resource_ids": [
             "tech:aflplusplus",
+            "tech:cargo-fuzz",
             "tech:go-fuzz",
+            "tech:honggfuzz",
             "tech:jazzer",
             "tech:libfuzzer",
             "tech:oss-fuzz"
