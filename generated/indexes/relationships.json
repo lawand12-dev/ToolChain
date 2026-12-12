@@ -8176,6 +8176,26 @@
       }
     ]
   },
+  "tech:aiobotocore": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiocache": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiofile": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiofiles": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiogram": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:aiohttp": {
     "outgoing": [
       {
@@ -8197,6 +8217,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:aiohttp-retry": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiomysql": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:aiosqlite": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:airbyte": {
@@ -8845,6 +8877,10 @@
       }
     ]
   },
+  "tech:amqp": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:analogjs": {
     "outgoing": [
       {
@@ -9071,6 +9107,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:anndata": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ansible": {
@@ -9325,6 +9365,10 @@
         ]
       }
     ]
+  },
+  "tech:antlr4-python3-runtime": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:antora": {
     "outgoing": [
@@ -10035,6 +10079,10 @@
     ],
     "incoming": []
   },
+  "tech:argcomplete": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:argo-cd": {
     "outgoing": [
       {
@@ -10152,6 +10200,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:argon2-cffi": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ariakit": {
@@ -10403,6 +10455,10 @@
     ],
     "incoming": []
   },
+  "tech:arq": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:arrow": {
     "outgoing": [
       {
@@ -10520,6 +10576,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:asgiref": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:aspnet-core": {
@@ -10865,6 +10925,14 @@
       }
     ]
   },
+  "tech:astropy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:asttokens": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:async-profiler": {
     "outgoing": [
       {
@@ -10939,6 +11007,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:async-timeout": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:asyncpg": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:atlaskit": {
@@ -11050,6 +11126,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:attrs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:atuin": {
@@ -11627,6 +11707,10 @@
     ],
     "incoming": []
   },
+  "tech:av": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ava": {
     "outgoing": [
       {
@@ -12158,6 +12242,10 @@
     ],
     "incoming": []
   },
+  "tech:awswrangler": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:axe-core": {
     "outgoing": [
       {
@@ -12667,6 +12755,10 @@
     ],
     "incoming": []
   },
+  "tech:azure-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:azure-keyvault": {
     "outgoing": [
       {
@@ -12919,6 +13011,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:backoff": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:baichuan": {
@@ -13437,6 +13533,10 @@
       }
     ]
   },
+  "tech:bcrypt": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:bcryptjs": {
     "outgoing": [
       {
@@ -13520,6 +13620,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:beartype": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:beautifulsoup4": {
@@ -13968,6 +14072,10 @@
       }
     ]
   },
+  "tech:billiard": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:binary-ninja": {
     "outgoing": [
       {
@@ -14117,6 +14225,10 @@
       }
     ]
   },
+  "tech:biopython": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:bird": {
     "outgoing": [
       {
@@ -14226,6 +14338,10 @@
     ],
     "incoming": []
   },
+  "tech:bleach": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:blender": {
     "outgoing": [
       {
@@ -14282,6 +14398,10 @@
         ]
       }
     ]
+  },
+  "tech:blinker": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:blip": {
     "outgoing": [
@@ -14537,6 +14657,10 @@
       }
     ]
   },
+  "tech:boolean-py": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:bootstrap": {
     "outgoing": [
       {
@@ -14674,6 +14798,10 @@
       }
     ]
   },
+  "tech:botbuilder-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:boto3": {
     "outgoing": [
       {
@@ -14737,6 +14865,10 @@
         ]
       }
     ]
+  },
+  "tech:bracex": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:brackets": {
     "outgoing": [
@@ -14876,6 +15008,10 @@
         ]
       }
     ]
+  },
+  "tech:brotli": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:browser-use": {
     "outgoing": [
@@ -15331,6 +15467,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:build": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:buildah": {
@@ -16102,6 +16242,14 @@
     ],
     "incoming": []
   },
+  "tech:cachecontrol": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cachetools": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:caddy": {
     "outgoing": [
       {
@@ -16260,6 +16408,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:caio": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:cakephp": {
@@ -16666,6 +16818,10 @@
     ],
     "incoming": []
   },
+  "tech:cartopy": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:casdoor": {
     "outgoing": [
       {
@@ -16868,6 +17024,18 @@
       }
     ]
   },
+  "tech:cattrs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:cbor2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ccxt": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cdk8s": {
     "outgoing": [
       {
@@ -17064,6 +17232,10 @@
         ]
       }
     ]
+  },
+  "tech:cellpose": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:centrifugo": {
     "outgoing": [
@@ -17476,6 +17648,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:chardet": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:charles": {
@@ -18705,6 +18881,10 @@
     ],
     "incoming": []
   },
+  "tech:click-plugins": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:clickhouse": {
     "outgoing": [
       {
@@ -18987,6 +19167,14 @@
         ]
       }
     ]
+  },
+  "tech:clickhouse-connect": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:clickhouse-driver": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:clip": {
     "outgoing": [
@@ -19543,6 +19731,10 @@
         ]
       }
     ]
+  },
+  "tech:cloudpickle": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:cloudstack": {
     "outgoing": [
@@ -20674,6 +20866,14 @@
       }
     ]
   },
+  "tech:colorama": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:colorlog": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:comet": {
     "outgoing": [
       {
@@ -21414,6 +21614,10 @@
         ]
       }
     ]
+  },
+  "tech:contextily": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:contiki-ng": {
     "outgoing": [
@@ -22181,6 +22385,10 @@
     ],
     "incoming": []
   },
+  "tech:crawlee": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:crewai": {
     "outgoing": [
       {
@@ -22372,6 +22580,10 @@
     ],
     "incoming": []
   },
+  "tech:croniter": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:crossplane": {
     "outgoing": [
       {
@@ -22463,6 +22675,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:cssselect2": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ctest": {
@@ -22643,6 +22859,10 @@
     ],
     "incoming": []
   },
+  "tech:curl-cffi": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cursor": {
     "outgoing": [
       {
@@ -22817,6 +23037,10 @@
     ],
     "incoming": []
   },
+  "tech:cyclopts": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:cypress": {
     "outgoing": [
       {
@@ -22892,6 +23116,10 @@
       }
     ]
   },
+  "tech:cython": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:d": {
     "outgoing": [
       {
@@ -22920,6 +23148,10 @@
     "incoming": []
   },
   "tech:d3": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dacite": {
     "outgoing": [],
     "incoming": []
   },
@@ -22979,6 +23211,10 @@
         ]
       }
     ]
+  },
+  "tech:daft": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:dagger": {
     "outgoing": [
@@ -23186,6 +23422,10 @@
     ],
     "incoming": []
   },
+  "tech:dask": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:databricks": {
     "outgoing": [
       {
@@ -23230,6 +23470,10 @@
         ]
       }
     ]
+  },
+  "tech:databricks-sdk": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:datadog": {
     "outgoing": [
@@ -23753,6 +23997,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:debugpy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:decorator": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:deepdiff": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:deepeval": {
@@ -24304,6 +24560,10 @@
       }
     ]
   },
+  "tech:defusedxml": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:delta": {
     "outgoing": [
       {
@@ -24381,6 +24641,10 @@
         ]
       }
     ]
+  },
+  "tech:deltalake": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:delve": {
     "outgoing": [
@@ -24466,6 +24730,10 @@
         ]
       }
     ]
+  },
+  "tech:dendropy": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:deno": {
     "outgoing": [
@@ -24689,6 +24957,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:deprecated": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:deprecation": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:deps-dev": {
@@ -25102,6 +25378,10 @@
       }
     ]
   },
+  "tech:dill": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:directus": {
     "outgoing": [
       {
@@ -25150,6 +25430,22 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:discord-py": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:distlib": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:distro": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:dj-database-url": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:django": {
@@ -25243,6 +25539,10 @@
     ],
     "incoming": []
   },
+  "tech:dlt": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:dnf": {
     "outgoing": [
       {
@@ -25318,6 +25618,10 @@
         ]
       }
     ]
+  },
+  "tech:dnspython": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:docker": {
     "outgoing": [
@@ -26684,6 +26988,10 @@
       }
     ]
   },
+  "tech:docopt": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:docsify": {
     "outgoing": [
       {
@@ -26705,6 +27013,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:docstring-parser": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:doctest": {
@@ -26958,6 +27270,10 @@
         ]
       }
     ]
+  },
+  "tech:docutils": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:doit": {
     "outgoing": [
@@ -28228,6 +28544,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:durationpy": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:dvc": {
@@ -29587,6 +29907,10 @@
       }
     ]
   },
+  "tech:email-validator": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:emberjs": {
     "outgoing": [
       {
@@ -30267,6 +30591,10 @@
       }
     ]
   },
+  "tech:ete3": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:evans": {
     "outgoing": [
       {
@@ -30502,6 +30830,10 @@
     ],
     "incoming": []
   },
+  "tech:exchange-calendars": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:execa": {
     "outgoing": [
       {
@@ -30516,6 +30848,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:execnet": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:exllamav2": {
@@ -31052,6 +31388,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:fake-useragent": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:faker": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:faker-js-faker": {
@@ -31656,6 +32000,14 @@
       }
     ]
   },
+  "tech:fastjsonschema": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fastmcp": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:faust": {
     "outgoing": [
       {
@@ -31849,6 +32201,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:filelock": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fiona": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fire": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:firebase": {
@@ -32418,6 +32782,14 @@
         ]
       }
     ]
+  },
+  "tech:flask-sqlalchemy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:flatbuffers": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:flexsearch": {
     "outgoing": [
@@ -33102,6 +33474,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:folium": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:fonttools": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:foot": {
@@ -34551,6 +34931,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:geopandas": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:gevent": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:gh-cli": {
@@ -36161,6 +36549,10 @@
       }
     ]
   },
+  "tech:gitpython": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:gitui": {
     "outgoing": [
       {
@@ -37403,6 +37795,10 @@
       }
     ]
   },
+  "tech:google-api-python-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:google-auth": {
     "outgoing": [
       {
@@ -37417,6 +37813,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:google-cloud-aiplatform": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:googletest": {
@@ -38010,6 +38410,10 @@
     ],
     "incoming": []
   },
+  "tech:granian": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:granite": {
     "outgoing": [
       {
@@ -38187,6 +38591,10 @@
       }
     ]
   },
+  "tech:graphql-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:graphql-yoga": {
     "outgoing": [
       {
@@ -38317,6 +38725,10 @@
     ],
     "incoming": []
   },
+  "tech:greenlet": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:gremlin": {
     "outgoing": [
       {
@@ -38356,6 +38768,10 @@
         ]
       }
     ]
+  },
+  "tech:griffelib": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:groovy": {
     "outgoing": [
@@ -39167,6 +39583,14 @@
     ],
     "incoming": []
   },
+  "tech:h11": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:h2": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:h2ogpt": {
     "outgoing": [
       {
@@ -39192,6 +39616,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:h3": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:h5py": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:hack": {
@@ -39769,6 +40201,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:hatchling": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:haxeflixel": {
@@ -41240,6 +41676,10 @@
       }
     ]
   },
+  "tech:hpack": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:htop": {
     "outgoing": [
       {
@@ -41252,6 +41692,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:httpcore": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:httpie": {
@@ -41303,6 +41747,14 @@
     ],
     "incoming": []
   },
+  "tech:httplib2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:httptools": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:httpx": {
     "outgoing": [
       {
@@ -41315,6 +41767,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:httpx-sse": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:httpx-toolkit": {
@@ -41378,6 +41834,10 @@
       }
     ]
   },
+  "tech:huey": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:huggingface": {
     "outgoing": [
       {
@@ -41430,6 +41890,10 @@
         ]
       }
     ]
+  },
+  "tech:huggingface-hub": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:hugo": {
     "outgoing": [
@@ -41558,6 +42022,10 @@
     ],
     "incoming": []
   },
+  "tech:hydra-core": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hydrogen": {
     "outgoing": [
       {
@@ -41654,6 +42122,10 @@
     ],
     "incoming": []
   },
+  "tech:hypercorn": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:hyperdx": {
     "outgoing": [
       {
@@ -41690,6 +42162,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:hyperframe": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:hypothesis": {
@@ -41744,6 +42220,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ib-insync": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ibm-cloud": {
@@ -42005,6 +42485,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:importlib-metadata": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:importlib-resources": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:inertia": {
@@ -42322,6 +42810,10 @@
     ],
     "incoming": []
   },
+  "tech:instructor": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:intellij-idea": {
     "outgoing": [
       {
@@ -42388,6 +42880,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:invoke": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ionic-framework": {
@@ -42503,6 +42999,10 @@
     ],
     "incoming": []
   },
+  "tech:ipython": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:isabelle": {
     "outgoing": [
       {
@@ -42528,6 +43028,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:isodate": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:isort": {
@@ -42608,6 +43112,14 @@
         ]
       }
     ]
+  },
+  "tech:itemloaders": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:itsdangerous": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:j": {
     "outgoing": [
@@ -43463,6 +43975,10 @@
       }
     ]
   },
+  "tech:jedi": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:jenkins": {
     "outgoing": [
       {
@@ -43694,6 +44210,14 @@
     ],
     "incoming": []
   },
+  "tech:jmespath": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:joblib": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:joi": {
     "outgoing": [
       {
@@ -43827,6 +44351,10 @@
         ]
       }
     ]
+  },
+  "tech:joserfc": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:jotai": {
     "outgoing": [
@@ -43982,6 +44510,22 @@
     ],
     "incoming": []
   },
+  "tech:jsonpatch": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:jsonpath-ng": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:jsonpointer": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:jsonref": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:jsonrpc": {
     "outgoing": [
       {
@@ -44015,6 +44559,10 @@
         ]
       }
     ]
+  },
+  "tech:jsonschema": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:jsonwebtoken": {
     "outgoing": [
@@ -44819,6 +45367,10 @@
       }
     ]
   },
+  "tech:kafka-python": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:kamal": {
     "outgoing": [
       {
@@ -45244,6 +45796,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:keyring": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:keystone": {
@@ -48795,6 +49351,10 @@
       }
     ]
   },
+  "tech:lark": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:latitude": {
     "outgoing": [
       {
@@ -49519,6 +50079,10 @@
     ],
     "incoming": []
   },
+  "tech:linkify-it-py": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:linode": {
     "outgoing": [
       {
@@ -49706,6 +50270,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:litellm": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:litgpt": {
@@ -50618,6 +51186,10 @@
       }
     ]
   },
+  "tech:llvmlite": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:lm-studio": {
     "outgoing": [
       {
@@ -50965,6 +51537,10 @@
         ]
       }
     ]
+  },
+  "tech:loguru": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:loki": {
     "outgoing": [
@@ -51359,6 +51935,10 @@
     ],
     "incoming": []
   },
+  "tech:luigi": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:luma": {
     "outgoing": [
       {
@@ -51490,6 +52070,10 @@
         ]
       }
     ]
+  },
+  "tech:lz4": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:maas": {
     "outgoing": [
@@ -51789,6 +52373,10 @@
       }
     ]
   },
+  "tech:mako": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mamba": {
     "outgoing": [
       {
@@ -51998,6 +52586,18 @@
     ],
     "incoming": []
   },
+  "tech:markdown": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:markdown-it-py": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:markdownify": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:markdownlint": {
     "outgoing": [
       {
@@ -52086,6 +52686,10 @@
     ],
     "incoming": []
   },
+  "tech:markupsafe": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:marqo": {
     "outgoing": [
       {
@@ -52146,6 +52750,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:mashumaro": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:masstransit": {
@@ -52383,6 +52991,14 @@
     ],
     "incoming": []
   },
+  "tech:mccabe": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mcp": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mcp-agent": {
     "outgoing": [
       {
@@ -52442,6 +53058,10 @@
         ]
       }
     ]
+  },
+  "tech:mdit-py-plugins": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:mediapipe": {
     "outgoing": [
@@ -52974,6 +53594,10 @@
         ]
       }
     ]
+  },
+  "tech:memray": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:mender": {
     "outgoing": [
@@ -53760,6 +54384,14 @@
     ],
     "incoming": []
   },
+  "tech:mistralai": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mistune": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mithril": {
     "outgoing": [
       {
@@ -54353,6 +54985,10 @@
     ],
     "incoming": []
   },
+  "tech:mmh3": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mobx": {
     "outgoing": [
       {
@@ -54490,6 +55126,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:moderngl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:moderngl-window": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mojo": {
@@ -55027,6 +55671,10 @@
     ],
     "incoming": []
   },
+  "tech:more-itertools": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:motherduck": {
     "outgoing": [
       {
@@ -55064,6 +55712,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:motor": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:mplfinance": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mpt": {
@@ -55183,6 +55839,18 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:msal": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:msgpack": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:msrest": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mssql": {
@@ -55445,6 +56113,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:multiprocess": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:mxnet": {
@@ -55949,6 +56621,10 @@
       }
     ]
   },
+  "tech:mysql-connector-python": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:mysql2": {
     "outgoing": [
       {
@@ -56119,6 +56795,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:narwhals": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:nativescript": {
@@ -56774,6 +57454,10 @@
       }
     ]
   },
+  "tech:nest-asyncio": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:nestjs": {
     "outgoing": [
       {
@@ -56908,6 +57592,10 @@
     ],
     "incoming": []
   },
+  "tech:networkx": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:neuralprophet": {
     "outgoing": [
       {
@@ -57011,6 +57699,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:nextcord": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:nextest": {
@@ -58175,6 +58867,10 @@
         ]
       }
     ]
+  },
+  "tech:nodeenv": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:nodejs": {
     "outgoing": [
@@ -59482,6 +60178,10 @@
     ],
     "incoming": []
   },
+  "tech:numba": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:numpy": {
     "outgoing": [
       {
@@ -59931,6 +60631,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:oauthlib": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:objection": {
@@ -60727,6 +61431,10 @@
     ]
   },
   "tech:olmo-2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:omegaconf": {
     "outgoing": [],
     "incoming": []
   },
@@ -61537,6 +62245,10 @@
         ]
       }
     ]
+  },
+  "tech:openapi-pydantic": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:openbao": {
     "outgoing": [
@@ -63283,6 +63995,10 @@
     ],
     "incoming": []
   },
+  "tech:oracledb": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:orbstack": {
     "outgoing": [
       {
@@ -63406,6 +64122,10 @@
     ],
     "incoming": []
   },
+  "tech:orjson": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:orleans": {
     "outgoing": [
       {
@@ -63427,6 +64147,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ormsgpack": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ory": {
@@ -63708,6 +64432,10 @@
         ]
       }
     ]
+  },
+  "tech:outlines": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:overmind": {
     "outgoing": [
@@ -64484,6 +65212,10 @@
       }
     ]
   },
+  "tech:pandocfilters": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pants": {
     "outgoing": [
       {
@@ -64673,6 +65405,14 @@
     ],
     "incoming": []
   },
+  "tech:parsel": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:parso": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:particle": {
     "outgoing": [
       {
@@ -64828,6 +65568,10 @@
       }
     ]
   },
+  "tech:pathspec": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:patronus": {
     "outgoing": [
       {
@@ -64915,6 +65659,14 @@
     "incoming": []
   },
   "tech:pdf-lib": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pdfminer-six": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pdfplumber": {
     "outgoing": [],
     "incoming": []
   },
@@ -65249,6 +66001,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:pexpect": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pg8000": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:pgadmin": {
@@ -65594,6 +66354,10 @@
         ]
       }
     ]
+  },
+  "tech:phonenumbers": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:photino": {
     "outgoing": [
@@ -66375,6 +67139,10 @@
     ],
     "incoming": []
   },
+  "tech:pint": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pip": {
     "outgoing": [
       {
@@ -66652,6 +67420,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:platformdirs": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:platformio": {
@@ -67054,6 +67826,10 @@
       }
     ]
   },
+  "tech:playwright-stealth": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:please": {
     "outgoing": [
       {
@@ -67132,6 +67908,10 @@
         ]
       }
     ]
+  },
+  "tech:plumbum": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:pmd": {
     "outgoing": [
@@ -67507,6 +68287,10 @@
         ]
       }
     ]
+  },
+  "tech:poetry-core": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:polardb": {
     "outgoing": [
@@ -69339,6 +70123,10 @@
       }
     ]
   },
+  "tech:prettytable": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:primeng": {
     "outgoing": [
       {
@@ -69738,6 +70526,10 @@
     ],
     "incoming": []
   },
+  "tech:procrastinate": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:prolog": {
     "outgoing": [
       {
@@ -69913,6 +70705,10 @@
     ]
   },
   "tech:prometheus-client": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:prompt-toolkit": {
     "outgoing": [],
     "incoming": []
   },
@@ -70302,7 +71098,19 @@
     ],
     "incoming": []
   },
+  "tech:psutil": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:psycopg": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:psycopg2-binary": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ptyprocess": {
     "outgoing": [],
     "incoming": []
   },
@@ -70651,6 +71459,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:py-key-value-aio": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:py-spy": {
     "outgoing": [
       {
@@ -70711,6 +71523,26 @@
         ]
       }
     ]
+  },
+  "tech:py4j": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyasn1": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pybedtools": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pycodestyle": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pycryptodome": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:pydantic": {
     "outgoing": [
@@ -70889,6 +71721,18 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:pydeck": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pydeseq2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyfiglet": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pygame": {
     "outgoing": [
       {
@@ -70943,7 +71787,23 @@
       }
     ]
   },
+  "tech:pygame-ce": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyglet": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pygments": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyiceberg": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyinstrument": {
     "outgoing": [],
     "incoming": []
   },
@@ -70995,7 +71855,55 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:pymssql": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pymupdf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pymysql": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pynacl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyogrio": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyopengl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyopenssl": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyparsing": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pypdf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pypdfium2": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyperclip": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyproj": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyproject-hooks": {
     "outgoing": [],
     "incoming": []
   },
@@ -71182,6 +72090,14 @@
       }
     ]
   },
+  "tech:pysam": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytelegrambotapi": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pytest": {
     "outgoing": [
       {
@@ -71254,6 +72170,30 @@
         ]
       }
     ]
+  },
+  "tech:pytest-asyncio": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytest-cov": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytest-json-ctrf": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytest-mock": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytest-timeout": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytest-xdist": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:pythia": {
     "outgoing": [
@@ -72763,11 +73703,39 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:python-docx": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:python-dotenv": {
     "outgoing": [],
     "incoming": []
   },
+  "tech:python-json-logger": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:python-multipart": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:python-pptx": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:python-slugify": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:python-socketio": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:python-telegram-bot": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pytokens": {
     "outgoing": [],
     "incoming": []
   },
@@ -73324,6 +74292,10 @@
       }
     ]
   },
+  "tech:pytz": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:pyxel": {
     "outgoing": [
       {
@@ -73348,6 +74320,10 @@
     "incoming": []
   },
   "tech:pyyaml": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:pyzmq": {
     "outgoing": [],
     "incoming": []
   },
@@ -73603,6 +74579,10 @@
     ],
     "incoming": []
   },
+  "tech:qrcode": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:qs": {
     "outgoing": [],
     "incoming": []
@@ -73660,6 +74640,10 @@
         ]
       }
     ]
+  },
+  "tech:quantlib": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:quarkus": {
     "outgoing": [
@@ -73826,6 +74810,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:questionary": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:quickjs": {
@@ -74889,6 +75877,14 @@
     ],
     "incoming": []
   },
+  "tech:rapidfuzz": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rasterio": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:ravendb": {
     "outgoing": [
       {
@@ -74975,6 +75971,10 @@
         ]
       }
     ]
+  },
+  "tech:rdkit": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:rds": {
     "outgoing": [
@@ -76377,6 +77377,10 @@
       }
     ]
   },
+  "tech:readability-lxml": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:readme": {
     "outgoing": [
       {
@@ -76988,6 +77992,10 @@
       }
     ]
   },
+  "tech:redshift-connector": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:redux": {
     "outgoing": [
       {
@@ -77099,6 +78107,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:regex": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:relevance-ai": {
@@ -77358,6 +78370,10 @@
     ],
     "incoming": []
   },
+  "tech:reportlab": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:requests": {
     "outgoing": [
       {
@@ -77370,6 +78386,22 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:requests-aws4auth": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:requests-file": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:requests-oauthlib": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:requests-toolbelt": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:rescript": {
@@ -77467,6 +78499,10 @@
         ]
       }
     ]
+  },
+  "tech:responses": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:restfox": {
     "outgoing": [
@@ -77650,6 +78686,10 @@
     ],
     "incoming": []
   },
+  "tech:rfc3339-validator": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:rhino": {
     "outgoing": [
       {
@@ -77678,6 +78718,14 @@
     "incoming": []
   },
   "tech:rich": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rich-click": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:rich-rst": {
     "outgoing": [],
     "incoming": []
   },
@@ -77749,6 +78797,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:rioxarray": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ripgrep": {
@@ -78210,6 +79262,10 @@
     ],
     "incoming": []
   },
+  "tech:rsa": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:rspack": {
     "outgoing": [
       {
@@ -78331,6 +79387,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ruamel-yaml": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:rubocop": {
@@ -79770,6 +80830,14 @@
     ],
     "incoming": []
   },
+  "tech:s3fs": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:safetensors": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sails": {
     "outgoing": [
       {
@@ -80164,6 +81232,14 @@
         ]
       }
     ]
+  },
+  "tech:scanpy": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:schema": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:schemathesis": {
     "outgoing": [
@@ -80630,6 +81706,10 @@
     ],
     "incoming": []
   },
+  "tech:scramp": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:scrapfly": {
     "outgoing": [
       {
@@ -80685,6 +81765,10 @@
         ]
       }
     ]
+  },
+  "tech:scrapling": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:scrapy": {
     "outgoing": [
@@ -80852,6 +81936,10 @@
       }
     ]
   },
+  "tech:secretstorage": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:segment": {
     "outgoing": [
       {
@@ -80957,6 +82045,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:selectolax": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:selenium": {
@@ -81689,6 +82781,14 @@
     ],
     "incoming": []
   },
+  "tech:setuptools": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:setuptools-scm": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sfml": {
     "outgoing": [
       {
@@ -81957,6 +83057,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:shapely": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:sharp": {
@@ -82633,6 +83737,14 @@
     ],
     "incoming": []
   },
+  "tech:slack-bolt": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:slack-sdk": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:slick": {
     "outgoing": [
       {
@@ -82740,6 +83852,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:smart-open": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:smol": {
@@ -82905,6 +84021,10 @@
         ]
       }
     ]
+  },
+  "tech:snowflake-connector-python": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:snyk-cli": {
     "outgoing": [
@@ -83589,6 +84709,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:sortedcontainers": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:soupsieve": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:spacelift": {
@@ -84520,6 +85648,10 @@
       }
     ]
   },
+  "tech:sqlalchemy-utils": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sqlboiler": {
     "outgoing": [
       {
@@ -84614,6 +85746,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:sqlglot": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:sqlite": {
@@ -85011,6 +86147,10 @@
       }
     ]
   },
+  "tech:sqlmesh": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:sqlmodel": {
     "outgoing": [
       {
@@ -85032,6 +86172,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:sqlparse": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:sqlx": {
@@ -85160,6 +86304,10 @@
         ]
       }
     ]
+  },
+  "tech:sse-starlette": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:sst": {
     "outgoing": [
@@ -87479,6 +88627,10 @@
       }
     ]
   },
+  "tech:sympy": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:synthesia": {
     "outgoing": [
       {
@@ -87579,6 +88731,14 @@
     ],
     "incoming": []
   },
+  "tech:ta": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:ta-lib": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tabby": {
     "outgoing": [
       {
@@ -87635,6 +88795,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:tables": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tabulate": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:taiko": {
@@ -88433,6 +89601,10 @@
     ],
     "incoming": []
   },
+  "tech:taskiq": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tauri": {
     "outgoing": [
       {
@@ -88825,6 +89997,10 @@
       }
     ]
   },
+  "tech:temporalio": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:temurin": {
     "outgoing": [
       {
@@ -89032,6 +90208,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:termcolor": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:terminusdb": {
@@ -89862,6 +91042,10 @@
       }
     ]
   },
+  "tech:text-unidecode": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:textual": {
     "outgoing": [],
     "incoming": []
@@ -89969,6 +91153,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:threadpoolctl": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:threadx": {
@@ -90303,6 +91491,10 @@
     ],
     "incoming": []
   },
+  "tech:tiktoken": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tilix": {
     "outgoing": [
       {
@@ -90411,6 +91603,10 @@
         ]
       }
     ]
+  },
+  "tech:tinycss2": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:tiptap": {
     "outgoing": [
@@ -90613,6 +91809,10 @@
       }
     ]
   },
+  "tech:together": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:together-ai": {
     "outgoing": [
       {
@@ -90752,6 +91952,10 @@
       }
     ]
   },
+  "tech:tokenizers": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tokio": {
     "outgoing": [
       {
@@ -90837,6 +92041,26 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:toml": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tomli": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tomli-w": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:tomlkit": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:toolz": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:torchaudio": {
@@ -91139,6 +92363,14 @@
         ]
       }
     ]
+  },
+  "tech:trafilatura": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:traitlets": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:transformers": {
     "outgoing": [
@@ -91801,6 +93033,10 @@
       }
     ]
   },
+  "tech:trio": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:triton": {
     "outgoing": [
       {
@@ -92344,6 +93580,10 @@
     ],
     "incoming": []
   },
+  "tech:truststore": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:tsed": {
     "outgoing": [
       {
@@ -92709,6 +93949,10 @@
       }
     ]
   },
+  "tech:twisted": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:txtai": {
     "outgoing": [
       {
@@ -92817,7 +94061,15 @@
     ],
     "incoming": []
   },
+  "tech:typedload": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:typedoc": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:typeguard": {
     "outgoing": [],
     "incoming": []
   },
@@ -93948,6 +95200,10 @@
     ],
     "incoming": []
   },
+  "tech:tzlocal": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:uikit": {
     "outgoing": [
       {
@@ -93969,6 +95225,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:ujson": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:ultralight": {
@@ -94163,6 +95423,10 @@
     ],
     "incoming": []
   },
+  "tech:uncalled-for": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:underscore": {
     "outgoing": [
       {
@@ -94207,6 +95471,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:undetected-chromedriver": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:undici": {
@@ -94565,6 +95833,14 @@
     ],
     "incoming": []
   },
+  "tech:uritemplate": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:urllib3": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:urql": {
     "outgoing": [],
     "incoming": []
@@ -94791,6 +96067,10 @@
     "outgoing": [],
     "incoming": []
   },
+  "tech:uvloop": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:v": {
     "outgoing": [
       {
@@ -94986,6 +96266,10 @@
         ]
       }
     ]
+  },
+  "tech:validators": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:valkey": {
     "outgoing": [
@@ -95953,6 +97237,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:virtualenv": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:visual-basic": {
@@ -98090,6 +99378,10 @@
       }
     ]
   },
+  "tech:w3lib": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:wafw00f": {
     "outgoing": [
       {
@@ -98156,6 +99448,10 @@
         ]
       }
     ]
+  },
+  "tech:waitress": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:waku": {
     "outgoing": [
@@ -98456,6 +99752,14 @@
     ],
     "incoming": []
   },
+  "tech:watchdog": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:watchfiles": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:waterline": {
     "outgoing": [
       {
@@ -98565,6 +99869,14 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:wcmatch": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:wcwidth": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:weaviate": {
@@ -98858,6 +100170,10 @@
       }
     ]
   },
+  "tech:websocket-client": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:websockets": {
     "outgoing": [],
     "incoming": []
@@ -98921,6 +100237,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:werkzeug": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:wezterm": {
@@ -99061,6 +100381,10 @@
         ]
       }
     ]
+  },
+  "tech:wheel": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:whisper": {
     "outgoing": [
@@ -100066,6 +101390,10 @@
       }
     ]
   },
+  "tech:wsproto": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:wxwidgets": {
     "outgoing": [
       {
@@ -100151,6 +101479,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:xarray": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:xbps": {
@@ -100298,6 +101630,18 @@
     ],
     "incoming": []
   },
+  "tech:xlrd": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:xlsxwriter": {
+    "outgoing": [],
+    "incoming": []
+  },
+  "tech:xmltodict": {
+    "outgoing": [],
+    "incoming": []
+  },
   "tech:xstate": {
     "outgoing": [
       {
@@ -100386,6 +101730,10 @@
         ]
       }
     ]
+  },
+  "tech:xxhash": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:yaak": {
     "outgoing": [
@@ -100506,6 +101854,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:yfinance": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:yi-1-5": {
@@ -100671,6 +102023,10 @@
         ]
       }
     ],
+    "incoming": []
+  },
+  "tech:zarr": {
+    "outgoing": [],
     "incoming": []
   },
   "tech:zed": {
@@ -101479,6 +102835,10 @@
         ]
       }
     ]
+  },
+  "tech:zstandard": {
+    "outgoing": [],
+    "incoming": []
   },
   "tech:zustand": {
     "outgoing": [

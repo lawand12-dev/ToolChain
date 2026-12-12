@@ -1,0 +1,85 @@
+---
+schema_version: "2.0.0"
+id: "tech:python-json-logger"
+record_revision: 1
+kind: "library"
+name: "python-json-logger"
+aliases: []
+summary: "JSON Log Formatter for the Python Logging Package."
+primary_category: "infrastructure-ops"
+subcategory: "observability-telemetry"
+tags: ["open-source"]
+external_ids: {pypi_package: "python-json-logger", github_repo: "nhairs/python-json-logger"}
+links:
+  official_site: "https://nhairs.github.io/python-json-logger"
+  documentation: null
+  repository: "https://github.com/nhairs/python-json-logger"
+  changelog: null
+  pricing: null
+  security_advisories: null
+license: {spdx: "BSD-2-Clause", status: "verified", evidence_ids: ["ev-001"]}
+pricing: {model: "open_source_free", summary: "BSD-2-Clause licensed open-source package.", status: "verified", evidence_ids: ["ev-001"]}
+platforms: []
+languages: []
+software_status:
+  state: active
+  replaced_by: null
+  note: "Listed on the PyPI registry at version 4.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
+verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "4.2.0", lts: null, tracked_majors: []}
+fit:
+  use_when:
+    - statement: "You are working on a pypi project and need: JSON Log Formatter for the Python Logging Package."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "Your license policy cannot accept BSD-2-Clause terms, or you forbid adopting packages without independent security review."
+      evidence_ids: ["ev-001"]
+  tradeoffs:
+    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
+      evidence_ids: ["ev-002"]
+relationships: []
+security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+evidence:
+  - {"id": "ev-001", "claim": "PyPI registry lists python-json-logger version 4.2.0 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/python-json-logger/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.2.0", "observed_at": "2026-12-12"}
+  - {"id": "ev-002", "claim": "Demand evidence: 105,909,752 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/python-json-logger", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+unknowns:
+  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+---
+
+# python-json-logger
+
+## Overview
+JSON Log Formatter for the Python Logging Package.
+
+## When to use
+- You are working on a pypi project and need: JSON Log Formatter for the Python Logging Package.
+
+## When to avoid
+- Your license policy cannot accept BSD-2-Clause terms, or you forbid adopting packages without independent security review.
+
+## Installation and setup
+```bash
+pip install python-json-logger
+```
+
+## Configuration and usage
+See the upstream documentation at https://nhairs.github.io/python-json-logger; this record intentionally does not reproduce upstream API documentation.
+
+## Limitations and trade-offs
+- High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+- Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
+
+## Security and trust
+- Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.
+- Verify license terms on the registry page before adoption in production.
+
+## Version notes
+- Latest stable recorded at creation: 4.2.0 (registry accessed 2026-12-12).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | PyPI registry lists python-json-logger version 4.2.0 under license BSD-2-Clause (accessed 2026-12-12). | pypi.org/pypi/python-json-logger/json | 2026-12-12 |
+| `ev-002` | Demand evidence: 105,909,752 PyPI downloads last month (pypistats.org, fetched 2026-12-12). | pypistats.org/packages/python-json-logger | 2026-12-12 |
+
+**Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

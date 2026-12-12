@@ -1,0 +1,85 @@
+---
+schema_version: "2.0.0"
+id: "tech:typedload"
+record_revision: 1
+kind: "library"
+name: "typedload"
+aliases: []
+summary: "Load and dump data from json-like format into typed data structures."
+primary_category: "application-engineering"
+subcategory: "api-protocols"
+tags: ["open-source"]
+external_ids: {pypi_package: "typedload"}
+links:
+  official_site: "https://ltworf.codeberg.page/typedload/"
+  documentation: null
+  repository: null
+  changelog: null
+  pricing: null
+  security_advisories: null
+license: {spdx: "GPL-3.0-only", status: "verified", evidence_ids: ["ev-001"]}
+pricing: {model: "open_source_free", summary: "GPL-3.0-only licensed open-source package.", status: "verified", evidence_ids: ["ev-001"]}
+platforms: []
+languages: []
+software_status:
+  state: active
+  replaced_by: null
+  note: "Listed on the PyPI registry at version 2.41 (accessed 2026-12-12); maintenance cadence not independently verified."
+verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "2.41", lts: null, tracked_majors: []}
+fit:
+  use_when:
+    - statement: "You are working on a pypi project and need: Load and dump data from json-like format into typed data structures."
+      evidence_ids: ["ev-002"]
+  avoid_when:
+    - statement: "Your license policy cannot accept GPL-3.0-only terms, or you forbid adopting packages without independent security review."
+      evidence_ids: ["ev-001"]
+  tradeoffs:
+    - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
+      evidence_ids: ["ev-002"]
+relationships: []
+security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
+evidence:
+  - {"id": "ev-001", "claim": "PyPI registry lists typedload version 2.41 under license GPL-3.0-only (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/typedload/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.41", "observed_at": "2026-12-12"}
+  - {"id": "ev-002", "claim": "Demand evidence: 80,615,193 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/typedload", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+unknowns:
+  - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+---
+
+# typedload
+
+## Overview
+Load and dump data from json-like format into typed data structures.
+
+## When to use
+- You are working on a pypi project and need: Load and dump data from json-like format into typed data structures.
+
+## When to avoid
+- Your license policy cannot accept GPL-3.0-only terms, or you forbid adopting packages without independent security review.
+
+## Installation and setup
+```bash
+pip install typedload
+```
+
+## Configuration and usage
+See the upstream documentation at https://ltworf.codeberg.page/typedload/; this record intentionally does not reproduce upstream API documentation.
+
+## Limitations and trade-offs
+- High download counts include transitive and CI installs; popularity is not a quality or security endorsement.
+- Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
+
+## Security and trust
+- Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package.
+- Verify license terms on the registry page before adoption in production.
+
+## Version notes
+- Latest stable recorded at creation: 2.41 (registry accessed 2026-12-12).
+
+## Sources and unknowns
+| Evidence ID | Claim | Source | Observed |
+| :--- | :--- | :--- | :--- |
+| `ev-001` | PyPI registry lists typedload version 2.41 under license GPL-3.0-only (accessed 2026-12-12). | pypi.org/pypi/typedload/json | 2026-12-12 |
+| `ev-002` | Demand evidence: 80,615,193 PyPI downloads last month (pypistats.org, fetched 2026-12-12). | pypistats.org/packages/typedload | 2026-12-12 |
+
+**Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.
