@@ -321,7 +321,7 @@ describe("evaluateDependencyProposals with repo policy", () => {
       },
     });
     const [policyBlocked] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
-      policy: { license_policy: "any", max_cvss_block: 9.9 },
+      policy: { license_policy: "any", max_cvss_block: 9.5 },
     });
     expect(policyBlocked?.verdict).toBe("block");
     expect(policyBlocked?.reason_codes).toContain("known-vulnerable");

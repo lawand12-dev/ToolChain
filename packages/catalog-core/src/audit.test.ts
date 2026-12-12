@@ -354,6 +354,47 @@ describe("manifest repo auditing", () => {
     expect(md).toContain("Session Hardening");
   });
 
+  it("applies repo policy license_policy to license alerts, with explicit override", () => {
+    const mplRecord = makeTestRecord({
+      id: "tech:mpl-tool",
+      name: "MPL Tool",
+      kind: "library",
+      license: { spdx: "MPL-2.0", status: "verified", evidence_ids: ["e1"] },
+      versions: { scheme: "semver", latest_stable: "1.0.0" },
+    });
+    const records = [...RECORDS, mplRecord];
+    const inputs = [{ dependencies: { ioredis: "5.4.0", "mpl-tool": "1.0.0" } }];
+
+    // Legacy default: AGPL alerts, MPL does not.
+    const legacy = auditProjectManifests(records, PLAYBOOKS, inputs);
+    expect(legacy.license_alerts.map((l) => l.resource_id)).toEqual(["tech:redis"]);
+
+    // permissive-only: both AGPL (warning) and MPL (info) alert.
+    const permissive = auditProjectManifests(records, PLAYBOOKS, inputs, {
+      policy: { license_policy: "permissive-only" },
+    });
+    expect(permissive.license_alerts.map((l) => l.resource_id).sort()).toEqual([
+      "tech:mpl-tool",
+      "tech:redis",
+    ]);
+    expect(
+      permissive.license_alerts.find((l) => l.resource_id === "tech:mpl-tool")?.detail,
+    ).toContain("permissive-only");
+
+    // any: no license alerts.
+    const anyPolicy = auditProjectManifests(records, PLAYBOOKS, inputs, {
+      policy: { license_policy: "any" },
+    });
+    expect(anyPolicy.license_alerts).toEqual([]);
+
+    // Explicit licensePolicy overrides the repo policy.
+    const overridden = auditProjectManifests(records, PLAYBOOKS, inputs, {
+      policy: { license_policy: "permissive-only" },
+      licensePolicy: "any",
+    });
+    expect(overridden.license_alerts).toEqual([]);
+  });
+
   it("audits structured dependency maps directly and handles malformed/empty manifests", () => {
     const report = auditProjectManifests(RECORDS, PLAYBOOKS, [
       { dependencies: { fastapi: "0.117.0", "github.com/caddyserver/caddy/v2": "2.11.9" } },

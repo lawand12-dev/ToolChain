@@ -45,6 +45,13 @@ export type {
 } from "./blueprint.js";
 export { formatBlueprintMarkdown, prepareProjectBlueprint } from "./blueprint.js";
 export { COMPARE_DIMENSION_CATALOG, compareResources } from "./compare.js";
+export type {
+  ContextPackOptions,
+  ContextPackResult,
+  LockPinEntry,
+  LockPinsInput,
+} from "./context-pack.js";
+export { contextPack } from "./context-pack.js";
 export type { SelectedStack, StackRejection, UpgradePlan } from "./decide.js";
 export { buildUpgradePlan, revisitTriggersFor, selectStack } from "./decide.js";
 export { recordEdges } from "./edges.js";
@@ -52,6 +59,7 @@ export { filterResources, maxAdvisorySeverity } from "./filter.js";
 export type {
   DependencyCheck,
   DependencyProposal,
+  EvaluateDependencyProposalsOptions,
   FirewallVerdict,
   LicensePolicy,
   PreflightReceipt,
@@ -104,6 +112,17 @@ export {
   formatStackAdr,
   formatToolchainLockJson,
 } from "./onboarding.js";
+export type {
+  NeverUseForOptions,
+  NeverUseItem,
+  NeverUseResult,
+  PinForOptions,
+  PinRangeStyle,
+  PinResult,
+} from "./pin.js";
+export { neverUseFor, pinFor } from "./pin.js";
+export type { RepoPolicy, RepoPolicyParseResult } from "./policy.js";
+export { parseRepoPolicy, validatePolicy } from "./policy.js";
 export { applyFiltersAndRank, rankResources } from "./rank.js";
 export type { CatalogSearchResult, SearchDiagnostics, SearchFacets } from "./search.js";
 export {
