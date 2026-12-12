@@ -24,6 +24,10 @@ import {
 // skip locally when they have not been generated yet.
 const hasCatalog = existsSync("generated/catalog.sqlite") && existsSync("generated/catalog.json");
 
+// Audit/SBOM timestamps are per-call; pin the clock so the two sequential
+// parity calls cannot straddle a second boundary (flaked CI run 49003888144).
+const fixedNow = () => new Date("2026-12-12T00:00:00Z");
+
 describe.skipIf(!hasCatalog)("stdio / HTTP payload parity", () => {
   const db = openCatalog("generated/catalog.sqlite");
   const stdio = sqliteSource(db);
@@ -120,8 +124,8 @@ describe.skipIf(!hasCatalog)("stdio / HTTP payload parity", () => {
         content: '{"dependencies":{"drizzle-orm":"^0.45.0","vitest":"^5.1.0"}}',
       },
     ];
-    expect(JSON.stringify(auditProjectManifestTool(http, auditInput))).toBe(
-      JSON.stringify(auditProjectManifestTool(stdio, auditInput)),
+    expect(JSON.stringify(auditProjectManifestTool(http, auditInput, { now: fixedNow }))).toBe(
+      JSON.stringify(auditProjectManifestTool(stdio, auditInput, { now: fixedNow })),
     );
     expect(
       JSON.stringify(getCompatibilityTool(http, "tech:drizzle-orm", { pathTo: "tech:postgresql" })),
@@ -200,8 +204,14 @@ describe.skipIf(!hasCatalog)("stdio / HTTP payload parity", () => {
     );
 
     const auditInput = [{ dependencies: { "drizzle-orm": "0.40.0" }, ecosystem: "npm" as const }];
-    expect(JSON.stringify(auditProjectManifestTool(http, auditInput, { only: "problems" }))).toBe(
-      JSON.stringify(auditProjectManifestTool(stdio, auditInput, { only: "problems" })),
+    expect(
+      JSON.stringify(
+        auditProjectManifestTool(http, auditInput, { only: "problems", now: fixedNow }),
+      ),
+    ).toBe(
+      JSON.stringify(
+        auditProjectManifestTool(stdio, auditInput, { only: "problems", now: fixedNow }),
+      ),
     );
   });
 });

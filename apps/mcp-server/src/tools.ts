@@ -1447,9 +1447,11 @@ export function resolveEntityTool(source: CatalogSource, query: string) {
 export function auditProjectManifestTool(
   source: CatalogSource,
   inputs: ManifestInput[],
-  opts: { only?: "all" | "problems" } = {},
+  opts: { only?: "all" | "problems"; now?: () => Date | string } = {},
 ) {
-  const report = auditProjectManifests(source.records, source.playbooks, inputs);
+  const report = auditProjectManifests(source.records, source.playbooks, inputs, {
+    now: opts.now,
+  });
   if (opts.only !== "problems") return report;
   return {
     schema_version: report.schema_version,
