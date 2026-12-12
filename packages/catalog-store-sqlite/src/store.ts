@@ -4,7 +4,7 @@
 import { createRequire } from "node:module";
 import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
 
-import type { CatalogSearchResult, ScoredRecord, SearchFilters } from "@toolchain/catalog-core";
+import type { CatalogSearchResult, ScoredRecord, SearchFilters } from "@toolchain-run/catalog-core";
 import {
   candidateRecords,
   computeFacets,
@@ -14,14 +14,14 @@ import {
   tokenizeQuery,
   toSearchResult,
   zeroHitDiagnostics,
-} from "@toolchain/catalog-core";
+} from "@toolchain-run/catalog-core";
 import type {
   BrandAssetEntry,
   CatalogRecord,
   CollectionManifest,
   PlaybookRecord,
   TaxonomyCategory,
-} from "@toolchain/catalog-schema";
+} from "@toolchain-run/catalog-schema";
 
 export type CatalogDb = {
   db: DatabaseSyncType;
@@ -349,7 +349,7 @@ export function toFtsQuery(query: string): string {
   return [...new Set(tokens)].map((t) => `"${t.replace(/"/g, "")}"`).join(" OR ");
 }
 
-export type { CatalogSearchResult } from "@toolchain/catalog-core";
+export type { CatalogSearchResult } from "@toolchain-run/catalog-core";
 
 /**
  * FTS5 segments for a plain-token query, or null when the query cannot be

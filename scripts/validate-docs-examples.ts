@@ -2,7 +2,7 @@
 /** Validate schema-shaped ```json examples in docs against resource.schema.json. */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { validateResource } from "@toolchain/catalog-schema";
+import { validateResource } from "@toolchain-run/catalog-schema";
 
 const DOCS = "docs";
 let bad = 0;

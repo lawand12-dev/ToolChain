@@ -5,7 +5,7 @@ const { DatabaseSync } = createRequire(`${process.cwd()}/`)("node:sqlite") as {
   DatabaseSync: new (p: string) => import("node:sqlite").DatabaseSync;
 };
 
-import { makeTestRecord, searchResourcesWithMeta } from "@toolchain/catalog-core";
+import { makeTestRecord, searchResourcesWithMeta } from "@toolchain-run/catalog-core";
 import {
   FTS_POPULATE_SQL,
   insertsForBrandAssets,

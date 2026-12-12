@@ -6,14 +6,14 @@
  * tool implementations in `tools.ts` and the registrations in `register.ts`
  * are shared and cannot drift.
  */
-import type { CatalogSearchResult, SearchFilters } from "@toolchain/catalog-core";
-import { searchResourcesWithMeta } from "@toolchain/catalog-core";
+import type { CatalogSearchResult, SearchFilters } from "@toolchain-run/catalog-core";
+import { searchResourcesWithMeta } from "@toolchain-run/catalog-core";
 import type {
   CatalogRecord,
   CollectionManifest,
   PlaybookRecord,
   RedirectsRegistry,
-} from "@toolchain/catalog-schema/types";
+} from "@toolchain-run/catalog-schema/types";
 
 /** The taxonomy fields the tools actually read, independent of index shape. */
 export type TaxonomyEntry = {

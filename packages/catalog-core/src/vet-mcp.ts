@@ -28,7 +28,7 @@
  * observed tool definitions. `LockToolPin` is the intended StackLock v2.1
  * shape once a consented handshake record supplies them.
  */
-import { canonicalJson } from "@toolchain/catalog-schema";
+import { canonicalJson } from "@toolchain-run/catalog-schema";
 import { buildVetting } from "./firewall.js";
 import type { CatalogRecord } from "./types.js";
 

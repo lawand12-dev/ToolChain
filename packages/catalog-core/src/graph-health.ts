@@ -5,7 +5,7 @@
  * record, lose its evidence, or contradict another edge. These checks are
  * cheap, deterministic, and reported instead of silently trusted.
  */
-import type { CatalogRecord, Relation } from "@toolchain/catalog-schema/types";
+import type { CatalogRecord, Relation } from "@toolchain-run/catalog-schema/types";
 import { recordEdges } from "./edges.js";
 
 const RECIPROCAL: Relation[] = [

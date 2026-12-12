@@ -5,8 +5,8 @@ const { DatabaseSync } = createRequire(`${process.cwd()}/`)("node:sqlite") as {
   DatabaseSync: new (path: string) => import("node:sqlite").DatabaseSync;
 };
 
-import { makeTestRecord } from "@toolchain/catalog-core";
-import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
+import { makeTestRecord } from "@toolchain-run/catalog-core";
+import type { CatalogDb } from "@toolchain-run/catalog-store-sqlite";
 import {
   FTS_POPULATE_SQL,
   insertsForCollections,
@@ -15,7 +15,7 @@ import {
   insertsForRedirects,
   insertsForTaxonomy,
   SCHEMA_SQL,
-} from "@toolchain/catalog-store-sqlite";
+} from "@toolchain-run/catalog-store-sqlite";
 import { catalogMeta } from "./catalog-meta";
 import { jsonSource } from "./source";
 import { sqliteSource } from "./source-sqlite";

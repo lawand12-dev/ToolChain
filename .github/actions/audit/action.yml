@@ -19,7 +19,7 @@ inputs:
     required: false
     default: "false"
   toolchain-version:
-    description: "Version of @toolchain/catalog-cli to run; empty = latest from npm"
+    description: "Version of @toolchain-run/catalog-cli to run; empty = latest from npm"
     required: false
     default: ""
   working-directory:
@@ -56,9 +56,9 @@ runs:
         esac
 
         if [ -n "$TOOLCHAIN_VERSION" ]; then
-          PKG="@toolchain/catalog-cli@$TOOLCHAIN_VERSION"
+          PKG="@toolchain-run/catalog-cli@$TOOLCHAIN_VERSION"
         else
-          PKG="@toolchain/catalog-cli"
+          PKG="@toolchain-run/catalog-cli"
         fi
 
         OUT_FILE="$(mktemp)"

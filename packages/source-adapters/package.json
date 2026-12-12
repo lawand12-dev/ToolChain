@@ -1,5 +1,5 @@
 {
-  "name": "@toolchain/source-adapters",
+  "name": "@toolchain-run/source-adapters",
   "private": true,
   "description": "Read-only ingestion adapters for GitHub, registries, and advisory sources.",
   "version": "2.1.0",
@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@toolchain/catalog-schema": "*"
+    "@toolchain-run/catalog-schema": "*"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

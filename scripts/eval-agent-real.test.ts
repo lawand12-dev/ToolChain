@@ -1,8 +1,8 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { CatalogRecord } from "@toolchain/catalog-core";
-import { makeTestRecord } from "@toolchain/catalog-core";
+import type { CatalogRecord } from "@toolchain-run/catalog-core";
+import { makeTestRecord } from "@toolchain-run/catalog-core";
 import { afterEach, describe, expect, it } from "vitest";
 import type { BenchTask } from "./eval-agent-real";
 import {

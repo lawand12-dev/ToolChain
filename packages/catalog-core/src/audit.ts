@@ -10,7 +10,7 @@
  * runs EOL/version checks, license/copyleft checks, stack conflict analysis,
  * playbook matching, and CycloneDX 1.6 SBOM component projection.
  */
-import type { CatalogRecord, PlaybookRecord } from "@toolchain/catalog-schema/types";
+import type { CatalogRecord, PlaybookRecord } from "@toolchain-run/catalog-schema/types";
 import { maxAdvisorySeverity } from "./filter.js";
 import type { LicensePolicy } from "./firewall.js";
 import type { StackConflict } from "./impact.js";

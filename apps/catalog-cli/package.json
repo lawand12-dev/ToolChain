@@ -1,5 +1,5 @@
 {
-  "name": "@toolchain/catalog-cli",
+  "name": "@toolchain-run/catalog-cli",
   "private": false,
   "description": "Standalone offline CLI for ToolChain engineering catalog search, version/EOL checks, problem playbooks, and project blueprints.",
   "version": "2.1.0",
@@ -33,9 +33,9 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@toolchain/catalog-core": "*",
-    "@toolchain/catalog-schema": "*",
-    "@toolchain/catalog-store-sqlite": "*",
+    "@toolchain-run/catalog-core": "*",
+    "@toolchain-run/catalog-schema": "*",
+    "@toolchain-run/catalog-store-sqlite": "*",
     "@types/node": "^26.6.11",
     "commander": "^15.1.0",
     "esbuild": "^0.28.2",

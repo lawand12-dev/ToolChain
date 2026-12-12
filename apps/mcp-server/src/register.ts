@@ -8,8 +8,8 @@
 import { createHash } from "node:crypto";
 import { completable } from "@modelcontextprotocol/sdk/server/completable.js";
 import { type McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES } from "@toolchain/catalog-core";
-import { canonicalJson } from "@toolchain/catalog-schema/security";
+import { MCP_PROMPT_NAMES, MCP_TOOL_NAMES, MCP_URI_TEMPLATES } from "@toolchain-run/catalog-core";
+import { canonicalJson } from "@toolchain-run/catalog-schema/security";
 import { z } from "zod";
 import { catalogMeta, withCatalog } from "./catalog-meta";
 import { AGENT_CONTRACT } from "./contract";

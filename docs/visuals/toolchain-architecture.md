@@ -48,7 +48,7 @@ No big framework is missing. Ranked needs:
    (plan already decided deps.dev+OSV, CC BY 4.0). Zero hits in code today.
    Target top ~200 records: fill version+license nulls with as-of dates.
 2. **Publish-prep only** (publish itself still needs explicit approval):
-   confirm `@toolchain` scope ownership, npm trusted-publisher config,
+   confirm `@toolchain-run` scope ownership, npm trusted-publisher config,
    `run.toolchain` domain control, brand-logo rights.
 3. **Stale dist guard** — MCP dist had 2,100 records, CLI dist had 2,002,
    repo catalog 3,094. Both rebuilt locally today (dist is gitignored).
@@ -76,5 +76,5 @@ No big framework is missing. Ranked needs:
 **Also:** add missing catalog records (Excalidraw, tldraw, draw.io, knip,
 mcp-scan). Vercel storage cleanup still needs user dashboard action.
 
-npm publish of `@toolchain/catalog-cli` / `@toolchain/mcp-server` stays
+npm publish of `@toolchain-run/catalog-cli` / `@toolchain-run/mcp-server` stays
 blocked until explicit approval (repo `AGENTS.md`).

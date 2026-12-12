@@ -48,12 +48,16 @@ import {
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { CatalogRecord, DependencyCheck, DependencyProposal } from "@toolchain/catalog-core";
+import type {
+  CatalogRecord,
+  DependencyCheck,
+  DependencyProposal,
+} from "@toolchain-run/catalog-core";
 import {
   evaluateDependencyProposals,
   parsePackageJsonManifest,
   parseRequirementsTxtManifest,
-} from "@toolchain/catalog-core";
+} from "@toolchain-run/catalog-core";
 
 export type BenchTask = {
   id: string;

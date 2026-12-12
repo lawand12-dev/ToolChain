@@ -12,7 +12,7 @@ import {
   formatBlueprintMarkdown,
   prepareProjectBlueprint,
   resolveEntity,
-} from "@toolchain/catalog-core";
+} from "@toolchain-run/catalog-core";
 import {
   allRecords,
   getResource,
@@ -20,7 +20,7 @@ import {
   listPlaybooks,
   openCatalog,
   searchCatalog,
-} from "@toolchain/catalog-store-sqlite";
+} from "@toolchain-run/catalog-store-sqlite";
 
 const DB = process.argv[2] ?? "generated/catalog.sqlite";
 const catalog = openCatalog(DB);

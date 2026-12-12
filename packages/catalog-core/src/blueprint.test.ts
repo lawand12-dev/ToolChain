@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { CatalogRecord, CollectionManifest } from "@toolchain/catalog-schema";
+import type { CatalogRecord, CollectionManifest } from "@toolchain-run/catalog-schema";
 import { describe, expect, it } from "vitest";
 import { formatBlueprintMarkdown, prepareProjectBlueprint } from "./blueprint";
 import { checkVersionStatus } from "./version";

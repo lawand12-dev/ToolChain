@@ -9,12 +9,12 @@ import type {
   CollectionManifest,
   RedirectsRegistry,
   TaxonomyRegistry,
-} from "@toolchain/catalog-schema";
+} from "@toolchain-run/catalog-schema";
 import {
   auditResourceLinks,
   CANONICAL_KINDS_V2,
   validateBrandAssets,
-} from "@toolchain/catalog-schema";
+} from "@toolchain-run/catalog-schema";
 import yaml from "js-yaml";
 import { scanContentForInjection } from "./check-prompt-injection";
 

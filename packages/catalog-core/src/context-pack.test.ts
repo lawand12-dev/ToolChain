@@ -1,4 +1,4 @@
-import type { PlaybookRecord } from "@toolchain/catalog-schema/types";
+import type { PlaybookRecord } from "@toolchain-run/catalog-schema/types";
 import { describe, expect, it } from "vitest";
 import { contextPack } from "./context-pack";
 import { makeTestRecord } from "./make-test-record";

@@ -7,7 +7,7 @@
  * recommendation for the supplied constraints, with rejected candidates and
  * the reason they lost, plus explicit unknowns.
  */
-import type { CatalogRecord, CollectionManifest } from "@toolchain/catalog-schema/types";
+import type { CatalogRecord, CollectionManifest } from "@toolchain-run/catalog-schema/types";
 import type { BlueprintCandidate, BlueprintRequest, ProjectBlueprint } from "./blueprint.js";
 import { prepareProjectBlueprint } from "./blueprint.js";
 import { recordEdges } from "./edges.js";

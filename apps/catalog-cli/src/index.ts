@@ -11,7 +11,7 @@ import type {
   ManifestInput,
   ModelTaskClass,
   RepoPolicy,
-} from "@toolchain/catalog-core";
+} from "@toolchain-run/catalog-core";
 import {
   analyzeChangeImpact,
   auditProjectManifests,
@@ -30,9 +30,9 @@ import {
   resolveEntity,
   traverseCompatibilityGraph,
   verifyCompletion,
-} from "@toolchain/catalog-core";
-import type { RedirectsRegistry } from "@toolchain/catalog-schema";
-import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
+} from "@toolchain-run/catalog-core";
+import type { RedirectsRegistry } from "@toolchain-run/catalog-schema";
+import type { CatalogDb } from "@toolchain-run/catalog-store-sqlite";
 import {
   allRecords,
   getCompatibilityEdges,
@@ -45,7 +45,7 @@ import {
   listCollections as storeListCollections,
   listPlaybooks as storeListPlaybooks,
   listTaxonomy as storeListTaxonomy,
-} from "@toolchain/catalog-store-sqlite";
+} from "@toolchain-run/catalog-store-sqlite";
 import { Command } from "commander";
 import pkg from "../package.json";
 import type { CatalogChoice } from "./choices";
@@ -910,7 +910,7 @@ program
   .description("(see apps/catalog-web) serve the local browser UI")
   .action(() => {
     out(
-      "Run `npm run dev --workspace=@toolchain/catalog-web` or `npm run serve --workspace=@toolchain/catalog-web`.",
+      "Run `npm run dev --workspace=@toolchain-run/catalog-web` or `npm run serve --workspace=@toolchain-run/catalog-web`.",
     );
   });
 
@@ -1307,7 +1307,7 @@ program
 
 program
   .command("update-check")
-  .description("Check whether a newer @toolchain/catalog-cli is published on npm")
+  .description("Check whether a newer @toolchain-run/catalog-cli is published on npm")
   .option("--format <fmt>", "Output format: human | json", "human")
   .action(async (opts: { format: string }) => {
     const result = await fetchLatestVersion(PACKAGE_NAME, undefined, {

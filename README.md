@@ -121,7 +121,7 @@ npm run dev   # builds the catalog, then starts the Vite dev server
 Or serve the production static bundle with the local `127.0.0.1` SQLite API:
 
 ```bash
-npm run serve --workspace=@toolchain/catalog-web
+npm run serve --workspace=@toolchain-run/catalog-web
 # http://127.0.0.1:4173
 ```
 
@@ -132,7 +132,7 @@ Zero-install Remote MCP (`toolchain.run`), per client:
 Claude Code (local stdio via npx):
 
 ```bash
-claude mcp add toolchain -- npx -y @toolchain/mcp-server
+claude mcp add toolchain -- npx -y @toolchain-run/mcp-server
 ```
 
 Cursor (`.cursor/mcp.json`), Claude Code (`.mcp.json`), and other `mcpServers` clients:

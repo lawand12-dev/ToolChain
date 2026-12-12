@@ -1,5 +1,5 @@
-import { checkVersionStatus } from "@toolchain/catalog-core";
-import type { CatalogRecord } from "@toolchain/catalog-schema";
+import { checkVersionStatus } from "@toolchain-run/catalog-core";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema";
 import { useState } from "react";
 import { MarkdownContent } from "./MarkdownContent";
 import { StatusBadge } from "./StatusBadge";

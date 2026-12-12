@@ -1,5 +1,5 @@
-import { MCP_TOOL_NAMES } from "@toolchain/catalog-core";
-import { Button } from "@toolchain/catalog-ui";
+import { MCP_TOOL_NAMES } from "@toolchain-run/catalog-core";
+import { Button } from "@toolchain-run/catalog-ui";
 import { useState } from "react";
 import { Link } from "react-router";
 

@@ -1,4 +1,4 @@
-import type { CatalogRecord, TrackedMajor, VersionSnapshot } from "@toolchain/catalog-schema";
+import type { CatalogRecord, TrackedMajor, VersionSnapshot } from "@toolchain-run/catalog-schema";
 
 export type InstalledMajorStatus = "current" | "supported" | "maintenance" | "eol" | "untracked";
 

@@ -6,7 +6,7 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { scanContentForInjection } from "@toolchain/catalog-schema/security";
+import { scanContentForInjection } from "@toolchain-run/catalog-schema/security";
 
 export { scanContentForInjection };
 

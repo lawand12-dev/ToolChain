@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import type { CatalogRecord, CollectionManifest } from "@toolchain/catalog-schema";
+import type { CatalogRecord, CollectionManifest } from "@toolchain-run/catalog-schema";
 import { describe, expect, it } from "vitest";
 import { buildUpgradePlan, revisitTriggersFor, selectStack } from "./decide";
 import { makeTestRecord } from "./make-test-record";

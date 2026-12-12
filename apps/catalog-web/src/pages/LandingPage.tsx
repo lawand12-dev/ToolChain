@@ -1,6 +1,6 @@
-import { MCP_TOOL_NAMES } from "@toolchain/catalog-core";
-import type { CatalogRecord } from "@toolchain/catalog-schema";
-import { Button } from "@toolchain/catalog-ui";
+import { MCP_TOOL_NAMES } from "@toolchain-run/catalog-core";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema";
+import { Button } from "@toolchain-run/catalog-ui";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { BrandLogo } from "../components/BrandLogo";

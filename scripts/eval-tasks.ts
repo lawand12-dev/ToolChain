@@ -13,7 +13,7 @@
  * Usage: npx tsx scripts/eval-tasks.ts [--verbose]
  */
 import { readFileSync } from "node:fs";
-import { openCatalog } from "@toolchain/catalog-store-sqlite";
+import { openCatalog } from "@toolchain-run/catalog-store-sqlite";
 import { sqliteSource } from "../apps/mcp-server/src/source-sqlite.js";
 import type { SearchArgs } from "../apps/mcp-server/src/tools.js";
 import { getResource, searchResources } from "../apps/mcp-server/src/tools.js";

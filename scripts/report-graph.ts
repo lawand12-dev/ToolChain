@@ -6,7 +6,7 @@
  * Usage: npm run report:graph
  */
 import { readFileSync } from "node:fs";
-import type { CatalogRecord } from "@toolchain/catalog-schema/types";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema/types";
 import { graphHealth } from "../packages/catalog-core/src/graph-health.js";
 
 const records = JSON.parse(readFileSync("generated/catalog.json", "utf8")) as CatalogRecord[];

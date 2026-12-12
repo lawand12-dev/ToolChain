@@ -1,4 +1,4 @@
-import type { CatalogRecord } from "@toolchain/catalog-schema";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema";
 import { describe, expect, it } from "vitest";
 import { buildSqlDump, insertsForRecord, SCHEMA_SQL } from "./sql";
 

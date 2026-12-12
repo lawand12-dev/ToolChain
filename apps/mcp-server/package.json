@@ -1,5 +1,5 @@
 {
-  "name": "@toolchain/mcp-server",
+  "name": "@toolchain-run/mcp-server",
   "mcpName": "run.toolchain/catalog",
   "private": false,
   "description": "Read-only evidence-first ToolChain engineering knowledge catalog & problem playbook MCP server (stdio + bundled SQLite snapshot).",
@@ -36,9 +36,9 @@
   "dependencies": {},
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@toolchain/catalog-core": "*",
-    "@toolchain/catalog-schema": "*",
-    "@toolchain/catalog-store-sqlite": "*",
+    "@toolchain-run/catalog-core": "*",
+    "@toolchain-run/catalog-schema": "*",
+    "@toolchain-run/catalog-store-sqlite": "*",
     "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "tsx": "^4.23.15",

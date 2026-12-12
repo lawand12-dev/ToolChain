@@ -7,7 +7,7 @@
  *
  * No dependencies: the ZIP is written with stored (uncompressed) entries
  * using only Node builtins. Requires a prior MCP server build
- * (`npm run build:mcp` or `npm run build --workspace=@toolchain/mcp-server`),
+ * (`npm run build:mcp` or `npm run build --workspace=@toolchain-run/mcp-server`),
  * which produces `apps/mcp-server/dist/index.js` and `dist/catalog.sqlite`.
  */
 import { createHash } from "node:crypto";

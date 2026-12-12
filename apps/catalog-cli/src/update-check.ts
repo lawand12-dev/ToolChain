@@ -1,6 +1,6 @@
 /** CLI self-update check against the npm registry. Never throws. */
 
-export const PACKAGE_NAME = "@toolchain/catalog-cli";
+export const PACKAGE_NAME = "@toolchain-run/catalog-cli";
 export const REMOTE_MCP_URL = "https://toolchain.run/api/mcp";
 
 export interface ParsedSemverLite {

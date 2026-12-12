@@ -14,7 +14,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import type { CatalogRecord } from "@toolchain/catalog-schema";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema";
 
 const CATALOG_FILE =
   process.argv.find((a, idx) => idx >= 2 && !a.startsWith("--")) ?? "generated/catalog.json";

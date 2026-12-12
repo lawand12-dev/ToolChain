@@ -1,5 +1,5 @@
 {
-  "name": "@toolchain/catalog-core",
+  "name": "@toolchain-run/catalog-core",
   "private": true,
   "description": "TypeScript query library: deterministic search, filtering, ranking, comparison, and compatibility.",
   "version": "2.1.0",
@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@toolchain/catalog-schema": "*"
+    "@toolchain-run/catalog-schema": "*"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

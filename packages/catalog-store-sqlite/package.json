@@ -1,5 +1,5 @@
 {
-  "name": "@toolchain/catalog-store-sqlite",
+  "name": "@toolchain-run/catalog-store-sqlite",
   "private": true,
   "description": "SQLite/FTS5 database build + read/query adapter for the catalog (Node node:sqlite).",
   "version": "2.1.0",
@@ -14,8 +14,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@toolchain/catalog-core": "*",
-    "@toolchain/catalog-schema": "*"
+    "@toolchain-run/catalog-core": "*",
+    "@toolchain-run/catalog-schema": "*"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

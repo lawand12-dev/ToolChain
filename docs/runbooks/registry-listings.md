@@ -3,9 +3,11 @@
 Publish prep only. No step here authorizes publishing — npm publish, git
 tags, and the official MCP Registry submission require explicit approval.
 
-## npm packages (`@toolchain/mcp-server`, `@toolchain/catalog-cli`)
+## npm packages (`@toolchain-run/mcp-server`, `@toolchain-run/catalog-cli`)
 
-- Owner: confirm the `@toolchain` npm scope/org is owned before first tag.
+- Owner: the `@toolchain-run` npm organization is created and owned by
+  `lawand11` (confirmed with `npm org ls toolchain-run` on 2026-12-12).
+  Packages are not yet published.
 - Publishing uses npm trusted publishing (OIDC): the workflow already sets
   `id-token: write` and `--provenance` (`.github/workflows/publish.yml`).
   No `NPM_TOKEN` secret is needed once trusted publishing is configured.

@@ -19,7 +19,7 @@ Source of truth: [`server.json`](../../server.json) at the repo root, served at
       Verify before every submit: `python3 -c "import json; print(len(json.load(open('server.json'))['description']))"`
 - [ ] **Website:** <https://toolchain.run>
 - [ ] **Repository:** <https://github.com/lawand12-dev/ToolChain> (`github.com/lawand12-dev/ToolChain`)
-- [ ] **Package:** `@toolchain/mcp-server` (npm, stdio transport, version matches the git tag)
+- [ ] **Package:** `@toolchain-run/mcp-server` (npm, stdio transport, version matches the git tag)
 - [ ] **Remote:** `https://toolchain.run/api/mcp` (Streamable HTTP)
 
 ## Pre-submit checks (all directories)

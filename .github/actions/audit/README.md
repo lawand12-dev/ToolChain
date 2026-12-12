@@ -1,6 +1,6 @@
 # ToolChain Manifest Audit — GitHub Action
 
-Runs [`catalog audit`](https://www.npmjs.com/package/@toolchain/catalog-cli)
+Runs [`catalog audit`](https://www.npmjs.com/package/@toolchain-run/catalog-cli)
 against a project manifest in CI and reports EOL dependencies, license
 alerts, stack conflicts, and (with `--format cyclonedx`) a CycloneDX SBOM.
 
@@ -43,13 +43,13 @@ To fail the PR job when the audit finds problems:
 
 ## Inputs
 
-| Input               | Default        | Description                                                          |
-| ------------------- | -------------- | -------------------------------------------------------------------- |
-| `manifest`          | `package.json` | Manifest file or directory to audit (CLI audit target).              |
-| `format`            | `md`           | Output format: `md`, `json`, or `cyclonedx`.                         |
-| `fail-on-problems`  | `"false"`      | When `"true"`, exit non-zero if problems are found (see below).      |
-| `toolchain-version` | `""`           | Version of `@toolchain/catalog-cli` to run; empty = latest from npm. |
-| `working-directory` | `"."`          | Directory (relative to the caller workspace) to run the audit in.    |
+| Input               | Default        | Description                                                              |
+| ------------------- | -------------- | ------------------------------------------------------------------------ |
+| `manifest`          | `package.json` | Manifest file or directory to audit (CLI audit target).                  |
+| `format`            | `md`           | Output format: `md`, `json`, or `cyclonedx`.                             |
+| `fail-on-problems`  | `"false"`      | When `"true"`, exit non-zero if problems are found (see below).          |
+| `toolchain-version` | `""`           | Version of `@toolchain-run/catalog-cli` to run; empty = latest from npm. |
+| `working-directory` | `"."`          | Directory (relative to the caller workspace) to run the audit in.        |
 
 ## Outputs
 
@@ -82,7 +82,7 @@ always exits non-zero with the audit's exit code.
 - Requires `actions/checkout` (or another step that materialises the
   manifest) before use.
 - The action sets up Node.js 22 via `actions/setup-node@v4` and runs
-  `npx -y @toolchain/catalog-cli[@<toolchain-version>] audit <manifest> --format <format>`.
+  `npx -y @toolchain-run/catalog-cli[@<toolchain-version>] audit <manifest> --format <format>`.
 - Supported manifests are whatever `catalog audit` supports:
   `package.json`, `pyproject.toml`, `Cargo.toml`, and `go.mod`
   (a directory target audits every supported manifest found in it).

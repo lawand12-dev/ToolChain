@@ -15,9 +15,9 @@ import {
   prepareProjectBlueprint,
   resolveEntity,
   traverseCompatibilityGraph,
-} from "@toolchain/catalog-core";
-import type { BrandAssetsRegistry, RedirectsRegistry } from "@toolchain/catalog-schema";
-import { auditResourceLinks } from "@toolchain/catalog-schema";
+} from "@toolchain-run/catalog-core";
+import type { BrandAssetsRegistry, RedirectsRegistry } from "@toolchain-run/catalog-schema";
+import { auditResourceLinks } from "@toolchain-run/catalog-schema";
 import {
   allRecords,
   closeCatalog,
@@ -27,7 +27,7 @@ import {
   listTaxonomy,
   openCatalog,
   searchCatalogWithMeta,
-} from "@toolchain/catalog-store-sqlite";
+} from "@toolchain-run/catalog-store-sqlite";
 
 const DB_PATH = process.argv[2] ?? "generated/catalog.sqlite";
 const catalog = openCatalog(DB_PATH);

@@ -1,4 +1,4 @@
-import type { CatalogRecord, CollectionManifest } from "@toolchain/catalog-schema/types";
+import type { CatalogRecord, CollectionManifest } from "@toolchain-run/catalog-schema/types";
 import {
   LAYER_DEFS,
   passesConstraints,

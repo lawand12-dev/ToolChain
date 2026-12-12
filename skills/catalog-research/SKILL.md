@@ -5,7 +5,7 @@ description: Query the ToolChain v2.0.0 evidence-first engineering knowledge cat
 
 # ToolChain Catalog Research Skill
 
-Remote-first: `https://toolchain.run/api/mcp` (offline stdio: `npx @toolchain/mcp-server`). Main tools declare `outputSchema` — read `structuredContent`. Never duplicate catalog contents in prompts or skills. Read `toolchain://contract` once for routing, budgets, and recovery codes.
+Remote-first: `https://toolchain.run/api/mcp` (offline stdio: `npx @toolchain-run/mcp-server`). Main tools declare `outputSchema` — read `structuredContent`. Never duplicate catalog contents in prompts or skills. Read `toolchain://contract` once for routing, budgets, and recovery codes.
 
 ## Progressive retrieval workflow (18 read-only tools, full profile)
 

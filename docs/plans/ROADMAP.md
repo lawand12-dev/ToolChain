@@ -6,7 +6,7 @@ This is the active product roadmap for ToolChain (`toolchain.run`). Historical v
 
 - **2002 verified canonical records** spanning all 9 top-level categories (`foundations`, `application-engineering`, `data-systems`, `ai-ml`, `agent-ecosystem`, `infrastructure-ops`, `quality-security`, `developer-tools`, `engineering-resources`), **236** verified `context.dev` brand logos, and **11** tracked version delta snapshots (`knowledge/versions/` covering React 18, Prisma 6, TypeScript 5, React Router 6/7, Next.js 14/15, Tailwind 3, PostgreSQL 18, Redis 7).
 - **32 curated reference stacks and workflow kits** in `knowledge/collections/*.yaml` hydrated automatically from canonical records, plus **31 engineering problem playbooks** in `knowledge/problems/`.
-- **Deterministic Project Preparation, Starter Kit & Manifest Auditor** (`@toolchain/catalog-core`) shipped across Web (`/prepare`), MCP (`prepare_project_blueprint`, `audit_project_manifest`), and CLI (`catalog prepare --emit-starter`, `catalog audit`), emitting `AGENTS.md`, `.mcp.json`, ADR-001, SemVer stack conflict checks, and CycloneDX 1.6 SBOMs.
+- **Deterministic Project Preparation, Starter Kit & Manifest Auditor** (`@toolchain-run/catalog-core`) shipped across Web (`/prepare`), MCP (`prepare_project_blueprint`, `audit_project_manifest`), and CLI (`catalog prepare --emit-starter`, `catalog audit`), emitting `AGENTS.md`, `.mcp.json`, ADR-001, SemVer stack conflict checks, and CycloneDX 1.6 SBOMs.
 - **Monochrome Linear + Vercel Web UI (`apps/catalog-web`)** with dark-first `#08090a` and crisp `#fafafa` light themes, `lucide-react` UI icons, `context.dev` company logos with provenance tooltips, interactive multi-hop compatibility graph & shortest-path explorer, Repo Manifest Auditor tab, onboarding starter kit export, and live MCP tester.
 - **Dual 18-tool MCP serving (full profile; stdio and remote HTTP default to the 5-tool core profile, `TOOLCHAIN_PROFILE=full` opts in) (`2025-11-25` + `2026-07-28` stateless-compatible)**: Streamable HTTP MCP (`/api/mcp` with SHA-256 tool catalog fingerprint and cache hints) plus 100% offline local stdio MCP (`apps/mcp-server`) over normalized SQLite 004 + FTS5 with full payload parity, 3 prompts, argument completions, Skills-over-MCP (`toolchain://skill/catalog-research`), and an agent contract (`toolchain://contract`).
 - **Machine-first static distribution**: `/llms.txt`, `/llms-full.txt`, `/opensearch.xml`, `/badges/<id>.svg`, `/server.json`, hybrid SEP-1649 Server Cards at `/.well-known/mcp/server-card.json` and `/.well-known/mcp.json`, `/catalog.json`, 8 `/indexes/*.json` files, `/schemas/v2.0.0/*`, `/brand/*`, and `/downloads/latest/catalog.sqlite`.
@@ -27,16 +27,16 @@ Live research across developer directories and MCP registries (Context7, Smither
 
 ## Launch readiness
 
-| Gate                                        | Status | Notes                                                                 |
-| ------------------------------------------- | ------ | --------------------------------------------------------------------- |
-| `main` matches production                   | ✅     | Production is built from `main`; PRs merge through CI                 |
-| SPA deep links (`/compare`, `/choices`)     | ✅     | Catch-all rewrite plus `npm run check:config` and route smoke tests   |
-| Tests, coverage, typecheck, validation      | ✅     | 280+ tests, 2002 records validated                                    |
-| Security automation                         | ✅     | Secret scan, `npm audit`, Dependabot, CodeQL                          |
-| Docs match shipped counts and routes        | ✅     | README, docs hub, getting started, roadmap, security policy           |
-| Git tag + GitHub release                    | ⏳     | Tag `v2.1.0` after the launch PR merges                               |
-| npm packages (`@toolchain/mcp-server`, CLI) | ⏳     | Workflow ready; blocked on `NPM_TOKEN` and ownership of the npm scope |
-| Official MCP Registry listing               | ⏳     | Workflow ready; set `ENABLE_MCP_REGISTRY_PUBLISH=true` and tag        |
+| Gate                                            | Status | Notes                                                                 |
+| ----------------------------------------------- | ------ | --------------------------------------------------------------------- |
+| `main` matches production                       | ✅     | Production is built from `main`; PRs merge through CI                 |
+| SPA deep links (`/compare`, `/choices`)         | ✅     | Catch-all rewrite plus `npm run check:config` and route smoke tests   |
+| Tests, coverage, typecheck, validation          | ✅     | 280+ tests, 2002 records validated                                    |
+| Security automation                             | ✅     | Secret scan, `npm audit`, Dependabot, CodeQL                          |
+| Docs match shipped counts and routes            | ✅     | README, docs hub, getting started, roadmap, security policy           |
+| Git tag + GitHub release                        | ⏳     | Tag `v2.1.0` after the launch PR merges                               |
+| npm packages (`@toolchain-run/mcp-server`, CLI) | ⏳     | Workflow ready; blocked on `NPM_TOKEN` and ownership of the npm scope |
+| Official MCP Registry listing                   | ⏳     | Workflow ready; set `ENABLE_MCP_REGISTRY_PUBLISH=true` and tag        |
 
 ## Next milestones
 
@@ -54,7 +54,7 @@ Live research across developer directories and MCP registries (Context7, Smither
 
 ### Milestone 3: Developer & agent ecosystem integrations
 
-- Publish `@toolchain/catalog-cli` and `@toolchain/mcp-server` packages to npm for one-line `npx` execution (workflow prepared; requires an npm token and scope ownership).
+- Publish `@toolchain-run/catalog-cli` and `@toolchain-run/mcp-server` packages to npm for one-line `npx` execution (workflow prepared; requires an npm token and scope ownership).
 - Expand the frozen evaluation suite in `evals/` to measure agent accuracy with ToolChain MCP vs unassisted coding agents across real stack-selection tasks.
 - Add embeddable verification badges for open-source maintainers (SVG badges already ship at `/badges/<id>.svg`).
 

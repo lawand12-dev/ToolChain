@@ -1,6 +1,6 @@
-import type { ScoredRecord } from "@toolchain/catalog-core";
-import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema/kinds";
-import { Button } from "@toolchain/catalog-ui";
+import type { ScoredRecord } from "@toolchain-run/catalog-core";
+import { CANONICAL_KINDS_V2 } from "@toolchain-run/catalog-schema/kinds";
+import { Button } from "@toolchain-run/catalog-ui";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { ResourceIcon } from "../components/ResourceIcon";

@@ -15,7 +15,7 @@ import type {
   CatalogRecord,
   CollectionManifest,
   PlaybookManifest,
-} from "@toolchain/catalog-schema/types";
+} from "@toolchain-run/catalog-schema/types";
 
 type TaxonomyIndex = {
   categories: { slug: string; subcategories: { slug: string; resource_ids: string[] }[] }[];

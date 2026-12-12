@@ -6,7 +6,7 @@
  * edges, so merge in `version_constraint` when only the legacy field has it.
  * This single derivation keeps every transport and backend byte-identical.
  */
-import type { CatalogRecord, Compatibility } from "@toolchain/catalog-schema";
+import type { CatalogRecord, Compatibility } from "@toolchain-run/catalog-schema";
 
 export function recordEdges(record: CatalogRecord): Compatibility[] {
   const relationships = record.relationships ?? [];

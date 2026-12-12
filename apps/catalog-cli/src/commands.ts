@@ -1,6 +1,10 @@
-import type { SearchFilters } from "@toolchain/catalog-core";
-import { searchResources } from "@toolchain/catalog-core";
-import type { CatalogRecord, CollectionManifest, PlaybookRecord } from "@toolchain/catalog-schema";
+import type { SearchFilters } from "@toolchain-run/catalog-core";
+import { searchResources } from "@toolchain-run/catalog-core";
+import type {
+  CatalogRecord,
+  CollectionManifest,
+  PlaybookRecord,
+} from "@toolchain-run/catalog-schema";
 
 export type Section = { name: string; file: string; body: string };
 

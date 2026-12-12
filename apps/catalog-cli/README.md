@@ -1,4 +1,4 @@
-# @toolchain/catalog-cli
+# @toolchain-run/catalog-cli
 
 Terminal CLI (`catalog`) over the local compiled catalog (`generated/catalog.sqlite`, or `$CATALOG_DB`, or the cache under `~/.local/share/toolchain/catalog.sqlite`). Read-only at query time: it never executes cataloged code. Requires Node.js >= 22.13.
 

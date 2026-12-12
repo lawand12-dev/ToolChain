@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { makeTestRecord } from "@toolchain/catalog-core";
+import { makeTestRecord } from "@toolchain-run/catalog-core";
 import { afterEach, describe, expect, it } from "vitest";
 import type { CatalogChoice } from "./choices";
 

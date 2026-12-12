@@ -84,8 +84,8 @@ Corrections to earlier assumptions (2026-12-12 research):
       says 60 subcategories (actual 81). Single-source counts + CI guard in `check:data`.
 - [ ] Remote HTTP MCP default profile full → core (tools/list ~4,660 → ~2,215 tokens); `full` opt-in
       via query/header. Stdio already defaults core (`apps/mcp-server/src/register.ts`).
-- [ ] npm publish decision: `server.json` advertises `@toolchain/mcp-server@2.1.0`. Publish only after
-      clean-container `npx -y @toolchain/mcp-server` smoke passes; otherwise register remote-only first.
+- [ ] npm publish decision: `server.json` advertises `@toolchain-run/mcp-server@2.1.0`. Publish only after
+      clean-container `npx -y @toolchain-run/mcp-server` smoke passes; otherwise register remote-only first.
 - [ ] Enrichment pipeline upgrade: extend `scripts/check-upstream-releases.ts` (already queries
       npm/PyPI/crates/Go/GitHub/OSV weekly) with deps.dev API; fill `latest_stable` + per-field as-of
       for top ~200 flagship records; human promotion from staging stays. Target: flagship slice with

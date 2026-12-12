@@ -97,7 +97,7 @@ Every artifact is rebuilt automatically and served with permissive CORS on `tool
 right file per host. Remote-first is the default everywhere:
 `https://toolchain.run/api/mcp` needs no install and serves core tools by default (5); full profile 18 on request
 (including `check_compatibility`). Use stdio only when offline/air-gapped:
-`npx @toolchain/mcp-server` (command `npx`, args `["-y", "@toolchain/mcp-server"]`).
+`npx @toolchain-run/mcp-server` (command `npx`, args `["-y", "@toolchain-run/mcp-server"]`).
 
 | Host                         | File init writes / snippet target                                                                                                              | Format                                                                                                                      |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -116,7 +116,7 @@ right file per host. Remote-first is the default everywhere:
 One-command setup per target:
 
 ```bash
-npx -p @toolchain/catalog-cli catalog init --agent vscode --write    # or windsurf | gemini | copilot | zed | claude | cursor | codex | opencode | generic
+npx -p @toolchain-run/catalog-cli catalog init --agent vscode --write    # or windsurf | gemini | copilot | zed | claude | cursor | codex | opencode | generic
 ```
 
 Token-sensitive hosts: the remote endpoint defaults to the slim 5-tool core

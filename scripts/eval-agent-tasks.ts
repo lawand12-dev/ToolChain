@@ -19,8 +19,8 @@
  * Writes: evals/runs/beta-preflight-<timestamp>.json ; summary JSON to stdout.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import type { CatalogRecord, Kind } from "@toolchain/catalog-core";
-import { searchResources } from "@toolchain/catalog-core";
+import type { CatalogRecord, Kind } from "@toolchain-run/catalog-core";
+import { searchResources } from "@toolchain-run/catalog-core";
 
 const CATALOG_PATH = "generated/catalog.json";
 const TASKS_PATH = "evals/tasks.jsonl";

@@ -72,7 +72,7 @@ export type BuildSpdxInput = BuildSbomInput & {
   documentNamespace?: string | null;
 };
 
-export const SBOM_TOOL_NAME = "@toolchain/catalog-core";
+export const SBOM_TOOL_NAME = "@toolchain-run/catalog-core";
 export const SBOM_TOOL_VERSION = "2.1.0";
 
 /** Sentinel used only when the caller supplies no usable timestamp. */

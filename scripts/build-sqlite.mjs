@@ -14,7 +14,7 @@ import {
   insertsForRecord,
   insertsForRedirects,
   insertsForTaxonomy,
-} from "@toolchain/catalog-store-sqlite";
+} from "@toolchain-run/catalog-store-sqlite";
 import { load as loadYaml } from "js-yaml";
 
 const CATALOG = process.argv[2] || "generated/catalog.json";

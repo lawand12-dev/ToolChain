@@ -1,4 +1,4 @@
-import { recordEdges } from "@toolchain/catalog-core";
+import { recordEdges } from "@toolchain-run/catalog-core";
 import type {
   BrandAssetsRegistry,
   CatalogRecord,
@@ -6,7 +6,7 @@ import type {
   PlaybookRecord,
   RedirectEntry,
   TaxonomyCategory,
-} from "@toolchain/catalog-schema";
+} from "@toolchain-run/catalog-schema";
 
 /** SQL schema for the generated SQLite snapshot. */
 export const SCHEMA_SQL = `

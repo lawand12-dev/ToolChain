@@ -13,7 +13,7 @@
  * caller-carried `tokens_used` against a caller-carried `token_budget`; the
  * estimate is UTF-8 bytes / 4 and is not billing data.
  */
-import type { CollectionManifest, PlaybookRecord } from "@toolchain/catalog-schema/types";
+import type { CollectionManifest, PlaybookRecord } from "@toolchain-run/catalog-schema/types";
 import { selectStack } from "./decide.js";
 import { evaluateDependencyProposals, type LicensePolicy } from "./firewall.js";
 import { traverseCompatibilityGraph } from "./impact.js";

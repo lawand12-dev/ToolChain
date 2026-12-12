@@ -1,4 +1,4 @@
-import type { CatalogRecord, Compatibility } from "@toolchain/catalog-schema/types";
+import type { CatalogRecord, Compatibility } from "@toolchain-run/catalog-schema/types";
 import { ArrowRight, GitBranch, Route } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";

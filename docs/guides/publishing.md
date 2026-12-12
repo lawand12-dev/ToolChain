@@ -1,6 +1,6 @@
-# Publishing `@toolchain/mcp-server`, `@toolchain/catalog-cli`, and Official MCP Registry
+# Publishing `@toolchain-run/mcp-server`, `@toolchain-run/catalog-cli`, and Official MCP Registry
 
-Both `@toolchain/mcp-server` and `@toolchain/catalog-cli` compile into standalone esbuild bundles containing a pre-built offline `dist/catalog.sqlite` snapshot so `npx @toolchain/mcp-server` and `npx @toolchain/catalog-cli` work in any directory without private workspace dependencies.
+Both `@toolchain-run/mcp-server` and `@toolchain-run/catalog-cli` compile into standalone esbuild bundles containing a pre-built offline `dist/catalog.sqlite` snapshot so `npx @toolchain-run/mcp-server` and `npx @toolchain-run/catalog-cli` work in any directory without private workspace dependencies.
 
 ## 1. Local pre-publish verification
 
@@ -9,8 +9,8 @@ npm run validate
 npm run build
 node scripts/smoke-mcp-stdio.mjs
 node scripts/smoke-mcp-http.mjs
-npm pack --dry-run --workspace=@toolchain/mcp-server
-npm pack --dry-run --workspace=@toolchain/catalog-cli
+npm pack --dry-run --workspace=@toolchain-run/mcp-server
+npm pack --dry-run --workspace=@toolchain-run/catalog-cli
 ```
 
 Confirm each tarball contains `dist/index.*`, `dist/catalog.sqlite`, `package.json`, and `README.md`, and that `dependencies` is `{}` (zero unresolved workspace links).
@@ -28,8 +28,8 @@ Option B (manual publish):
 ```bash
 npm login
 npm run build
-npm publish --workspace=@toolchain/mcp-server --access public
-npm publish --workspace=@toolchain/catalog-cli --access public
+npm publish --workspace=@toolchain-run/mcp-server --access public
+npm publish --workspace=@toolchain-run/catalog-cli --access public
 ```
 
 ## 3. Submit `server.json` to the Official MCP Registry
@@ -46,5 +46,5 @@ mcp-publisher publish
 Once published, developers can connect either via remote Streamable HTTP (`https://toolchain.run/api/mcp`) or locally in one command:
 
 ```bash
-npx -y @toolchain/mcp-server
+npx -y @toolchain-run/mcp-server
 ```

@@ -146,7 +146,7 @@ writeFileSync(
   `${JSON.stringify({ domain: "https://toolchain.run", schema_version: "2.0.0", files: copied, checksums }, null, 2)}\n`,
 );
 const sumsPath = join(downloadsLatest, "SHA256SUMS");
-writeFileSync(sumsPath, copied.map((file) => `${checksums[file]}  ${file}`).join("\n") + "\n");
+writeFileSync(sumsPath, `${copied.map((file) => `${checksums[file]}  ${file}`).join("\n")}\n`);
 
 const signingKeyPem = process.env["TOOLCHAIN_SIGNING_PRIVATE_KEY"];
 if (signingKeyPem) {

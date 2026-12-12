@@ -1,4 +1,4 @@
-import type { CatalogRecord, Kind } from "@toolchain/catalog-schema";
+import type { CatalogRecord, Kind } from "@toolchain-run/catalog-schema";
 
 export type { CatalogRecord, Kind };
 

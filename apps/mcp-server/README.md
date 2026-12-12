@@ -1,4 +1,4 @@
-# @toolchain/mcp-server
+# @toolchain-run/mcp-server
 
 Read-only MCP server over the compiled ToolChain catalog. It exposes 24 tools in the full profile (7 in the default stdio core profile), 3 prompts, and 7 URI resource templates over two transports with identical schemas: local **stdio** (offline, reads `generated/catalog.sqlite`) and hosted **Streamable HTTP** at `https://toolchain.run/api/mcp` (zero install).
 
@@ -21,7 +21,7 @@ Remote HTTP (any Streamable HTTP client):
 Claude Code one-liner (local stdio via npx):
 
 ```bash
-claude mcp add toolchain -- npx -y @toolchain/mcp-server
+claude mcp add toolchain -- npx -y @toolchain-run/mcp-server
 ```
 
 Local stdio from a checkout:

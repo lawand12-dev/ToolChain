@@ -1,5 +1,5 @@
-import { makeTestRecord } from "@toolchain/catalog-core";
-import type { RedirectsRegistry } from "@toolchain/catalog-schema";
+import { makeTestRecord } from "@toolchain-run/catalog-core";
+import type { RedirectsRegistry } from "@toolchain-run/catalog-schema";
 import { describe, expect, it } from "vitest";
 import type { CatalogChoice } from "./choices";
 import { alertsFor, resolveChoiceResource } from "./choices";

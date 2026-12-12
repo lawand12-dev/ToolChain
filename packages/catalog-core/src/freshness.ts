@@ -5,7 +5,7 @@
  * stays valid. Comparing the two is deterministic and tells an agent whether a
  * fact is current or merely the newest thing on disk.
  */
-import type { CatalogRecord } from "@toolchain/catalog-schema/types";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema/types";
 
 export type Freshness = {
   last_verified_at: string | null;

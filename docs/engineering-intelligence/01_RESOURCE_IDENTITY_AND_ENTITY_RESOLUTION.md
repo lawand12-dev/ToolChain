@@ -1,6 +1,6 @@
 # Resource identity and canonical entity resolution
 
-ToolChain identifies every engineering resource with an immutable, category-independent canonical ID (`<namespace>:<slug>`), resolves aliases, legacy IDs, package coordinates, and official domains deterministically through `@toolchain/catalog-core` (`resolveEntity`), refuses to silently merge ambiguous matches, and tracks verified visual brand assets from Context.dev (`brand-retrieve-unified`) with full provenance in `knowledge/brand-icons.json`.
+ToolChain identifies every engineering resource with an immutable, category-independent canonical ID (`<namespace>:<slug>`), resolves aliases, legacy IDs, package coordinates, and official domains deterministically through `@toolchain-run/catalog-core` (`resolveEntity`), refuses to silently merge ambiguous matches, and tracks verified visual brand assets from Context.dev (`brand-retrieve-unified`) with full provenance in `knowledge/brand-icons.json`.
 
 ## Scope and integration into ToolChain
 

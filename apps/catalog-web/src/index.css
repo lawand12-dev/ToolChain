@@ -1,7 +1,7 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 @import "tailwindcss";
-@import "@toolchain/catalog-ui/tokens.css";
+@import "@toolchain-run/catalog-ui/tokens.css";
 
 @layer base {
   html {

@@ -1,5 +1,5 @@
 {
-  "name": "@toolchain/catalog-ui",
+  "name": "@toolchain-run/catalog-ui",
   "private": true,
   "description": "Shared React pages, components, design tokens, and data hooks for the catalog.",
   "version": "2.1.0",
@@ -14,8 +14,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@toolchain/catalog-core": "*",
-    "@toolchain/catalog-schema": "*",
+    "@toolchain-run/catalog-core": "*",
+    "@toolchain-run/catalog-schema": "*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

@@ -34,6 +34,7 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Renamed the npm scope from `@toolchain/*` to `@toolchain-run/*` to match the `toolchain-run` npm organization (created 2026-12-12, owner `lawand11`); packages not yet published
 - MCP text payloads are compact JSON and summaries drop null links and repeated evidence arrays
 - Tool definitions drop from 11.7 KB to 7.8 KB: one-clause descriptions, no repeated titles or cache hints
 - `get_playbook` one playbook drops from 6.8 KB to 1.4 KB by default; `select_stack` from 12.2 KB to 7.5 KB

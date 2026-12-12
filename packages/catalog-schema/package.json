@@ -1,5 +1,5 @@
 {
-  "name": "@toolchain/catalog-schema",
+  "name": "@toolchain-run/catalog-schema",
   "private": true,
   "description": "JSON Schema, TypeScript types, and validation for catalog resource profiles.",
   "version": "2.1.0",

@@ -36,7 +36,7 @@ function run(cmd, args, opts = {}) {
 }
 
 const tarballs = [];
-for (const ws of ["@toolchain/mcp-server", "@toolchain/catalog-cli"]) {
+for (const ws of ["@toolchain-run/mcp-server", "@toolchain-run/catalog-cli"]) {
   const out = run("npm", ["pack", `--workspace=${ws}`, "--pack-destination", packDir]).trim();
   tarballs.push(join(packDir, out.split("\n").pop().trim()));
 }
@@ -50,12 +50,12 @@ run("npm", ["install", "--no-audit", "--no-fund", "--ignore-scripts", ...tarball
 });
 console.log("installed tarballs into empty dir");
 
-const sumsPath = join(installDir, "node_modules/@toolchain/mcp-server/dist/SHA256SUMS");
+const sumsPath = join(installDir, "node_modules/@toolchain-run/mcp-server/dist/SHA256SUMS");
 if (!existsSync(sumsPath))
   throw new Error("bundled dist/SHA256SUMS missing from mcp-server tarball");
 const verifyOut = run(
   join(installDir, "node_modules/.bin/catalog"),
-  ["verify", join(installDir, "node_modules/@toolchain/mcp-server/dist")],
+  ["verify", join(installDir, "node_modules/@toolchain-run/mcp-server/dist")],
   { cwd: installDir },
 );
 if (!verifyOut.includes("all checksums verified"))

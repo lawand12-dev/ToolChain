@@ -37,7 +37,7 @@ const checksums = Object.fromEntries(
 const manifest = { version, files: copied, checksums, total_note: "See catalog.json for records." };
 fs.writeFileSync(path.join(OUT, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 const sumsPath = path.join(OUT, "SHA256SUMS");
-fs.writeFileSync(sumsPath, copied.map((file) => `${checksums[file]}  ${file}`).join("\n") + "\n");
+fs.writeFileSync(sumsPath, `${copied.map((file) => `${checksums[file]}  ${file}`).join("\n")}\n`);
 
 const signingKeyPem = process.env["TOOLCHAIN_SIGNING_PRIVATE_KEY"];
 if (signingKeyPem) {

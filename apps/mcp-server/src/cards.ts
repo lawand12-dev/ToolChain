@@ -4,7 +4,11 @@
  * Kept free of `node:sqlite` and store imports so the Vercel HTTP bundle can
  * reuse them without pulling the SQLite driver into the serverless function.
  */
-import type { CatalogSearchResult, ScoredRecord, SearchResultItem } from "@toolchain/catalog-core";
+import type {
+  CatalogSearchResult,
+  ScoredRecord,
+  SearchResultItem,
+} from "@toolchain-run/catalog-core";
 import { encodeCursorV2 } from "./payload";
 
 export type DiscoveryCardDetail = "card" | "full";

@@ -1,4 +1,4 @@
-import { Button } from "@toolchain/catalog-ui";
+import { Button } from "@toolchain-run/catalog-ui";
 import { useState } from "react";
 import { Link } from "react-router";
 import { BrandLogo } from "../components/BrandLogo";

@@ -7,7 +7,7 @@
  * catalog facts block adoption (deprecated status, EOL majors, critical
  * advisories). Unknown always means the catalog cannot vouch — never safe.
  */
-import { satisfiesVersionRange } from "@toolchain/catalog-schema/semver";
+import { satisfiesVersionRange } from "@toolchain-run/catalog-schema/semver";
 import { recordEdges } from "./edges.js";
 import {
   type DependencyCheck,

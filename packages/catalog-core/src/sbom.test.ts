@@ -12,7 +12,7 @@ const TIMESTAMP = "2026-12-12T09:30:00Z";
 function baseInput(): BuildSbomInput {
   return {
     timestamp: TIMESTAMP,
-    tool: { name: "@toolchain/catalog-core", version: "2.1.0", vendor: "ToolChain" },
+    tool: { name: "@toolchain-run/catalog-core", version: "2.1.0", vendor: "ToolChain" },
     rootComponent: { type: "application", name: "demo-app", version: "1.2.3" },
     resolved: [
       {
@@ -69,7 +69,7 @@ describe("CycloneDX SBOM builder", () => {
     expect(bom.metadata.tools.components).toEqual([
       {
         type: "application",
-        name: "@toolchain/catalog-core",
+        name: "@toolchain-run/catalog-core",
         version: "2.1.0",
         vendor: "ToolChain",
       },
@@ -262,7 +262,7 @@ describe("SPDX document builder", () => {
     expect(doc.documentNamespace).toMatch(/^https:\/\/toolchain\.run\/spdx\/demo-app-[0-9a-f]{8}$/);
     expect(again.documentNamespace).toBe(doc.documentNamespace);
     expect(doc.creationInfo.created).toBe("2026-12-12T09:30:00Z");
-    expect(doc.creationInfo.creators).toEqual(["Tool: @toolchain/catalog-core-2.1.0"]);
+    expect(doc.creationInfo.creators).toEqual(["Tool: @toolchain-run/catalog-core-2.1.0"]);
   });
 
   it("lists every resolved and unresolved package with SPDX identifiers and facts", () => {

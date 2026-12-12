@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { openCatalog } from "@toolchain/catalog-store-sqlite";
+import { openCatalog } from "@toolchain-run/catalog-store-sqlite";
 import { afterAll, describe, expect, it } from "vitest";
 import { catalogMeta } from "./catalog-meta";
 import { loadData } from "./http";

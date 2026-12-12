@@ -4,7 +4,7 @@
  * untrusted SourceObservations and BrandAssetEntry candidates with explicit anomaly flags.
  * Never auto-verifies or mutates canonical files.
  */
-import type { BrandAssetEntry } from "@toolchain/catalog-schema";
+import type { BrandAssetEntry } from "@toolchain-run/catalog-schema";
 import type { SourceObservation } from "./parse.js";
 
 export type ContextDevLogo = {

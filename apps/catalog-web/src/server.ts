@@ -4,13 +4,13 @@ import { readFile } from "node:fs/promises";
 /** Local web service bound to 127.0.0.1. Serves built UI + read-only catalog API from SQLite. */
 import { createServer } from "node:http";
 import { dirname, extname, join, resolve, sep } from "node:path";
-import type { Kind } from "@toolchain/catalog-schema";
+import type { Kind } from "@toolchain-run/catalog-schema";
 import {
   allRecords,
   getResource,
   openCatalog,
   searchCatalog,
-} from "@toolchain/catalog-store-sqlite";
+} from "@toolchain-run/catalog-store-sqlite";
 
 function resolveFirstExisting(candidates: string[], fallback: string): string {
   for (const c of candidates) {

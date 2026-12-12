@@ -5,7 +5,7 @@
  * Usage: npm run report:freshness [-- YYYY-MM-DD]
  */
 import { readFileSync } from "node:fs";
-import type { CatalogRecord } from "@toolchain/catalog-schema/types";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema/types";
 import { recordFreshness } from "../packages/catalog-core/src/freshness.js";
 
 const asOf = process.argv[2] ?? new Date().toISOString().slice(0, 10);

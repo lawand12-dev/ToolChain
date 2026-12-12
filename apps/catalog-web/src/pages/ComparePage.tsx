@@ -1,5 +1,5 @@
-import type { CatalogRecord } from "@toolchain/catalog-schema";
-import { Button } from "@toolchain/catalog-ui";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema";
+import { Button } from "@toolchain-run/catalog-ui";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { StatusBadge } from "../components/StatusBadge";

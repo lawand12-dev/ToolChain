@@ -100,7 +100,7 @@ describe("agent install presets", () => {
     expect(skill).toContain("queries:");
     expect(skill).toContain("TOOLCHAIN_PROFILE=core");
     expect(skill).toContain("Pipfile(.lock)");
-    expect(skill).toContain("npx @toolchain/mcp-server");
+    expect(skill).toContain("npx @toolchain-run/mcp-server");
     expect(skill?.length).toBeLessThan(1400);
   });
 

@@ -1,7 +1,7 @@
 /** Local project choices + change alerts. Stored on disk; never uploaded. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { resolveEntity } from "@toolchain/catalog-core";
-import type { CatalogRecord, RedirectsRegistry } from "@toolchain/catalog-schema";
+import { resolveEntity } from "@toolchain-run/catalog-core";
+import type { CatalogRecord, RedirectsRegistry } from "@toolchain-run/catalog-schema";
 
 export type CatalogChoice = {
   id: string;

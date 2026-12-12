@@ -24,9 +24,9 @@ flowchart TB
   end
 
   subgraph Core["Shared Deterministic Intelligence Core"]
-    SchemaPkg["@toolchain/catalog-schema\n(validate, freshness, links, types)"]
-    CorePkg["@toolchain/catalog-core\n(search, compare, version, blueprint,\nidentity, impact, conflicts)"]
-    StorePkg["@toolchain/catalog-store-sqlite\n(SQLite + FTS5 query layer)"]
+    SchemaPkg["@toolchain-run/catalog-schema\n(validate, freshness, links, types)"]
+    CorePkg["@toolchain-run/catalog-core\n(search, compare, version, blueprint,\nidentity, impact, conflicts)"]
+    StorePkg["@toolchain-run/catalog-store-sqlite\n(SQLite + FTS5 query layer)"]
   end
 
   subgraph Build["Compiled Read Artifacts (generated/ & site-data/)"]

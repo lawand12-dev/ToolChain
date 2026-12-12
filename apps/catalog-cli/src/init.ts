@@ -39,7 +39,7 @@ description: Query the read-only ToolChain engineering catalog over MCP with min
 
 # ToolChain Catalog Research
 
-Remote-first: \`https://toolchain.run/api/mcp\` (stdio: \`npx @toolchain/mcp-server\`).
+Remote-first: \`https://toolchain.run/api/mcp\` (stdio: \`npx @toolchain-run/mcp-server\`).
 
 1. Read \`toolchain://contract\` once. 24 tools (7 core by default via \`TOOLCHAIN_PROFILE=core\`; \`TOOLCHAIN_PROFILE=full\` for all) — call no others under core.
 2. \`resolve_entity\` when a name, repo, or domain is ambiguous.

@@ -1,6 +1,6 @@
-import { auditProjectManifests, formatAuditMarkdown } from "@toolchain/catalog-core";
-import type { CatalogRecord, PlaybookRecord } from "@toolchain/catalog-schema/types";
-import { Button } from "@toolchain/catalog-ui";
+import { auditProjectManifests, formatAuditMarkdown } from "@toolchain-run/catalog-core";
+import type { CatalogRecord, PlaybookRecord } from "@toolchain-run/catalog-schema/types";
+import { Button } from "@toolchain-run/catalog-ui";
 import { AlertTriangle, BookOpen, Check, Copy, Download, ShieldAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";

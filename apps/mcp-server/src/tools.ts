@@ -13,7 +13,7 @@ import type {
   ToolLike,
   ToolNameServer,
   VerifyCompletionInput,
-} from "@toolchain/catalog-core";
+} from "@toolchain-run/catalog-core";
 import {
   analyzeChangeImpact,
   auditMcpConfigs,
@@ -40,11 +40,11 @@ import {
   traverseCompatibilityGraph,
   verifyCompletion,
   vetMcpServer,
-} from "@toolchain/catalog-core";
-import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema/kinds";
-import { canonicalJson } from "@toolchain/catalog-schema/security";
-import { satisfiesVersionRange } from "@toolchain/catalog-schema/semver";
-import type { CollectionManifest } from "@toolchain/catalog-schema/types";
+} from "@toolchain-run/catalog-core";
+import { CANONICAL_KINDS_V2 } from "@toolchain-run/catalog-schema/kinds";
+import { canonicalJson } from "@toolchain-run/catalog-schema/security";
+import { satisfiesVersionRange } from "@toolchain-run/catalog-schema/semver";
+import type { CollectionManifest } from "@toolchain-run/catalog-schema/types";
 import { buildSearchPayload } from "./cards";
 import { catalogMeta } from "./catalog-meta";
 import type { CatalogSource } from "./source";

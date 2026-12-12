@@ -49,14 +49,14 @@ npm run build
 Development server with hot reload:
 
 ```bash
-npm run dev --workspace=@toolchain/catalog-web
+npm run dev --workspace=@toolchain-run/catalog-web
 ```
 
 Production build plus local `127.0.0.1` SQLite API server:
 
 ```bash
 npm run build
-npm run serve --workspace=@toolchain/catalog-web
+npm run serve --workspace=@toolchain-run/catalog-web
 # http://127.0.0.1:4173
 ```
 

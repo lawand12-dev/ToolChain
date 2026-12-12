@@ -16,7 +16,7 @@ import type {
   CollectionManifest,
   PlaybookRecord,
   RedirectsRegistry,
-} from "@toolchain/catalog-schema/types";
+} from "@toolchain-run/catalog-schema/types";
 import { z } from "zod";
 import { registerTools, resolveToolProfile, toolNamesForProfile } from "./register";
 import { SERVER_INFO, SERVER_INSTRUCTIONS } from "./server";

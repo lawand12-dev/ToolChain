@@ -5,7 +5,7 @@ COPY . .
 RUN npm ci --ignore-scripts \
   && npm run build:packages \
   && npm run build:catalog \
-  && npm run build --workspace=@toolchain/mcp-server
+  && npm run build --workspace=@toolchain-run/mcp-server
 
 FROM node:22-alpine
 WORKDIR /app

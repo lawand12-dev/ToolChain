@@ -44,6 +44,7 @@
       "!**/.git",
       "!**/generated",
       "!**/site-data",
+      "!**/local-evidence",
       "!evals/runs",
       "!**/coverage",
       "!**/public/catalog.json",

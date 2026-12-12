@@ -1,5 +1,5 @@
-import { makeTestRecord } from "@toolchain/catalog-core";
-import type { CatalogRecord } from "@toolchain/catalog-schema";
+import { makeTestRecord } from "@toolchain-run/catalog-core";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LocalApiCatalogRepository, StaticCatalogRepository } from "./repository";
 

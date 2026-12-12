@@ -3,13 +3,13 @@
  * architecture conflict detection, and dependency-aware change impact analysis.
  */
 
-import { satisfiesVersionRange } from "@toolchain/catalog-schema/semver";
+import { satisfiesVersionRange } from "@toolchain-run/catalog-schema/semver";
 import type {
   CatalogRecord,
   CollectionManifest,
   Compatibility,
   PlaybookRecord,
-} from "@toolchain/catalog-schema/types";
+} from "@toolchain-run/catalog-schema/types";
 import { recordEdges } from "./edges.js";
 
 export type GraphHop = {

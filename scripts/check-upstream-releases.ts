@@ -10,9 +10,13 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { analyzeChangeImpact } from "@toolchain/catalog-core";
-import type { CatalogRecord, CollectionManifest, PlaybookRecord } from "@toolchain/catalog-schema";
-import type { FreshnessDiff, SourceObservation } from "@toolchain/source-adapters";
+import { analyzeChangeImpact } from "@toolchain-run/catalog-core";
+import type {
+  CatalogRecord,
+  CollectionManifest,
+  PlaybookRecord,
+} from "@toolchain-run/catalog-schema";
+import type { FreshnessDiff, SourceObservation } from "@toolchain-run/source-adapters";
 import {
   buildRegistryEndpoint,
   buildStagingMarkdownReport,
@@ -21,7 +25,7 @@ import {
   parseGithubUrl,
   parsePurl,
   toStaging,
-} from "@toolchain/source-adapters";
+} from "@toolchain-run/source-adapters";
 import { cvssBaseScore } from "./cvss-score";
 
 const CATALOG_FILE =

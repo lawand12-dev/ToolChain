@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { CatalogRecord } from "@toolchain/catalog-schema/types";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema/types";
 import { describe, expect, it } from "vitest";
 import { conflictsFor, graphHealth } from "./graph-health";
 import { makeTestRecord } from "./make-test-record";

@@ -3,8 +3,8 @@
  * Resolves names, aliases, redirects, domains, PURLs, GitHub repos, and MCP registry names
  * without ever silently merging ambiguous matches.
  */
-import type { CatalogRecord, RedirectsRegistry } from "@toolchain/catalog-schema";
-import { extractHostDomain } from "@toolchain/catalog-schema/links";
+import type { CatalogRecord, RedirectsRegistry } from "@toolchain-run/catalog-schema";
+import { extractHostDomain } from "@toolchain-run/catalog-schema/links";
 
 export type EntityMatchKind =
   | "canonical_id"

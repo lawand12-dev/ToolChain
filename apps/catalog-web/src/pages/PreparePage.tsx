@@ -1,15 +1,15 @@
-import type { ProjectBlueprint } from "@toolchain/catalog-core";
+import type { ProjectBlueprint } from "@toolchain-run/catalog-core";
 import {
   buildOnboardingStarterKit,
   formatBlueprintMarkdown,
   prepareProjectBlueprint,
-} from "@toolchain/catalog-core";
+} from "@toolchain-run/catalog-core";
 import type {
   CatalogRecord,
   CollectionManifest,
   PlaybookRecord,
-} from "@toolchain/catalog-schema/types";
-import { Button } from "@toolchain/catalog-ui";
+} from "@toolchain-run/catalog-schema/types";
+import { Button } from "@toolchain-run/catalog-ui";
 import { AlertTriangle, Check, Copy, Download, FileCode2, FileSearch, Layers } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";

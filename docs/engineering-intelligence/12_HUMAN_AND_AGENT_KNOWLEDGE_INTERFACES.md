@@ -1,13 +1,13 @@
 # Human and AI knowledge presentation
 
-ToolChain serves humans and AI coding agents from one canonical Markdown source (`knowledge/resources/`) compiled into one shared deterministic query core (`@toolchain/catalog-core`) and read-only SQLite + JSON artifact set. There is zero duplicated catalog content between the human web interface, the CLI, and the MCP servers.
+ToolChain serves humans and AI coding agents from one canonical Markdown source (`knowledge/resources/`) compiled into one shared deterministic query core (`@toolchain-run/catalog-core`) and read-only SQLite + JSON artifact set. There is zero duplicated catalog content between the human web interface, the CLI, and the MCP servers.
 
 ```mermaid
 flowchart TB
   Source["Canonical Markdown + YAML\n(knowledge/resources, collections, problems, versions, brand-icons)"]
   Build["scripts/build-catalog.ts + build-sqlite.mjs"]
   Artifacts["Shared Compiled Artifacts\n(catalog.sqlite + catalog.json + 8 indexes + resources-data/)"]
-  Core["@toolchain/catalog-core\n(search, filter, rank, compare, version, blueprint, identity, impact)"]
+  Core["@toolchain-run/catalog-core\n(search, filter, rank, compare, version, blueprint, identity, impact)"]
 
   Source --> Build --> Artifacts --> Core
   Core --> Web["Human Web UI\n(apps/catalog-web)"]
@@ -63,4 +63,4 @@ Agents never dump the entire 1.68 MB catalog into context. Instead, `skills/cata
 - **Hard pre-filtering before ranking (`packages/catalog-core/src/filter.ts`):** constrains candidates by `category`, `subcategory`, `kind`, `tags`, `licenseSpdx`, `compatibleWith`, `openSource`, and `selfHostable` before scoring.
 - **Zero-LLM deterministic ranking (`packages/catalog-core/src/rank.ts` + SQLite FTS5 `bm25`):** eliminates stochastic retrieval drift and works 100% offline.
 - **No-match honesty (`packages/catalog-core/src/search.ts`):** empty matches return `items: []` with an actionable hint rather than padding with irrelevant records.
-- **Next MCP tool additions (designed):** expose `resolve_entity`, `analyze_change_impact`, and `detect_stack_conflicts` (already implemented in `@toolchain/catalog-core` and CLI) through `registerTools` while keeping total tool count compact (<=10 tools) to avoid bloating agent tool-definition prompts.
+- **Next MCP tool additions (designed):** expose `resolve_entity`, `analyze_change_impact`, and `detect_stack_conflicts` (already implemented in `@toolchain-run/catalog-core` and CLI) through `registerTools` while keeping total tool count compact (<=10 tools) to avoid bloating agent tool-definition prompts.

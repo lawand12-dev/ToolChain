@@ -1,4 +1,4 @@
-import type { CollectionManifest, PlaybookRecord } from "@toolchain/catalog-schema";
+import type { CollectionManifest, PlaybookRecord } from "@toolchain-run/catalog-schema";
 import { describe, expect, it } from "vitest";
 import {
   analyzeChangeImpact,

@@ -1,6 +1,6 @@
-import type { CatalogRecord } from "@toolchain/catalog-schema";
-import type { CatalogRepository } from "@toolchain/catalog-ui";
-import { StaticCatalogRepository } from "@toolchain/catalog-ui";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema";
+import type { CatalogRepository } from "@toolchain-run/catalog-ui";
+import { StaticCatalogRepository } from "@toolchain-run/catalog-ui";
 
 export const repo: CatalogRepository = new StaticCatalogRepository(
   "/indexes/catalog-lite.json",

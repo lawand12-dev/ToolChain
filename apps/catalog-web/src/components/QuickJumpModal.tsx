@@ -1,4 +1,4 @@
-import type { CatalogRecord } from "@toolchain/catalog-schema";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import type { CategorySummary, HydratedCollection } from "../data";

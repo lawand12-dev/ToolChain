@@ -21,7 +21,7 @@ import type {
   ResourceV2,
   TaxonomyRegistry,
   VersionSnapshot,
-} from "@toolchain/catalog-schema";
+} from "@toolchain-run/catalog-schema";
 import {
   normalizeV2Record,
   validateBrandAssets,
@@ -30,7 +30,7 @@ import {
   validateRedirects,
   validateResourceV2,
   validateTaxonomy,
-} from "@toolchain/catalog-schema";
+} from "@toolchain-run/catalog-schema";
 import yaml from "js-yaml";
 
 const RESOURCES_DIR = "knowledge/resources";

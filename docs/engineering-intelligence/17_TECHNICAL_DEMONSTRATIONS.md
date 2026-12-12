@@ -7,7 +7,7 @@ All eight technical demonstrations (A through H) were executed live on `2026-12-
 ```bash
 npm run build:packages
 npm run build:catalog
-npm run build --workspace=@toolchain/catalog-cli
+npm run build --workspace=@toolchain-run/catalog-cli
 npx tsx scripts/demo-engineering-intelligence.ts
 ```
 

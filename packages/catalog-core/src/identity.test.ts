@@ -1,4 +1,4 @@
-import type { RedirectsRegistry } from "@toolchain/catalog-schema";
+import type { RedirectsRegistry } from "@toolchain-run/catalog-schema";
 import { describe, expect, it } from "vitest";
 import { detectIdentityCollisions, resolveEntity } from "./identity.js";
 import { makeTestRecord } from "./make-test-record.js";

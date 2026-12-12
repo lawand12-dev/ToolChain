@@ -32,7 +32,7 @@ OpenCode clients use `mcp.servers.toolchain` with `type: "remote"`.
 npm ci
 npm run build:packages
 npm run build:catalog
-npm run build --workspace=@toolchain/mcp-server
+npm run build --workspace=@toolchain-run/mcp-server
 CATALOG_API_HOST=0.0.0.0 PORT=8787 node apps/mcp-server/dist/serve.js
 ```
 

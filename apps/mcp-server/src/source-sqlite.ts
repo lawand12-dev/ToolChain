@@ -1,6 +1,6 @@
 /** SQLite-backed `CatalogSource` used by the stdio transport. */
-import type { RedirectEntry } from "@toolchain/catalog-schema/types";
-import type { CatalogDb } from "@toolchain/catalog-store-sqlite";
+import type { RedirectEntry } from "@toolchain-run/catalog-schema/types";
+import type { CatalogDb } from "@toolchain-run/catalog-store-sqlite";
 import {
   allRecords,
   listCollections,
@@ -8,7 +8,7 @@ import {
   listTaxonomy,
   resolveRedirectId,
   searchCatalogWithMeta,
-} from "@toolchain/catalog-store-sqlite";
+} from "@toolchain-run/catalog-store-sqlite";
 import { loadSkillMarkdown } from "./skill";
 import type { CatalogSource } from "./source";
 

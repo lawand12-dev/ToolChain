@@ -1,4 +1,4 @@
-import type { CatalogRecord } from "@toolchain/catalog-schema";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema";
 import { Link } from "react-router";
 
 function formatSpecValue(val: unknown): string {

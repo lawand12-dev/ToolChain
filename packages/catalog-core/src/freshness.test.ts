@@ -1,4 +1,4 @@
-import type { CatalogRecord } from "@toolchain/catalog-schema/types";
+import type { CatalogRecord } from "@toolchain-run/catalog-schema/types";
 import { describe, expect, it } from "vitest";
 import { recordFreshness } from "./freshness";
 import { makeTestRecord } from "./make-test-record";
