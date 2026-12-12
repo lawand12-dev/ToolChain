@@ -20,7 +20,12 @@ const PUBLIC = "apps/catalog-web/public";
 mkdirSync(PUBLIC, { recursive: true });
 
 if (existsSync("generated/catalog.json")) {
-  cpSync("generated/catalog.json", join(PUBLIC, "catalog.json"));
+  // Minified: the pretty source catalog is ~42 MB at 3k records; every
+  // deployment stores a full copy, so ship the compact form (same JSON).
+  writeFileSync(
+    join(PUBLIC, "catalog.json"),
+    JSON.stringify(JSON.parse(readFileSync("generated/catalog.json", "utf8"))),
+  );
 }
 
 if (existsSync("generated/indexes")) {
