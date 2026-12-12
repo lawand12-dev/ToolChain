@@ -4,9 +4,6 @@
 import { createRequire } from "node:module";
 import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
 
-const nodeRequire = createRequire(`${process.cwd()}/`);
-const { DatabaseSync } = nodeRequire("node:sqlite") as { DatabaseSync: typeof DatabaseSyncType };
-
 import type { CatalogSearchResult, ScoredRecord, SearchFilters } from "@toolchain/catalog-core";
 import {
   candidateRecords,
@@ -78,6 +75,10 @@ export type VersionSnapshotRow = {
 };
 
 export function openCatalog(dbPath: string): CatalogDb {
+  const nodeRequire = createRequire(`${process.cwd()}/`);
+  const { DatabaseSync } = nodeRequire("node:sqlite") as {
+    DatabaseSync: typeof DatabaseSyncType;
+  };
   const db = new DatabaseSync(dbPath, { readOnly: true });
   return { db };
 }

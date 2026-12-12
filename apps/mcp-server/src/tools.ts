@@ -27,7 +27,7 @@ import {
   selectStack,
   traverseCompatibilityGraph,
 } from "@toolchain/catalog-core";
-import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema";
+import { CANONICAL_KINDS_V2 } from "@toolchain/catalog-schema/kinds";
 import { canonicalJson } from "@toolchain/catalog-schema/security";
 import { satisfiesVersionRange } from "@toolchain/catalog-schema/semver";
 import type { CollectionManifest } from "@toolchain/catalog-schema/types";
