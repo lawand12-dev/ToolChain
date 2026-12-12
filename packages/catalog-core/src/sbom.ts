@@ -290,11 +290,22 @@ export function buildSbomPurl(
 }
 
 function slugify(value: string): string {
-  const slug = value
-    .replace(/[^A-Za-z0-9.-]+/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^[-.]+|[-.]+$/g, "");
-  return slug || "package";
+  // Hand-rolled instead of quantified regex replaces: CodeQL flags
+  // polynomial-redos patterns on uncontrolled input here.
+  let out = "";
+  let pendingDash = false;
+  for (const ch of value) {
+    if (/[A-Za-z0-9.]/.test(ch)) {
+      if (pendingDash && out.length > 0) out += "-";
+      pendingDash = false;
+      out += ch;
+    } else {
+      pendingDash = true;
+    }
+  }
+  while (out.startsWith(".")) out = out.slice(1);
+  while (out.endsWith(".")) out = out.slice(0, -1);
+  return out || "package";
 }
 
 function fnv1aHex(value: string): string {
