@@ -95,9 +95,7 @@ export function buildSearchPayload(result: CatalogSearchResult, page: SearchPage
           : Buffer.from(String(nextOffset), "utf8").toString("base64url")
         : null,
       query: result.query,
-      ...(result.query
-        ? { match_summary: result.match_summary, weak_only: result.weak_only }
-        : {}),
+      ...(result.query ? { match_summary: result.match_summary, weak_only: result.weak_only } : {}),
       ...(result.total === 0
         ? {
             hint: "No records matched. Try broader terms or call list_taxonomy first.",

@@ -16,7 +16,7 @@
  *   --ecosystem npm|pypi restricts sources. Report lands in
  *   local-evidence/registry-sync-report.json (gitignored).
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const APPLY = process.argv.includes("--apply");
@@ -101,7 +101,11 @@ type Fill = {
   package_name: string;
 };
 
-async function npmFill(pkg: string, wantVersion: boolean, wantLicense: boolean): Promise<Fill | null> {
+async function npmFill(
+  pkg: string,
+  wantVersion: boolean,
+  wantLicense: boolean,
+): Promise<Fill | null> {
   const encoded = pkg.replace("/", "%2f");
   const data = await fetchJson(`https://registry.npmjs.org/${encoded}/latest`);
   if (!data) return null;
@@ -393,9 +397,7 @@ async function main() {
     const pypiPkg =
       ECOSYSTEM === "all" || ECOSYSTEM === "pypi" ? str(rec.external_ids?.pypi_package) : null;
     const ghRepo =
-      ECOSYSTEM === "all" || ECOSYSTEM === "github"
-        ? str(rec.external_ids?.github_repo)
-        : null;
+      ECOSYSTEM === "all" || ECOSYSTEM === "github" ? str(rec.external_ids?.github_repo) : null;
     fetched++;
 
     let fill: Fill | null = null;
@@ -433,10 +435,7 @@ async function main() {
   }
 
   mkdirSync("local-evidence", { recursive: true });
-  writeFileSync(
-    "local-evidence/registry-sync-report.json",
-    `${JSON.stringify(report, null, 2)}\n`,
-  );
+  writeFileSync("local-evidence/registry-sync-report.json", `${JSON.stringify(report, null, 2)}\n`);
   console.log(
     `${APPLY ? "APPLIED" : "DRY-RUN"} candidates=${report.candidates} fetched=${fetched} ` +
       `version=${report.filled_version} license=${report.filled_license} both=${report.filled_both} ` +
