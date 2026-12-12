@@ -1,11 +1,17 @@
 /**
  * Budgeted context pack: a compact Markdown brief for an agent starting a
  * task, assembled from deterministic catalog facts in priority order
- * (never-use, pins, compatibility, pitfalls, unknowns). Whole sections are
- * included while the byte-estimated token cost fits the budget; the first
- * section that does not fit — and every lower section after it — is omitted
- * and reported. Factual claims come only from records/playbooks; nothing is
- * invented to fill space.
+ * (never-use, intent when supplied, pins, compatibility, pitfalls, unknowns).
+ * Whole sections are included while the byte-estimated token cost fits the
+ * budget; the first section that does not fit — and every lower section after
+ * it — is omitted and reported. Factual claims come only from
+ * records/playbooks; nothing is invented to fill space.
+ *
+ * The optional intent section echoes caller-supplied requirements and
+ * acceptance criteria so the agent can check its work against them. The
+ * optional budget tally compares an estimate of this pack plus a
+ * caller-carried `tokens_used` against a caller-carried `token_budget`; the
+ * estimate is UTF-8 bytes / 4 and is not billing data.
  */
 import type { CollectionManifest, PlaybookRecord } from "@toolchain/catalog-schema/types";
 import { selectStack } from "./decide.js";
@@ -31,8 +37,33 @@ export type ContextPackOptions = {
   collections?: CollectionManifest[];
   stackIds?: string[];
   lockPins?: LockPinsInput;
+  /** Per-pack maximum estimated tokens; truncates whole sections. */
   budgetTokens?: number;
   licensePolicy?: LicensePolicy;
+  /** Optional task title echoed in the intent section; falls back to `task`. */
+  task_title?: string;
+  /** Requirements echoed in the intent section as a checklist. */
+  requirements?: string[];
+  /** Acceptance criteria echoed in the intent section as a checklist. */
+  acceptance_criteria?: string[];
+  /** Caller-carried budget across calls. Never truncates this pack. */
+  token_budget?: number;
+  /** Tokens the caller reports already spent before this pack. */
+  tokens_used?: number;
+};
+
+export type ContextPackBudget = {
+  /** Estimated tokens of the returned pack (UTF-8 bytes / 4, ceil). */
+  estimated_tokens: number;
+  /** Marginal estimated cost of each included section; sums to `estimated_tokens`. */
+  section_tokens: Record<string, number>;
+  token_budget: number | null;
+  tokens_used: number;
+  /** Budget left after `tokens_used` and this pack; negative when over. */
+  remaining: number | null;
+  over_budget: boolean;
+  /** Estimate-based over-budget warning; never exact billing. */
+  warning: string | null;
 };
 
 export type ContextPackResult = {
@@ -41,8 +72,11 @@ export type ContextPackResult = {
   budget_tokens: number;
   included_sections: string[];
   omitted_sections: string[];
+  /** Sections dropped because the per-pack token budget was exhausted. */
+  truncated_sections: string[];
   selected_ids: string[];
   unknowns: string[];
+  budget: ContextPackBudget;
 };
 
 type SelectedPin = {
@@ -59,6 +93,80 @@ function estimateTokens(text: string): number {
   if (!text) return 0;
   const bytes = new TextEncoder().encode(text).length;
   return Math.ceil(bytes / 4);
+}
+
+const DEFAULT_MAX_TOKENS = 1500;
+const MAX_INTENT_ITEMS = 8;
+const MAX_INTENT_ITEM_CHARS = 240;
+const MAX_TASK_TITLE_CHARS = 120;
+
+function toNonNegativeInt(value: unknown, fallback: number): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
+  return Math.max(0, Math.trunc(value));
+}
+
+function optionalNonNegativeInt(value: unknown): number | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  return Math.max(0, Math.trunc(value));
+}
+
+function singleLine(value: string): string {
+  let stripped = "";
+  for (const char of value) {
+    const code = char.codePointAt(0) ?? 0;
+    stripped += code < 32 || code === 127 ? " " : char;
+  }
+  return stripped.replace(/\s+/g, " ").trim();
+}
+
+function sanitizeIntentLine(value: unknown, maxChars: number): string {
+  if (typeof value !== "string") return "";
+  const line = singleLine(value);
+  if (line.length <= maxChars) return line;
+  return `${line.slice(0, maxChars - 1)}…`;
+}
+
+function sanitizeIntentList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const item of value) {
+    const line = sanitizeIntentLine(item, MAX_INTENT_ITEM_CHARS);
+    if (!line || seen.has(line)) continue;
+    seen.add(line);
+    out.push(line);
+    if (out.length >= MAX_INTENT_ITEMS) break;
+  }
+  return out;
+}
+
+/**
+ * Intent section: task title plus sanitized requirement/criteria checklists.
+ * Returns null when no intent input was supplied, so old calls produce the
+ * same pack as before. Each input collapses to one trimmed line (control
+ * characters become spaces), is capped at 240 characters, and at most 8
+ * unique items per list are kept. `task_title` falls back to `task`.
+ */
+function intentSection(opts: ContextPackOptions): string | null {
+  const title = sanitizeIntentLine(opts.task_title, MAX_TASK_TITLE_CHARS);
+  const requirements = sanitizeIntentList(opts.requirements);
+  const criteria = sanitizeIntentList(opts.acceptance_criteria);
+  if (!title && requirements.length === 0 && criteria.length === 0) return null;
+  const taskLine =
+    title || sanitizeIntentLine(opts.task, MAX_INTENT_ITEM_CHARS) || "(task not stated)";
+  const lines = ["## Intent", `- Task: ${taskLine}`];
+  if (requirements.length > 0) {
+    lines.push("- Requirements:");
+    for (const requirement of requirements) lines.push(`  - [ ] ${requirement}`);
+  }
+  if (criteria.length > 0) {
+    lines.push("- Acceptance criteria:");
+    for (const criterion of criteria) lines.push(`  - [ ] ${criterion}`);
+  }
+  lines.push(
+    "- Drift guard: before finishing, quote the requirement or acceptance criterion you satisfied; if none applies, say so.",
+  );
+  return lines.join("\n");
 }
 
 function normalizeLockPins(
@@ -250,18 +358,30 @@ function unknownsSection(unknowns: string[]): string {
 /**
  * Assemble a budgeted context pack. Selection: `lockPins` when given,
  * otherwise the primaries of `selectStack(records, …, { description: task })`.
- * Sections are included whole in priority order while the estimated cost
- * (UTF-8 bytes / 4,ceil) fits `budgetTokens` (default 1500); inclusion stops
- * at the first section that does not fit.
+ * Section priority: never-use, intent (only when `task_title`, `requirements`,
+ * or `acceptance_criteria` is supplied), pins, compatibility, pitfalls,
+ * unknowns. Sections are included whole while the estimated cost (UTF-8
+ * bytes / 4, ceil) fits `budgetTokens` (default 1500); inclusion stops at the
+ * first section that does not fit. Dropped sections are listed in both
+ * `omitted_sections` and `truncated_sections`.
+ *
+ * `token_budget` / `tokens_used` form a caller-carried tally and never
+ * truncate this pack. The returned `budget.warning` appears only when
+ * `tokens_used + estimated_tokens > token_budget`; all counts are estimates,
+ * not exact billing.
  */
 export function contextPack(opts: ContextPackOptions): ContextPackResult {
-  const budget = Math.max(0, Math.trunc(opts.budgetTokens ?? 1500));
+  const maxTokens = toNonNegativeInt(opts.budgetTokens, DEFAULT_MAX_TOKENS);
   const selected = selectPins(opts);
   const selectedIds = selected.map((s) => s.id);
   const unknowns = unknownsFor(opts.records, selectedIds);
+  const intent = intentSection(opts);
 
   const sections: Array<{ name: string; markdown: string }> = [
     { name: "never-use", markdown: neverUseSection(opts) },
+  ];
+  if (intent) sections.push({ name: "intent", markdown: intent });
+  sections.push(
     { name: "pins", markdown: pinsSection(opts, selected) },
     {
       name: "compatibility",
@@ -269,34 +389,61 @@ export function contextPack(opts: ContextPackOptions): ContextPackResult {
     },
     { name: "pitfalls", markdown: pitfallsSection(opts.playbooks ?? [], opts.task) },
     { name: "unknowns", markdown: unknownsSection(unknowns) },
-  ];
+  );
 
   const included: string[] = [];
   const omitted: string[] = [];
+  const truncated: string[] = [];
+  const sectionTokens: Record<string, number> = {};
   let pack = "";
   let stopped = false;
+  let previousEstimate = 0;
   for (const section of sections) {
     if (stopped) {
       omitted.push(section.name);
+      truncated.push(section.name);
       continue;
     }
     const candidate = pack ? `${pack}\n\n${section.markdown}` : section.markdown;
-    if (estimateTokens(candidate) <= budget) {
+    const candidateEstimate = estimateTokens(candidate);
+    if (candidateEstimate <= maxTokens) {
       pack = candidate;
       included.push(section.name);
+      sectionTokens[section.name] = candidateEstimate - previousEstimate;
+      previousEstimate = candidateEstimate;
     } else {
       omitted.push(section.name);
+      truncated.push(section.name);
       stopped = true;
     }
   }
 
+  const estimatedTokens = estimateTokens(pack);
+  const tokenBudget = optionalNonNegativeInt(opts.token_budget);
+  const tokensUsed = toNonNegativeInt(opts.tokens_used, 0);
+  const remaining = tokenBudget === null ? null : tokenBudget - tokensUsed - estimatedTokens;
+  const overBudget = remaining !== null && remaining < 0;
+  const warning = overBudget
+    ? `Estimated ${estimatedTokens} tokens for this pack plus ${tokensUsed} already used exceeds the ${tokenBudget}-token budget by ${Math.abs(remaining)}; token counts are estimates (UTF-8 bytes / 4), not exact billing.`
+    : null;
+
   return {
     pack_markdown: pack,
-    tokens_est: estimateTokens(pack),
-    budget_tokens: budget,
+    tokens_est: estimatedTokens,
+    budget_tokens: maxTokens,
     included_sections: included,
     omitted_sections: omitted,
+    truncated_sections: truncated,
     selected_ids: selectedIds,
     unknowns,
+    budget: {
+      estimated_tokens: estimatedTokens,
+      section_tokens: sectionTokens,
+      token_budget: tokenBudget,
+      tokens_used: tokensUsed,
+      remaining,
+      over_budget: overBudget,
+      warning,
+    },
   };
 }
