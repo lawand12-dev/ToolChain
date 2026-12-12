@@ -7679,6 +7679,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:acorn-walk",
+        "target_id": "tech:acorn",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Acorn parses JavaScript source into an ESTree AST, while acorn-walk traverses ESTree ASTs such as those parsed by Acorn.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:espree",
         "target_id": "tech:acorn",
         "relation": "requires",
@@ -7693,7 +7703,17 @@
     ]
   },
   "tech:acorn-walk": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:acorn",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Acorn parses JavaScript source into an ESTree AST, while acorn-walk traverses ESTree ASTs such as those parsed by Acorn.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:actionlint": {
@@ -9235,7 +9255,17 @@
     ]
   },
   "tech:amplitude-analytics-browser": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:mixpanel-browser",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Amplitude Analytics Browser is the Amplitude SDK for product analytics in the browser, while Mixpanel Browser is the Mixpanel SDK capturing product analytics events in the browser.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:amplitude-analytics-node": {
@@ -9487,7 +9517,17 @@
     "incoming": []
   },
   "tech:animejs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:gsap",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Anime.js is a lightweight JavaScript animation engine, while GSAP is a high-performance animation library for DOM, SVG, canvas and WebGL targets.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:anndata": {
@@ -9897,7 +9937,18 @@
   },
   "tech:anyio": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:trio",
+        "target_id": "tech:anyio",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Trio is a Python library for async concurrency and I/O with its own API, while AnyIO presents a unified asyncio and Trio API for high-level concurrency networking.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:anyscale": {
     "outgoing": [
@@ -10634,7 +10685,17 @@
     "incoming": []
   },
   "tech:arg": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:yargs",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Arg is an unopinionated no-frills CLI argument parser, while Yargs builds interactive CLI tools with demand and option definitions.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:argcomplete": {
@@ -10761,11 +10822,42 @@
     "incoming": []
   },
   "tech:argon2": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:bcrypt",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Argon2 for Node.js hashes passwords with the Argon2 algorithm, while bcrypt hashes passwords with the bcrypt algorithm.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:argon2-cffi",
+        "target_id": "tech:argon2",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Argon2-cffi provides Argon2 for Python, while Argon2 provides Argon2 password hashing for Node.js.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:argon2-cffi": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:argon2",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Argon2-cffi provides Argon2 for Python, while Argon2 provides Argon2 password hashing for Node.js.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:ariakit": {
@@ -13932,7 +14024,17 @@
     ]
   },
   "tech:babel-loader": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:ts-loader",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Babel Loader is the Babel module loader for webpack, while ts-loader is the TypeScript loader for webpack.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:babyagi": {
@@ -14469,7 +14571,17 @@
     "incoming": []
   },
   "tech:bat": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:delta",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Bat displays terminal file contents with syntax highlighting and paging as a cat replacement, while git-delta is a syntax-highlighting pager for Git diffs.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:delta",
@@ -14621,7 +14733,18 @@
   },
   "tech:bcrypt": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:argon2",
+        "target_id": "tech:bcrypt",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Argon2 for Node.js hashes passwords with the Argon2 algorithm, while bcrypt hashes passwords with the bcrypt algorithm.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:bcryptjs": {
     "outgoing": [
@@ -15184,7 +15307,17 @@
     "incoming": []
   },
   "tech:bignumber-js": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:decimal-js",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Bignumber.js supports arbitrary-precision decimal and non-decimal arithmetic, while Decimal.js provides an arbitrary-precision Decimal type for JavaScript.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:bigquery": {
@@ -15380,10 +15513,31 @@
   },
   "tech:bip32": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:bip39",
+        "target_id": "tech:bip32",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "BIP39 provides mnemonic seed phrases for wallets, while BIP32 derives hierarchical deterministic wallet keys from a seed.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:bip39": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bip32",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "BIP39 provides mnemonic seed phrases for wallets, while BIP32 derives hierarchical deterministic wallet keys from a seed.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:bird": {
@@ -17642,7 +17796,17 @@
     "incoming": []
   },
   "tech:cac": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:commander",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "CAC is a framework for building command-line apps, while Commander.js is a complete Node.js CLI solution with subcommands and option parsing.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:cacheable": {
@@ -18493,7 +18657,17 @@
     "incoming": []
   },
   "tech:cbor2": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:msgpack",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "cbor2 is a CBOR serializer and deserializer with extensive tag support, while msgpack is a MessagePack serializer.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:ccxt": {
@@ -18888,7 +19062,17 @@
     "incoming": []
   },
   "tech:chalk": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:picocolors",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Chalk styles terminal strings for CLI output coloring, while Picocolors is a tiny library for formatting terminal text with ANSI colors.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:picocolors",
@@ -19235,7 +19419,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:d3",
+        "target_id": "tech:chart-js",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "D3 binds data to DOM elements for building custom visualizations, while Chart.js renders animated charts on HTML5 canvas through a small API with built-in chart types.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:chatdev": {
     "outgoing": [
@@ -19428,7 +19623,17 @@
     "incoming": []
   },
   "tech:chokidar": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:watchpack",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Chokidar is a minimal cross-platform file watching library, while Watchpack is a wrapper library for directory and file watching.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:chroma": {
@@ -19470,7 +19675,17 @@
     "incoming": []
   },
   "tech:chroma-js": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:tinycolor2",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Chroma.js provides color manipulation and analysis, while TinyColor2 provides color manipulation for JavaScript.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:chromatic": {
@@ -21471,7 +21686,17 @@
     ]
   },
   "tech:cmake": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:meson",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "CMake describes native builds in a declarative CMake language and emits Makefiles, Ninja files or IDE projects, while Meson describes native projects in Python-like meson.build files and generates Ninja or Visual Studio builds.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:buildroot",
@@ -22477,7 +22702,17 @@
     "incoming": []
   },
   "tech:cohere-ai": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:mistralai-mistralai",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Cohere TS SDK is the TypeScript SDK for the Cohere API, while the Mistral AI SDK is the TypeScript client library for the Mistral AI API.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:cohere-api": {
@@ -22581,7 +22816,17 @@
     "incoming": []
   },
   "tech:colord": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:culori",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Colord is a tiny color library for parsing and converting colors, while Culori handles many color spaces in TypeScript.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:colorette": {
@@ -22640,6 +22885,16 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:cac",
+        "target_id": "tech:commander",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "CAC is a framework for building command-line apps, while Commander.js is a complete Node.js CLI solution with subcommands and option parsing.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:yargs",
         "target_id": "tech:commander",
@@ -22717,7 +22972,17 @@
     "incoming": []
   },
   "tech:commonmark": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:showdown",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "CommonMark is the reference CommonMark markdown parser implementation in JavaScript, while Showdown is a bidirectional Markdown to HTML converter for JavaScript.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:compare-versions": {
@@ -23875,7 +24140,18 @@
   },
   "tech:cosmiconfig": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:lilconfig",
+        "target_id": "tech:cosmiconfig",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Lilconfig is a zero-dependency alternative to Cosmiconfig, while Cosmiconfig finds and loads configuration from package.json properties, rc files, TypeScript modules and more.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:cosmosdb": {
     "outgoing": [
@@ -24528,7 +24804,17 @@
     "incoming": []
   },
   "tech:cron-parser": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:node-cron",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Cron Parser yields next occurrence dates from a cron expression, while Node Cron uses cron expressions to schedule task execution.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:croniter": {
@@ -24873,7 +25159,18 @@
   },
   "tech:culori": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:colord",
+        "target_id": "tech:culori",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Colord is a tiny color library for parsing and converting colors, while Culori handles many color spaces in TypeScript.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:curl": {
     "outgoing": [
@@ -24889,7 +25186,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:wget",
+        "target_id": "tech:curl",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Wget downloads web content non-interactively, mirrors sites and resumes interrupted transfers, while curl transfers URLs to probe APIs, download files and script web requests from shell pipelines.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:curl-cffi": {
     "outgoing": [],
@@ -25252,7 +25560,17 @@
     "incoming": []
   },
   "tech:d3": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:chart-js",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "D3 binds data to DOM elements for building custom visualizations, while Chart.js renders animated charts on HTML5 canvas through a small API with built-in chart types.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:d3-dsv": {
@@ -26153,7 +26471,18 @@
   },
   "tech:decimal-js": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:bignumber-js",
+        "target_id": "tech:decimal-js",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Bignumber.js supports arbitrary-precision decimal and non-decimal arithmetic, while Decimal.js provides an arbitrary-precision Decimal type for JavaScript.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:deck-gl-core": {
     "outgoing": [],
@@ -26400,7 +26729,17 @@
     ]
   },
   "tech:deepgram-sdk": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:groq-sdk",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Deepgram SDK is the TypeScript SDK for Deepgram speech-to-text APIs, while Groq SDK is the official TypeScript library for the Groq API.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:deepinfra": {
@@ -26786,6 +27125,16 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:bat",
+        "target_id": "tech:delta",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Bat displays terminal file contents with syntax highlighting and paging as a cat replacement, while git-delta is a syntax-highlighting pager for Git diffs.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:meld",
         "target_id": "tech:delta",
@@ -29579,6 +29928,16 @@
         ]
       },
       {
+        "source_id": "tech:nextra",
+        "target_id": "tech:docusaurus",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Nextra is a Next.js and MDX based site generator, while Docusaurus is a React-based static documentation site generator with MDX content, docs versioning and i18n.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:readme",
         "target_id": "tech:docusaurus",
         "relation": "alternative_to",
@@ -29613,7 +29972,17 @@
     ]
   },
   "tech:docutils": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:sphinx",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Docutils provides Python reStructuredText documentation utilities, while Sphinx builds reStructuredText and MyST projects into HTML, PDF and other formats on top of that reStructuredText ecosystem.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:docx": {
@@ -33301,11 +33670,31 @@
         "evidence_ids": [
           "ev-004"
         ]
+      },
+      {
+        "source_id": "tech:esprima",
+        "target_id": "tech:espree",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Esprima is a multipurpose ECMAScript parsing infrastructure, while Espree is an Esprima-compatible JavaScript parser built on Acorn.",
+        "evidence_ids": [
+          "ev-001"
+        ]
       }
     ]
   },
   "tech:esprima": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:espree",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Esprima is a multipurpose ECMAScript parsing infrastructure, while Espree is an Esprima-compatible JavaScript parser built on Acorn.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:etcd": {
@@ -33359,7 +33748,18 @@
   },
   "tech:ethers": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:viem",
+        "target_id": "tech:ethers",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Viem is a TypeScript-first Ethereum client library, while Ethers.js is a complete Ethereum wallet and contract library.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:evans": {
     "outgoing": [
@@ -36809,7 +37209,17 @@
     "incoming": []
   },
   "tech:formik": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react-hook-form",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Formik is a form management library for React, while React Hook Form uses uncontrolled inputs and refs to minimise re-renders in React forms.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:formkit-auto-animate": {
@@ -41600,7 +42010,17 @@
     ]
   },
   "tech:got": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:ky",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Got is a human-friendly HTTP request library for Node.js, while Ky is a tiny Fetch API wrapper for browsers and Node.js providing defaults, retries, timeouts and hooks.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:govuk-frontend": {
@@ -42253,7 +42673,17 @@
     ]
   },
   "tech:graphql-core": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:strawberry-graphql",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "GraphQL-core is a Python port of the JavaScript GraphQL.js reference implementation, while Strawberry GraphQL defines schemas with Python type hints.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:graphql-http": {
@@ -42606,7 +43036,18 @@
   },
   "tech:groq-sdk": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:deepgram-sdk",
+        "target_id": "tech:groq-sdk",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Deepgram SDK is the TypeScript SDK for Deepgram speech-to-text APIs, while Groq SDK is the official TypeScript library for the Groq API.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:grounding-dino": {
     "outgoing": [
@@ -43134,7 +43575,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:animejs",
+        "target_id": "tech:gsap",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Anime.js is a lightweight JavaScript animation engine, while GSAP is a high-performance animation library for DOM, SVG, canvas and WebGL targets.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:gtk": {
     "outgoing": [
@@ -43380,8 +43832,29 @@
     "incoming": []
   },
   "tech:gunicorn": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:uvicorn",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Gunicorn is a pre-fork WSGI HTTP server for Unix Python applications, while Uvicorn is an ASGI server implementation used to serve FastAPI and Starlette applications.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:waitress",
+        "target_id": "tech:gunicorn",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Waitress is a WSGI server for Python applications, while Gunicorn is a Unix WSGI server supporting pre-fork workers and production deployments.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:gvisor": {
     "outgoing": [
@@ -44097,7 +44570,17 @@
     "incoming": []
   },
   "tech:hatchling": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:setuptools",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Hatchling is a modern extensible Python build backend, while Setuptools is a Python build backend with support for C and C++ extension modules.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:haxeflixel": {
@@ -45271,7 +45754,17 @@
     "incoming": []
   },
   "tech:highlight-js": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:prismjs",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Highlight.js provides syntax highlighting with language autodetection, while Prism provides lightweight, robust and elegant syntax highlighting.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:hnswlib": {
@@ -46313,7 +46806,18 @@
   },
   "tech:hypercorn": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:uvicorn",
+        "target_id": "tech:hypercorn",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Uvicorn is a lightning-fast ASGI server implementation, while Hypercorn is an ASGI server based on Hyper libraries and inspired by Gunicorn.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:hyperdx": {
     "outgoing": [
@@ -46980,7 +47484,17 @@
     "incoming": []
   },
   "tech:inquirer": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:prompts",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Inquirer is a collection of common interactive command line user interfaces, while Prompts is a lightweight prompts library for terminal questions.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:insightface": {
@@ -47100,7 +47614,17 @@
     "incoming": []
   },
   "tech:instructor": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:outlines",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Instructor extracts, validates and streams structured LLM outputs in Python with Pydantic, while Outlines provides probabilistic generative model programming.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:intellij-idea": {
@@ -48237,7 +48761,17 @@
     "incoming": []
   },
   "tech:jax": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pytorch",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "JAX combines NumPy-style APIs with XLA compilation for CPU, GPU and TPU programs, while PyTorch provides tensor computation, autograd and GPU acceleration for training and running neural networks in Python.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:jazzer": {
@@ -48756,10 +49290,31 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:joserfc",
+        "target_id": "tech:jose",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Joserfc is a Python library for JOSE RFCs including JWS, JWE, JWK, JWA and JWT, while Jose covers JWA, JWS, JWE, JWT, JWK and JWKS for Node.js, browsers and other web-interoperable runtimes.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:joserfc": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:jose",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Joserfc is a Python library for JOSE RFCs including JWS, JWE, JWK, JWA and JWT, while Jose covers JWA, JWS, JWE, JWT, JWK and JWKS for Node.js, browsers and other web-interoperable runtimes.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:jotai": {
@@ -49068,6 +49623,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:pyjwt",
+        "target_id": "tech:jsonwebtoken",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "PyJWT implements JSON Web Tokens in Python for signing and verifying tokens, while JsonWebToken signs and verifies JSON Web Tokens for Node.js auth tokens.",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -52865,7 +53430,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:got",
+        "target_id": "tech:ky",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Got is a human-friendly HTTP request library for Node.js, while Ky is a tiny Fetch API wrapper for browsers and Node.js providing defaults, retries, timeouts and hooks.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:kysely": {
     "outgoing": [
@@ -54690,7 +55266,18 @@
   },
   "tech:less-loader": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:sass-loader",
+        "target_id": "tech:less-loader",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Sass Loader is the Sass loader for webpack, while Less Loader compiles Less to CSS for webpack.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:letta": {
     "outgoing": [
@@ -55225,7 +55812,17 @@
     "incoming": []
   },
   "tech:lilconfig": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:cosmiconfig",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Lilconfig is a zero-dependency alternative to Cosmiconfig, while Cosmiconfig finds and loads configuration from package.json properties, rc files, TypeScript modules and more.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:lime": {
@@ -58016,12 +58613,43 @@
     "incoming": []
   },
   "tech:markdown": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:markdown-it",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Markdown is the Python implementation of John Gruber's Markdown, while Markdown-it is a modern pluggable Markdown parser in JavaScript.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:markdown-it": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:marked",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Markdown-it is a modern pluggable Markdown parser, while Marked is a fast low-level Markdown compiler that converts Markdown to HTML.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:markdown",
+        "target_id": "tech:markdown-it",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Markdown is the Python implementation of John Gruber's Markdown, while Markdown-it is a modern pluggable Markdown parser in JavaScript.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:markdown-it-py": {
     "outgoing": [],
@@ -58072,6 +58700,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:markdown-it",
+        "target_id": "tech:marked",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Markdown-it is a modern pluggable Markdown parser, while Marked is a fast low-level Markdown compiler that converts Markdown to HTML.",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -59320,6 +59958,16 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:cmake",
+        "target_id": "tech:meson",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "CMake describes native builds in a declarative CMake language and emits Makefiles, Ninja files or IDE projects, while Meson describes native projects in Python-like meson.build files and generates Ninja or Visual Studio builds.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:premake",
         "target_id": "tech:meson",
         "relation": "alternative_to",
@@ -60146,7 +60794,18 @@
   },
   "tech:mistralai-mistralai": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:cohere-ai",
+        "target_id": "tech:mistralai-mistralai",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Cohere TS SDK is the TypeScript SDK for the Cohere API, while the Mistral AI SDK is the TypeScript client library for the Mistral AI API.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:mistune": {
     "outgoing": [],
@@ -60267,7 +60926,18 @@
   },
   "tech:mixpanel-browser": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:amplitude-analytics-browser",
+        "target_id": "tech:mixpanel-browser",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Amplitude Analytics Browser is the Amplitude SDK for product analytics in the browser, while Mixpanel Browser is the Mixpanel SDK capturing product analytics events in the browser.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:mixtral": {
     "outgoing": [
@@ -61660,7 +62330,18 @@
   },
   "tech:msgpack": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:cbor2",
+        "target_id": "tech:msgpack",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "cbor2 is a CBOR serializer and deserializer with extensive tag support, while msgpack is a MessagePack serializer.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:msgpackr": {
     "outgoing": [],
@@ -64252,7 +64933,17 @@
     ]
   },
   "tech:nextra": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:docusaurus",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Nextra is a Next.js and MDX based site generator, while Docusaurus is a React-based static documentation site generator with MDX content, docs versioning and i18n.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:nginx": {
@@ -64919,7 +65610,18 @@
   },
   "tech:node-cron": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:cron-parser",
+        "target_id": "tech:node-cron",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Cron Parser yields next occurrence dates from a cron expression, while Node Cron uses cron expressions to schedule task execution.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:node-fetch": {
     "outgoing": [
@@ -71684,12 +72386,33 @@
     ]
   },
   "tech:otplib": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:speakeasy",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Otplib generates and verifies TOTP and HOTP codes, while Speakeasy is a Node.js two-factor authentication library.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:outlines": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:instructor",
+        "target_id": "tech:outlines",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Instructor extracts, validates and streams structured LLM outputs in Python with Pydantic, while Outlines provides probabilistic generative model programming.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:overmind": {
     "outgoing": [
@@ -72011,14 +72734,35 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:p-queue",
+        "target_id": "tech:p-limit",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "P-Queue is a promise queue with concurrency control, while p-limit runs multiple promise-returning and async functions with limited concurrency.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:p-map": {
     "outgoing": [],
     "incoming": []
   },
   "tech:p-queue": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:p-limit",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "P-Queue is a promise queue with concurrency control, while p-limit runs multiple promise-returning and async functions with limited concurrency.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:fastq",
@@ -74660,6 +75404,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-004"
+        ]
+      },
+      {
+        "source_id": "tech:chalk",
+        "target_id": "tech:picocolors",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Chalk styles terminal strings for CLI output coloring, while Picocolors is a tiny library for formatting terminal text with ANSI colors.",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -78502,7 +79256,18 @@
   },
   "tech:prismjs": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:highlight-js",
+        "target_id": "tech:prismjs",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Highlight.js provides syntax highlighting with language autodetection, while Prism provides lightweight, robust and elegant syntax highlighting.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:privy": {
     "outgoing": [
@@ -78948,7 +79713,18 @@
   },
   "tech:prompts": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:inquirer",
+        "target_id": "tech:prompts",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Inquirer is a collection of common interactive command line user interfaces, while Prompts is a lightweight prompts library for terminal questions.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:propel": {
     "outgoing": [
@@ -80119,7 +80895,17 @@
     "incoming": []
   },
   "tech:pyjwt": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:jsonwebtoken",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "PyJWT implements JSON Web Tokens in Python for signing and verifying tokens, while JsonWebToken signs and verifies JSON Web Tokens for Node.js auth tokens.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:pylint": {
@@ -82366,6 +83152,16 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:jax",
+        "target_id": "tech:pytorch",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "JAX combines NumPy-style APIs with XLA compilation for CPU, GPU and TPU programs, while PyTorch provides tensor computation, autograd and GPU acceleration for training and running neural networks in Python.",
+        "evidence_ids": [
+          "ev-001"
         ]
       },
       {
@@ -85623,7 +86419,18 @@
   },
   "tech:react-beautiful-dnd": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:sortablejs",
+        "target_id": "tech:react-beautiful-dnd",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "SortableJS provides drag-and-drop for lists, while React Beautiful DND provides accessible drag and drop for React lists.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:react-bootstrap": {
     "outgoing": [
@@ -85697,7 +86504,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:formik",
+        "target_id": "tech:react-hook-form",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Formik is a form management library for React, while React Hook Form uses uncontrolled inputs and refs to minimise re-renders in React forms.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:react-i18next": {
     "outgoing": [],
@@ -90076,7 +90894,17 @@
     "incoming": []
   },
   "tech:sass-loader": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:less-loader",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Sass Loader is the Sass loader for webpack, while Less Loader compiles Less to CSS for webpack.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:sax": {
@@ -91908,7 +92736,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:hatchling",
+        "target_id": "tech:setuptools",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Hatchling is a modern extensible Python build backend, while Setuptools is a Python build backend with support for C and C++ extension modules.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:setuptools-scm": {
     "outgoing": [],
@@ -92291,7 +93130,18 @@
   },
   "tech:showdown": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:commonmark",
+        "target_id": "tech:showdown",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "CommonMark is the reference CommonMark markdown parser implementation in JavaScript, while Showdown is a bidirectional Markdown to HTML converter for JavaScript.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:sidekiq": {
     "outgoing": [
@@ -93953,7 +94803,17 @@
     "incoming": []
   },
   "tech:sortablejs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react-beautiful-dnd",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "SortableJS provides drag-and-drop for lists, while React Beautiful DND provides accessible drag and drop for React lists.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:sortedcontainers": {
@@ -94168,7 +95028,18 @@
   },
   "tech:speakeasy": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:otplib",
+        "target_id": "tech:speakeasy",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Otplib generates and verifies TOTP and HOTP codes, while Speakeasy is a Node.js two-factor authentication library.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:spec-kit": {
     "outgoing": [
@@ -94395,7 +95266,18 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:docutils",
+        "target_id": "tech:sphinx",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Docutils provides Python reStructuredText documentation utilities, while Sphinx builds reStructuredText and MyST projects into HTML, PDF and other formats on top of that reStructuredText ecosystem.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:spice": {
     "outgoing": [
@@ -96634,7 +97516,18 @@
   },
   "tech:strawberry-graphql": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:graphql-core",
+        "target_id": "tech:strawberry-graphql",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "GraphQL-core is a Python port of the JavaScript GraphQL.js reference implementation, while Strawberry GraphQL defines schemas with Python type hints.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:streamlit": {
     "outgoing": [
@@ -99899,6 +100792,16 @@
         ]
       },
       {
+        "source_id": "tech:tensorflow-tfjs",
+        "target_id": "tech:tensorflow",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "TensorFlow.js runs machine learning in browsers and Node.js, while TensorFlow is an end-to-end platform for training and serving neural networks with Keras APIs and TFX production tooling.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
         "source_id": "tech:tfx",
         "target_id": "tech:tensorflow",
         "relation": "requires",
@@ -99914,7 +100817,17 @@
     ]
   },
   "tech:tensorflow-tfjs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:tensorflow",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "TensorFlow.js runs machine learning in browsers and Node.js, while TensorFlow is an end-to-end platform for training and serving neural networks with Keras APIs and TFX production tooling.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:tensorrt-llm": {
@@ -101458,7 +102371,18 @@
   },
   "tech:tinycolor2": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:chroma-js",
+        "target_id": "tech:tinycolor2",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Chroma.js provides color manipulation and analysis, while TinyColor2 provides color manipulation for JavaScript.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:tinycss2": {
     "outgoing": [],
@@ -103016,7 +103940,17 @@
     ]
   },
   "tech:trio": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:anyio",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Trio is a Python library for async concurrency and I/O with its own API, while AnyIO presents a unified asyncio and Trio API for high-level concurrency networking.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:triton": {
@@ -103572,7 +104506,18 @@
   },
   "tech:ts-loader": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:babel-loader",
+        "target_id": "tech:ts-loader",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Babel Loader is the Babel module loader for webpack, while ts-loader is the TypeScript loader for webpack.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:ts-node": {
     "outgoing": [],
@@ -106540,8 +107485,29 @@
     ]
   },
   "tech:uvicorn": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:hypercorn",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Uvicorn is a lightning-fast ASGI server implementation, while Hypercorn is an ASGI server based on Hyper libraries and inspired by Gunicorn.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:gunicorn",
+        "target_id": "tech:uvicorn",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Gunicorn is a pre-fork WSGI HTTP server for Unix Python applications, while Uvicorn is an ASGI server implementation used to serve FastAPI and Starlette applications.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:uvloop": {
     "outgoing": [],
@@ -107788,7 +108754,17 @@
     "incoming": []
   },
   "tech:viem": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:ethers",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Viem is a TypeScript-first Ethereum client library, while Ethers.js is a complete Ethereum wallet and contract library.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:rainbow-me-rainbowkit",
@@ -107800,6 +108776,16 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:wagmi",
+        "target_id": "tech:viem",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Wagmi provides React hooks for Ethereum wallets and contracts, while Viem is the TypeScript-first Ethereum client library those hooks build on.",
+        "evidence_ids": [
+          "ev-001"
         ]
       }
     ]
@@ -110072,7 +111058,17 @@
     "incoming": []
   },
   "tech:wagmi": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:viem",
+        "relation": "works_with",
+        "status": "conditional",
+        "conditions": "Wagmi provides React hooks for Ethereum wallets and contracts, while Viem is the TypeScript-first Ethereum client library those hooks build on.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:rainbow-me-rainbowkit",
@@ -110137,7 +111133,17 @@
     "incoming": []
   },
   "tech:waitress": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:gunicorn",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Waitress is a WSGI server for Python applications, while Gunicorn is a Unix WSGI server supporting pre-fork workers and production deployments.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:wakeshift": {
@@ -110465,7 +111471,18 @@
   },
   "tech:watchpack": {
     "outgoing": [],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:chokidar",
+        "target_id": "tech:watchpack",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Chokidar is a minimal cross-platform file watching library, while Watchpack is a wrapper library for directory and file watching.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ]
   },
   "tech:waterline": {
     "outgoing": [
@@ -111123,7 +112140,17 @@
     ]
   },
   "tech:wget": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:curl",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Wget downloads web content non-interactively, mirrors sites and resumes interrupted transfers, while curl transfers URLs to probe APIs, download files and script web requests from shell pipelines.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:whatweb": {
@@ -112757,6 +113784,16 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:arg",
+        "target_id": "tech:yargs",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "conditions": "Arg is an unopinionated no-frills CLI argument parser, while Yargs builds interactive CLI tools with demand and option definitions.",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
       {
         "source_id": "tech:cliui",
         "target_id": "tech:yargs",
