@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "desktop-frameworks"
 tags: ["open-source", "cross-platform", "desktop", "mobile", "components", "frontend"]
 maintainer: {name: "Avalonia contributors", type: "community", url: "https://avaloniaui.net"}
-external_ids: {github_repo: "AvaloniaUI/Avalonia", purl: "pkg:nuget/Avalonia"}
+external_ids: {context7_id: "/AvaloniaUI/Avalonia", github_repo: "AvaloniaUI/Avalonia", purl: "pkg:nuget/Avalonia"}
 links: {official_site: "https://avaloniaui.net", documentation: "https://docs.avaloniaui.net", repository: "https://github.com/AvaloniaUI/Avalonia", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://preactjs.com"
 external_ids:
+  context7_id: "/preactjs/preact"
   npm_package: "preact"
   purl: "pkg:npm/preact"
   github_repo: "preactjs/preact"

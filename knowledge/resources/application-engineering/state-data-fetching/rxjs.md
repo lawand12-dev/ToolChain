@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://rxjs.dev"
 external_ids:
+  context7_id: "/ReactiveX/rxjs"
   npm_package: "rxjs"
   purl: "pkg:npm/rxjs"
   github_repo: "ReactiveX/rxjs"

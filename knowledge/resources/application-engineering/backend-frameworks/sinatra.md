@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "http-framework", "routing", "api-first"]
 maintainer: {name: "Sinatra Contributors", type: "community", url: "https://sinatrarb.com"}
-external_ids: {github_repo: "sinatra/sinatra"}
+external_ids: {context7_id: "/sinatra/sinatra", github_repo: "sinatra/sinatra"}
 links: {official_site: "https://sinatrarb.com", documentation: "https://sinatrarb.com/documentation", repository: "https://github.com/sinatra/sinatra", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://explosion.ai"
 external_ids:
+  context7_id: "/explosion/spaCy"
   github_repo: "explosion/spaCy"
   pypi_package: "spacy"
   purl: "pkg:pypi/spacy"

@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://koajs.com"
 external_ids:
+  context7_id: "/koajs/koa"
   npm_package: "koa"
   purl: "pkg:npm/koa"
   github_repo: "koajs/koa"

@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source", "python", "api-client"]
 maintainer: {name: "Encode OSS", type: "community", url: "https://www.python-httpx.org"}
-external_ids: {pypi_package: "httpx", purl: "pkg:pypi/httpx", github_repo: "encode/httpx"}
+external_ids: {context7_id: "/encode/httpx", pypi_package: "httpx", purl: "pkg:pypi/httpx", github_repo: "encode/httpx"}
 links: {official_site: "https://www.python-httpx.org", documentation: "https://www.python-httpx.org/quickstart/", repository: "https://github.com/encode/httpx", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "BSD-3-Clause"

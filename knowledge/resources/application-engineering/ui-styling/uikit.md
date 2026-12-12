@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "ui-styling"
 tags: ["open-source", "css", "frontend", "components", "accessibility"]
 maintainer: {name: "YOOtheme", type: "company", url: "https://yootheme.com"}
-external_ids: {npm_package: "uikit", purl: "pkg:npm/uikit", github_repo: "uikit/uikit"}
+external_ids: {context7_id: "/uikit/uikit", npm_package: "uikit", purl: "pkg:npm/uikit", github_repo: "uikit/uikit"}
 links: {official_site: "https://getuikit.com", documentation: "https://getuikit.com/docs/", repository: "https://github.com/uikit/uikit", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "typescript", "frontend", "performance"]
 maintainer: {name: "Lodash contributors", type: "community", url: "https://github.com/lodash/lodash"}
-external_ids: {npm_package: "lodash", purl: "pkg:npm/lodash", github_repo: "lodash/lodash"}
+external_ids: {context7_id: "/lodash/lodash", npm_package: "lodash", purl: "pkg:npm/lodash", github_repo: "lodash/lodash"}
 links: {official_site: "https://lodash.com", documentation: "https://lodash.com/docs/4.17.15", repository: "https://github.com/lodash/lodash", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

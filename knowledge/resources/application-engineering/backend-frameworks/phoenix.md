@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "http-framework", "fullstack", "ssr", "routing"]
 maintainer: {name: "Phoenix Contributors", type: "community", url: "https://www.phoenixframework.org"}
-external_ids: {github_repo: "phoenixframework/phoenix"}
+external_ids: {context7_id: "/phoenixframework/phoenix", github_repo: "phoenixframework/phoenix"}
 links:
   official_site: "https://www.phoenixframework.org"
   documentation: "https://hexdocs.pm/phoenix/overview.html"

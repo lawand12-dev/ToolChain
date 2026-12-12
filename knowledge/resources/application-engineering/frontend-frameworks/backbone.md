@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "frontend", "routing", "components"]
 maintainer: {name: "Jeremy Ashkenas", type: "individual", url: "https://backbonejs.org"}
-external_ids: {npm_package: "backbone", purl: "pkg:npm/backbone", github_repo: "jashkenas/backbone"}
+external_ids: {context7_id: "/jashkenas/backbone", npm_package: "backbone", purl: "pkg:npm/backbone", github_repo: "jashkenas/backbone"}
 links: {official_site: "https://backbonejs.org", documentation: "https://backbonejs.org/docs/backbone.html", repository: "https://github.com/jashkenas/backbone", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

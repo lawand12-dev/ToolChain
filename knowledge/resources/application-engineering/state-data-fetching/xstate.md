@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://xstate.js.org"
 external_ids:
+  context7_id: "/statelyai/xstate"
   npm_package: "xstate"
   purl: "pkg:npm/xstate"
   github_repo: "statelyai/xstate"

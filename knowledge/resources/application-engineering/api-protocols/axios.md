@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source", "javascript", "typescript", "api-client"]
 maintainer: {name: "Axios contributors", type: "community", url: "https://github.com/axios/axios"}
-external_ids: {npm_package: "axios", purl: "pkg:npm/axios", github_repo: "axios/axios"}
+external_ids: {context7_id: "/axios/axios", npm_package: "axios", purl: "pkg:npm/axios", github_repo: "axios/axios"}
 links: {official_site: null, documentation: null, repository: "https://github.com/axios/axios", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

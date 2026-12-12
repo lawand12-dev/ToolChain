@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://mermaid.js.org"
 external_ids:
+  context7_id: "/mermaid-js/mermaid"
   github_repo: "mermaid-js/mermaid"
 links:
   official_site: "https://mermaid.js.org"

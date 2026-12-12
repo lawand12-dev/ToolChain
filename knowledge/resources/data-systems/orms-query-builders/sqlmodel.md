@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: "https://github.com/fastapi/sqlmodel"
 external_ids:
+  context7_id: "/fastapi/sqlmodel"
   github_repo: fastapi/sqlmodel
 links:
   official_site: "https://sqlmodel.tiangolo.com/"

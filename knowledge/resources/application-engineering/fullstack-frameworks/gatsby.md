@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "fullstack-frameworks"
 tags: ["open-source", "javascript", "typescript", "react", "static-site", "frontend", "performance", "graphql"]
 maintainer: {name: "Gatsby", type: "company", url: "https://www.gatsbyjs.com"}
-external_ids: {npm_package: "gatsby", purl: "pkg:npm/gatsby", github_repo: "gatsbyjs/gatsby"}
+external_ids: {context7_id: "/gatsbyjs/gatsby", npm_package: "gatsby", purl: "pkg:npm/gatsby", github_repo: "gatsbyjs/gatsby"}
 links: {official_site: "https://www.gatsbyjs.com", documentation: "https://www.gatsbyjs.com/docs", repository: "https://github.com/gatsbyjs/gatsby", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

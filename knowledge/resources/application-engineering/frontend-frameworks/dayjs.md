@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "typescript", "frontend", "performance"]
 maintainer: {name: "iamkun and Day.js contributors", type: "community", url: "https://day.js.org"}
-external_ids: {npm_package: "dayjs", purl: "pkg:npm/dayjs", github_repo: "iamkun/dayjs"}
+external_ids: {context7_id: "/iamkun/dayjs", npm_package: "dayjs", purl: "pkg:npm/dayjs", github_repo: "iamkun/dayjs"}
 links: {official_site: "https://day.js.org", documentation: "https://day.js.org/docs/en/installation", repository: "https://github.com/iamkun/dayjs", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

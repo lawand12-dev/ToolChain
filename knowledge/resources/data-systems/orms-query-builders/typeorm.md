@@ -13,6 +13,7 @@ maintainer:
   type: community
   url: "https://typeorm.io"
 external_ids:
+  context7_id: "/typeorm/typeorm"
   github_repo: typeorm/typeorm
   npm_package: typeorm
 links:

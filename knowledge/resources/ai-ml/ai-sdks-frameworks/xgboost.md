@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://github.com/dmlc/xgboost"
 external_ids:
+  context7_id: "/dmlc/xgboost"
   github_repo: "dmlc/xgboost"
   pypi_package: "xgboost"
   purl: "pkg:pypi/xgboost"

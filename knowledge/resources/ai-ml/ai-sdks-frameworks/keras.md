@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://keras.io"
 external_ids:
+  context7_id: "/keras-team/keras"
   github_repo: "keras-team/keras"
   pypi_package: "keras"
   purl: "pkg:pypi/keras"

@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://ant.design"
 external_ids:
+  context7_id: "/ant-design/ant-design"
   npm_package: "antd"
   purl: "pkg:npm/antd"
   github_repo: "ant-design/ant-design"

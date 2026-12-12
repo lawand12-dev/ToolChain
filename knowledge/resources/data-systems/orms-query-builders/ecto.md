@@ -13,6 +13,7 @@ maintainer:
   type: community
   url: "https://github.com/elixir-ecto/ecto"
 external_ids:
+  context7_id: "/elixir-ecto/ecto"
   github_repo: elixir-ecto/ecto
 links:
   official_site: "https://hexdocs.pm/ecto"

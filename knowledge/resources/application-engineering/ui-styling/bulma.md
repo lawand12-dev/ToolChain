@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "ui-styling"
 tags: ["open-source", "css", "frontend", "components", "accessibility"]
 maintainer: {name: "Jeremy Thomas", type: "individual", url: "https://bulma.io"}
-external_ids: {npm_package: "bulma", purl: "pkg:npm/bulma", github_repo: "jgthms/bulma"}
+external_ids: {context7_id: "/jgthms/bulma", npm_package: "bulma", purl: "pkg:npm/bulma", github_repo: "jgthms/bulma"}
 links: {official_site: "https://bulma.io", documentation: "https://bulma.io/documentation/", repository: "https://github.com/jgthms/bulma", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

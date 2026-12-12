@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "ui-styling"
 tags: ["open-source", "typescript", "javascript", "react", "vue", "frontend", "components", "accessibility"]
 maintainer: {name: "Tailwind Labs", type: "company", url: "https://headlessui.com"}
-external_ids: {npm_package: "@headlessui/react", github_repo: "tailwindlabs/headlessui"}
+external_ids: {context7_id: "/tailwindlabs/headlessui", npm_package: "@headlessui/react", github_repo: "tailwindlabs/headlessui"}
 links: {official_site: "https://headlessui.com", documentation: "https://headlessui.com/react/dialog", repository: "https://github.com/tailwindlabs/headlessui", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

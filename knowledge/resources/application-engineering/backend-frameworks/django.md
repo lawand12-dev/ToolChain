@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "python", "http-framework", "orm", "routing", "fullstack"]
 maintainer: {name: "Django Software Foundation", type: "foundation", url: "https://www.djangoproject.com"}
-external_ids: {pypi_package: "Django", purl: "pkg:pypi/django", github_repo: "django/django"}
+external_ids: {context7_id: "/django/django", pypi_package: "Django", purl: "pkg:pypi/django", github_repo: "django/django"}
 links:
   official_site: "https://www.djangoproject.com"
   documentation: "https://docs.djangoproject.com/en/stable/"

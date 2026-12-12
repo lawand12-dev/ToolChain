@@ -11,7 +11,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "frontend", "typescript"]
 maintainer: {name: "Leaflet contributors", type: "community", url: "https://leafletjs.com"}
-external_ids: {github_repo: "Leaflet/Leaflet", npm_package: "leaflet", purl: "pkg:npm/leaflet"}
+external_ids: {context7_id: "/Leaflet/Leaflet", github_repo: "Leaflet/Leaflet", npm_package: "leaflet", purl: "pkg:npm/leaflet"}
 links: {official_site: "https://leafletjs.com", documentation: "https://leafletjs.com/reference.html", repository: "https://github.com/Leaflet/Leaflet", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "BSD-2-Clause"

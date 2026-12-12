@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://developers.google.com/mediapipe"
 external_ids:
+  context7_id: "/google-ai-edge/mediapipe"
   github_repo: "google-ai-edge/mediapipe"
   pypi_package: "mediapipe"
   purl: "pkg:pypi/mediapipe"

@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://numpy.org"
 external_ids:
+  context7_id: "/numpy/numpy"
   github_repo: "numpy/numpy"
   pypi_package: "numpy"
   purl: "pkg:pypi/numpy"

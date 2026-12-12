@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "state-data-fetching"
 tags: ["open-source", "javascript", "typescript", "state-management"]
 maintainer: {name: "Redux team", type: "community", url: "https://redux.js.org"}
-external_ids: {npm_package: "redux", purl: "pkg:npm/redux", github_repo: "reduxjs/redux"}
+external_ids: {context7_id: "/reduxjs/redux", npm_package: "redux", purl: "pkg:npm/redux", github_repo: "reduxjs/redux"}
 links: {official_site: "https://redux.js.org", documentation: "https://redux.js.org/introduction/getting-started", repository: "https://github.com/reduxjs/redux", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source", "javascript", "typescript", "frontend"]
 maintainer: {name: "Babylon.js contributors", type: "community", url: "https://www.babylonjs.com"}
-external_ids: {npm_package: "@babylonjs/core", purl: "pkg:npm/%40babylonjs/core", github_repo: "BabylonJS/Babylon.js"}
+external_ids: {context7_id: "/BabylonJS/Babylon.js", npm_package: "@babylonjs/core", purl: "pkg:npm/%40babylonjs/core", github_repo: "BabylonJS/Babylon.js"}
 links: {official_site: "https://www.babylonjs.com", documentation: "https://doc.babylonjs.com/", repository: "https://github.com/BabylonJS/Babylon.js", changelog: "https://github.com/BabylonJS/Babylon.js/releases", pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"

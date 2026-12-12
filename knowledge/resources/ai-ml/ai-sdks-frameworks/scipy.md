@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://scipy.org"
 external_ids:
+  context7_id: "/scipy/scipy"
   github_repo: "scipy/scipy"
   pypi_package: "scipy"
   purl: "pkg:pypi/scipy"

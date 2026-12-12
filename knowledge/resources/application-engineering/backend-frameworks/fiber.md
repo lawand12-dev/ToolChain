@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "go", "http-framework", "api-first", "performance", "routing"]
 maintainer: {name: "Fiber Contributors", type: "community", url: "https://docs.gofiber.io"}
-external_ids: {github_repo: "gofiber/fiber"}
+external_ids: {context7_id: "/gofiber/fiber", github_repo: "gofiber/fiber"}
 links:
   official_site: "https://docs.gofiber.io"
   documentation: "https://docs.gofiber.io/api/"

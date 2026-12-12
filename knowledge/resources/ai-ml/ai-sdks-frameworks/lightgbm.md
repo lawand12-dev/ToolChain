@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://github.com/microsoft/LightGBM"
 external_ids:
+  context7_id: "/microsoft/LightGBM"
   github_repo: "microsoft/LightGBM"
   pypi_package: "lightgbm"
   purl: "pkg:pypi/lightgbm"

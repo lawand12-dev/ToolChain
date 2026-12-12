@@ -11,7 +11,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "frontend", "typescript"]
 maintainer: {name: "Chart.js contributors", type: "community", url: "https://www.chartjs.org"}
-external_ids: {github_repo: "chartjs/Chart.js", npm_package: "chart.js", purl: "pkg:npm/chart.js"}
+external_ids: {context7_id: "/chartjs/Chart.js", github_repo: "chartjs/Chart.js", npm_package: "chart.js", purl: "pkg:npm/chart.js"}
 links: {official_site: "https://www.chartjs.org", documentation: "https://www.chartjs.org/docs/latest/", repository: "https://github.com/chartjs/Chart.js", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

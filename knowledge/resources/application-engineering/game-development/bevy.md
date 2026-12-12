@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source", "rust", "cross-platform", "desktop", "webassembly", "memory-safe"]
 maintainer: {name: "Bevy contributors", type: "community", url: "https://bevyengine.org"}
-external_ids: {crates_crate: "bevy", purl: "pkg:cargo/bevy", github_repo: "bevyengine/bevy"}
+external_ids: {context7_id: "/bevyengine/bevy", crates_crate: "bevy", purl: "pkg:cargo/bevy", github_repo: "bevyengine/bevy"}
 links: {official_site: "https://bevyengine.org", documentation: "https://docs.rs/bevy", repository: "https://github.com/bevyengine/bevy", changelog: "https://github.com/bevyengine/bevy/releases", pricing: null, security_advisories: null}
 license:
   spdx: "MIT OR Apache-2.0"

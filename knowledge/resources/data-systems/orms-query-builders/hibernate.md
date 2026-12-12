@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: "https://hibernate.org"
 external_ids:
+  context7_id: "/hibernate/hibernate-orm"
   github_repo: hibernate/hibernate-orm
 links:
   official_site: "https://hibernate.org/"

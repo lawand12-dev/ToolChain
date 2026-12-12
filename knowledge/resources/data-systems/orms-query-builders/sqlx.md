@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: "https://github.com/launchbadge/sqlx"
 external_ids:
+  context7_id: "/launchbadge/sqlx"
   github_repo: launchbadge/sqlx
 links:
   official_site: null

@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://www.ray.io"
 external_ids:
+  context7_id: "/ray-project/ray"
   github_repo: "ray-project/ray"
   pypi_package: "ray"
   purl: "pkg:pypi/ray"

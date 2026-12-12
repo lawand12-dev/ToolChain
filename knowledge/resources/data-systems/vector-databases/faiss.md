@@ -14,6 +14,7 @@ maintainer:
   type: company
   url: "https://ai.meta.com"
 external_ids:
+  context7_id: "/facebookresearch/faiss"
   github_repo: facebookresearch/faiss
 links:
   official_site: "https://faiss.ai/"

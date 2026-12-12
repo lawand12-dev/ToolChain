@@ -13,6 +13,7 @@ maintainer:
   type: community
   url: "https://sequelize.org"
 external_ids:
+  context7_id: "/sequelize/sequelize"
   github_repo: sequelize/sequelize
   npm_package: sequelize
 links:

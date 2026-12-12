@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://gradio.app"
 external_ids:
+  context7_id: "/gradio-app/gradio"
   github_repo: "gradio-app/gradio"
   pypi_package: "gradio"
   purl: "pkg:pypi/gradio"

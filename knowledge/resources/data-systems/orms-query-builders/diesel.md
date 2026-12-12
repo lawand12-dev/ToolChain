@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: "https://diesel.rs"
 external_ids:
+  context7_id: "/diesel-rs/diesel"
   github_repo: diesel-rs/diesel
 links:
   official_site: "https://diesel.rs/"

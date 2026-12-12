@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://github.com/jax-ml/jax"
 external_ids:
+  context7_id: "/jax-ml/jax"
   github_repo: "jax-ml/jax"
   pypi_package: "jax"
   purl: "pkg:pypi/jax"

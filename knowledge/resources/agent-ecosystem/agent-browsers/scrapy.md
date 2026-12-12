@@ -14,6 +14,7 @@ maintainer:
   type: community
   url: https://scrapy.org
 external_ids:
+  context7_id: "/scrapy/scrapy"
   github_repo: scrapy/scrapy
   pypi_package: Scrapy
 links:

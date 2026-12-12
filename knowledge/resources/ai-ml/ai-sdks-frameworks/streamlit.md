@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://streamlit.io"
 external_ids:
+  context7_id: "/streamlit/streamlit"
   github_repo: "streamlit/streamlit"
   pypi_package: "streamlit"
   purl: "pkg:pypi/streamlit"

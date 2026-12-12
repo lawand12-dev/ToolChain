@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://huggingface.co"
 external_ids:
+  context7_id: "/huggingface/accelerate"
   github_repo: "huggingface/accelerate"
   pypi_package: "accelerate"
   purl: "pkg:pypi/accelerate"

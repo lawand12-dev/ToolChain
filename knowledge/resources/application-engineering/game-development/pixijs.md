@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source", "javascript", "typescript", "frontend", "performance"]
 maintainer: {name: "PixiJS contributors", type: "community", url: "https://pixijs.com"}
-external_ids: {npm_package: "pixi.js", purl: "pkg:npm/pixi.js", github_repo: "pixijs/pixijs"}
+external_ids: {context7_id: "/pixijs/pixijs", npm_package: "pixi.js", purl: "pkg:npm/pixi.js", github_repo: "pixijs/pixijs"}
 links: {official_site: "https://pixijs.com", documentation: "https://pixijs.com/8.x/guides", repository: "https://github.com/pixijs/pixijs", changelog: "https://github.com/pixijs/pixijs/releases", pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "fullstack-frameworks"
 tags: ["open-source", "typescript", "javascript", "react", "ssr", "fullstack", "routing"]
 maintainer: {name: "Shopify", type: "company", url: "https://remix.run"}
-external_ids: {npm_package: "@remix-run/react", purl: "pkg:npm/%40remix-run/react", github_repo: "remix-run/remix"}
+external_ids: {context7_id: "/remix-run/remix", npm_package: "@remix-run/react", purl: "pkg:npm/%40remix-run/react", github_repo: "remix-run/remix"}
 links:
   official_site: "https://remix.run"
   documentation: "https://remix.run/docs/start/quickstart"

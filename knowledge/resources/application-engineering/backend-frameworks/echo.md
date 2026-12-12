@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "go", "http-framework", "api-first", "performance"]
 maintainer: {name: "LabStack", type: "company", url: "https://echo.labstack.com"}
-external_ids: {github_repo: "labstack/echo"}
+external_ids: {context7_id: "/labstack/echo", github_repo: "labstack/echo"}
 links: {official_site: "https://echo.labstack.com", documentation: "https://echo.labstack.com/docs/quick-start", repository: "https://github.com/labstack/echo", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

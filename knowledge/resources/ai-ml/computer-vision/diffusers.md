@@ -14,6 +14,7 @@ maintainer:
   type: "company"
   url: "https://huggingface.co"
 external_ids:
+  context7_id: "/huggingface/diffusers"
   github_repo: "huggingface/diffusers"
   pypi_package: "diffusers"
   purl: "pkg:pypi/diffusers"

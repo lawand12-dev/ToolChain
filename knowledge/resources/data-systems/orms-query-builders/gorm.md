@@ -13,6 +13,7 @@ maintainer:
   type: community
   url: "https://gorm.io"
 external_ids:
+  context7_id: "/go-gorm/gorm"
   github_repo: go-gorm/gorm
 links:
   official_site: "https://gorm.io"

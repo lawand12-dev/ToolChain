@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "typescript", "frontend"]
 maintainer: {name: "Sasha Koss and date-fns contributors", type: "community", url: "https://date-fns.org"}
-external_ids: {npm_package: "date-fns", purl: "pkg:npm/date-fns", github_repo: "date-fns/date-fns"}
+external_ids: {context7_id: "/date-fns/date-fns", npm_package: "date-fns", purl: "pkg:npm/date-fns", github_repo: "date-fns/date-fns"}
 links: {official_site: "https://date-fns.org", documentation: "https://date-fns.org/docs/Getting-Started", repository: "https://github.com/date-fns/date-fns", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

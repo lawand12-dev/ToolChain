@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "java", "http-framework", "api-first", "serverless", "performance", "kubernetes"]
 maintainer: {name: "Quarkus community", type: "community", url: "https://quarkus.io"}
-external_ids: {github_repo: "quarkusio/quarkus"}
+external_ids: {context7_id: "/quarkusio/quarkus", github_repo: "quarkusio/quarkus"}
 links: {official_site: "https://quarkus.io", documentation: "https://quarkus.io/guides/getting-started-tooling", repository: "https://github.com/quarkusio/quarkus", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"

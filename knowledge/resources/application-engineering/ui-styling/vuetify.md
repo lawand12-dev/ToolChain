@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "ui-styling"
 tags: ["open-source", "vue", "frontend", "components", "css", "accessibility"]
 maintainer: {name: "Vuetify Team", type: "community", url: "https://vuetifyjs.com"}
-external_ids: {github_repo: "vuetifyjs/vuetify", npm_package: "vuetify"}
+external_ids: {context7_id: "/vuetifyjs/vuetify", github_repo: "vuetifyjs/vuetify", npm_package: "vuetify"}
 links: {official_site: "https://vuetifyjs.com", documentation: "https://vuetifyjs.com/en/getting-started/installation/", repository: "https://github.com/vuetifyjs/vuetify", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

@@ -11,7 +11,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["frontend", "javascript", "typescript", "analytics"]
 maintainer: {name: "Highsoft", type: "company", url: "https://www.highcharts.com"}
-external_ids: {github_repo: "highcharts/highcharts", npm_package: "highcharts", purl: "pkg:npm/highcharts"}
+external_ids: {context7_id: "/highcharts/highcharts", github_repo: "highcharts/highcharts", npm_package: "highcharts", purl: "pkg:npm/highcharts"}
 links: {official_site: "https://www.highcharts.com", documentation: "https://www.highcharts.com/docs/", repository: "https://github.com/highcharts/highcharts", changelog: null, pricing: "https://www.highcharts.com/pricing/", security_advisories: null}
 license:
   spdx: null

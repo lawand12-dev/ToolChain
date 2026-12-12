@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "fullstack-frameworks"
 tags: ["open-source", "fullstack", "http-framework", "orm", "ssr", "routing"]
 maintainer: {name: "Symfony community", type: "community", url: "https://symfony.com"}
-external_ids: {github_repo: "symfony/symfony"}
+external_ids: {context7_id: "/symfony/symfony", github_repo: "symfony/symfony"}
 links: {official_site: "https://symfony.com", documentation: "https://symfony.com/doc/current/setup.html", repository: "https://github.com/symfony/symfony", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

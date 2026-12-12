@@ -12,7 +12,7 @@ primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "frontend", "typescript"]
 maintainer: {name: "Apache Software Foundation (ECharts project)", type: "foundation", url: "https://echarts.apache.org"}
-external_ids: {github_repo: "apache/echarts", npm_package: "echarts", purl: "pkg:npm/echarts"}
+external_ids: {context7_id: "/websites/echarts_apache", github_repo: "apache/echarts", npm_package: "echarts", purl: "pkg:npm/echarts"}
 links: {official_site: "https://echarts.apache.org", documentation: "https://echarts.apache.org/en/index.html", repository: "https://github.com/apache/echarts", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"

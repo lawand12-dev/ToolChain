@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "python", "http-framework", "api-first", "routing"]
 maintainer: {name: "Starlette Contributors", type: "community", url: "https://starlette.dev"}
-external_ids: {github_repo: "Kludex/starlette"}
+external_ids: {context7_id: "/Kludex/starlette", github_repo: "Kludex/starlette"}
 links: {official_site: "https://starlette.dev", documentation: null, repository: "https://github.com/Kludex/starlette", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "BSD-3-Clause"

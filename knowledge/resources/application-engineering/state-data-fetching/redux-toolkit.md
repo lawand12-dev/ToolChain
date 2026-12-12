@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://redux-toolkit.js.org"
 external_ids:
+  context7_id: "/reduxjs/redux-toolkit"
   npm_package: "@reduxjs/toolkit"
   github_repo: "reduxjs/redux-toolkit"
 links:

@@ -14,6 +14,7 @@ maintainer:
   type: company
   url: "https://dotnet.microsoft.com/"
 external_ids:
+  context7_id: "/dotnet/efcore"
   github_repo: dotnet/efcore
 links:
   official_site: "https://learn.microsoft.com/ef/core/"

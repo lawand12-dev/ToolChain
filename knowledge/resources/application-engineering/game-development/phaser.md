@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source", "javascript", "typescript", "frontend"]
 maintainer: {name: "Phaser Studio", type: "company", url: "https://phaser.io"}
-external_ids: {npm_package: "phaser", purl: "pkg:npm/phaser", github_repo: "phaserjs/phaser"}
+external_ids: {context7_id: "/phaserjs/phaser", npm_package: "phaser", purl: "pkg:npm/phaser", github_repo: "phaserjs/phaser"}
 links: {official_site: "https://phaser.io", documentation: "https://phaser.io/oss/docs", repository: "https://github.com/phaserjs/phaser", changelog: "https://github.com/phaserjs/phaser/releases", pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

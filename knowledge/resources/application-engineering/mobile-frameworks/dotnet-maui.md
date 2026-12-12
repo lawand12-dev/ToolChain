@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "mobile-frameworks"
 tags: ["mobile", "cross-platform", "desktop", "frontend", "open-source"]
 maintainer: {name: "Microsoft", type: "company", url: "https://dotnet.microsoft.com"}
-external_ids: {github_repo: "dotnet/maui"}
+external_ids: {context7_id: "/dotnet/maui", github_repo: "dotnet/maui"}
 links: {official_site: "https://dotnet.microsoft.com/apps/maui", documentation: "https://learn.microsoft.com/dotnet/maui/", repository: "https://github.com/dotnet/maui", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"

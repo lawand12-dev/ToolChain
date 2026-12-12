@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://emberjs.com"
 external_ids:
+  context7_id: "/emberjs/ember.js"
   npm_package: "ember-source"
   purl: "pkg:npm/ember-source"
   github_repo: "emberjs/ember.js"

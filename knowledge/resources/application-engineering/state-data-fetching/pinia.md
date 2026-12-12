@@ -14,6 +14,7 @@ maintainer:
   type: "community"
   url: "https://pinia.vuejs.org"
 external_ids:
+  context7_id: "/vuejs/pinia"
   npm_package: "pinia"
   purl: "pkg:npm/pinia"
   github_repo: "vuejs/pinia"

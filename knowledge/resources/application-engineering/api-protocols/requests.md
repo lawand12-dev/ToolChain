@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source", "python", "api-client"]
 maintainer: {name: "PSF Requests contributors", type: "community", url: "https://github.com/psf/requests"}
-external_ids: {pypi_package: "requests", purl: "pkg:pypi/requests", github_repo: "psf/requests"}
+external_ids: {context7_id: "/psf/requests", pypi_package: "requests", purl: "pkg:pypi/requests", github_repo: "psf/requests"}
 links: {official_site: "https://requests.readthedocs.io/en/stable/", documentation: null, repository: "https://github.com/psf/requests", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"

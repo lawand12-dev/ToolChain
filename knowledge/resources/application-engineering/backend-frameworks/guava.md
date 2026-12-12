@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "java", "cross-platform", "embedded"]
 maintainer: {name: "Google (Guava project)", type: "company", url: "https://github.com/google/guava"}
-external_ids: {github_repo: "google/guava", purl: "pkg:maven/com.google.guava/guava"}
+external_ids: {context7_id: "/google/guava", github_repo: "google/guava", purl: "pkg:maven/com.google.guava/guava"}
 links: {official_site: null, documentation: null, repository: "https://github.com/google/guava", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"

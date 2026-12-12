@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "fullstack-frameworks"
 tags: ["open-source", "fullstack", "http-framework", "orm", "routing", "ssr"]
 maintainer: {name: "Ruby on Rails Contributors", type: "community", url: "https://rubyonrails.org"}
-external_ids: {github_repo: "rails/rails"}
+external_ids: {context7_id: "/rails/rails", github_repo: "rails/rails"}
 links:
   official_site: "https://rubyonrails.org"
   documentation: "https://guides.rubyonrails.org/getting_started.html"
