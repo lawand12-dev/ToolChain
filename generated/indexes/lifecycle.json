@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:34:02.000Z",
+  "generated_at": "2026-12-12T13:36:20.000Z",
   "recently_verified": [
     {
       "id": "mcp:airtable-mcp",
@@ -162,6 +162,10 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "resource:json-schema-specification",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "resource:livecodebench",
       "last_verified_at": "2026-12-12"
     },
@@ -179,6 +183,10 @@
     },
     {
       "id": "resource:multi-swe-bench",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "resource:multipl-e",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -207,6 +215,10 @@
     },
     {
       "id": "resource:the-odin-project",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "resource:workarena",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -2426,6 +2438,10 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:ffmpeg",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:ffuf",
       "last_verified_at": "2026-12-12"
     },
@@ -2831,6 +2847,10 @@
     },
     {
       "id": "tech:granian",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:graphql",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -4187,6 +4207,10 @@
     },
     {
       "id": "tech:meta-gpt",
+      "last_verified_at": "2026-12-12"
+    },
+    {
+      "id": "tech:metasploit",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8042,6 +8066,10 @@
       "last_verified_at": "2026-12-12"
     },
     {
+      "id": "tech:xamarin",
+      "last_verified_at": "2026-12-12"
+    },
+    {
       "id": "tech:xarray",
       "last_verified_at": "2026-12-12"
     },
@@ -8498,10 +8526,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "resource:json-schema-specification",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "resource:kernelbench",
       "last_verified_at": "2026-12-11"
     },
@@ -8535,10 +8559,6 @@
     },
     {
       "id": "resource:mnist",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "resource:multipl-e",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -8699,10 +8719,6 @@
     },
     {
       "id": "resource:wmt",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "resource:workarena",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -9830,10 +9846,6 @@
       "last_verified_at": "2026-12-11"
     },
     {
-      "id": "tech:ffmpeg",
-      "last_verified_at": "2026-12-11"
-    },
-    {
       "id": "tech:firebase",
       "last_verified_at": "2026-12-11"
     },
@@ -10075,10 +10087,6 @@
     },
     {
       "id": "tech:grape",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:graphql",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -10631,10 +10639,6 @@
     },
     {
       "id": "tech:meson",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:metasploit",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -12299,10 +12303,6 @@
     },
     {
       "id": "tech:xai",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:xamarin",
       "last_verified_at": "2026-12-11"
     },
     {

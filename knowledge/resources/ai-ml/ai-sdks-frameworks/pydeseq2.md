@@ -18,8 +18,8 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
-  status: unknown
+  spdx: "MIT"
+  status: verified
   evidence_ids: ["ev-001"]
 pricing:
   model: unknown
@@ -48,6 +48,7 @@ security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scoreca
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pydeseq2 version 0.7.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pydeseq2/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.7.0", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 761,439 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/pydeseq2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/scverse/PyDESeq2/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

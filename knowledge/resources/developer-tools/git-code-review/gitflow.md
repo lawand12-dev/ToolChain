@@ -20,7 +20,7 @@ links:
   documentation: null
   repository: "https://github.com/petervanderdoes/gitflow-avh"
 license:
-  spdx: null
+  spdx: "BSD-2-Clause"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -59,6 +59,7 @@ evidence:
   - {id: "ev-001", claim: "The official petervanderdoes/gitflow-avh repository publishes the AVH git-flow fork with a layered LICENSE file covering the fork, the original git-flow, and bundled shFlags.", source_url: "https://github.com/petervanderdoes/gitflow-avh", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official gitflow AVH site documents feature, release, and hotfix workflows built on main and develop branches.", source_url: "https://petervanderdoes.github.io/gitflow-avh/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms petervanderdoes/gitflow-avh latest stable version 1.12.3 (accessed 2026-12-12).","source_url":"https://github.com/petervanderdoes/gitflow-avh/releases/tag/1.12.3","source_tier":"tier2_registry_advisory","version_scope":"1.12.3","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies BSD-2-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/petervanderdoes/gitflow-avh/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the gitflow AVH site before citing one."
   - "Licence terms are layered across the AVH fork, original git-flow, and bundled shFlags; no single SPDX identifier is pinned here."

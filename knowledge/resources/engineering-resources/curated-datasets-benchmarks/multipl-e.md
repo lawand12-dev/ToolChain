@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "BSD-3-Clause"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,7 +38,7 @@ software_status:
   note: "System for translating Python unit-test benchmarks (HumanEval, MBPP) into parallel benchmarks in 18 other languages."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -66,6 +66,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official nuprl/MultiPL-E repository translates HumanEval and MBPP to 18 other programming languages and ships translated datasets on Hugging Face.", source_url: "https://github.com/nuprl/MultiPL-E", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official MultiPL-E site describes a suite of compilers translating Python benchmarks into parallel benchmarks in 18 programming languages.", source_url: "https://nuprl.github.io/MultiPL-E/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/nuprl/MultiPL-E/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "A licence expression covering benchmark code, translated prompts, and tests was not pinned in this record; confirm terms before redistributing data."
   - "Exact per-language compiler/runtime requirements and supported language list vary by release; check the pinned repository version for your targets."

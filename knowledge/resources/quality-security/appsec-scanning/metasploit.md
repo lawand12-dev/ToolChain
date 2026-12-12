@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: "https://github.com/rapid7/metasploit-framework/security/advisories"
 license:
-  spdx: null
+  spdx: "BSD-3-Clause"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "msfconsole drives modules (exploit, auxiliary, post, payload, encoder); Meterpreter is the flagship post-exploitation payload/session handler."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12)."
+    source_url: https://raw.githubusercontent.com/rapid7/metasploit-framework/HEAD/COPYING
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Metasploit Framework release was not pinned in this entry; check GitHub releases before pinning."
   - "Module licences/contributions vary per module; verify per-module terms before redistribution."

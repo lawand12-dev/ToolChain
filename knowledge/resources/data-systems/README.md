@@ -112,7 +112,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | [ScyllaDB](./nosql-databases/scylladb.md) | `tech:scylladb` | `database_engine` | `2026.4.1` | `LicenseRef-ScyllaDB-Source-Available` | active (verified) | Cassandra-compatible wide-column database rewritten in C++ for high throughput and low latency, distributed under a source-available license. |
 | [Snowflake](./nosql-databases/snowflake.md) | `tech:snowflake` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | Cloud data platform providing separated storage and compute SQL warehousing with multi-cluster scaling and governed data sharing. |
 | [StarRocks](./nosql-databases/starrocks.md) | `tech:starrocks` | `database_engine` | `4.2.0` | `Apache-2.0` | active (verified) | High-performance analytical database using a columnar MPP engine for real-time OLAP queries over large datasets with SQL. |
-| [TimescaleDB](./nosql-databases/timescaledb.md) | `tech:timescaledb` | `database_engine` | `2.32.3` | `unknown` | active (partially_verified) | PostgreSQL extension that turns time-series data into hypertables with compression and continuous aggregates while keeping full SQL. |
+| [TimescaleDB](./nosql-databases/timescaledb.md) | `tech:timescaledb` | `database_engine` | `2.32.3` | `Apache-2.0` | active (partially_verified) | PostgreSQL extension that turns time-series data into hypertables with compression and continuous aggregates while keeping full SQL. |
 | [XTDB](./nosql-databases/xtdb.md) | `tech:xtdb` | `database_engine` | `2.2.1` | `MPL-2.0` | active (partially_verified) | Immutable bitemporal SQL database providing point-in-time queries, PostgreSQL-wire compatibility, and XTQL declarative queries over application data. |
 
 ## Graph Databases (`graph-databases/`)
@@ -129,7 +129,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | [Neo4j Node Driver](./graph-databases/neo4j-driver.md) | `tech:neo4j-driver` | `library` | `6.3.2` | `Apache-2.0` | active (partially_verified) | The official Neo4j driver for Javascript. |
 | [Oxigraph](./graph-databases/oxigraph.md) | `tech:oxigraph` | `database_engine` | `0.5.14` | `Apache-2.0` | active (partially_verified) | RDF graph database providing SPARQL querying and updating over triple stores with embedded and server deployments. |
 | [Stardog](./graph-databases/stardog.md) | `tech:stardog` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Enterprise knowledge graph platform storing RDF data with SPARQL querying, virtual graphs over relational sources, and governed access. |
-| [SurrealDB](./graph-databases/surrealdb.md) | `tech:surrealdb` | `database_engine` | `4.0.2` | `unknown` | active (partially_verified) | Multi-model database combining documents, graph relations, and real-time queries in one engine queryable with SurrealQL. |
+| [SurrealDB](./graph-databases/surrealdb.md) | `tech:surrealdb` | `database_engine` | `4.0.2` | `Apache-2.0` | active (partially_verified) | Multi-model database combining documents, graph relations, and real-time queries in one engine queryable with SurrealQL. |
 | [TerminusDB](./graph-databases/terminusdb.md) | `tech:terminusdb` | `database_engine` | `12.0.9` | `Apache-2.0` | active (partially_verified) | Versioned document-graph database storing RDF-backed data with Git-like branching, schema constraints, and GraphQL and WOQL querying. |
 | [TigerGraph](./graph-databases/tigergraph.md) | `tech:tigergraph` | `database_engine` | `unknown` | `unknown` | active (partially_verified) | Distributed property-graph database and analytics platform for deep-link queries, fraud detection, and graph analytics workloads. |
 | [TypeDB](./graph-databases/typedb.md) | `tech:typedb` | `database_engine` | `3.16.0-rc1` | `Apache-2.0` | active (partially_verified) | Typed knowledge-graph database storing entities, relations, and hyperrelations defined in TypeQL schemas with logical inference and ACID transactions. |
@@ -187,7 +187,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 
 | Resource | ID | Kind | Latest | License | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [aiocache](./caching-kv/aiocache.md) | `tech:aiocache` | `library` | `0.12.3` | `unknown` | active (partially_verified) | Multi backend asyncio cache. |
+| [aiocache](./caching-kv/aiocache.md) | `tech:aiocache` | `library` | `0.12.3` | `BSD-3-Clause` | active (partially_verified) | Multi backend asyncio cache. |
 | [Apache Ignite](./caching-kv/ignite.md) | `tech:ignite` | `database_engine` | `unknown` | `Apache-2.0` | active (partially_verified) | Distributed in-memory database and cache combining key-value access, SQL tables, transactions, and compute colocation across a cluster. |
 | [Apache ZooKeeper](./caching-kv/zookeeper.md) | `tech:zookeeper` | `developer_tool` | `unknown` | `Apache-2.0` | active (partially_verified) | Centralized coordination service providing hierarchical znodes, leader election, configuration distribution, and distributed locking guarantees. |
 | [Azure Cache for Redis](./caching-kv/azure-cache.md) | `tech:azure-cache` | `cloud_service` | `unknown` | `unknown` | active (partially_verified) | Microsoft Azure managed Redis-compatible cache service providing low-latency in-memory data structures without operating Redis clusters. |
@@ -325,7 +325,7 @@ Relational, NoSQL, graph, and vector databases, search engines, caches, ORMs, an
 | [daft](./stream-processing/daft.md) | `tech:daft` | `library` | `0.7.26` | `unknown` | active (partially_verified) | Distributed Dataframes for Multimodal Data. |
 | [Faust](./stream-processing/faust.md) | `tech:faust` | `library` | `0.15.5` | `Apache-2.0` | maintenance (partially_verified) | Python stream processing library building distributed streaming applications over Kafka with actors, tables, and windows. |
 | [ksqlDB](./stream-processing/ksqldb.md) | `tech:ksqldb` | `developer_tool` | `unknown` | `Apache-2.0` | active (partially_verified) | Streaming SQL engine for Apache Kafka providing continuous queries, materialized views, and event streaming pipelines in SQL. |
-| [Materialize](./stream-processing/materialize.md) | `tech:materialize` | `database_engine` | `26.54.0` | `unknown` | active (partially_verified) | Streaming SQL database maintaining materialized views incrementally from operational sources so queries return consistently fresh results. |
+| [Materialize](./stream-processing/materialize.md) | `tech:materialize` | `database_engine` | `26.54.0` | `Apache-2.0` | active (partially_verified) | Streaming SQL database maintaining materialized views incrementally from operational sources so queries return consistently fresh results. |
 | [RisingWave](./stream-processing/risingwave.md) | `tech:risingwave` | `database_engine` | `3.1.2` | `Apache-2.0` | active (partially_verified) | Distributed SQL database for stream processing that maintains materialized views incrementally and serves them at low latency over streaming sources. |
 
 ## Lakehouse & Table Formats (`lakehouse-formats/`)

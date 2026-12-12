@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: "https://github.com/SocketDev/socket-cli/security/advisories"
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -95,6 +95,12 @@ evidence:
     source_url: https://github.com/SocketDev/socket-cli/releases/tag/v1.1.146
     source_tier: tier2_registry_advisory
     version_scope: "1.1.146"
+    observed_at: '2026-12-12'
+  - id: ev-004
+    claim: "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12)."
+    source_url: https://raw.githubusercontent.com/SocketDev/socket-cli/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
     observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Socket CLI version was not pinned in this entry; check the repository/releases before pinning."

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:34:02.000Z",
+  "generated_at": "2026-12-12T13:36:20.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3094,
   "items": [
@@ -2325,7 +2325,7 @@
       ],
       "summary": "Supply-chain attestation framework defining how steps in a software delivery pipeline produce signed attestations linking materials to products.",
       "latest_stable": "3.1.0",
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -2382,10 +2382,10 @@
       ],
       "summary": "Open standard defining JSON Schema, a vocabulary for describing and validating the structure and types of JSON documents.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:kernelbench",
@@ -2689,10 +2689,10 @@
       ],
       "summary": "Multilingual code-generation benchmark translating HumanEval and MBPP unit-test tasks into 18 programming languages for parallel cross-language LLM evaluation.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:nextjs-commerce",
@@ -3678,10 +3678,10 @@
       ],
       "summary": "Benchmark of web-agent tasks based on common knowledge-work workflows in a ServiceNow instance, for evaluating autonomous agents on enterprise service tasks.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "resource:you-dont-know-js",
@@ -4754,7 +4754,7 @@
       ],
       "summary": "Multi backend asyncio cache.",
       "latest_stable": "0.12.3",
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -6652,7 +6652,7 @@
       ],
       "summary": "ASGI specs, helper code, and adapters.",
       "latest_stable": "3.13.0",
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -7838,7 +7838,7 @@
       ],
       "summary": "Microsoft Azure Core Library for Python.",
       "latest_stable": "1.41.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -8973,7 +8973,7 @@
       ],
       "summary": "An easy safelist-based HTML-sanitizing tool.",
       "latest_stable": "6.4.0",
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -9233,7 +9233,7 @@
       ],
       "summary": "Define boolean algebras, create and parse boolean expressions and create custom boolean DSL.",
       "latest_stable": "5.0",
-      "license_spdx": null,
+      "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -12707,7 +12707,7 @@
       ],
       "summary": "Cohere TypeScript SDK for the Cohere API.",
       "latest_stable": "8.3.1",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -20123,10 +20123,10 @@
       ],
       "summary": "FFmpeg multimedia framework and CLI for decoding, transcoding, filtering, and streaming audio/video; placed in multimodal-generation by media theme.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LGPL-2.1-only",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:ffuf",
@@ -20288,7 +20288,7 @@
       ],
       "summary": "A library for automatically generating command line interfaces.",
       "latest_stable": "0.7.1",
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -21035,7 +21035,7 @@
       ],
       "summary": "Tools to manipulate font files.",
       "latest_stable": "4.69.1",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -22001,7 +22001,7 @@
       ],
       "summary": "Coroutine-based network library.",
       "latest_stable": "26.9.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -22334,7 +22334,7 @@
       ],
       "summary": "Git extension implementing the Gitflow branching model with feature, release, and hotfix workflows as git flow subcommands over a local repository graph.",
       "latest_stable": "1.12.3",
-      "license_spdx": null,
+      "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -22453,7 +22453,7 @@
       ],
       "summary": "GitPython is a Python library used to interact with Git repositories.",
       "latest_stable": "3.2.1",
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -23413,10 +23413,10 @@
       ],
       "summary": "Open query language and runtime specification letting clients request precisely the data shapes they need from a strongly typed API schema.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:graphql-core",
@@ -25563,7 +25563,7 @@
       ],
       "summary": "Consume Server-Sent Event (SSE) messages with HTTPX.",
       "latest_stable": "0.4.3",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -26571,7 +26571,7 @@
       ],
       "summary": "Extract, validate, and stream structured LLM outputs in Python with Pydantic.",
       "latest_stable": "1.18.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -27544,7 +27544,7 @@
       ],
       "summary": "Ruby implementation for the Java Virtual Machine providing JVM-compatible execution, Java library interop, and thread-based concurrency for Ruby programs.",
       "latest_stable": "10.1.3.1",
-      "license_spdx": null,
+      "license_spdx": "GPL-2.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -27803,7 +27803,7 @@
       ],
       "summary": "jsonref is a library for automatic dereferencing of JSON Reference objects for Python.",
       "latest_stable": "1.1.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -31703,7 +31703,7 @@
       ],
       "summary": "Mapbox is a hosted location platform providing maps, geocoding, directions, navigation, and tile APIs plus Mapbox GL JS for embedding interactive maps in web applications.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -32071,7 +32071,7 @@
       ],
       "summary": "Streaming SQL database maintaining materialized views incrementally from operational sources so queries return consistently fresh results.",
       "latest_stable": "26.54.0",
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -32806,10 +32806,10 @@
       ],
       "summary": "Metasploit Framework is Rapid7's exploitation and post-exploitation framework providing msfconsole, exploit/auxiliary modules, payloads, and encoders for authorised penetration testing.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:meteor",
@@ -33924,7 +33924,7 @@
       ],
       "summary": "C/C++ embedded networking library (mongoose.c/mongoose.h) providing an in-process HTTP/WebSocket server and client, TLS, MQTT, and TCP/IP for devices — distinct from the JavaScript Mongoose MongoDB ODM.",
       "latest_stable": "7.24",
-      "license_spdx": null,
+      "license_spdx": "GPL-2.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -36408,7 +36408,7 @@
       ],
       "summary": "A generic, spec-compliant, thorough implementation of the OAuth request-signing logic.",
       "latest_stable": "4.0.1",
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -39246,7 +39246,7 @@
       ],
       "summary": "Local username and password authentication strategy for Passport.",
       "latest_stable": "1.0.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -41527,7 +41527,7 @@
       ],
       "summary": "PrimeNG is an Angular UI component library with 90+ components, theming, forms integration, and data-table/chart components for enterprise Angular apps.",
       "latest_stable": "22.1.6",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -42070,7 +42070,7 @@
       ],
       "summary": "Cross-platform lib for process and system monitoring.",
       "latest_stable": "7.2.2",
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -42614,7 +42614,7 @@
       ],
       "summary": "A python implementation of DESeq2.",
       "latest_stable": "0.7.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -43122,7 +43122,7 @@
       ],
       "summary": "Package for reading, manipulating, and writing genomic data.",
       "latest_stable": "0.24.1",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -44404,7 +44404,7 @@
       ],
       "summary": "A collection of chemoinformatics and machine-learning software written in C++ and Python.",
       "latest_stable": "2026.9.3",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -46340,7 +46340,7 @@
       ],
       "summary": "Format click help output nicely with rich.",
       "latest_stable": "1.9.9",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -49546,7 +49546,7 @@
       ],
       "summary": "Pure object-oriented language built on message passing to objects, with live image-based environments used for GUIs, simulation, and rapid prototyping.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -49784,7 +49784,7 @@
       ],
       "summary": "Socket CLI is the Socket.dev command-line client for scanning project dependencies for vulnerabilities, malware indicators, and supply-chain risks locally and in CI.",
       "latest_stable": "1.1.146",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -50842,7 +50842,7 @@
       ],
       "summary": "Free visual tool for creating, browsing, and editing SQLite database files, with schema and table editors, query execution, and import/export features.",
       "latest_stable": "3.13.1",
-      "license_spdx": null,
+      "license_spdx": "GPL-3.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -52253,7 +52253,7 @@
       ],
       "summary": "Multi-model database combining documents, graph relations, and real-time queries in one engine queryable with SurrealQL.",
       "latest_stable": "4.0.2",
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -52747,7 +52747,7 @@
       ],
       "summary": "Python wrapper for TA-Lib, the technical analysis library.",
       "latest_stable": "0.8.4",
-      "license_spdx": null,
+      "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -54437,7 +54437,7 @@
       ],
       "summary": "tiktoken is a fast BPE tokeniser for use with OpenAI's models.",
       "latest_stable": "0.14.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -54499,7 +54499,7 @@
       ],
       "summary": "PostgreSQL extension that turns time-series data into hypertables with compression and continuous aggregates while keeping full SQL.",
       "latest_stable": "2.32.3",
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -57363,7 +57363,7 @@
       ],
       "summary": "Fast Verilog and SystemVerilog simulator compiling designs into optimised C++ models for cycle-based hardware verification and software co-simulation.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LGPL-3.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -58447,7 +58447,7 @@
       ],
       "summary": "Filesystem events monitoring.",
       "latest_stable": "7.1.1",
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -59613,10 +59613,10 @@
       ],
       "summary": "Archived Microsoft mobile platform that built native iOS and Android apps from C# and XAML, now discontinued and replaced by .NET MAUI for new development.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-12"
     },
     {
       "id": "tech:xarray",
@@ -59894,7 +59894,7 @@
       ],
       "summary": "Python binding for xxHash.",
       "latest_stable": "4.1.0",
-      "license_spdx": null,
+      "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"

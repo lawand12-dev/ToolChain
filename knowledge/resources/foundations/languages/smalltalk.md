@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "MIT", "status": "verified", "evidence_ids": ["ev-001"]}
 pricing: {"model": "unknown", "summary": "Licensing varies by implementation (Pharo MIT with Apache parts; GNU Smalltalk GPL); no single SPDX covers Smalltalk.", "status": "unknown", "evidence_ids": ["ev-001"]}
 platforms: [linux, macos, windows, cross-platform]
 languages: ["Smalltalk"]
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Pharo Consortium states the licence of Pharo is MIT with some original parts under Apache, showing Smalltalk implementations carry differing licences.", "source_url": "https://consortium.pharo.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Pharo describes itself as a pure object-oriented Smalltalk-inspired language and environment, and its homepage gives a wget installer plus pharo eval example.", "source_url": "https://pharo.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/pharo-project/pharo/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "No single SPDX identifier was recorded: licensing varies between Pharo (MIT/Apache parts) and GNU Smalltalk (GPL)."
   - "The exact latest stable Pharo release was not recorded; check pharo.org before pinning an image."

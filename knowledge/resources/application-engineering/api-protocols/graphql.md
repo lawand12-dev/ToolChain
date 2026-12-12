@@ -16,7 +16,7 @@ links:
   documentation: "https://spec.graphql.org/"
   repository: "https://github.com/graphql/graphql-spec"
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -31,7 +31,7 @@ software_status:
   note: "GraphQL is maintained as an open specification by the GraphQL community/Foundation."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -65,6 +65,12 @@ evidence:
     source_url: "https://spec.graphql.org/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12)."
+    source_url: https://raw.githubusercontent.com/graphql/graphql-spec/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns: ["Exact latest stable version was not verified in this revision; check official releases.", "Exact ratified GraphQL specification edition was not verified in this revision; check spec.graphql.org for the current edition."]
 spec:
   resource_subtype: "open_standard"

@@ -15,7 +15,7 @@ maintainer: {name: "Mapbox", type: "company", url: "https://www.mapbox.com"}
 external_ids: {github_repo: "mapbox/mapbox-gl-js", npm_package: "mapbox-gl", purl: "pkg:npm/mapbox-gl"}
 links: {official_site: "https://www.mapbox.com", documentation: "https://docs.mapbox.com", repository: "https://github.com/mapbox/mapbox-gl-js", changelog: null, pricing: "https://www.mapbox.com/pricing/", security_advisories: null}
 license:
-  spdx: null
+  spdx: "BSD-3-Clause"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -49,6 +49,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Mapbox official documentation covers Maps APIs, GL JS embedded maps, geocoding, directions, and access-token authentication.", source_url: "https://docs.mapbox.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Mapbox official site describes hosted maps, location APIs, navigation, and embedding interactive maps with Mapbox GL JS.", source_url: "https://www.mapbox.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/mapbox/mapbox-gl-js/HEAD/LICENSE.txt", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Per-request pricing, free allowances, and map-load counting rules change; verify on the official pricing page before high-traffic launches."
   - "Mapbox GL JS v3 licence terms for the open-source library versus hosted-tile terms were not pinned in this revision."

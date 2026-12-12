@@ -19,8 +19,8 @@ links:
   documentation: "https://surrealdb.com/docs"
   repository: "https://github.com/surrealdb/surrealdb"
 license:
-  spdx: null
-  status: unknown
+  spdx: "Apache-2.0"
+  status: verified
   evidence_ids: ["ev-001"]
 pricing:
   model: freemium
@@ -66,6 +66,7 @@ evidence:
   - {id: ev-001, claim: "SurrealDB GitHub repository is the primary source for the multi-model database implementation.", source_url: "https://github.com/surrealdb/surrealdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official SurrealDB documentation describes SurrealQL, records, graph relations, and live queries.", source_url: "https://surrealdb.com/docs", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms surrealdb/surrealdb latest stable version 4.0.2 (accessed 2026-12-12).","source_url":"https://github.com/surrealdb/surrealdb/releases/tag/v4.0.2","source_tier":"tier2_registry_advisory","version_scope":"4.0.2","observed_at":"2026-12-12"}
+  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/surrealdb/surrealdb/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact SurrealDB license terms for the version being deployed were not verified in this record."

@@ -18,8 +18,8 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
-  status: unknown
+  spdx: "MIT"
+  status: verified
   evidence_ids: ["ev-001"]
 pricing:
   model: unknown
@@ -48,6 +48,7 @@ security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecar
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists cohere-ai version 8.3.1 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://registry.npmjs.org/cohere-ai", "source_tier": "tier2_registry_advisory", "version_scope": "8.3.1", "observed_at": "2026-12-12"}
   - {"id": "ev-002", "claim": "Demand evidence: 806,105 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cohere-ai", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/cohere-ai/cohere-typescript/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
