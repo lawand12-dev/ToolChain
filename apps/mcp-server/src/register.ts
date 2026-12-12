@@ -1109,6 +1109,19 @@ export function registerTools(
         ecosystem: z
           .enum(["npm", "pypi", "cargo", "golang", "ruby", "maven", "unknown"])
           .optional(),
+        manifests: z
+          .array(
+            z.object({
+              filename: z.string().max(200).optional(),
+              content: z.string().max(1_000_000).optional(),
+              dependencies: z.record(z.string(), z.string()).optional(),
+              ecosystem: z
+                .enum(["npm", "pypi", "cargo", "golang", "ruby", "maven", "unknown"])
+                .optional(),
+            }),
+          )
+          .max(4)
+          .optional(),
         only: z.enum(["all", "problems"]).optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
@@ -1116,18 +1129,22 @@ export function registerTools(
       annotations: READ_ONLY_ANNOTATIONS,
     },
     async (args) => {
-      const out = auditProjectManifestTool(
-        source,
-        [
-          {
-            filename: args.filename,
-            content: args.content,
-            dependencies: args.dependencies,
-            ecosystem: args.ecosystem,
-          },
-        ],
-        { only: args.only },
-      );
+      const inputs = args.manifests?.length
+        ? args.manifests.map((m) => ({
+            filename: m.filename,
+            content: m.content,
+            dependencies: m.dependencies,
+            ecosystem: m.ecosystem,
+          }))
+        : [
+            {
+              filename: args.filename,
+              content: args.content,
+              dependencies: args.dependencies,
+              ecosystem: args.ecosystem,
+            },
+          ];
+      const out = auditProjectManifestTool(source, inputs, { only: args.only });
       return {
         ...finish(out, catalog, args.max_tokens),
       };
