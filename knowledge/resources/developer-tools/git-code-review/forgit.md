@@ -34,11 +34,11 @@ software_status:
   note: "Actively maintained zsh plugin that wraps Git commands with fzf-powered interactive selection."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.11.0"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official wfxr/forgit repository publishes forgit under the MIT licence as an interactive Git zsh plugin.", source_url: "https://github.com/wfxr/forgit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The forgit README documents its interactive commands for log, diff, add, reset, stash, branch, and related Git workflows.", source_url: "https://github.com/wfxr/forgit#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms wfxr/forgit latest stable version 26.11.0 (accessed 2026-12-12).","source_url":"https://github.com/wfxr/forgit/releases/tag/26.11.0","source_tier":"tier2_registry_advisory","version_scope":"26.11.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "forgit requires zsh and fzf; confirm the exact command set and keybindings against your installed version."

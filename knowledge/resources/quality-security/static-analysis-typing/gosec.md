@@ -38,11 +38,11 @@ software_status:
   note: "AST-based checks (G101-G505 and successors) with `-exclude`, `-include`, and SARIF/JSON output for CI."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.30.0"
   lts: null
   tracked_majors: []
 fit:
@@ -96,6 +96,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms securego/gosec latest stable version 2.30.0 (accessed 2026-12-12)."
+    source_url: https://github.com/securego/gosec/releases/tag/v2.30.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.30.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable gosec version was not pinned in this entry; check GitHub releases before pinning."
   - "New Gosec rules between releases can fail existing CI gates; pin versions and review rule additions on upgrade."

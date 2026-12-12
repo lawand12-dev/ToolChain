@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/arcprize/ARC-AGI"
   changelog: null
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -34,7 +34,7 @@ software_status:
   note: "Grid ARC tasks used by the ARC Prize to measure generalization beyond memorised task patterns."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official arcprize/ARC-AGI repository publishes ARC-AGI grid task data for evaluation.", source_url: "https://github.com/arcprize/ARC-AGI", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The ARC Prize website presents ARC-AGI as the benchmark/prize for measuring generalisation on ARC tasks.", source_url: "https://arcprize.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms arcprize/ARC-AGI license MIT (accessed 2026-12-12).","source_url":"https://github.com/arcprize/ARC-AGI/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact licence/access terms and current ARC-AGI version naming were not pinned for this record on 2026-12-11; confirm in the repository before redistributing tasks."
   - "Latest stable dataset revision was not pinned for this record; cite the ARC-AGI version, split, and attempt budget you scored."

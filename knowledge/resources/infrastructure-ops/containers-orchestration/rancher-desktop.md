@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream from Rancher/SUSE sandbox; bundled Kubernetes/containerd versions release with the app and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.25.0"
   lts: null
   tracked_majors: []
 fit:
@@ -97,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms rancher-sandbox/rancher-desktop latest stable version 1.25.0 (accessed 2026-12-12)."
+    source_url: https://github.com/rancher-sandbox/rancher-desktop/releases/tag/v1.25.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.25.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Rancher Desktop release and its bundled Kubernetes/containerd versions are not pinned here; check rancher-sandbox/rancher-desktop releases and docs before pinning team setups."
 spec:

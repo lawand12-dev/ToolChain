@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream under Kubernetes SIGs; Headlamp releases track Kubernetes client support independently of cluster versions."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.46.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms kubernetes-sigs/headlamp latest stable version 0.46.0 (accessed 2026-12-12)."
+    source_url: https://github.com/kubernetes-sigs/headlamp/releases/tag/v0.46.0
+    source_tier: tier2_registry_advisory
+    version_scope: "0.46.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Headlamp release, supported Kubernetes versions, and in-cluster auth/OIDC setup details are not pinned here; check kubernetes-sigs/headlamp releases/docs for your cluster."
 spec:

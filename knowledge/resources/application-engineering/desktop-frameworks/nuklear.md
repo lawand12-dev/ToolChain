@@ -29,11 +29,11 @@ software_status:
   note: "Nuklear is a vendored single-header library; pin the header version in your repository."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.13.4"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The Immediate-Mode-UI/Nuklear repository distributes Nuklear under MIT terms as a single-header library.", source_url: "https://github.com/Immediate-Mode-UI/Nuklear", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Nuklear repository describes Nuklear as a single-header ANSI C immediate-mode GUI library.", source_url: "https://github.com/Immediate-Mode-UI/Nuklear", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms Immediate-Mode-UI/Nuklear latest stable version 4.13.4 (accessed 2026-12-12).","source_url":"https://github.com/Immediate-Mode-UI/Nuklear/releases/tag/v4.13.4","source_tier":"tier2_registry_advisory","version_scope":"4.13.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest Nuklear release was not pinned in this revision; check the official repository."
   - "Exact backend example paired with your renderer was not pinned in this revision."

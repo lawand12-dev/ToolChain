@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Gulp 5 line; still widely used in legacy asset pipelines while newer projects favour bundlers and npm scripts."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "5.0.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You automate asset copying, transpilation, or multi-step file pipelines in Node.js with streaming transforms."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The gulpjs/gulp repository LICENSE states Gulp is distributed under the MIT License.", "source_url": "https://github.com/gulpjs/gulp", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Gulp homepage and getting-started docs describe Gulp as a toolkit to automate tedious workflows based on streams, run from a gulpfile.", "source_url": "https://gulpjs.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms gulpjs/gulp latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://github.com/gulpjs/gulp/releases/tag/v5.0.1","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable Gulp minor was not recorded; check gulpjs.com docs before pinning plugins."
   - "Compatibility of older gulp plugins with current Node.js LTS was not recorded."

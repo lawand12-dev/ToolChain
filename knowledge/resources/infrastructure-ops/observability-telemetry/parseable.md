@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "AGPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "Self-hosted upstream rolls independently of collectors; exact licence terms and latest release are not pinned here — check official Parseable docs/repo before redistribution."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.2.9"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms parseablehq/parseable latest stable version 3.2.9 and license AGPL-3.0 (accessed 2026-12-12)."
+    source_url: https://github.com/parseablehq/parseable/releases/tag/v3.2.9
+    source_tier: tier2_registry_advisory
+    version_scope: "3.2.9"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact SPDX licence expression, latest stable Parseable release, and HA/scaling limits are not pinned here; check official Parseable docs/repository licence before redistribution or large deployments."
 spec:

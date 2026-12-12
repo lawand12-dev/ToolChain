@@ -35,11 +35,11 @@ software_status:
   note: "Long-running single-file wiki/notebook, usable offline in a browser or as a Node.js server edition."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.4.1"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official TiddlyWiki5 repository publishes TiddlyWiki as open-source software under a permissive BSD 3-Clause License.", source_url: "https://github.com/TiddlyWiki/TiddlyWiki5", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official TiddlyWiki license page states TiddlyWiki is published under a permissive BSD 3-Clause License.", source_url: "https://tiddlywiki.com/static/License.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms TiddlyWiki/TiddlyWiki5 latest stable version 5.4.1 (accessed 2026-12-12).","source_url":"https://github.com/TiddlyWiki/TiddlyWiki5/releases/tag/v5.4.1","source_tier":"tier2_registry_advisory","version_scope":"5.4.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check tiddlywiki.com before citing one."

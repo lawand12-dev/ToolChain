@@ -39,11 +39,11 @@ software_status:
   note: "The default shell image tool (magick/convert/identify/montage); version 7 renamed convert to magick."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "7.1.2-37"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "ImageMagick is published under the ImageMagick License on Apache-2.0 terms, per the official licence page and repository.", source_url: "https://imagemagick.org/license/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ImageMagick command-line tool documentation covers magick/convert/identify/montage operations and formats.", source_url: "https://imagemagick.org/script/command-line-tools.php", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms ImageMagick/ImageMagick latest stable version 7.1.2-37 (accessed 2026-12-12).","source_url":"https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-37","source_tier":"tier2_registry_advisory","version_scope":"7.1.2-37","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable ImageMagick release was not pinned for this record on 2026-12-11; check imagemagick.org downloads before citing one."
   - "Delegate availability (Ghostscript, heic, webp, avif) varies by build; verify with magick -list format on the target host."

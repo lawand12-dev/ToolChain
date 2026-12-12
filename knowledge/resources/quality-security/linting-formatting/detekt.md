@@ -39,11 +39,11 @@ software_status:
   note: "Gradle plugin io.github.detekt; YAML config + baseline file suppress existing debt during adoption."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.23.8"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms detekt/detekt latest stable version 1.23.8 (accessed 2026-12-12)."
+    source_url: https://github.com/detekt/detekt/releases/tag/v1.23.8
+    source_tier: tier2_registry_advisory
+    version_scope: "1.23.8"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable detekt version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "GroupId/plugin coordinates changed across detekt majors; verify for your Gradle version."

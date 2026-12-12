@@ -39,11 +39,11 @@ software_status:
   note: "Some scans require a Socket API key/network service; command surface varies by CLI major."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.1.146"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms SocketDev/socket-cli latest stable version 1.1.146 (accessed 2026-12-12)."
+    source_url: https://github.com/SocketDev/socket-cli/releases/tag/v1.1.146
+    source_tier: tier2_registry_advisory
+    version_scope: "1.1.146"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Socket CLI version was not pinned in this entry; check the repository/releases before pinning."
   - "Exact licence terms for the CLI were not pinned here; confirm them in the repository if that matters for redistribution."

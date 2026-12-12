@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.20.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bevy is distributed under dual MIT or Apache-2.0 licences in the bevyengine/bevy repository on GitHub.", source_url: "https://github.com/bevyengine/bevy/blob/HEAD/LICENSE-MIT", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Bevy documentation on docs.rs describes the App, plugins, ECS schedules, systems, and rendering crates of the Bevy engine.", source_url: "https://docs.rs/bevy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms bevyengine/bevy latest stable version 0.20.1 (accessed 2026-12-12).","source_url":"https://github.com/bevyengine/bevy/releases/tag/v0.20.1","source_tier":"tier2_registry_advisory","version_scope":"0.20.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Bevy releases."
   - "Editor/tooling maturity per release was not pinned in this revision."

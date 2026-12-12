@@ -20,7 +20,7 @@ links:
   documentation: "https://docs.influxdata.com/"
   repository: "https://github.com/influxdata/influxdb"
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.12.3"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "InfluxDB GitHub repository is the primary source for the InfluxData time-series database implementation.", source_url: "https://github.com/influxdata/influxdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official InfluxData documentation covers writing time-series data, buckets, tasks, and querying.", source_url: "https://docs.influxdata.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms influxdata/influxdb latest stable version 3.12.3 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/influxdata/influxdb/releases/tag/v3.12.3","source_tier":"tier2_registry_advisory","version_scope":"3.12.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact licensing for the edition and version being deployed was not verified in this record."

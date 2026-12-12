@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.8.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Doctrine ORM GitHub repository publishes Doctrine under the MIT License.", source_url: "https://github.com/doctrine/orm", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Doctrine ORM documentation covers entity mapping, the UnitOfWork, DQL, and events.", source_url: "https://www.doctrine-project.org/projects/orm.html", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms doctrine/orm latest stable version 3.8.0 (accessed 2026-12-12).","source_url":"https://github.com/doctrine/orm/releases/tag/3.8.0","source_tier":"tier2_registry_advisory","version_scope":"3.8.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Doctrine ORM release support windows per PHP version were not verified in this record."

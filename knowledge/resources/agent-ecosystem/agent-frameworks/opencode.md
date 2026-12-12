@@ -50,11 +50,11 @@ software_status:
   note: Open-source coding agent (formerly sst/opencode, now anomalyco/opencode); v1/v2 packaging changed across releases.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.5.1"
   lts: null
   tracked_majors: []
 fit:
@@ -112,6 +112,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "GitHub latest release confirms anomalyco/opencode latest stable version 2.5.1 (accessed 2026-12-12)."
+  source_url: https://github.com/anomalyco/opencode/releases/tag/v2.5.1
+  source_tier: tier2_registry_advisory
+  version_scope: "2.5.1"
+  observed_at: '2026-12-12'
 unknowns:
 - Exact latest stable OpenCode version was not pinned during this verification; v1 to v2 packaging/install paths changed between releases, so pin deliberately.
 - Which exact npm/brew package is current for a given release line should be re-checked at install time.

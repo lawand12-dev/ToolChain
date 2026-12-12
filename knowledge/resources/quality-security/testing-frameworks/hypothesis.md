@@ -39,11 +39,11 @@ software_status:
   note: "Strategies generate and shrink examples; failing cases reproduce from the on-disk example database."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.173.2"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms HypothesisWorks/hypothesis latest stable version 6.173.2 (accessed 2026-12-12)."
+    source_url: https://github.com/HypothesisWorks/hypothesis/releases/tag/v6.173.2
+    source_tier: tier2_registry_advisory
+    version_scope: "6.173.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Hypothesis version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Example-database and derandomize settings affect reproducibility in CI and need per-project conventions."

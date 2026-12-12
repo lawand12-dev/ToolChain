@@ -39,11 +39,11 @@ software_status:
   note: "Open-source upstream releasing 5.x/6.x trains; exact license variant (only/or-later) is not pinned here — check official source headers before redistributing."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms strongswan/strongswan latest stable version 6.2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/strongswan/strongswan/releases/tag/6.2.0
+    source_tier: tier2_registry_advisory
+    version_scope: "6.2.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact SPDX license expression and latest strongSwan release are not pinned here; check official source/licence files and release notes before redistribution or upgrades."
 spec:

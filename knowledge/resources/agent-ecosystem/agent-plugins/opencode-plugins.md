@@ -30,7 +30,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "MIT"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -50,7 +50,7 @@ software_status:
   note: Plugin format for OpenCode (host_product_id tech:opencode); individual plugins carry their own licenses/versions.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: unversioned
@@ -91,6 +91,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "GitHub latest release confirms anomalyco/opencode license MIT (accessed 2026-12-12)."
+  source_url: https://github.com/anomalyco/opencode/releases/latest
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-12'
 unknowns:
 - Individual plugin packages/licenses vary; this record covers the OpenCode plugin format/host integration, not any single plugin.
 - Exact latest stable OpenCode plugin API version was not pinned here; check anomalyco/opencode releases/docs at install time.

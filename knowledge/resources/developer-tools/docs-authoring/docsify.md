@@ -34,11 +34,11 @@ software_status:
   note: "Runtime-rendered docs: Markdown files are served as-is and converted in the browser; no build step."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.1.0"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official docsifyjs/docsify repository publishes Docsify under the MIT licence terms.", source_url: "https://github.com/docsifyjs/docsify", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Docsify documentation covers quick start, configuration, plugins, theming, and deployment of Markdown docs.", source_url: "https://docsify.js.org/#/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms docsifyjs/docsify latest stable version 5.1.0 (accessed 2026-12-12).","source_url":"https://github.com/docsifyjs/docsify/releases/tag/v5.1.0","source_tier":"tier2_registry_advisory","version_scope":"5.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Plugin maintenance varies across the ecosystem; vet any plugin you enable for internal docs."

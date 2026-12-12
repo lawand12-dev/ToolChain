@@ -29,11 +29,11 @@ software_status:
   note: "Zero-config by design: no .eslintrc, no rule options, no plugins; the style is the product, enforced by the standard CLI and --fix."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "17.1.2"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "standard is released on GitHub under the MIT license.", "source_url": "https://github.com/standard/standard", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official standard (StandardJS) site describes the zero-configuration style, CLI usage, and editor integration.", "source_url": "https://standardjs.com", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms standard/standard latest stable version 17.1.2 (accessed 2026-12-12).","source_url":"https://github.com/standard/standard/releases/tag/v17.1.2","source_tier":"tier2_registry_advisory","version_scope":"17.1.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable standard version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "TypeScript support relies on optional parsers/settings in the pinned version; verify coverage for your TS files."

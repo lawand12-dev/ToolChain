@@ -34,11 +34,11 @@ software_status:
   note: "Long-running community GUI for SQLite files (formerly SQLite Database Browser), actively released on GitHub."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.13.1"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official sqlitebrowser/sqlitebrowser repository publishes DB Browser for SQLite as a free visual tool for SQLite database files.", source_url: "https://github.com/sqlitebrowser/sqlitebrowser", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The DB Browser wiki documents creating and browsing databases, editing tables and schema, executing SQL, and import/export.", source_url: "https://github.com/sqlitebrowser/sqlitebrowser/wiki", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms sqlitebrowser/sqlitebrowser latest stable version 3.13.1 (accessed 2026-12-12).","source_url":"https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.13.1","source_tier":"tier2_registry_advisory","version_scope":"3.13.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check sqlitebrowser.org before citing one."
   - "Licence terms are dual MPL/GPL family for this project; no single SPDX identifier is recorded here."

@@ -35,11 +35,11 @@ software_status:
   note: "Cross-shell prompt renderer driven by JSON themes; segments query Git and runtimes on every prompt draw."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "33.4.2"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official JanDeDobbeleer/oh-my-posh repository publishes Oh My Posh under the MIT licence.", source_url: "https://github.com/JanDeDobbeleer/oh-my-posh", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Oh My Posh documentation covers installation, themes, segments, and shell integration for supported shells.", source_url: "https://ohmyposh.dev/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms JanDeDobbeleer/oh-my-posh latest stable version 33.4.2 (accessed 2026-12-12).","source_url":"https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v33.4.2","source_tier":"tier2_registry_advisory","version_scope":"33.4.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

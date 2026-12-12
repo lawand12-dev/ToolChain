@@ -39,11 +39,11 @@ software_status:
   note: "Kamal 2 is the current major line; Kamal 1 configuration differs, so pin the major version when adopting."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.12.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms basecamp/kamal latest stable version 2.12.0 (accessed 2026-12-12)."
+    source_url: https://github.com/basecamp/kamal/releases/tag/v2.12.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.12.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Kamal release number is not pinned in this entry; check basecamp/kamal releases before pinning a version."
 spec:

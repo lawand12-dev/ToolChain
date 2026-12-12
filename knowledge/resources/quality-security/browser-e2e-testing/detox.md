@@ -39,11 +39,11 @@ software_status:
   note: "Grey-box synchronisation waits for app idle/network before asserting; iOS simulator tests need macOS."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "20.51.3"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms wix/Detox latest stable version 20.51.3 (accessed 2026-12-12)."
+    source_url: https://github.com/wix/Detox/releases/tag/20.51.3
+    source_tier: tier2_registry_advisory
+    version_scope: "20.51.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Detox version was not pinned in this entry; check GitHub releases before pinning."
   - "React Native, Xcode, and Android SDK versions constrain which Detox releases you can run; verify per project."

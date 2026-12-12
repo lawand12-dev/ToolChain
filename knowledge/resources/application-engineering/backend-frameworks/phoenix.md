@@ -33,11 +33,11 @@ software_status:
   note: "Phoenix 1.8 documentation was current in official HexDocs at verification time; exact patch not recorded here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.8.18"
 fit:
   use_when:
     - {statement: "You are building Elixir web applications that need concurrent connections, PubSub, Channels, or LiveView interactivity on the BEAM.", evidence_ids: ["ev-002"]}
@@ -67,7 +67,13 @@ evidence:
     source_url: "https://phoenix.hexdocs.pm/installation.html"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest Phoenix patch version was not verified in this revision; check HexDocs for the current release."]
+  - id: ev-003
+    claim: "GitHub latest release confirms phoenixframework/phoenix latest stable version 1.8.18 (accessed 2026-12-12)."
+    source_url: https://github.com/phoenixframework/phoenix/releases/tag/v1.8.18
+    source_tier: tier2_registry_advisory
+    version_scope: "1.8.18"
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   domain: "http_web_backend"
   primary_languages: ["Elixir"]

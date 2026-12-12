@@ -34,11 +34,11 @@ software_status:
   note: "Google production tracing stack used across Android and Chrome, with SDK instrumentation, traced daemon, and trace analysis tools."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "59.1"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official google/perfetto repository publishes Perfetto under the Apache License 2.0 as a production-grade tracing and profiling stack.", source_url: "https://github.com/google/perfetto", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Perfetto documentation documents recording traces, the Perfetto SDK, trace_processor, and the web-based trace viewer.", source_url: "https://perfetto.dev/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms google/perfetto latest stable version 59.1 (accessed 2026-12-12).","source_url":"https://github.com/google/perfetto/releases/tag/v59.1","source_tier":"tier2_registry_advisory","version_scope":"59.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check perfetto.dev before citing one."
   - "Trace categories and SQL tables differ by platform and build; confirm available data sources for your target operating system."

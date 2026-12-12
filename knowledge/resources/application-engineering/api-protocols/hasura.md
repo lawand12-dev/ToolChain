@@ -28,11 +28,11 @@ software_status:
   note: "Hasura V2 engine is the open-source line; V3/DDN is the successor data-delivery stack in the same repository."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.51.9"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Hasura GraphQL Engine repository (hasura/graphql-engine) contains the open-source engine, with V2 as the stable line and V3/DDN in the v3 folder.", source_url: "https://github.com/hasura/graphql-engine", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Hasura documentation covers connecting data sources, tracked tables, permissions, actions, remote schemas, and deployment.", source_url: "https://hasura.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms hasura/graphql-engine latest stable version 2.51.9 (accessed 2026-12-12).","source_url":"https://github.com/hasura/graphql-engine/releases/tag/v2.51.9","source_tier":"tier2_registry_advisory","version_scope":"2.51.9","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable V2 patch was not verified in this revision; check official Hasura releases."
   - "Current Hasura Cloud/DDN pricing, limits, and V2-versus-DDN licensing for new deployments were not verified here."

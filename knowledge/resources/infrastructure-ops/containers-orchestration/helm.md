@@ -39,11 +39,11 @@ software_status:
   note: "Helm is a client-side package manager for Kubernetes (Helm 3); there is no server-side Tiller component."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.3.3"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms helm/helm latest stable version 4.3.3 (accessed 2026-12-12)."
+    source_url: https://github.com/helm/helm/releases/tag/v4.3.3
+    source_tier: tier2_registry_advisory
+    version_scope: "4.3.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Helm release number is not pinned in this entry; check helm/helm releases before pinning a version."
 spec:

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Vendor SDK for ESP32/ESP32-S3/C3-class chips; built on FreeRTOS with CMake/Ninja.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "6.1.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You develop firmware for ESP32-family chips and want Espressif's drivers, Wi-Fi/BLE stacks, and idf.py workflow.
@@ -44,6 +44,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: 'The espressif/esp-idf repository LICENSE states ESP-IDF is predominantly distributed under the Apache License 2.0, with some components under other licences.', source_url: 'https://github.com/espressif/esp-idf/blob/master/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Espressif''s ESP-IDF documentation describes the official development framework for ESP32, ESP32-S2/S3, and ESP32-C3 with build/flash/monitor tooling.', source_url: 'https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id":"ev-003","claim":"GitHub latest release confirms espressif/esp-idf latest stable version 6.1.1 (accessed 2026-12-12).","source_url":"https://github.com/espressif/esp-idf/releases/tag/v6.1.1","source_tier":"tier2_registry_advisory","version_scope":"6.1.1","observed_at":"2026-12-12"}
 unknowns:
   - Component-level licence variations inside ESP-IDF were not fully enumerated; check per-component LICENSE/COPYING files.
   - The exact latest stable ESP-IDF minor was not recorded; check Espressif releases before pinning.

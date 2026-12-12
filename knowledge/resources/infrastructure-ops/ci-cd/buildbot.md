@@ -39,11 +39,11 @@ software_status:
   note: "GPL-2.0 upstream; master and worker components are pip-installed and should be version-pinned together."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms buildbot/buildbot latest stable version 4.3.0 (accessed 2026-12-12)."
+    source_url: https://github.com/buildbot/buildbot/releases/tag/v4.3.0
+    source_tier: tier2_registry_advisory
+    version_scope: "4.3.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Buildbot release numbers are not pinned here; check buildbot/buildbot releases and pin master/worker versions together."
 spec:

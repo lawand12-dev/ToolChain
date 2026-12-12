@@ -40,11 +40,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.9.1"
   lts: null
   tracked_majors: []
 fit:
@@ -71,6 +71,7 @@ lock_in:
 evidence:
   - {id: "ev-001", claim: "The App-vNext/Polly repository LICENSE file publishes Polly under the BSD 3-Clause License.", source_url: "https://github.com/App-vNext/Polly", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Polly documentation describes the .NET resilience library and policies such as retry, circuit breaker, timeout, bulkhead, and fallback.", source_url: "https://www.pollydocs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms App-vNext/Polly latest stable version 8.9.1 (accessed 2026-12-12).","source_url":"https://github.com/App-vNext/Polly/releases/tag/8.9.1","source_tier":"tier2_registry_advisory","version_scope":"8.9.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Polly version was not verified in this revision; versions.latest_stable is intentionally null."
   - "Migration differences between Polly major versions and Microsoft.Extensions.Http.Resilience integration guidance were not verified in this record."

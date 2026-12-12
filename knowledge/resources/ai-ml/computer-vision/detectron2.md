@@ -41,11 +41,11 @@ software_status:
   note: "Maintenance-oriented maturity: upstream is stable rather than fast-moving; new projects often choose newer stacks. Pin carefully."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.6"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The facebookresearch/detectron2 repository is Apache-2.0 licensed and presents Detectron2 for detection/segmentation.", "source_url": "https://github.com/facebookresearch/detectron2", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Detectron2 documentation covers its model zoo, configs, and DefaultPredictor inference API.", "source_url": "https://detectron2.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms facebookresearch/detectron2 latest stable version 0.6 (accessed 2026-12-12).","source_url":"https://github.com/facebookresearch/detectron2/releases/tag/v0.6","source_tier":"tier2_registry_advisory","version_scope":"0.6","observed_at":"2026-12-12"}
 unknowns:
   - "Maintenance honesty: upstream Detectron2 is in maintenance-oriented maturity (stable, not fast-moving); verify torch/CUDA compatibility per pinned version before adopting for new work."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

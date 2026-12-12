@@ -39,11 +39,11 @@ software_status:
   note: "Distinct from Argo CD (GitOps delivery) and Argo Rollouts; Argo Workflows executes arbitrary multi-step jobs on Kubernetes."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.1.7"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms argoproj/argo-workflows latest stable version 4.1.7 (accessed 2026-12-12)."
+    source_url: https://github.com/argoproj/argo-workflows/releases/tag/v4.1.7
+    source_tier: tier2_registry_advisory
+    version_scope: "4.1.7"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Argo Workflows release number is not pinned in this entry; check argoproj/argo-workflows releases before pinning."
 spec:

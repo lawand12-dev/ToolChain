@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Agda programs are constructive proofs: the type checker verifies both programs and their stated properties before execution."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.9.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You specify and prove programs mathematically, prototype dependent-type constructions, or teach type theory with a checked proof language."
@@ -45,6 +45,7 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "The agda/agda repository LICENSE states Agda is distributed under the BSD 3-Clause license.", source_url: "https://github.com/agda/agda/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Agda documentation describes Agda as an interactive proof assistant and dependently typed programming language based on Martin-Löf type theory.", source_url: "https://agda.readthedocs.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms agda/agda latest stable version 2.9.0 (accessed 2026-12-12).","source_url":"https://github.com/agda/agda/releases/tag/v2.9.0","source_tier":"tier2_registry_advisory","version_scope":"2.9.0","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable Agda minor was not recorded; check the Agda wiki before pinning a release."
 spec:

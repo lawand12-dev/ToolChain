@@ -34,11 +34,11 @@ software_status:
   note: "Actively developed cross-platform notes application (Electron desktop, mobile, CLI) with local-first Markdown storage and sync options."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.7.24"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official laurent22/joplin repository states code is licensed under AGPL-3.0-or-later unless a directory contains its own LICENSE file.", source_url: "https://github.com/laurent22/joplin", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Joplin site documents its cross-platform Markdown notes apps, local storage, synchronisation, and end-to-end encryption options.", source_url: "https://joplinapp.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms laurent22/joplin latest stable version 3.7.24 (accessed 2026-12-12).","source_url":"https://github.com/laurent22/joplin/releases/tag/v3.7.24","source_tier":"tier2_registry_advisory","version_scope":"3.7.24","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check joplinapp.org before citing one."
   - "Some sub-directories carry their own licence files instead of the AGPL default; check component licences before redistributing builds."

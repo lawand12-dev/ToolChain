@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.6.1"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Soketi is distributed under the MIT License in the soketi/soketi repository on GitHub.", source_url: "https://github.com/soketi/soketi", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Soketi documentation covers installing the server, app configuration, Pusher-protocol clients, channels, presence, and scaling.", source_url: "https://docs.soketi.app", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms soketi/soketi latest stable version 1.6.1 (accessed 2026-12-12).","source_url":"https://github.com/soketi/soketi/releases/tag/1.6.1","source_tier":"tier2_registry_advisory","version_scope":"1.6.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Soketi version was not verified in this revision; check the official Soketi releases."
   - "Managed hosting options and pricing for Soketi were not verified in this revision."

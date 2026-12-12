@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.16.1"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Slim is distributed under the MIT License in the slimphp/Slim repository on GitHub.", source_url: "https://github.com/slimphp/Slim", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Slim documentation covers installation, routing, middleware, PSR-7 request/response handling, and the Slim 4 application skeleton.", source_url: "https://www.slimframework.com/docs/v4/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms slimphp/Slim latest stable version 4.16.1 (accessed 2026-12-12).","source_url":"https://github.com/slimphp/Slim/releases/tag/4.16.1","source_tier":"tier2_registry_advisory","version_scope":"4.16.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Slim patch version was not verified in this revision; check the official Slim releases."
   - "Slim 4 support horizon and any future major roadmap details were not pinned in this revision."

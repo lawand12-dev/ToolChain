@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: "https://github.com/pa11y/pa11y/security/advisories"
 license:
-  spdx: null
+  spdx: "LGPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "CLI runs headless Chrome via puppeteer; pa11y-ci runs URL lists, config via .pa11yci JSON."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "10.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms pa11y/pa11y latest stable version 10.0.0 and license LGPL-3.0 (accessed 2026-12-12)."
+    source_url: https://github.com/pa11y/pa11y/releases/tag/10.0.0
+    source_tier: tier2_registry_advisory
+    version_scope: "10.0.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Pa11y version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Exact licence terms were not pinned here; confirm in the repository if redistribution matters."

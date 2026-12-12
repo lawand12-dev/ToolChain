@@ -20,7 +20,7 @@ links:
   documentation: "https://www.vim.org/docs.php"
   repository: "https://github.com/vim/vim"
 license:
-  spdx: null
+  spdx: "Vim"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -34,7 +34,7 @@ software_status:
   note: "Decades-old modal editor still widely shipped; Vim 9 line is the maintained branch, with Neovim as a separate fork."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official vim/vim repository publishes Vim under the Vim licence terms, a GPL-compatible licence specific to the project.", source_url: "https://github.com/vim/vim", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Vim site documents downloads, documentation, and the current Vim 9 development line for all major platforms.", source_url: "https://www.vim.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms vim/vim license Vim (accessed 2026-12-12).","source_url":"https://github.com/vim/vim/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check vim.org before citing one."
   - "No single SPDX identifier is recorded here for the Vim licence; check vim.org licence terms before redistributing modified Vim."

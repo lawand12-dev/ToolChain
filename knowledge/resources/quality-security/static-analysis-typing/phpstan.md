@@ -29,11 +29,11 @@ software_status:
   note: "Level-based static analysis (0-9+) over PHP code with phpstan.neon configuration, baseline files for legacy errors, and Composer-distributed extensions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.4.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "PHPStan is released on GitHub under the MIT license.", source_url: "https://github.com/phpstan/phpstan", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PHPStan site/documentation describes levels of analysis, configuration, and error baselines.", source_url: "https://phpstan.org", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms phpstan/phpstan latest stable version 2.4.0 (accessed 2026-12-12).","source_url":"https://github.com/phpstan/phpstan/releases/tag/2.4.0","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable PHPStan version was not pinned in this entry; check Packagist/GitHub releases before pinning."
   - "Rule/level behaviour and extension APIs change between majors; verify config keys for the pinned version."

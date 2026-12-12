@@ -39,11 +39,11 @@ software_status:
   note: "nerdctl tracks containerd feature development ahead of Docker; pin nerdctl and containerd versions together in automation."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.4.3"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms containerd/nerdctl latest stable version 2.4.3 (accessed 2026-12-12)."
+    source_url: https://github.com/containerd/nerdctl/releases/tag/v2.4.3
+    source_tier: tier2_registry_advisory
+    version_scope: "2.4.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable nerdctl and compatible containerd release numbers are not pinned here; check containerd/nerdctl releases before pinning."
 spec:

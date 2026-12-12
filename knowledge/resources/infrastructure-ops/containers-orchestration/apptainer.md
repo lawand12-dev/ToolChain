@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream (successor to Singularity); Linux-only by design for HPC/shared-filesystem environments."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.6.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms apptainer/apptainer latest stable version 1.6.0 (accessed 2026-12-12)."
+    source_url: https://github.com/apptainer/apptainer/releases/tag/v1.6.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.6.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Apptainer release number is not pinned here; check apptainer/apptainer releases before pinning on clusters."
 spec:

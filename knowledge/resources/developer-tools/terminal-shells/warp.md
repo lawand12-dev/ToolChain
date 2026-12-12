@@ -20,7 +20,7 @@ links:
   documentation: "https://docs.warp.dev/"
   repository: "https://github.com/warpdotdev/warp"
 license:
-  spdx: null
+  spdx: "AGPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -34,11 +34,11 @@ software_status:
   note: "Commercial terminal product from Warp; the client codebase is published publicly under mixed licences alongside paid service plans."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.2026.06.03.09.49.stable_00"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Warp's official site presents Warp Terminal as an agent-ready terminal with block-based output; the public client repository carries mixed licence terms.", source_url: "https://www.warp.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Warp documentation documents Warp Terminal's official product/documentation surface.", source_url: "https://docs.warp.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms warpdotdev/warp latest stable version 0.2026.06.03.09.49.stable_00 and license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/warpdotdev/warp/releases/tag/v0.2026.06.03.09.49.stable_00","source_tier":"tier2_registry_advisory","version_scope":"0.2026.06.03.09.49.stable_00","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check warp.dev before citing one."
   - "Licence is mixed (public client code under multiple terms plus commercial service terms); no single SPDX identifier is pinned here."

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "ReScript compiles to readable JavaScript and is used mainly for web frontends."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "12.3.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build JavaScript web applications and want ML-style static typing with readable compiled output."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The rescript-lang/rescript repository LICENSE states ReScript is distributed under the MIT license.", "source_url": "https://github.com/rescript-lang/rescript/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ReScript documentation describes ReScript as a statically typed language compiling to readable JavaScript.", "source_url": "https://rescript-lang.org/docs/manual/latest/introduction", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms rescript-lang/rescript latest stable version 12.3.1 (accessed 2026-12-12).","source_url":"https://github.com/rescript-lang/rescript/releases/tag/v12.3.1","source_tier":"tier2_registry_advisory","version_scope":"12.3.1","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable ReScript minor was not recorded; check rescript-lang.org before pinning a compiler."
   - "Which ReScript-to-JavaScript interop bindings your project needs was not recorded."

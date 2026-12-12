@@ -39,11 +39,11 @@ software_status:
   note: "MPL-2.0 upstream from the Vector project (Datadog); Vector releases track source/sink support independently of destination stores."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.63.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms vectordotdev/vector latest stable version 0.63.0 (accessed 2026-12-12)."
+    source_url: https://github.com/vectordotdev/vector/releases/tag/v0.63.0
+    source_tier: tier2_registry_advisory
+    version_scope: "0.63.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Vector release and per-source/sink support status are not pinned here; check vectordotdev/vector releases/docs and pin Vector versions per fleet."
 spec:

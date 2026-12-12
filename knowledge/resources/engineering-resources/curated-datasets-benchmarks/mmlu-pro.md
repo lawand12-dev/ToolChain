@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/TIGER-AI-Lab/MMLU-Pro"
   changelog: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -35,7 +35,7 @@ software_status:
   note: "NeurIPS 2024 enhanced MMLU benchmark; designed to remain discriminative as MMLU scores plateau."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official TIGER-AI-Lab/MMLU-Pro repository publishes the code and data for the MMLU-Pro NeurIPS 2024 benchmark.", source_url: "https://github.com/TIGER-AI-Lab/MMLU-Pro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The MMLU-Pro paper expands options from four to ten, adds reasoning-focused questions, removes trivial/noisy MMLU items, and reports greater prompt stability.", source_url: "https://arxiv.org/abs/2406.01574", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms TIGER-AI-Lab/MMLU-Pro license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/TIGER-AI-Lab/MMLU-Pro/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact dataset access terms and licence expression for data and code were not pinned for this record on 2026-12-11; confirm in the repository before redistributing items."
   - "Latest stable dataset revision and exact prompt/split configuration were not pinned for this record; cite the configuration you scored."

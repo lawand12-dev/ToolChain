@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.0.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Kirby's LICENSE.md states Kirby is not free and requires a purchased license for production, so no SPDX identifier is claimed.", source_url: "https://github.com/getkirby/kirby/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kirby documentation covers installation, the Panel, blueprints, templates, and content structure for the file-based CMS.", source_url: "https://getkirby.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms getkirby/kirby latest stable version 6.0.2 (accessed 2026-12-12).","source_url":"https://github.com/getkirby/kirby/releases/tag/6.0.2","source_tier":"tier2_registry_advisory","version_scope":"6.0.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Kirby releases."
   - "Current Kirby license pricing and terms were not verified beyond the LICENSE.md requirement to purchase one."

@@ -39,11 +39,11 @@ software_status:
   note: "ESLint plugin (not a standalone checker): rules run through ESLint/editor integrations on JSX files, complementing runtime axe-core checks."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.10.2"
   lts: null
   tracked_majors: []
 fit:
@@ -97,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms jsx-eslint/eslint-plugin-jsx-a11y latest stable version 6.10.2 (accessed 2026-12-12)."
+    source_url: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/releases/tag/v6.10.2
+    source_tier: tier2_registry_advisory
+    version_scope: "6.10.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable eslint-plugin-jsx-a11y version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Rule coverage versus full WCAG conformance is partial by design; manual/screen-reader testing still required."

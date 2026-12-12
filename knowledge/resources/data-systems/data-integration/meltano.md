@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "4.4.1"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Meltano GitHub repository publishes Meltano under the MIT License.", source_url: "https://github.com/meltano/meltano", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Meltano documentation describes declarative ELT pipelines built on Singer extractors and loaders.", source_url: "https://docs.meltano.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms meltano/meltano latest stable version 4.4.1 (accessed 2026-12-12).","source_url":"https://github.com/meltano/meltano/releases/tag/v4.4.1","source_tier":"tier2_registry_advisory","version_scope":"4.4.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Hosted Meltano offerings and pricing were not verified in this record."

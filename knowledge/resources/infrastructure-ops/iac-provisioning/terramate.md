@@ -39,11 +39,11 @@ software_status:
   note: "MPL-2.0 upstream; Terramate versions independently of the Terraform/OpenTofu and provider versions it orchestrates."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.17.4"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms terramate-io/terramate latest stable version 0.17.4 (accessed 2026-12-12)."
+    source_url: https://github.com/terramate-io/terramate/releases/tag/v0.17.4
+    source_tier: tier2_registry_advisory
+    version_scope: "0.17.4"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Terramate release, supported Terraform/OpenTofu versions, and current commercial/cloud feature split are not pinned here; check official docs/releases."
 spec:

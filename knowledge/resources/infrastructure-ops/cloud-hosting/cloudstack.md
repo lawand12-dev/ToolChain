@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream underpinning public/private clouds; CloudStack releases version independently of the hypervisors and templates it manages."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.23.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms apache/cloudstack latest stable version 4.23.0.0 (accessed 2026-12-12)."
+    source_url: https://github.com/apache/cloudstack/releases/tag/4.23.0.0
+    source_tier: tier2_registry_advisory
+    version_scope: "4.23.0.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable CloudStack release and supported hypervisor/version matrix are not pinned here; check apache/cloudstack releases and official docs before building a cloud on it."
 spec:

@@ -13,7 +13,7 @@ maintainer: {name: "Sanity", type: "company", url: "https://www.sanity.io"}
 external_ids: {github_repo: "sanity-io/sanity"}
 links: {official_site: "https://www.sanity.io", documentation: "https://www.sanity.io/docs", repository: "https://github.com/sanity-io/sanity", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sanity describes its hosted content platform on the official Sanity site; the hosted service is proprietary, so no single SPDX licence expression applies to it.", source_url: "https://www.sanity.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sanity documentation covers the content lake, GROQ, datasets, the Studio, client libraries, and real-time listeners.", source_url: "https://www.sanity.io/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms sanity-io/sanity license MIT (accessed 2026-12-12).","source_url":"https://github.com/sanity-io/sanity/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact current free-tier and paid plan limits were not verified in this revision; check the official Sanity pricing page."
   - "The MIT-licensed sanity Studio repository terms do not describe the hosted content platform licence."

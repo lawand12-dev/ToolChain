@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream maintained by fatedier and contributors; server (frps) and client (frpc) versions should match per deployment."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.72.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms fatedier/frp latest stable version 0.72.1 (accessed 2026-12-12)."
+    source_url: https://github.com/fatedier/frp/releases/tag/v0.72.1
+    source_tier: tier2_registry_advisory
+    version_scope: "0.72.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable FRP release number is not pinned here; check fatedier/frp releases before pinning frps/frpc binaries."
 spec:

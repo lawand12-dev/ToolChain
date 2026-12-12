@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Conan 2.x is the current line; recipes build from source or consume prebuilt binaries.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "2.35.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You manage C/C++ dependencies reproducibly across compilers and configurations with recipes and binary caching.
@@ -44,6 +44,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: The conan-io/conan repository LICENSE.md states Conan is distributed under the MIT License., source_url: 'https://github.com/conan-io/conan/blob/develop2/LICENSE.md', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Official Conan 2 documentation describes Conan as a decentralised C/C++ package manager using recipes, profiles, and lockfiles.', source_url: 'https://docs.conan.io/2/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id":"ev-003","claim":"GitHub latest release confirms conan-io/conan latest stable version 2.35.0 (accessed 2026-12-12).","source_url":"https://github.com/conan-io/conan/releases/tag/2.35.0","source_tier":"tier2_registry_advisory","version_scope":"2.35.0","observed_at":"2026-12-12"}
 unknowns:
   - The exact latest stable Conan 2.x minor was not recorded; check docs.conan.io or GitHub releases before pinning.
 spec:

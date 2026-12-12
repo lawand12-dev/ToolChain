@@ -35,11 +35,11 @@ software_status:
   note: "Long-running CLI reverse-engineering framework (r2) with libraries, tools, and plugins for binary analysis and patching."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.2.6"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official radareorg/radare2 repository describes r2 as a UNIX-like reverse engineering framework with libraries, tools and plugins, published under BSD-3-Clause terms.", source_url: "https://github.com/radareorg/radare2", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official radare2 site describes radare2 as a free, lightweight, scriptable tool for security researchers and malware analysts.", source_url: "https://radare2.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms radareorg/radare2 latest stable version 6.2.6 (accessed 2026-12-12).","source_url":"https://github.com/radareorg/radare2/releases/tag/6.2.6","source_tier":"tier2_registry_advisory","version_scope":"6.2.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Decompiler capability is not radare2's core; pair it with a decompiler when high-level recovered code is required."

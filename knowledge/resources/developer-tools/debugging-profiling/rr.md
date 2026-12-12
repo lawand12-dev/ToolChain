@@ -33,11 +33,11 @@ software_status:
   note: "Linux-only record-and-replay debugger used heavily for flaky-failure reproduction; requires specific CPU/kernel conditions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.10.0"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "rr-project.org presents rr as a lightweight recording and deterministic debugging tool for Linux that enhances GDB with replay.", source_url: "https://rr-project.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official rr-debugger/rr repository publishes rr's source, build instructions, and supported-platform requirements for Linux.", source_url: "https://github.com/rr-debugger/rr", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms rr-debugger/rr latest stable version 5.10.0 (accessed 2026-12-12).","source_url":"https://github.com/rr-debugger/rr/releases/tag/5.10.0","source_tier":"tier2_registry_advisory","version_scope":"5.10.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check rr-project.org before citing one."
   - "No single SPDX identifier is recorded here; check the rr repository licence file before redistributing rr."

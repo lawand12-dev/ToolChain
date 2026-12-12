@@ -39,11 +39,11 @@ software_status:
   note: "Static Semgrep rules over downloaded package artifacts (no execution of package code); supports PyPI and npm sources."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms DataDog/guarddog latest stable version 3.2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/DataDog/guarddog/releases/tag/v3.2.0
+    source_tier: tier2_registry_advisory
+    version_scope: "3.2.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable GuardDog version was not pinned in this entry; check GitHub/PyPI releases before pinning."
   - "Rule/semgrep coverage updates between releases; re-scan critical dependencies after upgrading GuardDog."

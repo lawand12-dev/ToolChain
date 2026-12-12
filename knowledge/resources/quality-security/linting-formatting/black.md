@@ -29,11 +29,11 @@ software_status:
   note: "Opinionated formatter with minimal options (line length, target versions, excludes); CI check mode fails diffs, local mode rewrites files in place."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.12.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Black is released on GitHub under the MIT license.", "source_url": "https://github.com/psf/black", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Black documentation describes formatting options, pyproject.toml configuration, and CI check mode.", "source_url": "https://black.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms psf/black latest stable version 26.12.0 (accessed 2026-12-12).","source_url":"https://github.com/psf/black/releases/tag/26.12.0","source_tier":"tier2_registry_advisory","version_scope":"26.12.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Black version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Preview-style changes between releases can reformat code; pin versions and run a full-format commit on upgrade."

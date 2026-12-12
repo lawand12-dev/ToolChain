@@ -34,11 +34,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "26.2.2"
   lts: null
   tracked_majors: []
 fit:
@@ -63,6 +63,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Redpanda GitHub repository is the primary source for the Kafka-compatible streaming platform; its core carries the Apache License 2.0.", source_url: "https://github.com/redpanda-data/redpanda", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Redpanda documentation describes topics, partition replication, tiered storage, and the rpk CLI.", source_url: "https://docs.redpanda.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms redpanda-data/redpanda latest stable version 26.2.2 (accessed 2026-12-12).","source_url":"https://github.com/redpanda-data/redpanda/releases/tag/v26.2.2","source_tier":"tier2_registry_advisory","version_scope":"26.2.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Redpanda enterprise feature licensing and Redpanda Cloud pricing were not verified in this record."

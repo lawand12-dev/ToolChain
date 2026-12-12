@@ -38,11 +38,11 @@ software_status:
   note: "Mixed licensing upstream (LGPLv3 server, Apache-2.0 clients) with commercial CyberArk tiers; exact SPDX expression is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.27.0"
   lts: null
   tracked_majors: []
 fit:
@@ -89,6 +89,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms cyberark/conjur latest stable version 1.27.0 (accessed 2026-12-12)."
+    source_url: https://github.com/cyberark/conjur/releases/tag/v1.27.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.27.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact SPDX licence expressions per component, latest stable Conjur release, and OSS-vs-enterprise feature boundaries are not pinned here; check official CyberArk Conjur docs/repo before standardising."
 spec:

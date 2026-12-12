@@ -29,11 +29,11 @@ software_status:
   note: "Dropwizard is a Java application framework you build and run as a service on a JDK you operate; it bundles an embedded Jetty server."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.0.2"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Dropwizard is distributed under the Apache License 2.0 in the dropwizard/dropwizard repository LICENSE file.", source_url: "https://github.com/dropwizard/dropwizard/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Dropwizard site presents Dropwizard as a Java framework for developing ops-friendly, high-performance, RESTful web services.", source_url: "https://www.dropwizard.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms dropwizard/dropwizard latest stable version 5.0.2 (accessed 2026-12-12).","source_url":"https://github.com/dropwizard/dropwizard/releases/tag/v5.0.2","source_tier":"tier2_registry_advisory","version_scope":"5.0.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Dropwizard version was not verified in this revision; check the official Dropwizard releases."
   - "Exact JDK version floor and Jetty pairing for the adopted Dropwizard line were not pinned in this revision."

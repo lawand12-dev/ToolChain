@@ -39,11 +39,11 @@ software_status:
   note: "Fork of Google's AFL (American Fuzzy Lop) with faster mutations/instrumentation and custom mutators; build from source or distro packages."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.03c"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms AFLplusplus/AFLplusplus latest stable version 5.03c (accessed 2026-12-12)."
+    source_url: https://github.com/AFLplusplus/AFLplusplus/releases/tag/v5.03c
+    source_tier: tier2_registry_advisory
+    version_scope: "5.03c"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable AFL++ version was not pinned in this entry; check GitHub releases before pinning."
   - "Which files fall under Apache-2.0 versus AGPL-3.0-or-later varies inside the tree; check per-file headers before redistributing parts."

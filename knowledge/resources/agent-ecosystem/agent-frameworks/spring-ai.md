@@ -49,11 +49,11 @@ software_status:
   note: Java Spring AI framework from the Spring project; exact latest version and starter artefacts were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.1.0"
   lts: null
   tracked_majors: []
 fit:
@@ -105,8 +105,13 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "GitHub latest release confirms spring-projects/spring-ai latest stable version 2.1.0 (accessed 2026-12-12)."
+  source_url: https://github.com/spring-projects/spring-ai/releases/tag/v2.1.0
+  source_tier: tier2_registry_advisory
+  version_scope: "2.1.0"
+  observed_at: '2026-12-12'
 unknowns:
-- Exact latest stable version and starter artefact coordinates were not pinned during this verification.
 - Which providers and vector stores your chosen artefacts support was not pinned here.
 spec:
   domain: llm_application_framework

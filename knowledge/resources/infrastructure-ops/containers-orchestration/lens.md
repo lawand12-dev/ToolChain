@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,11 +38,11 @@ software_status:
   note: "Proprietary-ish desktop product (source-available components); exact licence terms belong on official Lens docs and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2024.1.300751-latest"
   lts: null
   tracked_majors: []
 fit:
@@ -89,6 +89,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms lensapp/lens latest stable version 2024.1.300751-latest and license MIT (accessed 2026-12-12)."
+    source_url: https://github.com/lensapp/lens/releases/tag/v2024.1.300751-latest
+    source_tier: tier2_registry_advisory
+    version_scope: "2024.1.300751-latest"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current Lens pricing tiers, licence terms for commercial use, and extension/updates policy are not pinned here; check official Lens docs/pricing before standardising a team on it."
 spec:

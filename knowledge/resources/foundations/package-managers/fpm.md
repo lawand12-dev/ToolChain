@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "fpm is the community-standard build and package tool for modern Fortran."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.14.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build Fortran applications or libraries and need dependency fetching, reproducible builds, and test running."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The fortran-lang/fpm repository LICENSE states fpm is distributed under the MIT license.", "source_url": "https://github.com/fortran-lang/fpm/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "fpm documentation describes fpm as a package manager and build system for Fortran projects.", "source_url": "https://fpm.fortran-lang.org/en/for_users/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms fortran-lang/fpm latest stable version 0.14.0 (accessed 2026-12-12).","source_url":"https://github.com/fortran-lang/fpm/releases/tag/v0.14.0","source_tier":"tier2_registry_advisory","version_scope":"0.14.0","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable fpm release minor was not recorded; check fpm.fortran-lang.org before pinning."
   - "Which Fortran compiler your project targets alongside fpm was not recorded."

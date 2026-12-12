@@ -39,11 +39,11 @@ software_status:
   note: "`phpcs` reports violations against a ruleset (e.g. PSR12); `phpcbf` auto-corrects fixable violations. Maintained alongside PHP_CodeSniffer 4 development."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.7.2"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms squizlabs/PHP_CodeSniffer latest stable version 3.7.2 (accessed 2026-12-12)."
+    source_url: https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.7.2
+    source_tier: tier2_registry_advisory
+    version_scope: "3.7.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable PHP_CodeSniffer version was not pinned in this entry; check Packagist/GitHub releases before pinning."
   - "Community ruleset packages (e.g. WordPress/Laravel standards) version independently; pin the ruleset package too."

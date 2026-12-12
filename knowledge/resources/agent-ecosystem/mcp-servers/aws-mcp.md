@@ -53,11 +53,11 @@ software_status:
   note: Suite of many servers (documentation, IaC, pricing, CloudWatch, etc.); README notes Agent Toolkit for AWS as successor informing migration over time.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2026.12.20261209191324"
   lts: null
   tracked_majors: []
 fit:
@@ -108,6 +108,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: "GitHub latest release confirms awslabs/mcp latest stable version 2026.12.20261209191324 (accessed 2026-12-12)."
+  source_url: https://github.com/awslabs/mcp/releases/tag/2026.12.20261209191324
+  source_tier: tier2_registry_advisory
+  version_scope: "2026.12.20261209191324"
+  observed_at: '2026-12-12'
 unknowns:
 - This record covers the awslabs suite as a whole; each server under src/ has its own maturity, tools, and credentials — pin and audit the specific server you enable.
 - README announces Agent Toolkit for AWS as successor over time; check migration guidance before standardizing long-term.

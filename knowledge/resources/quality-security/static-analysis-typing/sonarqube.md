@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "LGPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "Analysis runs via scanners in CI; the server stores issues, metrics, and quality-gate results."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.12.0.136340"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms SonarSource/sonarqube latest stable version 26.12.0.136340 and license LGPL-3.0 (accessed 2026-12-12)."
+    source_url: https://github.com/SonarSource/sonarqube/releases/tag/26.12.0.136340
+    source_tier: tier2_registry_advisory
+    version_scope: "26.12.0.136340"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact SPDX/license for the SonarQube edition you deploy was not pinned here; Community and commercial editions differ, so confirm terms before production use."
   - "Exact latest stable SonarQube version and official Docker image tag were not pinned in this entry; check SonarSource download/Docker Hub pages."

@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/TheOdinProject/theodinproject"
   changelog: "https://github.com/TheOdinProject/theodinproject/releases"
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -35,7 +35,7 @@ software_status:
   note: "Project-based full-stack curriculum (Foundations plus JavaScript and Ruby paths) maintained as an open-source community project."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official TheOdinProject/theodinproject repository publishes The Odin Project website code.", source_url: "https://github.com/TheOdinProject/theodinproject", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Odin Project paths page lists its learning paths (Foundations, JavaScript, Ruby) for full-stack web development.", source_url: "https://www.theodinproject.com/paths", source_tier: "tier1_official_primary", version_scope: "current curriculum", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms TheOdinProject/theodinproject license MIT (accessed 2026-12-12).","source_url":"https://github.com/TheOdinProject/theodinproject/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact licence expression for site/curriculum content was not pinned for this record on 2026-12-11; confirm in the repository before redistributing lessons."
   - "Exact current path/lesson catalogue changes over time and was not pinned for this record; check the paths page for current tracks."

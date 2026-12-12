@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: PowerShell 7+ is cross-platform on .NET; Windows PowerShell 5.1 is the legacy in-box edition.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "7.7.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You administer Windows, Azure, or Microsoft 365 estates, or automate object pipelines across operating systems.
@@ -44,6 +44,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: The PowerShell/PowerShell repository LICENSE.txt states PowerShell is distributed under the MIT License., source_url: 'https://github.com/PowerShell/PowerShell/blob/master/LICENSE.txt', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: Microsoft's PowerShell scripting documentation describes PowerShell as a cross-platform task-automation framework based on .NET., source_url: 'https://learn.microsoft.com/en-us/powershell/scripting/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id":"ev-003","claim":"GitHub latest release confirms PowerShell/PowerShell latest stable version 7.7.1 (accessed 2026-12-12).","source_url":"https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1","source_tier":"tier2_registry_advisory","version_scope":"7.7.1","observed_at":"2026-12-12"}
 unknowns:
   - The exact latest stable PowerShell 7.x minor was not recorded; check the GitHub releases before pinning.
 spec:

@@ -29,11 +29,11 @@ software_status:
   note: "Upstream does not recommend web2py for new projects and points to py4web; existing web2py apps remain maintainable."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.1.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The web2py/web2py repository distributes web2py under LGPL-3.0-only terms and notes support for Python 3.9+.", source_url: "https://github.com/web2py/web2py", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official web2py site and book present web2py as a full-stack framework for secure database-driven Python web applications.", source_url: "https://www.web2py.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms web2py/web2py latest stable version 3.1.1 (accessed 2026-12-12).","source_url":"https://github.com/web2py/web2py/releases/tag/v3.1.1","source_tier":"tier2_registry_advisory","version_scope":"3.1.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable web2py version was not pinned in this revision; check official web2py releases."
   - "Exact PyDAL release paired with a given web2py version was not pinned; check the bundled submodule."

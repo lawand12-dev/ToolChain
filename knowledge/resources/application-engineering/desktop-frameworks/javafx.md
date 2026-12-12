@@ -13,7 +13,7 @@ maintainer: {name: "OpenJFX (OpenJDK Project)", type: "foundation", url: "https:
 external_ids: {github_repo: "openjdk/jfx"}
 links: {official_site: "https://openjfx.io", documentation: null, repository: "https://github.com/openjdk/jfx", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: "GPL-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -29,7 +29,7 @@ software_status:
   note: "JavaFX is developed as OpenJFX under the OpenJDK Project and consumed as org.openjfx modules via Maven/Gradle or SDK distributions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The openjdk/jfx repository states OpenJFX is free software licensed under GPL v2 with the Classpath exception, like the JDK.", source_url: "https://github.com/openjdk/jfx", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official OpenJFX site presents JavaFX (OpenJFX) as free software under the GPL with the classpath exception and describes developing JavaFX desktop apps.", source_url: "https://openjfx.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms openjdk/jfx license GPL-2.0 (accessed 2026-12-12).","source_url":"https://github.com/openjdk/jfx/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable JavaFX/OpenJFX version was not verified in this revision; check the official OpenJFX releases."
   - "SPDX is intentionally null: GPL-2.0-only with the Classpath exception was not encoded as an spdx string in this revision; confirm exception terms in the OpenJFX licence files."

@@ -29,11 +29,11 @@ software_status:
   note: "Armory3D is in maintenance: the legacy repository was split out and releases are infrequent, so check activity before committing a project."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.11"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The armory3d/armory repository distributes Armory3D under the MIT License.", source_url: "https://github.com/armory3d/armory", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Armory3D site presents an open-source 3D engine focused on portability and Blender integration.", source_url: "https://armory3d.org/engine/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms armory3d/armory latest stable version 26.11 (accessed 2026-12-12).","source_url":"https://github.com/armory3d/armory/releases/tag/26.11","source_tier":"tier2_registry_advisory","version_scope":"26.11","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Armory3D version was not verified in this revision; check official Armory3D releases."
   - "Exact latest stable Armory3D SDK release was not verified in this revision; check armory3d.org downloads."

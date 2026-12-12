@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "4.5.3"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Peewee GitHub repository publishes Peewee under the MIT License.", source_url: https://github.com/coleifer/peewee, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Peewee documentation covers models, queries, transactions, and schema migrations (playhouse).", source_url: https://peewee.readthedocs.io/en/latest/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms coleifer/peewee latest stable version 4.5.3 (accessed 2026-12-12).","source_url":"https://github.com/coleifer/peewee/releases/tag/4.5.3","source_tier":"tier2_registry_advisory","version_scope":"4.5.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Peewee playhouse extension availability and version upgrade guidance were not verified in this record."

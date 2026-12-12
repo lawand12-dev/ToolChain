@@ -29,11 +29,11 @@ software_status:
   note: "Passive-source aggregation (certificate transparency, search/DNS datasets, optional provider API keys) with output dedup for inventories."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.17.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "subfinder is released on GitHub under the MIT license.", "source_url": "https://github.com/projectdiscovery/subfinder", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official ProjectDiscovery documentation describes subfinder sources, provider keys, and usage.", "source_url": "https://docs.projectdiscovery.io/tools/subfinder", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms projectdiscovery/subfinder latest stable version 2.17.0 (accessed 2026-12-12).","source_url":"https://github.com/projectdiscovery/subfinder/releases/tag/v2.17.0","source_tier":"tier2_registry_advisory","version_scope":"2.17.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable subfinder version was not pinned in this entry; check GitHub releases before pinning."
   - "Passive sources and required API keys change; verify the pinned version's source list before promising coverage."

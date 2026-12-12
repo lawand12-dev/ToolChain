@@ -39,11 +39,11 @@ software_status:
   note: "Nomad is a cluster scheduler (not a Kubernetes distribution); since the 1.6 era its license is BUSL-1.1, not MPL-2.0."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.1.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms hashicorp/nomad latest stable version 2.1.1 (accessed 2026-12-12)."
+    source_url: https://github.com/hashicorp/nomad/releases/tag/v2.1.1
+    source_tier: tier2_registry_advisory
+    version_scope: "2.1.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Whether a specific embedded/hosted use falls outside the BUSL Additional Use Grant requires legal review of the exact LICENSE text."
   - "Latest stable Nomad release number is not pinned in this entry; check hashicorp/nomad releases."

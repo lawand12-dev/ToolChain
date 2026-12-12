@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.2.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Joomla CMS is distributed under the GNU General Public License v2.0 or later in the joomla/joomla-cms repository on GitHub.", source_url: "https://github.com/joomla/joomla-cms/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Joomla documentation covers installation, administration, templates, extensions, users, and content workflows.", source_url: "https://docs.joomla.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms joomla/joomla-cms latest stable version 6.2.2 (accessed 2026-12-12).","source_url":"https://github.com/joomla/joomla-cms/releases/tag/6.2.2","source_tier":"tier2_registry_advisory","version_scope":"6.2.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Joomla releases."
   - "Joomla extension ecosystem maintenance per extension was not pinned here."

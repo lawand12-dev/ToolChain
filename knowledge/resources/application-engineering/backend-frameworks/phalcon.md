@@ -29,11 +29,11 @@ software_status:
   note: "Phalcon is a C extension loaded into PHP; host PHP-ABI compatibility must be checked before adoption."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.24.2"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Phalcon is distributed under the BSD 3-Clause License in the phalcon/cphalcon repository on GitHub.", source_url: "https://github.com/phalcon/cphalcon", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Phalcon documentation covers installation as a PHP extension, MVC, routing, ORM, Volt templates, and caching.", source_url: "https://docs.phalcon.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms phalcon/cphalcon latest stable version 5.24.2 (accessed 2026-12-12).","source_url":"https://github.com/phalcon/cphalcon/releases/tag/v5.24.2","source_tier":"tier2_registry_advisory","version_scope":"5.24.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Phalcon version and supported PHP versions were not verified in this revision; check the official Phalcon installation docs."
   - "Exact Phalcon 5 versus newer release-line adoption guidance was not pinned in this revision."

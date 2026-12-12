@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.23"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "LevelDB GitHub repository publishes LevelDB under the BSD 3-Clause license.", source_url: "https://github.com/google/leveldb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official LevelDB documentation covers the LSM design, snapshots, WriteBatch atomicity, and the C++ API.", source_url: "https://github.com/google/leveldb/blob/main/doc/index.md", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms google/leveldb latest stable version 1.23 (accessed 2026-12-12).","source_url":"https://github.com/google/leveldb/releases/tag/1.23","source_tier":"tier2_registry_advisory","version_scope":"1.23","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "LevelDB maintenance cadence and any successor guidance were not verified in this record."

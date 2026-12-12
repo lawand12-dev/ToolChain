@@ -39,11 +39,11 @@ software_status:
   note: "Open-set text-prompted detection (Swin/GLIP-derived) with demo/Colab entry points; pin checkpoint + config."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.1.0-alpha2"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The IDEA-Research/GroundingDINO repository is Apache-2.0 licensed and presents open-set detection.", "source_url": "https://github.com/IDEA-Research/GroundingDINO", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Grounding DINO README documents installation, checkpoints, and text-prompted inference demos.", "source_url": "https://github.com/IDEA-Research/GroundingDINO#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms IDEA-Research/GroundingDINO latest stable version 0.1.0-alpha2 (accessed 2026-12-12).","source_url":"https://github.com/IDEA-Research/GroundingDINO/releases/tag/v0.1.0-alpha2","source_tier":"tier2_registry_advisory","version_scope":"0.1.0-alpha2","observed_at":"2026-12-12"}
 unknowns:
   - "Checkpoint variants (Swin-T/Swin-B) and matching config files must be pinned together; scores need per-prompt thresholds."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

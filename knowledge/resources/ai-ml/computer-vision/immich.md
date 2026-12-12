@@ -39,11 +39,11 @@ software_status:
   note: "Self-hosted media server (Docker Compose) with mobile backup apps; back up the library and database deliberately."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.4.2"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The immich-app/immich repository is AGPL-3.0 licensed and presents Immich as a self-hosted photo backup server.", "source_url": "https://github.com/immich-app/immich", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Immich documentation covers installing the self-hosted server with Docker Compose and mobile apps.", "source_url": "https://immich.app/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms immich-app/immich latest stable version 3.4.2 (accessed 2026-12-12).","source_url":"https://github.com/immich-app/immich/releases/tag/v3.4.2","source_tier":"tier2_registry_advisory","version_scope":"3.4.2","observed_at":"2026-12-12"}
 unknowns:
   - "Release cadence is fast; pin a version, read upgrade notes (including database migrations), and test restores."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

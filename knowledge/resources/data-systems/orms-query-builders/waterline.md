@@ -36,11 +36,11 @@ software_status:
   note: "Waterline is in maintenance mode; check adapter and release activity before starting new projects on it."
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.11.6"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Waterline GitHub repository publishes Waterline under the MIT License.", source_url: https://github.com/balderdashy/waterline, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Sails documentation presents Waterline models, adapters, and criteria queries for Sails applications.", source_url: https://sailsjs.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms balderdashy/waterline latest stable version 0.11.6 (accessed 2026-12-12).","source_url":"https://github.com/balderdashy/waterline/releases/tag/v0.11.6","source_tier":"tier2_registry_advisory","version_scope":"0.11.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Waterline adapter maintenance status beyond the core package, including sails-postgresql and sails-mongo, was not verified in this record."

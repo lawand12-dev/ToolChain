@@ -19,7 +19,7 @@ links:
   documentation: null
   repository: "https://github.com/singer-io/singer-python"
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -35,7 +35,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Official Singer site describes Singer as an open standard for writing data taps and targets.", source_url: "https://www.singer.io", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Singer Python repository provides utilities for writing taps and targets conforming to the Singer specification.", source_url: "https://github.com/singer-io/singer-python", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms singer-io/singer-python license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/singer-io/singer-python/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "License terms distinguishing the specification text from SDK implementations were not verified in this record."

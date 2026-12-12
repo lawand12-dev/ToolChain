@@ -29,11 +29,11 @@ software_status:
   note: "Bolt CMS is treated as maintenance-stage here; verify current upstream release and security support before new site builds."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.1.10"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bolt CMS is distributed under the MIT License in the bolt/core repository on GitHub.", source_url: "https://github.com/bolt/core/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Bolt documentation covers installation, content types and collections, Twig templates, the admin interface, and extensions.", source_url: "https://docs.bolt.cm/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms bolt/core latest stable version 6.1.10 (accessed 2026-12-12).","source_url":"https://github.com/bolt/core/releases/tag/6.1.10","source_tier":"tier2_registry_advisory","version_scope":"6.1.10","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Bolt releases."
   - "Bolt CMS maintenance/support horizon and current security-release cadence were not pinned beyond maintenance status."

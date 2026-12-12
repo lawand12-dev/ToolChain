@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream from Google; cAdvisor releases track supported container runtimes/cgroups and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.61.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms google/cadvisor latest stable version 0.61.1 (accessed 2026-12-12)."
+    source_url: https://github.com/google/cadvisor/releases/tag/v0.61.1
+    source_tier: tier2_registry_advisory
+    version_scope: "0.61.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable cAdvisor release and runtime/cgroup-v2 support matrix are not pinned here; check google/cadvisor releases and docs for your node OS/kernel."
 spec:

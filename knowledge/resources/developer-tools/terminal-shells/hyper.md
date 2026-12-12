@@ -37,11 +37,11 @@ software_status:
   note: "Terminal built on web technologies, distributed as a desktop app for macOS, Windows, and Linux."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.4.1"
   tracked_majors: []
 fit:
   use_when:
@@ -63,6 +63,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Hyper site presents Hyper as a beautiful and extensible terminal built on open web standards, documents .hyper.js configuration and npm plugins and themes, and lists an MIT licence.", source_url: "https://hyper.is/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official vercel/hyper repository describes Hyper as a terminal built on web technologies.", source_url: "https://github.com/vercel/hyper", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms vercel/hyper latest stable version 3.4.1 (accessed 2026-12-12).","source_url":"https://github.com/vercel/hyper/releases/tag/v3.4.1","source_tier":"tier2_registry_advisory","version_scope":"3.4.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check hyper.is downloads or GitHub releases before citing one."
   - "Individual Hyper plugins and themes are third-party npm packages; their maintenance and trust must be checked per plugin before installation."

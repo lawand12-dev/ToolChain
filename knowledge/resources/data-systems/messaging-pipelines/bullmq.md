@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "6.7.14"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "BullMQ GitHub repository publishes the Node.js job queue under the MIT License.", source_url: "https://github.com/taskforcesh/bullmq", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official BullMQ documentation describes queues, workers, retries, delayed and repeatable jobs over Redis.", source_url: "https://docs.bullmq.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms taskforcesh/bullmq latest stable version 6.7.14 (accessed 2026-12-12).","source_url":"https://github.com/taskforcesh/bullmq/releases/tag/v6.7.14","source_tier":"tier2_registry_advisory","version_scope":"6.7.14","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact BullMQ and Redis client version pairing was not verified in this record."

@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream; SigLens releases independently of the log shippers/OTel collectors feeding it."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.0.57"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms siglens/siglens latest stable version 1.0.57 (accessed 2026-12-12)."
+    source_url: https://github.com/siglens/siglens/releases/tag/1.0.57
+    source_tier: tier2_registry_advisory
+    version_scope: "1.0.57"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable SigLens release and clustering/retention limits for your volume are not pinned here; check siglens/siglens releases/docs and load-test ingestion/query before replacing a log stack."
 spec:

@@ -35,11 +35,11 @@ software_status:
   note: "Actively developed universal SQL CLI (Go) with a psql-style interactive shell across many database drivers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.21.6"
   tracked_majors: []
 fit:
   use_when:
@@ -61,6 +61,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official xo/usql repository publishes usql under the MIT License (Copyright Kenneth Shaw).", source_url: "https://github.com/xo/usql", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official usql README describes usql as a universal command-line interface for PostgreSQL, MySQL, Oracle Database, SQLite3, Microsoft SQL Server, and many other databases.", source_url: "https://github.com/xo/usql/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms xo/usql latest stable version 0.21.6 (accessed 2026-12-12).","source_url":"https://github.com/xo/usql/releases/tag/v0.21.6","source_tier":"tier2_registry_advisory","version_scope":"0.21.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the repository releases before citing one."
   - "Which database drivers are compiled into a given binary varies by build; verify support for your engine before standardising on usql."

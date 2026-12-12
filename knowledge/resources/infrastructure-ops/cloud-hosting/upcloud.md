@@ -23,7 +23,7 @@ links:
   pricing: "https://upcloud.com/pricing/"
   security_advisories: null
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,7 +38,7 @@ software_status:
   note: "Hosted cloud rolls continuously under UpCloud branding; upcloud-cli is an open-source client, but the cloud service license is recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -89,6 +89,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms UpCloudLtd/upcloud-cli license MIT (accessed 2026-12-12)."
+    source_url: https://github.com/UpCloudLtd/upcloud-cli/releases/latest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current prices, server plans, and location list change over time; check official UpCloud pricing and docs before budgeting."
 spec:

@@ -34,11 +34,11 @@ software_status:
   note: "Popular TypeScript static generator for Obsidian-style vaults: wikilinks, backlinks, graph view, and full-text search out of the box."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.5.0"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official jackyzha0/quartz repository publishes Quartz under the MIT licence as a fast static site generator for Markdown notes.", source_url: "https://github.com/jackyzha0/quartz", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Quartz documentation documents Quartz's official product/documentation surface.", source_url: "https://quartz.jzhao.xyz/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms jackyzha0/quartz latest stable version 5.5.0 (accessed 2026-12-12).","source_url":"https://github.com/jackyzha0/quartz/releases/tag/v5.5.0","source_tier":"tier2_registry_advisory","version_scope":"5.5.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check quartz.jzhao.xyz or GitHub releases before citing one."
   - "Plugin and transformer APIs evolve between majors; pin Quartz and plugins when publishing long-lived gardens."

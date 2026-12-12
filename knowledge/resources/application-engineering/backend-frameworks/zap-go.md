@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.28.0"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Zap GitHub repository publishes the Go logger under the MIT License.", source_url: "https://github.com/uber-go/zap/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Zap package documentation describes a blazing-fast structured, leveled logger with production/development presets, a sugared API, and sampling.", source_url: "https://pkg.go.dev/go.uber.org/zap", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms uber-go/zap latest stable version 1.28.0 (accessed 2026-12-12).","source_url":"https://github.com/uber-go/zap/releases/tag/v1.28.0","source_tier":"tier2_registry_advisory","version_scope":"1.28.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Zap version was not pinned in this revision; check the uber-go/zap releases and pin the module version in go.mod."
   - "Encoder/core composition needed for a given deployment (JSON vs console, file vs network sinks) was not verified per environment."

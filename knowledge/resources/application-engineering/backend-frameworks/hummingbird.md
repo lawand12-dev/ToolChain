@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.29.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Hummingbird is distributed under the Apache-2.0 license in the hummingbird-project/hummingbird repository on GitHub.", source_url: "https://github.com/hummingbird-project/hummingbird", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Hummingbird documentation describes a lightweight SwiftNIO-based server framework with router, middleware, encoding, TLS, and HTTP/2.", source_url: "https://docs.hummingbird.codes/2.0/documentation/hummingbird/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms hummingbird-project/hummingbird latest stable version 2.29.0 (accessed 2026-12-12).","source_url":"https://github.com/hummingbird-project/hummingbird/releases/tag/2.29.0","source_tier":"tier2_registry_advisory","version_scope":"2.29.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Hummingbird releases."
   - "Supported Swift versions per Hummingbird release were not pinned in this revision."

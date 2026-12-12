@@ -29,11 +29,11 @@ software_status:
   note: "Solar2D is treated as maintenance-stage here; verify current upstream activity and platform publishing support before new large projects."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.3731.ad"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Solar2D states that all of its source code and resources are available under the MIT license on solar2d.com.", source_url: "https://solar2d.com/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Solar2D documentation covers getting started, Lua game development, graphics, physics, audio, scenes, and platform publishing.", source_url: "https://coronadocs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms TRAGsoft/solar2d latest stable version 2026.3731.ad (accessed 2026-12-12).","source_url":"https://github.com/TRAGsoft/solar2d/releases/tag/2026.3731.ad","source_tier":"tier2_registry_advisory","version_scope":"2026.3731.ad","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable engine build was not verified in this revision; check official Solar2D downloads/releases."
   - "Current Solar2D upstream activity and platform publishing support horizon were not pinned beyond maintenance status."

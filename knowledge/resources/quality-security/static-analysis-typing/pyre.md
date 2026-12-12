@@ -39,11 +39,11 @@ software_status:
   note: "Archived upstream: Pyre type checking was replaced by Pyrefly and the Pysa security analyser moved to facebook/Pysa, per the archived repository."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.9.23"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms facebook/pyre-check latest stable version 0.9.23 (accessed 2026-12-12)."
+    source_url: https://github.com/facebook/pyre-check/releases/tag/v0.9.23
+    source_tier: tier2_registry_advisory
+    version_scope: "0.9.23"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact final Pyre release was not pinned in this entry; check the archived repository before pinning legacy versions."
   - "Pyrefly/Pysa successor packaging and migration paths were not pinned here; confirm on Meta's successor pages."

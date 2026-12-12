@@ -39,11 +39,11 @@ software_status:
   note: "Tests are .bats files run with the bats CLI; setup_file/setup and helpers (bats-support/assert/file) extend the core TAP runner."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.14.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms bats-core/bats-core latest stable version 1.14.0 (accessed 2026-12-12)."
+    source_url: https://github.com/bats-core/bats-core/releases/tag/v1.14.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.14.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Bats version was not pinned in this entry; check GitHub releases before pinning."
   - "Helper libraries (bats-support, bats-assert, bats-file) are separate projects; verify their pinned versions."

@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.1.0.4"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "OpenCart is licensed under the GNU General Public License version 3 in the opencart/opencart repository license file.", source_url: "https://github.com/opencart/opencart/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official OpenCart repository describes a free open-source PHP ecommerce platform with installation, upgrade, and Docker local-development instructions.", source_url: "https://github.com/opencart/opencart", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms opencart/opencart latest stable version 4.1.0.4 (accessed 2026-12-12).","source_url":"https://github.com/opencart/opencart/releases/tag/4.1.0.4","source_tier":"tier2_registry_advisory","version_scope":"4.1.0.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official OpenCart releases."
   - "Supported PHP version range per OpenCart release was not pinned beyond the repository Docker default in this revision."

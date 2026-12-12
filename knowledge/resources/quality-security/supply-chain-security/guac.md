@@ -29,11 +29,11 @@ software_status:
   note: "Ingestor services normalise SBOM/provenance/vulnerability documents (CycloneDX, SPDX, SLSA/OSV sources) into the GUAC graph behind a GraphQL API."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.1.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "GUAC is released on GitHub under the Apache-2.0 license.", source_url: "https://github.com/guacsec/guac", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GUAC repository documentation describes its architecture, ingestors, graph stores, and GraphQL API.", source_url: "https://github.com/guacsec/guac", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms guacsec/guac latest stable version 1.1.0 (accessed 2026-12-12).","source_url":"https://github.com/guacsec/guac/releases/tag/v1.1.0","source_tier":"tier2_registry_advisory","version_scope":"1.1.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable GUAC version was not pinned in this entry; check GitHub releases before pinning."
   - "Deployment topology (database, object storage, auth) varies significantly by installation; verify components for the pinned release."

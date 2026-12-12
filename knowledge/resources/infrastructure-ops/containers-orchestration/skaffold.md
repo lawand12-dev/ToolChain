@@ -39,11 +39,11 @@ software_status:
   note: "Skaffold v2 is the current major line; the skaffold.yaml schema version must match your installed CLI."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.26.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms GoogleContainerTools/skaffold latest stable version 2.26.0 (accessed 2026-12-12)."
+    source_url: https://github.com/GoogleContainerTools/skaffold/releases/tag/v2.26.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.26.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Skaffold release and current skaffold.yaml schema version are not pinned here; check releases and `skaffold diagnose` before pinning."
 spec:

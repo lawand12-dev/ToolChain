@@ -39,11 +39,11 @@ software_status:
   note: "Install via Helm into a cluster; faults are Chaos CRs (NetworkChaos/PodChaos/etc.) scoped by selectors."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.8.9"
   lts: null
   tracked_majors: []
 fit:
@@ -97,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms chaos-mesh/chaos-mesh latest stable version 2.8.9 (accessed 2026-12-12)."
+    source_url: https://github.com/chaos-mesh/chaos-mesh/releases/tag/v2.8.9
+    source_tier: tier2_registry_advisory
+    version_scope: "2.8.9"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Chaos Mesh version was not pinned in this entry; check GitHub releases/Helm charts before pinning."
   - "Supported Kubernetes versions/CRD upgrades constrain installs; verify per cluster."

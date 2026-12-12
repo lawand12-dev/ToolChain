@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.0.0-beta.6"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Vapor is distributed under the MIT License in the vapor/vapor repository on GitHub.", source_url: "https://github.com/vapor/vapor", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vapor documentation describes Vapor as a Swift web framework for backends, web apps, APIs, and HTTP servers, with Fluent ecosystem packages.", source_url: "https://docs.vapor.codes/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms vapor/vapor latest stable version 5.0.0-beta.6 (accessed 2026-12-12).","source_url":"https://github.com/vapor/vapor/releases/tag/5.0.0-beta.6","source_tier":"tier2_registry_advisory","version_scope":"5.0.0-beta.6","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Vapor releases."
   - "Supported Swift versions and Vapor platform matrix per release were not pinned in this revision."

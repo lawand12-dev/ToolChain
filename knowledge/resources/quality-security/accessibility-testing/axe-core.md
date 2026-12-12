@@ -39,11 +39,11 @@ software_status:
   note: "Run via axe.run() in page, Playwright/Jest injectors, or axe DevTools; returns violations/passes/incomplete."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.14.1"
   lts: null
   tracked_majors: []
 fit:
@@ -97,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms dequelabs/axe-core latest stable version 4.14.1 (accessed 2026-12-12)."
+    source_url: https://github.com/dequelabs/axe-core/releases/tag/v4.14.1
+    source_tier: tier2_registry_advisory
+    version_scope: "4.14.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable axe-core version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Automated coverage percentage vs full WCAG conformance varies by page; manual testing still required."

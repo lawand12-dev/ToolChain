@@ -34,11 +34,11 @@ software_status:
   note: "Eclipse Foundation platform behind Theia IDE and vendor cloud IDEs; actively developed with a VS Code extension compatibility layer."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.78.0"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official eclipse-theia/theia repository publishes Theia under the Eclipse Public License 2.0, with some components under additional licences listed in NOTICE files.", source_url: "https://github.com/eclipse-theia/theia", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Theia documentation documents Eclipse Theia's official product/documentation surface.", source_url: "https://theia-ide.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms eclipse-theia/theia latest stable version 1.78.0 (accessed 2026-12-12).","source_url":"https://github.com/eclipse-theia/theia/releases/tag/v1.78.0","source_tier":"tier2_registry_advisory","version_scope":"1.78.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check theia-ide.org before citing one."
   - "Theia mixes EPL-2.0 with GPL-2.0-classpath and MIT components; check NOTICE files before redistributing a custom build."

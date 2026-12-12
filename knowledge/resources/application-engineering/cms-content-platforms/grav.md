@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.2.44"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Grav core is distributed under the MIT License in the getgrav/grav repository on GitHub.", source_url: "https://github.com/getgrav/grav", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Grav documentation at learn.getgrav.org covers installation, content pages, Twig templating, plugins, admin, and configuration.", source_url: "https://learn.getgrav.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms getgrav/grav latest stable version 2.2.44 (accessed 2026-12-12).","source_url":"https://github.com/getgrav/grav/releases/tag/2.2.44","source_tier":"tier2_registry_advisory","version_scope":"2.2.44","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Grav version was not verified in this revision; check the official Grav releases."
   - "Grav Premium pricing and plugin availability were not verified in this revision."

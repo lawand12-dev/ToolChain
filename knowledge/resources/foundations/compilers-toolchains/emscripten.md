@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: LLVM-based; output targets browsers, Node, and WASI runtimes.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "7.0.5", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You port existing C/C++ libraries or engines to the web or WASI without rewriting them in JavaScript/Rust.
@@ -45,6 +45,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: The emscripten-core/emscripten repository LICENSE states Emscripten is distributed under the MIT License., source_url: 'https://github.com/emscripten-core/emscripten/blob/main/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Official Emscripten documentation describes compiling C/C++ to WebAssembly and JavaScript using LLVM, runnable in browsers and other runtimes.', source_url: 'https://emscripten.org/docs/getting_started/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id":"ev-003","claim":"GitHub latest release confirms emscripten-core/emscripten latest stable version 7.0.5 (accessed 2026-12-12).","source_url":"https://github.com/emscripten-core/emscripten/releases/tag/7.0.5","source_tier":"tier2_registry_advisory","version_scope":"7.0.5","observed_at":"2026-12-12"}
 unknowns:
   - The exact latest stable Emscripten minor was not recorded; pin an emsdk version explicitly before CI builds.
 spec:

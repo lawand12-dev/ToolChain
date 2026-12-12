@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/hendrycks/math"
   changelog: null
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -34,7 +34,7 @@ software_status:
   note: "Competition-level problem-solving benchmark widely used for mathematical reasoning evaluation of LLMs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official hendrycks/math repository publishes the MATH benchmark of challenging mathematics problems.", source_url: "https://github.com/hendrycks/math", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The EleutherAI/hendrycks_math dataset mirrors the Hendrycks MATH benchmark problems for evaluation use.", source_url: "https://huggingface.co/datasets/EleutherAI/hendrycks_math", source_tier: "tier1_official_primary", version_scope: "current dataset", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms hendrycks/math license MIT (accessed 2026-12-12).","source_url":"https://github.com/hendrycks/math/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact licence expression for code and dataset was not pinned for this record on 2026-12-11; confirm in the repository before redistributing problems."
   - "Latest stable dataset revision and split sizes were not pinned for this record; cite the revision and split you scored."

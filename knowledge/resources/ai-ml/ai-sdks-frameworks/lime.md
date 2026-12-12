@@ -25,7 +25,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "BSD-2-Clause"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -70,6 +70,7 @@ evidence:
   - {"id": "ev-001", "claim": "The marcotcr/lime repository presents LIME for local interpretable model-agnostic explanations of ML predictions.", "source_url": "https://github.com/marcotcr/lime", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The LIME README documents installing lime and applying tabular, text, and image explainers.", "source_url": "https://github.com/marcotcr/lime#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"PyPI registry confirms lime latest stable version 0.2.0.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lime/json","source_tier":"tier2_registry_advisory","version_scope":"0.2.0.1","observed_at":"2026-12-12"}
+  - {"id":"ev-004","claim":"GitHub latest release confirms marcotcr/lime license BSD-2-Clause (accessed 2026-12-12).","source_url":"https://github.com/marcotcr/lime/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Licence terms are not pinned in this record; verify the licence in the repository before redistribution."
   - "Explanation stability depends on sampling, discretisation, and kernel width; pin lime and seed/snapshot explanations in tests."

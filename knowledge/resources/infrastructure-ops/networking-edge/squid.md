@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "GPL-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "Open-source upstream releasing numbered trains; exact license variant (only/or-later) is not pinned here — check official source headers before redistributing."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms squid-cache/squid license GPL-2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/squid-cache/squid/releases/latest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact SPDX license expression and latest Squid release are not pinned here; check official source/licence files and release notes before redistribution or upgrades."
 spec:

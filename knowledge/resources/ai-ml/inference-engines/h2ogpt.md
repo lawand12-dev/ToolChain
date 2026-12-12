@@ -39,11 +39,11 @@ software_status:
   note: "Full-document chat application (upload files, RAG over them, local/cloud LLMs, agents) rather than a bare inference engine."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.2.1"
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The h2oAI/h2ogpt repository is Apache-2.0 licensed and presents h2oGPT as a private GenAI chat application over documents and data.", "source_url": "https://github.com/h2oAI/h2ogpt", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The h2oGPT README documents installing and launching the application with local/cloud models, document-chat modes, and API usage.", "source_url": "https://github.com/h2oAI/h2ogpt#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms h2oAI/h2ogpt latest stable version 0.2.1 (accessed 2026-12-12).","source_url":"https://github.com/h2oAI/h2ogpt/releases/tag/0.2.1","source_tier":"tier2_registry_advisory","version_scope":"0.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Supported base models, launch flags, and ingestion formats evolve across releases; pin h2ogpt with the exact model backend and test document-chat modes."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

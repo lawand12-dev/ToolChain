@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2026.1.3.2"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "YugabyteDB GitHub repository publishes the distributed SQL database under the Apache License 2.0.", source_url: "https://github.com/yugabyte/yugabyte-db", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Yugabyte describes YugabyteDB as a distributed SQL database with PostgreSQL-compatible YSQL and Apache-2.0 licensing.", source_url: "https://www.yugabyte.com/yugabytedb/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms yugabyte/yugabyte-db latest stable version 2026.1.3.2 (accessed 2026-12-12).","source_url":"https://github.com/yugabyte/yugabyte-db/releases/tag/v2026.1.3.2","source_tier":"tier2_registry_advisory","version_scope":"2026.1.3.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "YugabyteDB Aeon pricing and enterprise feature terms were not verified in this record."

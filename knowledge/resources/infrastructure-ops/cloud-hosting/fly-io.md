@@ -23,7 +23,7 @@ links:
   pricing: "https://fly.io/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,7 +38,7 @@ software_status:
   note: "Hosted platform continuously updated; flyctl is the open-source CLI client."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -82,6 +82,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms superfly/flyctl license Apache-2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/superfly/flyctl/releases/latest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current pricing, included allowances, and region list change over time; check official Fly.io pricing and region docs before budgeting."
   - "Latest flyctl release number is not pinned in this partially verified entry."

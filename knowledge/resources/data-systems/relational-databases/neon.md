@@ -20,7 +20,7 @@ links:
   documentation: "https://neon.tech/docs"
   repository: "https://github.com/neondatabase/neon"
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Neon GitHub repository describes Neon as an open-source serverless Postgres platform separating storage and compute.", source_url: "https://github.com/neondatabase/neon", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Neon documentation describes managed serverless PostgreSQL, autoscaling, branching, and connection pooling.", source_url: "https://neon.tech/docs", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms neondatabase/neon license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/neondatabase/neon/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Hosted pricing tiers, limits, and self-hosting support for the full platform were not verified in this record."

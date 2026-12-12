@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "User-scope installs without elevation; manifests live in Git buckets."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "0.6.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You set up Windows developer tools per user without admin rights, keeping portable apps isolated in ~/scoop."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The ScoopInstaller/Scoop repository LICENSE states Scoop is distributed under the MIT License.", "source_url": "https://github.com/ScoopInstaller/Scoop", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Scoop homepage presents Scoop as a command-line installer for Windows that installs developer tools into the user directory without admin rights.", "source_url": "https://scoop.sh/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms ScoopInstaller/Scoop latest stable version 0.6.0 (accessed 2026-12-12).","source_url":"https://github.com/ScoopInstaller/Scoop/releases/tag/v0.6.0","source_tier":"tier2_registry_advisory","version_scope":"0.6.0","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable Scoop release was not recorded; check the repository before scripting output."
   - "Trust policy for third-party buckets was not recorded."

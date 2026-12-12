@@ -39,11 +39,11 @@ software_status:
   note: "Pipeline analysers (download/analyse/scan/advisor/report) over a project directory; outputs include notices, evaluations, and CycloneDX/SPDX SBOM reports."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "101.0.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms oss-review-toolkit/ort latest stable version 101.0.0 (accessed 2026-12-12)."
+    source_url: https://github.com/oss-review-toolkit/ort/releases/tag/101.0.0
+    source_tier: tier2_registry_advisory
+    version_scope: "101.0.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable ORT version was not pinned in this entry; check GitHub releases before pinning."
   - "Analyser/package-manager support and advisor services vary by release; verify per ecosystem."

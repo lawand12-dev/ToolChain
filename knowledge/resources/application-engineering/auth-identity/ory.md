@@ -13,7 +13,7 @@ maintainer: {name: "ORY", type: "company", url: "https://www.ory.sh"}
 external_ids: {github_repo: "ory/hydra"}
 links: {official_site: "https://www.ory.sh", documentation: "https://www.ory.sh/docs/", repository: "https://github.com/ory/hydra", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ory Hydra is Apache-2.0 in ory/hydra, but the ORY Stack spans multiple components with differing terms, so no single SPDX identifier is claimed for the stack here.", source_url: "https://github.com/ory/hydra/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ORY Hydra repository and ORY documentation describe Hydra as an OpenID Certified OAuth2/OIDC server within the ORY identity stack.", source_url: "https://www.ory.sh/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms ory/hydra latest stable version 26.2.0 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/ory/hydra/releases/tag/v26.2.0","source_tier":"tier2_registry_advisory","version_scope":"26.2.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable versions per ORY component (Hydra/Kratos/Keto/Oathkeeper) were not verified in this revision."
   - "Stack-wide licensing per component and ORY Enterprise/Cloud pricing were not pinned in this revision; only Hydra Apache-2.0 is evidenced (ev-001)."

@@ -35,11 +35,11 @@ software_status:
   note: "Async Rust file manager with preview panes, archive extraction, and a Lua plugin ecosystem for terminal browsing."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.9.1"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official sxyazi/yazi repository publishes Yazi under the MIT licence.", source_url: "https://github.com/sxyazi/yazi", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Yazi documentation covers installation, keybindings, configuration, plugins, and previews.", source_url: "https://yazi-rs.github.io/docs/quick-start/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms sxyazi/yazi latest stable version 26.9.1 (accessed 2026-12-12).","source_url":"https://github.com/sxyazi/yazi/releases/tag/v26.9.1","source_tier":"tier2_registry_advisory","version_scope":"26.9.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

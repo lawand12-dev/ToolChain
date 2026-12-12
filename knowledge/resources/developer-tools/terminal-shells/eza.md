@@ -33,11 +33,11 @@ software_status:
   note: "Actively developed maintained successor to the archived exa project, with Git integration and theme support."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.23.5"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official eza-community/eza repository publishes eza under the European Union Public Licence 1.2 terms.", source_url: "https://github.com/eza-community/eza", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "eza's official site describes it as a modern replacement for ls with tree views, Git integration, and colourised output.", source_url: "https://eza.rocks/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms eza-community/eza latest stable version 0.23.5 (accessed 2026-12-12).","source_url":"https://github.com/eza-community/eza/releases/tag/v0.23.5","source_tier":"tier2_registry_advisory","version_scope":"0.23.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "exa is the archived predecessor; distributions may still ship exa, so verify you installed eza itself."

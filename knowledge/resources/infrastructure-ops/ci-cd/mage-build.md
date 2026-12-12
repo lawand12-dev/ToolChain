@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream (magefile/mage); Mage releases independently of Go versions it targets. Not affiliated with Magento (PHP e-commerce)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.17.2"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms magefile/mage latest stable version 1.17.2 (accessed 2026-12-12)."
+    source_url: https://github.com/magefile/mage/releases/tag/v1.17.2
+    source_tier: tier2_registry_advisory
+    version_scope: "1.17.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Mage release and supported Go-version matrix are not pinned here; check magefile/mage releases/docs. Mage (Go) is unrelated to Magento (PHP)."
 spec:

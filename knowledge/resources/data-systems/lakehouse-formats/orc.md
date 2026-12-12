@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.3.1"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache ORC GitHub repository publishes ORC under the Apache License 2.0.", source_url: "https://github.com/apache/orc", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official ORC documentation describes the optimized row columnar format, stripes, indexes, and encodings.", source_url: "https://orc.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms apache/orc latest stable version 2.3.1 (accessed 2026-12-12).","source_url":"https://github.com/apache/orc/releases/tag/v2.3.1","source_tier":"tier2_registry_advisory","version_scope":"2.3.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Reader and writer feature support for ORC encodings varies by engine and was not verified in this record."

@@ -23,7 +23,7 @@ links:
   pricing: "https://victoriametrics.com/pricing/"
   security_advisories: "https://github.com/VictoriaMetrics/VictoriaMetrics/security/advisories"
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "License boundary between the Apache-2.0 single-server lineage and BSL/commercial cluster/enterprise components is recorded as unknown here; verify the exact component LICENSE before redistribution."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.158.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "main"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms VictoriaMetrics/VictoriaMetrics latest stable version 1.158.0 and license Apache-2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.158.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.158.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact per-component licensing (single-server vs cluster/enterprise) and current commercial pricing are not pinned here; check official LICENSE/pricing before redistribution or budgeting."
 spec:

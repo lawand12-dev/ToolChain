@@ -39,11 +39,11 @@ software_status:
   note: "Keyless flow uses OIDC identity to get short-lived Fulcio certificates; signatures are recorded in the Rekor transparency log."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.1.6"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms sigstore/cosign latest stable version 3.1.6 (accessed 2026-12-12)."
+    source_url: https://github.com/sigstore/cosign/releases/tag/v3.1.6
+    source_tier: tier2_registry_advisory
+    version_scope: "3.1.6"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Cosign/Sigstore release was not pinned in this entry; check official releases before pinning in CI."
   - "Whether your registry supports Cosign signature/attestation storage needs per-registry verification."

@@ -34,11 +34,11 @@ software_status:
   note: "Actively maintained self-hosted wiki (PHP/Laravel) aimed at internal documentation with books, chapters, pages, and granular permissions."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.12"
   tracked_majors: []
 fit:
   use_when:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official BookStackApp/BookStack repository publishes BookStack under the MIT licence as a self-hosted wiki platform.", source_url: "https://github.com/BookStackApp/BookStack", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official BookStack site documents its books, chapters, and pages model, permissions, and self-hosting requirements.", source_url: "https://www.bookstackapp.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms BookStackApp/BookStack latest stable version 26.12 (accessed 2026-12-12).","source_url":"https://github.com/BookStackApp/BookStack/releases/tag/v26.12","source_tier":"tier2_registry_advisory","version_scope":"26.12","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check bookstackapp.com before citing one."
   - "Self-hosting needs PHP, Composer, and MariaDB/MySQL operations; confirm supported versions for your upgrade path."

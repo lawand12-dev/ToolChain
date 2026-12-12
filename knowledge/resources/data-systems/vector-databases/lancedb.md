@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.42.1"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "LanceDB GitHub repository publishes the embedded vector database under the Apache License 2.0.", source_url: "https://github.com/lancedb/lancedb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official LanceDB documentation describes embedded vector tables, indexes, and Python, JavaScript, and Rust SDKs.", source_url: "https://lancedb.github.io/lancedb/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms lancedb/lancedb latest stable version 0.42.1 (accessed 2026-12-12).","source_url":"https://github.com/lancedb/lancedb/releases/tag/v0.42.1","source_tier":"tier2_registry_advisory","version_scope":"0.42.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "LanceDB Cloud pricing and managed feature limits were not verified in this record."

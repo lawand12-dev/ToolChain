@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.8.1"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Vald GitHub repository publishes the vector search engine under the Apache License 2.0.", source_url: "https://github.com/vdaas/vald", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Vald documentation covers agents, indexers, caches, and distributed vector search deployment.", source_url: "https://vald.vdaas.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms vdaas/vald latest stable version 1.8.1 (accessed 2026-12-12).","source_url":"https://github.com/vdaas/vald/releases/tag/v1.8.1","source_tier":"tier2_registry_advisory","version_scope":"1.8.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Vald managed cloud offerings, pricing, and supported Kubernetes versions were not verified in this record."

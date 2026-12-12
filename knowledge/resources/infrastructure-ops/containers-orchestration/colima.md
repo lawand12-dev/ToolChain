@@ -39,11 +39,11 @@ software_status:
   note: "MIT-licensed upstream built on Lima; Colima versions independently of the Lima/runtime/Kubernetes versions it installs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.10.3"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms abiosoft/colima latest stable version 0.10.3 (accessed 2026-12-12)."
+    source_url: https://github.com/abiosoft/colima/releases/tag/v0.10.3
+    source_tier: tier2_registry_advisory
+    version_scope: "0.10.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Colima/Lima release numbers are not pinned here; check abiosoft/colima releases before pinning versions in dev/CI images."
 spec:

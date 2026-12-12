@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Developed openly with the .NET ecosystem; runs cross-platform on .NET.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "13.9.201", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You model domains with types and pipelines on .NET and want ML-style inference with full CLR interop.
@@ -45,6 +45,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: The dotnet/fsharp repository LICENSE.txt states F# is distributed under the MIT License., source_url: 'https://github.com/dotnet/fsharp/blob/main/LICENSE.txt', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: Microsoft's F# documentation describes F# as a functional-first language on .NET with type inference and familiar imperative/object-oriented constructs., source_url: 'https://learn.microsoft.com/en-us/dotnet/fsharp/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id":"ev-003","claim":"GitHub latest release confirms dotnet/fsharp latest stable version 13.9.201 (accessed 2026-12-12).","source_url":"https://github.com/dotnet/fsharp/releases/tag/v13.9.201","source_tier":"tier2_registry_advisory","version_scope":"13.9.201","observed_at":"2026-12-12"}
 unknowns:
   - The exact latest stable F# release bundled with a given .NET SDK was not recorded; check learn.microsoft.com/dotnet/fsharp before pinning.
 spec:

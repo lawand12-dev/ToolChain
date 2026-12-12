@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 connector released independently of the Cloudflare edge/Zero Trust services it connects to."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.12.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms cloudflare/cloudflared latest stable version 2026.12.0 (accessed 2026-12-12)."
+    source_url: https://github.com/cloudflare/cloudflared/releases/tag/2026.12.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2026.12.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest cloudflared release and current Zero Trust/Tunnel plan limits are not pinned here; check cloudflare/cloudflared releases and official Cloudflare docs/pricing before production exposure."
 spec:

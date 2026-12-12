@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "The Pico SDK targets Raspberry Pi RP2040/RP2350 boards such as Pico and Pico 2."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "2.3.1", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build C or C++ firmware for Raspberry Pi Pico-class RP2040/RP2350 boards with CMake."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The raspberrypi/pico-sdk repository LICENSE states the Pico SDK is distributed under the BSD 3-Clause license.", "source_url": "https://github.com/raspberrypi/pico-sdk/blob/master/LICENSE.TXT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Raspberry Pi documentation describes the Pico SDK as C/C++ libraries and tools for RP2040/RP2350 microcontrollers.", "source_url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-sdk.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms raspberrypi/pico-sdk latest stable version 2.3.1 (accessed 2026-12-12).","source_url":"https://github.com/raspberrypi/pico-sdk/releases/tag/2.3.1","source_tier":"tier2_registry_advisory","version_scope":"2.3.1","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest Pico SDK release minor was not recorded; check the Raspberry Pi documentation before pinning."
   - "Whether your board is RP2040 or RP2350 based, and which SDK support level it needs, was not recorded."

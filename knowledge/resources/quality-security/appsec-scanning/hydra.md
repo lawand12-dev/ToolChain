@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "AGPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "Supports many protocols (ssh, ftp, http-post-form, smb, redis, etc.) with per-protocol modules, threading, and stop-on-success options."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "9.9"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms vanhauser-thc/thc-hydra latest stable version 9.9 and license AGPL-3.0 (accessed 2026-12-12)."
+    source_url: https://github.com/vanhauser-thc/thc-hydra/releases/tag/v9.9
+    source_tier: tier2_registry_advisory
+    version_scope: "9.9"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Hydra release and licence terms were not pinned here; check the GitHub repository before pinning/distributing."
   - "Per-protocol module support/options vary by build; verify the pinned build's module list."

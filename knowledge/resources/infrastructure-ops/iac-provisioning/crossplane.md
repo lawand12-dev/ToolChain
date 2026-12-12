@@ -39,11 +39,11 @@ software_status:
   note: "Recorded as cloud_service per catalog brief; operationally Crossplane is a self-hosted in-cluster control plane, not a vendor-hosted SaaS."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.5.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms crossplane/crossplane latest stable version 2.5.0 (accessed 2026-12-12)."
+    source_url: https://github.com/crossplane/crossplane/releases/tag/v2.5.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.5.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Crossplane release number is not pinned in this entry; check crossplane/crossplane releases before pinning."
 spec:

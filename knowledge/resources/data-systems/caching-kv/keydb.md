@@ -19,7 +19,7 @@ links:
   documentation: "https://docs.keydb.dev/"
   repository: "https://github.com/Snapchat/KeyDB"
 license:
-  spdx: null
+  spdx: "BSD-3-Clause"
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "6.3.4"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "KeyDB GitHub repository is a primary source for the multithreaded Redis-compatible database.", source_url: "https://github.com/Snapchat/KeyDB", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official KeyDB documentation describes multithreading, active-active replication, flash storage, and RESP compatibility.", source_url: "https://docs.keydb.dev/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms Snapchat/KeyDB latest stable version 6.3.4 and license BSD-3-Clause (accessed 2026-12-12).","source_url":"https://github.com/Snapchat/KeyDB/releases/tag/v6.3.4","source_tier":"tier2_registry_advisory","version_scope":"6.3.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact KeyDB license terms for community and enterprise editions were not verified in this record."

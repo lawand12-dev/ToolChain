@@ -36,11 +36,11 @@ software_status:
   note: "Official tool for building and publishing Electron applications, with starter templates and packaging/publishing makers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.0.1"
   tracked_majors: []
 fit:
   use_when:
@@ -61,6 +61,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official electron/forge repository publishes the MIT-licensed complete tool for building and publishing Electron applications.", source_url: "https://github.com/electron/forge", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Electron Forge website presents Forge starter templates and the workflow for creating, building, and publishing Electron apps.", source_url: "https://www.electronforge.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms electron/forge latest stable version 8.0.1 (accessed 2026-12-12).","source_url":"https://github.com/electron/forge/releases/tag/v8.0.1","source_tier":"tier2_registry_advisory","version_scope":"8.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Latest stable release number was not pinned for this record; pin the Forge and template versions used to scaffold each project."
   - "Exact starter template and maker/publisher list varies by Forge version; confirm against the docs for your pinned version."

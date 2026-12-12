@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "0.21.1"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Bytewax GitHub repository publishes the stream processing framework under the Apache License 2.0.", source_url: "https://github.com/bytewax/bytewax", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Bytewax documentation describes dataflows, operators, windowing, state, and Kafka connectors.", source_url: "https://docs.bytewax.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms bytewax/bytewax latest stable version 0.21.1 (accessed 2026-12-12).","source_url":"https://github.com/bytewax/bytewax/releases/tag/v0.21.1","source_tier":"tier2_registry_advisory","version_scope":"0.21.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Bytewax Cloud pricing and supported connector versions were not verified in this record."

@@ -39,11 +39,11 @@ software_status:
   note: "MIT upstream; Helmfile releases track compatible Helm 3 versions and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.9.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms helmfile/helmfile latest stable version 1.9.0 (accessed 2026-12-12)."
+    source_url: https://github.com/helmfile/helmfile/releases/tag/v1.9.0
+    source_tier: tier2_registry_advisory
+    version_scope: "1.9.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Helmfile release and supported Helm versions are not pinned here; check helmfile/helmfile releases and pin Helmfile plus Helm/chart versions per repo."
 spec:

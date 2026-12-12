@@ -40,11 +40,11 @@ software_status:
   note: "One executable file containing weights and llama.cpp runtime (Cosmopolitan build) that runs/serves a model with no install step."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.10.7"
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The mozilla-ai/llamafile repository is Apache-2.0 licensed and presents llamafile as a single-file LLM executable.", "source_url": "https://github.com/mozilla-ai/llamafile", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The llamafile README documents running a .llamafile model directly and starting its local server mode.", "source_url": "https://github.com/mozilla-ai/llamafile#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms mozilla-ai/llamafile latest stable version 0.10.7 (accessed 2026-12-12).","source_url":"https://github.com/mozilla-ai/llamafile/releases/tag/0.10.7","source_tier":"tier2_registry_advisory","version_scope":"0.10.7","observed_at":"2026-12-12"}
 unknowns:
   - "Bundled models, chat templates, and server flags vary per llamafile release; pin the exact file and verify its model licence before redistribution."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

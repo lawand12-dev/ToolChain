@@ -29,11 +29,11 @@ software_status:
   note: "Saleor core is BSD-3-Clause open source; dashboard, storefront examples, and cloud services version separately."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.23.54"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Saleor is distributed under the BSD 3-Clause License in the saleor/saleor repository on GitHub.", source_url: "https://github.com/saleor/saleor", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Saleor material presents Saleor as an open-source headless commerce platform built on Python, Django, and PostgreSQL with a GraphQL API and app extensions.", source_url: "https://saleor.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms saleor/saleor latest stable version 3.23.54 (accessed 2026-12-12).","source_url":"https://github.com/saleor/saleor/releases/tag/3.23.54","source_tier":"tier2_registry_advisory","version_scope":"3.23.54","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Saleor patch version was not verified in this revision; check official Saleor releases."
   - "Exact Docker Compose quickstart commands and Saleor Cloud pricing were not pinned in this revision."

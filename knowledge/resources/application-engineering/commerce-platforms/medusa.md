@@ -29,11 +29,11 @@ software_status:
   note: "Medusa core is MIT-licensed; some Enterprise Edition features are excluded from that licence as noted in official comparisons."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.23.2"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Medusa's open-source core is distributed under the MIT License in medusajs/medusa, with RBAC and SSO as Enterprise Edition features per official Medusa comparison material.", source_url: "https://medusajs.com/kb/migrations-and-platforms/open-source-ecommerce-platforms", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Medusa documentation describes a headless commerce platform with a TypeScript framework, modules and workflows, REST Store and Admin API routes, and PostgreSQL storage.", source_url: "https://docs.medusajs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms medusajs/medusa latest stable version 2.23.2 (accessed 2026-12-12).","source_url":"https://github.com/medusajs/medusa/releases/tag/v2.23.2","source_tier":"tier2_registry_advisory","version_scope":"2.23.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Medusa patch version was not verified in this revision; check official Medusa releases."
   - "Medusa Cloud plan pricing and Enterprise Edition feature boundaries were not verified in this revision."

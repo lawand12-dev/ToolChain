@@ -39,11 +39,11 @@ software_status:
   note: "High-performance multi-model/multi-framework server (concurrent models, dynamic batching, gRPC/HTTP) with model-repository deployment."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.75.0"
   lts: null
   tracked_majors: []
 fit:
@@ -69,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The triton-inference-server/server repository is BSD-3-Clause licensed and describes the Triton Inference Server for multi-framework model serving.", "source_url": "https://github.com/triton-inference-server/server", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NVIDIA Triton documentation covers model repositories, backends, dynamic batching, and HTTP/gRPC protocols.", "source_url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms triton-inference-server/server latest stable version 2.75.0 (accessed 2026-12-12).","source_url":"https://github.com/triton-inference-server/server/releases/tag/v2.75.0","source_tier":"tier2_registry_advisory","version_scope":"2.75.0","observed_at":"2026-12-12"}
 unknowns:
   - "Container tags must match your CUDA/driver and backend set; pin the exact tritonserver image per GPU host."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

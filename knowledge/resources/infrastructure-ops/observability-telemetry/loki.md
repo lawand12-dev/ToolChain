@@ -39,11 +39,11 @@ software_status:
   note: "Loki is the log database in the Grafana LGTM stack (Loki, Grafana, Tempo, Mimir/Prometheus)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.7.11"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms grafana/loki latest stable version 3.7.11 (accessed 2026-12-12)."
+    source_url: https://github.com/grafana/loki/releases/tag/v3.7.11
+    source_tier: tier2_registry_advisory
+    version_scope: "3.7.11"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Loki release number is not pinned in this entry; check grafana/loki releases before pinning."
 spec:

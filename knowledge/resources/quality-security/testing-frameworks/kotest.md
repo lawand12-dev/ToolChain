@@ -39,11 +39,11 @@ software_status:
   note: "Runs on JUnit Platform via the JUnit 5 runner; property testing and spec styles are first-class modules."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.2.7"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms kotest/kotest latest stable version 6.2.7 (accessed 2026-12-12)."
+    source_url: https://github.com/kotest/kotest/releases/tag/v6.2.7
+    source_tier: tier2_registry_advisory
+    version_scope: "6.2.7"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Kotest version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "Kotest module layout (runner, property, assertions) varies by major; verify artifacts for the pinned version."

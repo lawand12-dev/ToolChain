@@ -34,11 +34,11 @@ software_status:
   note: "Opinionated interactive shell; deliberately not POSIX-compatible, so scripts stay in sh/Bash."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.9.3"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official fish-shell/fish-shell repository publishes Fish under GPLv2 licence terms.", source_url: "https://github.com/fish-shell/fish-shell", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Fish documentation covers interactive features, syntax, scripting, and configuration for the shell.", source_url: "https://fishshell.com/docs/current/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms fish-shell/fish-shell latest stable version 4.9.3 (accessed 2026-12-12).","source_url":"https://github.com/fish-shell/fish-shell/releases/tag/4.9.3","source_tier":"tier2_registry_advisory","version_scope":"4.9.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Third-party Fisher plugins carry their own licences and maintenance status; vet them separately."

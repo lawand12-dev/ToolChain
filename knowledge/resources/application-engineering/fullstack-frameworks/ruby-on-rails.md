@@ -33,11 +33,11 @@ software_status:
   note: "Rails releases feature versions periodically with LTS-style patch support per release policy."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.1.4.1"
 fit:
   use_when:
     - {statement: "You are building a database-backed Ruby web application that benefits from Active Record, migrations, generators, and server-rendered views.", evidence_ids: ["ev-002"]}
@@ -69,7 +69,13 @@ evidence:
     source_url: "https://guides.rubyonrails.org/getting_started.html"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-unknowns: ["Exact latest Rails version and patch were not verified in this revision; check the official Rails website/download page."]
+  - id: ev-003
+    claim: "GitHub latest release confirms rails/rails latest stable version 8.1.4.1 (accessed 2026-12-12)."
+    source_url: https://github.com/rails/rails/releases/tag/v8.1.4.1
+    source_tier: tier2_registry_advisory
+    version_scope: "8.1.4.1"
+    observed_at: '2026-12-12'
+unknowns: []
 spec:
   domain: "fullstack_web"
   primary_languages: ["Ruby"]

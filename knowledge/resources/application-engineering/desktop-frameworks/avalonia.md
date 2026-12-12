@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "12.2.1"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Avalonia is distributed under the MIT License in the AvaloniaUI/Avalonia repository on GitHub.", source_url: "https://github.com/AvaloniaUI/Avalonia/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Avalonia documentation describes XAML views, Skia rendering, MVVM patterns, and cross-platform targets.", source_url: "https://docs.avaloniaui.net", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms AvaloniaUI/Avalonia latest stable version 12.2.1 (accessed 2026-12-12).","source_url":"https://github.com/AvaloniaUI/Avalonia/releases/tag/12.2.1","source_tier":"tier2_registry_advisory","version_scope":"12.2.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Avalonia releases."
   - "Which advanced controls belong to commercial Avalonia Pro/Xceed offerings was not pinned in this revision."

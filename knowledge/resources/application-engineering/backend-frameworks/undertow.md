@@ -29,11 +29,11 @@ software_status:
   note: "Undertow runs standalone/embedded and as WildFly's web subsystem; exact latest stable release is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.4.4.Final"
   lts: null
   tracked_majors: []
 fit:
@@ -56,6 +56,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The undertow-io/undertow repository LICENSE.txt is the Apache License, Version 2.0 text.", source_url: "https://github.com/undertow-io/undertow/blob/main/LICENSE.txt", source_tier: tier1_official_primary, version_scope: "main", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Undertow site describes a modular, composition-based architecture from a minimal non-blocking handler chain to a full Jakarta Servlet container.", source_url: "https://undertow.io/", source_tier: tier1_official_primary, version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms undertow-io/undertow latest stable version 2.4.4.Final (accessed 2026-12-12).","source_url":"https://github.com/undertow-io/undertow/releases/tag/2.4.4.Final","source_tier":"tier2_registry_advisory","version_scope":"2.4.4.Final","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Undertow release and its servlet/JDK baseline are not pinned here; check the adopted line's official documentation."
   - "WildFly subsystem defaults, clustering, and servlet settings depend on the WildFly release paired with Undertow and were not pinned here."

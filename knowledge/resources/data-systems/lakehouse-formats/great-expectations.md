@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "1.25.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Great Expectations GitHub repository publishes Great Expectations under the Apache License 2.0.", source_url: "https://github.com/great-expectations/great_expectations", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Great Expectations documentation covers contexts, datasources, expectations, and validation runs.", source_url: "https://docs.greatexpectations.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms great-expectations/great_expectations latest stable version 1.25.0 (accessed 2026-12-12).","source_url":"https://github.com/great-expectations/great_expectations/releases/tag/1.25.0","source_tier":"tier2_registry_advisory","version_scope":"1.25.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Classification note: Great Expectations is a data validation framework, not a lakehouse file or table format; it is placed under lakehouse-formats by theme in this record."

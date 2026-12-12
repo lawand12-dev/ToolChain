@@ -39,11 +39,11 @@ software_status:
   note: "Distinguish Apache-2.0 Kong Gateway (this entry) from Kong Enterprise/Konnect commercial offerings."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.9.5"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms Kong/kong latest stable version 3.9.5 (accessed 2026-12-12)."
+    source_url: https://github.com/Kong/kong/releases/tag/3.9.5
+    source_tier: tier2_registry_advisory
+    version_scope: "3.9.5"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Kong Gateway release number is not pinned in this entry; check Kong/kong releases before pinning."
 spec:

@@ -29,11 +29,11 @@ software_status:
   note: "Kanidm is a self-hosted server written in Rust; you operate its directory and replication yourself."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.12.3"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The kanidm/kanidm repository distributes Kanidm under the MPL-2.0 License.", source_url: "https://github.com/kanidm/kanidm", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kanidm documentation covers the server, LDAP and OAuth2/OIDC integration, and Unix account tooling.", source_url: "https://kanidm.github.io/kanidm_docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms kanidm/kanidm latest stable version 1.12.3 (accessed 2026-12-12).","source_url":"https://github.com/kanidm/kanidm/releases/tag/v1.12.3","source_tier":"tier2_registry_advisory","version_scope":"1.12.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Kanidm version was not verified in this revision; check official Kanidm releases."
   - "Exact latest stable Kanidm version was not verified in this revision; check the Kanidm releases."

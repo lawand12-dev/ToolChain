@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Kconfig/CMake-driven; supports hundreds of boards via devicetree.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "4.5.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You build firmware for constrained MCUs (sensors, BLE, industrial) across vendors with a modern RTOS and drivers.
@@ -44,6 +44,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: The zephyrproject-rtos/zephyr repository LICENSE states Zephyr is distributed under the Apache License 2.0., source_url: 'https://github.com/zephyrproject-rtos/zephyr/blob/main/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: Official Zephyr documentation describes Zephyr as a scalable real-time operating system for resource-constrained devices with extensive board support., source_url: 'https://docs.zephyrproject.org/latest/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id":"ev-003","claim":"GitHub latest release confirms zephyrproject-rtos/zephyr latest stable version 4.5.0 (accessed 2026-12-12).","source_url":"https://github.com/zephyrproject-rtos/zephyr/releases/tag/v4.5.0","source_tier":"tier2_registry_advisory","version_scope":"4.5.0","observed_at":"2026-12-12"}
 unknowns:
   - The exact latest stable Zephyr LTS minor was not recorded; check docs.zephyrproject.org/releases before pinning an LTS.
 spec:

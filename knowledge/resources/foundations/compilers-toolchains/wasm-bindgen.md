@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "wasm-bindgen is the standard Rust-to-JavaScript WebAssembly binding generator."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "0.2.130", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You compile Rust to WebAssembly and need generated JavaScript bindings for types, functions, and DOM interop."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The wasm-bindgen/wasm-bindgen repository LICENSE-APACHE file states the project is also distributed under the MIT licence in LICENSE-MIT, dual-licensed.", "source_url": "https://github.com/wasm-bindgen/wasm-bindgen/blob/main/LICENSE-APACHE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "wasm-bindgen documentation describes generating JavaScript bindings for Rust WebAssembly modules.", "source_url": "https://rustwasm.github.io/wasm-bindgen/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms wasm-bindgen/wasm-bindgen latest stable version 0.2.130 (accessed 2026-12-12).","source_url":"https://github.com/wasm-bindgen/wasm-bindgen/releases/tag/0.2.130","source_tier":"tier2_registry_advisory","version_scope":"0.2.130","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable wasm-bindgen 0.2.x minor was not recorded; check the crate page before pinning a version."
   - "Whether your bundler targets browser, Node, or Deno WebAssembly hosts was not recorded."

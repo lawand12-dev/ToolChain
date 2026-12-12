@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream (Google-originated); Jsonnet and any library/bundler versions should be pinned per project."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.22.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms google/jsonnet latest stable version 0.22.0 (accessed 2026-12-12)."
+    source_url: https://github.com/google/jsonnet/releases/tag/v0.22.0
+    source_tier: tier2_registry_advisory
+    version_scope: "0.22.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Jsonnet release and library ecosystem versions are not pinned here; check google/jsonnet releases and pin Jsonnet/library versions per project."
 spec:

@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: []
 pricing:
@@ -39,7 +39,7 @@ software_status:
   note: "Original pre-native Go fuzzer; modern Go has built-in fuzzing (go test -fuzz), so check current maintenance status before adopting."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms dvyukov/go-fuzz license Apache-2.0 (accessed 2026-12-12)."
+    source_url: https://github.com/dvyukov/go-fuzz/releases/latest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-12'
 unknowns:
   - "go-fuzz license was not evidenced in this entry (no SPDX claimed); verify the repository LICENSE before redistributing or vendoring it."
   - "Original go-fuzz versus modern Go native fuzzing: Go 1.18+ has built-in `go test -fuzz`; whether the external tool is still maintained for new projects was not verified here."

@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.44.3"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Statamic CMS is distributed under its own LICENSE.md in statamic/cms, so no single SPDX identifier is claimed here.", source_url: "https://github.com/statamic/cms/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Statamic documentation covers installation, collections, entries, the control panel, Antlers templating, and headless/API delivery.", source_url: "https://statamic.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms statamic/cms latest stable version 6.44.3 (accessed 2026-12-12).","source_url":"https://github.com/statamic/cms/releases/tag/v6.44.3","source_tier":"tier2_registry_advisory","version_scope":"6.44.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Statamic releases."
   - "Current Statamic production licensing tiers were not verified in this revision."

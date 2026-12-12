@@ -29,11 +29,11 @@ software_status:
   note: "Hanami 2 organises apps into slices with actions as the request units; persistence is provided by separate Hanami/ROM layers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.0.3"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Hanami is distributed under the MIT License in the hanami/hanami repository on GitHub.", source_url: "https://github.com/hanami/hanami", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Hanami site and documentation present Hanami actions, routing, slices, and application structure for Ruby web apps.", source_url: "https://hanamirb.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms hanami/hanami latest stable version 3.0.3 (accessed 2026-12-12).","source_url":"https://github.com/hanami/hanami/releases/tag/v3.0.3","source_tier":"tier2_registry_advisory","version_scope":"3.0.3","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Hanami version was not verified in this revision; check the official Hanami releases."
   - "Exact ROM/persistence component versions recommended with the adopted Hanami release were not pinned in this revision."

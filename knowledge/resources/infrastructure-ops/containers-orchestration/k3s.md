@@ -39,11 +39,11 @@ software_status:
   note: "K3s tracks Kubernetes releases closely and is intended for edge, IoT, CI, and small production clusters."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.37.3+k3s1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms k3s-io/k3s latest stable version 1.37.3+k3s1 (accessed 2026-12-12)."
+    source_url: https://github.com/k3s-io/k3s/releases/tag/v1.37.3+k3s1
+    source_tier: tier2_registry_advisory
+    version_scope: "1.37.3+k3s1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable K3s release number is not pinned in this entry; check k3s-io/k3s releases and track matching Kubernetes versions before pinning."
 spec:

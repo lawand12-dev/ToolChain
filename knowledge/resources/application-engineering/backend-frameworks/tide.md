@@ -29,11 +29,11 @@ software_status:
   note: "Upstream Tide development has slowed with its async-std ecosystem; verify maintenance status before adopting for new services."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.17.0-beta.1"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Tide is distributed under MIT OR Apache-2.0 terms in the http-rs/tide repository on GitHub.", source_url: "https://github.com/http-rs/tide/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tide documentation describes routing, middleware, request and response handling, sessions, and serving on async-std.", source_url: "https://docs.rs/tide/latest/tide/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms http-rs/tide latest stable version 0.17.0-beta.1 (accessed 2026-12-12).","source_url":"https://github.com/http-rs/tide/releases/tag/v0.17.0-beta.1","source_tier":"tier2_registry_advisory","version_scope":"0.17.0-beta.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Tide releases."
   - "Tide release cadence and maintainer activity were not pinned beyond its maintenance-mode status."

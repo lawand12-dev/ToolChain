@@ -34,11 +34,11 @@ software_status:
   note: "Windows-only Scintilla editor; a Notepad replacement with macros, plug-ins, and multi-file replace."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "8.9.9.1"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official notepad-plus-plus/notepad-plus-plus repository publishes Notepad++ under GPLv3-or-later terms.", source_url: "https://github.com/notepad-plus-plus/notepad-plus-plus", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Notepad++ documentation covers editing features, plug-ins, macros, settings, and supported languages.", source_url: "https://notepad-plus-plus.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms notepad-plus-plus/notepad-plus-plus latest stable version 8.9.9.1 (accessed 2026-12-12).","source_url":"https://github.com/notepad-plus-plus/notepad-plus-plus/releases/tag/v8.9.9.1","source_tier":"tier2_registry_advisory","version_scope":"8.9.9.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check notepad-plus-plus.org downloads before citing one."
   - "Plug-in licences and maintenance vary per plug-in; confirm terms for any plug-in you standardise on."

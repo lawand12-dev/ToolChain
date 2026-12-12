@@ -39,11 +39,11 @@ software_status:
   note: "Apache-2.0 upstream; CUE language/module versions should be pinned per project as the 0.x line evolves."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.18.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms cue-lang/cue latest stable version 0.18.0 (accessed 2026-12-12)."
+    source_url: https://github.com/cue-lang/cue/releases/tag/v0.18.0
+    source_tier: tier2_registry_advisory
+    version_scope: "0.18.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable CUE release/module ecosystem state is not pinned here; check cue-lang/cue releases and pin CUE/module versions per project."
 spec:

@@ -39,11 +39,11 @@ software_status:
   note: "Validates workflow YAML/expressions, shellcheck/scoped shell, and popular-actions metadata; popular-action checks can use network metadata unless disabled."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.7.12"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms rhysd/actionlint latest stable version 1.7.12 (accessed 2026-12-12)."
+    source_url: https://github.com/rhysd/actionlint/releases/tag/v1.7.12
+    source_tier: tier2_registry_advisory
+    version_scope: "1.7.12"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable actionlint version was not pinned in this entry; check GitHub releases before pinning."
   - "Popular-actions database freshness and affected-check behaviour vary by version; pin the binary used in CI."

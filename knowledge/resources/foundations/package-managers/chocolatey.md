@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Core CLI is open source Apache-2.0; licensed extensions add business features on top."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: semver, latest_stable: "2.8.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You provision Windows developer machines or servers installing software by script from the community repository."
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The chocolatey/choco repository LICENSE states the Chocolatey CLI is distributed under the Apache License 2.0.", "source_url": "https://github.com/chocolatey/choco", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Chocolatey documentation describes Chocolatey for Windows software management, the CLI, community repository, and licensed-extension offerings.", "source_url": "https://docs.chocolatey.org/en-us/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms chocolatey/choco latest stable version 2.8.0 (accessed 2026-12-12).","source_url":"https://github.com/chocolatey/choco/releases/tag/2.8.0","source_tier":"tier2_registry_advisory","version_scope":"2.8.0","observed_at":"2026-12-12"}
 unknowns:
   - "The exact latest stable Chocolatey CLI minor was not recorded; check docs.chocolatey.org before scripting output."
   - "Which features require the licensed Chocolatey for Business tier was not recorded."

@@ -29,11 +29,11 @@ software_status:
   note: "Embeddable C/C++ web server library; optional CGI, SSL, and Lua support are build options."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.16"
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "CivetWeb GitHub repository states its mission is an easy-to-use C (C/C++) embeddable web server with optional CGI, SSL and Lua support, and that CivetWeb has an MIT license.", source_url: "https://github.com/civetweb/civetweb", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "CivetWeb repository documentation describes using CivetWeb as a library to add web server capability to applications, with optional CGI, SSL, and Lua support.", source_url: "https://github.com/civetweb/civetweb/blob/master/docs/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms civetweb/civetweb latest stable version 1.16 (accessed 2026-12-12).","source_url":"https://github.com/civetweb/civetweb/releases/tag/v1.16","source_tier":"tier2_registry_advisory","version_scope":"1.16","observed_at":"2026-12-12"}
 unknowns:
   - "Latest stable CivetWeb version is not pinned in this record; check civetweb/civetweb releases before adopting a line."
   - "Which optional features (SSL, Lua, CGI) are enabled in a given build was not verified; confirm build flags for the pinned version."

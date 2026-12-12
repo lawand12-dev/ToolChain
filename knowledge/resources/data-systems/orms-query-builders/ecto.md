@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "3.4.5"
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Ecto GitHub repository states Ecto is licensed under the Apache License, Version 2.0, and lists SQL database adapters.", source_url: "https://github.com/elixir-ecto/ecto", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Ecto documentation describes schemas, changesets, queries, and repositories for Elixir data mapping.", source_url: "https://hexdocs.pm/ecto", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms elixir-ecto/ecto latest stable version 3.4.5 (accessed 2026-12-12).","source_url":"https://github.com/elixir-ecto/ecto/releases/tag/v3.4.5","source_tier":"tier2_registry_advisory","version_scope":"3.4.5","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "ecto_sql and per-database adapter version compatibility were not verified in this record."

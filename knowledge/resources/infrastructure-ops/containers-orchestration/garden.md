@@ -39,11 +39,11 @@ software_status:
   note: "MPL-2.0 upstream (garden-io/garden) with Garden Cloud services on top; exact latest stable release is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.14.20"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "main"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms garden-io/garden latest stable version 0.14.20 (accessed 2026-12-12)."
+    source_url: https://github.com/garden-io/garden/releases/tag/0.14.20
+    source_tier: tier2_registry_advisory
+    version_scope: "0.14.20"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Garden release, plugin version compatibility, and Garden Cloud pricing/limits are not pinned here; check official Garden docs/releases."
 spec:

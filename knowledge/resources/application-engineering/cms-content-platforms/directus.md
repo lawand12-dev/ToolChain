@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "12.7.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Directus describes its source-available headless CMS and data platform on the official Directus site; the exact licence expression for this record was not verified.", source_url: "https://directus.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Directus documentation covers installation, the data studio, REST and GraphQL APIs, realtime subscriptions, authentication, and access control.", source_url: "https://directus.io/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms directus/directus latest stable version 12.7.0 (accessed 2026-12-12).","source_url":"https://github.com/directus/directus/releases/tag/v12.7.0","source_tier":"tier2_registry_advisory","version_scope":"12.7.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Directus releases."
   - "Exact licence expression per Directus version and Directus Cloud pricing were not verified in this revision."

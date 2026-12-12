@@ -37,11 +37,11 @@ software_status:
   note: "Linux Foundation collaborative project; BMC firmware stacks version independently per-vendor even when built from the same OpenBMC upstream."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: "2.18.0"
   lts: null
   tracked_majors: []
 fit:
@@ -88,6 +88,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms openbmc/openbmc latest stable version 2.18.0 (accessed 2026-12-12)."
+    source_url: https://github.com/openbmc/openbmc/releases/tag/2.18.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.18.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable OpenBMC release is not pinned here; check official OpenBMC release notes/wiki and pin the BMC image per platform/vendor build."
   - "Exact licence terms are not pinned in this record; verify licences in the openbmc/openbmc repository before redistribution or compliance sign-off."

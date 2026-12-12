@@ -39,11 +39,11 @@ software_status:
   note: "Standard incremental sync/backup workhorse on Unix-like systems."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: "3.5.2"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "rsync is free software published under GPL-3.0-or-later terms by the rsync project.", source_url: "https://rsync.samba.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official rsync documentation covers local/remote/daemon modes, archive mode, delta transfer, filters, and SSH transport.", source_url: "https://rsync.samba.org/documentation.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms RsyncProject/rsync latest stable version 3.5.2 (accessed 2026-12-12).","source_url":"https://github.com/RsyncProject/rsync/releases/tag/v3.5.2","source_tier":"tier2_registry_advisory","version_scope":"3.5.2","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable rsync release was not pinned for this record on 2026-12-11; check rsync.samba.org news before citing one."
   - "Protocol-version and feature differences between distro builds (daemon, ACL/xattr support) were not pinned per-distribution."

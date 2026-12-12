@@ -38,11 +38,11 @@ software_status:
   note: "Thousands of checks against a server's web root and configuration, with tuning/outfile options for assessments."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.6.1"
   lts: null
   tracked_majors: []
 fit:
@@ -82,6 +82,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms sullo/nikto latest stable version 2.6.1 (accessed 2026-12-12)."
+    source_url: https://github.com/sullo/nikto/releases/tag/2.6.1
+    source_tier: tier2_registry_advisory
+    version_scope: "2.6.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Nikto version was not pinned in this entry; check GitHub releases before pinning."
   - "Nikto's check database updates over time; pin versions for comparable assessment results."

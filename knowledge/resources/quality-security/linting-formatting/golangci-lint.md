@@ -39,11 +39,11 @@ software_status:
   note: "Caches results and runs enabled linters concurrently; linter set is configured in .golangci.yml."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.16.0"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms golangci/golangci-lint latest stable version 2.16.0 (accessed 2026-12-12)."
+    source_url: https://github.com/golangci/golangci-lint/releases/tag/v2.16.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.16.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable golangci-lint version was not pinned in this entry; check releases and linter compatibility per Go version."
   - "New linters enabled by default in a major upgrade can surface large warning backlogs."

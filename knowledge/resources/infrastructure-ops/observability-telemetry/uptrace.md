@@ -23,7 +23,7 @@ links:
   pricing: "https://uptrace.dev/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: "AGPL-3.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -39,11 +39,11 @@ software_status:
   note: "Self-hosted backend plus hosted/commercial tiers exist; license boundary between open core and commercial features is recorded as unknown here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.2.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "main"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms uptrace/uptrace latest stable version 2.2.0 and license AGPL-3.0 (accessed 2026-12-12)."
+    source_url: https://github.com/uptrace/uptrace/releases/tag/v2.2.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.2.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact SPDX licensing for every Uptrace component/tier and current cloud pricing are not pinned here; verify on the official repository LICENSE and pricing pages before redistribution or budgeting."
 spec:

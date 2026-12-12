@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Propel GitHub repository publishes Propel under the MIT License.", source_url: https://github.com/propelorm/Propel2, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Propel documentation covers schema definitions, model generation, queries, and migrations.", source_url: https://propelorm.org/documentation/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms propelorm/Propel2 latest stable version 2.0.1 (accessed 2026-12-12).","source_url":"https://github.com/propelorm/Propel2/releases/tag/2.0.1","source_tier":"tier2_registry_advisory","version_scope":"2.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Propel generator behaviour and database platform support per major version were not verified in this record."

@@ -38,11 +38,11 @@ software_status:
   note: "MIT-licensed upstream; k3d versions independently of the K3s and Kubernetes versions it installs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.9.0"
   lts: null
   tracked_majors: []
 fit:
@@ -96,6 +96,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms k3d-io/k3d latest stable version 5.9.0 (accessed 2026-12-12)."
+    source_url: https://github.com/k3d-io/k3d/releases/tag/v5.9.0
+    source_tier: tier2_registry_advisory
+    version_scope: "5.9.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable k3d release number is not pinned here; check k3d-io/k3d releases before pinning in dev/CI images."
 spec:

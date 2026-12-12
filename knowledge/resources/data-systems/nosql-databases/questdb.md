@@ -35,11 +35,11 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "10.3.0"
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "QuestDB LICENSE.txt on GitHub is the Apache License 2.0 text, and QuestDB terms state open source is Apache-2.0.", source_url: "https://github.com/questdb/questdb/blob/master/LICENSE.txt", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official QuestDB documentation describes its columnar time-series engine, SQL, and ingestion protocols.", source_url: "https://questdb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms questdb/questdb latest stable version 10.3.0 (accessed 2026-12-12).","source_url":"https://github.com/questdb/questdb/releases/tag/10.3.0","source_tier":"tier2_registry_advisory","version_scope":"10.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "QuestDB Cloud and Enterprise pricing and feature boundaries were not verified in this record."

@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "8.2.0.1"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Aerospike server GitHub repository publishes the server under the AGPL-3.0 license for the community edition.", source_url: "https://github.com/aerospike/aerospike-server", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Aerospike documentation covers clusters, namespaces, indexes, replication, and client APIs.", source_url: "https://aerospike.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms aerospike/aerospike-server latest stable version 8.2.0.1 (accessed 2026-12-12).","source_url":"https://github.com/aerospike/aerospike-server/releases/tag/8.2.0.1","source_tier":"tier2_registry_advisory","version_scope":"8.2.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Aerospike enterprise feature boundaries and managed pricing were not verified in this record."

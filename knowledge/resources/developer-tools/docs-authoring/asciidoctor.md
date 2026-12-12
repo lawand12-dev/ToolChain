@@ -34,11 +34,11 @@ software_status:
   note: "Reference open-source AsciiDoc processor; Antora and many book pipelines build on Asciidoctor.js or the Ruby implementation."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.0.26"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official asciidoctor/asciidoctor repository publishes Asciidoctor under the MIT licence terms.", source_url: "https://github.com/asciidoctor/asciidoctor", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Asciidoctor documentation covers the CLI, attributes, extensions, and converting AsciiDoc documents.", source_url: "https://docs.asciidoctor.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms asciidoctor/asciidoctor latest stable version 2.0.26 (accessed 2026-12-12).","source_url":"https://github.com/asciidoctor/asciidoctor/releases/tag/v2.0.26","source_tier":"tier2_registry_advisory","version_scope":"2.0.26","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "PDF conversion uses the separate asciidoctor-pdf toolchain; its version is tracked independently of the core converter."

@@ -39,11 +39,11 @@ software_status:
   note: "Jaeger v1 components are being succeeded by the Jaeger v2 (OpenTelemetry-native) architecture; check migration docs."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2.23.0"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms jaegertracing/jaeger latest stable version 2.23.0 (accessed 2026-12-12)."
+    source_url: https://github.com/jaegertracing/jaeger/releases/tag/v2.23.0
+    source_tier: tier2_registry_advisory
+    version_scope: "2.23.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Jaeger release number (including the v1-to-v2 transition state) is not pinned in this entry; check jaegertracing/jaeger releases."
 spec:

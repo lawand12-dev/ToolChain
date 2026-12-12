@@ -39,11 +39,11 @@ software_status:
   note: "MPL-2.0 upstream from Sidero Labs; Talos versions track Kubernetes/Linux releases and the optional enterprise tier adds assurance/support on the same OS."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.14.8"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms siderolabs/talos latest stable version 1.14.8 (accessed 2026-12-12)."
+    source_url: https://github.com/siderolabs/talos/releases/tag/v1.14.8
+    source_tier: tier2_registry_advisory
+    version_scope: "1.14.8"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Talos Linux release is not pinned here; check siderolabs/talos releases and pin Talos, Kubernetes, and image-factory extension versions per cluster."
 spec:

@@ -39,11 +39,11 @@ software_status:
   note: "Self-hosted Zipkin server; instrumentation libraries (Brave/OpenTelemetry Zipkin exporter) version independently of the server."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.6.1"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms openzipkin/zipkin latest stable version 3.6.1 (accessed 2026-12-12)."
+    source_url: https://github.com/openzipkin/zipkin/releases/tag/3.6.1
+    source_tier: tier2_registry_advisory
+    version_scope: "3.6.1"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Zipkin server release number is not pinned here; check openzipkin/zipkin releases before pinning container images."
 spec:

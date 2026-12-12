@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: "Apache-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -38,7 +38,7 @@ software_status:
   note: "GitHub marks the official repository archived and read-only (2026-07-20); remote evaluation is offered via the project evaluator endpoints."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -63,6 +63,7 @@ security:
   trust_notes: "Evaluation executes model-generated code; run it in a sandbox with no credentials, and note the official repository is archived/read-only."
 evidence:
   - {id: "ev-001", claim: "The official bigcode-project/bigcodebench repository defines BigCodeBench as function-level tasks with complex instructions and diverse function calls, with remote evaluation.", source_url: "https://github.com/bigcode-project/bigcodebench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-002","claim":"GitHub latest release confirms bigcode-project/bigcodebench license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/bigcode-project/bigcodebench/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "A licence expression covering benchmark code, task data, and tests was not pinned in this record; confirm terms in the repository before redistributing data."
   - "The official repository was archived (read-only) in 2026; confirm which dataset mirror and evaluator endpoint remain authoritative for your run."

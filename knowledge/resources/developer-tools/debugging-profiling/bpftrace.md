@@ -35,11 +35,11 @@ software_status:
   note: "AWK-inspired eBPF front end for tracing kernel tracepoints, kprobes, and USDT probes on production Linux systems."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.27.1"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official bpftrace/bpftrace repository publishes bpftrace under the Apache-2.0 licence in its LICENSE file.", source_url: "https://github.com/bpftrace/bpftrace", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official bpftrace README documents the tracing language, probes, one-liners, and installation requirements.", source_url: "https://github.com/bpftrace/bpftrace/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms bpftrace/bpftrace latest stable version 0.27.1 (accessed 2026-12-12).","source_url":"https://github.com/bpftrace/bpftrace/releases/tag/v0.27.1","source_tier":"tier2_registry_advisory","version_scope":"0.27.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages lag upstream."
   - "Kernel BTF and eBPF feature availability varies by distro kernel; verify probe support on the target host."

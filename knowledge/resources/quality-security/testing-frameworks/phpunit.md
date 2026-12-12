@@ -39,11 +39,11 @@ software_status:
   note: "Reference PHP test runner; requires a PHP version matching the chosen PHPUnit major."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "13.5.2"
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms sebastianbergmann/phpunit latest stable version 13.5.2 (accessed 2026-12-12)."
+    source_url: https://github.com/sebastianbergmann/phpunit/releases/tag/13.5.2
+    source_tier: tier2_registry_advisory
+    version_scope: "13.5.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable PHPUnit version was not pinned in this entry; confirm the major matching your PHP version before installing."
   - "Exact PHP version floor per PHPUnit major needs checking against the release you select."

@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/idavidrein/gpqa"
   changelog: null
 license:
-  spdx: null
+  spdx: "MIT"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -35,7 +35,7 @@ software_status:
   note: "Expert-written Google-proof graduate science questions used to probe frontier model knowledge and reasoning."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official idavidrein/gpqa repository publishes the GPQA graduate-level Google-proof Q&A benchmark and baselines.", source_url: "https://github.com/idavidrein/gpqa", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The GPQA paper describes expert-written graduate-level multiple-choice questions in biology, physics, and chemistry.", source_url: "https://arxiv.org/abs/2311.12022", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms idavidrein/gpqa license MIT (accessed 2026-12-12).","source_url":"https://github.com/idavidrein/gpqa/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact dataset access terms and licence expression were not pinned for this record on 2026-12-11; confirm in the repository before redistributing items."
   - "Latest stable dataset release/variant names and sizes were not pinned for this record; cite the GPQA variant you scored."

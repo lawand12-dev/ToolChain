@@ -35,11 +35,11 @@ software_status:
   note: "Community Edition is the universal JDBC/ODBC client; commercial editions add drivers and enterprise features."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.3.0"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dbeaver/dbeaver repository publishes the Community Edition under the Apache License 2.0 terms.", source_url: "https://github.com/dbeaver/dbeaver", source_tier: "tier1_official_primary", version_scope: "Community Edition", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official DBeaver documentation/wiki covers connections, editors, drivers, ER diagrams, and data transfer features.", source_url: "https://github.com/dbeaver/dbeaver/wiki", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms dbeaver/dbeaver latest stable version 26.3.0 (accessed 2026-12-12).","source_url":"https://github.com/dbeaver/dbeaver/releases/tag/26.3.0","source_tier":"tier2_registry_advisory","version_scope":"26.3.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Community versus PRO driver and feature boundaries change over time; verify current terms before standardising on PRO features."

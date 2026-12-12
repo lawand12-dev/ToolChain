@@ -34,11 +34,11 @@ software_status:
   note: "MongoDB's official GUI, shipped alongside mongosh and the MongoDB shell ecosystem; actively developed by MongoDB."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "1.53.4"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "MongoDB's official Compass page presents Compass as the visual GUI for exploring MongoDB data, for builders and business users alike.", source_url: "https://www.mongodb.com/products/tools/compass", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "MongoDB Compass documentation covers connecting, browsing collections, query and aggregation builders, and schema views.", source_url: "https://www.mongodb.com/docs/compass/current/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms mongodb-js/compass latest stable version 1.53.4 (accessed 2026-12-12).","source_url":"https://github.com/mongodb-js/compass/releases/tag/v1.53.4","source_tier":"tier2_registry_advisory","version_scope":"1.53.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check mongodb.com downloads before citing one."
   - "No single SPDX identifier is recorded here; Compass terms are set by MongoDB and should be checked before redistribution."

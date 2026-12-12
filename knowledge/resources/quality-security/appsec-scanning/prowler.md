@@ -39,11 +39,11 @@ software_status:
   note: "Runs hundreds of checks with severity/compliance filtering and SARIF/HTML/CSV outputs for audit evidence."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.55.0"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms prowler-cloud/prowler latest stable version 5.55.0 (accessed 2026-12-12)."
+    source_url: https://github.com/prowler-cloud/prowler/releases/tag/5.55.0
+    source_tier: tier2_registry_advisory
+    version_scope: "5.55.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable Prowler version was not pinned in this entry; check GitHub releases before pinning."
   - "Hosted Prowler app/Hub features are separate from the open-source CLI; verify boundaries for your pinned version."

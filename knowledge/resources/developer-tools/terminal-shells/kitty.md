@@ -35,11 +35,11 @@ software_status:
   note: "Fast GPU terminal with the kitty graphics protocol and kittens (diff, ssh, themes); Linux and macOS are the primary platforms."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.51.1"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official kovidgoyal/kitty repository publishes Kitty under the GPL-3.0 licence.", source_url: "https://github.com/kovidgoyal/kitty", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kitty documentation covers configuration, kittens, graphics support, and key handling for the terminal.", source_url: "https://sw.kovidgoyal.net/kitty/faq.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms kovidgoyal/kitty latest stable version 0.51.1 (accessed 2026-12-12).","source_url":"https://github.com/kovidgoyal/kitty/releases/tag/v0.51.1","source_tier":"tier2_registry_advisory","version_scope":"0.51.1","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

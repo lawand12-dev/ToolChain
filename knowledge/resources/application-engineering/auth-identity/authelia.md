@@ -29,11 +29,11 @@ software_status:
   note: "Authelia is a self-hosted server, not a hosted SaaS; you operate it in front of your reverse proxy."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "4.39.28"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The authelia/authelia repository distributes Authelia under the Apache-2.0 License.", source_url: "https://github.com/authelia/authelia", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Authelia documentation covers deployment, forward auth, multi-factor authentication, and identity providers.", source_url: "https://www.authelia.com/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms authelia/authelia latest stable version 4.39.28 (accessed 2026-12-12).","source_url":"https://github.com/authelia/authelia/releases/tag/v4.39.28","source_tier":"tier2_registry_advisory","version_scope":"4.39.28","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable Authelia version was not verified in this revision; check official Authelia releases."
   - "Exact latest stable Authelia version was not verified in this revision; check the Authelia releases."

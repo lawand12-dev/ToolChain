@@ -39,11 +39,11 @@ software_status:
   note: "Tempo OSS is AGPL-3.0-only; scaling it (ingesters, compactors, queriers) is a distributed-system deployment, not a single binary for production."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "3.1.2"
   lts: null
   tracked_majors: []
 fit:
@@ -97,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms grafana/tempo latest stable version 3.1.2 (accessed 2026-12-12)."
+    source_url: https://github.com/grafana/tempo/releases/tag/v3.1.2
+    source_tier: tier2_registry_advisory
+    version_scope: "3.1.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable Tempo release number is not pinned in this entry; check grafana/tempo releases before pinning."
 spec:

@@ -39,11 +39,11 @@ software_status:
   note: "Hosted cloud rolls continuously while server/clients release independently; components carry open-source licenses (confirm per-component terms)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026.11.3"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms bitwarden/server latest stable version 2026.11.3 (accessed 2026-12-12)."
+    source_url: https://github.com/bitwarden/server/releases/tag/v2026.11.3
+    source_tier: tier2_registry_advisory
+    version_scope: "2026.11.3"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact current plan pricing/limits per product (Passwords, Secrets Manager, enterprise) and latest server release are not pinned here; check official Bitwarden pricing/help and bitwarden/server releases."
 spec:

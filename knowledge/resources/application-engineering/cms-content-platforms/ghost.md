@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "6.83.0"
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ghost is distributed under the MIT License in the TryGhost/Ghost repository on GitHub.", source_url: "https://github.com/TryGhost/Ghost/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ghost documentation covers installing Ghost, themes, the Content and Admin APIs, memberships, and newsletters.", source_url: "https://ghost.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms TryGhost/Ghost latest stable version 6.83.0 (accessed 2026-12-12).","source_url":"https://github.com/TryGhost/Ghost/releases/tag/v6.83.0","source_tier":"tier2_registry_advisory","version_scope":"6.83.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Ghost releases."
   - "Ghost(Pro) hosted pricing and limits were not verified in this revision."

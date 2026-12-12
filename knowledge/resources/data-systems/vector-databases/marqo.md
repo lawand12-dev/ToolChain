@@ -36,11 +36,11 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: "2.26.0"
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Marqo GitHub repository publishes the vector search engine under the Apache License 2.0.", source_url: "https://github.com/marqo-ai/marqo", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Marqo documentation covers indexes, hybrid search, document ingestion, and inference settings.", source_url: "https://docs.marqo.ai/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms marqo-ai/marqo latest stable version 2.26.0 (accessed 2026-12-12).","source_url":"https://github.com/marqo-ai/marqo/releases/tag/2.26.0","source_tier":"tier2_registry_advisory","version_scope":"2.26.0","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Marqo Cloud pricing, region availability, and default model versions were not verified in this record."

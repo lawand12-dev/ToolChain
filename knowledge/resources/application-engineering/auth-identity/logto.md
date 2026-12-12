@@ -13,7 +13,7 @@ maintainer: {name: "Logto", type: "company", url: "https://logto.io"}
 external_ids: {github_repo: "logto-io/logto"}
 links: {official_site: "https://logto.io", documentation: "https://docs.logto.io/", repository: "https://github.com/logto-io/logto", changelog: null, pricing: "https://logto.io/pricing", security_advisories: null}
 license:
-  spdx: null
+  spdx: "MPL-2.0"
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -29,7 +29,7 @@ software_status:
   note: "Open-core model: Logto Cloud is proprietary SaaS while a self-hostable core exists; license for cloud parts is recorded as unknown here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
@@ -57,6 +57,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Logto presents Logto Cloud and self-hostable customer identity on logto.io as its official product site.", source_url: "https://logto.io", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Logto documentation covers getting started, authentication flows, organizations/RBAC, and SDK integration.", source_url: "https://docs.logto.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms logto-io/logto license MPL-2.0 (accessed 2026-12-12).","source_url":"https://github.com/logto-io/logto/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable version was not verified in this revision; check official Logto releases."
   - "Logto Cloud pricing, MAU limits, and the open-core/proprietary feature boundary were not verified in this revision."

@@ -34,11 +34,11 @@ software_status:
   note: "Sysdig's open-source kernel-event tracing CLI, sibling to the commercial Sysdig platform and historically the base for Falco rules."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.41.4"
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official draios/sysdig repository publishes Sysdig under the Apache-2.0 licence as a system-level visibility tool.", source_url: "https://github.com/draios/sysdig", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sysdig documentation documents Sysdig's official product/documentation surface.", source_url: "https://docs.sysdig.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms draios/sysdig latest stable version 0.41.4 (accessed 2026-12-12).","source_url":"https://github.com/draios/sysdig/releases/tag/0.41.4","source_tier":"tier2_registry_advisory","version_scope":"0.41.4","observed_at":"2026-12-12"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Kernel driver/probe compatibility varies by kernel version; verify support before rolling out widely."

@@ -39,11 +39,11 @@ software_status:
   note: "Implemented in Haskell; usually integrated via editor plugins, CI, or pre-commit hooks."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "0.12.0"
   lts: null
   tracked_majors: []
 fit:
@@ -76,6 +76,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms koalaman/shellcheck latest stable version 0.12.0 (accessed 2026-12-12)."
+    source_url: https://github.com/koalaman/shellcheck/releases/tag/v0.12.0
+    source_tier: tier2_registry_advisory
+    version_scope: "0.12.0"
+    observed_at: '2026-12-12'
 unknowns:
   - "Exact latest stable ShellCheck version was not pinned in this entry; check GitHub releases before pinning."
   - "Editor/CI integration details vary by platform and need local verification."

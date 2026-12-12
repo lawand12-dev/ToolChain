@@ -39,11 +39,11 @@ software_status:
   note: "MIT-licensed upstream that versions itself and its consumers by analysed commits; pin the tool and plugin versions per repo."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "26.0.2"
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: "GitHub latest release confirms semantic-release/semantic-release latest stable version 26.0.2 (accessed 2026-12-12)."
+    source_url: https://github.com/semantic-release/semantic-release/releases/tag/v26.0.2
+    source_tier: tier2_registry_advisory
+    version_scope: "26.0.2"
+    observed_at: '2026-12-12'
 unknowns:
   - "Latest stable semantic-release/plugin versions are not pinned here; check semantic-release/semantic-release releases and pin tool/plugin versions per repo."
 spec:

@@ -37,11 +37,11 @@ software_status:
   note: "Deprecated for new apps since February 2025 per the React team; in long-term stasis/maintenance mode — migrate new projects to a framework or Vite setup."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "5.0.1"
   tracked_majors: []
 fit:
   use_when:
@@ -62,6 +62,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The React team blog post sunsets Create React App: it is deprecated for new apps, has no active maintainers, and continues only in maintenance mode.", source_url: "https://react.dev/blog/2025/02/14/sunsetting-create-react-app", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official react/create-react-app repository publishes the MIT-licensed CRA scaffolding CLI and states it is now in long-term stasis.", source_url: "https://github.com/react/create-react-app", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"GitHub latest release confirms react/create-react-app latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://github.com/react/create-react-app/releases/tag/v5.0.1","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
 unknowns:
   - "Latest stable release number was not pinned for this record; pin the exact CRA version when maintaining a legacy project."
   - "Exact migration path (framework vs Vite/Parcel/Rsbuild) depends on the app; follow current React installation guidance for new projects."
