@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:cursor
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Cursor
 aliases:
@@ -9,7 +9,7 @@ aliases:
 - Cursor IDE
 summary: Anysphere's commercial AI-first code editor (VS Code-based) combining agent mode, codebase chat, tab completion, and MCP tool support in a GUI IDE.
 primary_category: developer-tools
-subcategory: ides-editors
+subcategory: ai-coding-agents
 tags:
 - editor
 - coding-agent

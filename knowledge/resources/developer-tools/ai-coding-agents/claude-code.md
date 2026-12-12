@@ -1,15 +1,15 @@
 ---
 schema_version: 2.0.0
 id: tech:claude-code
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Claude Code
 aliases:
 - claude-code
 - '@anthropic-ai/claude-code'
 summary: Anthropic's agentic coding tool in the terminal that reads and edits codebases, runs shell commands and tools, and handles Git workflows through natural-language sessions.
-primary_category: agent-ecosystem
-subcategory: agent-frameworks
+primary_category: developer-tools
+subcategory: ai-coding-agents
 tags:
 - coding-agent
 - cli-first

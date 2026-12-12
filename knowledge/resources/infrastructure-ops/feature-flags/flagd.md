@@ -1,13 +1,13 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flagd"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "flagd"
 aliases: []
 summary: "OpenFeature-compliant feature-flag evaluation service (daemon/remote evaluator) serving flags from files, databases, or synchronised providers to applications via SDK/API."
 primary_category: "infrastructure-ops"
-subcategory: "secrets-config"
+subcategory: "feature-flags"
 tags: ["open-source", "self-hosted", "feature-flags", "api-first"]
 maintainer:
   name: "OpenFeature community"

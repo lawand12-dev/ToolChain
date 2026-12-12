@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:codex
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Muse
 aliases:
@@ -9,8 +9,8 @@ aliases:
 - '@openai/codex'
 - codex-cli
 summary: OpenAI's open-source lightweight coding agent that runs in the terminal, reads and edits code, executes sandboxed shell commands, and automates software tasks.
-primary_category: agent-ecosystem
-subcategory: agent-frameworks
+primary_category: developer-tools
+subcategory: ai-coding-agents
 tags:
 - coding-agent
 - cli-first

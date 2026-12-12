@@ -1,15 +1,15 @@
 ---
 schema_version: 2.0.0
 id: tech:opencode
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: OpenCode
 aliases:
 - opencode
 - sst/opencode
 summary: MIT-licensed open-source terminal coding agent that edits code, runs tools and commands, and connects MCP servers in interactive sessions.
-primary_category: agent-ecosystem
-subcategory: agent-frameworks
+primary_category: developer-tools
+subcategory: ai-coding-agents
 tags:
 - open-source
 - coding-agent

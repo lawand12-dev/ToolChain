@@ -72,6 +72,123 @@
       "to_path": "knowledge/resources/agent-ecosystem/agent-skills/samber-ponytail.md",
       "moved_at": "2026-12-01",
       "reason": "Migrated from v0.1 kind-first layout to v2.0 primary-category taxonomy."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/infrastructure-ops/secrets-config/launchdarkly.md",
+      "from_path": "knowledge/resources/infrastructure-ops/secrets-config/launchdarkly.md",
+      "to_id": "tech:launchdarkly",
+      "to_path": "knowledge/resources/infrastructure-ops/feature-flags/launchdarkly.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to infrastructure-ops/feature-flags subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/infrastructure-ops/secrets-config/growthbook.md",
+      "from_path": "knowledge/resources/infrastructure-ops/secrets-config/growthbook.md",
+      "to_id": "tech:growthbook",
+      "to_path": "knowledge/resources/infrastructure-ops/feature-flags/growthbook.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to infrastructure-ops/feature-flags subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/infrastructure-ops/secrets-config/openfeature.md",
+      "from_path": "knowledge/resources/infrastructure-ops/secrets-config/openfeature.md",
+      "to_id": "tech:openfeature",
+      "to_path": "knowledge/resources/infrastructure-ops/feature-flags/openfeature.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to infrastructure-ops/feature-flags subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/infrastructure-ops/secrets-config/flagd.md",
+      "from_path": "knowledge/resources/infrastructure-ops/secrets-config/flagd.md",
+      "to_id": "tech:flagd",
+      "to_path": "knowledge/resources/infrastructure-ops/feature-flags/flagd.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to infrastructure-ops/feature-flags subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/developer-tools/ides-editors/cursor.md",
+      "from_path": "knowledge/resources/developer-tools/ides-editors/cursor.md",
+      "to_id": "tech:cursor",
+      "to_path": "knowledge/resources/developer-tools/ai-coding-agents/cursor.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to developer-tools/ai-coding-agents subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/developer-tools/ides-editors/github-copilot.md",
+      "from_path": "knowledge/resources/developer-tools/ides-editors/github-copilot.md",
+      "to_id": "tech:github-copilot",
+      "to_path": "knowledge/resources/developer-tools/ai-coding-agents/github-copilot.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to developer-tools/ai-coding-agents subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/agent-ecosystem/agent-frameworks/claude-code.md",
+      "from_path": "knowledge/resources/agent-ecosystem/agent-frameworks/claude-code.md",
+      "to_id": "tech:claude-code",
+      "to_path": "knowledge/resources/developer-tools/ai-coding-agents/claude-code.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to developer-tools/ai-coding-agents subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/agent-ecosystem/agent-frameworks/codex.md",
+      "from_path": "knowledge/resources/agent-ecosystem/agent-frameworks/codex.md",
+      "to_id": "tech:codex",
+      "to_path": "knowledge/resources/developer-tools/ai-coding-agents/codex.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to developer-tools/ai-coding-agents subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/agent-ecosystem/agent-frameworks/opencode.md",
+      "from_path": "knowledge/resources/agent-ecosystem/agent-frameworks/opencode.md",
+      "to_id": "tech:opencode",
+      "to_path": "knowledge/resources/developer-tools/ai-coding-agents/opencode.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to developer-tools/ai-coding-agents subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/agent-ecosystem/agent-frameworks/aider.md",
+      "from_path": "knowledge/resources/agent-ecosystem/agent-frameworks/aider.md",
+      "to_id": "tech:aider",
+      "to_path": "knowledge/resources/developer-tools/ai-coding-agents/aider.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to developer-tools/ai-coding-agents subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/agent-ecosystem/agent-frameworks/devin.md",
+      "from_path": "knowledge/resources/agent-ecosystem/agent-frameworks/devin.md",
+      "to_id": "tech:devin",
+      "to_path": "knowledge/resources/developer-tools/ai-coding-agents/devin.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to developer-tools/ai-coding-agents subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/agent-ecosystem/agent-frameworks/openhands.md",
+      "from_path": "knowledge/resources/agent-ecosystem/agent-frameworks/openhands.md",
+      "to_id": "tech:openhands",
+      "to_path": "knowledge/resources/developer-tools/ai-coding-agents/openhands.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to developer-tools/ai-coding-agents subcategory; canonical id unchanged."
+    },
+    {
+      "type": "path_move",
+      "from_id": "path:knowledge/resources/ai-ml/rag-retrieval/cognee.md",
+      "from_path": "knowledge/resources/ai-ml/rag-retrieval/cognee.md",
+      "to_id": "tech:cognee",
+      "to_path": "knowledge/resources/agent-ecosystem/agent-memory-context/cognee.md",
+      "moved_at": "2026-12-12",
+      "reason": "Taxonomy 2.4.0: moved to agent-ecosystem/agent-memory-context subcategory; canonical id unchanged."
     }
   ]
 }

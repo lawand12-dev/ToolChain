@@ -1,13 +1,13 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cognee"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Cognee"
 aliases: ["cognee-ai"]
 summary: "Open-source Python AI memory layer that builds a knowledge graph plus vector store from documents so agents can search and reason over context."
-primary_category: "ai-ml"
-subcategory: "rag-retrieval"
+primary_category: "agent-ecosystem"
+subcategory: "agent-memory-context"
 tags: ["open-source", "rag", "llm", "python", "graph-database", "vector-search", "agent-framework"]
 maintainer:
   name: "Topoteretes"

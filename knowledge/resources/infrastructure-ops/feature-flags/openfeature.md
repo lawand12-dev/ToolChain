@@ -1,13 +1,13 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openfeature"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "OpenFeature"
 aliases: ["OpenFeature SDKs"]
 summary: "Vendor-agnostic open standard and SDKs defining a common feature-flag evaluation API so application code talks to any flag provider without vendor lock-in."
 primary_category: "infrastructure-ops"
-subcategory: "secrets-config"
+subcategory: "feature-flags"
 tags: ["open-source", "open-standard", "feature-flags", "api-first", "extensible"]
 maintainer:
   name: "OpenFeature community (Linux Foundation)"

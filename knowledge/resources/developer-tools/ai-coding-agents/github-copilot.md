@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:github-copilot
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: GitHub Copilot
 aliases:
@@ -10,7 +10,7 @@ aliases:
 - github-copilot
 summary: GitHub's commercial AI assistant providing autocomplete, chat, coding agents, and code review across major IDEs, GitHub.com, and the CLI, sold in metered plans.
 primary_category: developer-tools
-subcategory: ides-editors
+subcategory: ai-coding-agents
 tags:
 - coding-agent
 - editor

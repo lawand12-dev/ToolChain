@@ -1,15 +1,15 @@
 ---
 schema_version: 2.0.0
 id: tech:aider
-record_revision: 3
+record_revision: 4
 kind: developer_tool
 name: Aider
 aliases:
 - aider
 - aider-chat
 summary: Open-source AI pair-programming tool in the terminal that edits files in Git-aware workflows, builds a repo map for context, and commits changes with your message.
-primary_category: agent-ecosystem
-subcategory: agent-frameworks
+primary_category: developer-tools
+subcategory: ai-coding-agents
 tags:
 - coding-agent
 - cli-first

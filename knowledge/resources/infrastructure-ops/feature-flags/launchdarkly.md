@@ -1,13 +1,13 @@
 ---
 schema_version: "2.0.0"
 id: "tech:launchdarkly"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "LaunchDarkly"
 aliases: []
 summary: "Hosted feature management platform delivering targeting rules, percentage rollouts, experiments, and flag analytics to server and client SDKs with streaming updates."
 primary_category: "infrastructure-ops"
-subcategory: "secrets-config"
+subcategory: "feature-flags"
 tags: ["managed-saas", "feature-flags", "analytics", "api-first"]
 maintainer:
   name: "LaunchDarkly"

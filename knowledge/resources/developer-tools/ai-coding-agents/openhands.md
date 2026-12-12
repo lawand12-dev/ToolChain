@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:openhands
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: OpenHands
 aliases:
@@ -9,8 +9,8 @@ aliases:
 - agent-canvas
 - '@openhands/agent-canvas'
 summary: MIT open-source self-hosted developer control center (Agent Canvas) that runs OpenHands or ACP-compatible coding agents in local, Docker-sandbox, remote, or cloud backends with scheduled/webhook automations.
-primary_category: agent-ecosystem
-subcategory: agent-frameworks
+primary_category: developer-tools
+subcategory: ai-coding-agents
 tags:
 - coding-agent
 - open-source
