@@ -11,7 +11,7 @@ Remote-first: `https://toolchain.run/api/mcp` (offline stdio: `npx @toolchain-ru
 
 Always retrieve the narrowest layer needed for the current decision:
 
-1. **Layer 0 (Taxonomy):** Call `list_taxonomy` (or read `toolchain://taxonomy`) if unsure which of the 9 categories or 60 subcategories fits. It returns slugs and counts only; add `detail: "full"` for labels.
+1. **Layer 0 (Taxonomy):** Call `list_taxonomy` (or read `toolchain://taxonomy`) if unsure which of the 9 categories or 85 subcategories fits. It returns slugs and counts only; add `detail: "full"` for labels.
 2. **Layer 1 (Discovery):** Call `search_resources` with hard pre-filters (`category`, `subcategory`, `kind`, `tags`, `license_spdx`, `compatible_with`, `limit <= 5`), or one batch `queries: [...]` call (1-5 questions, shared filters/limit, grouped results) for several stack questions at once, or `get_collection` for curated stacks. Page with `meta.next_cursor`; trim cards with `fields`.
 3. **Layer 2 (Decision & Comparison):** Call `get_resource(id, detail="summary")`, `compare_resources(ids)` (2-5 candidates), or `get_compatibility(id)` to check trade-offs, compatibility edges, license, pricing, and explicit `unknowns`. Comparison returns `identity`, `dimensions`, and a `matrix` aligned with `ids`, never prose bodies. Yes/no verdict: `check_compatibility` (`null` = no direct edge, not incompatible).
 4. **Layer 2b (Batch):** Call `get_resources(ids, detail="summary")` for up to 10 shortlisted IDs in one call.

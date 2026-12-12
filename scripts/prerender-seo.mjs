@@ -106,7 +106,7 @@ writeRoute(
   "index.html",
   renderPage({
     title: "ToolChain - Engineering Intelligence Infrastructure",
-    description: `Evidence-first engineering catalog of ${records.length} verified tools, frameworks, databases, AI models, and ${playbooks.length} problem playbooks across 60 subcategories. Accessible via Web, CLI, SQLite, and MCP.`,
+    description: `Evidence-first engineering catalog of ${records.length} verified tools, frameworks, databases, AI models, and ${playbooks.length} problem playbooks across 85 subcategories. Accessible via Web, CLI, SQLite, and MCP.`,
     canonicalPath: "/",
     jsonLd: {
       "@context": "https://schema.org",

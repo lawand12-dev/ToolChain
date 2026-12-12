@@ -16,19 +16,19 @@ Every canonical record declares exactly one position in the tree plus free tags:
 
 `primary_category` is a closed enum in [`resource.base.schema.json`](../../../knowledge/schemas/resource.base.schema.json). `subcategory` is shape-validated and then checked against the taxonomy tree at build time.
 
-## The 9 categories and 60 subcategories
+## The 9 categories and 85 subcategories
 
-| Category                  | Subcategories                                                                                                                                                       |
-| :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `foundations`             | languages, runtimes, compilers-toolchains, package-managers, build-systems, monorepo-task-runners                                                                   |
-| `application-engineering` | frontend-frameworks, ui-styling, state-data-fetching, backend-frameworks, fullstack-frameworks, mobile-frameworks, desktop-frameworks, api-protocols, auth-identity |
-| `data-systems`            | relational-databases, nosql-databases, graph-databases, vector-databases, search-engines, caching-kv, orms-query-builders, messaging-pipelines                      |
-| `ai-ml`                   | model-providers, open-weight-models, inference-engines, ai-sdks-frameworks, rag-retrieval, fine-tuning-training, ai-evaluation-observability                        |
-| `agent-ecosystem`         | mcp-servers, agent-skills, agent-plugins, agent-frameworks, agent-rules-configs, agent-sandboxes-evals                                                              |
-| `infrastructure-ops`      | cloud-hosting, containers-orchestration, iac-provisioning, ci-cd, observability-telemetry, networking-edge, secrets-config                                          |
-| `quality-security`        | testing-frameworks, browser-e2e-testing, linting-formatting, static-analysis-typing, appsec-scanning, supply-chain-security                                         |
-| `developer-tools`         | ides-editors, terminal-shells, git-code-review, debugging-profiling, docs-authoring, api-dev-clients                                                                |
-| `engineering-resources`   | starter-templates, reference-implementations, open-standards-specs, curated-datasets-benchmarks, learning-references                                                |
+| Category                  | Subcategories                                                                                                                                                                                                                                            |
+| :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `foundations`             | languages, runtimes, compilers-toolchains, package-managers, build-systems, monorepo-task-runners, embedded-iot, formal-verification                                                                                                                     |
+| `application-engineering` | frontend-frameworks, ui-styling, state-data-fetching, backend-frameworks, fullstack-frameworks, mobile-frameworks, desktop-frameworks, api-protocols, auth-identity, realtime-communication, game-development, cms-content-platforms, commerce-platforms |
+| `data-systems`            | relational-databases, nosql-databases, graph-databases, vector-databases, search-engines, caching-kv, orms-query-builders, messaging-pipelines, stream-processing, lakehouse-formats, data-integration, business-intelligence                            |
+| `ai-ml`                   | model-providers, open-weight-models, inference-engines, ai-sdks-frameworks, rag-retrieval, fine-tuning-training, ai-evaluation-observability, computer-vision, speech-audio-ai, mlops-deployment, multimodal-generation                                  |
+| `agent-ecosystem`         | mcp-servers, agent-skills, agent-plugins, agent-frameworks, agent-rules-configs, agent-sandboxes-evals, agent-browsers, agent-memory-context                                                                                                             |
+| `infrastructure-ops`      | cloud-hosting, containers-orchestration, iac-provisioning, ci-cd, observability-telemetry, networking-edge, secrets-config, feature-flags, bare-metal-provisioning, incident-management                                                                  |
+| `quality-security`        | testing-frameworks, browser-e2e-testing, linting-formatting, static-analysis-typing, appsec-scanning, supply-chain-security, accessibility-testing, chaos-engineering, cloud-security-platforms, fuzzing                                                 |
+| `developer-tools`         | ides-editors, ai-coding-agents, terminal-shells, git-code-review, debugging-profiling, docs-authoring, api-dev-clients, database-dev-tools                                                                                                               |
+| `engineering-resources`   | starter-templates, reference-implementations, open-standards-specs, curated-datasets-benchmarks, learning-references                                                                                                                                     |
 
 Each entry in `categories.yaml` also carries `label`, `description`, `include`, and `exclude` guidance so authors can decide where a record belongs before opening a PR. Read that text before choosing a subcategory.
 

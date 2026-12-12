@@ -254,7 +254,7 @@ Reviewed Markdown records (knowledge/resources/) + version deltas + collections
 ├── knowledge/
 │   ├── resources/             2002 canonical Markdown profiles across 9 categories
 │   ├── collections/           32 curated reference stacks and workflow kits (YAML)
-│   ├── taxonomy/              Controlled 9-category / 81-subcategory & tag registries
+│   ├── taxonomy/              Controlled 9-category / 85-subcategory & tag registries
 │   ├── schemas/               JSON Schema Draft 2020-12 base + 12 kind contracts
 │   ├── versions/              11 tracked major-version delta snapshots
 │   └── redirects.json         Legacy ID redirect table
